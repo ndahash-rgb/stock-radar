@@ -1,6 +1,6 @@
 {
   "date": "2026-12-13",
-  "updated_at": "2026-12-13 | 11:00 PM بتوقيت السعودية",
+  "updated_at": "2026-12-13 | 11:17 PM بتوقيت السعودية",
   "stocks": [
     {
       "symbol": "IMSR",
@@ -15,7 +15,7 @@
       "target20": 2.875,
       "target30": 3.115,
       "sector": "Regulated Electric",
-      "scanned_at": "11:00 PM"
+      "scanned_at": "11:17 PM"
     },
     {
       "symbol": "UROY",
@@ -30,7 +30,7 @@
       "target20": 2.224,
       "target30": 2.409,
       "sector": "Uranium",
-      "scanned_at": "11:00 PM"
+      "scanned_at": "11:17 PM"
     },
     {
       "symbol": "SY",
@@ -45,7 +45,7 @@
       "target20": 2.502,
       "target30": 2.711,
       "sector": "Medical - Healthcare Information Services",
-      "scanned_at": "11:00 PM"
+      "scanned_at": "11:17 PM"
     },
     {
       "symbol": "PLX",
@@ -60,7 +60,7 @@
       "target20": 3.923,
       "target30": 4.25,
       "sector": "Biotechnology",
-      "scanned_at": "11:00 PM"
+      "scanned_at": "11:17 PM"
     },
     {
       "symbol": "CLNE",
@@ -75,7 +75,7 @@
       "target20": 1.501,
       "target30": 1.626,
       "sector": "Oil & Gas Refining & Marketing",
-      "scanned_at": "11:00 PM"
+      "scanned_at": "11:17 PM"
     },
     {
       "symbol": "BTQ",
@@ -90,7 +90,7 @@
       "target20": 2.218,
       "target30": 2.402,
       "sector": "Software - Infrastructure",
-      "scanned_at": "11:00 PM"
+      "scanned_at": "11:17 PM"
     },
     {
       "symbol": "VOXR",
@@ -105,92 +105,134 @@
       "target20": 4.958,
       "target30": 5.372,
       "sector": "Other Precious Metals",
-      "scanned_at": "11:00 PM"
+      "scanned_at": "11:17 PM"
     }
   ],
   "news": [
     {
       "symbol": "VOXR",
-      "title": "Vox Royalty Corp. (VOXR) Tops Q3 Earnings and Revenue Estimates",
+      "title": "Vox Royalty Corp. (VOXR) تتصدر أرباح الربع الثالث وتقديرات الإيرادات",
+      "title_en": "Vox Royalty Corp. (VOXR) Tops Q3 Earnings and Revenue Estimates",
+      "sentiment": "neutral",
       "publisher": "Zacks",
+      "published_at": "2026-11-12 | 01:15 AM",
       "link": "https://finance.yahoo.com/markets/stocks/articles/vox-royalty-corp-voxr-tops-221501460.html"
     },
     {
       "symbol": "VOXR",
-      "title": "Vox Royalty Australia to acquire 2% NSR royalty on White Dam gold mine",
+      "title": "Vox Royalty Australia تحصل على 2% من ملكية NSR على منجم الذهب White Dam",
+      "title_en": "Vox Royalty Australia to acquire 2% NSR royalty on White Dam gold mine",
+      "sentiment": "neutral",
       "publisher": "Mining Technology",
+      "published_at": "2026-09-03 | 04:48 PM",
       "link": "https://www.mining-technology.com/news/vox-royalty-nsr-royalty-white-dam-gold-mine/"
     },
     {
       "symbol": "BTQ",
-      "title": "BTQ Technologies Heads 3 Quantum Stocks To Watch",
+      "title": "تتصدر BTQ Technologies 3 أسهم كمية تستحق المراقبة",
+      "title_en": "BTQ Technologies Heads 3 Quantum Stocks To Watch",
+      "sentiment": "neutral",
       "publisher": "Simply Wall St.",
+      "published_at": "2026-12-07 | 09:10 PM",
       "link": "https://finance.yahoo.com/technology/ai/articles/btq-technologies-heads-3-quantum-181042799.html"
     },
     {
       "symbol": "BTQ",
-      "title": "BTQ Technologies Completes External Security Audit of Bitcoin Quantum and Targets Q1 2027 Mainnet Launch",
+      "title": "أكملت BTQ Technologies تدقيق الأمان الخارجي لـ Bitcoin Quantum وتستهدف إطلاق الشبكة الرئيسية في الربع الأول من عام 2027",
+      "title_en": "BTQ Technologies Completes External Security Audit of Bitcoin Quantum and Targets Q1 2027 Mainnet Launch",
+      "sentiment": "neutral",
       "publisher": "InvestorsHub",
+      "published_at": "2026-12-07 | 05:46 PM",
       "link": "https://investorshub.advfn.com/market-news/article/41359/btq-technologies-completes-external-security-audit-of-bitcoin-quantum-and-targets-q1-2027-mainnet-launch"
     },
     {
       "symbol": "CLNE",
-      "title": "Penske adds Cummins X15N natural gas trucks to lease fleet",
+      "title": "تضيف Penske شاحنات الغاز الطبيعي Cummins X15N لأسطولها المستأجر",
+      "title_en": "Penske adds Cummins X15N natural gas trucks to lease fleet",
+      "sentiment": "neutral",
       "publisher": "FreightWaves",
+      "published_at": "2026-12-08 | 12:16 AM",
       "link": "https://finance.yahoo.com/energy/articles/penske-adds-cummins-x15n-natural-211625292.html"
     },
     {
       "symbol": "CLNE",
-      "title": "Clean Energy Fuels to Provide Renewable Natural Gas and Nationwide Fuelling Access for Penske Truck Leasing Customers",
+      "title": "وقود الطاقة النظيفة لتوفير الغاز الطبيعي المتجدد وإمكانية الوصول إلى الوقود على المستوى الوطني لعملاء تأجير شاحنات Penske",
+      "title_en": "Clean Energy Fuels to Provide Renewable Natural Gas and Nationwide Fuelling Access for Penske Truck Leasing Customers",
+      "sentiment": "neutral",
       "publisher": "InvestorsHub",
+      "published_at": "2026-12-07 | 02:56 PM",
       "link": "https://investorshub.advfn.com/market-news/article/41331/clean-energy-fuels-to-provide-renewable-natural-gas-and-nationwide-fuelling-access-for-penske-truck-leasing-customers"
     },
     {
       "symbol": "PLX",
-      "title": "Our Pick Of The Best Penny Stocks In November 2026",
+      "title": "اختيارنا لأفضل أسهم بيني في نوفمبر 2026",
+      "title_en": "Our Pick Of The Best Penny Stocks In November 2026",
+      "sentiment": "neutral",
       "publisher": "Simply Wall St.",
+      "published_at": "2026-11-22 | 10:07 AM",
       "link": "https://finance.yahoo.com/markets/stocks/articles/pick-best-penny-stocks-november-070756743.html"
     },
     {
       "symbol": "PLX",
-      "title": "Protalix BioTherapeutics, Inc. Q3 2026 Earnings Call Summary",
+      "title": "Protalix BioTherapeutics، Inc. ملخص مكالمة أرباح الربع الثالث لعام 2026",
+      "title_en": "Protalix BioTherapeutics, Inc. Q3 2026 Earnings Call Summary",
+      "sentiment": "neutral",
       "publisher": "Moby",
+      "published_at": "2026-11-11 | 06:02 AM",
       "link": "https://app.moby.co/home/research/tools/earningsCalendar/earnings-protalix-biotherapeutics-inc-q3-2026-earnings-call-summary?utm_source=yahoo_finance&utm_medium=rss"
     },
     {
       "symbol": "SY",
-      "title": "What So-Young International (SY) Said on Its Q3 Earnings Call",
+      "title": "ما قالته شركة So-Young International (SY) في مكالمة أرباح الربع الثالث",
+      "title_en": "What So-Young International (SY) Said on Its Q3 Earnings Call",
+      "sentiment": "neutral",
       "publisher": "MarketBeat",
+      "published_at": "2026-12-02 | 07:14 PM",
       "link": "https://www.marketbeat.com/instant-alerts/transcript-what-so-young-international-sy-said-on-its-q3-earnings-call-2026-12-02/?utm_source=yahoofinance&utm_medium=yahoofinance"
     },
     {
       "symbol": "SY",
-      "title": "So-Young International Inc (SY) (Q3 2026) Earnings Call Highlights: Record Revenue and 102% ...",
+      "title": "So-Young International Inc (SY) (الربع الثالث من عام 2026) أبرز نقاط الاتصال بالأرباح: إيرادات قياسية و102% ...",
+      "title_en": "So-Young International Inc (SY) (Q3 2026) Earnings Call Highlights: Record Revenue and 102% ...",
+      "sentiment": "positive",
       "publisher": "GuruFocus.com",
+      "published_at": "2026-12-02 | 05:20 PM",
       "link": "https://finance.yahoo.com/healthcare/articles/young-international-inc-sy-q3-142021554.html"
     },
     {
       "symbol": "UROY",
-      "title": "Uranium Royalty Corporation (UROY) Surged 45%: Could Its Expanded Royalty Portfolio Unlock Further Upside?",
+      "title": "ارتفعت أسهم شركة Uranium Royalty Corporation (UROY) بنسبة 45٪: هل يمكن لمحفظة حقوق الملكية الموسعة الخاصة بها أن تفتح المزيد من الارتفاع؟",
+      "title_en": "Uranium Royalty Corporation (UROY) Surged 45%: Could Its Expanded Royalty Portfolio Unlock Further Upside?",
+      "sentiment": "positive",
       "publisher": "Insider Monkey",
+      "published_at": "2026-11-24 | 10:59 PM",
       "link": "https://finance.yahoo.com/markets/stocks/articles/uranium-royalty-corporation-uroy-surged-195922499.html"
     },
     {
       "symbol": "UROY",
-      "title": "Does Uranium Royalty (UROY) Look Fully Valued After A 45% Slide?",
+      "title": "هل تبدو ملكية اليورانيوم (UROY) ذات قيمة كاملة بعد شريحة 45٪؟",
+      "title_en": "Does Uranium Royalty (UROY) Look Fully Valued After A 45% Slide?",
+      "sentiment": "neutral",
       "publisher": "Simply Wall St.",
+      "published_at": "2026-11-08 | 12:12 PM",
       "link": "https://finance.yahoo.com/markets/stocks/articles/does-uranium-royalty-uroy-look-091246196.html"
     },
     {
       "symbol": "IMSR",
-      "title": "Delivering affordable nuclear at scale for the AI and industrial age",
+      "title": "توفير طاقة نووية ميسورة التكلفة على نطاق واسع تناسب الذكاء الاصطناعي والعصر الصناعي",
+      "title_en": "Delivering affordable nuclear at scale for the AI and industrial age",
+      "sentiment": "neutral",
       "publisher": "InvestorsHub",
+      "published_at": "2026-12-09 | 02:59 PM",
       "link": "https://investorshub.advfn.com/market-news/article/41498/delivering-affordable-nuclear-at-scale-for-the-ai-and-industrial-age"
     },
     {
       "symbol": "IMSR",
-      "title": "These Nuclear Stocks Are Top Of The Class For December 2026",
+      "title": "هذه المخزونات النووية هي الأفضل في فئتها لشهر ديسمبر 2026",
+      "title_en": "These Nuclear Stocks Are Top Of The Class For December 2026",
+      "sentiment": "neutral",
       "publisher": "Simply Wall St.",
+      "published_at": "2026-12-06 | 01:08 AM",
       "link": "https://finance.yahoo.com/energy/articles/nuclear-stocks-top-class-december-220854043.html"
     }
   ],
@@ -219,7 +261,7 @@
       "target20": 2.224,
       "current_price": 1.91,
       "change_pct": 0.0,
-      "status": "حقق الهدف"
+      "status": "نشط"
     },
     {
       "symbol": "SY",
@@ -271,7 +313,7 @@
       "target20": 2.218,
       "current_price": 1.905,
       "change_pct": 0.0,
-      "status": "حقق الهدف"
+      "status": "نشط"
     },
     {
       "symbol": "VOXR",
