@@ -1,1 +1,103 @@
-{"updated_at": "", "stocks": []}
+{
+  "updated_at": "2026-12-13 19:01 UTC",
+  "stocks": [
+    {
+      "symbol": "VOXR",
+      "name": "Vox Royalty Corp.",
+      "price": 4.26,
+      "track": "momentum",
+      "status": "زخم نشط",
+      "rsi": 65.2,
+      "ma20": 4.232,
+      "entry": 4.132,
+      "stop": 3.801,
+      "target20": 4.958,
+      "target30": 5.372,
+      "sector": "Other Precious Metals"
+    },
+    {
+      "symbol": "BTQ",
+      "name": "BTQ Technologies Corp.",
+      "price": 1.905,
+      "track": "momentum",
+      "status": "زخم نشط",
+      "rsi": 63.5,
+      "ma20": 1.747,
+      "entry": 1.848,
+      "stop": 1.7,
+      "target20": 2.218,
+      "target30": 2.402,
+      "sector": "Software - Infrastructure"
+    },
+    {
+      "symbol": "CLNE",
+      "name": "Clean Energy Fuels Corp.",
+      "price": 1.29,
+      "track": "pivot",
+      "status": "مراقبة ارتكاز",
+      "rsi": 30.0,
+      "ma20": 1.509,
+      "entry": 1.251,
+      "stop": 1.151,
+      "target20": 1.501,
+      "target30": 1.626,
+      "sector": "Oil & Gas Refining & Marketing"
+    },
+    {
+      "symbol": "PLX",
+      "name": "Protalix BioTherapeutics, Inc.",
+      "price": 3.37,
+      "track": "momentum",
+      "status": "زخم نشط",
+      "rsi": 66.7,
+      "ma20": 3.16,
+      "entry": 3.269,
+      "stop": 3.007,
+      "target20": 3.923,
+      "target30": 4.25,
+      "sector": "Biotechnology"
+    },
+    {
+      "symbol": "SY",
+      "name": "So-Young International Inc.",
+      "price": 2.15,
+      "track": "momentum",
+      "status": "زخم نشط",
+      "rsi": 76.6,
+      "ma20": 1.92,
+      "entry": 2.085,
+      "stop": 1.918,
+      "target20": 2.502,
+      "target30": 2.711,
+      "sector": "Medical - Healthcare Information Services"
+    },
+    {
+      "symbol": "UROY",
+      "name": "Uranium Royalty Corp.",
+      "price": 1.91,
+      "track": "pivot",
+      "status": "مراقبة ارتكاز",
+      "rsi": 33.6,
+      "ma20": 2.425,
+      "entry": 1.853,
+      "stop": 1.705,
+      "target20": 2.224,
+      "target30": 2.409,
+      "sector": "Uranium"
+    },
+    {
+      "symbol": "IMSR",
+      "name": "Terrestrial Energy Inc.",
+      "price": 2.47,
+      "track": "momentum",
+      "status": "زخم نشط",
+      "rsi": 56.9,
+      "ma20": 2.469,
+      "entry": 2.396,
+      "stop": 2.204,
+      "target20": 2.875,
+      "target30": 3.115,
+      "sector": "Regulated Electric"
+    }
+  ]
+}
