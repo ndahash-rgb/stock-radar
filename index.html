@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>رادار الارتكاز والزخم</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card: #131a2a;
+      --card-border: #1f2b44;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --green: #10b981;
+      --green-bg: rgba(16, 185, 129, 0.12);
+      --orange: #f59e0b;
+      --orange-bg: rgba(245, 158, 11, 0.12);
+      --red: #ef4444;
+      --red-bg: rgba(239, 68, 68, 0.12);
+      --blue: #3b82f6;
+      --blue-bg: rgba(59, 130, 246, 0.12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Tajawal', system-ui, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding: 14px; padding-bottom: 40px; max-width: 600px; margin: 0 auto; }
+
+    /* Header */
+    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .title { font-size: 1.25rem; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+    .dot { width: 10px; height: 10px; background: var(--green); border-radius: 50%; box-shadow: 0 0 10px var(--green); }
+    .updated { font-size: 0.75rem; color: var(--muted); background: var(--card); padding: 5px 10px; border-radius: 20px; border: 1px solid var(--card-border); }
+
+    /* Capital Calculator */
+    .calc-box { background: var(--card); border: 1px solid var(--card-border); border-radius: 14px; padding: 12px; margin-bottom: 14px; }
+    .calc-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+    .calc-label { font-size: 0.85rem; color: var(--muted); font-weight: 700; }
+    .calc-input { background: #0b0f19; border: 1px solid var(--blue); color: #fff; font-size: 1rem; font-weight: 700; padding: 6px 12px; border-radius: 8px; width: 130px; text-align: left; direction: ltr; }
+    .presets { display: flex; gap: 6px; }
+    .preset-btn { flex: 1; background: #1c263b; border: 1px solid var(--card-border); color: var(--text); padding: 6px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
+    .preset-btn.active { background: var(--blue); border-color: var(--blue); }
+
+    /* Filters */
+    .filters { display: flex; gap: 8px; margin-bottom: 16px; overflow-x: auto; padding-bottom: 4px; }
+    .filter-btn { background: var(--card); border: 1px solid var(--card-border); color: var(--muted); padding: 7px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .filter-btn.active { background: var(--text); color: var(--bg); border-color: var(--text); }
+
+    /* Cards */
+    .card { background: var(--card); border: 1px solid var(--card-border); border-radius: 16px; padding: 14px; margin-bottom: 14px; position: relative; overflow: hidden; }
+    .card.pivot { border-right: 4px solid var(--green); }
+    .card.momentum { border-right: 4px solid var(--orange); }
+
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+    .sym-wrap { display: flex; align-items: center; gap: 8px; }
+    .symbol { font-size: 1.35rem; font-weight: 800; letter-spacing: 0.5px; direction: ltr; }
+    .badge { font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: 6px; }
+    .badge.pivot { background: var(--green-bg); color: var(--green); }
+    .badge.momentum { background: var(--orange-bg); color: var(--orange); }
+    .price { font-size: 1.25rem; font-weight: 800; direction: ltr; color: #fff; }
+    .company { font-size: 0.78rem; color: var(--muted); margin-bottom: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* Metrics Pills */
+    .metrics { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .pill { background: #0b0f19; border: 1px solid var(--card-border); padding: 4px 10px; border-radius: 8px; font-size: 0.78rem; color: var(--muted); }
+    .pill strong { color: var(--text); direction: ltr; display: inline-block; }
+
+    /* Plan Grid */
+    .plan { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 10px; }
+    .box { background: #0b0f19; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--card-border); }
+    .box-title { font-size: 0.72rem; color: var(--muted); margin-bottom: 2px; }
+    .box-val { font-size: 0.95rem; font-weight: 800; direction: ltr; text-align: right; }
+    .box.entry .box-val { color: var(--blue); }
+    .box.stop .box-val { color: var(--red); }
+    .box.target .box-val { color: var(--green); }
+    .box-sub { font-size: 0.72rem; color: var(--muted); margin-top: 2px; direction: ltr; text-align: right; }
+
+    .empty { text-align: center; padding: 40px 20px; color: var(--muted); background: var(--card); border-radius: 16px; border: 1px dashed var(--card-border); }
+    .refresh-btn { margin-top: 12px; background: var(--blue); color: #fff; border: none; padding: 8px 16px; border-radius: 8px; font-weight: 700; cursor: pointer; }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="title"><span class="dot"></span> رادار الارتكاز والزخم</div>
+    <div class="updated" id="updatedAt">جاري التحميل...</div>
+  </div>
+
+  <div class="calc-box">
+    <div class="calc-row">
+      <span class="calc-label">رأس المال للصفقة ($):</span>
+      <input type="number" id="capitalInput" class="calc-input" value="10000" min="100" step="500" />
+    </div>
+    <div class="presets">
+      <button class="preset-btn" onclick="setCapital(2500)">$2,500</button>
+      <button class="preset-btn" onclick="setCapital(5000)">$5,000</button>
+      <button class="preset-btn active" onclick="setCapital(10000)">$10,000</button>
+      <button class="preset-btn" onclick="setCapital(25000)">$25,000</button>
+    </div>
+  </div>
+
+  <div class="filters">
+    <button class="filter-btn active" onclick="setFilter('all', this)">الكل (<span id="countAll">0</span>)</button>
+    <button class="filter-btn" onclick="setFilter('pivot', this)">🟢 ارتكاز (<span id="countPivot">0</span>)</button>
+    <button class="filter-btn" onclick="setFilter('momentum', this)">🟠 زخم (<span id="countMom">0</span>)</button>
+  </div>
+
+  <div id="cardsContainer"></div>
+
+  <script>
+    let allStocks = [];
+    let currentFilter = 'all';
+    let capital = 10000;
+
+    async function loadData() {
+      try {
+        const res = await fetch('data.json?t=' + Date.now());
+        const data = await res.json();
+        allStocks = data.stocks || [];
+        document.getElementById('updatedAt').textContent = data.updated_at ? 'تحديث: ' + data.updated_at : 'بانتظار أول فحص';
+        updateCounts();
+        render();
+      } catch (e) {
+        document.getElementById('cardsContainer').innerHTML =
+          '<div class="empty">تعذر تحميل البيانات. تأكد من تشغيل الفحص في GitHub Actions.</div>';
+      }
+    }
+
+    function updateCounts() {
+      document.getElementById('countAll').textContent = allStocks.length;
+      document.getElementById('countPivot').textContent = allStocks.filter(s => s.track === 'pivot').length;
+      document.getElementById('countMom').textContent = allStocks.filter(s => s.track === 'momentum').length;
+    }
+
+    function setCapital(val) {
+      capital = val;
+      document.getElementById('capitalInput').value = val;
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.textContent.replace(/[$,]/g, '') == val);
+      });
+      render();
+    }
+
+    document.getElementById('capitalInput').addEventListener('input', (e) => {
+      capital = Math.max(0, parseFloat(e.target.value) || 0);
+      document.querySelectorAll('.preset-btn').forEach(btn => btn.classList.remove('active'));
+      render();
+    });
+
+    function setFilter(type, el) {
+      currentFilter = type;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      el.classList.add('active');
+      render();
+    }
+
+    function render() {
+      const container = document.getElementById('cardsContainer');
+      const filtered = currentFilter === 'all' ? allStocks : allStocks.filter(s => s.track === currentFilter);
+
+      if (!filtered.length) {
+        container.innerHTML = `
+          <div class="empty">
+            لا توجد أسهم مطابقة حالياً.<br/>
+            <button class="refresh-btn" onclick="loadData()">تحديث الآن</button>
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(s => {
+        const shares = s.entry > 0 ? Math.floor(capital / s.entry) : 0;
+        const profit20 = Math.round(shares * (s.target20 - s.entry));
+        const profit30 = Math.round(shares * (s.target30 - s.entry));
+        const risk = Math.round(shares * (s.entry - s.stop));
+        const trackLabel = s.track === 'pivot' ? 'ارتكاز (Track A)' : 'زخم (Track B)';
+
+        return `
+          <div class="card ${s.track}">
+            <div class="card-top">
+              <div class="sym-wrap">
+                <span class="symbol">${s.symbol}</span>
+                <span class="badge ${s.track}">${trackLabel}</span>
+              </div>
+              <div class="price">$${s.price}</div>
+            </div>
+            <div class="company">${s.name} • ${s.sector}</div>
+
+            <div class="metrics">
+              <div class="pill">RSI(14): <strong>${s.rsi}</strong></div>
+              <div class="pill">MA20: <strong>$${s.ma20}</strong></div>
+              <div class="pill">الكمية: <strong>${shares.toLocaleString()} سهم</strong></div>
+            </div>
+
+            <div class="plan">
+              <div class="box entry">
+                <div class="box-title">🔵 الدخول المقترح (Limit)</div>
+                <div class="box-val">$${s.entry}</div>
+                <div class="box-sub">${s.status}</div>
+              </div>
+              <div class="box stop">
+                <div class="box-title">🔴 وقف الخسارة (-8%)</div>
+                <div class="box-val">$${s.stop}</div>
+                <div class="box-sub">المخاطرة: -$${risk.toLocaleString()}</div>
+              </div>
+              <div class="box target">
+                <div class="box-title">🟢 هدف سريع (+20%)</div>
+                <div class="box-val">$${s.target20}</div>
+                <div class="box-sub">الربح: +$${profit20.toLocaleString()}</div>
+              </div>
+              <div class="box target">
+                <div class="box-title">🚀 هدف ممتد (+30%)</div>
+                <div class="box-val">$${s.target30}</div>
+                <div class="box-sub">الربح: +$${profit30.toLocaleString()}</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    loadData();
+  </script>
+</body>
+</html>
