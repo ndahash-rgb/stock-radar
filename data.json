@@ -1,25 +1,93 @@
 {
   "date": "2026-12-14",
-  "updated_at": "2026-12-14 | 12:06 AM بتوقيت السعودية",
+  "updated_at": "2026-12-14 | 01:13 AM بتوقيت السعودية",
   "stocks": [
+    {
+      "symbol": "OMSE",
+      "name": "OMS Energy Technologies Inc.",
+      "price": 4.65,
+      "track": "momentum",
+      "status": "زخم نشط",
+      "rsi": 82.5,
+      "ma20": 4.207,
+      "float": "15.30M",
+      "entry": 4.557,
+      "stop": 4.192,
+      "target20": 5.468,
+      "target30": 5.924,
+      "sector": "Oil & Gas Equipment & Services",
+      "scanned_at": "01:13 AM"
+    },
+    {
+      "symbol": "CNCK",
+      "name": "Coincheck Group N.V.",
+      "price": 1.14,
+      "track": "momentum",
+      "status": "زخم نشط",
+      "rsi": 67.4,
+      "ma20": 0.937,
+      "float": "15.97M",
+      "entry": 1.117,
+      "stop": 1.028,
+      "target20": 1.34,
+      "target30": 1.452,
+      "sector": "Financial - Capital Markets",
+      "scanned_at": "01:13 AM"
+    },
     {
       "symbol": "CSIQ",
       "name": "Canadian Solar Inc.",
       "price": 3.62,
       "track": "pivot",
-      "status": "مراقبة ارتكاز",
+      "status": "ارتكاز كلاسيكي (جفاف سيولة)",
       "rsi": 28.8,
       "ma20": 5.627,
       "float": "47.58M",
-      "entry": 3.511,
-      "stop": 3.23,
-      "target20": 4.213,
-      "target30": 4.564,
+      "entry": 3.552,
+      "stop": 3.268,
+      "target20": 4.262,
+      "target30": 4.618,
       "sector": "Solar",
-      "scanned_at": "12:06 AM"
+      "scanned_at": "01:13 AM"
+    },
+    {
+      "symbol": "VRXA",
+      "name": "Veraxa Biotech Holding AG",
+      "price": 1.965,
+      "track": "momentum",
+      "status": "زخم نشط",
+      "rsi": 80.5,
+      "ma20": 1.567,
+      "float": "12.61M",
+      "entry": 1.926,
+      "stop": 1.772,
+      "target20": 2.311,
+      "target30": 2.504,
+      "sector": "Biotechnology",
+      "scanned_at": "01:13 AM"
     }
   ],
   "news": [
+    {
+      "symbol": "VRXA",
+      "float": "12.61M",
+      "title": "الخروج مع الفئران، مع الرقائق: مستقبل اختبار المخدرات هنا",
+      "title_en": "Out With the Mice, In With the Chips: The Future of Drug Testing Is Here",
+      "sentiment": "neutral",
+      "publisher": "Barrons.com",
+      "published_at": "2026-12-05 | 01:30 PM",
+      "link": "https://www.barrons.com/articles/drugs-pharmaceuticals-animal-testing-chips-new-approach-methodologies-8b24809f?siteid=yhoof2&yptr=yahoo"
+    },
+    {
+      "symbol": "VRXA",
+      "float": "12.61M",
+      "title": "انخفض مخزون التكنولوجيا الحيوية الصغير هذا بنسبة 96٪ هذا العام. هل يمكن للجيل القادم من اختبارات المخدرات أن ينقذها؟",
+      "title_en": "This Tiny Biotech Stock Is Down 96% This Year. Can Next-Gen Drug Testing Save It?",
+      "sentiment": "neutral",
+      "publisher": "Barrons.com",
+      "published_at": "2026-10-07 | 04:58 PM",
+      "link": "https://www.barrons.com/articles/veraxa-biotech-stock-fda-animal-testing-5ac95cb7?siteid=yhoof2&yptr=yahoo"
+    },
     {
       "symbol": "CSIQ",
       "float": "47.58M",
@@ -39,9 +107,91 @@
       "publisher": "Stocktwits",
       "published_at": "2026-12-07 | 09:25 PM",
       "link": "https://stocktwits.com/news-articles/markets/equity/csiq-bhf-stocks-crash-to-new-multi-year-lows-here-s-what-investors-are-watching/cN5WpjHR9Mw"
+    },
+    {
+      "symbol": "CNCK",
+      "float": "15.97M",
+      "title": "3 أسهم مشفرة تستغل الضغط من أجل الحفظ الآمن الكمي",
+      "title_en": "3 Crypto Stocks Riding The Push For Quantum Safe Custody",
+      "sentiment": "neutral",
+      "publisher": "Simply Wall St.",
+      "published_at": "2026-12-04 | 12:11 AM",
+      "link": "https://finance.yahoo.com/markets/crypto/articles/3-crypto-stocks-riding-push-211101720.html"
+    },
+    {
+      "symbol": "CNCK",
+      "float": "15.97M",
+      "title": "أعلنت Coincheck Group N.V. (CNCK) عن خسارة في الربع الثاني، متخلفة عن تقديرات الإيرادات",
+      "title_en": "Coincheck Group N.V. (CNCK) Reports Q2 Loss, Lags Revenue Estimates",
+      "sentiment": "negative",
+      "publisher": "Zacks",
+      "published_at": "2026-11-13 | 04:35 PM",
+      "link": "https://finance.yahoo.com/markets/stocks/articles/coincheck-group-n-v-cnck-133501503.html"
+    },
+    {
+      "symbol": "OMSE",
+      "float": "15.30M",
+      "title": "OMS Energy: 3 نصائح رئيسية للمستثمرين على المدى الطويل",
+      "title_en": "OMS Energy: 3 Key Takeaways for Long-Term Investors",
+      "sentiment": "neutral",
+      "publisher": "Motley Fool",
+      "published_at": "2026-11-27 | 05:14 PM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/11/27/oms-energy-3-key-takeaways-for-long-term-investors/"
+    },
+    {
+      "symbol": "OMSE",
+      "float": "15.30M",
+      "title": "OMS Energy (OMSE) نص مكالمة أرباح الربع الثاني من عام 2027",
+      "title_en": "OMS Energy (OMSE) Q2 2027 Earnings Call Transcript",
+      "sentiment": "neutral",
+      "publisher": "Motley Fool",
+      "published_at": "2026-11-26 | 06:13 PM",
+      "link": "https://www.fool.com/earnings/call-transcripts/2026/11/26/oms-energy-omse-q2-2027-earnings-call-transcript/"
     }
   ],
   "history": [
+    {
+      "symbol": "OMSE",
+      "track": "momentum",
+      "date": "2026-12-14",
+      "scanned_at": "01:13 AM",
+      "signal_price": 4.65,
+      "entry": 4.557,
+      "stop": 4.192,
+      "target20": 5.468,
+      "current_price": 4.65,
+      "change_pct": 0.0,
+      "max_pct": 0.0,
+      "status": "نشط"
+    },
+    {
+      "symbol": "CNCK",
+      "track": "momentum",
+      "date": "2026-12-14",
+      "scanned_at": "01:13 AM",
+      "signal_price": 1.14,
+      "entry": 1.117,
+      "stop": 1.028,
+      "target20": 1.34,
+      "current_price": 1.14,
+      "change_pct": 0.0,
+      "max_pct": 0.0,
+      "status": "نشط"
+    },
+    {
+      "symbol": "VRXA",
+      "track": "momentum",
+      "date": "2026-12-14",
+      "scanned_at": "01:13 AM",
+      "signal_price": 1.965,
+      "entry": 1.926,
+      "stop": 1.772,
+      "target20": 2.311,
+      "current_price": 1.965,
+      "change_pct": 0.0,
+      "max_pct": 0.0,
+      "status": "نشط"
+    },
     {
       "symbol": "CSIQ",
       "track": "pivot",
