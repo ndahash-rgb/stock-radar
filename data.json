@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13 | 10:20 PM بتوقيت السعودية",
+  "updated_at": "2026-12-13 | 10:21 PM بتوقيت السعودية",
   "stocks": [
     {
       "symbol": "VOXR",
@@ -14,7 +14,7 @@
       "target20": 4.958,
       "target30": 5.372,
       "sector": "Other Precious Metals",
-      "scanned_at": "10:20 PM"
+      "scanned_at": "10:21 PM"
     },
     {
       "symbol": "BTQ",
@@ -29,7 +29,7 @@
       "target20": 2.218,
       "target30": 2.402,
       "sector": "Software - Infrastructure",
-      "scanned_at": "10:20 PM"
+      "scanned_at": "10:21 PM"
     },
     {
       "symbol": "CLNE",
@@ -44,7 +44,7 @@
       "target20": 1.501,
       "target30": 1.626,
       "sector": "Oil & Gas Refining & Marketing",
-      "scanned_at": "10:20 PM"
+      "scanned_at": "10:21 PM"
     },
     {
       "symbol": "PLX",
@@ -59,7 +59,7 @@
       "target20": 3.923,
       "target30": 4.25,
       "sector": "Biotechnology",
-      "scanned_at": "10:20 PM"
+      "scanned_at": "10:21 PM"
     },
     {
       "symbol": "SY",
@@ -74,7 +74,7 @@
       "target20": 2.502,
       "target30": 2.711,
       "sector": "Medical - Healthcare Information Services",
-      "scanned_at": "10:20 PM"
+      "scanned_at": "10:21 PM"
     },
     {
       "symbol": "UROY",
@@ -89,7 +89,7 @@
       "target20": 2.224,
       "target30": 2.409,
       "sector": "Uranium",
-      "scanned_at": "10:20 PM"
+      "scanned_at": "10:21 PM"
     },
     {
       "symbol": "IMSR",
@@ -104,7 +104,7 @@
       "target20": 2.875,
       "target30": 3.115,
       "sector": "Regulated Electric",
-      "scanned_at": "10:20 PM"
+      "scanned_at": "10:21 PM"
     }
   ],
   "news": [
