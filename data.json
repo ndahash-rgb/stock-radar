@@ -1,5 +1,6 @@
 {
-  "updated_at": "2026-12-13 | 10:21 PM بتوقيت السعودية",
+  "date": "2026-12-13",
+  "updated_at": "2026-12-13 | 10:38 PM بتوقيت السعودية",
   "stocks": [
     {
       "symbol": "VOXR",
@@ -14,7 +15,7 @@
       "target20": 4.958,
       "target30": 5.372,
       "sector": "Other Precious Metals",
-      "scanned_at": "10:21 PM"
+      "scanned_at": "10:38 PM"
     },
     {
       "symbol": "BTQ",
@@ -29,7 +30,7 @@
       "target20": 2.218,
       "target30": 2.402,
       "sector": "Software - Infrastructure",
-      "scanned_at": "10:21 PM"
+      "scanned_at": "10:38 PM"
     },
     {
       "symbol": "CLNE",
@@ -44,7 +45,7 @@
       "target20": 1.501,
       "target30": 1.626,
       "sector": "Oil & Gas Refining & Marketing",
-      "scanned_at": "10:21 PM"
+      "scanned_at": "10:38 PM"
     },
     {
       "symbol": "PLX",
@@ -59,7 +60,7 @@
       "target20": 3.923,
       "target30": 4.25,
       "sector": "Biotechnology",
-      "scanned_at": "10:21 PM"
+      "scanned_at": "10:38 PM"
     },
     {
       "symbol": "SY",
@@ -74,7 +75,7 @@
       "target20": 2.502,
       "target30": 2.711,
       "sector": "Medical - Healthcare Information Services",
-      "scanned_at": "10:21 PM"
+      "scanned_at": "10:38 PM"
     },
     {
       "symbol": "UROY",
@@ -89,7 +90,7 @@
       "target20": 2.224,
       "target30": 2.409,
       "sector": "Uranium",
-      "scanned_at": "10:21 PM"
+      "scanned_at": "10:38 PM"
     },
     {
       "symbol": "IMSR",
@@ -104,7 +105,7 @@
       "target20": 2.875,
       "target30": 3.115,
       "sector": "Regulated Electric",
-      "scanned_at": "10:21 PM"
+      "scanned_at": "10:38 PM"
     }
   ],
   "news": [
@@ -291,241 +292,276 @@
       "symbol": "FBLLW",
       "company": "Football Manager SPAC Inc. Warrants",
       "date": "2026-12-14",
-      "priceRange": null,
-      "exchange": "NASDAQ"
+      "priceRange": "سعر الإدراج: None",
+      "exchange": "إدراج جديد"
     },
     {
       "symbol": "BSML",
       "company": "Invesco Exchange-Traded Self-Indexed Fund Trust - Invesco BulletShares 2021 Municipal Bond ETF",
       "date": "2026-12-14",
-      "priceRange": null,
-      "exchange": "NASDAQ"
+      "priceRange": "سعر الإدراج: None",
+      "exchange": "إدراج جديد"
     },
     {
       "symbol": "FBLL",
       "company": "Football Manager SPAC Inc. Class A ordinary shares",
       "date": "2026-12-14",
-      "priceRange": null,
-      "exchange": "NASDAQ"
+      "priceRange": "سعر الإدراج: None",
+      "exchange": "إدراج جديد"
     },
     {
       "symbol": "AASE",
       "company": "Agassi Sports Entertainment Corp. Common Stock",
       "date": "2026-12-14",
-      "priceRange": null,
-      "exchange": "NASDAQ"
+      "priceRange": "سعر الإدراج: None",
+      "exchange": "إدراج جديد"
     }
   ],
   "earnings": [
     {
-      "symbol": "AACTF",
+      "symbol": "ORCL",
+      "date": "2026-12-14",
+      "time": "بعد إغلاق السوق",
+      "eps": "$1.56",
+      "revenue": "$292,576,690,000"
+    },
+    {
+      "symbol": "ABVX",
+      "date": "2026-12-14",
+      "time": "بعد إغلاق السوق",
+      "eps": "($1.27)",
+      "revenue": "$6,275,293,200"
+    },
+    {
+      "symbol": "KMTS",
+      "date": "2026-12-14",
+      "time": "بعد إغلاق السوق",
+      "eps": "($0.61)",
+      "revenue": "$1,583,748,100"
+    },
+    {
+      "symbol": "HTT",
       "date": "2026-12-14",
       "time": "غير محدد",
       "eps": "—",
-      "revenue": "—"
+      "revenue": "$215,844,064"
     },
     {
-      "symbol": "ALKHF",
+      "symbol": "PLAY",
+      "date": "2026-12-14",
+      "time": "بعد إغلاق السوق",
+      "eps": "($1.50)",
+      "revenue": "$203,410,960"
+    },
+    {
+      "symbol": "AIV",
       "date": "2026-12-14",
       "time": "غير محدد",
       "eps": "—",
-      "revenue": "—"
-    },
-    {
-      "symbol": "APRAF",
-      "date": "2026-12-14",
-      "time": "غير محدد",
-      "eps": "—",
-      "revenue": "—"
-    },
-    {
-      "symbol": "ARKR",
-      "date": "2026-12-14",
-      "time": "غير محدد",
-      "eps": "—",
-      "revenue": "—"
-    },
-    {
-      "symbol": "AVGDF",
-      "date": "2026-12-14",
-      "time": "غير محدد",
-      "eps": "—",
-      "revenue": "—"
-    },
-    {
-      "symbol": "BCMRF",
-      "date": "2026-12-14",
-      "time": "غير محدد",
-      "eps": "—",
-      "revenue": "—"
-    },
-    {
-      "symbol": "BHSIF",
-      "date": "2026-12-14",
-      "time": "غير محدد",
-      "eps": "—",
-      "revenue": "—"
-    },
-    {
-      "symbol": "BKLIF",
-      "date": "2026-12-14",
-      "time": "غير محدد",
-      "eps": "—",
-      "revenue": "—"
-    },
-    {
-      "symbol": "BKUCF",
-      "date": "2026-12-14",
-      "time": "غير محدد",
-      "eps": "—",
-      "revenue": "—"
-    },
-    {
-      "symbol": "BRIOF",
-      "date": "2026-12-14",
-      "time": "غير محدد",
-      "eps": "—",
-      "revenue": "—"
-    },
-    {
-      "symbol": "BRUZF",
-      "date": "2026-12-14",
-      "time": "غير محدد",
-      "eps": "—",
-      "revenue": "—"
-    },
-    {
-      "symbol": "BXXRF",
-      "date": "2026-12-14",
-      "time": "غير محدد",
-      "eps": "—",
-      "revenue": "—"
-    },
-    {
-      "symbol": "CATPF",
-      "date": "2026-12-14",
-      "time": "غير محدد",
-      "eps": -0.03,
-      "revenue": "—"
-    },
-    {
-      "symbol": "CGLCF",
-      "date": "2026-12-14",
-      "time": "غير محدد",
-      "eps": -0.01,
-      "revenue": "—"
-    },
-    {
-      "symbol": "CHKKF",
-      "date": "2026-12-14",
-      "time": "غير محدد",
-      "eps": "—",
-      "revenue": "—"
-    },
-    {
-      "symbol": "CRTTF",
-      "date": "2026-12-14",
-      "time": "غير محدد",
-      "eps": "—",
-      "revenue": "—"
-    },
-    {
-      "symbol": "CSBR",
-      "date": "2026-12-14",
-      "time": "غير محدد",
-      "eps": 0.02,
-      "revenue": "\\$16.4M"
-    },
-    {
-      "symbol": "CTMCF",
-      "date": "2026-12-14",
-      "time": "غير محدد",
-      "eps": "—",
-      "revenue": "—"
-    },
-    {
-      "symbol": "DAUGF",
-      "date": "2026-12-14",
-      "time": "غير محدد",
-      "eps": "—",
-      "revenue": "—"
-    },
-    {
-      "symbol": "DDNFF",
-      "date": "2026-12-14",
-      "time": "غير محدد",
-      "eps": "—",
-      "revenue": "—"
-    },
-    {
-      "symbol": "DGNX",
-      "date": "2026-12-14",
-      "time": "غير محدد",
-      "eps": "—",
-      "revenue": "—"
-    },
-    {
-      "symbol": "DMIFF",
-      "date": "2026-12-14",
-      "time": "غير محدد",
-      "eps": "—",
-      "revenue": "—"
-    },
-    {
-      "symbol": "EAATF",
-      "date": "2026-12-14",
-      "time": "غير محدد",
-      "eps": "—",
-      "revenue": "—"
-    },
-    {
-      "symbol": "ECLMF",
-      "date": "2026-12-14",
-      "time": "غير محدد",
-      "eps": "—",
-      "revenue": "—"
-    },
-    {
-      "symbol": "EGLXF",
-      "date": "2026-12-14",
-      "time": "غير محدد",
-      "eps": -0.0,
-      "revenue": "\\$14.5M"
-    },
-    {
-      "symbol": "EKGGF",
-      "date": "2026-12-14",
-      "time": "غير محدد",
-      "eps": "—",
-      "revenue": "—"
-    },
-    {
-      "symbol": "ELIXF",
-      "date": "2026-12-14",
-      "time": "غير محدد",
-      "eps": "—",
-      "revenue": "—"
+      "revenue": "$179,421,616"
     },
     {
       "symbol": "ELVA",
       "date": "2026-12-14",
-      "time": "غير محدد",
-      "eps": 0.01,
-      "revenue": "\\$19.1M"
+      "time": "بعد إغلاق السوق",
+      "eps": "$0",
+      "revenue": "$164,480,896"
     },
     {
-      "symbol": "EMBYF",
+      "symbol": "GDEV",
+      "date": "2026-12-14",
+      "time": "غير محدد",
+      "eps": "$1.33",
+      "revenue": "$133,406,096"
+    },
+    {
+      "symbol": "LOT",
       "date": "2026-12-14",
       "time": "غير محدد",
       "eps": "—",
-      "revenue": "—"
+      "revenue": "$121,997,072"
     },
     {
-      "symbol": "ENEVF",
+      "symbol": "CBAT",
       "date": "2026-12-14",
       "time": "غير محدد",
       "eps": "—",
-      "revenue": "—"
+      "revenue": "$85,490,048"
+    },
+    {
+      "symbol": "BHP",
+      "date": "2026-12-15",
+      "time": "غير محدد",
+      "eps": "—",
+      "revenue": "$190,301,733,000"
+    },
+    {
+      "symbol": "HEI",
+      "date": "2026-12-15",
+      "time": "بعد إغلاق السوق",
+      "eps": "$1.62",
+      "revenue": "$49,460,146,000"
+    },
+    {
+      "symbol": "NDSN",
+      "date": "2026-12-15",
+      "time": "بعد إغلاق السوق",
+      "eps": "$3.46",
+      "revenue": "$17,672,851,500"
+    },
+    {
+      "symbol": "WOR",
+      "date": "2026-12-15",
+      "time": "بعد إغلاق السوق",
+      "eps": "$0.70",
+      "revenue": "$2,772,336,380"
+    },
+    {
+      "symbol": "DRVN",
+      "date": "2026-12-15",
+      "time": "غير محدد",
+      "eps": "$0.26",
+      "revenue": "$1,766,933,890"
+    },
+    {
+      "symbol": "GENC",
+      "date": "2026-12-15",
+      "time": "غير محدد",
+      "eps": "—",
+      "revenue": "$257,389,248"
+    },
+    {
+      "symbol": "EH",
+      "date": "2026-12-15",
+      "time": "قبل افتتاح السوق",
+      "eps": "—",
+      "revenue": "$207,816,288"
+    },
+    {
+      "symbol": "ESOA",
+      "date": "2026-12-15",
+      "time": "غير محدد",
+      "eps": "$0.21",
+      "revenue": "$152,632,096"
+    },
+    {
+      "symbol": "VNCE",
+      "date": "2026-12-15",
+      "time": "قبل افتتاح السوق",
+      "eps": "$0.36",
+      "revenue": "$106,794,176"
+    },
+    {
+      "symbol": "JBL",
+      "date": "2026-12-16",
+      "time": "قبل افتتاح السوق",
+      "eps": "$3.54",
+      "revenue": "$23,793,281,000"
+    },
+    {
+      "symbol": "LEN",
+      "date": "2026-12-16",
+      "time": "بعد إغلاق السوق",
+      "eps": "$1.44",
+      "revenue": "$18,042,353,700"
+    },
+    {
+      "symbol": "TTC",
+      "date": "2026-12-16",
+      "time": "قبل افتتاح السوق",
+      "eps": "$0.97",
+      "revenue": "$9,628,212,200"
+    },
+    {
+      "symbol": "ABM",
+      "date": "2026-12-16",
+      "time": "قبل افتتاح السوق",
+      "eps": "$1.24",
+      "revenue": "$3,169,291,010"
+    },
+    {
+      "symbol": "EPAC",
+      "date": "2026-12-16",
+      "time": "غير محدد",
+      "eps": "$0.34",
+      "revenue": "$1,819,812,610"
+    },
+    {
+      "symbol": "MLKN",
+      "date": "2026-12-16",
+      "time": "بعد إغلاق السوق",
+      "eps": "$0.45",
+      "revenue": "$1,247,340,290"
+    },
+    {
+      "symbol": "NWCL",
+      "date": "2026-12-16",
+      "time": "غير محدد",
+      "eps": "—",
+      "revenue": "$610,930,820"
+    },
+    {
+      "symbol": "YB",
+      "date": "2026-12-16",
+      "time": "غير محدد",
+      "eps": "—",
+      "revenue": "$558,031,230"
+    },
+    {
+      "symbol": "UCFI",
+      "date": "2026-12-16",
+      "time": "غير محدد",
+      "eps": "—",
+      "revenue": "$287,814,752"
+    },
+    {
+      "symbol": "MU",
+      "date": "2026-12-17",
+      "time": "بعد إغلاق السوق",
+      "eps": "$38.01",
+      "revenue": "$803,991,260,000"
+    },
+    {
+      "symbol": "ACN",
+      "date": "2026-12-17",
+      "time": "قبل افتتاح السوق",
+      "eps": "$3.90",
+      "revenue": "$161,047,544,000"
+    },
+    {
+      "symbol": "CTAS",
+      "date": "2026-12-17",
+      "time": "قبل افتتاح السوق",
+      "eps": "$1.36",
+      "revenue": "$87,475,642,000"
+    },
+    {
+      "symbol": "NKE",
+      "date": "2026-12-17",
+      "time": "بعد إغلاق السوق",
+      "eps": "$0.36",
+      "revenue": "$50,634,179,000"
+    },
+    {
+      "symbol": "GIS",
+      "date": "2026-12-17",
+      "time": "قبل افتتاح السوق",
+      "eps": "$0.96",
+      "revenue": "$17,061,866,500"
+    },
+    {
+      "symbol": "KEP",
+      "date": "2026-12-17",
+      "time": "غير محدد",
+      "eps": "$1.17",
+      "revenue": "$12,800,763,900"
+    },
+    {
+      "symbol": "FDS",
+      "date": "2026-12-17",
+      "time": "قبل افتتاح السوق",
+      "eps": "$5.03",
+      "revenue": "$11,130,465,300"
     }
   ]
 }
