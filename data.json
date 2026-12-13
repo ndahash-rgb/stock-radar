@@ -1,6 +1,6 @@
 {
   "date": "2026-12-13",
-  "updated_at": "2026-12-13 | 11:47 PM بتوقيت السعودية",
+  "updated_at": "2026-12-13 | 11:59 PM بتوقيت السعودية",
   "stocks": [
     {
       "symbol": "IMSR",
@@ -10,13 +10,13 @@
       "status": "زخم نشط",
       "rsi": 56.9,
       "ma20": 2.469,
-      "float": "62.86M",
+      "float": "66.27M",
       "entry": 2.396,
       "stop": 2.204,
       "target20": 2.875,
       "target30": 3.115,
       "sector": "Regulated Electric",
-      "scanned_at": "11:47 PM"
+      "scanned_at": "11:59 PM"
     },
     {
       "symbol": "UROY",
@@ -26,13 +26,13 @@
       "status": "مراقبة ارتكاز",
       "rsi": 33.6,
       "ma20": 2.425,
-      "float": "211.42M",
+      "float": "125.28M",
       "entry": 1.853,
       "stop": 1.705,
       "target20": 2.224,
       "target30": 2.409,
       "sector": "Uranium",
-      "scanned_at": "11:47 PM"
+      "scanned_at": "11:59 PM"
     },
     {
       "symbol": "SY",
@@ -42,13 +42,13 @@
       "status": "زخم نشط",
       "rsi": 76.6,
       "ma20": 1.92,
-      "float": "53.46M",
+      "float": "129.19M",
       "entry": 2.085,
       "stop": 1.918,
       "target20": 2.502,
       "target30": 2.711,
       "sector": "Medical - Healthcare Information Services",
-      "scanned_at": "11:47 PM"
+      "scanned_at": "11:59 PM"
     },
     {
       "symbol": "PLX",
@@ -58,13 +58,13 @@
       "status": "زخم نشط",
       "rsi": 66.7,
       "ma20": 3.16,
-      "float": "81.17M",
+      "float": "76.69M",
       "entry": 3.269,
       "stop": 3.007,
       "target20": 3.923,
       "target30": 4.25,
       "sector": "Biotechnology",
-      "scanned_at": "11:47 PM"
+      "scanned_at": "11:59 PM"
     },
     {
       "symbol": "CLNE",
@@ -80,7 +80,7 @@
       "target20": 1.501,
       "target30": 1.626,
       "sector": "Oil & Gas Refining & Marketing",
-      "scanned_at": "11:47 PM"
+      "scanned_at": "11:59 PM"
     },
     {
       "symbol": "BTQ",
@@ -96,7 +96,7 @@
       "target20": 2.218,
       "target30": 2.402,
       "sector": "Software - Infrastructure",
-      "scanned_at": "11:47 PM"
+      "scanned_at": "11:59 PM"
     },
     {
       "symbol": "VOXR",
@@ -106,20 +106,20 @@
       "status": "زخم نشط",
       "rsi": 65.2,
       "ma20": 4.232,
-      "float": "64.05M",
+      "float": "60.58M",
       "entry": 4.132,
       "stop": 3.801,
       "target20": 4.958,
       "target30": 5.372,
       "sector": "Other Precious Metals",
-      "scanned_at": "11:47 PM"
+      "scanned_at": "11:59 PM"
     }
   ],
   "news": [
     {
       "symbol": "VOXR",
-      "float": "64.05M",
-      "title": "Vox Royalty Corp. (VOXR) تتصدر أرباح الربع الثالث وتقديرات الإيرادات",
+      "float": "60.58M",
+      "title": "شركة Vox Royalty Corp. (VOXR) تتصدر أرباح الربع الثالث وتقديرات الإيرادات",
       "title_en": "Vox Royalty Corp. (VOXR) Tops Q3 Earnings and Revenue Estimates",
       "sentiment": "positive",
       "publisher": "Zacks",
@@ -128,7 +128,7 @@
     },
     {
       "symbol": "VOXR",
-      "float": "64.05M",
+      "float": "60.58M",
       "title": "Vox Royalty Australia تحصل على 2% من ملكية NSR على منجم الذهب White Dam",
       "title_en": "Vox Royalty Australia to acquire 2% NSR royalty on White Dam gold mine",
       "sentiment": "positive",
@@ -178,7 +178,7 @@
     },
     {
       "symbol": "PLX",
-      "float": "81.17M",
+      "float": "76.69M",
       "title": "اختيارنا لأفضل أسهم بيني في نوفمبر 2026",
       "title_en": "Our Pick Of The Best Penny Stocks In November 2026",
       "sentiment": "neutral",
@@ -188,7 +188,7 @@
     },
     {
       "symbol": "PLX",
-      "float": "81.17M",
+      "float": "76.69M",
       "title": "Protalix BioTherapeutics، Inc. ملخص مكالمة أرباح الربع الثالث لعام 2026",
       "title_en": "Protalix BioTherapeutics, Inc. Q3 2026 Earnings Call Summary",
       "sentiment": "neutral",
@@ -198,7 +198,7 @@
     },
     {
       "symbol": "SY",
-      "float": "53.46M",
+      "float": "129.19M",
       "title": "ما قالته شركة So-Young International (SY) في مكالمة أرباح الربع الثالث",
       "title_en": "What So-Young International (SY) Said on Its Q3 Earnings Call",
       "sentiment": "neutral",
@@ -208,7 +208,7 @@
     },
     {
       "symbol": "SY",
-      "float": "53.46M",
+      "float": "129.19M",
       "title": "So-Young International Inc (SY) (الربع الثالث من عام 2026) أبرز نقاط الاتصال بالأرباح: إيرادات قياسية و102% ...",
       "title_en": "So-Young International Inc (SY) (Q3 2026) Earnings Call Highlights: Record Revenue and 102% ...",
       "sentiment": "positive",
@@ -218,7 +218,7 @@
     },
     {
       "symbol": "UROY",
-      "float": "211.42M",
+      "float": "125.28M",
       "title": "ارتفعت أسهم شركة Uranium Royalty Corporation (UROY) بنسبة 45٪: هل يمكن لمحفظة حقوق الملكية الموسعة الخاصة بها أن تفتح المزيد من الارتفاع؟",
       "title_en": "Uranium Royalty Corporation (UROY) Surged 45%: Could Its Expanded Royalty Portfolio Unlock Further Upside?",
       "sentiment": "positive",
@@ -228,7 +228,7 @@
     },
     {
       "symbol": "UROY",
-      "float": "211.42M",
+      "float": "125.28M",
       "title": "هل تبدو ملكية اليورانيوم (UROY) ذات قيمة كاملة بعد شريحة 45٪؟",
       "title_en": "Does Uranium Royalty (UROY) Look Fully Valued After A 45% Slide?",
       "sentiment": "neutral",
@@ -238,7 +238,7 @@
     },
     {
       "symbol": "IMSR",
-      "float": "62.86M",
+      "float": "66.27M",
       "title": "توفير طاقة نووية ميسورة التكلفة على نطاق واسع تناسب الذكاء الاصطناعي والعصر الصناعي",
       "title_en": "Delivering affordable nuclear at scale for the AI and industrial age",
       "sentiment": "neutral",
@@ -248,7 +248,7 @@
     },
     {
       "symbol": "IMSR",
-      "float": "62.86M",
+      "float": "66.27M",
       "title": "هذه المخزونات النووية هي الأفضل في فئتها لشهر ديسمبر 2026",
       "title_en": "These Nuclear Stocks Are Top Of The Class For December 2026",
       "sentiment": "positive",
@@ -298,245 +298,315 @@
       "date": "2026-12-14",
       "time": "بعد إغلاق السوق",
       "eps": "$1.56",
-      "revenue": "$292,576,690,000"
+      "lastYearEps": "$1.95",
+      "revenue": "$292,576,690,000",
+      "sentiment": "negative"
     },
     {
       "symbol": "ABVX",
       "date": "2026-12-14",
       "time": "بعد إغلاق السوق",
       "eps": "($1.27)",
-      "revenue": "$6,275,293,200"
+      "lastYearEps": "($2.45)",
+      "revenue": "$6,275,293,200",
+      "sentiment": "positive"
     },
     {
       "symbol": "KMTS",
       "date": "2026-12-14",
       "time": "بعد إغلاق السوق",
       "eps": "($0.61)",
-      "revenue": "$1,583,748,100"
+      "lastYearEps": "($0.62)",
+      "revenue": "$1,583,748,100",
+      "sentiment": "positive"
     },
     {
       "symbol": "HTT",
       "date": "2026-12-14",
       "time": "غير محدد",
       "eps": "—",
-      "revenue": "$215,844,064"
+      "lastYearEps": "$0.35",
+      "revenue": "$215,844,064",
+      "sentiment": "neutral"
     },
     {
       "symbol": "PLAY",
       "date": "2026-12-14",
       "time": "بعد إغلاق السوق",
       "eps": "($1.50)",
-      "revenue": "$203,410,960"
+      "lastYearEps": "($1.14)",
+      "revenue": "$203,410,960",
+      "sentiment": "negative"
     },
     {
       "symbol": "AIV",
       "date": "2026-12-14",
       "time": "غير محدد",
       "eps": "—",
-      "revenue": "$179,421,616"
+      "lastYearEps": "N/A",
+      "revenue": "$179,421,616",
+      "sentiment": "neutral"
     },
     {
       "symbol": "ELVA",
       "date": "2026-12-14",
       "time": "بعد إغلاق السوق",
       "eps": "$0",
-      "revenue": "$164,480,896"
+      "lastYearEps": "$0.06",
+      "revenue": "$164,480,896",
+      "sentiment": "negative"
     },
     {
       "symbol": "GDEV",
       "date": "2026-12-14",
       "time": "غير محدد",
       "eps": "$1.33",
-      "revenue": "$133,406,096"
+      "lastYearEps": "$1.32",
+      "revenue": "$133,406,096",
+      "sentiment": "positive"
     },
     {
       "symbol": "LOT",
       "date": "2026-12-14",
       "time": "غير محدد",
       "eps": "—",
-      "revenue": "$121,997,072"
+      "lastYearEps": "($0.10)",
+      "revenue": "$121,997,072",
+      "sentiment": "neutral"
     },
     {
       "symbol": "CBAT",
       "date": "2026-12-14",
       "time": "غير محدد",
       "eps": "—",
-      "revenue": "$85,490,048"
+      "lastYearEps": "$0.03",
+      "revenue": "$85,490,048",
+      "sentiment": "neutral"
     },
     {
       "symbol": "BHP",
       "date": "2026-12-15",
       "time": "غير محدد",
       "eps": "—",
-      "revenue": "$190,301,733,000"
+      "lastYearEps": "N/A",
+      "revenue": "$190,301,733,000",
+      "sentiment": "neutral"
     },
     {
       "symbol": "HEI",
       "date": "2026-12-15",
       "time": "بعد إغلاق السوق",
       "eps": "$1.62",
-      "revenue": "$49,460,146,000"
+      "lastYearEps": "$1.33",
+      "revenue": "$49,460,146,000",
+      "sentiment": "positive"
     },
     {
       "symbol": "NDSN",
       "date": "2026-12-15",
       "time": "بعد إغلاق السوق",
       "eps": "$3.46",
-      "revenue": "$17,672,851,500"
+      "lastYearEps": "$3.03",
+      "revenue": "$17,672,851,500",
+      "sentiment": "positive"
     },
     {
       "symbol": "WOR",
       "date": "2026-12-15",
       "time": "بعد إغلاق السوق",
       "eps": "$0.70",
-      "revenue": "$2,772,336,380"
+      "lastYearEps": "$0.65",
+      "revenue": "$2,772,336,380",
+      "sentiment": "positive"
     },
     {
       "symbol": "DRVN",
       "date": "2026-12-15",
       "time": "غير محدد",
       "eps": "$0.26",
-      "revenue": "$1,766,933,890"
+      "lastYearEps": "$0.32",
+      "revenue": "$1,766,933,890",
+      "sentiment": "negative"
     },
     {
       "symbol": "GENC",
       "date": "2026-12-15",
       "time": "غير محدد",
       "eps": "—",
-      "revenue": "$257,389,248"
+      "lastYearEps": "$0.13",
+      "revenue": "$257,389,248",
+      "sentiment": "neutral"
     },
     {
       "symbol": "EH",
       "date": "2026-12-15",
       "time": "قبل افتتاح السوق",
       "eps": "—",
-      "revenue": "$207,816,288"
+      "lastYearEps": "($0.16)",
+      "revenue": "$207,816,288",
+      "sentiment": "neutral"
     },
     {
       "symbol": "ESOA",
       "date": "2026-12-15",
       "time": "غير محدد",
       "eps": "$0.21",
-      "revenue": "$152,632,096"
+      "lastYearEps": "$0.25",
+      "revenue": "$152,632,096",
+      "sentiment": "negative"
     },
     {
       "symbol": "VNCE",
       "date": "2026-12-15",
       "time": "قبل افتتاح السوق",
       "eps": "$0.36",
-      "revenue": "$106,794,176"
+      "lastYearEps": "$0.21",
+      "revenue": "$106,794,176",
+      "sentiment": "positive"
     },
     {
       "symbol": "JBL",
       "date": "2026-12-16",
       "time": "قبل افتتاح السوق",
       "eps": "$3.54",
-      "revenue": "$23,793,281,000"
+      "lastYearEps": "$2.30",
+      "revenue": "$23,793,281,000",
+      "sentiment": "positive"
     },
     {
       "symbol": "LEN",
       "date": "2026-12-16",
       "time": "بعد إغلاق السوق",
       "eps": "$1.44",
-      "revenue": "$18,042,353,700"
+      "lastYearEps": "$2.03",
+      "revenue": "$18,042,353,700",
+      "sentiment": "negative"
     },
     {
       "symbol": "TTC",
       "date": "2026-12-16",
       "time": "قبل افتتاح السوق",
       "eps": "$0.97",
-      "revenue": "$9,628,212,200"
+      "lastYearEps": "$0.91",
+      "revenue": "$9,628,212,200",
+      "sentiment": "positive"
     },
     {
       "symbol": "ABM",
       "date": "2026-12-16",
       "time": "قبل افتتاح السوق",
       "eps": "$1.24",
-      "revenue": "$3,169,291,010"
+      "lastYearEps": "$0.88",
+      "revenue": "$3,169,291,010",
+      "sentiment": "positive"
     },
     {
       "symbol": "EPAC",
       "date": "2026-12-16",
       "time": "غير محدد",
       "eps": "$0.34",
-      "revenue": "$1,819,812,610"
+      "lastYearEps": "$0.36",
+      "revenue": "$1,819,812,610",
+      "sentiment": "negative"
     },
     {
       "symbol": "MLKN",
       "date": "2026-12-16",
       "time": "بعد إغلاق السوق",
       "eps": "$0.45",
-      "revenue": "$1,247,340,290"
+      "lastYearEps": "$0.43",
+      "revenue": "$1,247,340,290",
+      "sentiment": "positive"
     },
     {
       "symbol": "NWCL",
       "date": "2026-12-16",
       "time": "غير محدد",
       "eps": "—",
-      "revenue": "$610,930,820"
+      "lastYearEps": "N/A",
+      "revenue": "$610,930,820",
+      "sentiment": "neutral"
     },
     {
       "symbol": "YB",
       "date": "2026-12-16",
       "time": "غير محدد",
       "eps": "—",
-      "revenue": "$558,031,230"
+      "lastYearEps": "$1.08",
+      "revenue": "$558,031,230",
+      "sentiment": "neutral"
     },
     {
       "symbol": "UCFI",
       "date": "2026-12-16",
       "time": "غير محدد",
       "eps": "—",
-      "revenue": "$287,814,752"
+      "lastYearEps": "$0.07",
+      "revenue": "$287,814,752",
+      "sentiment": "neutral"
     },
     {
       "symbol": "MU",
       "date": "2026-12-17",
       "time": "بعد إغلاق السوق",
       "eps": "$38.01",
-      "revenue": "$803,991,260,000"
+      "lastYearEps": "$4.61",
+      "revenue": "$803,991,260,000",
+      "sentiment": "positive"
     },
     {
       "symbol": "ACN",
       "date": "2026-12-17",
       "time": "قبل افتتاح السوق",
       "eps": "$3.90",
-      "revenue": "$161,047,544,000"
+      "lastYearEps": "$3.94",
+      "revenue": "$161,047,544,000",
+      "sentiment": "negative"
     },
     {
       "symbol": "CTAS",
       "date": "2026-12-17",
       "time": "قبل افتتاح السوق",
       "eps": "$1.36",
-      "revenue": "$87,475,642,000"
+      "lastYearEps": "$1.21",
+      "revenue": "$87,475,642,000",
+      "sentiment": "positive"
     },
     {
       "symbol": "NKE",
       "date": "2026-12-17",
       "time": "بعد إغلاق السوق",
       "eps": "$0.36",
-      "revenue": "$50,634,179,000"
+      "lastYearEps": "$0.53",
+      "revenue": "$50,634,179,000",
+      "sentiment": "negative"
     },
     {
       "symbol": "GIS",
       "date": "2026-12-17",
       "time": "قبل افتتاح السوق",
       "eps": "$0.96",
-      "revenue": "$17,061,866,500"
+      "lastYearEps": "$1.10",
+      "revenue": "$17,061,866,500",
+      "sentiment": "negative"
     },
     {
       "symbol": "KEP",
       "date": "2026-12-17",
       "time": "غير محدد",
       "eps": "$1.17",
-      "revenue": "$12,800,763,900"
+      "lastYearEps": "$2.11",
+      "revenue": "$12,800,763,900",
+      "sentiment": "negative"
     },
     {
       "symbol": "FDS",
       "date": "2026-12-17",
       "time": "قبل افتتاح السوق",
       "eps": "$5.03",
-      "revenue": "$11,130,465,300"
+      "lastYearEps": "$4.51",
+      "revenue": "$11,130,465,300",
+      "sentiment": "positive"
     }
   ]
 }
