@@ -14,22 +14,42 @@ def calc_rsi(series, period=14):
     rs = gain / loss.replace(0, 1e-9)
     return round(float(100 - (100 / (1 + rs.iloc[-1]))), 1)
 
-def fetch_candidates():
-    # فلتر مبدئي: ناسداك/أميكس، سعر أقل من 5$، قيمة سوقية أقل من 300M
-    url = (
-        f"https://financialmodelingprep.com/api/v3/stock-screener?"
-        f"marketCapLowerThan=300000000&priceLowerThan=5&volumeMoreThan=100000"
-        f"&exchange=NASDAQ,AMEX&limit=40&apikey={FMP_KEY}"
-    )
-    res = requests.get(url, timeout=20).json()
-    stocks = []
+def get_fmp_list():
+    urls = [
+        f"https://financialmodelingprep.com/stable/company-screener?marketCapLowerThan=300000000&priceLowerThan=5&volumeMoreThan=100000&exchange=NASDAQ,AMEX&limit=40&apikey={FMP_KEY}",
+        f"https://financialmodelingprep.com/api/v3/stock-screener?marketCapLowerThan=300000000&priceLowerThan=5&volumeMoreThan=100000&exchange=NASDAQ,AMEX&limit=40&apikey={FMP_KEY}"
+    ]
+    for url in urls:
+        try:
+            r = requests.get(url, timeout=20)
+            data = r.json()
+            if isinstance(data, list) and len(data) > 0:
+                print(f"Success fetching {len(data)} stocks from FMP.")
+                return data
+            else:
+                print(f"FMP response from {url.split('?')[0]}: {data}")
+        except Exception as e:
+            print(f"Request error: {e}")
+    return []
 
+def fetch_candidates():
+    res = get_fmp_list()
+    if not res:
+        return []
+
+    stocks = []
     for item in res:
+        if not isinstance(item, dict):
+            continue
+
         desc = f"{item.get('sector','')} {item.get('industry','')} {item.get('companyName','')}".lower()
         if any(k in desc for k in EXCLUDED_KEYWORDS):
             continue
 
-        symbol = item["symbol"]
+        symbol = item.get("symbol")
+        if not symbol:
+            continue
+
         try:
             df = yf.download(symbol, period="3mo", interval="1d", progress=False)
             if df.empty or len(df) < 20:
@@ -40,7 +60,6 @@ def fetch_candidates():
             rsi = calc_rsi(close)
             ma20 = round(float(close.rolling(20).mean().iloc[-1]), 3)
 
-            # تصنيف سريع حسب استراتيجيتك (ارتكاز vs زخم)
             if 20 <= rsi <= 35 and price < ma20:
                 track = "pivot"
                 status = "مراقبة ارتكاز"
@@ -81,3 +100,4 @@ if __name__ == "__main__":
     }
     with open("data.json", "w", encoding="utf-8") as f:
         json.dump(output, f, ensure_ascii=False, indent=2)
+    print(f"Saved {len(output['stocks'])} stocks to data.json")
