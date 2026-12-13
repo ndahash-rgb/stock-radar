@@ -220,4 +220,45 @@ def fetch_candidates():
 
             stocks.append({
                 "symbol": symbol,
-                "
+                "name": item.get("companyName", ""),
+                "price": price,
+                "track": track,
+                "status": status,
+                "rsi": rsi,
+                "ma20": ma20,
+                "entry": entry,
+                "stop": stop,
+                "target20": t20,
+                "target30": t30,
+                "sector": item.get("industry", "غير محدد"),
+                "scanned_at": scan_time
+            })
+
+            all_news.extend(fetch_stock_news(symbol))
+        except Exception:
+            continue
+
+    return stocks[:15], all_news[:25]
+
+if __name__ == "__main__":
+    t_ksa = now_ksa()
+    today_str = t_ksa.strftime("%Y-%m-%d")
+    updated_str = t_ksa.strftime("%Y-%m-%d | %I:%M %p بتوقيت السعودية")
+
+    stocks, news = fetch_candidates()
+    old_history = load_existing_history()
+    history = update_history(old_history, stocks, today_str)
+    ipos = fetch_nasdaq_ipos()
+    earnings = fetch_earnings_calendar()
+
+    output = {
+        "updated_at": updated_str,
+        "stocks": stocks,
+        "news": news,
+        "history": history,
+        "ipos": ipos,
+        "earnings": earnings
+    }
+    with open("data.json", "w", encoding="utf-8") as f:
+        json.dump(output, f, ensure_ascii=False, indent=2)
+    print(f"Saved: {len(stocks)} stocks, {len(news)} news, {len(history)} history, {len(ipos)} IPOs, {len(earnings)} earnings.")
