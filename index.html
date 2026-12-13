@@ -36,4 +36,17 @@
     /* Main Tabs */
     .main-tabs { display: flex; gap: 6px; margin-bottom: 14px; background: var(--card); padding: 6px; border-radius: 14px; border: 1px solid var(--card-border); overflow-x: auto; scrollbar-width: none; }
     .main-tabs::-webkit-scrollbar { display: none; }
-    .main-tab { background: transparent
+    .main-tab { background: transparent; border: none; color: var(--muted); padding: 8px 12px; border-radius: 10px; font-size: 0.85rem; font-weight: 700; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
+    .main-tab.active { background: var(--blue); color: #fff; }
+
+    /* Sub Filters */
+    .filters { display: flex; gap: 8px; margin-bottom: 14px; overflow-x: auto; padding-bottom: 4px; }
+    .filter-btn { background: var(--card); border: 1px solid var(--card-border); color: var(--muted); padding: 7px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .filter-btn.active { background: var(--text); color: var(--bg); border-color: var(--text); }
+
+    /* Cards */
+    .card { background: var(--card); border: 1px solid var(--card-border); border-radius: 16px; padding: 14px; margin-bottom: 14px; }
+    .card.pivot { border-right: 4px solid var(--green); }
+    .card.momentum { border-right: 4px solid var(--orange); }
+
+    .card-top { display: flex; justify-content: space-between; align-items: flex
