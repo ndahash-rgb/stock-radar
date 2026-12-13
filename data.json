@@ -1,6 +1,6 @@
 {
   "date": "2026-12-13",
-  "updated_at": "2026-12-13 | 11:35 PM بتوقيت السعودية",
+  "updated_at": "2026-12-13 | 11:47 PM بتوقيت السعودية",
   "stocks": [
     {
       "symbol": "IMSR",
@@ -10,12 +10,13 @@
       "status": "زخم نشط",
       "rsi": 56.9,
       "ma20": 2.469,
+      "float": "62.86M",
       "entry": 2.396,
       "stop": 2.204,
       "target20": 2.875,
       "target30": 3.115,
       "sector": "Regulated Electric",
-      "scanned_at": "11:35 PM"
+      "scanned_at": "11:47 PM"
     },
     {
       "symbol": "UROY",
@@ -25,12 +26,13 @@
       "status": "مراقبة ارتكاز",
       "rsi": 33.6,
       "ma20": 2.425,
+      "float": "211.42M",
       "entry": 1.853,
       "stop": 1.705,
       "target20": 2.224,
       "target30": 2.409,
       "sector": "Uranium",
-      "scanned_at": "11:35 PM"
+      "scanned_at": "11:47 PM"
     },
     {
       "symbol": "SY",
@@ -40,12 +42,13 @@
       "status": "زخم نشط",
       "rsi": 76.6,
       "ma20": 1.92,
+      "float": "53.46M",
       "entry": 2.085,
       "stop": 1.918,
       "target20": 2.502,
       "target30": 2.711,
       "sector": "Medical - Healthcare Information Services",
-      "scanned_at": "11:35 PM"
+      "scanned_at": "11:47 PM"
     },
     {
       "symbol": "PLX",
@@ -55,12 +58,13 @@
       "status": "زخم نشط",
       "rsi": 66.7,
       "ma20": 3.16,
+      "float": "81.17M",
       "entry": 3.269,
       "stop": 3.007,
       "target20": 3.923,
       "target30": 4.25,
       "sector": "Biotechnology",
-      "scanned_at": "11:35 PM"
+      "scanned_at": "11:47 PM"
     },
     {
       "symbol": "CLNE",
@@ -70,12 +74,13 @@
       "status": "مراقبة ارتكاز",
       "rsi": 30.0,
       "ma20": 1.509,
+      "float": "174.30M",
       "entry": 1.251,
       "stop": 1.151,
       "target20": 1.501,
       "target30": 1.626,
       "sector": "Oil & Gas Refining & Marketing",
-      "scanned_at": "11:35 PM"
+      "scanned_at": "11:47 PM"
     },
     {
       "symbol": "BTQ",
@@ -85,12 +90,13 @@
       "status": "زخم نشط",
       "rsi": 63.5,
       "ma20": 1.747,
+      "float": "100.37M",
       "entry": 1.848,
       "stop": 1.7,
       "target20": 2.218,
       "target30": 2.402,
       "sector": "Software - Infrastructure",
-      "scanned_at": "11:35 PM"
+      "scanned_at": "11:47 PM"
     },
     {
       "symbol": "VOXR",
@@ -100,17 +106,19 @@
       "status": "زخم نشط",
       "rsi": 65.2,
       "ma20": 4.232,
+      "float": "64.05M",
       "entry": 4.132,
       "stop": 3.801,
       "target20": 4.958,
       "target30": 5.372,
       "sector": "Other Precious Metals",
-      "scanned_at": "11:35 PM"
+      "scanned_at": "11:47 PM"
     }
   ],
   "news": [
     {
       "symbol": "VOXR",
+      "float": "64.05M",
       "title": "Vox Royalty Corp. (VOXR) تتصدر أرباح الربع الثالث وتقديرات الإيرادات",
       "title_en": "Vox Royalty Corp. (VOXR) Tops Q3 Earnings and Revenue Estimates",
       "sentiment": "positive",
@@ -120,6 +128,7 @@
     },
     {
       "symbol": "VOXR",
+      "float": "64.05M",
       "title": "Vox Royalty Australia تحصل على 2% من ملكية NSR على منجم الذهب White Dam",
       "title_en": "Vox Royalty Australia to acquire 2% NSR royalty on White Dam gold mine",
       "sentiment": "positive",
@@ -129,6 +138,7 @@
     },
     {
       "symbol": "BTQ",
+      "float": "100.37M",
       "title": "تتصدر BTQ Technologies 3 أسهم كمية تستحق المراقبة",
       "title_en": "BTQ Technologies Heads 3 Quantum Stocks To Watch",
       "sentiment": "neutral",
@@ -138,6 +148,7 @@
     },
     {
       "symbol": "BTQ",
+      "float": "100.37M",
       "title": "أكملت BTQ Technologies تدقيق الأمان الخارجي لـ Bitcoin Quantum وتستهدف إطلاق الشبكة الرئيسية في الربع الأول من عام 2027",
       "title_en": "BTQ Technologies Completes External Security Audit of Bitcoin Quantum and Targets Q1 2027 Mainnet Launch",
       "sentiment": "positive",
@@ -147,6 +158,7 @@
     },
     {
       "symbol": "CLNE",
+      "float": "174.30M",
       "title": "تضيف Penske شاحنات الغاز الطبيعي Cummins X15N لأسطولها المستأجر",
       "title_en": "Penske adds Cummins X15N natural gas trucks to lease fleet",
       "sentiment": "positive",
@@ -156,6 +168,7 @@
     },
     {
       "symbol": "CLNE",
+      "float": "174.30M",
       "title": "وقود الطاقة النظيفة لتوفير الغاز الطبيعي المتجدد وإمكانية الوصول إلى الوقود على المستوى الوطني لعملاء تأجير شاحنات Penske",
       "title_en": "Clean Energy Fuels to Provide Renewable Natural Gas and Nationwide Fuelling Access for Penske Truck Leasing Customers",
       "sentiment": "neutral",
@@ -165,6 +178,7 @@
     },
     {
       "symbol": "PLX",
+      "float": "81.17M",
       "title": "اختيارنا لأفضل أسهم بيني في نوفمبر 2026",
       "title_en": "Our Pick Of The Best Penny Stocks In November 2026",
       "sentiment": "neutral",
@@ -174,6 +188,7 @@
     },
     {
       "symbol": "PLX",
+      "float": "81.17M",
       "title": "Protalix BioTherapeutics، Inc. ملخص مكالمة أرباح الربع الثالث لعام 2026",
       "title_en": "Protalix BioTherapeutics, Inc. Q3 2026 Earnings Call Summary",
       "sentiment": "neutral",
@@ -183,6 +198,7 @@
     },
     {
       "symbol": "SY",
+      "float": "53.46M",
       "title": "ما قالته شركة So-Young International (SY) في مكالمة أرباح الربع الثالث",
       "title_en": "What So-Young International (SY) Said on Its Q3 Earnings Call",
       "sentiment": "neutral",
@@ -192,6 +208,7 @@
     },
     {
       "symbol": "SY",
+      "float": "53.46M",
       "title": "So-Young International Inc (SY) (الربع الثالث من عام 2026) أبرز نقاط الاتصال بالأرباح: إيرادات قياسية و102% ...",
       "title_en": "So-Young International Inc (SY) (Q3 2026) Earnings Call Highlights: Record Revenue and 102% ...",
       "sentiment": "positive",
@@ -201,6 +218,7 @@
     },
     {
       "symbol": "UROY",
+      "float": "211.42M",
       "title": "ارتفعت أسهم شركة Uranium Royalty Corporation (UROY) بنسبة 45٪: هل يمكن لمحفظة حقوق الملكية الموسعة الخاصة بها أن تفتح المزيد من الارتفاع؟",
       "title_en": "Uranium Royalty Corporation (UROY) Surged 45%: Could Its Expanded Royalty Portfolio Unlock Further Upside?",
       "sentiment": "positive",
@@ -210,6 +228,7 @@
     },
     {
       "symbol": "UROY",
+      "float": "211.42M",
       "title": "هل تبدو ملكية اليورانيوم (UROY) ذات قيمة كاملة بعد شريحة 45٪؟",
       "title_en": "Does Uranium Royalty (UROY) Look Fully Valued After A 45% Slide?",
       "sentiment": "neutral",
@@ -219,6 +238,7 @@
     },
     {
       "symbol": "IMSR",
+      "float": "62.86M",
       "title": "توفير طاقة نووية ميسورة التكلفة على نطاق واسع تناسب الذكاء الاصطناعي والعصر الصناعي",
       "title_en": "Delivering affordable nuclear at scale for the AI and industrial age",
       "sentiment": "neutral",
@@ -228,6 +248,7 @@
     },
     {
       "symbol": "IMSR",
+      "float": "62.86M",
       "title": "هذه المخزونات النووية هي الأفضل في فئتها لشهر ديسمبر 2026",
       "title_en": "These Nuclear Stocks Are Top Of The Class For December 2026",
       "sentiment": "positive",
@@ -243,28 +264,32 @@
       "company": "Football Manager SPAC Inc. Class A ordinary shares",
       "date": "2026-12-14",
       "priceRange": "سعر الإدراج: None",
-      "exchange": "إدراج جديد"
+      "exchange": "إدراج جديد",
+      "float": "—"
     },
     {
       "symbol": "AASE",
       "company": "Agassi Sports Entertainment Corp. Common Stock",
       "date": "2026-12-14",
       "priceRange": "سعر الإدراج: None",
-      "exchange": "إدراج جديد"
+      "exchange": "إدراج جديد",
+      "float": "—"
     },
     {
       "symbol": "FBLLW",
       "company": "Football Manager SPAC Inc. Warrants",
       "date": "2026-12-14",
       "priceRange": "سعر الإدراج: None",
-      "exchange": "إدراج جديد"
+      "exchange": "إدراج جديد",
+      "float": "—"
     },
     {
       "symbol": "BSML",
       "company": "Invesco Exchange-Traded Self-Indexed Fund Trust - Invesco BulletShares 2021 Municipal Bond ETF",
       "date": "2026-12-14",
       "priceRange": "سعر الإدراج: None",
-      "exchange": "إدراج جديد"
+      "exchange": "إدراج جديد",
+      "float": "—"
     }
   ],
   "earnings": [
