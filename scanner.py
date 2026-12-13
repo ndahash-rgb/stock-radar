@@ -37,15 +37,36 @@ def get_fmp_list():
     return fetch_fmp_endpoints(urls)
 
 def fetch_nasdaq_ipos():
+    additions = []
+
+    # 1. أحدث الإضافات لمؤشر ناسداك 100 (Nasdaq-100 Additions)
+    n100_urls = [
+        f"https://financialmodelingprep.com/stable/historical-nasdaq-constituent?apikey={FMP_KEY}",
+        f"https://financialmodelingprep.com/api/v3/historical/nasdaq_constituent?apikey={FMP_KEY}"
+    ]
+    raw_n100 = fetch_fmp_endpoints(n100_urls)
+    for item in raw_n100[:15]:
+        if not isinstance(item, dict):
+            continue
+        sym = item.get("symbol")
+        if sym:
+            additions.append({
+                "symbol": sym,
+                "company": item.get("addedSecurity") or item.get("reason") or "إضافة لمؤشر ناسداك 100",
+                "date": item.get("date", ""),
+                "priceRange": "إضافة مؤشر Nasdaq-100",
+                "exchange": "Nasdaq-100"
+            })
+
+    # 2. الإدراجات الجديدة القادمة (أول يوم تداول في ناسداك)
     start = now_ksa().strftime("%Y-%m-%d")
     end = (now_ksa() + timedelta(days=30)).strftime("%Y-%m-%d")
-    urls = [
+    debut_urls = [
         f"https://financialmodelingprep.com/stable/ipos-calendar?from={start}&to={end}&apikey={FMP_KEY}",
         f"https://financialmodelingprep.com/api/v3/ipo_calendar?from={start}&to={end}&apikey={FMP_KEY}"
     ]
-    raw = fetch_fmp_endpoints(urls)
-    ipos = []
-    for item in raw:
+    raw_debuts = fetch_fmp_endpoints(debut_urls)
+    for item in raw_debuts:
         if not isinstance(item, dict):
             continue
         exchange = str(item.get("exchange", "")).upper()
@@ -54,15 +75,16 @@ def fetch_nasdaq_ipos():
         company = item.get("company", "") or item.get("companyName", "")
         if any(k in company.lower() for k in EXCLUDED_KEYWORDS):
             continue
-        ipos.append({
+        additions.append({
             "symbol": item.get("symbol", "N/A"),
-            "company": company or "غير محدد",
+            "company": company or "إدراج جديد في ناسداك",
             "date": item.get("date", ""),
-            "priceRange": item.get("priceRange", "غير محدد"),
-            "exchange": exchange or "NASDAQ"
+            "priceRange": f"سعر الإدراج: {item.get('priceRange', 'غير محدد')}",
+            "exchange": "إدراج جديد"
         })
-    ipos.sort(key=lambda x: x.get("date", "9999-99-99"))
-    return ipos[:25]
+
+    additions.sort(key=lambda x: x.get("date", ""), reverse=True)
+    return additions[:25]
 
 def fetch_earnings_calendar():
     start = now_ksa().strftime("%Y-%m-%d")
@@ -94,7 +116,7 @@ def fetch_earnings_calendar():
             "date": item.get("date", ""),
             "time": t_label,
             "eps": round(float(eps_est), 2) if eps_est is not None else "—",
-            "revenue": f"\${round(float(rev_est)/1e6, 1)}M" if rev_est else "—"
+            "revenue": f"${round(float(rev_est)/1e6, 1)}M" if rev_est else "—"
         })
     earnings.sort(key=lambda x: x.get("date", "9999-99-99"))
     return earnings[:30]
