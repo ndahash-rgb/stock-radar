@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13 19:01 UTC",
+  "updated_at": "2026-12-13 | 10:20 PM بتوقيت السعودية",
   "stocks": [
     {
       "symbol": "VOXR",
@@ -13,7 +13,8 @@
       "stop": 3.801,
       "target20": 4.958,
       "target30": 5.372,
-      "sector": "Other Precious Metals"
+      "sector": "Other Precious Metals",
+      "scanned_at": "10:20 PM"
     },
     {
       "symbol": "BTQ",
@@ -27,7 +28,8 @@
       "stop": 1.7,
       "target20": 2.218,
       "target30": 2.402,
-      "sector": "Software - Infrastructure"
+      "sector": "Software - Infrastructure",
+      "scanned_at": "10:20 PM"
     },
     {
       "symbol": "CLNE",
@@ -41,7 +43,8 @@
       "stop": 1.151,
       "target20": 1.501,
       "target30": 1.626,
-      "sector": "Oil & Gas Refining & Marketing"
+      "sector": "Oil & Gas Refining & Marketing",
+      "scanned_at": "10:20 PM"
     },
     {
       "symbol": "PLX",
@@ -55,7 +58,8 @@
       "stop": 3.007,
       "target20": 3.923,
       "target30": 4.25,
-      "sector": "Biotechnology"
+      "sector": "Biotechnology",
+      "scanned_at": "10:20 PM"
     },
     {
       "symbol": "SY",
@@ -69,7 +73,8 @@
       "stop": 1.918,
       "target20": 2.502,
       "target30": 2.711,
-      "sector": "Medical - Healthcare Information Services"
+      "sector": "Medical - Healthcare Information Services",
+      "scanned_at": "10:20 PM"
     },
     {
       "symbol": "UROY",
@@ -83,7 +88,8 @@
       "stop": 1.705,
       "target20": 2.224,
       "target30": 2.409,
-      "sector": "Uranium"
+      "sector": "Uranium",
+      "scanned_at": "10:20 PM"
     },
     {
       "symbol": "IMSR",
@@ -97,7 +103,429 @@
       "stop": 2.204,
       "target20": 2.875,
       "target30": 3.115,
-      "sector": "Regulated Electric"
+      "sector": "Regulated Electric",
+      "scanned_at": "10:20 PM"
+    }
+  ],
+  "news": [
+    {
+      "symbol": "VOXR",
+      "title": "Vox Royalty Corp. (VOXR) Tops Q3 Earnings and Revenue Estimates",
+      "publisher": "Zacks",
+      "link": "https://finance.yahoo.com/markets/stocks/articles/vox-royalty-corp-voxr-tops-221501460.html"
+    },
+    {
+      "symbol": "VOXR",
+      "title": "Vox Royalty Australia to acquire 2% NSR royalty on White Dam gold mine",
+      "publisher": "Mining Technology",
+      "link": "https://www.mining-technology.com/news/vox-royalty-nsr-royalty-white-dam-gold-mine/"
+    },
+    {
+      "symbol": "BTQ",
+      "title": "BTQ Technologies Heads 3 Quantum Stocks To Watch",
+      "publisher": "Simply Wall St.",
+      "link": "https://finance.yahoo.com/technology/ai/articles/btq-technologies-heads-3-quantum-181042799.html"
+    },
+    {
+      "symbol": "BTQ",
+      "title": "BTQ Technologies Completes External Security Audit of Bitcoin Quantum and Targets Q1 2027 Mainnet Launch",
+      "publisher": "InvestorsHub",
+      "link": "https://investorshub.advfn.com/market-news/article/41359/btq-technologies-completes-external-security-audit-of-bitcoin-quantum-and-targets-q1-2027-mainnet-launch"
+    },
+    {
+      "symbol": "CLNE",
+      "title": "Penske adds Cummins X15N natural gas trucks to lease fleet",
+      "publisher": "FreightWaves",
+      "link": "https://finance.yahoo.com/energy/articles/penske-adds-cummins-x15n-natural-211625292.html"
+    },
+    {
+      "symbol": "CLNE",
+      "title": "Clean Energy Fuels to Provide Renewable Natural Gas and Nationwide Fuelling Access for Penske Truck Leasing Customers",
+      "publisher": "InvestorsHub",
+      "link": "https://investorshub.advfn.com/market-news/article/41331/clean-energy-fuels-to-provide-renewable-natural-gas-and-nationwide-fuelling-access-for-penske-truck-leasing-customers"
+    },
+    {
+      "symbol": "PLX",
+      "title": "Our Pick Of The Best Penny Stocks In November 2026",
+      "publisher": "Simply Wall St.",
+      "link": "https://finance.yahoo.com/markets/stocks/articles/pick-best-penny-stocks-november-070756743.html"
+    },
+    {
+      "symbol": "PLX",
+      "title": "Protalix BioTherapeutics, Inc. Q3 2026 Earnings Call Summary",
+      "publisher": "Moby",
+      "link": "https://app.moby.co/home/research/tools/earningsCalendar/earnings-protalix-biotherapeutics-inc-q3-2026-earnings-call-summary?utm_source=yahoo_finance&utm_medium=rss"
+    },
+    {
+      "symbol": "SY",
+      "title": "What So-Young International (SY) Said on Its Q3 Earnings Call",
+      "publisher": "MarketBeat",
+      "link": "https://www.marketbeat.com/instant-alerts/transcript-what-so-young-international-sy-said-on-its-q3-earnings-call-2026-12-02/?utm_source=yahoofinance&utm_medium=yahoofinance"
+    },
+    {
+      "symbol": "SY",
+      "title": "So-Young International Inc (SY) (Q3 2026) Earnings Call Highlights: Record Revenue and 102% ...",
+      "publisher": "GuruFocus.com",
+      "link": "https://finance.yahoo.com/healthcare/articles/young-international-inc-sy-q3-142021554.html"
+    },
+    {
+      "symbol": "UROY",
+      "title": "Uranium Royalty Corporation (UROY) Surged 45%: Could Its Expanded Royalty Portfolio Unlock Further Upside?",
+      "publisher": "Insider Monkey",
+      "link": "https://finance.yahoo.com/markets/stocks/articles/uranium-royalty-corporation-uroy-surged-195922499.html"
+    },
+    {
+      "symbol": "UROY",
+      "title": "Does Uranium Royalty (UROY) Look Fully Valued After A 45% Slide?",
+      "publisher": "Simply Wall St.",
+      "link": "https://finance.yahoo.com/markets/stocks/articles/does-uranium-royalty-uroy-look-091246196.html"
+    },
+    {
+      "symbol": "IMSR",
+      "title": "Delivering affordable nuclear at scale for the AI and industrial age",
+      "publisher": "InvestorsHub",
+      "link": "https://investorshub.advfn.com/market-news/article/41498/delivering-affordable-nuclear-at-scale-for-the-ai-and-industrial-age"
+    },
+    {
+      "symbol": "IMSR",
+      "title": "These Nuclear Stocks Are Top Of The Class For December 2026",
+      "publisher": "Simply Wall St.",
+      "link": "https://finance.yahoo.com/energy/articles/nuclear-stocks-top-class-december-220854043.html"
+    }
+  ],
+  "history": [
+    {
+      "symbol": "IMSR",
+      "track": "momentum",
+      "date": "2026-12-13",
+      "scanned_at": "10:20 PM",
+      "signal_price": 2.47,
+      "entry": 2.396,
+      "stop": 2.204,
+      "target20": 2.875,
+      "current_price": 2.47,
+      "change_pct": 0.0,
+      "status": "نشط"
+    },
+    {
+      "symbol": "UROY",
+      "track": "pivot",
+      "date": "2026-12-13",
+      "scanned_at": "10:20 PM",
+      "signal_price": 1.91,
+      "entry": 1.853,
+      "stop": 1.705,
+      "target20": 2.224,
+      "current_price": 1.91,
+      "change_pct": 0.0,
+      "status": "حقق الهدف"
+    },
+    {
+      "symbol": "SY",
+      "track": "momentum",
+      "date": "2026-12-13",
+      "scanned_at": "10:20 PM",
+      "signal_price": 2.15,
+      "entry": 2.085,
+      "stop": 1.918,
+      "target20": 2.502,
+      "current_price": 2.15,
+      "change_pct": 0.0,
+      "status": "نشط"
+    },
+    {
+      "symbol": "PLX",
+      "track": "momentum",
+      "date": "2026-12-13",
+      "scanned_at": "10:20 PM",
+      "signal_price": 3.37,
+      "entry": 3.269,
+      "stop": 3.007,
+      "target20": 3.923,
+      "current_price": 3.37,
+      "change_pct": 0.0,
+      "status": "نشط"
+    },
+    {
+      "symbol": "CLNE",
+      "track": "pivot",
+      "date": "2026-12-13",
+      "scanned_at": "10:20 PM",
+      "signal_price": 1.29,
+      "entry": 1.251,
+      "stop": 1.151,
+      "target20": 1.501,
+      "current_price": 1.29,
+      "change_pct": 0.0,
+      "status": "نشط"
+    },
+    {
+      "symbol": "BTQ",
+      "track": "momentum",
+      "date": "2026-12-13",
+      "scanned_at": "10:20 PM",
+      "signal_price": 1.905,
+      "entry": 1.848,
+      "stop": 1.7,
+      "target20": 2.218,
+      "current_price": 1.905,
+      "change_pct": 0.0,
+      "status": "حقق الهدف"
+    },
+    {
+      "symbol": "VOXR",
+      "track": "momentum",
+      "date": "2026-12-13",
+      "scanned_at": "10:20 PM",
+      "signal_price": 4.26,
+      "entry": 4.132,
+      "stop": 3.801,
+      "target20": 4.958,
+      "current_price": 4.26,
+      "change_pct": 0.0,
+      "status": "نشط"
+    }
+  ],
+  "ipos": [
+    {
+      "symbol": "FBLLW",
+      "company": "Football Manager SPAC Inc. Warrants",
+      "date": "2026-12-14",
+      "priceRange": null,
+      "exchange": "NASDAQ"
+    },
+    {
+      "symbol": "BSML",
+      "company": "Invesco Exchange-Traded Self-Indexed Fund Trust - Invesco BulletShares 2021 Municipal Bond ETF",
+      "date": "2026-12-14",
+      "priceRange": null,
+      "exchange": "NASDAQ"
+    },
+    {
+      "symbol": "FBLL",
+      "company": "Football Manager SPAC Inc. Class A ordinary shares",
+      "date": "2026-12-14",
+      "priceRange": null,
+      "exchange": "NASDAQ"
+    },
+    {
+      "symbol": "AASE",
+      "company": "Agassi Sports Entertainment Corp. Common Stock",
+      "date": "2026-12-14",
+      "priceRange": null,
+      "exchange": "NASDAQ"
+    }
+  ],
+  "earnings": [
+    {
+      "symbol": "AACTF",
+      "date": "2026-12-14",
+      "time": "غير محدد",
+      "eps": "—",
+      "revenue": "—"
+    },
+    {
+      "symbol": "ALKHF",
+      "date": "2026-12-14",
+      "time": "غير محدد",
+      "eps": "—",
+      "revenue": "—"
+    },
+    {
+      "symbol": "APRAF",
+      "date": "2026-12-14",
+      "time": "غير محدد",
+      "eps": "—",
+      "revenue": "—"
+    },
+    {
+      "symbol": "ARKR",
+      "date": "2026-12-14",
+      "time": "غير محدد",
+      "eps": "—",
+      "revenue": "—"
+    },
+    {
+      "symbol": "AVGDF",
+      "date": "2026-12-14",
+      "time": "غير محدد",
+      "eps": "—",
+      "revenue": "—"
+    },
+    {
+      "symbol": "BCMRF",
+      "date": "2026-12-14",
+      "time": "غير محدد",
+      "eps": "—",
+      "revenue": "—"
+    },
+    {
+      "symbol": "BHSIF",
+      "date": "2026-12-14",
+      "time": "غير محدد",
+      "eps": "—",
+      "revenue": "—"
+    },
+    {
+      "symbol": "BKLIF",
+      "date": "2026-12-14",
+      "time": "غير محدد",
+      "eps": "—",
+      "revenue": "—"
+    },
+    {
+      "symbol": "BKUCF",
+      "date": "2026-12-14",
+      "time": "غير محدد",
+      "eps": "—",
+      "revenue": "—"
+    },
+    {
+      "symbol": "BRIOF",
+      "date": "2026-12-14",
+      "time": "غير محدد",
+      "eps": "—",
+      "revenue": "—"
+    },
+    {
+      "symbol": "BRUZF",
+      "date": "2026-12-14",
+      "time": "غير محدد",
+      "eps": "—",
+      "revenue": "—"
+    },
+    {
+      "symbol": "BXXRF",
+      "date": "2026-12-14",
+      "time": "غير محدد",
+      "eps": "—",
+      "revenue": "—"
+    },
+    {
+      "symbol": "CATPF",
+      "date": "2026-12-14",
+      "time": "غير محدد",
+      "eps": -0.03,
+      "revenue": "—"
+    },
+    {
+      "symbol": "CGLCF",
+      "date": "2026-12-14",
+      "time": "غير محدد",
+      "eps": -0.01,
+      "revenue": "—"
+    },
+    {
+      "symbol": "CHKKF",
+      "date": "2026-12-14",
+      "time": "غير محدد",
+      "eps": "—",
+      "revenue": "—"
+    },
+    {
+      "symbol": "CRTTF",
+      "date": "2026-12-14",
+      "time": "غير محدد",
+      "eps": "—",
+      "revenue": "—"
+    },
+    {
+      "symbol": "CSBR",
+      "date": "2026-12-14",
+      "time": "غير محدد",
+      "eps": 0.02,
+      "revenue": "\\$16.4M"
+    },
+    {
+      "symbol": "CTMCF",
+      "date": "2026-12-14",
+      "time": "غير محدد",
+      "eps": "—",
+      "revenue": "—"
+    },
+    {
+      "symbol": "DAUGF",
+      "date": "2026-12-14",
+      "time": "غير محدد",
+      "eps": "—",
+      "revenue": "—"
+    },
+    {
+      "symbol": "DDNFF",
+      "date": "2026-12-14",
+      "time": "غير محدد",
+      "eps": "—",
+      "revenue": "—"
+    },
+    {
+      "symbol": "DGNX",
+      "date": "2026-12-14",
+      "time": "غير محدد",
+      "eps": "—",
+      "revenue": "—"
+    },
+    {
+      "symbol": "DMIFF",
+      "date": "2026-12-14",
+      "time": "غير محدد",
+      "eps": "—",
+      "revenue": "—"
+    },
+    {
+      "symbol": "EAATF",
+      "date": "2026-12-14",
+      "time": "غير محدد",
+      "eps": "—",
+      "revenue": "—"
+    },
+    {
+      "symbol": "ECLMF",
+      "date": "2026-12-14",
+      "time": "غير محدد",
+      "eps": "—",
+      "revenue": "—"
+    },
+    {
+      "symbol": "EGLXF",
+      "date": "2026-12-14",
+      "time": "غير محدد",
+      "eps": -0.0,
+      "revenue": "\\$14.5M"
+    },
+    {
+      "symbol": "EKGGF",
+      "date": "2026-12-14",
+      "time": "غير محدد",
+      "eps": "—",
+      "revenue": "—"
+    },
+    {
+      "symbol": "ELIXF",
+      "date": "2026-12-14",
+      "time": "غير محدد",
+      "eps": "—",
+      "revenue": "—"
+    },
+    {
+      "symbol": "ELVA",
+      "date": "2026-12-14",
+      "time": "غير محدد",
+      "eps": 0.01,
+      "revenue": "\\$19.1M"
+    },
+    {
+      "symbol": "EMBYF",
+      "date": "2026-12-14",
+      "time": "غير محدد",
+      "eps": "—",
+      "revenue": "—"
+    },
+    {
+      "symbol": "ENEVF",
+      "date": "2026-12-14",
+      "time": "غير محدد",
+      "eps": "—",
+      "revenue": "—"
     }
   ]
 }
