@@ -1,6 +1,6 @@
 {
   "date": "2026-12-13",
-  "updated_at": "2026-12-13 | 11:17 PM بتوقيت السعودية",
+  "updated_at": "2026-12-13 | 11:35 PM بتوقيت السعودية",
   "stocks": [
     {
       "symbol": "IMSR",
@@ -15,7 +15,7 @@
       "target20": 2.875,
       "target30": 3.115,
       "sector": "Regulated Electric",
-      "scanned_at": "11:17 PM"
+      "scanned_at": "11:35 PM"
     },
     {
       "symbol": "UROY",
@@ -30,7 +30,7 @@
       "target20": 2.224,
       "target30": 2.409,
       "sector": "Uranium",
-      "scanned_at": "11:17 PM"
+      "scanned_at": "11:35 PM"
     },
     {
       "symbol": "SY",
@@ -45,7 +45,7 @@
       "target20": 2.502,
       "target30": 2.711,
       "sector": "Medical - Healthcare Information Services",
-      "scanned_at": "11:17 PM"
+      "scanned_at": "11:35 PM"
     },
     {
       "symbol": "PLX",
@@ -60,7 +60,7 @@
       "target20": 3.923,
       "target30": 4.25,
       "sector": "Biotechnology",
-      "scanned_at": "11:17 PM"
+      "scanned_at": "11:35 PM"
     },
     {
       "symbol": "CLNE",
@@ -75,7 +75,7 @@
       "target20": 1.501,
       "target30": 1.626,
       "sector": "Oil & Gas Refining & Marketing",
-      "scanned_at": "11:17 PM"
+      "scanned_at": "11:35 PM"
     },
     {
       "symbol": "BTQ",
@@ -90,7 +90,7 @@
       "target20": 2.218,
       "target30": 2.402,
       "sector": "Software - Infrastructure",
-      "scanned_at": "11:17 PM"
+      "scanned_at": "11:35 PM"
     },
     {
       "symbol": "VOXR",
@@ -105,7 +105,7 @@
       "target20": 4.958,
       "target30": 5.372,
       "sector": "Other Precious Metals",
-      "scanned_at": "11:17 PM"
+      "scanned_at": "11:35 PM"
     }
   ],
   "news": [
@@ -113,7 +113,7 @@
       "symbol": "VOXR",
       "title": "Vox Royalty Corp. (VOXR) تتصدر أرباح الربع الثالث وتقديرات الإيرادات",
       "title_en": "Vox Royalty Corp. (VOXR) Tops Q3 Earnings and Revenue Estimates",
-      "sentiment": "neutral",
+      "sentiment": "positive",
       "publisher": "Zacks",
       "published_at": "2026-11-12 | 01:15 AM",
       "link": "https://finance.yahoo.com/markets/stocks/articles/vox-royalty-corp-voxr-tops-221501460.html"
@@ -122,7 +122,7 @@
       "symbol": "VOXR",
       "title": "Vox Royalty Australia تحصل على 2% من ملكية NSR على منجم الذهب White Dam",
       "title_en": "Vox Royalty Australia to acquire 2% NSR royalty on White Dam gold mine",
-      "sentiment": "neutral",
+      "sentiment": "positive",
       "publisher": "Mining Technology",
       "published_at": "2026-09-03 | 04:48 PM",
       "link": "https://www.mining-technology.com/news/vox-royalty-nsr-royalty-white-dam-gold-mine/"
@@ -140,7 +140,7 @@
       "symbol": "BTQ",
       "title": "أكملت BTQ Technologies تدقيق الأمان الخارجي لـ Bitcoin Quantum وتستهدف إطلاق الشبكة الرئيسية في الربع الأول من عام 2027",
       "title_en": "BTQ Technologies Completes External Security Audit of Bitcoin Quantum and Targets Q1 2027 Mainnet Launch",
-      "sentiment": "neutral",
+      "sentiment": "positive",
       "publisher": "InvestorsHub",
       "published_at": "2026-12-07 | 05:46 PM",
       "link": "https://investorshub.advfn.com/market-news/article/41359/btq-technologies-completes-external-security-audit-of-bitcoin-quantum-and-targets-q1-2027-mainnet-launch"
@@ -149,7 +149,7 @@
       "symbol": "CLNE",
       "title": "تضيف Penske شاحنات الغاز الطبيعي Cummins X15N لأسطولها المستأجر",
       "title_en": "Penske adds Cummins X15N natural gas trucks to lease fleet",
-      "sentiment": "neutral",
+      "sentiment": "positive",
       "publisher": "FreightWaves",
       "published_at": "2026-12-08 | 12:16 AM",
       "link": "https://finance.yahoo.com/energy/articles/penske-adds-cummins-x15n-natural-211625292.html"
@@ -230,105 +230,13 @@
       "symbol": "IMSR",
       "title": "هذه المخزونات النووية هي الأفضل في فئتها لشهر ديسمبر 2026",
       "title_en": "These Nuclear Stocks Are Top Of The Class For December 2026",
-      "sentiment": "neutral",
+      "sentiment": "positive",
       "publisher": "Simply Wall St.",
       "published_at": "2026-12-06 | 01:08 AM",
       "link": "https://finance.yahoo.com/energy/articles/nuclear-stocks-top-class-december-220854043.html"
     }
   ],
-  "history": [
-    {
-      "symbol": "IMSR",
-      "track": "momentum",
-      "date": "2026-12-13",
-      "scanned_at": "10:20 PM",
-      "signal_price": 2.47,
-      "entry": 2.396,
-      "stop": 2.204,
-      "target20": 2.875,
-      "current_price": 2.47,
-      "change_pct": 0.0,
-      "status": "نشط"
-    },
-    {
-      "symbol": "UROY",
-      "track": "pivot",
-      "date": "2026-12-13",
-      "scanned_at": "10:20 PM",
-      "signal_price": 1.91,
-      "entry": 1.853,
-      "stop": 1.705,
-      "target20": 2.224,
-      "current_price": 1.91,
-      "change_pct": 0.0,
-      "status": "نشط"
-    },
-    {
-      "symbol": "SY",
-      "track": "momentum",
-      "date": "2026-12-13",
-      "scanned_at": "10:20 PM",
-      "signal_price": 2.15,
-      "entry": 2.085,
-      "stop": 1.918,
-      "target20": 2.502,
-      "current_price": 2.15,
-      "change_pct": 0.0,
-      "status": "نشط"
-    },
-    {
-      "symbol": "PLX",
-      "track": "momentum",
-      "date": "2026-12-13",
-      "scanned_at": "10:20 PM",
-      "signal_price": 3.37,
-      "entry": 3.269,
-      "stop": 3.007,
-      "target20": 3.923,
-      "current_price": 3.37,
-      "change_pct": 0.0,
-      "status": "نشط"
-    },
-    {
-      "symbol": "CLNE",
-      "track": "pivot",
-      "date": "2026-12-13",
-      "scanned_at": "10:20 PM",
-      "signal_price": 1.29,
-      "entry": 1.251,
-      "stop": 1.151,
-      "target20": 1.501,
-      "current_price": 1.29,
-      "change_pct": 0.0,
-      "status": "نشط"
-    },
-    {
-      "symbol": "BTQ",
-      "track": "momentum",
-      "date": "2026-12-13",
-      "scanned_at": "10:20 PM",
-      "signal_price": 1.905,
-      "entry": 1.848,
-      "stop": 1.7,
-      "target20": 2.218,
-      "current_price": 1.905,
-      "change_pct": 0.0,
-      "status": "نشط"
-    },
-    {
-      "symbol": "VOXR",
-      "track": "momentum",
-      "date": "2026-12-13",
-      "scanned_at": "10:20 PM",
-      "signal_price": 4.26,
-      "entry": 4.132,
-      "stop": 3.801,
-      "target20": 4.958,
-      "current_price": 4.26,
-      "change_pct": 0.0,
-      "status": "نشط"
-    }
-  ],
+  "history": [],
   "ipos": [
     {
       "symbol": "FBLL",
