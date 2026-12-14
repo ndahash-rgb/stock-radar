@@ -1,6 +1,6 @@
 {
   "date": "2026-12-15",
-  "updated_at": "2026-12-15 | 12:07 AM بتوقيت السعودية (أفتر-آورز (After-Hours))",
+  "updated_at": "2026-12-15 | 12:17 AM بتوقيت السعودية (أفتر-آورز (After-Hours))",
   "session": "أفتر-آورز (After-Hours)",
   "stocks": [
     {
@@ -28,7 +28,7 @@
       "target20": 2.184,
       "target30": 2.366,
       "sector": "Biotechnology: Pharmaceutical Preparations",
-      "scanned_at": "12:07 AM",
+      "scanned_at": "12:18 AM",
       "news": [
         {
           "title": "أعلى الرابحين في منتصف النهار",
@@ -39,8 +39,8 @@
           "link": "https://finance.yahoo.com/news/top-midday-gainers-185406386.html"
         }
       ],
-      "short_avail": "10K",
-      "short_avail_num": 10000,
+      "short_avail": "15K",
+      "short_avail_num": 15000,
       "borrow_fee": "83.3%",
       "borrow_fee_num": 83.3,
       "score": 100.0,
@@ -73,7 +73,7 @@
       "target20": 1.223,
       "target30": 1.325,
       "sector": "Industrial Machinery/Components",
-      "scanned_at": "12:07 AM",
+      "scanned_at": "12:18 AM",
       "news": [
         {
           "title": "\"إلونج باور\" توقع اتفاقية توزيع سنوية بقيمة 25.5 مليون دولار أمريكي من خلال شركة تابعة لها في هونج كونج",
@@ -118,12 +118,12 @@
       "session": "after",
       "rsi": 37.7,
       "ma20": 3.894,
-      "vwap": 3.7,
+      "vwap": 3.701,
       "macd_bullish": true,
       "red_flag": false,
       "float": "2.53M",
-      "volume": "43.96M",
-      "float_rotation": 17.35,
+      "volume": "44.25M",
+      "float_rotation": 17.47,
       "r1": 2.725,
       "breakdown_head": 5.019,
       "former_runner": true,
@@ -134,7 +134,7 @@
       "target20": 2.788,
       "target30": 3.02,
       "sector": "غير محدد",
-      "scanned_at": "12:07 AM",
+      "scanned_at": "12:18 AM",
       "news": [
         {
           "title": "إيرادات Youxin Technology تقفز بنسبة 444% حيث أدى الاستحواذ على Celnet إلى دفع النمو في النصف الأول",
@@ -145,14 +145,14 @@
           "link": "https://investorshub.advfn.com/market-news/article/35229/youxin-technology-revenue-jumps-444-as-celnet-acquisition-drives-first-half-growth"
         }
       ],
-      "short_avail": "600",
-      "short_avail_num": 600,
+      "short_avail": "800",
+      "short_avail_num": 800,
       "borrow_fee": "20.0%",
       "borrow_fee_num": 20.0,
       "score": 100.0,
       "confidence_pct": 88,
       "confidence_grade": "A+ (زخم قيادي)",
-      "forecast": "توقع استمرار الموجة نحو هدف $2.788 (+20%)، بشرط الثبات أعلى VWAP ($3.7) وعدم كسر وقف $2.137."
+      "forecast": "توقع استمرار الموجة نحو هدف $2.788 (+20%)، بشرط الثبات أعلى VWAP ($3.701) وعدم كسر وقف $2.137."
     },
     {
       "symbol": "WHLR",
@@ -179,7 +179,7 @@
       "target20": 0.396,
       "target30": 0.429,
       "sector": "Real Estate Investment Trusts",
-      "scanned_at": "12:07 AM",
+      "scanned_at": "12:18 AM",
       "news": [
         {
           "title": "أعلى الخاسرين في منتصف النهار",
@@ -224,12 +224,12 @@
       "session": "after",
       "rsi": 22.5,
       "ma20": 0.989,
-      "vwap": 0.377,
+      "vwap": 0.374,
       "macd_bullish": true,
       "red_flag": false,
       "float": "200K",
       "volume": "1.28M",
-      "float_rotation": 6.4,
+      "float_rotation": 6.42,
       "r1": 0.398,
       "breakdown_head": 0.415,
       "former_runner": true,
@@ -240,7 +240,7 @@
       "target20": 0.413,
       "target30": 0.447,
       "sector": " Medicinal Chemicals and Botanical Products ",
-      "scanned_at": "12:07 AM",
+      "scanned_at": "12:18 AM",
       "news": [
         {
           "title": "BC-الأسهم الأكثر نشاطًا",
@@ -289,7 +289,7 @@
       "macd_bullish": true,
       "red_flag": false,
       "float": "1.58M",
-      "volume": "213K",
+      "volume": "214K",
       "float_rotation": 0.14,
       "r1": 0.99,
       "breakdown_head": 1.01,
@@ -301,7 +301,7 @@
       "target20": 1.014,
       "target30": 1.099,
       "sector": "Construction/Ag Equipment/Trucks",
-      "scanned_at": "12:07 AM",
+      "scanned_at": "12:18 AM",
       "news": [
         {
           "title": "BC-الأسهم الأكثر نشاطًا",
@@ -350,7 +350,7 @@
       "macd_bullish": true,
       "red_flag": false,
       "float": "928K",
-      "volume": "335K",
+      "volume": "336K",
       "float_rotation": 0.36,
       "r1": 1.309,
       "breakdown_head": 1.51,
@@ -362,7 +362,7 @@
       "target20": 1.411,
       "target30": 1.529,
       "sector": "Restaurants",
-      "scanned_at": "12:07 AM",
+      "scanned_at": "12:18 AM",
       "news": [
         {
           "title": "توفر مجموعة Sadot تحديثًا للتكامل التكنولوجي مع بقاء منصات التداول قيد الاختبار الخاضع للرقابة",
@@ -423,7 +423,7 @@
       "target20": 0.983,
       "target30": 1.065,
       "sector": "EDP Services",
-      "scanned_at": "12:07 AM",
+      "scanned_at": "12:18 AM",
       "news": [],
       "short_avail": "15K",
       "short_avail_num": 15000,
@@ -459,7 +459,7 @@
       "target20": 0.464,
       "target30": 0.503,
       "sector": "Integrated Freight & Logistics",
-      "scanned_at": "12:07 AM",
+      "scanned_at": "12:18 AM",
       "news": [
         {
           "title": "BlockchaIn تقوم بتأمين مركز بيانات الذكاء الاصطناعي بقدرة 20 ميجاوات، وتنطلق الأسهم",
@@ -504,7 +504,7 @@
       "target20": 0.395,
       "target30": 0.428,
       "sector": "Movies/Entertainment",
-      "scanned_at": "12:07 AM",
+      "scanned_at": "12:18 AM",
       "news": [],
       "short_avail": "35K",
       "short_avail_num": 35000,
@@ -528,8 +528,8 @@
       "macd_bullish": true,
       "red_flag": false,
       "float": "810K",
-      "volume": "2.03M",
-      "float_rotation": 2.51,
+      "volume": "2.06M",
+      "float_rotation": 2.55,
       "r1": 0.42,
       "breakdown_head": 0.42,
       "former_runner": true,
@@ -540,7 +540,7 @@
       "target20": 0.43,
       "target30": 0.465,
       "sector": "EDP Services",
-      "scanned_at": "12:07 AM",
+      "scanned_at": "12:18 AM",
       "news": [
         {
           "title": "Dot Ai تكمل عملية استحواذ بقيمة 65 مليون دولار على Envoy Technologies، وتستهدف الامتثال للإدراج في بورصة ناسداك",
@@ -601,7 +601,7 @@
       "target20": 0.354,
       "target30": 0.384,
       "sector": "Integrated Freight & Logistics",
-      "scanned_at": "12:07 AM",
+      "scanned_at": "12:18 AM",
       "news": [
         {
           "title": "تتقاعد شركة Freight Technologies من الأسهم الممتازة وتمسح ضمانات عام 2023 مع بدء سريان التقسيم العكسي بنسبة 1 مقابل 10",
@@ -650,7 +650,7 @@
       "macd_bullish": true,
       "red_flag": false,
       "float": "4.32M",
-      "volume": "926K",
+      "volume": "927K",
       "float_rotation": 0.21,
       "r1": 8.74,
       "breakdown_head": 11.521,
@@ -662,7 +662,7 @@
       "target20": 8.996,
       "target30": 9.746,
       "sector": "غير محدد",
-      "scanned_at": "12:07 AM",
+      "scanned_at": "12:18 AM",
       "news": [],
       "short_avail": "150K",
       "short_avail_num": 150000,
@@ -676,229 +676,229 @@
   ],
   "news": [
     {
-      "symbol": "MSFT",
-      "title": "يقول جيفريز إن مايكروسوفت ترى اعتماداً قوياً على E7 وتحسين عائدات Azure",
-      "title_en": "Microsoft sees strong E7 adoption and improving Azure returns, Jefferies says",
+      "symbol": "PEAK",
+      "title": "ستقدم شركة Kodiak Sciences النتائج الأساسية في 15 ديسمبر 2026 من دراسة PEAK المحورية للمرحلة الثالثة لـ Keyzelody™ (KSI-101) في المرضى الذين يعانون من الوذمة البقعية الثانوية للالتهاب (MESI)",
+      "title_en": "Kodiak Sciences to Present Topline Results on December 15, 2026 from PEAK Pivotal Phase 3 Study of Keyzelody™ (KSI-101) in Patients with Macular Edema Secondary to Inflammation (MESI)",
       "sentiment": "positive",
-      "publisher": "Proactive Investors",
-      "published_at": "2026-12-14 | 07:02 PM",
-      "link": "https://www.proactiveinvestors.com/companies/news/1103521"
+      "publisher": "PRNewsWire",
+      "published_at": "2026-12-14 | 07:10 PM",
+      "link": "https://www.prnewswire.com/news-releases/kodiak-sciences-to-present-topline-results-on-december-15-2026-from-peak-pivotal-phase-3-study-of-keyzelody-ksi-101-in-patients-with-macular-edema-secondary-to-inflammation-mesi-302966979.html"
     },
     {
-      "symbol": "GOOG",
-      "title": "قد يكون لشركة Alphabet اليد العليا في عملاء الذكاء الاصطناعي على الرغم من انتكاسة الجوزاء المبكرة: جيفريز",
-      "title_en": "Alphabet may have the upper hand in AI agents despite early Gemini setback: Jefferies",
-      "sentiment": "neutral",
-      "publisher": "Proactive Investors",
-      "published_at": "2026-12-14 | 07:02 PM",
-      "link": "https://www.proactiveinvestors.com/companies/news/1103522"
-    },
-    {
-      "symbol": "INTC",
-      "title": "الموعد النهائي لـ INTC: لدى مستثمري INTC فرصة لقيادة دعوى احتيال في الأوراق المالية لشركة Intel Corporation",
-      "title_en": "INTC Deadline: INTC Investors Have Opportunity to Lead Intel Corporation Securities Fraud Lawsuit",
+      "symbol": "XRX",
+      "title": "شركة Rosen للمحاماة تشجع مستثمري شركة Xerox Holdings Corporation على الاستفسار عن التحقيق في الدعاوى الجماعية للأوراق المالية - XRX",
+      "title_en": "Rosen Law Firm Encourages Xerox Holdings Corporation Investors to Inquire About Securities Class Action Investigation - XRX",
       "sentiment": "negative",
       "publisher": "PRNewsWire",
-      "published_at": "2026-12-14 | 07:02 PM",
-      "link": "https://www.prnewswire.com/news-releases/intc-deadline-intc-investors-have-opportunity-to-lead-intel-corporation-securities-fraud-lawsuit-302966893.html"
+      "published_at": "2026-12-14 | 07:09 PM",
+      "link": "https://www.prnewswire.com/news-releases/rosen-law-firm-encourages-xerox-holdings-corporation-investors-to-inquire-about-securities-class-action-investigation--xrx-302966891.html"
     },
     {
-      "symbol": "NVDA",
-      "title": "NVIDIA وIBM Advance in AI-Quantum Convergence: سهمان للشراء في عام 2027",
-      "title_en": "NVIDIA, IBM Advance in AI-Quantum Convergence: 2 Stocks to Buy in 2027",
-      "sentiment": "positive",
-      "publisher": "Zacks Investment Research",
-      "published_at": "2026-12-14 | 07:01 PM",
-      "link": "https://www.zacks.com/stock/news/3045289/nvidia-ibm-advance-in-ai-quantum-convergence-2-stocks-to-buy-in-2027?cid=CS-STOCKNEWSAPI-FT-analyst_blog|investment_ideas-3045289"
-    },
-    {
-      "symbol": "MU",
-      "title": "هل يجب عليك شراء أو الاحتفاظ أو بيع أسهم Micron قبل أرباح الربع الأول؟",
-      "title_en": "Should You Buy, Hold, or Sell Micron Stock Ahead of Q1 Earnings?",
-      "sentiment": "neutral",
-      "publisher": "Zacks Investment Research",
-      "published_at": "2026-12-14 | 07:00 PM",
-      "link": "https://www.zacks.com/stock/news/3045288/should-you-buy-hold-or-sell-micron-stock-ahead-of-q1-earnings?cid=CS-STOCKNEWSAPI-FT-analyst_blog|investment_ideas-3045288"
-    },
-    {
-      "symbol": "CSHR",
-      "title": "تنضم CoinShares إلى مؤشرات Russell 3000® وRussell 2000®",
-      "title_en": "CoinShares Joins the Russell 3000® and Russell 2000® Indexes",
-      "sentiment": "negative",
-      "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-14 | 07:00 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/14/3421161/0/en/coinshares-joins-the-russell-3000-and-russell-2000-indexes.html"
-    },
-    {
-      "symbol": "MGRX",
-      "title": "Mangoceuticals تحصل على 300 ألف دولار أمريكي إضافية في استثمار استراتيجي في Lightning Holdings، ليصل إجمالي التمويل إلى 2.05 مليون دولار أمريكي",
-      "title_en": "Mangoceuticals Secures Additional $300,000 in Strategic Investment in Lightning Holdings, Bringing Total Funding to $2.05 Million",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-14 | 07:00 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/14/3421167/0/en/mangoceuticals-secures-additional-300-000-in-strategic-investment-in-lightning-holdings-bringing-total-funding-to-2-05-million.html"
-    },
-    {
-      "symbol": "ZEAL",
-      "title": "المعاملات في أسهم زيلاند فارما و/أو الأوراق المالية ذات الصلة من قبل الأشخاص الذين يقومون بمسؤوليات إدارية و/أو الأشخاص المرتبطين بهم بشكل وثيق",
-      "title_en": "Transactions in Zealand Pharma shares and/or related securities by persons discharging managerial responsibilities and/or their closely associated persons",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-14 | 07:00 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/14/3421163/0/en/transactions-in-zealand-pharma-shares-and-or-related-securities-by-persons-discharging-managerial-responsibilities-and-or-their-closely-associated-persons.html"
-    },
-    {
-      "symbol": "PIK",
-      "title": "تعلن شركة Relay Therapeutics عن بيانات سريرية مؤقتة محدثة لدواء Zovegalisib لدى المرضى الذين يعانون من تشوهات الأوعية الدموية الناتجة عن PIK3CA في الاجتماع السنوي الثامن والستين للجمعية الأمريكية لطب الأعصاب",
-      "title_en": "Relay Therapeutics Announces Updated Interim Clinical Data for Zovegalisib in Patients with PIK3CA-Driven Vascular Anomalies at the 68th ASH Annual Meeting",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-14 | 07:00 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/14/3421166/0/en/relay-therapeutics-announces-updated-interim-clinical-data-for-zovegalisib-in-patients-with-pik3ca-driven-vascular-anomalies-at-the-68th-ash-annual-meeting.html"
-    },
-    {
-      "symbol": "DEFTF",
-      "title": "تسلط شركة DeFi Development Corp الضوء على أطول خط تراكم لـ SOL وأول إغلاق لتشاد على قدم المساواة في أكتوبر ونوفمبر 2026",
-      "title_en": "DeFi Development Corp. Highlights Its Longest SOL Accumulation Streak and CHAD's First Close at Par in October & November 2026 Recap",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-14 | 07:00 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/14/3421165/0/en/defi-development-corp-highlights-its-longest-sol-accumulation-streak-and-chad-s-first-close-at-par-in-october-november-2026-recap.html"
-    },
-    {
-      "symbol": "BMRN",
-      "title": "BioMarin: الحفاظ على \"الشراء القوي\" بسبب موافقة LOPD وتوسيع VOXZOGO",
-      "title_en": "BioMarin: Maintaining 'Strong Buy' Due To LOPD Approval And VOXZOGO Expansion",
-      "sentiment": "positive",
-      "publisher": "Seeking Alpha",
-      "published_at": "2026-12-14 | 06:58 PM",
-      "link": "https://seekingalpha.com/article/4977739-biomarin-maintaining-strong-buy-due-to-lopd-approval-and-voxzogo-expansion"
-    },
-    {
-      "symbol": "GOF",
-      "title": "لدى مستثمري GOF فرصة لقيادة دعوى احتيال في الأوراق المالية لصندوق الفرص الإستراتيجية لغوغنهايم",
-      "title_en": "GOF Investors Have Opportunity to Lead Guggenheim Strategic Opportunities Fund Securities Fraud Lawsuit",
-      "sentiment": "negative",
-      "publisher": "PRNewsWire",
-      "published_at": "2026-12-14 | 06:55 PM",
-      "link": "https://www.prnewswire.com/news-releases/gof-investors-have-opportunity-to-lead-guggenheim-strategic-opportunities-fund-securities-fraud-lawsuit-302966876.html"
-    },
-    {
-      "symbol": "CA",
-      "title": "Charlotte's Web Holdings, Inc. (CWEB:CA) نص مكالمة المساهم/المحلل",
-      "title_en": "Charlotte's Web Holdings, Inc. (CWEB:CA) Shareholder/Analyst Call Transcript",
-      "sentiment": "neutral",
-      "publisher": "Seeking Alpha",
-      "published_at": "2026-12-14 | 06:54 PM",
-      "link": "https://seekingalpha.com/article/4977697-charlottes-web-holdings-inc-cweb-ca-shareholder-analyst-call-transcript"
-    },
-    {
-      "symbol": "CVRX",
-      "title": "الموعد النهائي لـ CVRX: يشجع ROSEN، مستشار المستثمرين المعتمدين، مستثمري CVRx, Inc. على الحصول على المشورة قبل الموعد النهائي المهم في دعوى فئة الأوراق المالية - CVRX",
-      "title_en": "CVRX DEADLINE: ROSEN, REGARDED INVESTOR COUNSEL, Encourages CVRx, Inc. Investors to Secure Counsel Before Important Deadline in Securities Class Action - CVRX",
-      "sentiment": "neutral",
-      "publisher": "Newsfile Corp",
-      "published_at": "2026-12-14 | 06:54 PM",
-      "link": "https://www.newsfilecorp.com/release/328663/CVRX-DEADLINE-ROSEN-REGARDED-INVESTOR-COUNSEL-Encourages-CVRx-Inc.-Investors-to-Secure-Counsel-Before-Important-Deadline-in-Securities-Class-Action-CVRX"
-    },
-    {
-      "symbol": "ESE",
-      "title": "أرباح شركة ESCO: 3 أشياء يجب مراقبتها للمستثمرين على المدى الطويل",
-      "title_en": "ESCO Earnings: 3 Things to Watch for Long-Term Investors",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-14 | 06:53 PM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/14/esco-earnings-3-things-to-watch-for-long-term-investors/"
-    },
-    {
-      "symbol": "SPYG",
-      "title": "SPYG: من الصعب الفصل بين النمو والقيمة، لماذا يعد هذا أمرًا صعوديًا (ترقية التصنيف)",
-      "title_en": "SPYG: Growth And Value Are Difficult To Separate, Why That's Bullish (Rating Upgrade)",
-      "sentiment": "positive",
-      "publisher": "Seeking Alpha",
-      "published_at": "2026-12-14 | 06:53 PM",
-      "link": "https://seekingalpha.com/article/4977738-spyg-growth-and-value-are-difficult-to-separate-why-thats-bullish-upgrade"
-    },
-    {
-      "symbol": "BRK-A",
-      "title": "وصية وارن بافيت تترك 100 ألف دولار لموظفي شركة بيركشاير هاثاواي في المقر الرئيسي",
-      "title_en": "Warren Buffett's will leaves $100,000 to Berkshire Hathaway HQ employees",
-      "sentiment": "neutral",
-      "publisher": "Business Insider",
-      "published_at": "2026-12-14 | 06:51 PM",
-      "link": "https://www.businessinsider.com/warren-buffett-will-employee-payments-2026-12"
-    },
-    {
-      "symbol": "HSBC",
-      "title": "يتمتع الذهب والسندات بارتفاع أكبر في النصف الأول من عام 2027 مقارنة بتسعير السوق - بنك HSBC الخاص",
-      "title_en": "Gold and bonds have more upside in H1 2027 than the market is pricing – HSBC Private Bank",
-      "sentiment": "positive",
-      "publisher": "Kitco",
-      "published_at": "2026-12-14 | 06:49 PM",
-      "link": "https://www.kitco.com/news/article/2026-12-14/gold-and-bonds-have-more-upside-h1-2027-market-pricing-hsbc-private-bank"
-    },
-    {
-      "symbol": "FUN",
-      "title": "تحذير من 7 كلمات للرئيس التنفيذي لشركة Six Flags، جون رايلي، يحمل درسًا للمتقاعدين",
-      "title_en": "Six Flags CEO John Reilly's 7-Word Debt Warning Carries a Lesson for Retirees",
-      "sentiment": "negative",
-      "publisher": "24/7 Wall Street",
-      "published_at": "2026-12-14 | 06:49 PM",
-      "link": "https://247wallst.com/investing/2026/12/14/six-flags-ceo-john-reillys-7-word-debt-warning-carries-a-lesson-for-retirees/"
-    },
-    {
-      "symbol": "NVO",
-      "title": "نوفو نورديسك الهيموفيليا دواء يظهر حماية طويلة الأمد من النزيف لدى الأطفال",
-      "title_en": "Novo Nordisk's haemophilia A drug shows long-term bleeding protection in children",
+      "symbol": "ORCL",
+      "title": "تتوقع Oracle أن تتجاوز إيرادات الربع الثالث التقديرات المتعلقة بالطلب السحابي للذكاء الاصطناعي",
+      "title_en": "Oracle forecasts third-quarter revenue above estimates on AI cloud demand",
       "sentiment": "neutral",
       "publisher": "Reuters",
-      "published_at": "2026-12-14 | 06:47 PM",
-      "link": "https://www.reuters.com/business/healthcare-pharmaceuticals/novo-nordisks-haemophilia-drug-shows-long-term-bleeding-protection-children-2026-12-14/"
+      "published_at": "2026-12-14 | 07:07 PM",
+      "link": "https://www.reuters.com/business/oracle-forecasts-third-quarter-revenue-above-estimates-ai-cloud-demand-2026-12-14/"
     },
     {
-      "symbol": "السوق العام",
-      "title": "معرض السيارات في لوس أنجلوس AutoMobility LA",
-      "title_en": "AutoMobility LA 探讨自动驾驶新时代：脱手驾驶、AI 与安全技术进步重塑 LA Auto Show 体验",
-      "sentiment": "neutral",
-      "publisher": "PRNewsWire",
-      "published_at": "2026-12-14 | 06:46 PM",
-      "link": "https://www.prnewswire.com/news-releases/automobility-la-tan-tao-zi-dong-jia-shi-xin-shi-dai-tuo-shou-jia-shi-ai-yu-an-quan-ji-zhu-jin-bu-zhong-su-la-auto-show-ti-yan--885628453.html"
-    },
-    {
-      "symbol": "ASTS",
-      "title": "AST SpaceMobile مقابل Rocket Lab: ما هو المخزون الفضائي الأفضل للشراء لعام 2027؟",
-      "title_en": "AST SpaceMobile vs. Rocket Lab: Which Space Stock Is a Better Buy for 2027?",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-14 | 06:45 PM",
-      "link": "https://www.fool.com/coverage/better-buy/2026/12/14/ast-spacemobile-vs-rocket-lab-which-space-stock-is-a-better-buy-for-2027/"
-    },
-    {
-      "symbol": "NOW",
-      "title": "يقول رئيس ServiceNow إن عصر Sidecar AI قد انتهى - وإليك ما سيحل محله",
-      "title_en": "ServiceNow's President Says the Era of Sidecar AI Is Over — Here's What Replaces It",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-14 | 06:45 PM",
-      "link": "https://www.fool.com/investing/2026/12/14/servicenows-president-says-the-era-of-sidecar-ai-is-over-heres-what-replaces-it/"
-    },
-    {
-      "symbol": "LEN-B",
-      "title": "الموعد النهائي لـ LENNAR: يشجع ROSEN، مستشار المستثمرين المعتمد، مستثمري شركة Lennar على الحصول على المشورة قبل الموعد النهائي المهم في دعوى جماعية للأوراق المالية - LEN",
-      "title_en": "LENNAR DEADLINE: ROSEN, RECOGNIZED INVESTOR COUNSEL, Encourages Lennar Corporation Investors to Secure Counsel Before Important Deadline in Securities Class Action - LEN",
-      "sentiment": "neutral",
-      "publisher": "Newsfile Corp",
-      "published_at": "2026-12-14 | 06:45 PM",
-      "link": "https://www.newsfilecorp.com/release/328598/LENNAR-DEADLINE-ROSEN-RECOGNIZED-INVESTOR-COUNSEL-Encourages-Lennar-Corporation-Investors-to-Secure-Counsel-Before-Important-Deadline-in-Securities-Class-Action-LEN"
-    },
-    {
-      "symbol": "KNBWY",
-      "title": "تقدم Kura Oncology وKyowa Kirin بيانات ASH 2026 التي تؤكد الملف الشخصي المحتمل الأفضل في فئته لـ Ziftomenib عبر إعدادات AML المتعددة والأنماط الجينية والأنظمة المركبة",
-      "title_en": "Kura Oncology and Kyowa Kirin Present ASH 2026 Data Underscoring Ziftomenib's Potential Best-In-Class Profile Across Multiple AML Settings, Genotypes and Combination Regimens",
+      "symbol": "MGHL",
+      "title": "تعلن شركة Resmed عن مشاركتها في مؤتمر جي بي مورغان السنوي الخامس والأربعين للرعاية الصحية",
+      "title_en": "Resmed Announces Participation in the 45th Annual J.P. Morgan Healthcare Conference",
       "sentiment": "neutral",
       "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-14 | 06:45 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/14/3421159/35186/en/kura-oncology-and-kyowa-kirin-present-ash-2026-data-underscoring-ziftomenib-s-potential-best-in-class-profile-across-multiple-aml-settings-genotypes-and-combination-regimens.html"
+      "published_at": "2026-12-14 | 07:05 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/14/3421175/0/en/resmed-announces-participation-in-the-45th-annual-j-p-morgan-healthcare-conference.html"
+    },
+    {
+      "symbol": "CCS",
+      "title": "شركة Century Communities تنتخب ويندي فورسايث لعضوية مجلس الإدارة",
+      "title_en": "Century Communities Elects Wendy Forsythe to Board of Directors",
+      "sentiment": "neutral",
+      "publisher": "PRNewsWire",
+      "published_at": "2026-12-14 | 07:05 PM",
+      "link": "https://www.prnewswire.com/news-releases/century-communities-elects-wendy-forsythe-to-board-of-directors-302966878.html"
+    },
+    {
+      "symbol": "DETX",
+      "title": "الرئيس التنفيذي لشركة GVIC جيف جيجان ينضم إلى مجلس إدارة Liberty Defense",
+      "title_en": "GVIC Executive Chairman Jeff Geygan Joins Liberty Defense Board of Directors",
+      "sentiment": "negative",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-14 | 07:05 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/14/3421190/0/en/gvic-executive-chairman-jeff-geygan-joins-liberty-defense-board-of-directors.html"
+    },
+    {
+      "symbol": "ERAS",
+      "title": "Erasca تعلن عن ترخيص عالمي حصري لمثبط PRMT5 من الجيل التالي ERAS-182 للمرحلة السريرية",
+      "title_en": "Erasca Announces Exclusive Worldwide License for Clinical-Stage, Next-Generation PRMT5 Inhibitor ERAS-182",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-14 | 07:05 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/14/3421179/0/en/erasca-announces-exclusive-worldwide-license-for-clinical-stage-next-generation-prmt5-inhibitor-eras-182.html"
+    },
+    {
+      "symbol": "ILMN",
+      "title": "Illumina ستبث عبر الإنترنت مؤتمر المستثمرين القادم",
+      "title_en": "Illumina To Webcast Upcoming Investor Conference",
+      "sentiment": "neutral",
+      "publisher": "PRNewsWire",
+      "published_at": "2026-12-14 | 07:05 PM",
+      "link": "https://www.prnewswire.com/news-releases/illumina-to-webcast-upcoming-investor-conference-302966980.html"
+    },
+    {
+      "symbol": "RGNX",
+      "title": "REGENXBIO تعزز مجلس الإدارة بتعيين كريستين ميكائيل",
+      "title_en": "REGENXBIO Strengthens Board of Directors with Appointment of Christine Mikail",
+      "sentiment": "neutral",
+      "publisher": "PRNewsWire",
+      "published_at": "2026-12-14 | 07:05 PM",
+      "link": "https://www.prnewswire.com/news-releases/regenxbio-strengthens-board-of-directors-with-appointment-of-christine-mikail-302966973.html"
+    },
+    {
+      "symbol": "RCEL",
+      "title": "شركة AVITA Medical تعين مارك جي فولي في مجلس إدارتها",
+      "title_en": "AVITA Medical Appoints Mark J. Foley to its Board of Directors",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-14 | 07:05 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/14/3421188/0/en/avita-medical-appoints-mark-j-foley-to-its-board-of-directors.html"
+    },
+    {
+      "symbol": "SEER",
+      "title": "Seer يضيق توقعات إيرادات الربع الرابع والعام بأكمله 2026",
+      "title_en": "Seer Narrows Q4 and Full Year 2026 Revenue Expectations",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-14 | 07:05 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/14/3421186/0/en/seer-narrows-q4-and-full-year-2026-revenue-expectations.html"
+    },
+    {
+      "symbol": "ABSI",
+      "title": "تعلن شركة Absci عن بيانات مؤقتة من المرحلة 1/2a من تجربة HEADLINE™ لـ ABS-201 لنمط تساقط الشعر يوم الثلاثاء 15 ديسمبر",
+      "title_en": "Absci to Announce Interim Data from the Phase 1/2a HEADLINE™ Trial of ABS-201 for Pattern Hair Loss on Tuesday, December 15",
+      "sentiment": "negative",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-14 | 07:05 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/14/3421177/0/en/absci-to-announce-interim-data-from-the-phase-1-2a-headline-trial-of-abs-201-for-pattern-hair-loss-on-tuesday-december-15.html"
+    },
+    {
+      "symbol": "ORCL",
+      "title": "أعلنت شركة Oracle عن نتائج قوية للربع الثاني، متجاوزة الإيرادات الإرشادية بما يقرب من مليار دولار أمريكي",
+      "title_en": "Oracle announces Strong Q2 Results, beating revenue guidance by nearly $1 billion",
+      "sentiment": "positive",
+      "publisher": "PRNewsWire",
+      "published_at": "2026-12-14 | 07:05 PM",
+      "link": "https://www.prnewswire.com/news-releases/oracle-announces-strong-q2-results-beating-revenue-guidance-by-nearly-1-billion-302966986.html"
+    },
+    {
+      "symbol": "DAVE",
+      "title": "تقرير ديف آند باستر عن النتائج المالية للربع الثالث من عام 2026",
+      "title_en": "Dave & Buster's Reports Third Quarter 2026 Financial Results",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-14 | 07:05 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/14/3421182/22805/en/dave-buster-s-reports-third-quarter-2026-financial-results.html"
+    },
+    {
+      "symbol": "MGX",
+      "title": "تقدم شركة Metagenomi Therapeutics أحدث البيانات قبل السريرية في الاجتماع السنوي الثامن والستين للجمعية الأمريكية لأمراض الدم لدعم التطوير السريري لـ MGX-001 كعلاج محتمل لمرة واحدة للهيموفيليا A",
+      "title_en": "Metagenomi Therapeutics Presents Latest Preclinical Data at the 68th American Society of Hematology Annual Meeting Supporting Clinical Development of MGX-001 as a Potential One-Time Therapy for Hemophilia A",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-14 | 07:05 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/14/3421185/0/en/metagenomi-therapeutics-presents-latest-preclinical-data-at-the-68th-american-society-of-hematology-annual-meeting-supporting-clinical-development-of-mgx-001-as-a-potential-one-tim.html"
+    },
+    {
+      "symbol": "VREOD",
+      "title": "تعلن شركة Vireo Growth Inc. عن زيادة في عرضها المعتاد لجهة الإصدار",
+      "title_en": "Vireo Growth Inc. Announces an Increase to its Normal Course Issuer Bid",
+      "sentiment": "positive",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-14 | 07:05 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/14/3421187/0/en/vireo-growth-inc-announces-an-increase-to-its-normal-course-issuer-bid.html"
+    },
+    {
+      "symbol": "PURE",
+      "title": "تقارير PURE Bioscience عن النتائج المالية للربع الأول من عام 2027",
+      "title_en": "PURE Bioscience Reports Fiscal First Quarter 2027 Financial Results",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-14 | 07:05 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/14/3421180/0/en/pure-bioscience-reports-fiscal-first-quarter-2027-financial-results.html"
+    },
+    {
+      "symbol": "FULC",
+      "title": "تعلن شركة Slate Medicines عن إغلاق عملية الاندماج مع شركة Fulcrum Therapeutics وأعلنت سابقًا عن تمويل متزامن بقيمة 245 مليون دولار للاكتتاب الخاص",
+      "title_en": "Slate Medicines Announces Closing of Merger with Fulcrum Therapeutics and Previously Announced Concurrent $245 Million Private Placement Financing",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-14 | 07:05 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/14/3421183/0/en/slate-medicines-announces-closing-of-merger-with-fulcrum-therapeutics-and-previously-announced-concurrent-245-million-private-placement-financing.html"
+    },
+    {
+      "symbol": "ABVX",
+      "title": "تقدم شركة Abivax تحديثات الأعمال والنتائج المالية للربع الثالث من عام 2026",
+      "title_en": "Abivax Presents Business Updates and Q3 2026 Financial Results",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-14 | 07:05 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/14/3421178/0/en/abivax-presents-business-updates-and-q3-2026-financial-results.html"
+    },
+    {
+      "symbol": "BCX",
+      "title": "BioCryst تستضيف مكالمة جماعية للإبلاغ عن البيانات السريرية المبكرة من الدراسة المستمرة لـ BCX17725 في متلازمة نيثرتون في 16 ديسمبر",
+      "title_en": "BioCryst to Host Conference Call to Report Early Clinical Data from the Ongoing Study of BCX17725 in Netherton Syndrome on December 16",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-14 | 07:05 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/14/3421189/29446/en/biocryst-to-host-conference-call-to-report-early-clinical-data-from-the-ongoing-study-of-bcx17725-in-netherton-syndrome-on-december-16.html"
+    },
+    {
+      "symbol": "PROK",
+      "title": "تعلن شركة ProKidney عن إغلاق طرح عام مكتتب بقيمة 105 مليون دولار أمريكي للأسهم العادية من الفئة \"أ\" والطرح المباشر المسجل المتزامن",
+      "title_en": "ProKidney Announces the Closing of $105 Million Underwritten Public Offering of Class A Common Stock and Concurrent Registered Direct Offering",
+      "sentiment": "negative",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-14 | 07:05 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/14/3421176/0/en/prokidney-announces-the-closing-of-105-million-underwritten-public-offering-of-class-a-common-stock-and-concurrent-registered-direct-offering.html"
+    },
+    {
+      "symbol": "CTW",
+      "title": "عالم أبحاث الذكاء الاصطناعي في CTW شارك في تأليف دراسة NeurIPS 2026 المعيارية حول وكلاء الذكاء الاصطناعي في الألعاب المباشرة متعددة اللاعبين",
+      "title_en": "CTW AI Research Scientist Co-Authors NeurIPS 2026 Benchmark Study on AI Agents in Live Multiplayer Games",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-14 | 07:05 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/14/3421184/0/en/ctw-ai-research-scientist-co-authors-neurips-2026-benchmark-study-on-ai-agents-in-live-multiplayer-games.html"
+    },
+    {
+      "symbol": "RCI",
+      "title": "ملفات RCI 10-K، وتعلن عن نتائج الربع الرابع من 2026 والعام المالي 26، وتستضيف مكالمة X Spaces اليوم في الساعة 4:30 مساءً بالتوقيت الشرقي",
+      "title_en": "RCI Files 10-K, Reports Results for 4Q26 and FY26, Hosts X Spaces Call at 4:30 PM ET Today",
+      "sentiment": "neutral",
+      "publisher": "Business Wire",
+      "published_at": "2026-12-14 | 07:05 PM",
+      "link": "https://www.businesswire.com/news/home/20261214319438/en/RCI-Files-10-K-Reports-Results-for-4Q26-and-FY26-Hosts-X-Spaces-Call-at-430-PM-ET-Today/"
+    },
+    {
+      "symbol": "MAGN",
+      "title": "3 تفاصيل يجب معرفتها عن أرباح Magnera للربع الرابع",
+      "title_en": "3 Must-Know Details From Magnera's Q4 Earnings",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-14 | 07:04 PM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/14/3-must-know-details-from-magnera-s-q4-earnings/"
+    },
+    {
+      "symbol": "OSS",
+      "title": "نص مكالمات الاندماج والاستحواذ One Stop Systems, Inc. (OSS).",
+      "title_en": "One Stop Systems, Inc. (OSS) M&A Call Transcript",
+      "sentiment": "positive",
+      "publisher": "Seeking Alpha",
+      "published_at": "2026-12-14 | 07:04 PM",
+      "link": "https://seekingalpha.com/article/4977755-one-stop-systems-inc-oss-m-and-a-call-transcript"
     }
   ],
   "history": [
