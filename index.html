@@ -58,8 +58,8 @@
     .price { font-size: 1.25rem; font-weight: 800; direction: ltr; color: #fff; }
     .company { font-size: 0.78rem; color: var(--muted); margin-bottom: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    .metrics { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
-    .pill { background: #0b0f19; border: 1px solid var(--card-border); padding: 5px 10px; border-radius: 8px; font-size: 0.76rem; color: var(--muted); display: inline-flex; align-items: center; gap: 5px; }
+    .metrics { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 12px; }
+    .pill { background: #0b0f19; border: 1px solid var(--card-border); padding: 4px 9px; border-radius: 8px; font-size: 0.74rem; color: var(--muted); display: inline-flex; align-items: center; gap: 4px; }
     .pill strong { color: var(--text); direction: ltr; display: inline-block; }
     .pill.m-green { border-color: rgba(16, 185, 129, 0.45); background: var(--green-bg); color: var(--green); }
     .pill.m-green strong { color: #fff; }
@@ -81,6 +81,19 @@
     .box.target .box-val { color: var(--green); }
     .box-sub { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
 
+    .levels-bar { display: flex; gap: 8px; flex-wrap: wrap; background: #0b0f19; border: 1px solid var(--card-border); border-radius: 10px; padding: 7px 10px; margin-bottom: 10px; font-size: 0.75rem; color: var(--muted); }
+    .levels-bar strong { color: #fff; direction: ltr; display: inline-block; }
+
+    .card-news { background: #0b0f19; border: 1px solid var(--card-border); border-radius: 10px; padding: 8px 10px; margin-bottom: 10px; }
+    .card-news-hdr { font-size: 0.72rem; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
+    .mini-news { display: flex; align-items: flex-start; gap: 7px; text-decoration: none; color: var(--text); font-size: 0.8rem; line-height: 1.45; padding: 5px 0; border-top: 1px solid rgba(31, 43, 68, 0.6); }
+    .mini-news:first-of-type { border-top: none; padding-top: 0; }
+    .mini-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; margin-top: 6px; }
+    .mini-dot.positive { background: var(--green); }
+    .mini-dot.negative { background: var(--red); }
+    .mini-dot.neutral { background: var(--orange); }
+    .mini-time { display: block; font-size: 0.68rem; color: var(--muted); margin-top: 2px; direction: ltr; text-align: right; }
+
     .tv-btn {
       display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%;
       padding: 9px 12px; background: var(--blue-bg); border: 1px solid rgba(59, 130, 246, 0.35);
@@ -101,7 +114,6 @@
     .news-card { flex: 1; display: block; text-decoration: none; color: inherit; background: var(--card); border: 1px solid var(--card-border); border-radius: 14px; padding: 12px 14px; }
     .news-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; font-size: 0.75rem; color: var(--muted); }
     .news-sym { background: var(--blue-bg); color: var(--blue); font-weight: 800; padding: 2px 8px; border-radius: 6px; direction: ltr; }
-    .news-float { background: var(--purple-bg); color: #c084fc; font-weight: 700; padding: 2px 7px; border-radius: 6px; font-size: 0.72rem; }
     .news-time { font-size: 0.72rem; color: var(--muted); background: #0b0f19; padding: 2px 7px; border-radius: 6px; border: 1px solid var(--card-border); direction: ltr; }
     .news-title { font-size: 0.94rem; font-weight: 700; line-height: 1.5; color: var(--text); text-align: right; }
 
@@ -156,7 +168,7 @@
     <button class="main-tab active" onclick="switchTab('radar', this)">📡 الرادار</button>
     <button class="main-tab" onclick="switchTab('ipos', this)">🚀 إضافات ناسداك</button>
     <button class="main-tab" onclick="switchTab('earnings', this)">💰 الأرباح</button>
-    <button class="main-tab" onclick="switchTab('news', this)">📰 الأخبار</button>
+    <button class="main-tab" onclick="switchTab('news', this)">🌍 أخبار السوق</button>
     <button class="main-tab" onclick="switchTab('perf', this)">📊 مستوانا</button>
   </div>
 
@@ -245,15 +257,44 @@
     function getRsiMeta(rsi) {
       const val = Number(rsi);
       if (isNaN(val)) return { cls: 'm-blue', label: 'غير محدد' };
-      if (val <= 35) return { cls: 'm-green', label: 'تشبّع بيع (فرصة ارتداد)' };
-      if (val >= 70) return { cls: 'm-red', label: 'تشبّع شراء (حذر/بيع)' };
+      if (val <= 35) return { cls: 'm-green', label: 'تشبّع بيع' };
+      if (val >= 70) return { cls: 'm-red', label: 'تشبّع شراء' };
       if (val >= 55) return { cls: 'm-orange', label: 'زخم إيجابي' };
       return { cls: 'm-blue', label: 'محايد' };
     }
 
     function getMaMeta(price, ma20) {
-      if (Number(price) >= Number(ma20)) return { cls: 'm-green', label: 'فوق المتوسط (إيجابي)' };
-      return { cls: 'm-orange', label: 'تحت المتوسط (ارتكاز)' };
+      if (Number(price) >= Number(ma20)) return { cls: 'm-green', label: 'فوق MA20' };
+      return { cls: 'm-orange', label: 'تحت MA20' };
+    }
+
+    function getShortPillHtml(s) {
+      const avail = s.short_avail;
+      const availNum = s.short_avail_num;
+      const fee = s.borrow_fee;
+      const feeNum = s.borrow_fee_num;
+      let html = '';
+
+      if (avail && avail !== '—') {
+        let cls = 'm-blue';
+        let note = '';
+        if (availNum === 0) {
+          cls = 'm-green';
+          note = ' (مصفّر 🔥)';
+        } else if (availNum !== null && availNum <= 50000) {
+          cls = 'm-green';
+          note = ' (شحيح)';
+        }
+        html += '<div class="pill ' + cls + '">🩳 شورت متاح: <strong>' + avail + '</strong>' + note + '</div>';
+      } else {
+        html += '<div class="pill">🩳 شورت متاح: <strong>—</strong></div>';
+      }
+
+      if (fee && fee !== '—') {
+        const feeCls = (feeNum !== null && feeNum >= 20) ? 'm-orange' : 'm-blue';
+        html += '<div class="pill ' + feeCls + '">CTB: <strong>' + fee + '</strong></div>';
+      }
+      return html;
     }
 
     function updateCounts() {
@@ -280,6 +321,35 @@
         const rsiMeta = getRsiMeta(s.rsi);
         const maMeta = getMaMeta(s.price, s.ma20);
         const floatVal = s.float || '—';
+        const rot = Number(s.float_rotation) || 0;
+        const rotCls = rot >= 1.0 ? 'm-green' : 'm-blue';
+        const vwapPill = s.vwap
+          ? '<div class="pill ' + (Number(s.price) >= Number(s.vwap) ? 'm-green' : 'm-orange') + '">VWAP: <strong>$' + s.vwap + '</strong></div>'
+          : '';
+        const volPill = s.volume
+          ? '<div class="pill ' + rotCls + '">فوليوم: <strong>' + s.volume + '</strong>' + (rot > 0 ? ' (دوران ' + rot + 'x)' : '') + '</div>'
+          : '';
+        const shortPills = getShortPillHtml(s);
+
+        const levelsParts = [];
+        if (s.r1) levelsParts.push('مقاومة أولى R1: <strong>$' + s.r1 + '</strong>');
+        if (s.breakdown_head) levelsParts.push('رأس شمعة ساقطة: <strong style="color:var(--orange);">$' + s.breakdown_head + '</strong>');
+        const levelsHtml = levelsParts.length
+          ? '<div class="levels-bar">🧱 ' + levelsParts.join(' • ') + '</div>'
+          : '';
+
+        const stockNewsHtml = (Array.isArray(s.news) && s.news.length)
+          ? '<div class="card-news"><div class="card-news-hdr">📰 آخر أخبار السهم</div>' +
+            s.news.map(n => `
+              <a class="mini-news" href="${n.link || '#'}" target="_blank" rel="noopener">
+                <span class="mini-dot ${n.sentiment || 'neutral'}"></span>
+                <div>
+                  ${n.title || ''}
+                  ${n.published_at ? '<span class="mini-time">🕒 ' + n.published_at + '</span>' : ''}
+                </div>
+              </a>
+            `).join('') + '</div>'
+          : '';
 
         return `
           <div class="card ${s.track || 'pivot'}">
@@ -296,8 +366,11 @@
 
             <div class="metrics">
               <div class="pill ${rsiMeta.cls}">RSI: <strong>${s.rsi ?? '—'}</strong> • ${rsiMeta.label}</div>
-              <div class="pill ${maMeta.cls}">MA20: <strong>$${s.ma20 ?? '—'}</strong> • ${maMeta.label}</div>
-              <div class="pill m-purple">الأسهم الحرة: <strong>${floatVal}</strong></div>
+              <div class="pill ${maMeta.cls}">MA20: <strong>$${s.ma20 ?? '—'}</strong></div>
+              ${vwapPill}
+              <div class="pill m-purple">حرة: <strong>${floatVal}</strong></div>
+              ${volPill}
+              ${shortPills}
             </div>
 
             <div class="plan">
@@ -314,7 +387,7 @@
               <div class="box target">
                 <div class="box-title">🟢 هدف سريع (+20%)</div>
                 <div class="box-val">$${s.target20 ?? '—'}</div>
-                <div class="box-sub">جني ربح أول</div>
+                <div class="box-sub">أو ملامسة VWAP</div>
               </div>
               <div class="box target">
                 <div class="box-title">🚀 هدف ممتد (+30%)</div>
@@ -322,6 +395,9 @@
                 <div class="box-sub">هدف الزخم</div>
               </div>
             </div>
+
+            ${levelsHtml}
+            ${stockNewsHtml}
 
             <a class="tv-btn" href="${tvUrl(s.symbol)}" target="_blank" rel="noopener">
               📈 فتح الشارت في TradingView
@@ -398,21 +474,19 @@
     function renderNews() {
       const container = document.getElementById('newsContainer');
       if (!allNews.length) {
-        container.innerHTML = '<div class="empty">لا توجد أخبار محدثة حالياً. شغّل الفحص لتحديث الأخبار.</div>';
+        container.innerHTML = '<div class="empty">لا توجد أخبار سوق محدثة حالياً. شغّل الفحص لتحديث الأخبار.</div>';
         return;
       }
       container.innerHTML = allNews.map(n => {
         const sent = n.sentiment || 'neutral';
         const timeTag = n.published_at ? '<span class="news-time">🕒 ' + n.published_at + '</span>' : '';
-        const floatTag = (n.float && n.float !== '—') ? '<span class="news-float">حرة: <span style="direction:ltr;display:inline-block;">' + n.float + '</span></span>' : '';
         return `
           <div class="news-item">
             <span class="sent-dot ${sent}" title="${sent}"></span>
             <a class="news-card" href="${n.link || '#'}" target="_blank" rel="noopener">
               <div class="news-meta">
                 <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-                  <span class="news-sym">${n.symbol || ''}</span>
-                  ${floatTag}
+                  <span class="news-sym">${n.symbol || 'السوق العام'}</span>
                   ${timeTag}
                 </div>
                 <span>${n.publisher || ''}</span>

@@ -11,9 +11,16 @@ EXCLUDED_KEYWORDS = ["alcohol", "brewery", "winery", "casino", "gambling", "pork
 KSA_TZ = timezone(timedelta(hours=3))
 PERF_START_DATE = "2026-12-14"
 FLOAT_CACHE = {}
+SHORT_CACHE = {}
 
 MAX_FLOAT_PIVOT = 50_000_000
 MAX_FLOAT_MOMENTUM = 20_000_000
+
+BROWSER_HEADERS = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,application/json,*/*;q=0.8",
+    "Accept-Language": "en-US,en;q=0.9"
+}
 
 POSITIVE_WORDS = [
     "surge", "surges", "soar", "soars", "jump", "jumps", "rally", "rallies", "gain", "gains",
@@ -38,7 +45,11 @@ def now_ksa():
 
 
 def format_shares(num):
-    if not num or num <= 0:
+    if num is None:
+        return "—"
+    if num == 0:
+        return "0"
+    if num < 0:
         return "—"
     if num >= 1e9:
         return f"{num / 1e9:.2f}B"
@@ -52,7 +63,7 @@ def format_shares(num):
 def parse_shares_str(s):
     if not s or s == "—":
         return None
-    s = str(s).strip().upper()
+    s = str(s).strip().upper().replace(",", "")
     try:
         if s.endswith("B"):
             return float(s[:-1]) * 1e9
@@ -123,6 +134,94 @@ def get_float_shares(symbol, fallback_mcap=None, fallback_price=None):
     return format_shares(get_float_num(symbol, fallback_mcap, fallback_price))
 
 
+def parse_chartexchange_html(html):
+    """استخراج الشورت المتاح ونسبة الفائدة (CTB) من صفحة ChartExchange"""
+    avail_num = None
+    fee_val = None
+
+    # 1) البحث في النص الظاهر في ملخص الصفحة (مثل: 10,000 shares available ... 45.2% fee)
+    m_avail = re.search(r"([0-9][0-9,]*)\s*(?:shares?\s+available|available\s+to\s+short)", html, re.I)
+    if m_avail:
+        try:
+            avail_num = int(m_avail.group(1).replace(",", ""))
+        except Exception:
+            pass
+
+    m_fee = re.search(r"(?:borrow\s*fee|fee\s*rate)[^0-9]{0,40}([0-9]+(?:\.[0-9]+)?)\s*%", html, re.I)
+    if m_fee:
+        try:
+            fee_val = round(float(m_fee.group(1)), 1)
+        except Exception:
+            pass
+
+    # 2) البحث في أول صف من جدول البيانات (Fee | Available | Updated)
+    if avail_num is None or fee_val is None:
+        m_row = re.search(
+            r"<tr[^>]*>\s*<td[^>]*>\s*([0-9]+(?:\.[0-9]+)?)\s*%\s*</td>\s*<td[^>]*>\s*([0-9][0-9,]*)\s*</td>",
+            html,
+            re.I | re.S
+        )
+        if m_row:
+            try:
+                if fee_val is None:
+                    fee_val = round(float(m_row.group(1)), 1)
+                if avail_num is None:
+                    avail_num = int(m_row.group(2).replace(",", ""))
+            except Exception:
+                pass
+
+    return avail_num, fee_val
+
+
+def get_short_info(symbol, ce_exch="nasdaq"):
+    """جلب الشورت المتاح (Short Available) ونسبة الفائدة (CTB) تلقائياً"""
+    if not symbol or symbol == "N/A":
+        return {"short_avail": "—", "short_avail_num": None, "borrow_fee": "—", "borrow_fee_num": None}
+    if symbol in SHORT_CACHE:
+        return SHORT_CACHE[symbol]
+
+    avail_num = None
+    fee_val = None
+
+    # 1) المحاولة الأولى: ChartExchange مباشرة
+    try:
+        url = f"https://chartexchange.com/symbol/{ce_exch}-{symbol.lower()}/borrow-fee/"
+        r = requests.get(url, headers=BROWSER_HEADERS, timeout=12)
+        if r.status_code == 200 and r.text:
+            avail_num, fee_val = parse_chartexchange_html(r.text)
+    except Exception:
+        pass
+
+    # 2) المحاولة الثانية (احتياطي لنفس بيانات IBKR): iBorrowDesk API
+    if avail_num is None and fee_val is None:
+        try:
+            r = requests.get(
+                f"https://iborrowdesk.com/api/ticker/{symbol.upper()}",
+                headers={"User-Agent": BROWSER_HEADERS["User-Agent"], "Accept": "application/json"},
+                timeout=10
+            )
+            if r.status_code == 200:
+                data = r.json() or {}
+                series = data.get("real_time") or data.get("daily") or []
+                if isinstance(series, list) and len(series) > 0:
+                    latest = series[-1]
+                    if latest.get("available") is not None:
+                        avail_num = int(float(latest["available"]))
+                    if latest.get("fee") is not None:
+                        fee_val = round(float(latest["fee"]), 1)
+        except Exception:
+            pass
+
+    res = {
+        "short_avail": format_shares(avail_num) if avail_num is not None else "—",
+        "short_avail_num": avail_num,
+        "borrow_fee": f"{fee_val}%" if fee_val is not None else "—",
+        "borrow_fee_num": fee_val
+    }
+    SHORT_CACHE[symbol] = res
+    return res
+
+
 def parse_eps(val):
     if val is None:
         return None
@@ -172,8 +271,46 @@ def calc_rsi(series, period=14):
     return round(float(val), 1)
 
 
+def calc_vwap(df):
+    try:
+        sub = df.tail(5).dropna(subset=["High", "Low", "Close", "Volume"])
+        if sub.empty:
+            return None
+        tp = (sub["High"] + sub["Low"] + sub["Close"]) / 3.0
+        vol = sub["Volume"]
+        total_vol = float(vol.sum())
+        if total_vol <= 0:
+            return None
+        return round(float((tp * vol).sum()) / total_vol, 3)
+    except Exception:
+        return None
+
+
+def find_resistances_and_breakdown(df, current_price):
+    try:
+        sub = df.tail(30).dropna(subset=["Open", "High", "Low", "Close"])
+        if len(sub) < 5:
+            return None, None
+
+        highs_above = [float(h) for h in sub["High"] if current_price * 1.05 <= float(h) <= current_price * 1.40]
+        r1 = round(min(highs_above), 3) if highs_above else round(current_price * 1.15, 3)
+
+        breakdown_head = None
+        for idx in range(len(sub) - 2, -1, -1):
+            row = sub.iloc[idx]
+            o, h, c = float(row["Open"]), float(row["High"]), float(row["Close"])
+            if o > 0 and c < o:
+                drop_pct = ((o - c) / o) * 100
+                if drop_pct >= 7.0 and h > current_price * 1.08:
+                    breakdown_head = round(h, 3)
+                    break
+
+        return r1, breakdown_head
+    except Exception:
+        return None, None
+
+
 def check_former_runner(df):
-    """يفحص هل للسهم تاريخ مضاربي (فزة يومية >= 35% أو قمة يومية >= 45% خلال آخر سنة)"""
     try:
         close = df["Close"].dropna()
         high = df["High"].dropna()
@@ -276,18 +413,37 @@ def translate_to_arabic(text):
     return text
 
 
-def format_news_time(n, content):
+def format_iso_or_ts_ksa(val):
+    if not val:
+        return ""
     try:
-        pub_str = content.get("pubDate") or n.get("pubDate")
-        if pub_str and isinstance(pub_str, str):
-            dt = datetime.fromisoformat(pub_str.replace("Z", "+00:00"))
+        if isinstance(val, (int, float)):
+            return datetime.fromtimestamp(int(val), tz=timezone.utc).astimezone(KSA_TZ).strftime("%Y-%m-%d | %I:%M %p")
+        s = str(val).strip()
+        if "T" in s:
+            dt = datetime.fromisoformat(s.replace("Z", "+00:00"))
+            if dt.tzinfo is None:
+                dt = dt.replace(tzinfo=timezone.utc)
             return dt.astimezone(KSA_TZ).strftime("%Y-%m-%d | %I:%M %p")
-        ts = n.get("providerPublishTime") or content.get("providerPublishTime")
-        if ts:
-            return datetime.fromtimestamp(int(ts), tz=timezone.utc).astimezone(KSA_TZ).strftime("%Y-%m-%d | %I:%M %p")
+        for fmt in ("%Y-%m-%d %H:%M:%S", "%Y-%m-%d"):
+            try:
+                dt = datetime.strptime(s[:19], fmt).replace(tzinfo=timezone.utc)
+                return dt.astimezone(KSA_TZ).strftime("%Y-%m-%d | %I:%M %p")
+            except Exception:
+                continue
     except Exception:
         pass
     return ""
+
+
+def format_news_time(n, content):
+    pub_str = content.get("pubDate") or n.get("pubDate")
+    if pub_str:
+        res = format_iso_or_ts_ksa(pub_str)
+        if res:
+            return res
+    ts = n.get("providerPublishTime") or content.get("providerPublishTime")
+    return format_iso_or_ts_ksa(ts)
 
 
 def fetch_fmp_endpoints(urls):
@@ -359,7 +515,7 @@ def fetch_nasdaq_ipos():
 
 def fetch_earnings_calendar():
     headers = {
-        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+        "User-Agent": BROWSER_HEADERS["User-Agent"],
         "Accept": "application/json, text/plain, */*",
         "Origin": "https://www.nasdaq.com",
         "Referer": "https://www.nasdaq.com/"
@@ -398,7 +554,7 @@ def fetch_earnings_calendar():
     return earnings[:35]
 
 
-def fetch_stock_news(symbol, float_str="—"):
+def fetch_stock_news(symbol):
     news_items = []
     try:
         for n in (yf.Ticker(symbol).news or [])[:2]:
@@ -409,8 +565,6 @@ def fetch_stock_news(symbol, float_str="—"):
             published_at = format_news_time(n, content)
             if title:
                 news_items.append({
-                    "symbol": symbol,
-                    "float": float_str,
                     "title": translate_to_arabic(title),
                     "title_en": title,
                     "sentiment": analyze_sentiment(title),
@@ -421,6 +575,69 @@ def fetch_stock_news(symbol, float_str="—"):
     except Exception:
         pass
     return news_items
+
+
+def fetch_market_news():
+    market_news = []
+    seen = set()
+
+    if FMP_KEY:
+        urls = [
+            f"https://financialmodelingprep.com/stable/news/stock-latest?page=0&limit=25&apikey={FMP_KEY}",
+            f"https://financialmodelingprep.com/api/v3/stock_news?limit=25&apikey={FMP_KEY}",
+            f"https://financialmodelingprep.com/stable/news/general-latest?page=0&limit=25&apikey={FMP_KEY}"
+        ]
+        raw = fetch_fmp_endpoints(urls)
+        for item in raw[:25]:
+            if not isinstance(item, dict):
+                continue
+            title = item.get("title")
+            if not title or title in seen:
+                continue
+            if any(k in title.lower() for k in EXCLUDED_KEYWORDS):
+                continue
+            seen.add(title)
+            sym = item.get("symbol") or "السوق العام"
+            link = item.get("url") or item.get("link") or "https://finance.yahoo.com/news/"
+            publisher = item.get("publisher") or item.get("site") or "Market News"
+            published_at = format_iso_or_ts_ksa(item.get("publishedDate") or item.get("date"))
+            market_news.append({
+                "symbol": sym,
+                "title": translate_to_arabic(title),
+                "title_en": title,
+                "sentiment": analyze_sentiment(title),
+                "publisher": publisher,
+                "published_at": published_at,
+                "link": link
+            })
+
+    if len(market_news) < 8:
+        for idx_sym in ("SPY", "QQQ", "IWM"):
+            try:
+                for n in (yf.Ticker(idx_sym).news or [])[:5]:
+                    content = n.get("content", n)
+                    title = content.get("title") or n.get("title")
+                    if not title or title in seen:
+                        continue
+                    if any(k in title.lower() for k in EXCLUDED_KEYWORDS):
+                        continue
+                    seen.add(title)
+                    link = (content.get("canonicalUrl") or {}).get("url") or content.get("link") or n.get("link") or "https://finance.yahoo.com/news/"
+                    publisher = (content.get("provider") or {}).get("displayName") or n.get("publisher") or "Yahoo Finance"
+                    published_at = format_news_time(n, content)
+                    market_news.append({
+                        "symbol": idx_sym,
+                        "title": translate_to_arabic(title),
+                        "title_en": title,
+                        "sentiment": analyze_sentiment(title),
+                        "publisher": publisher,
+                        "published_at": published_at,
+                        "link": link
+                    })
+            except Exception:
+                continue
+
+    return market_news[:25]
 
 
 def load_existing_data():
@@ -449,6 +666,10 @@ def merge_daily_stocks(old_stocks, new_stocks):
             f_num = get_float_num(sym)
             s["float"] = format_shares(f_num)
         if is_float_allowed(s.get("track"), f_num):
+            if "news" not in s:
+                s["news"] = fetch_stock_news(sym)
+            if "short_avail" not in s:
+                s.update(get_short_info(sym, s.get("ce_exchange", "nasdaq")))
             merged[sym] = s
             order.append(sym)
     for s in new_stocks:
@@ -458,19 +679,6 @@ def merge_daily_stocks(old_stocks, new_stocks):
             order.remove(sym)
         order.insert(0, sym)
     return [merged[sym] for sym in order]
-
-
-def merge_daily_news(old_news, new_news):
-    valid_old = [n for n in old_news if n.get("sentiment") and n.get("title_en")]
-    seen, combined = set(), []
-    for n in new_news + valid_old:
-        key = (n.get("symbol"), n.get("title_en") or n.get("title"))
-        if key not in seen:
-            seen.add(key)
-            if not n.get("float") or n.get("float") == "—":
-                n["float"] = get_float_shares(n.get("symbol"))
-            combined.append(n)
-    return combined[:35]
 
 
 def update_history(history, new_stocks, today_str):
@@ -495,7 +703,6 @@ def update_history(history, new_stocks, today_str):
     history = [h for h in history if h.get("date", "") >= cutoff][:40]
 
     for h in history:
-        # إذا كانت صفقة زخم مغلقة مسبقاً بنهاية يومها، لا يتم تمديدها أو تعديلها
         if h.get("closed"):
             continue
 
@@ -515,7 +722,6 @@ def update_history(history, new_stocks, today_str):
             base = h["signal_price"] if h["signal_price"] > 0 else 1
 
             if is_momentum and is_past_day:
-                # إغلاق نتيجة الزخم على شمعة يوم الإشارة فقط بدون تمديد لأيام أخرى
                 df_day = df[df.index.strftime("%Y-%m-%d") == sig_date]
                 if not df_day.empty:
                     curr = round(float(df_day["Close"].squeeze().iloc[-1]), 3)
@@ -534,7 +740,6 @@ def update_history(history, new_stocks, today_str):
                         h["status"] = "فشل (انتهى اليوم)"
                 h["closed"] = True
             else:
-                # تحديث حي لصفقات اليوم أو صفقات الارتكاز (سوينق)
                 curr = round(float(df["Close"].squeeze().iloc[-1]), 3)
                 h["current_price"] = curr
                 h["change_pct"] = round(((curr - base) / base) * 100, 1)
@@ -560,7 +765,7 @@ def update_history(history, new_stocks, today_str):
 def fetch_candidates():
     res = get_fmp_list()
     if not res:
-        return [], []
+        return []
 
     valid_items = {}
     for item in res:
@@ -575,9 +780,8 @@ def fetch_candidates():
 
     symbols = list(valid_items.keys())
     if not symbols:
-        return [], []
+        return []
 
-    # تحميل مجمّع لسنة كاملة لفحص التاريخ المضاربي (Former Runner) في نفس الطلب
     batch_df = None
     single_mode = len(symbols) == 1
     try:
@@ -592,7 +796,7 @@ def fetch_candidates():
     except Exception as e:
         print(f"Batch download error: {e}")
 
-    stocks, all_news = [], []
+    stocks = []
     scan_time = now_ksa().strftime("%I:%M %p")
 
     for sym, item in valid_items.items():
@@ -605,11 +809,14 @@ def fetch_candidates():
 
             close = df["Close"].dropna()
             low_s = df["Low"].dropna()
+            vol_s = df["Volume"].dropna()
             price = round(float(close.iloc[-1]), 3)
+            curr_vol = float(vol_s.iloc[-1]) if not vol_s.empty else 0.0
             rsi = calc_rsi(close)
             if rsi is None:
                 continue
             ma20 = round(float(close.rolling(20).mean().iloc[-1]), 3)
+            vwap = calc_vwap(df)
             has_candle_confirm, candle_signals = analyze_candle_behavior(df)
 
             track, status = None, ""
@@ -638,26 +845,38 @@ def fetch_candidates():
             if not is_float_allowed(track, float_num):
                 continue
 
+            float_rotation = round(curr_vol / float_num, 2) if (float_num and float_num > 0) else 0.0
+            r1, breakdown_head = find_resistances_and_breakdown(df, price)
             is_runner, best_spike = check_former_runner(df)
+
             float_str = format_shares(float_num)
+            vol_str = format_shares(curr_vol)
             recent_low = float(low_s.tail(2).min())
             entry = round(max(recent_low * 0.995, price * 0.96), 3) if track == "pivot" else round(price * 0.98, 3)
             stop = round(entry * 0.92, 3)
             t20 = round(entry * 1.20, 3)
             t30 = round(entry * 1.30, 3)
+            exchange = str(item.get("exchangeShortName") or "nasdaq").lower()
+            ce_exch = "nyseamerican" if "amex" in exchange else "nasdaq"
+            short_info = get_short_info(sym, ce_exch)
 
-            stocks.append({
+            stock_obj = {
                 "symbol": sym, "name": item.get("companyName", ""), "price": price,
-                "track": track, "status": status, "rsi": rsi, "ma20": ma20,
-                "float": float_str, "former_runner": is_runner, "max_spike": best_spike,
+                "track": track, "status": status, "rsi": rsi, "ma20": ma20, "vwap": vwap,
+                "float": float_str, "volume": vol_str, "float_rotation": float_rotation,
+                "r1": r1, "breakdown_head": breakdown_head,
+                "former_runner": is_runner, "max_spike": best_spike,
+                "ce_exchange": ce_exch,
                 "entry": entry, "stop": stop, "target20": t20, "target30": t30,
-                "sector": item.get("industry", "غير محدد"), "scanned_at": scan_time
-            })
-            all_news.extend(fetch_stock_news(sym, float_str))
+                "sector": item.get("industry", "غير محدد"), "scanned_at": scan_time,
+                "news": fetch_stock_news(sym)
+            }
+            stock_obj.update(short_info)
+            stocks.append(stock_obj)
         except Exception:
             continue
 
-    return stocks[:20], all_news[:25]
+    return stocks[:20]
 
 
 if __name__ == "__main__":
@@ -666,14 +885,14 @@ if __name__ == "__main__":
     updated_str = t_ksa.strftime("%Y-%m-%d | %I:%M %p بتوقيت السعودية")
 
     old_data = load_existing_data()
-    new_stocks, new_news = fetch_candidates()
+    new_stocks = fetch_candidates()
 
     if old_data.get("date") == today_str:
         stocks = merge_daily_stocks(old_data.get("stocks", []), new_stocks)
-        news = merge_daily_news(old_data.get("news", []), new_news)
     else:
-        stocks, news = new_stocks, new_news
+        stocks = new_stocks
 
+    news = fetch_market_news()
     history = update_history(old_data.get("history", []), new_stocks, today_str)
     ipos = fetch_nasdaq_ipos()
     earnings = fetch_earnings_calendar()
@@ -684,4 +903,4 @@ if __name__ == "__main__":
     }
     with open("data.json", "w", encoding="utf-8") as f:
         json.dump(output, f, ensure_ascii=False, indent=2)
-    print(f"Saved ({today_str}): {len(stocks)} stocks, {len(news)} news, {len(history)} history, {len(ipos)} IPOs, {len(earnings)} earnings.")
+    print(f"Saved ({today_str}): {len(stocks)} stocks, {len(news)} market news, {len(history)} history, {len(ipos)} IPOs, {len(earnings)} earnings.")
