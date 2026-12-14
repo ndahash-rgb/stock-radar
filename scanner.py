@@ -378,10 +378,35 @@ def calc_vwap(df):
 
 
 def enrich_with_intraday_vwap(stocks):
-    """حساب الـ VWAP اللحظي الحقيقي (شموع 5 دقائق لليوم الحالي) للأسهم المختارة فقط"""
+    """حساب الـ VWAP اللحظي الحقيقي (شموع 5 دقائق لليوم الحالي) عبر FMP أولاً ثم yfinance"""
     if not stocks:
         return stocks
-    symbols = [s["symbol"] for s in stocks]
+
+    today_ny_str = datetime.now(NY_TZ).strftime("%Y-%m-%d")
+    remaining = []
+
+    for s in stocks:
+        sym = s["symbol"]
+        c5 = fetch_fmp_intraday_5m(sym, today_ny_str) or fetch_fmp_intraday_5m(sym, None)
+        if c5:
+            tot_vol = sum(r["volume"] for r in c5 if r["volume"] > 0)
+            if tot_vol > 0:
+                tp_vol = sum(((r["high"] + r["low"] + r["close"]) / 3.0) * r["volume"] for r in c5 if r["volume"] > 0)
+                true_vwap = round(tp_vol / tot_vol, 3)
+                s["vwap"] = true_vwap
+                if "ممتد" in str(s.get("status", "")) and true_vwap < s["price"]:
+                    new_entry = round(max(true_vwap, s["price"] * 0.92), 3)
+                    s["entry"] = new_entry
+                    s["stop"] = round(new_entry * 0.92, 3)
+                    s["target20"] = round(new_entry * 1.20, 3)
+                    s["target30"] = round(new_entry * 1.30, 3)
+                continue
+        remaining.append(s)
+
+    if not remaining:
+        return stocks
+
+    symbols = [s["symbol"] for s in remaining]
     try:
         single_mode = len(symbols) == 1
         intra_df = yf.download(
@@ -396,7 +421,7 @@ def enrich_with_intraday_vwap(stocks):
         if intra_df is None or intra_df.empty:
             return stocks
 
-        for s in stocks:
+        for s in remaining:
             sym = s["symbol"]
             try:
                 if single_mode:
@@ -417,7 +442,6 @@ def enrich_with_intraday_vwap(stocks):
                     tp = (sub["High"] + sub["Low"] + sub["Close"]) / 3.0
                     true_vwap = round(float((tp * vol).sum()) / total_vol, 3)
                     s["vwap"] = true_vwap
-                    # تحديث منطقة الدخول للأسهم الممتدة لتعتمد على الـ VWAP اللحظي الدقيق
                     if "ممتد" in str(s.get("status", "")) and true_vwap < s["price"]:
                         new_entry = round(max(true_vwap, s["price"] * 0.92), 3)
                         s["entry"] = new_entry
@@ -622,11 +646,148 @@ def fetch_fmp_endpoints(urls):
     return []
 
 
+def fetch_fmp_intraday_5m(symbol, date_str=None):
+    """سحب شموع 5 دقائق من FMP للجلسة الحالية (شاملة البري-ماركت والأفتر-آورز)"""
+    if not FMP_KEY or not symbol:
+        return []
+    urls = [
+        f"https://financialmodelingprep.com/stable/historical-chart/5min?symbol={symbol}&apikey={FMP_KEY}",
+        f"https://financialmodelingprep.com/api/v3/historical-chart/5min/{symbol}?apikey={FMP_KEY}"
+    ]
+    for url in urls:
+        try:
+            r = requests.get(url, timeout=12)
+            data = r.json()
+            if isinstance(data, list) and len(data) > 0:
+                candles = []
+                for row in data:
+                    if not isinstance(row, dict):
+                        continue
+                    dt_s = str(row.get("date") or "")
+                    if date_str and not dt_s.startswith(date_str):
+                        continue
+                    c = parse_num(row.get("close"))
+                    h = parse_num(row.get("high"))
+                    l = parse_num(row.get("low"))
+                    o = parse_num(row.get("open"))
+                    v = parse_num(row.get("volume")) or 0.0
+                    if c is not None and h is not None and l is not None:
+                        candles.append({
+                            "date": dt_s,
+                            "open": o if o is not None else c,
+                            "high": h,
+                            "low": l,
+                            "close": c,
+                            "volume": v
+                        })
+                # ترتيب زمني تصاعدي من الأقدم للأحدث
+                candles.sort(key=lambda x: x["date"])
+                if candles:
+                    return candles
+        except Exception:
+            continue
+    return []
+
+
+def fetch_fmp_batch_quotes(symbols):
+    """سحب أسعار لحظية وتداول ممتد دفعة واحدة من FMP"""
+    quotes_map = {}
+    if not FMP_KEY or not symbols:
+        return quotes_map
+    for i in range(0, len(symbols), 60):
+        chunk = ",".join(symbols[i:i + 60])
+        urls = [
+            f"https://financialmodelingprep.com/stable/batch-quote?symbols={chunk}&apikey={FMP_KEY}",
+            f"https://financialmodelingprep.com/api/v3/quote/{chunk}?apikey={FMP_KEY}"
+        ]
+        for url in urls:
+            try:
+                r = requests.get(url, timeout=12)
+                data = r.json()
+                if isinstance(data, list) and len(data) > 0:
+                    for q in data:
+                        if not isinstance(q, dict):
+                            continue
+                        sym = str(q.get("symbol") or "").strip().upper()
+                        prc = parse_num(q.get("price"))
+                        if sym and prc is not None and prc > 0:
+                            quotes_map[sym] = {
+                                "price": prc,
+                                "pct": parse_num(q.get("changesPercentage")) or 0.0,
+                                "vol": parse_num(q.get("volume")) or 0.0,
+                                "prev_close": parse_num(q.get("previousClose"))
+                            }
+                    if quotes_map:
+                        break
+            except Exception:
+                continue
+    return quotes_map
+
+
 def fetch_extended_hours_snapshot(symbols, session_code):
-    """سحب أسعار وفوليوم البري-ماركت والأفتر-آورز بدقة عبر شموع 5 دقائق من yfinance (بديل مضمون 100% لرابط v7)"""
+    """سحب بيانات البري-ماركت والأفتر-آورز عبر FMP أولاً (5min + batch quote) مع احتياطي yfinance"""
     if session_code not in ("pre", "after") or not symbols:
         return {}
     snap = {}
+    ny_now = datetime.now(NY_TZ)
+    today_ny_str = ny_now.strftime("%Y-%m-%d")
+
+    # 1. محاولة السحب السريع عبر FMP batch quote + 5min لأهم المرشحين
+    if FMP_KEY:
+        fmp_quotes = fetch_fmp_batch_quotes(symbols)
+        for sym, q in fmp_quotes.items():
+            prc = q["price"]
+            prev_c = q.get("prev_close")
+            pct = q.get("pct") or 0.0
+            if prev_c and prev_c > 0:
+                pct = ((prc - prev_c) / prev_c) * 100.0
+            snap[sym] = {
+                "price": round(prc, 3),
+                "pct": round(pct, 2),
+                "vol": float(q.get("vol") or 0.0)
+            }
+
+        # تدقيق شموع 5 دقائق من FMP لأول 80 سهماً لحساب فوليوم الجلسة الممتدة بدقة
+        for sym in symbols[:80]:
+            try:
+                c5 = fetch_fmp_intraday_5m(sym, today_ny_str)
+                if not c5:
+                    c5 = fetch_fmp_intraday_5m(sym, None)
+                if not c5:
+                    continue
+                last_c = c5[-1]["close"]
+                if last_c <= 0:
+                    continue
+                ext_candles = []
+                for row in c5:
+                    dt_s = row["date"]
+                    try:
+                        hh, mm = map(int, dt_s.split(" ")[1].split(":")[:2])
+                        m_day = hh * 60 + mm
+                    except Exception:
+                        continue
+                    if session_code == "pre" and m_day < 570:
+                        ext_candles.append(row)
+                    elif session_code == "after" and m_day >= 960:
+                        ext_candles.append(row)
+
+                if ext_candles:
+                    ext_vol = sum(r["volume"] for r in ext_candles)
+                    base_p = snap.get(sym, {}).get("price") or last_c
+                    pct_val = snap.get(sym, {}).get("pct") or 0.0
+                    snap[sym] = {
+                        "price": round(last_c, 3),
+                        "pct": round(pct_val, 2),
+                        "vol": max(ext_vol, snap.get(sym, {}).get("vol") or 0.0)
+                    }
+            except Exception:
+                continue
+
+        if len(snap) >= 20:
+            print(f"[FMP-EXTENDED-{session_code.upper()}] Loaded {len(snap)} tickers via FMP")
+            return snap
+
+    # 2. احتياطي yfinance إذا لم يرجع FMP كفاية
     try:
         single_mode = len(symbols) == 1
         df = yf.download(
@@ -638,74 +799,57 @@ def fetch_extended_hours_snapshot(symbols, session_code):
             threads=True,
             progress=False
         )
-        if df is None or df.empty:
-            return {}
-
-        ny_now = datetime.now(NY_TZ)
-        today_ny_str = ny_now.strftime("%Y-%m-%d")
-
-        for sym in symbols:
-            try:
-                if single_mode:
-                    sub = df
-                elif hasattr(df.columns, "levels") and sym in df.columns.get_level_values(0):
-                    sub = df[sym]
-                elif hasattr(df.columns, "levels") and sym in df.columns.get_level_values(1):
-                    sub = df.xs(sym, axis=1, level=1)
-                else:
+        if df is not None and not df.empty:
+            for sym in symbols:
+                if sym in snap:
                     continue
-
-                sub = sub.dropna(subset=["Close"])
-                if sub.empty:
-                    continue
-
-                idx_ny = sub.index
-                if idx_ny.tz is None:
-                    idx_ny = idx_ny.tz_localize("UTC").tz_convert(NY_TZ)
-                else:
-                    idx_ny = idx_ny.tz_convert(NY_TZ)
-
-                sub = sub.copy()
-                sub.index = idx_ny
-
-                # أحدث سعر في التداول الممتد
-                last_price = float(sub["Close"].iloc[-1])
-                if last_price <= 0:
-                    continue
-
-                if session_code == "pre":
-                    # شموع البري-ماركت اليوم (04:00 -> 09:30 نيويورك)
-                    today_mask = sub.index.strftime("%Y-%m-%d") == today_ny_str
-                    pre_df = sub[today_mask & ((sub.index.hour * 60 + sub.index.minute) < 570)]
-                    prev_df = sub[~today_mask]
-                    if pre_df.empty or prev_df.empty:
+                try:
+                    if single_mode:
+                        sub = df
+                    elif hasattr(df.columns, "levels") and sym in df.columns.get_level_values(0):
+                        sub = df[sym]
+                    elif hasattr(df.columns, "levels") and sym in df.columns.get_level_values(1):
+                        sub = df.xs(sym, axis=1, level=1)
+                    else:
                         continue
-                    ref_close = float(prev_df["Close"].iloc[-1])
-                    ext_vol = float(pre_df["Volume"].fillna(0).sum())
-                else:
-                    # شموع الأفتر-آورز اليوم (بعد 16:00 نيويورك)
+                    sub = sub.dropna(subset=["Close"])
+                    if sub.empty:
+                        continue
+                    idx_ny = sub.index
+                    if idx_ny.tz is None:
+                        idx_ny = idx_ny.tz_localize("UTC").tz_convert(NY_TZ)
+                    else:
+                        idx_ny = idx_ny.tz_convert(NY_TZ)
+                    sub = sub.copy()
+                    sub.index = idx_ny
+                    last_price = float(sub["Close"].iloc[-1])
+                    if last_price <= 0:
+                        continue
                     today_mask = sub.index.strftime("%Y-%m-%d") == today_ny_str
                     mins_arr = sub.index.hour * 60 + sub.index.minute
-                    after_df = sub[today_mask & (mins_arr >= 960)]
-                    reg_df = sub[today_mask & (mins_arr < 960)]
-                    if after_df.empty:
-                        continue
-                    if not reg_df.empty:
-                        ref_close = float(reg_df["Close"].iloc[-1])
-                    else:
+                    if session_code == "pre":
+                        pre_df = sub[today_mask & (mins_arr < 570)]
                         prev_df = sub[~today_mask]
-                        ref_close = float(prev_df["Close"].iloc[-1]) if not prev_df.empty else last_price
-                    ext_vol = float(after_df["Volume"].fillna(0).sum())
-
-                pct = ((last_price - ref_close) / ref_close * 100.0) if ref_close > 0 else 0.0
-                snap[sym] = {
-                    "price": round(last_price, 3),
-                    "pct": round(pct, 2),
-                    "vol": ext_vol
-                }
-            except Exception:
-                continue
-        print(f"[EXTENDED-{session_code.upper()}] Fetched live extended-hours data for {len(snap)} tickers")
+                        if pre_df.empty or prev_df.empty:
+                            continue
+                        ref_close = float(prev_df["Close"].iloc[-1])
+                        ext_vol = float(pre_df["Volume"].fillna(0).sum())
+                    else:
+                        after_df = sub[today_mask & (mins_arr >= 960)]
+                        reg_df = sub[today_mask & (mins_arr < 960)]
+                        if after_df.empty:
+                            continue
+                        if not reg_df.empty:
+                            ref_close = float(reg_df["Close"].iloc[-1])
+                        else:
+                            prev_df = sub[~today_mask]
+                            ref_close = float(prev_df["Close"].iloc[-1]) if not prev_df.empty else last_price
+                        ext_vol = float(after_df["Volume"].fillna(0).sum())
+                    pct = ((last_price - ref_close) / ref_close * 100.0) if ref_close > 0 else 0.0
+                    snap[sym] = {"price": round(last_price, 3), "pct": round(pct, 2), "vol": ext_vol}
+                except Exception:
+                    continue
+        print(f"[EXTENDED-{session_code.upper()}] Total extended tickers: {len(snap)}")
     except Exception as e:
         print(f"[EXTENDED] Error: {e}")
     return snap
