@@ -1,6 +1,6 @@
 {
   "date": "2026-12-14",
-  "updated_at": "2026-12-14 | 06:40 AM بتوقيت السعودية",
+  "updated_at": "2026-12-14 | 06:49 AM بتوقيت السعودية",
   "stocks": [
     {
       "symbol": "OMSE",
@@ -24,7 +24,7 @@
       "target20": 5.468,
       "target30": 5.924,
       "sector": "Oil & Gas Equipment & Services",
-      "scanned_at": "06:40 AM",
+      "scanned_at": "06:50 AM",
       "news": [
         {
           "title": "OMS Energy: 3 نصائح رئيسية للمستثمرين على المدى الطويل",
@@ -43,10 +43,10 @@
           "link": "https://www.fool.com/earnings/call-transcripts/2026/11/26/oms-energy-omse-q2-2027-earnings-call-transcript/"
         }
       ],
-      "short_avail": "—",
-      "short_avail_num": null,
-      "borrow_fee": "—",
-      "borrow_fee_num": null
+      "short_avail": "1.10M",
+      "short_avail_num": 1100000,
+      "borrow_fee": "3.6%",
+      "borrow_fee_num": 3.6
     },
     {
       "symbol": "CNCK",
@@ -70,7 +70,7 @@
       "target20": 1.34,
       "target30": 1.452,
       "sector": "Financial - Capital Markets",
-      "scanned_at": "06:40 AM",
+      "scanned_at": "06:50 AM",
       "news": [
         {
           "title": "3 أسهم مشفرة تستغل الضغط من أجل الحفظ الآمن الكمي",
@@ -89,10 +89,10 @@
           "link": "https://finance.yahoo.com/markets/stocks/articles/coincheck-group-n-v-cnck-133501503.html"
         }
       ],
-      "short_avail": "—",
-      "short_avail_num": null,
-      "borrow_fee": "—",
-      "borrow_fee_num": null
+      "short_avail": "650K",
+      "short_avail_num": 650000,
+      "borrow_fee": "93.0%",
+      "borrow_fee_num": 93.0
     },
     {
       "symbol": "CSIQ",
@@ -116,7 +116,7 @@
       "target20": 4.262,
       "target30": 4.618,
       "sector": "Solar",
-      "scanned_at": "06:40 AM",
+      "scanned_at": "06:50 AM",
       "news": [
         {
           "title": "تشهد أسهم شركة Canadian Solar (CSIQ) انخفاضًا في القيمة العادلة حيث يركز المحللون على مخاطر السيولة",
@@ -135,10 +135,10 @@
           "link": "https://stocktwits.com/news-articles/markets/equity/csiq-bhf-stocks-crash-to-new-multi-year-lows-here-s-what-investors-are-watching/cN5WpjHR9Mw"
         }
       ],
-      "short_avail": "—",
-      "short_avail_num": null,
-      "borrow_fee": "—",
-      "borrow_fee_num": null
+      "short_avail": "250K",
+      "short_avail_num": 250000,
+      "borrow_fee": "2.4%",
+      "borrow_fee_num": 2.4
     },
     {
       "symbol": "VRXA",
@@ -162,7 +162,7 @@
       "target20": 2.311,
       "target30": 2.504,
       "sector": "Biotechnology",
-      "scanned_at": "06:40 AM",
+      "scanned_at": "06:50 AM",
       "news": [
         {
           "title": "الخروج مع الفئران، مع الرقائق: مستقبل اختبار المخدرات هنا",
@@ -181,13 +181,22 @@
           "link": "https://www.barrons.com/articles/veraxa-biotech-stock-fda-animal-testing-5ac95cb7?siteid=yhoof2&yptr=yahoo"
         }
       ],
-      "short_avail": "—",
-      "short_avail_num": null,
-      "borrow_fee": "—",
-      "borrow_fee_num": null
+      "short_avail": "250K",
+      "short_avail_num": 250000,
+      "borrow_fee": "154.1%",
+      "borrow_fee_num": 154.1
     }
   ],
   "news": [
+    {
+      "symbol": "MSFT",
+      "title": "رئيس مايكروسوفت يحذر من أن الافتقار إلى ثقة الجمهور قد يعيق ابتكار الذكاء الاصطناعي",
+      "title_en": "Microsoft president warns lack of public trust could hold back AI innovation",
+      "sentiment": "negative",
+      "publisher": "CNBC",
+      "published_at": "2026-12-14 | 01:39 AM",
+      "link": "https://www.cnbc.com/2026/12/14/microsoft-ai-safety-public-trust.html"
+    },
     {
       "symbol": "HURC",
       "title": "شركات Hurco تتطلع إلى تحول مقنع",
@@ -244,7 +253,7 @@
     },
     {
       "symbol": "MSFT",
-      "title": "أكبر شركة طيران في الهند تلغي مئات الرحلات الجوية وسط انقطاع مايكروسوفت العالمي",
+      "title": "أكبر شركة طيران في الهند تلغي مئات الرحلات الجوية وسط انقطاع خدمة مايكروسوفت عالميًا",
       "title_en": "India's largest airline cancels hundreds of flights amid global Microsoft outage",
       "sentiment": "neutral",
       "publisher": "CNBC",
@@ -343,7 +352,7 @@
     },
     {
       "symbol": "PFG",
-      "title": "يتمتع مستثمرو PFG بفرصة الانضمام إلى التحقيق في عمليات الاحتيال التي تجريها شركة Principal Financial Group, Inc. من خلال قانون SBS",
+      "title": "يتمتع مستثمرو PFG بفرصة الانضمام إلى تحقيقات الاحتيال التي تجريها شركة Principal Financial Group, Inc. من خلال قانون SBS",
       "title_en": "PFG Investors Have Opportunity to Join Principal Financial Group, Inc. Fraud Investigation with SBS Law",
       "sentiment": "negative",
       "publisher": "Business Wire",
@@ -403,15 +412,6 @@
       "publisher": "Globe News Wire",
       "published_at": "2026-12-14 | 12:07 AM",
       "link": "https://www.globenewswire.com/news-release/2026/12/14/3420401/0/en/volt-information-sciences-data-breach-investigation-edelson-lechtzin-llp-probes-class-action-claims-after-names-and-social-security-numbers-are-exposed.html"
-    },
-    {
-      "symbol": "BNO",
-      "title": "يواصل الذهب انتعاشه مع تهدئة انخفاض أسعار النفط لمخاوف التضخم؛ تكساس تشتري سبائك بقيمة 500 مليون دولار",
-      "title_en": "Gold extends rebound as falling oil prices ease inflation fears; Texas buys US$500 million in bullion",
-      "sentiment": "neutral",
-      "publisher": "Proactive Investors",
-      "published_at": "2026-12-14 | 12:02 AM",
-      "link": "https://www.proactiveinvestors.com/companies/news/1103451"
     }
   ],
   "history": [
