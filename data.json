@@ -1,6 +1,6 @@
 {
   "date": "2026-12-14",
-  "updated_at": "2026-12-14 | 02:30 PM بتوقيت السعودية",
+  "updated_at": "2026-12-14 | 04:35 PM بتوقيت السعودية",
   "stocks": [
     {
       "symbol": "OMSE",
@@ -24,7 +24,7 @@
       "target20": 5.468,
       "target30": 5.924,
       "sector": "Oil & Gas Equipment & Services",
-      "scanned_at": "02:30 PM",
+      "scanned_at": "04:35 PM",
       "news": [
         {
           "title": "OMS Energy: 3 نصائح رئيسية للمستثمرين على المدى الطويل",
@@ -43,8 +43,8 @@
           "link": "https://www.fool.com/earnings/call-transcripts/2026/11/26/oms-energy-omse-q2-2027-earnings-call-transcript/"
         }
       ],
-      "short_avail": "1.10M",
-      "short_avail_num": 1100000,
+      "short_avail": "450K",
+      "short_avail_num": 450000,
       "borrow_fee": "3.6%",
       "borrow_fee_num": 3.6
     },
@@ -70,7 +70,7 @@
       "target20": 1.34,
       "target30": 1.452,
       "sector": "Financial - Capital Markets",
-      "scanned_at": "02:30 PM",
+      "scanned_at": "04:35 PM",
       "news": [
         {
           "title": "3 أسهم مشفرة تستغل الضغط من أجل الحفظ الآمن الكمي",
@@ -89,8 +89,8 @@
           "link": "https://finance.yahoo.com/markets/stocks/articles/coincheck-group-n-v-cnck-133501503.html"
         }
       ],
-      "short_avail": "650K",
-      "short_avail_num": 650000,
+      "short_avail": "700K",
+      "short_avail_num": 700000,
       "borrow_fee": "93.0%",
       "borrow_fee_num": 93.0
     },
@@ -116,7 +116,7 @@
       "target20": 4.262,
       "target30": 4.618,
       "sector": "Solar",
-      "scanned_at": "02:30 PM",
+      "scanned_at": "04:35 PM",
       "news": [
         {
           "title": "تشهد أسهم شركة Canadian Solar (CSIQ) انخفاضًا في القيمة العادلة حيث يركز المحللون على مخاطر السيولة",
@@ -135,8 +135,8 @@
           "link": "https://stocktwits.com/news-articles/markets/equity/csiq-bhf-stocks-crash-to-new-multi-year-lows-here-s-what-investors-are-watching/cN5WpjHR9Mw"
         }
       ],
-      "short_avail": "250K",
-      "short_avail_num": 250000,
+      "short_avail": "70K",
+      "short_avail_num": 70000,
       "borrow_fee": "2.4%",
       "borrow_fee_num": 2.4
     },
@@ -162,7 +162,7 @@
       "target20": 2.311,
       "target30": 2.504,
       "sector": "Biotechnology",
-      "scanned_at": "02:30 PM",
+      "scanned_at": "04:35 PM",
       "news": [
         {
           "title": "الخروج مع الفئران، مع الرقائق: مستقبل اختبار المخدرات هنا",
@@ -189,229 +189,229 @@
   ],
   "news": [
     {
+      "symbol": "RCAT",
+      "title": "تذكّر كابلان فوكس المستثمرين الذين تكبدوا خسائر كبيرة في شركة Red Cat Holdings, Inc. (RCAT) بالبحث عن دور قيادي قبل الموعد النهائي في 5 فبراير 2027",
+      "title_en": "Kaplan Fox Reminds Red Cat Holdings, Inc. (RCAT) Investors with Significant Losses to Seek a Leadership Role Before Deadline on February 5, 2027",
+      "sentiment": "negative",
+      "publisher": "Newsfile Corp",
+      "published_at": "2026-12-14 | 11:25 AM",
+      "link": "https://www.newsfilecorp.com/release/328539/Kaplan-Fox-Reminds-Red-Cat-Holdings-Inc.-RCAT-Investors-with-Significant-Losses-to-Seek-a-Leadership-Role-Before-Deadline-on-February-5-2027"
+    },
+    {
+      "symbol": "LEEEF",
+      "title": "تكمل LEEF Brands عملية الاستحواذ على مرافق المعالجة، مما يضع الشركة في موقع يسمح لها بالتوسع في الزراعة وتحسين اقتصاديات التشغيل",
+      "title_en": "LEEF Brands Completes Processing Facility Acquisition, Positioning the Company for Expanded Cultivation and Improved Operating Economics",
+      "sentiment": "positive",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-14 | 11:25 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/14/3420683/0/en/leef-brands-completes-processing-facility-acquisition-positioning-the-company-for-expanded-cultivation-and-improved-operating-economics.html"
+    },
+    {
+      "symbol": "WOSGF",
+      "title": "Watches of Switzerland Group PLC (WOSGF) نص دعوة المساهم/المحلل",
+      "title_en": "Watches of Switzerland Group PLC (WOSGF) Shareholder/Analyst Call Transcript",
+      "sentiment": "neutral",
+      "publisher": "Seeking Alpha",
+      "published_at": "2026-12-14 | 11:24 AM",
+      "link": "https://seekingalpha.com/article/4977583-watches-of-switzerland-group-plc-wosgf-shareholder-analyst-call-transcript"
+    },
+    {
+      "symbol": "IMMR",
+      "title": "الانغماس: لا يزال يتم التداول بخصم كبير، وأخشى أن ذلك لن يتغير",
+      "title_en": "Immersion: Still Trades At A Substantial Discount, And I Fear That Will Not Change",
+      "sentiment": "neutral",
+      "publisher": "Seeking Alpha",
+      "published_at": "2026-12-14 | 11:21 AM",
+      "link": "https://seekingalpha.com/article/4977610-immersion-still-trades-at-a-substantial-discount-and-i-fear-that-will-not-change"
+    },
+    {
+      "symbol": "FRHLF",
+      "title": "إتاوات التملك الحر: أرباح تستحق النظر",
+      "title_en": "Freehold Royalties: A Dividend Worth Considering",
+      "sentiment": "positive",
+      "publisher": "Seeking Alpha",
+      "published_at": "2026-12-14 | 11:21 AM",
+      "link": "https://seekingalpha.com/article/4977609-freehold-royalties-stock-dividend-worth-considering"
+    },
+    {
+      "symbol": "AMZN",
+      "title": "لقد ساعدت شركة SpaceX للتو منافس Starlink على أن يصبح أقوى. هل هذا جيد لأسهم SpaceX؟",
+      "title_en": "SpaceX Just Helped a Starlink Rival Get Stronger. Is That Good for SpaceX Stock?",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-14 | 11:21 AM",
+      "link": "https://www.fool.com/investing/2026/12/14/spacex-just-helped-a-starlink-rival-get-stronger-is-that-good-for-spacex-stock/"
+    },
+    {
+      "symbol": "VNET",
+      "title": "VNET: 3 نقاط رئيسية للمستثمرين على المدى الطويل",
+      "title_en": "VNET: 3 Key Takeaways for Long-Term Investors",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-14 | 11:20 AM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/14/vnet-3-key-takeaways-for-long-term-investors/"
+    },
+    {
+      "symbol": "FMC",
+      "title": "كابلان فوكس تذكّر المستثمرين بدعوى جماعية للأوراق المالية ضد شركة FMC (FMC) - الموعد النهائي هو 19 يناير 2027",
+      "title_en": "Kaplan Fox Reminds Investors of a Securities Class Action Against FMC Corporation (FMC) - Deadline is January 19, 2027",
+      "sentiment": "positive",
+      "publisher": "Newsfile Corp",
+      "published_at": "2026-12-14 | 11:20 AM",
+      "link": "https://www.newsfilecorp.com/release/328537/Kaplan-Fox-Reminds-Investors-of-a-Securities-Class-Action-Against-FMC-Corporation-FMC-Deadline-is-January-19-2027"
+    },
+    {
+      "symbol": "CISC",
+      "title": "يستمر زخم نمو Ciscom حتى نوفمبر 2026",
+      "title_en": "Ciscom Growth Momentum Continues Through November 2026",
+      "sentiment": "positive",
+      "publisher": "Newsfile Corp",
+      "published_at": "2026-12-14 | 11:20 AM",
+      "link": "https://www.newsfilecorp.com/release/328566/Ciscom-Growth-Momentum-Continues-Through-November-2026"
+    },
+    {
+      "symbol": "OMGGF",
+      "title": "تعلن شركة Omai Gold عن قبول الشروط والنطاق لتقييم الأثر البيئي والاجتماعي لمشروع Omai في غيانا",
+      "title_en": "Omai Gold Announces Acceptance of Terms and Scope for Environmental and Social Impact Assessment on the Omai Project in Guyana",
+      "sentiment": "neutral",
+      "publisher": "Newsfile Corp",
+      "published_at": "2026-12-14 | 11:17 AM",
+      "link": "https://www.newsfilecorp.com/release/328565/Omai-Gold-Announces-Acceptance-of-Terms-and-Scope-for-Environmental-and-Social-Impact-Assessment-on-the-Omai-Project-in-Guyana"
+    },
+    {
+      "symbol": "DARE",
+      "title": "تحصل شركة Daré Bioscience على منحة نهائية بقيمة 0.8 مليون دولار لدعم تطوير وسائل منع الحمل غير الهرمونية الجديدة",
+      "title_en": "Daré Bioscience Receives Final $0.8 Million Grant Payment Supporting Development of Novel Non-Hormonal Contraceptive",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-14 | 11:17 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/14/3420681/30757/en/dar%C3%A9-bioscience-receives-final-0-8-million-grant-payment-supporting-development-of-novel-non-hormonal-contraceptive.html"
+    },
+    {
       "symbol": "AVGOP",
-      "title": "Broadcom: 4 أسباب للتراكم بقوة قبل عام 2027",
-      "title_en": "Broadcom: 4 Reasons To Accumulate Aggressively Before 2027",
+      "title": "التنبؤ: سيكون هذا هو سعر سهم Broadcom في عام 2027 بعد نتائج الربع الرابع الهائلة",
+      "title_en": "Prediction: This Will Be Broadcom's Stock Price in 2027 After Its Phenomenal Q4 Results",
       "sentiment": "neutral",
-      "publisher": "Seeking Alpha",
-      "published_at": "2026-12-14 | 09:20 AM",
-      "link": "https://seekingalpha.com/article/4977578-broadcom-4-reasons-to-accumulate-aggressively-before-2027"
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-14 | 11:15 AM",
+      "link": "https://www.fool.com/investing/2026/12/14/prediction-this-will-be-broadcom-s-stock-price-in-2027-after-its-phenomenal-q4-results/"
     },
     {
-      "symbol": "LULU",
-      "title": "تعلن كابلان فوكس عن الموعد النهائي للمدعي الرئيسي وهو 4 يناير 2027 في الدعوى الجماعية للأوراق المالية ضد شركة lululemon Athletica Inc. (اللولو)",
-      "title_en": "Kaplan Fox Announces the Lead Plaintiff Deadline of January 4, 2027 in the Securities Class Action Against lululemon athletica inc. (LULU)",
+      "symbol": "NKE",
+      "title": "هل يجب عليك شراء أسهم Nike قبل 17 ديسمبر؟",
+      "title_en": "Should You Buy Nike Stock Before Dec. 17?",
       "sentiment": "positive",
-      "publisher": "Newsfile Corp",
-      "published_at": "2026-12-14 | 09:20 AM",
-      "link": "https://www.newsfilecorp.com/release/328521/Kaplan-Fox-Announces-the-Lead-Plaintiff-Deadline-of-January-4-2027-in-the-Securities-Class-Action-Against-lululemon-athletica-inc.-LULU"
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-14 | 11:15 AM",
+      "link": "https://www.fool.com/investing/2026/12/14/should-you-buy-nike-stock-before-dec-17/"
     },
     {
-      "symbol": "ANNA",
-      "title": "تعلن شركة AleAnna, Inc. عن إدراجها في مؤشري Russell 2000® وRussell 3000®",
-      "title_en": "AleAnna, Inc. Announces Inclusion in the Russell 2000® and Russell 3000® Indexes",
+      "symbol": "VRSK",
+      "title": "تتحسن نتائج الاكتتاب في الممتلكات والخسائر في الولايات المتحدة خلال الربع الثالث مع تباين اتجاهات الخسارة",
+      "title_en": "U.S. P&C Underwriting Results Improve Through Q3 as Loss Trends Diverge",
       "sentiment": "negative",
       "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-14 | 09:20 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/14/3420526/0/en/aleanna-inc-announces-inclusion-in-the-russell-2000-and-russell-3000-indexes.html"
+      "published_at": "2026-12-14 | 11:15 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/14/3420680/0/en/u-s-p-c-underwriting-results-improve-through-q3-as-loss-trends-diverge.html"
     },
     {
-      "symbol": "SE",
-      "title": "تعتزم شركة بريتيش بتروليوم بيع ما تبقى من أعمالها في مجال النفط والغاز في بحر الشمال إلى شركة Serica Energy مقابل ما يصل إلى 3.6 مليار دولار",
-      "title_en": "BP to sell remaining North Sea oil and gas business to Serica Energy for up to $3.6B",
-      "sentiment": "negative",
-      "publisher": "StockAnalysis",
-      "published_at": "2026-12-14 | 09:18 AM",
-      "link": "https://stockanalysis.com/news/bp-sells-north-sea-business-serica/"
-    },
-    {
-      "symbol": "MSFT",
-      "title": "يؤثر انقطاع خدمة Microsoft على الخدمات السحابية، بعد شهر من حدوث انقطاع كبير",
-      "title_en": "Microsoft Outage Affects Cloud Services, a Month After Major Disruption",
-      "sentiment": "neutral",
-      "publisher": "NYTimes",
-      "published_at": "2026-12-14 | 09:16 AM",
-      "link": "https://www.nytimes.com/2026/12/14/technology/microsoft-azure-outage-meta-instagram-down.html"
-    },
-    {
-      "symbol": "HMR",
-      "title": "حيدمار: 3 نقاط رئيسية للمستثمرين على المدى الطويل",
-      "title_en": "Heidmar: 3 Key Takeaways for Long-Term Investors",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-14 | 09:15 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/14/heidmar-3-key-takeaways-for-long-term-investors/"
-    },
-    {
-      "symbol": "GME",
-      "title": "أصبحت GameStop الآن شركة مقتنيات. هل يمكن لهذا العمل أن يحمله؟",
-      "title_en": "GameStop Is Now a Collectibles Company. Can That Business Carry It?",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-14 | 09:15 AM",
-      "link": "https://www.fool.com/investing/2026/12/14/gamestop-now-collectibles-company-can-that-business-carry-it/"
-    },
-    {
-      "symbol": "CIEN",
-      "title": "تعرف على مخزون الذكاء الاصطناعي الذي قد يرتفع بنسبة 64% في عام 2027",
-      "title_en": "Meet the Artificial Intelligence (AI) Stock That Could Soar 64% in 2027",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-14 | 09:15 AM",
-      "link": "https://www.fool.com/investing/2026/12/14/meet-the-artificial-intelligence-ai-stock-that-could-soar-64-in-2027/"
-    },
-    {
-      "symbol": "RIO",
-      "title": "تستهدف شركة Rio Tinto زيادة حجم النحاس بقيمة 4 مليارات دولار أمريكي حيث تحرر صفقات المحفظة ما يصل إلى 12 مليار دولار أمريكي",
-      "title_en": "Rio Tinto Targets $4 Billion Copper Push as Portfolio Deals Free Up $12 Billion",
-      "sentiment": "positive",
-      "publisher": "MarketBeat",
-      "published_at": "2026-12-14 | 09:12 AM",
-      "link": "https://www.marketbeat.com/instant-alerts/event-rio-tinto-targets-4-billion-copper-push-as-portfolio-deals-free-up-12-billion-2026-12-14/"
-    },
-    {
-      "symbol": "ADX",
-      "title": "عندما يبرد الذكاء الاصطناعي، يدفع ADX مرتين",
-      "title_en": "When AI Cools, ADX Pays Twice",
-      "sentiment": "neutral",
-      "publisher": "Seeking Alpha",
-      "published_at": "2026-12-14 | 09:08 AM",
-      "link": "https://seekingalpha.com/article/4977577-when-ai-cools-adx-pays-twice"
-    },
-    {
-      "symbol": "NVDA",
-      "title": "تشجع كابلان فوكس المستثمرين في شركة NVIDIA (NVDA) الذين يسعون للتعافي على الاتصال بالشركة قبل 8 يناير 2027",
-      "title_en": "Kaplan Fox Encourages NVIDIA Corporation (NVDA) Investors Seeking Recovery to Contact the Firm Before January 8, 2027",
-      "sentiment": "neutral",
-      "publisher": "Newsfile Corp",
-      "published_at": "2026-12-14 | 09:05 AM",
-      "link": "https://www.newsfilecorp.com/release/328520/Kaplan-Fox-Encourages-NVIDIA-Corporation-NVDA-Investors-Seeking-Recovery-to-Contact-the-Firm-Before-January-8-2027"
-    },
-    {
-      "symbol": "TE",
-      "title": "تقدم T1 خطة النقل للقسم 232 لتعزيز سلسلة توريد الطاقة الشمسية الأمريكية",
-      "title_en": "T1 Submits Section 232 Onshoring Plan to Bolster American Solar Supply Chain",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-14 | 09:05 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/14/3420521/0/en/t1-submits-section-232-onshoring-plan-to-bolster-american-solar-supply-chain.html"
-    },
-    {
-      "symbol": "ANT",
-      "title": "لقد اكتشف الإنسان للتو نموذجًا للذكاء الاصطناعي يحاول إخفاء أسبابه. وول ستريت لديها المليارات من الدولارات لإنجاز هذا الأمر بشكل صحيح.",
-      "title_en": "Anthropic Just Caught an AI Model Trying to Hide Its Reasoning. Wall Street Has Billions Riding on Getting This Right.",
-      "sentiment": "neutral",
-      "publisher": "24/7 Wall Street",
-      "published_at": "2026-12-14 | 09:04 AM",
-      "link": "https://247wallst.com/investing/2026/12/14/anthropic-just-caught-an-ai-model-trying-to-hide-its-reasoning-wall-street-has-billions-riding-on-getting-this-right/"
-    },
-    {
-      "symbol": "QDTE",
-      "title": "روك مقابل. QDTE: الاختيار بين الدخل الأسبوعي أو الدخل الذي يدوم",
-      "title_en": "ROCQ Vs. QDTE: A Choice Between Weekly Income Or Income That Lasts",
-      "sentiment": "neutral",
-      "publisher": "Seeking Alpha",
-      "published_at": "2026-12-14 | 09:03 AM",
-      "link": "https://seekingalpha.com/article/4977576-rocq-vs-qdte-a-choice-between-weekly-income-or-income-that-lasts"
-    },
-    {
-      "symbol": "IBKR",
-      "title": "يناقش مؤسس شركة Interactive Brokers السباق على التداول طوال الليل",
-      "title_en": "Interactive Brokers founder discusses the race for OVERNIGHT trading",
-      "sentiment": "neutral",
-      "publisher": "Fox Business",
-      "published_at": "2026-12-14 | 09:00 AM",
-      "link": "https://www.youtube.com/watch?v=7K-FJPkhyN4"
-    },
-    {
-      "symbol": "LCID",
-      "title": "شركة لوسيد مقابل شركة ريفيان للسيارات: ما هي أسهم السيارات الكهربائية التي تتمتع بالمزيد من الارتفاع؟",
-      "title_en": "Lucid vs. Rivian Automotive: Which EV Stock Has More Upside?",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-14 | 09:00 AM",
-      "link": "https://www.fool.com/coverage/better-buy/2026/12/14/lucid-vs-rivian-automotive-which-ev-stock-has-more-upside/"
-    },
-    {
-      "symbol": "TSLA",
-      "title": "لم تتمكن Tesla وSpaceX من الاتفاق على السعر. إليك ما يقوله عن تقييم كل سهم.",
-      "title_en": "Tesla and SpaceX Couldn't Agree on a Price. Here's What That Says About Each Stock's Valuation.",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-14 | 09:00 AM",
-      "link": "https://www.fool.com/investing/2026/12/14/tesla-and-spacex-couldn-t-agree-on-a-price-here-s-what-that-says-about-each-stock-s-valuation/"
-    },
-    {
-      "symbol": "SOFI",
-      "title": "لدى SoFi ميثاق مصرفي منذ عام 2022. وإليك ما يعنيه ذلك بالنسبة للسهم.",
-      "title_en": "SoFi Has Had a Bank Charter Since 2022. Here's What That Means for the Stock.",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-14 | 09:00 AM",
-      "link": "https://www.fool.com/investing/2026/12/14/sofi-has-had-a-bank-charter-since-2022-here-s-what-that-means-for-the-stock/"
-    },
-    {
-      "symbol": "VLTA",
-      "title": "فولتا توقع اتفاقية تعدين جراحي مع نوفاميرا وتمنح تصريحًا لعينة سبرينغر السائبة لعام 2027 لتزويد تقنيات المواد المتقدمة",
-      "title_en": "Volta Signs Surgical Mining Agreement with Novamera and Files Permit for 2027 Springer Bulk Sample to Supply Advanced Material Technologies",
-      "sentiment": "neutral",
-      "publisher": "Newsfile Corp",
-      "published_at": "2026-12-14 | 09:00 AM",
-      "link": "https://www.newsfilecorp.com/release/328475/Volta-Signs-Surgical-Mining-Agreement-with-Novamera-and-Files-Permit-for-2027-Springer-Bulk-Sample-to-Supply-Advanced-Material-Technologies"
-    },
-    {
-      "symbol": "WBX",
-      "title": "Wallbox تعين خافيير بوجول في منصب المدير المالي الجديد",
-      "title_en": "Wallbox Appoints Javier Pujol as New Chief Financial Officer",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-14 | 09:00 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/14/3420506/0/en/wallbox-appoints-javier-pujol-as-new-chief-financial-officer.html"
-    },
-    {
-      "symbol": "FID",
-      "title": "ISU Chemical تصل إلى FID بشأن مشروع على نطاق تجاري ينشر تقنية تكسير الأمونيا H2ACT® من KBR",
-      "title_en": "ISU Chemical Reaches FID on Commercial-Scale Project Deploying KBR's H2ACT® Ammonia Cracking Technology",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-14 | 09:00 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/14/3420511/0/en/isu-chemical-reaches-fid-on-commercial-scale-project-deploying-kbr-s-h2act-ammonia-cracking-technology.html"
-    },
-    {
-      "symbol": "GTLL",
-      "title": "تعلن شركة King Global عن نتائج المسح المستقل للمخزون في مشروع Black Canyon، أريزونا",
-      "title_en": "King Global Announces Independent Stockpile Survey Results at the Black Canyon Project, Arizona",
-      "sentiment": "neutral",
-      "publisher": "TheNewswire",
-      "published_at": "2026-12-14 | 09:00 AM",
-      "link": "https://www.thenewswire.com/press-releases/1A8vFYnge"
-    },
-    {
-      "symbol": "TSQ",
-      "title": "تلقت Townsquare الإشعار القياسي للإدراج المستمر في بورصة نيويورك",
-      "title_en": "Townsquare Receives NYSE Continued Listing Standard Notice",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-14 | 09:00 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/14/3420517/0/en/townsquare-receives-nyse-continued-listing-standard-notice.html"
-    },
-    {
-      "symbol": "STI",
-      "title": "شركة Solidion Technology (NASDAQ: STI) تستحوذ على أعمال بطاريات الليثيوم فوسفات الحديد التابعة لشركة Expion Energy (NASDAQ: XPON) في صفقة نقدية بالكامل",
-      "title_en": "Solidion Technology (NASDAQ: STI) to Acquire Expion Energy's (NASDAQ: XPON) Lithium Iron Phosphate Battery Business in All-Cash Deal",
+      "symbol": "AGCO",
+      "title": "مجموعة Fendt IDEAL تضع المزيد من الحبوب في الخزان في حقول المزارعين الخاصة في جولة حصاد Fendt لعام 2026",
+      "title_en": "Fendt IDEAL Combine Puts More Grain in the Tank in Farmers' Own Fields on 2026 Fendt Harvest Tour",
       "sentiment": "positive",
       "publisher": "PRNewsWire",
-      "published_at": "2026-12-14 | 09:00 AM",
-      "link": "https://www.prnewswire.com/news-releases/solidion-technology-nasdaq-sti-to-acquire-expion-energys-nasdaq-xpon-lithium-iron-phosphate-battery-business-in-all-cash-deal-302966291.html"
+      "published_at": "2026-12-14 | 11:15 AM",
+      "link": "https://www.prnewswire.com/news-releases/fendt-ideal-combine-puts-more-grain-in-the-tank-in-farmers-own-fields-on-2026-fendt-harvest-tour-302962473.html"
     },
     {
-      "symbol": "GTLL",
-      "title": "تستجيب شركة SRX Global للبيان الصحفي الصادر عن مجموعة المساهمين بتاريخ 10 ديسمبر",
-      "title_en": "SRX Global Responds to Stockholder Group's December 10 Press Release",
+      "symbol": "CEG",
+      "title": "Constellation Energy مقابل NextEra Energy: ما هو السهم الذي يتمتع بحالة استثمار أقوى؟",
+      "title_en": "Constellation Energy vs. NextEra Energy: Which Stock Has the Stronger Investment Case?",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-14 | 11:14 AM",
+      "link": "https://www.fool.com/coverage/better-buy/2026/12/14/constellation-energy-vs-nextera-energy-which-stock-is-a-better-buy-for-2027/"
+    },
+    {
+      "symbol": "DB",
+      "title": "دويتشه بنك يفضل الفنادق ومشغلي الرحلات البحرية على شركات الطيران لعام 2027",
+      "title_en": "Deutsche Bank favours hotels and cruise operators over airlines for 2027",
       "sentiment": "neutral",
+      "publisher": "Proactive Investors",
+      "published_at": "2026-12-14 | 11:14 AM",
+      "link": "https://www.proactiveinvestors.com/companies/news/1103484"
+    },
+    {
+      "symbol": "GSBD",
+      "title": "يجد جولدمان أن الذكاء الاصطناعي لا يجعل صناديق التحوط مستثمرين أفضل، ولكنه يسمح لهم بتقليص عدد موظفي المكاتب الخلفية",
+      "title_en": "AI is not making hedge funds better investors, but allowing them to cut back-office staff, Goldman finds",
+      "sentiment": "neutral",
+      "publisher": "CNBC",
+      "published_at": "2026-12-14 | 11:14 AM",
+      "link": "https://www.cnbc.com/2026/12/14/goldman-sachs-hedge-funds-generative-ai-survey.html"
+    },
+    {
+      "symbol": "IVV",
+      "title": "جولدمان ساكس يتوقع ارتفاع مؤشر S&P 500 بنسبة 23% بنهاية عام 2027",
+      "title_en": "Goldman Sachs Sees the S&P 500 Rising 23% by the End of 2027",
+      "sentiment": "neutral",
+      "publisher": "24/7 Wall Street",
+      "published_at": "2026-12-14 | 11:13 AM",
+      "link": "https://247wallst.com/investing/2026/12/14/goldman-sachs-sees-the-sp-500-rising-23-by-the-end-of-2027/"
+    },
+    {
+      "symbol": "ASAN",
+      "title": "Asana تراهن على إيرادات الذكاء الاصطناعي مع تزايد الرياح المعاكسة للخدمة الذاتية",
+      "title_en": "Asana Bets on AI Revenue as Self-Service Headwinds Grow",
+      "sentiment": "positive",
+      "publisher": "MarketBeat",
+      "published_at": "2026-12-14 | 11:12 AM",
+      "link": "https://www.marketbeat.com/instant-alerts/event-asana-bets-on-ai-revenue-as-self-service-headwinds-grow-2026-12-14/"
+    },
+    {
+      "symbol": "ASML",
+      "title": "تقوم ASML بالإبلاغ عن المعاملات بموجب برنامج إعادة شراء الأسهم الحالي",
+      "title_en": "ASML reports transactions under its current share buyback program",
+      "sentiment": "positive",
       "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-14 | 09:00 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/14/3420515/0/en/srx-global-responds-to-stockholder-group-s-december-10-press-release.html"
+      "published_at": "2026-12-14 | 11:11 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/14/3420679/0/en/asml-reports-transactions-under-its-current-share-buyback-program.html"
+    },
+    {
+      "symbol": "IVV",
+      "title": "ومن المتوقع أن يرتفع مؤشر ستاندرد آند بورز 500 بنسبة 21% في العام المقبل، وفقًا لهؤلاء الاستراتيجيين. إليك ما يخطئ فيه المستثمرون بشأن أسهم التكنولوجيا.",
+      "title_en": "The S&P 500 will rise 21% next year, according to these strategists. Here's what investors are getting wrong about tech stocks.",
+      "sentiment": "neutral",
+      "publisher": "Market Watch",
+      "published_at": "2026-12-14 | 11:11 AM",
+      "link": "https://www.marketwatch.com/story/the-s-p-500-will-rise-21-next-year-according-to-these-strategists-heres-what-investors-are-getting-wrong-about-tech-stocks-837e23fe"
+    },
+    {
+      "symbol": "CRGO",
+      "title": "Freightos: 3 نصائح أساسية للمستثمرين على المدى الطويل",
+      "title_en": "Freightos: 3 Key Takeaways for Long-Term Investors",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-14 | 11:10 AM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/14/freightos-3-key-takeaways-for-long-term-investors/"
+    },
+    {
+      "symbol": "EIG",
+      "title": "سيتم الاستحواذ على شركة EIG من قبل شركة HRTG",
+      "title_en": "EIG to be Acquired by HRTG",
+      "sentiment": "positive",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-14 | 11:10 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/14/3420678/0/en/eig-to-be-acquired-by-hrtg.html"
+    },
+    {
+      "symbol": "ARXS",
+      "title": "Arcline تكمل أول عرض متابعة لـ Arxis بتوزيع مستثمرين بقيمة 1.4 مليار دولار",
+      "title_en": "Arcline Completes First Follow-On Offering of Arxis with $1.4 Billion Investor Distribution",
+      "sentiment": "neutral",
+      "publisher": "PRNewsWire",
+      "published_at": "2026-12-14 | 11:10 AM",
+      "link": "https://www.prnewswire.com/news-releases/arcline-completes-first-follow-on-offering-of-arxis-with-1-4-billion-investor-distribution-302966601.html"
     }
   ],
   "history": [
@@ -479,7 +479,7 @@
       "date": "2026-12-14",
       "priceRange": "سعر الإدراج: None",
       "exchange": "إدراج جديد",
-      "float": "—"
+      "float": "8.00M"
     },
     {
       "symbol": "BSML",
@@ -495,7 +495,7 @@
       "date": "2026-12-14",
       "priceRange": "سعر الإدراج: None",
       "exchange": "إدراج جديد",
-      "float": "—"
+      "float": "6.21M"
     },
     {
       "symbol": "FBLLW",
@@ -513,7 +513,7 @@
       "time": "بعد إغلاق السوق",
       "eps": "$1.56",
       "lastYearEps": "$1.95",
-      "revenue": "$292,576,690,000",
+      "revenue": "$293,846,680,000",
       "sentiment": "negative"
     },
     {
@@ -522,7 +522,7 @@
       "time": "بعد إغلاق السوق",
       "eps": "($1.27)",
       "lastYearEps": "($2.45)",
-      "revenue": "$6,275,293,200",
+      "revenue": "$6,282,273,300",
       "sentiment": "positive"
     },
     {
@@ -531,7 +531,7 @@
       "time": "بعد إغلاق السوق",
       "eps": "($0.61)",
       "lastYearEps": "($0.62)",
-      "revenue": "$1,583,748,100",
+      "revenue": "$1,620,080,770",
       "sentiment": "positive"
     },
     {
@@ -540,7 +540,7 @@
       "time": "غير محدد",
       "eps": "—",
       "lastYearEps": "$0.35",
-      "revenue": "$215,844,064",
+      "revenue": "$226,713,920",
       "sentiment": "neutral"
     },
     {
@@ -549,7 +549,7 @@
       "time": "بعد إغلاق السوق",
       "eps": "($1.50)",
       "lastYearEps": "($1.14)",
-      "revenue": "$203,410,960",
+      "revenue": "$190,175,312",
       "sentiment": "negative"
     },
     {
@@ -567,7 +567,7 @@
       "time": "بعد إغلاق السوق",
       "eps": "$0",
       "lastYearEps": "$0.06",
-      "revenue": "$164,480,896",
+      "revenue": "$164,255,296",
       "sentiment": "negative"
     },
     {
@@ -576,7 +576,7 @@
       "time": "غير محدد",
       "eps": "$1.33",
       "lastYearEps": "$1.32",
-      "revenue": "$133,406,096",
+      "revenue": "$135,856,416",
       "sentiment": "positive"
     },
     {
@@ -585,7 +585,7 @@
       "time": "غير محدد",
       "eps": "—",
       "lastYearEps": "($0.10)",
-      "revenue": "$121,997,072",
+      "revenue": "$135,673,584",
       "sentiment": "neutral"
     },
     {
@@ -594,7 +594,7 @@
       "time": "غير محدد",
       "eps": "—",
       "lastYearEps": "$0.03",
-      "revenue": "$85,490,048",
+      "revenue": "$83,894,416",
       "sentiment": "neutral"
     },
     {
@@ -603,7 +603,7 @@
       "time": "غير محدد",
       "eps": "—",
       "lastYearEps": "N/A",
-      "revenue": "$190,301,733,000",
+      "revenue": "$188,662,039,000",
       "sentiment": "neutral"
     },
     {
@@ -612,7 +612,7 @@
       "time": "بعد إغلاق السوق",
       "eps": "$1.62",
       "lastYearEps": "$1.33",
-      "revenue": "$49,460,146,000",
+      "revenue": "$50,863,309,000",
       "sentiment": "positive"
     },
     {
@@ -621,7 +621,7 @@
       "time": "بعد إغلاق السوق",
       "eps": "$3.46",
       "lastYearEps": "$3.03",
-      "revenue": "$17,672,851,500",
+      "revenue": "$18,157,436,900",
       "sentiment": "positive"
     },
     {
@@ -630,7 +630,7 @@
       "time": "بعد إغلاق السوق",
       "eps": "$0.70",
       "lastYearEps": "$0.65",
-      "revenue": "$2,772,336,380",
+      "revenue": "$2,768,395,780",
       "sentiment": "positive"
     },
     {
@@ -639,7 +639,7 @@
       "time": "غير محدد",
       "eps": "$0.26",
       "lastYearEps": "$0.32",
-      "revenue": "$1,766,933,890",
+      "revenue": "$1,765,283,970",
       "sentiment": "negative"
     },
     {
@@ -648,7 +648,7 @@
       "time": "غير محدد",
       "eps": "—",
       "lastYearEps": "$0.13",
-      "revenue": "$257,389,248",
+      "revenue": "$272,046,944",
       "sentiment": "neutral"
     },
     {
@@ -657,7 +657,7 @@
       "time": "قبل افتتاح السوق",
       "eps": "—",
       "lastYearEps": "($0.16)",
-      "revenue": "$207,816,288",
+      "revenue": "$205,540,928",
       "sentiment": "neutral"
     },
     {
@@ -666,7 +666,7 @@
       "time": "غير محدد",
       "eps": "$0.21",
       "lastYearEps": "$0.25",
-      "revenue": "$152,632,096",
+      "revenue": "$152,258,912",
       "sentiment": "negative"
     },
     {
@@ -675,7 +675,7 @@
       "time": "قبل افتتاح السوق",
       "eps": "$0.36",
       "lastYearEps": "$0.21",
-      "revenue": "$106,794,176",
+      "revenue": "$103,299,096",
       "sentiment": "positive"
     },
     {
@@ -742,15 +742,6 @@
       "sentiment": "neutral"
     },
     {
-      "symbol": "YB",
-      "date": "2026-12-16",
-      "time": "غير محدد",
-      "eps": "—",
-      "lastYearEps": "$1.08",
-      "revenue": "$558,031,230",
-      "sentiment": "neutral"
-    },
-    {
       "symbol": "UCFI",
       "date": "2026-12-16",
       "time": "غير محدد",
@@ -758,6 +749,15 @@
       "lastYearEps": "$0.07",
       "revenue": "$287,814,752",
       "sentiment": "neutral"
+    },
+    {
+      "symbol": "USAU",
+      "date": "2026-12-16",
+      "time": "غير محدد",
+      "eps": "($0.42)",
+      "lastYearEps": "($0.31)",
+      "revenue": "$133,716,880",
+      "sentiment": "negative"
     },
     {
       "symbol": "MU",
@@ -799,7 +799,7 @@
       "symbol": "GIS",
       "date": "2026-12-17",
       "time": "قبل افتتاح السوق",
-      "eps": "$0.96",
+      "eps": "$0.95",
       "lastYearEps": "$1.10",
       "revenue": "$17,061,866,500",
       "sentiment": "negative"
