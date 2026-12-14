@@ -1,6 +1,6 @@
 {
   "date": "2026-12-15",
-  "updated_at": "2026-12-15 | 12:17 AM بتوقيت السعودية (أفتر-آورز (After-Hours))",
+  "updated_at": "2026-12-15 | 12:30 AM بتوقيت السعودية (أفتر-آورز (After-Hours))",
   "session": "أفتر-آورز (After-Hours)",
   "stocks": [
     {
@@ -28,7 +28,7 @@
       "target20": 2.184,
       "target30": 2.366,
       "sector": "Biotechnology: Pharmaceutical Preparations",
-      "scanned_at": "12:18 AM",
+      "scanned_at": "12:30 AM",
       "news": [
         {
           "title": "أعلى الرابحين في منتصف النهار",
@@ -73,7 +73,7 @@
       "target20": 1.223,
       "target30": 1.325,
       "sector": "Industrial Machinery/Components",
-      "scanned_at": "12:18 AM",
+      "scanned_at": "12:30 AM",
       "news": [
         {
           "title": "\"إلونج باور\" توقع اتفاقية توزيع سنوية بقيمة 25.5 مليون دولار أمريكي من خلال شركة تابعة لها في هونج كونج",
@@ -84,7 +84,7 @@
           "link": "https://investorshub.advfn.com/market-news/article/38825/elong-power-signs-25-5-million-annual-distribution-agreement-through-hong-kong-subsidiary"
         },
         {
-          "title": "انخفاض النفط يفتح الباب أمام عمليات الشراء الأربعة بسعر أقل من 30 دولارًا",
+          "title": "انخفاض النفط يفتح الباب أمام عمليات الشراء الأربع هذه بسعر أقل من 30 دولارًا",
           "title_en": "Oil’s Decline Opens the Door on These 4 Sub-$30 Buys",
           "sentiment": "neutral",
           "publisher": "24/7 Wall St.",
@@ -118,7 +118,7 @@
       "session": "after",
       "rsi": 37.7,
       "ma20": 3.894,
-      "vwap": 3.701,
+      "vwap": 3.7,
       "macd_bullish": true,
       "red_flag": false,
       "float": "2.53M",
@@ -134,7 +134,7 @@
       "target20": 2.788,
       "target30": 3.02,
       "sector": "غير محدد",
-      "scanned_at": "12:18 AM",
+      "scanned_at": "12:30 AM",
       "news": [
         {
           "title": "إيرادات Youxin Technology تقفز بنسبة 444% حيث أدى الاستحواذ على Celnet إلى دفع النمو في النصف الأول",
@@ -145,14 +145,14 @@
           "link": "https://investorshub.advfn.com/market-news/article/35229/youxin-technology-revenue-jumps-444-as-celnet-acquisition-drives-first-half-growth"
         }
       ],
-      "short_avail": "800",
-      "short_avail_num": 800,
+      "short_avail": "700",
+      "short_avail_num": 700,
       "borrow_fee": "20.0%",
       "borrow_fee_num": 20.0,
       "score": 100.0,
       "confidence_pct": 88,
       "confidence_grade": "A+ (زخم قيادي)",
-      "forecast": "توقع استمرار الموجة نحو هدف $2.788 (+20%)، بشرط الثبات أعلى VWAP ($3.701) وعدم كسر وقف $2.137."
+      "forecast": "توقع استمرار الموجة نحو هدف $2.788 (+20%)، بشرط الثبات أعلى VWAP ($3.7) وعدم كسر وقف $2.137."
     },
     {
       "symbol": "WHLR",
@@ -179,7 +179,7 @@
       "target20": 0.396,
       "target30": 0.429,
       "sector": "Real Estate Investment Trusts",
-      "scanned_at": "12:18 AM",
+      "scanned_at": "12:30 AM",
       "news": [
         {
           "title": "أعلى الخاسرين في منتصف النهار",
@@ -224,7 +224,7 @@
       "session": "after",
       "rsi": 22.5,
       "ma20": 0.989,
-      "vwap": 0.374,
+      "vwap": 0.377,
       "macd_bullish": true,
       "red_flag": false,
       "float": "200K",
@@ -240,7 +240,7 @@
       "target20": 0.413,
       "target30": 0.447,
       "sector": " Medicinal Chemicals and Botanical Products ",
-      "scanned_at": "12:18 AM",
+      "scanned_at": "12:30 AM",
       "news": [
         {
           "title": "BC-الأسهم الأكثر نشاطًا",
@@ -301,7 +301,7 @@
       "target20": 1.014,
       "target30": 1.099,
       "sector": "Construction/Ag Equipment/Trucks",
-      "scanned_at": "12:18 AM",
+      "scanned_at": "12:30 AM",
       "news": [
         {
           "title": "BC-الأسهم الأكثر نشاطًا",
@@ -312,7 +312,7 @@
           "link": "https://finance.yahoo.com/markets/stocks/articles/bc-most-active-stocks-143017705.html"
         },
         {
-          "title": "Grameenphone Ltd (DHA:GP) أبرز نقاط الاتصال بأرباح الربع الرابع من عام 2025: الاستحواذ الاستراتيجي على الطيف ...",
+          "title": "Grameenphone Ltd (DHA:GP) أبرز نقاط الاتصال بأرباح الربع الرابع من عام 2025: الاستحواذ الاستراتيجي على الطيف و...",
           "title_en": "Grameenphone Ltd (DHA:GP) Q4 2025 Earnings Call Highlights: Strategic Spectrum Acquisition and ...",
           "sentiment": "positive",
           "publisher": "GuruFocus.com",
@@ -362,7 +362,7 @@
       "target20": 1.411,
       "target30": 1.529,
       "sector": "Restaurants",
-      "scanned_at": "12:18 AM",
+      "scanned_at": "12:30 AM",
       "news": [
         {
           "title": "توفر مجموعة Sadot تحديثًا للتكامل التكنولوجي مع بقاء منصات التداول قيد الاختبار الخاضع للرقابة",
@@ -381,7 +381,7 @@
           "link": "https://finance.yahoo.com/markets/commodities/articles/3-stocks-higher-u-sugar-042205276.html"
         },
         {
-          "title": "أسهم مجموعة سادوت ترتفع بعد تسجيل الطرح الثانوي",
+          "title": "ارتفاع أسهم مجموعة سادوت بعد تسجيل الطرح الثانوي",
           "title_en": "Sadot Group shares surge after secondary offering registration",
           "sentiment": "neutral",
           "publisher": "InvestorsHub",
@@ -423,7 +423,7 @@
       "target20": 0.983,
       "target30": 1.065,
       "sector": "EDP Services",
-      "scanned_at": "12:18 AM",
+      "scanned_at": "12:30 AM",
       "news": [],
       "short_avail": "15K",
       "short_avail_num": 15000,
@@ -459,7 +459,7 @@
       "target20": 0.464,
       "target30": 0.503,
       "sector": "Integrated Freight & Logistics",
-      "scanned_at": "12:18 AM",
+      "scanned_at": "12:30 AM",
       "news": [
         {
           "title": "BlockchaIn تقوم بتأمين مركز بيانات الذكاء الاصطناعي بقدرة 20 ميجاوات، وتنطلق الأسهم",
@@ -504,7 +504,7 @@
       "target20": 0.395,
       "target30": 0.428,
       "sector": "Movies/Entertainment",
-      "scanned_at": "12:18 AM",
+      "scanned_at": "12:30 AM",
       "news": [],
       "short_avail": "35K",
       "short_avail_num": 35000,
@@ -540,7 +540,7 @@
       "target20": 0.43,
       "target30": 0.465,
       "sector": "EDP Services",
-      "scanned_at": "12:18 AM",
+      "scanned_at": "12:30 AM",
       "news": [
         {
           "title": "Dot Ai تكمل عملية استحواذ بقيمة 65 مليون دولار على Envoy Technologies، وتستهدف الامتثال للإدراج في بورصة ناسداك",
@@ -601,7 +601,7 @@
       "target20": 0.354,
       "target30": 0.384,
       "sector": "Integrated Freight & Logistics",
-      "scanned_at": "12:18 AM",
+      "scanned_at": "12:30 AM",
       "news": [
         {
           "title": "تتقاعد شركة Freight Technologies من الأسهم الممتازة وتمسح ضمانات عام 2023 مع بدء سريان التقسيم العكسي بنسبة 1 مقابل 10",
@@ -662,7 +662,7 @@
       "target20": 8.996,
       "target30": 9.746,
       "sector": "غير محدد",
-      "scanned_at": "12:18 AM",
+      "scanned_at": "12:30 AM",
       "news": [],
       "short_avail": "150K",
       "short_avail_num": 150000,
@@ -676,6 +676,159 @@
   ],
   "news": [
     {
+      "symbol": "ORCL",
+      "title": "أوراكل تعلن عن ارتفاع نمو السحابة، وتكمل مركز بيانات تكساس",
+      "title_en": "Oracle Reports Surging Cloud Growth, Completes Texas Data Center",
+      "sentiment": "positive",
+      "publisher": "WSJ",
+      "published_at": "2026-12-14 | 07:20 PM",
+      "link": "https://www.wsj.com/business/earnings/oracle-reports-surging-cloud-growth-completes-texas-data-center-87684998"
+    },
+    {
+      "symbol": "ORCL",
+      "title": "تنمو إيرادات Oracle بنسبة 38% لتصل إلى 22.1 مليار دولار أمريكي وتتجاوز التوقعات، وتراجع حجم الأعمال المتراكمة من 664 مليار دولار أمريكي إلى 638 مليار دولار أمريكي",
+      "title_en": "Oracle revenue grows 38% to $22.1B and beats forecasts, backlog slips from $664B to $638B",
+      "sentiment": "positive",
+      "publisher": "StockAnalysis",
+      "published_at": "2026-12-14 | 07:19 PM",
+      "link": "https://stockanalysis.com/news/orcl-q2-fy2027-earnings-beat/"
+    },
+    {
+      "symbol": "UBER",
+      "title": "تقوم شركة Rivian ببناء مركبة ذاتية القيادة لشركة Uber تصل في عام 2028. وإليك ما يجب عليها البقاء أولاً.",
+      "title_en": "Rivian Is Building a Driverless Vehicle for Uber That Arrives in 2028. Here's What It Has to Survive First.",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-14 | 07:15 PM",
+      "link": "https://www.fool.com/investing/2026/12/14/rivian-is-building-a-driverless-vehicle-for-uber-that-arrives-in-2028-heres-what-it-has-to-survive-first/"
+    },
+    {
+      "symbol": "AAPL",
+      "title": "4 أسهم مالية لشركة بيركشاير هاثاواي للشراء والتي رفعت أرباحها في عام 2026",
+      "title_en": "4 Berkshire Hathaway Financial Stocks to Buy That Raised Their Dividends in 2026",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-14 | 07:15 PM",
+      "link": "https://www.fool.com/investing/2026/12/14/4-berkshire-hathaway-financial-stocks-to-buy-that-raised-their-dividends-in-2026/"
+    },
+    {
+      "symbol": "ACN",
+      "title": "Accenture vs. Synopsys: ما هو السهم الأفضل للشراء لعام 2027؟",
+      "title_en": "Accenture vs. Synopsys: Which Stock Is a Better Buy for 2027?",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-14 | 07:15 PM",
+      "link": "https://www.fool.com/coverage/better-buy/2026/12/14/accenture-vs-synopsys-which-stock-is-a-better-buy-for-2027/"
+    },
+    {
+      "symbol": "IVZ",
+      "title": "إعلان أرباح شركة Invesco Mortgage Capital Inc. لشهر ديسمبر 2026 والتحديث المالي لشهر نوفمبر",
+      "title_en": "Invesco Mortgage Capital Inc. December 2026 Dividend Announcement and November Financial Update",
+      "sentiment": "positive",
+      "publisher": "PRNewsWire",
+      "published_at": "2026-12-14 | 07:15 PM",
+      "link": "https://www.prnewswire.com/news-releases/invesco-mortgage-capital-inc-december-2026-dividend-announcement-and-november-financial-update-302966950.html"
+    },
+    {
+      "symbol": "GHI",
+      "title": "تعلن شركة Greystone Housing Impact Investors LP عن توزيع نقدي ربع سنوي منتظم",
+      "title_en": "Greystone Housing Impact Investors LP Announces Regular Quarterly Cash Distribution",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-14 | 07:15 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/14/3421198/10410/en/greystone-housing-impact-investors-lp-announces-regular-quarterly-cash-distribution.html"
+    },
+    {
+      "symbol": "SBFG",
+      "title": "مجموعة SB المالية تنضم مجددًا إلى مؤشر Russell 3000",
+      "title_en": "SB Financial Group Rejoins Russell 3000 Index",
+      "sentiment": "negative",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-14 | 07:15 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/14/3421196/0/en/sb-financial-group-rejoins-russell-3000-index.html"
+    },
+    {
+      "symbol": "JVA",
+      "title": "يواصل Black Rock Coffee Bar توسعه في الوادي من خلال موقع Apache Junction الجديد",
+      "title_en": "Black Rock Coffee Bar Continues Expansion in the Valley with New Apache Junction Location",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-14 | 07:15 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/14/3421200/0/en/black-rock-coffee-bar-continues-expansion-in-the-valley-with-new-apache-junction-location.html"
+    },
+    {
+      "symbol": "SMHI",
+      "title": "بريت أويل تستحوذ على شركة سيكور مارين في صفقة نقدية بالكامل",
+      "title_en": "SEACOR Marine to Be Acquired by Britoil in All-Cash Transaction",
+      "sentiment": "positive",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-14 | 07:15 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/14/3421197/0/en/seacor-marine-to-be-acquired-by-britoil-in-all-cash-transaction.html"
+    },
+    {
+      "symbol": "CBIO",
+      "title": "تعلن شركة Crescent Biopharma عن منح جوائز التحفيز",
+      "title_en": "Crescent Biopharma Announces Grants of Inducement Awards",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-14 | 07:15 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/14/3421199/0/en/crescent-biopharma-announces-grants-of-inducement-awards.html"
+    },
+    {
+      "symbol": "LQDT",
+      "title": "3 أشياء يجب على المستثمرين على المدى الطويل مراقبتها بعد أرباح خدمات السيولة",
+      "title_en": "3 Things Long-Term Investors Should Watch After Liquidity Services' Earnings",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-14 | 07:14 PM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/14/3-things-long-term-investors-should-watch-after-liquidity-services-earnings/"
+    },
+    {
+      "symbol": "RH",
+      "title": "لماذا انخفض RH لليوم الثاني على التوالي؟",
+      "title_en": "Why RH Plunged For The Second Day In a Row",
+      "sentiment": "negative",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-14 | 07:14 PM",
+      "link": "https://www.fool.com/investing/2026/12/14/why-rh-plunged-for-the-second-day-in-a-row/"
+    },
+    {
+      "symbol": "CSV",
+      "title": "تعلن شركة Carriage Services عن تعيينات قيادية رئيسية لدعم النمو المستمر",
+      "title_en": "Carriage Services Announces Key Leadership Appointments to Support Continued Growth",
+      "sentiment": "positive",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-14 | 07:14 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/14/3421194/0/en/carriage-services-announces-key-leadership-appointments-to-support-continued-growth.html"
+    },
+    {
+      "symbol": "NOW",
+      "title": "تنبيه بشأن الموعد النهائي الآن: تذكر شركة Faruqi & Faruqi, LLP شركة ServiceNow (رمزها في بورصة نيويورك: NOW) بالموعد النهائي لدعوى قضائية جماعية لمستثمري الأوراق المالية في 11 فبراير 2027",
+      "title_en": "NOW DEADLINE ALERT: Faruqi & Faruqi, LLP Reminds ServiceNow (NYSE: NOW) Investors of Securities Class Action Lawsuit Deadline on February 11, 2027",
+      "sentiment": "negative",
+      "publisher": "PRNewsWire",
+      "published_at": "2026-12-14 | 07:14 PM",
+      "link": "https://www.prnewswire.com/news-releases/now-deadline-alert-faruqi--faruqi-llp-reminds-servicenow-nyse-now-investors-of-securities-class-action-lawsuit-deadline-on-february-11-2027-302966951.html"
+    },
+    {
+      "symbol": "BRBR",
+      "title": "3 رؤى رئيسية للمستثمرين حول العلامات التجارية BellRing",
+      "title_en": "3 Key Insights for Investors About BellRing Brands",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-14 | 07:10 PM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/14/3-key-insights-for-investors-about-bellring-brands/"
+    },
+    {
+      "symbol": "ANT",
+      "title": "قد يكون يوم 15 ديسمبر يومًا كبيرًا للأسهم الإنسانية",
+      "title_en": "Dec. 15 Could Be a Huge Day for Anthropic Stock",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-14 | 07:10 PM",
+      "link": "https://www.fool.com/investing/2026/12/14/dec-15-could-be-a-huge-day-for-anthropic-stock/"
+    },
+    {
       "symbol": "PEAK",
       "title": "ستقدم شركة Kodiak Sciences النتائج الأساسية في 15 ديسمبر 2026 من دراسة PEAK المحورية للمرحلة الثالثة لـ Keyzelody™ (KSI-101) في المرضى الذين يعانون من الوذمة البقعية الثانوية للالتهاب (MESI)",
       "title_en": "Kodiak Sciences to Present Topline Results on December 15, 2026 from PEAK Pivotal Phase 3 Study of Keyzelody™ (KSI-101) in Patients with Macular Edema Secondary to Inflammation (MESI)",
@@ -683,6 +836,51 @@
       "publisher": "PRNewsWire",
       "published_at": "2026-12-14 | 07:10 PM",
       "link": "https://www.prnewswire.com/news-releases/kodiak-sciences-to-present-topline-results-on-december-15-2026-from-peak-pivotal-phase-3-study-of-keyzelody-ksi-101-in-patients-with-macular-edema-secondary-to-inflammation-mesi-302966979.html"
+    },
+    {
+      "symbol": "LSB",
+      "title": "تعلن LSB Industries عن حكم إيجابي من هيئة المحلفين بقيمة أكثر من 185 مليون دولار في دعوى قضائية ضد Leidos",
+      "title_en": "LSB Industries Announces Favorable Jury Verdict of Over $185 Million in Litigation Against Leidos",
+      "sentiment": "positive",
+      "publisher": "Business Wire",
+      "published_at": "2026-12-14 | 07:10 PM",
+      "link": "https://www.businesswire.com/news/home/20261214844475/en/LSB-Industries-Announces-Favorable-Jury-Verdict-of-Over-185-Million-in-Litigation-Against-Leidos/"
+    },
+    {
+      "symbol": "FF",
+      "title": "تعلن شركة FutureFuel عن توزيع أرباح نقدية للربع الأول من عام 2027",
+      "title_en": "FutureFuel Corp. Declares First Quarter 2027 Cash Dividend",
+      "sentiment": "positive",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-14 | 07:10 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/14/3421192/17942/en/futurefuel-corp-declares-first-quarter-2027-cash-dividend.html"
+    },
+    {
+      "symbol": "ATA",
+      "title": "تقارير ATA Creativity العالمية للنصف الأول من عام 2026 النتائج المالية",
+      "title_en": "ATA Creativity Global Reports H1 2026 Financial Results",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-14 | 07:10 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/14/3421191/0/en/ata-creativity-global-reports-h1-2026-financial-results.html"
+    },
+    {
+      "symbol": "GTLL",
+      "title": "تعمل شركة Trio-Tech International على تحسين البصمة التشغيلية العالمية لتحسين الربحية",
+      "title_en": "Trio-Tech International Optimizes Global Operating Footprint to Improve Profitability",
+      "sentiment": "positive",
+      "publisher": "Business Wire",
+      "published_at": "2026-12-14 | 07:10 PM",
+      "link": "https://www.businesswire.com/news/home/20261214266513/en/Trio-Tech-International-Optimizes-Global-Operating-Footprint-to-Improve-Profitability/"
+    },
+    {
+      "symbol": "ERAS",
+      "title": "تعلن شركة Erasca عن طرح عام مقترح بقيمة 300 مليون دولار أمريكي من الأسهم العادية",
+      "title_en": "Erasca Announces Proposed Public Offering of $300 Million of Common Stock",
+      "sentiment": "negative",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-14 | 07:10 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/14/3421193/0/en/erasca-announces-proposed-public-offering-of-300-million-of-common-stock.html"
     },
     {
       "symbol": "XRX",
@@ -694,211 +892,13 @@
       "link": "https://www.prnewswire.com/news-releases/rosen-law-firm-encourages-xerox-holdings-corporation-investors-to-inquire-about-securities-class-action-investigation--xrx-302966891.html"
     },
     {
-      "symbol": "ORCL",
-      "title": "تتوقع Oracle أن تتجاوز إيرادات الربع الثالث التقديرات المتعلقة بالطلب السحابي للذكاء الاصطناعي",
-      "title_en": "Oracle forecasts third-quarter revenue above estimates on AI cloud demand",
-      "sentiment": "neutral",
+      "symbol": "AAPL",
+      "title": "Apple تؤجل إلى أجل غير مسمى إطلاق بعض ميزات الساعة الذكية التي تعمل بالذكاء الاصطناعي، حسبما ذكرت بلومبرج نيوز",
+      "title_en": "Apple indefinitely delays launch of some AI-powered smartwatch features, Bloomberg News reports",
+      "sentiment": "negative",
       "publisher": "Reuters",
-      "published_at": "2026-12-14 | 07:07 PM",
-      "link": "https://www.reuters.com/business/oracle-forecasts-third-quarter-revenue-above-estimates-ai-cloud-demand-2026-12-14/"
-    },
-    {
-      "symbol": "MGHL",
-      "title": "تعلن شركة Resmed عن مشاركتها في مؤتمر جي بي مورغان السنوي الخامس والأربعين للرعاية الصحية",
-      "title_en": "Resmed Announces Participation in the 45th Annual J.P. Morgan Healthcare Conference",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-14 | 07:05 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/14/3421175/0/en/resmed-announces-participation-in-the-45th-annual-j-p-morgan-healthcare-conference.html"
-    },
-    {
-      "symbol": "CCS",
-      "title": "شركة Century Communities تنتخب ويندي فورسايث لعضوية مجلس الإدارة",
-      "title_en": "Century Communities Elects Wendy Forsythe to Board of Directors",
-      "sentiment": "neutral",
-      "publisher": "PRNewsWire",
-      "published_at": "2026-12-14 | 07:05 PM",
-      "link": "https://www.prnewswire.com/news-releases/century-communities-elects-wendy-forsythe-to-board-of-directors-302966878.html"
-    },
-    {
-      "symbol": "DETX",
-      "title": "الرئيس التنفيذي لشركة GVIC جيف جيجان ينضم إلى مجلس إدارة Liberty Defense",
-      "title_en": "GVIC Executive Chairman Jeff Geygan Joins Liberty Defense Board of Directors",
-      "sentiment": "negative",
-      "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-14 | 07:05 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/14/3421190/0/en/gvic-executive-chairman-jeff-geygan-joins-liberty-defense-board-of-directors.html"
-    },
-    {
-      "symbol": "ERAS",
-      "title": "Erasca تعلن عن ترخيص عالمي حصري لمثبط PRMT5 من الجيل التالي ERAS-182 للمرحلة السريرية",
-      "title_en": "Erasca Announces Exclusive Worldwide License for Clinical-Stage, Next-Generation PRMT5 Inhibitor ERAS-182",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-14 | 07:05 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/14/3421179/0/en/erasca-announces-exclusive-worldwide-license-for-clinical-stage-next-generation-prmt5-inhibitor-eras-182.html"
-    },
-    {
-      "symbol": "ILMN",
-      "title": "Illumina ستبث عبر الإنترنت مؤتمر المستثمرين القادم",
-      "title_en": "Illumina To Webcast Upcoming Investor Conference",
-      "sentiment": "neutral",
-      "publisher": "PRNewsWire",
-      "published_at": "2026-12-14 | 07:05 PM",
-      "link": "https://www.prnewswire.com/news-releases/illumina-to-webcast-upcoming-investor-conference-302966980.html"
-    },
-    {
-      "symbol": "RGNX",
-      "title": "REGENXBIO تعزز مجلس الإدارة بتعيين كريستين ميكائيل",
-      "title_en": "REGENXBIO Strengthens Board of Directors with Appointment of Christine Mikail",
-      "sentiment": "neutral",
-      "publisher": "PRNewsWire",
-      "published_at": "2026-12-14 | 07:05 PM",
-      "link": "https://www.prnewswire.com/news-releases/regenxbio-strengthens-board-of-directors-with-appointment-of-christine-mikail-302966973.html"
-    },
-    {
-      "symbol": "RCEL",
-      "title": "شركة AVITA Medical تعين مارك جي فولي في مجلس إدارتها",
-      "title_en": "AVITA Medical Appoints Mark J. Foley to its Board of Directors",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-14 | 07:05 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/14/3421188/0/en/avita-medical-appoints-mark-j-foley-to-its-board-of-directors.html"
-    },
-    {
-      "symbol": "SEER",
-      "title": "Seer يضيق توقعات إيرادات الربع الرابع والعام بأكمله 2026",
-      "title_en": "Seer Narrows Q4 and Full Year 2026 Revenue Expectations",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-14 | 07:05 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/14/3421186/0/en/seer-narrows-q4-and-full-year-2026-revenue-expectations.html"
-    },
-    {
-      "symbol": "ABSI",
-      "title": "تعلن شركة Absci عن بيانات مؤقتة من المرحلة 1/2a من تجربة HEADLINE™ لـ ABS-201 لنمط تساقط الشعر يوم الثلاثاء 15 ديسمبر",
-      "title_en": "Absci to Announce Interim Data from the Phase 1/2a HEADLINE™ Trial of ABS-201 for Pattern Hair Loss on Tuesday, December 15",
-      "sentiment": "negative",
-      "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-14 | 07:05 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/14/3421177/0/en/absci-to-announce-interim-data-from-the-phase-1-2a-headline-trial-of-abs-201-for-pattern-hair-loss-on-tuesday-december-15.html"
-    },
-    {
-      "symbol": "ORCL",
-      "title": "أعلنت شركة Oracle عن نتائج قوية للربع الثاني، متجاوزة الإيرادات الإرشادية بما يقرب من مليار دولار أمريكي",
-      "title_en": "Oracle announces Strong Q2 Results, beating revenue guidance by nearly $1 billion",
-      "sentiment": "positive",
-      "publisher": "PRNewsWire",
-      "published_at": "2026-12-14 | 07:05 PM",
-      "link": "https://www.prnewswire.com/news-releases/oracle-announces-strong-q2-results-beating-revenue-guidance-by-nearly-1-billion-302966986.html"
-    },
-    {
-      "symbol": "DAVE",
-      "title": "تقرير ديف آند باستر عن النتائج المالية للربع الثالث من عام 2026",
-      "title_en": "Dave & Buster's Reports Third Quarter 2026 Financial Results",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-14 | 07:05 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/14/3421182/22805/en/dave-buster-s-reports-third-quarter-2026-financial-results.html"
-    },
-    {
-      "symbol": "MGX",
-      "title": "تقدم شركة Metagenomi Therapeutics أحدث البيانات قبل السريرية في الاجتماع السنوي الثامن والستين للجمعية الأمريكية لأمراض الدم لدعم التطوير السريري لـ MGX-001 كعلاج محتمل لمرة واحدة للهيموفيليا A",
-      "title_en": "Metagenomi Therapeutics Presents Latest Preclinical Data at the 68th American Society of Hematology Annual Meeting Supporting Clinical Development of MGX-001 as a Potential One-Time Therapy for Hemophilia A",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-14 | 07:05 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/14/3421185/0/en/metagenomi-therapeutics-presents-latest-preclinical-data-at-the-68th-american-society-of-hematology-annual-meeting-supporting-clinical-development-of-mgx-001-as-a-potential-one-tim.html"
-    },
-    {
-      "symbol": "VREOD",
-      "title": "تعلن شركة Vireo Growth Inc. عن زيادة في عرضها المعتاد لجهة الإصدار",
-      "title_en": "Vireo Growth Inc. Announces an Increase to its Normal Course Issuer Bid",
-      "sentiment": "positive",
-      "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-14 | 07:05 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/14/3421187/0/en/vireo-growth-inc-announces-an-increase-to-its-normal-course-issuer-bid.html"
-    },
-    {
-      "symbol": "PURE",
-      "title": "تقارير PURE Bioscience عن النتائج المالية للربع الأول من عام 2027",
-      "title_en": "PURE Bioscience Reports Fiscal First Quarter 2027 Financial Results",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-14 | 07:05 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/14/3421180/0/en/pure-bioscience-reports-fiscal-first-quarter-2027-financial-results.html"
-    },
-    {
-      "symbol": "FULC",
-      "title": "تعلن شركة Slate Medicines عن إغلاق عملية الاندماج مع شركة Fulcrum Therapeutics وأعلنت سابقًا عن تمويل متزامن بقيمة 245 مليون دولار للاكتتاب الخاص",
-      "title_en": "Slate Medicines Announces Closing of Merger with Fulcrum Therapeutics and Previously Announced Concurrent $245 Million Private Placement Financing",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-14 | 07:05 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/14/3421183/0/en/slate-medicines-announces-closing-of-merger-with-fulcrum-therapeutics-and-previously-announced-concurrent-245-million-private-placement-financing.html"
-    },
-    {
-      "symbol": "ABVX",
-      "title": "تقدم شركة Abivax تحديثات الأعمال والنتائج المالية للربع الثالث من عام 2026",
-      "title_en": "Abivax Presents Business Updates and Q3 2026 Financial Results",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-14 | 07:05 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/14/3421178/0/en/abivax-presents-business-updates-and-q3-2026-financial-results.html"
-    },
-    {
-      "symbol": "BCX",
-      "title": "BioCryst تستضيف مكالمة جماعية للإبلاغ عن البيانات السريرية المبكرة من الدراسة المستمرة لـ BCX17725 في متلازمة نيثرتون في 16 ديسمبر",
-      "title_en": "BioCryst to Host Conference Call to Report Early Clinical Data from the Ongoing Study of BCX17725 in Netherton Syndrome on December 16",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-14 | 07:05 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/14/3421189/29446/en/biocryst-to-host-conference-call-to-report-early-clinical-data-from-the-ongoing-study-of-bcx17725-in-netherton-syndrome-on-december-16.html"
-    },
-    {
-      "symbol": "PROK",
-      "title": "تعلن شركة ProKidney عن إغلاق طرح عام مكتتب بقيمة 105 مليون دولار أمريكي للأسهم العادية من الفئة \"أ\" والطرح المباشر المسجل المتزامن",
-      "title_en": "ProKidney Announces the Closing of $105 Million Underwritten Public Offering of Class A Common Stock and Concurrent Registered Direct Offering",
-      "sentiment": "negative",
-      "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-14 | 07:05 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/14/3421176/0/en/prokidney-announces-the-closing-of-105-million-underwritten-public-offering-of-class-a-common-stock-and-concurrent-registered-direct-offering.html"
-    },
-    {
-      "symbol": "CTW",
-      "title": "عالم أبحاث الذكاء الاصطناعي في CTW شارك في تأليف دراسة NeurIPS 2026 المعيارية حول وكلاء الذكاء الاصطناعي في الألعاب المباشرة متعددة اللاعبين",
-      "title_en": "CTW AI Research Scientist Co-Authors NeurIPS 2026 Benchmark Study on AI Agents in Live Multiplayer Games",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-14 | 07:05 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/14/3421184/0/en/ctw-ai-research-scientist-co-authors-neurips-2026-benchmark-study-on-ai-agents-in-live-multiplayer-games.html"
-    },
-    {
-      "symbol": "RCI",
-      "title": "ملفات RCI 10-K، وتعلن عن نتائج الربع الرابع من 2026 والعام المالي 26، وتستضيف مكالمة X Spaces اليوم في الساعة 4:30 مساءً بالتوقيت الشرقي",
-      "title_en": "RCI Files 10-K, Reports Results for 4Q26 and FY26, Hosts X Spaces Call at 4:30 PM ET Today",
-      "sentiment": "neutral",
-      "publisher": "Business Wire",
-      "published_at": "2026-12-14 | 07:05 PM",
-      "link": "https://www.businesswire.com/news/home/20261214319438/en/RCI-Files-10-K-Reports-Results-for-4Q26-and-FY26-Hosts-X-Spaces-Call-at-430-PM-ET-Today/"
-    },
-    {
-      "symbol": "MAGN",
-      "title": "3 تفاصيل يجب معرفتها عن أرباح Magnera للربع الرابع",
-      "title_en": "3 Must-Know Details From Magnera's Q4 Earnings",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-14 | 07:04 PM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/14/3-must-know-details-from-magnera-s-q4-earnings/"
-    },
-    {
-      "symbol": "OSS",
-      "title": "نص مكالمات الاندماج والاستحواذ One Stop Systems, Inc. (OSS).",
-      "title_en": "One Stop Systems, Inc. (OSS) M&A Call Transcript",
-      "sentiment": "positive",
-      "publisher": "Seeking Alpha",
-      "published_at": "2026-12-14 | 07:04 PM",
-      "link": "https://seekingalpha.com/article/4977755-one-stop-systems-inc-oss-m-and-a-call-transcript"
+      "published_at": "2026-12-14 | 07:08 PM",
+      "link": "https://www.reuters.com/business/retail-consumer/apple-indefinitely-delays-launch-some-ai-powered-smartwatch-features-bloomberg-2026-12-14/"
     }
   ],
   "history": [
@@ -915,7 +915,8 @@
       "change_pct": 0.0,
       "max_pct": 0.0,
       "status": "نشط",
-      "closed": false
+      "closed": false,
+      "target30": 9.746
     },
     {
       "symbol": "FRGT",
@@ -930,7 +931,8 @@
       "change_pct": 1.0,
       "max_pct": 1.0,
       "status": "نشط",
-      "closed": false
+      "closed": false,
+      "target30": 0.384
     },
     {
       "symbol": "DAIC",
@@ -944,8 +946,9 @@
       "current_price": 0.503,
       "change_pct": 39.3,
       "max_pct": 39.3,
-      "status": "حقق الهدف",
-      "closed": false
+      "status": "حقق هدف 30%",
+      "closed": true,
+      "target30": 0.465
     },
     {
       "symbol": "NXAT",
@@ -960,7 +963,8 @@
       "change_pct": 6.8,
       "max_pct": 6.8,
       "status": "نشط",
-      "closed": false
+      "closed": false,
+      "target30": 0.428
     },
     {
       "symbol": "PSIG",
@@ -975,7 +979,8 @@
       "change_pct": -1.3,
       "max_pct": -1.3,
       "status": "نشط",
-      "closed": false
+      "closed": false,
+      "target30": 0.503
     },
     {
       "symbol": "RZAI",
@@ -990,7 +995,8 @@
       "change_pct": 0.2,
       "max_pct": 0.2,
       "status": "نشط",
-      "closed": false
+      "closed": false,
+      "target30": 1.065
     },
     {
       "symbol": "SDOT",
@@ -1005,7 +1011,8 @@
       "change_pct": -9.4,
       "max_pct": -9.4,
       "status": "ضرب الوقف",
-      "closed": false
+      "closed": true,
+      "target30": 1.529
     },
     {
       "symbol": "GP",
@@ -1020,7 +1027,8 @@
       "change_pct": 5.7,
       "max_pct": 5.7,
       "status": "نشط",
-      "closed": false
+      "closed": false,
+      "target30": 1.099
     },
     {
       "symbol": "IMCC",
@@ -1035,7 +1043,8 @@
       "change_pct": 10.0,
       "max_pct": 10.0,
       "status": "نشط",
-      "closed": false
+      "closed": false,
+      "target30": 0.447
     },
     {
       "symbol": "WHLR",
@@ -1050,7 +1059,8 @@
       "change_pct": -7.3,
       "max_pct": -7.3,
       "status": "نشط",
-      "closed": false
+      "closed": false,
+      "target30": 0.429
     },
     {
       "symbol": "YAAS",
@@ -1065,7 +1075,8 @@
       "change_pct": 0.0,
       "max_pct": 0.0,
       "status": "نشط",
-      "closed": false
+      "closed": false,
+      "target30": 3.02
     },
     {
       "symbol": "ELPW",
@@ -1080,7 +1091,8 @@
       "change_pct": -16.4,
       "max_pct": -16.4,
       "status": "ضرب الوقف",
-      "closed": true
+      "closed": true,
+      "target30": 1.325
     },
     {
       "symbol": "XTLB",
@@ -1095,7 +1107,8 @@
       "change_pct": -2.9,
       "max_pct": -2.9,
       "status": "نشط",
-      "closed": false
+      "closed": false,
+      "target30": 2.366
     }
   ],
   "ipos": [
