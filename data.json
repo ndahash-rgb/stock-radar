@@ -1,6 +1,6 @@
 {
   "date": "2026-12-15",
-  "updated_at": "2026-12-15 | 12:30 AM بتوقيت السعودية (أفتر-آورز (After-Hours))",
+  "updated_at": "2026-12-15 | 12:36 AM بتوقيت السعودية (أفتر-آورز (After-Hours))",
   "session": "أفتر-آورز (After-Hours)",
   "stocks": [
     {
@@ -28,7 +28,7 @@
       "target20": 2.184,
       "target30": 2.366,
       "sector": "Biotechnology: Pharmaceutical Preparations",
-      "scanned_at": "12:30 AM",
+      "scanned_at": "12:36 AM",
       "news": [
         {
           "title": "أعلى الرابحين في منتصف النهار",
@@ -73,7 +73,7 @@
       "target20": 1.223,
       "target30": 1.325,
       "sector": "Industrial Machinery/Components",
-      "scanned_at": "12:30 AM",
+      "scanned_at": "12:36 AM",
       "news": [
         {
           "title": "\"إلونج باور\" توقع اتفاقية توزيع سنوية بقيمة 25.5 مليون دولار أمريكي من خلال شركة تابعة لها في هونج كونج",
@@ -134,7 +134,7 @@
       "target20": 2.788,
       "target30": 3.02,
       "sector": "غير محدد",
-      "scanned_at": "12:30 AM",
+      "scanned_at": "12:36 AM",
       "news": [
         {
           "title": "إيرادات Youxin Technology تقفز بنسبة 444% حيث أدى الاستحواذ على Celnet إلى دفع النمو في النصف الأول",
@@ -179,7 +179,7 @@
       "target20": 0.396,
       "target30": 0.429,
       "sector": "Real Estate Investment Trusts",
-      "scanned_at": "12:30 AM",
+      "scanned_at": "12:36 AM",
       "news": [
         {
           "title": "أعلى الخاسرين في منتصف النهار",
@@ -240,7 +240,7 @@
       "target20": 0.413,
       "target30": 0.447,
       "sector": " Medicinal Chemicals and Botanical Products ",
-      "scanned_at": "12:30 AM",
+      "scanned_at": "12:36 AM",
       "news": [
         {
           "title": "BC-الأسهم الأكثر نشاطًا",
@@ -301,7 +301,7 @@
       "target20": 1.014,
       "target30": 1.099,
       "sector": "Construction/Ag Equipment/Trucks",
-      "scanned_at": "12:30 AM",
+      "scanned_at": "12:36 AM",
       "news": [
         {
           "title": "BC-الأسهم الأكثر نشاطًا",
@@ -362,7 +362,7 @@
       "target20": 1.411,
       "target30": 1.529,
       "sector": "Restaurants",
-      "scanned_at": "12:30 AM",
+      "scanned_at": "12:36 AM",
       "news": [
         {
           "title": "توفر مجموعة Sadot تحديثًا للتكامل التكنولوجي مع بقاء منصات التداول قيد الاختبار الخاضع للرقابة",
@@ -423,7 +423,7 @@
       "target20": 0.983,
       "target30": 1.065,
       "sector": "EDP Services",
-      "scanned_at": "12:30 AM",
+      "scanned_at": "12:36 AM",
       "news": [],
       "short_avail": "15K",
       "short_avail_num": 15000,
@@ -459,7 +459,7 @@
       "target20": 0.464,
       "target30": 0.503,
       "sector": "Integrated Freight & Logistics",
-      "scanned_at": "12:30 AM",
+      "scanned_at": "12:36 AM",
       "news": [
         {
           "title": "BlockchaIn تقوم بتأمين مركز بيانات الذكاء الاصطناعي بقدرة 20 ميجاوات، وتنطلق الأسهم",
@@ -504,7 +504,7 @@
       "target20": 0.395,
       "target30": 0.428,
       "sector": "Movies/Entertainment",
-      "scanned_at": "12:30 AM",
+      "scanned_at": "12:36 AM",
       "news": [],
       "short_avail": "35K",
       "short_avail_num": 35000,
@@ -540,7 +540,7 @@
       "target20": 0.43,
       "target30": 0.465,
       "sector": "EDP Services",
-      "scanned_at": "12:30 AM",
+      "scanned_at": "12:36 AM",
       "news": [
         {
           "title": "Dot Ai تكمل عملية استحواذ بقيمة 65 مليون دولار على Envoy Technologies، وتستهدف الامتثال للإدراج في بورصة ناسداك",
@@ -601,7 +601,7 @@
       "target20": 0.354,
       "target30": 0.384,
       "sector": "Integrated Freight & Logistics",
-      "scanned_at": "12:30 AM",
+      "scanned_at": "12:36 AM",
       "news": [
         {
           "title": "تتقاعد شركة Freight Technologies من الأسهم الممتازة وتمسح ضمانات عام 2023 مع بدء سريان التقسيم العكسي بنسبة 1 مقابل 10",
@@ -662,7 +662,7 @@
       "target20": 8.996,
       "target30": 9.746,
       "sector": "غير محدد",
-      "scanned_at": "12:30 AM",
+      "scanned_at": "12:36 AM",
       "news": [],
       "short_avail": "150K",
       "short_avail_num": 150000,
@@ -675,6 +675,96 @@
     }
   ],
   "news": [
+    {
+      "symbol": "FRVO",
+      "title": "تشجع شركة ROSEN، وهي شركة طويلة الأمد، مستثمري شركة Fervo Energy على الحصول على المشورة قبل الموعد النهائي المهم في الدعوى الجماعية للأوراق المالية - FRVO",
+      "title_en": "ROSEN, A LONGSTANDING FIRM, Encourages Fervo Energy Company Investors to Secure Counsel Before Important Deadline in Securities Class Action - FRVO",
+      "sentiment": "neutral",
+      "publisher": "Newsfile Corp",
+      "published_at": "2026-12-14 | 07:33 PM",
+      "link": "https://www.newsfilecorp.com/release/328658/ROSEN-A-LONGSTANDING-FIRM-Encourages-Fervo-Energy-Company-Investors-to-Secure-Counsel-Before-Important-Deadline-in-Securities-Class-Action-FRVO"
+    },
+    {
+      "symbol": "CMG",
+      "title": "يتعهد Chipotle بأنه \"سينتقل إلى إجراء طهي جديد\" حيث أن طرح الشواية يثير رد فعل عنيف من العملاء",
+      "title_en": "Chipotle vows it will ‘transition to a new cooking procedure' as grill rollout provokes a customer backlash",
+      "sentiment": "neutral",
+      "publisher": "Fast Company",
+      "published_at": "2026-12-14 | 07:32 PM",
+      "link": "https://www.fastcompany.com/91657949/chipotle-vows-it-will-transition-to-a-new-cooking-procedure-as-customers-express-safety-concerns-over-grills"
+    },
+    {
+      "symbol": "JOF",
+      "title": "تعلن شركة Japan Smaller Capitalization, Inc. عن توزيع أرباح رأسمالية قصيرة الأجل بقيمة 0.03251 دولارًا أمريكيًا وتوزيع أرباح رأسمالية طويلة الأجل بقيمة 0.83239 دولارًا أمريكيًا",
+      "title_en": "Japan Smaller Capitalization Fund, Inc. Announces $0.03251 Short-Term Capital Gains Distribution and $0.83239 Long-Term Capital Gains Distribution",
+      "sentiment": "positive",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-14 | 07:30 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/14/3421203/0/en/japan-smaller-capitalization-fund-inc-announces-0-03251-short-term-capital-gains-distribution-and-0-83239-long-term-capital-gains-distribution.html"
+    },
+    {
+      "symbol": "ESOA",
+      "title": "خدمات الطاقة الأمريكية تعلن عن نتائج الربع الرابع والعام المالي 2026 بأكمله",
+      "title_en": "Energy Services of America Reports Fourth Quarter and Full Year Fiscal 2026 Results",
+      "sentiment": "neutral",
+      "publisher": "PRNewsWire",
+      "published_at": "2026-12-14 | 07:30 PM",
+      "link": "https://www.prnewswire.com/news-releases/energy-services-of-america-reports-fourth-quarter-and-full-year-fiscal-2026-results-302966859.html"
+    },
+    {
+      "symbol": "ORCL",
+      "title": "أسهم Oracle تقفز بعد تفوق الأرباح والصفقات السحابية الجديدة",
+      "title_en": "Oracle's shares jump after earnings beat and new cloud deals",
+      "sentiment": "positive",
+      "publisher": "Market Watch",
+      "published_at": "2026-12-14 | 07:30 PM",
+      "link": "https://www.marketwatch.com/story/oracles-shares-jump-after-earnings-beat-and-new-cloud-deals-4f4eb981"
+    },
+    {
+      "symbol": "T",
+      "title": "تعلن AT&T عن توزيع الأرباح على الأسهم العادية والمفضلة",
+      "title_en": "AT&T Declares Dividends on Common and Preferred Shares",
+      "sentiment": "positive",
+      "publisher": "PRNewsWire",
+      "published_at": "2026-12-14 | 07:30 PM",
+      "link": "https://www.prnewswire.com/news-releases/att-declares-dividends-on-common-and-preferred-shares-302966829.html"
+    },
+    {
+      "symbol": "YTRA",
+      "title": "Yatra تبيع حصتها المسيطرة إلى ixigo",
+      "title_en": "Yatra to Sell Controlling Stake to ixigo",
+      "sentiment": "negative",
+      "publisher": "PRNewsWire",
+      "published_at": "2026-12-14 | 07:29 PM",
+      "link": "https://www.prnewswire.com/news-releases/yatra-to-sell-controlling-stake-to-ixigo-302967010.html"
+    },
+    {
+      "symbol": "EWA",
+      "title": "EWA: من الأفضل التركيز على الأسهم الأسترالية الأرخص والمقاومة للركود",
+      "title_en": "EWA: Better To Focus On Cheaper And Recession Resistant Select Australian Equities",
+      "sentiment": "neutral",
+      "publisher": "Seeking Alpha",
+      "published_at": "2026-12-14 | 07:26 PM",
+      "link": "https://seekingalpha.com/article/4977744-ewa-better-to-focus-on-cheaper-and-recession-resistant-select-australian-equities"
+    },
+    {
+      "symbol": "MU",
+      "title": "ميكرون: شراء قوي يتجاوز دورة تسعير الذاكرة الفائقة",
+      "title_en": "Micron: Strong Buy Beyond The Memory Pricing Supercycle",
+      "sentiment": "positive",
+      "publisher": "Seeking Alpha",
+      "published_at": "2026-12-14 | 07:24 PM",
+      "link": "https://seekingalpha.com/article/4977742-micron-strong-buy-beyond-the-memory-pricing-supercycle"
+    },
+    {
+      "symbol": "MBX",
+      "title": "تعلن شركة MBX Biosciences عن إغلاق الطرح العام للأسهم العادية بما في ذلك الممارسة الكاملة لخيار شركات التأمين في شراء أسهم إضافية",
+      "title_en": "MBX Biosciences Announces Closing of Public Offering of Common Stock Including Full Exercise of Underwriters' Option to Purchase Additional Shares",
+      "sentiment": "negative",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-14 | 07:24 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/14/3421201/0/en/mbx-biosciences-announces-closing-of-public-offering-of-common-stock-including-full-exercise-of-underwriters-option-to-purchase-additional-shares.html"
+    },
     {
       "symbol": "ORCL",
       "title": "أوراكل تعلن عن ارتفاع نمو السحابة، وتكمل مركز بيانات تكساس",
@@ -692,6 +782,15 @@
       "publisher": "StockAnalysis",
       "published_at": "2026-12-14 | 07:19 PM",
       "link": "https://stockanalysis.com/news/orcl-q2-fy2027-earnings-beat/"
+    },
+    {
+      "symbol": "NET",
+      "title": "تعلن Cloudflare عن Cloudflare Everywhere، حيث ستجلب منصتها إلى مراكز البيانات الخاصة بالعملاء والسحابات الخاصة",
+      "title_en": "Cloudflare Announces Cloudflare Everywhere, Bringing Its Platform to Customers' Own Data Centers and Private Clouds",
+      "sentiment": "neutral",
+      "publisher": "Business Wire",
+      "published_at": "2026-12-14 | 07:17 PM",
+      "link": "https://www.businesswire.com/news/home/20261214013208/en/Cloudflare-Announces-Cloudflare-Everywhere-Bringing-Its-Platform-to-Customers-Own-Data-Centers-and-Private-Clouds/"
     },
     {
       "symbol": "UBER",
@@ -775,130 +874,31 @@
       "link": "https://www.globenewswire.com/news-release/2026/12/14/3421199/0/en/crescent-biopharma-announces-grants-of-inducement-awards.html"
     },
     {
-      "symbol": "LQDT",
-      "title": "3 أشياء يجب على المستثمرين على المدى الطويل مراقبتها بعد أرباح خدمات السيولة",
-      "title_en": "3 Things Long-Term Investors Should Watch After Liquidity Services' Earnings",
+      "symbol": "UVV",
+      "title": "تعلن شركة Universal Display Corporation عن تعيين عضو مجلس إدارة جديد",
+      "title_en": "Universal Display Corporation Announces the Appointment of New Board Member",
       "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-14 | 07:14 PM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/14/3-things-long-term-investors-should-watch-after-liquidity-services-earnings/"
-    },
-    {
-      "symbol": "RH",
-      "title": "لماذا انخفض RH لليوم الثاني على التوالي؟",
-      "title_en": "Why RH Plunged For The Second Day In a Row",
-      "sentiment": "negative",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-14 | 07:14 PM",
-      "link": "https://www.fool.com/investing/2026/12/14/why-rh-plunged-for-the-second-day-in-a-row/"
-    },
-    {
-      "symbol": "CSV",
-      "title": "تعلن شركة Carriage Services عن تعيينات قيادية رئيسية لدعم النمو المستمر",
-      "title_en": "Carriage Services Announces Key Leadership Appointments to Support Continued Growth",
-      "sentiment": "positive",
-      "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-14 | 07:14 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/14/3421194/0/en/carriage-services-announces-key-leadership-appointments-to-support-continued-growth.html"
-    },
-    {
-      "symbol": "NOW",
-      "title": "تنبيه بشأن الموعد النهائي الآن: تذكر شركة Faruqi & Faruqi, LLP شركة ServiceNow (رمزها في بورصة نيويورك: NOW) بالموعد النهائي لدعوى قضائية جماعية لمستثمري الأوراق المالية في 11 فبراير 2027",
-      "title_en": "NOW DEADLINE ALERT: Faruqi & Faruqi, LLP Reminds ServiceNow (NYSE: NOW) Investors of Securities Class Action Lawsuit Deadline on February 11, 2027",
-      "sentiment": "negative",
-      "publisher": "PRNewsWire",
-      "published_at": "2026-12-14 | 07:14 PM",
-      "link": "https://www.prnewswire.com/news-releases/now-deadline-alert-faruqi--faruqi-llp-reminds-servicenow-nyse-now-investors-of-securities-class-action-lawsuit-deadline-on-february-11-2027-302966951.html"
-    },
-    {
-      "symbol": "BRBR",
-      "title": "3 رؤى رئيسية للمستثمرين حول العلامات التجارية BellRing",
-      "title_en": "3 Key Insights for Investors About BellRing Brands",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-14 | 07:10 PM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/14/3-key-insights-for-investors-about-bellring-brands/"
-    },
-    {
-      "symbol": "ANT",
-      "title": "قد يكون يوم 15 ديسمبر يومًا كبيرًا للأسهم الإنسانية",
-      "title_en": "Dec. 15 Could Be a Huge Day for Anthropic Stock",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-14 | 07:10 PM",
-      "link": "https://www.fool.com/investing/2026/12/14/dec-15-could-be-a-huge-day-for-anthropic-stock/"
-    },
-    {
-      "symbol": "PEAK",
-      "title": "ستقدم شركة Kodiak Sciences النتائج الأساسية في 15 ديسمبر 2026 من دراسة PEAK المحورية للمرحلة الثالثة لـ Keyzelody™ (KSI-101) في المرضى الذين يعانون من الوذمة البقعية الثانوية للالتهاب (MESI)",
-      "title_en": "Kodiak Sciences to Present Topline Results on December 15, 2026 from PEAK Pivotal Phase 3 Study of Keyzelody™ (KSI-101) in Patients with Macular Edema Secondary to Inflammation (MESI)",
-      "sentiment": "positive",
-      "publisher": "PRNewsWire",
-      "published_at": "2026-12-14 | 07:10 PM",
-      "link": "https://www.prnewswire.com/news-releases/kodiak-sciences-to-present-topline-results-on-december-15-2026-from-peak-pivotal-phase-3-study-of-keyzelody-ksi-101-in-patients-with-macular-edema-secondary-to-inflammation-mesi-302966979.html"
-    },
-    {
-      "symbol": "LSB",
-      "title": "تعلن LSB Industries عن حكم إيجابي من هيئة المحلفين بقيمة أكثر من 185 مليون دولار في دعوى قضائية ضد Leidos",
-      "title_en": "LSB Industries Announces Favorable Jury Verdict of Over $185 Million in Litigation Against Leidos",
-      "sentiment": "positive",
       "publisher": "Business Wire",
-      "published_at": "2026-12-14 | 07:10 PM",
-      "link": "https://www.businesswire.com/news/home/20261214844475/en/LSB-Industries-Announces-Favorable-Jury-Verdict-of-Over-185-Million-in-Litigation-Against-Leidos/"
+      "published_at": "2026-12-14 | 07:15 PM",
+      "link": "https://www.businesswire.com/news/home/20261214127291/en/Universal-Display-Corporation-Announces-the-Appointment-of-New-Board-Member/"
     },
     {
-      "symbol": "FF",
-      "title": "تعلن شركة FutureFuel عن توزيع أرباح نقدية للربع الأول من عام 2027",
-      "title_en": "FutureFuel Corp. Declares First Quarter 2027 Cash Dividend",
-      "sentiment": "positive",
-      "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-14 | 07:10 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/14/3421192/17942/en/futurefuel-corp-declares-first-quarter-2027-cash-dividend.html"
-    },
-    {
-      "symbol": "ATA",
-      "title": "تقارير ATA Creativity العالمية للنصف الأول من عام 2026 النتائج المالية",
-      "title_en": "ATA Creativity Global Reports H1 2026 Financial Results",
+      "symbol": "ARKR",
+      "title": "تعلن مطاعم آرك عن النتائج المالية للربع الرابع والسنة المالية المنتهية في 3 أكتوبر 2026",
+      "title_en": "Ark Restaurants Announces Financial Results for the Fourth Quarter and Fiscal Year Ended October 3, 2026",
       "sentiment": "neutral",
-      "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-14 | 07:10 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/14/3421191/0/en/ata-creativity-global-reports-h1-2026-financial-results.html"
-    },
-    {
-      "symbol": "GTLL",
-      "title": "تعمل شركة Trio-Tech International على تحسين البصمة التشغيلية العالمية لتحسين الربحية",
-      "title_en": "Trio-Tech International Optimizes Global Operating Footprint to Improve Profitability",
-      "sentiment": "positive",
       "publisher": "Business Wire",
-      "published_at": "2026-12-14 | 07:10 PM",
-      "link": "https://www.businesswire.com/news/home/20261214266513/en/Trio-Tech-International-Optimizes-Global-Operating-Footprint-to-Improve-Profitability/"
+      "published_at": "2026-12-14 | 07:15 PM",
+      "link": "https://www.businesswire.com/news/home/20261214084045/en/Ark-Restaurants-Announces-Financial-Results-for-the-Fourth-Quarter-and-Fiscal-Year-Ended-October-3-2026/"
     },
     {
-      "symbol": "ERAS",
-      "title": "تعلن شركة Erasca عن طرح عام مقترح بقيمة 300 مليون دولار أمريكي من الأسهم العادية",
-      "title_en": "Erasca Announces Proposed Public Offering of $300 Million of Common Stock",
-      "sentiment": "negative",
-      "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-14 | 07:10 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/14/3421193/0/en/erasca-announces-proposed-public-offering-of-300-million-of-common-stock.html"
-    },
-    {
-      "symbol": "XRX",
-      "title": "شركة Rosen للمحاماة تشجع مستثمري شركة Xerox Holdings Corporation على الاستفسار عن التحقيق في الدعاوى الجماعية للأوراق المالية - XRX",
-      "title_en": "Rosen Law Firm Encourages Xerox Holdings Corporation Investors to Inquire About Securities Class Action Investigation - XRX",
-      "sentiment": "negative",
-      "publisher": "PRNewsWire",
-      "published_at": "2026-12-14 | 07:09 PM",
-      "link": "https://www.prnewswire.com/news-releases/rosen-law-firm-encourages-xerox-holdings-corporation-investors-to-inquire-about-securities-class-action-investigation--xrx-302966891.html"
-    },
-    {
-      "symbol": "AAPL",
-      "title": "Apple تؤجل إلى أجل غير مسمى إطلاق بعض ميزات الساعة الذكية التي تعمل بالذكاء الاصطناعي، حسبما ذكرت بلومبرج نيوز",
-      "title_en": "Apple indefinitely delays launch of some AI-powered smartwatch features, Bloomberg News reports",
-      "sentiment": "negative",
-      "publisher": "Reuters",
-      "published_at": "2026-12-14 | 07:08 PM",
-      "link": "https://www.reuters.com/business/retail-consumer/apple-indefinitely-delays-launch-some-ai-powered-smartwatch-features-bloomberg-2026-12-14/"
+      "symbol": "FTI",
+      "title": "تعلن شركة TechnipFMC عن انتقال المدير المالي",
+      "title_en": "TechnipFMC Announces Chief Financial Officer Transition",
+      "sentiment": "neutral",
+      "publisher": "Business Wire",
+      "published_at": "2026-12-14 | 07:15 PM",
+      "link": "https://www.businesswire.com/news/home/20261214746370/en/TechnipFMC-Announces-Chief-Financial-Officer-Transition/"
     }
   ],
   "history": [
