@@ -623,33 +623,91 @@ def fetch_fmp_endpoints(urls):
 
 
 def fetch_extended_hours_snapshot(symbols, session_code):
+    """سحب أسعار وفوليوم البري-ماركت والأفتر-آورز بدقة عبر شموع 5 دقائق من yfinance (بديل مضمون 100% لرابط v7)"""
     if session_code not in ("pre", "after") or not symbols:
         return {}
     snap = {}
-    for i in range(0, len(symbols), 50):
-        chunk = ",".join(symbols[i:i + 50])
-        try:
-            url = f"https://query1.finance.yahoo.com/v7/finance/quote?symbols={chunk}"
-            r = requests.get(url, headers=BROWSER_HEADERS, timeout=10)
-            results = ((r.json().get("quoteResponse") or {}).get("result")) or []
-            for q in results:
-                sym = q.get("symbol")
-                if not sym:
+    try:
+        single_mode = len(symbols) == 1
+        df = yf.download(
+            tickers=symbols if not single_mode else symbols[0],
+            period="2d",
+            interval="5m",
+            group_by="ticker",
+            prepost=True,
+            threads=True,
+            progress=False
+        )
+        if df is None or df.empty:
+            return {}
+
+        ny_now = datetime.now(NY_TZ)
+        today_ny_str = ny_now.strftime("%Y-%m-%d")
+
+        for sym in symbols:
+            try:
+                if single_mode:
+                    sub = df
+                elif hasattr(df.columns, "levels") and sym in df.columns.get_level_values(0):
+                    sub = df[sym]
+                elif hasattr(df.columns, "levels") and sym in df.columns.get_level_values(1):
+                    sub = df.xs(sym, axis=1, level=1)
+                else:
                     continue
-                if session_code == "pre" and q.get("preMarketPrice"):
-                    snap[sym] = {
-                        "price": float(q["preMarketPrice"]),
-                        "pct": float(q.get("preMarketChangePercent") or 0.0),
-                        "vol": float(q.get("preMarketVolume") or q.get("regularMarketVolume") or 0.0)
-                    }
-                elif session_code == "after" and q.get("postMarketPrice"):
-                    snap[sym] = {
-                        "price": float(q["postMarketPrice"]),
-                        "pct": float(q.get("postMarketChangePercent") or 0.0),
-                        "vol": float(q.get("postMarketVolume") or q.get("regularMarketVolume") or 0.0)
-                    }
-        except Exception:
-            continue
+
+                sub = sub.dropna(subset=["Close"])
+                if sub.empty:
+                    continue
+
+                idx_ny = sub.index
+                if idx_ny.tz is None:
+                    idx_ny = idx_ny.tz_localize("UTC").tz_convert(NY_TZ)
+                else:
+                    idx_ny = idx_ny.tz_convert(NY_TZ)
+
+                sub = sub.copy()
+                sub.index = idx_ny
+
+                # أحدث سعر في التداول الممتد
+                last_price = float(sub["Close"].iloc[-1])
+                if last_price <= 0:
+                    continue
+
+                if session_code == "pre":
+                    # شموع البري-ماركت اليوم (04:00 -> 09:30 نيويورك)
+                    today_mask = sub.index.strftime("%Y-%m-%d") == today_ny_str
+                    pre_df = sub[today_mask & ((sub.index.hour * 60 + sub.index.minute) < 570)]
+                    prev_df = sub[~today_mask]
+                    if pre_df.empty or prev_df.empty:
+                        continue
+                    ref_close = float(prev_df["Close"].iloc[-1])
+                    ext_vol = float(pre_df["Volume"].fillna(0).sum())
+                else:
+                    # شموع الأفتر-آورز اليوم (بعد 16:00 نيويورك)
+                    today_mask = sub.index.strftime("%Y-%m-%d") == today_ny_str
+                    mins_arr = sub.index.hour * 60 + sub.index.minute
+                    after_df = sub[today_mask & (mins_arr >= 960)]
+                    reg_df = sub[today_mask & (mins_arr < 960)]
+                    if after_df.empty:
+                        continue
+                    if not reg_df.empty:
+                        ref_close = float(reg_df["Close"].iloc[-1])
+                    else:
+                        prev_df = sub[~today_mask]
+                        ref_close = float(prev_df["Close"].iloc[-1]) if not prev_df.empty else last_price
+                    ext_vol = float(after_df["Volume"].fillna(0).sum())
+
+                pct = ((last_price - ref_close) / ref_close * 100.0) if ref_close > 0 else 0.0
+                snap[sym] = {
+                    "price": round(last_price, 3),
+                    "pct": round(pct, 2),
+                    "vol": ext_vol
+                }
+            except Exception:
+                continue
+        print(f"[EXTENDED-{session_code.upper()}] Fetched live extended-hours data for {len(snap)} tickers")
+    except Exception as e:
+        print(f"[EXTENDED] Error: {e}")
     return snap
 
 
