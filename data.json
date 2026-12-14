@@ -1,6 +1,6 @@
 {
   "date": "2026-12-14",
-  "updated_at": "2026-12-14 | 06:49 AM بتوقيت السعودية",
+  "updated_at": "2026-12-14 | 02:30 PM بتوقيت السعودية",
   "stocks": [
     {
       "symbol": "OMSE",
@@ -24,7 +24,7 @@
       "target20": 5.468,
       "target30": 5.924,
       "sector": "Oil & Gas Equipment & Services",
-      "scanned_at": "06:50 AM",
+      "scanned_at": "02:30 PM",
       "news": [
         {
           "title": "OMS Energy: 3 نصائح رئيسية للمستثمرين على المدى الطويل",
@@ -70,7 +70,7 @@
       "target20": 1.34,
       "target30": 1.452,
       "sector": "Financial - Capital Markets",
-      "scanned_at": "06:50 AM",
+      "scanned_at": "02:30 PM",
       "news": [
         {
           "title": "3 أسهم مشفرة تستغل الضغط من أجل الحفظ الآمن الكمي",
@@ -116,7 +116,7 @@
       "target20": 4.262,
       "target30": 4.618,
       "sector": "Solar",
-      "scanned_at": "06:50 AM",
+      "scanned_at": "02:30 PM",
       "news": [
         {
           "title": "تشهد أسهم شركة Canadian Solar (CSIQ) انخفاضًا في القيمة العادلة حيث يركز المحللون على مخاطر السيولة",
@@ -162,7 +162,7 @@
       "target20": 2.311,
       "target30": 2.504,
       "sector": "Biotechnology",
-      "scanned_at": "06:50 AM",
+      "scanned_at": "02:30 PM",
       "news": [
         {
           "title": "الخروج مع الفئران، مع الرقائق: مستقبل اختبار المخدرات هنا",
@@ -189,229 +189,229 @@
   ],
   "news": [
     {
-      "symbol": "MSFT",
-      "title": "رئيس مايكروسوفت يحذر من أن الافتقار إلى ثقة الجمهور قد يعيق ابتكار الذكاء الاصطناعي",
-      "title_en": "Microsoft president warns lack of public trust could hold back AI innovation",
-      "sentiment": "negative",
-      "publisher": "CNBC",
-      "published_at": "2026-12-14 | 01:39 AM",
-      "link": "https://www.cnbc.com/2026/12/14/microsoft-ai-safety-public-trust.html"
-    },
-    {
-      "symbol": "HURC",
-      "title": "شركات Hurco تتطلع إلى تحول مقنع",
-      "title_en": "Hurco Companies Makes For A Compelling Turnaround Prospect",
+      "symbol": "AVGOP",
+      "title": "Broadcom: 4 أسباب للتراكم بقوة قبل عام 2027",
+      "title_en": "Broadcom: 4 Reasons To Accumulate Aggressively Before 2027",
       "sentiment": "neutral",
       "publisher": "Seeking Alpha",
-      "published_at": "2026-12-14 | 01:31 AM",
-      "link": "https://seekingalpha.com/article/4977492-hurco-companies-makes-for-a-compelling-turnaround-prospect"
+      "published_at": "2026-12-14 | 09:20 AM",
+      "link": "https://seekingalpha.com/article/4977578-broadcom-4-reasons-to-accumulate-aggressively-before-2027"
     },
     {
-      "symbol": "SHOP",
-      "title": "هل يتم شراء أسهم Shopify بعد أكبر مكاسب لها في يوم واحد منذ أغسطس؟",
-      "title_en": "Is Shopify Stock a Buy After Its Biggest 1-Day Gain Since August?",
+      "symbol": "LULU",
+      "title": "تعلن كابلان فوكس عن الموعد النهائي للمدعي الرئيسي وهو 4 يناير 2027 في الدعوى الجماعية للأوراق المالية ضد شركة lululemon Athletica Inc. (اللولو)",
+      "title_en": "Kaplan Fox Announces the Lead Plaintiff Deadline of January 4, 2027 in the Securities Class Action Against lululemon athletica inc. (LULU)",
+      "sentiment": "positive",
+      "publisher": "Newsfile Corp",
+      "published_at": "2026-12-14 | 09:20 AM",
+      "link": "https://www.newsfilecorp.com/release/328521/Kaplan-Fox-Announces-the-Lead-Plaintiff-Deadline-of-January-4-2027-in-the-Securities-Class-Action-Against-lululemon-athletica-inc.-LULU"
+    },
+    {
+      "symbol": "ANNA",
+      "title": "تعلن شركة AleAnna, Inc. عن إدراجها في مؤشري Russell 2000® وRussell 3000®",
+      "title_en": "AleAnna, Inc. Announces Inclusion in the Russell 2000® and Russell 3000® Indexes",
+      "sentiment": "negative",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-14 | 09:20 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/14/3420526/0/en/aleanna-inc-announces-inclusion-in-the-russell-2000-and-russell-3000-indexes.html"
+    },
+    {
+      "symbol": "SE",
+      "title": "تعتزم شركة بريتيش بتروليوم بيع ما تبقى من أعمالها في مجال النفط والغاز في بحر الشمال إلى شركة Serica Energy مقابل ما يصل إلى 3.6 مليار دولار",
+      "title_en": "BP to sell remaining North Sea oil and gas business to Serica Energy for up to $3.6B",
+      "sentiment": "negative",
+      "publisher": "StockAnalysis",
+      "published_at": "2026-12-14 | 09:18 AM",
+      "link": "https://stockanalysis.com/news/bp-sells-north-sea-business-serica/"
+    },
+    {
+      "symbol": "MSFT",
+      "title": "يؤثر انقطاع خدمة Microsoft على الخدمات السحابية، بعد شهر من حدوث انقطاع كبير",
+      "title_en": "Microsoft Outage Affects Cloud Services, a Month After Major Disruption",
+      "sentiment": "neutral",
+      "publisher": "NYTimes",
+      "published_at": "2026-12-14 | 09:16 AM",
+      "link": "https://www.nytimes.com/2026/12/14/technology/microsoft-azure-outage-meta-instagram-down.html"
+    },
+    {
+      "symbol": "HMR",
+      "title": "حيدمار: 3 نقاط رئيسية للمستثمرين على المدى الطويل",
+      "title_en": "Heidmar: 3 Key Takeaways for Long-Term Investors",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-14 | 09:15 AM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/14/heidmar-3-key-takeaways-for-long-term-investors/"
+    },
+    {
+      "symbol": "GME",
+      "title": "أصبحت GameStop الآن شركة مقتنيات. هل يمكن لهذا العمل أن يحمله؟",
+      "title_en": "GameStop Is Now a Collectibles Company. Can That Business Carry It?",
       "sentiment": "positive",
       "publisher": "The Motley Fool",
-      "published_at": "2026-12-14 | 01:26 AM",
-      "link": "https://www.fool.com/investing/2026/12/13/is-shopify-stock-a-buy-after-its-biggest-1-day-gain-since-august/"
+      "published_at": "2026-12-14 | 09:15 AM",
+      "link": "https://www.fool.com/investing/2026/12/14/gamestop-now-collectibles-company-can-that-business-carry-it/"
     },
     {
-      "symbol": "ADI",
-      "title": "الأجهزة التناظرية: حتى أنا قللت من شأن العملاق الصامت",
-      "title_en": "Analog Devices: Even I Underestimated The Silent Giant",
+      "symbol": "CIEN",
+      "title": "تعرف على مخزون الذكاء الاصطناعي الذي قد يرتفع بنسبة 64% في عام 2027",
+      "title_en": "Meet the Artificial Intelligence (AI) Stock That Could Soar 64% in 2027",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-14 | 09:15 AM",
+      "link": "https://www.fool.com/investing/2026/12/14/meet-the-artificial-intelligence-ai-stock-that-could-soar-64-in-2027/"
+    },
+    {
+      "symbol": "RIO",
+      "title": "تستهدف شركة Rio Tinto زيادة حجم النحاس بقيمة 4 مليارات دولار أمريكي حيث تحرر صفقات المحفظة ما يصل إلى 12 مليار دولار أمريكي",
+      "title_en": "Rio Tinto Targets $4 Billion Copper Push as Portfolio Deals Free Up $12 Billion",
+      "sentiment": "positive",
+      "publisher": "MarketBeat",
+      "published_at": "2026-12-14 | 09:12 AM",
+      "link": "https://www.marketbeat.com/instant-alerts/event-rio-tinto-targets-4-billion-copper-push-as-portfolio-deals-free-up-12-billion-2026-12-14/"
+    },
+    {
+      "symbol": "ADX",
+      "title": "عندما يبرد الذكاء الاصطناعي، يدفع ADX مرتين",
+      "title_en": "When AI Cools, ADX Pays Twice",
       "sentiment": "neutral",
       "publisher": "Seeking Alpha",
-      "published_at": "2026-12-14 | 01:24 AM",
-      "link": "https://seekingalpha.com/article/4977490-analog-devices-even-i-underestimated-the-silent-giant"
+      "published_at": "2026-12-14 | 09:08 AM",
+      "link": "https://seekingalpha.com/article/4977577-when-ai-cools-adx-pays-twice"
     },
     {
-      "symbol": "XRX",
-      "title": "روزن، محامو المحاكمة المرموقون للغاية، يشجع مستثمري شركة Xerox Holdings Corporation على الاستفسار عن التحقيق في الدعاوى الجماعية للأوراق المالية - XRX",
-      "title_en": "ROSEN, HIGHLY RECOGNIZED TRIAL ATTORNEYS, Encourages Xerox Holdings Corporation Investors to Inquire About Securities Class Action Investigation - XRX",
-      "sentiment": "negative",
+      "symbol": "NVDA",
+      "title": "تشجع كابلان فوكس المستثمرين في شركة NVIDIA (NVDA) الذين يسعون للتعافي على الاتصال بالشركة قبل 8 يناير 2027",
+      "title_en": "Kaplan Fox Encourages NVIDIA Corporation (NVDA) Investors Seeking Recovery to Contact the Firm Before January 8, 2027",
+      "sentiment": "neutral",
       "publisher": "Newsfile Corp",
-      "published_at": "2026-12-14 | 01:22 AM",
-      "link": "https://www.newsfilecorp.com/release/328498/ROSEN-HIGHLY-RECOGNIZED-TRIAL-ATTORNEYS-Encourages-Xerox-Holdings-Corporation-Investors-to-Inquire-About-Securities-Class-Action-Investigation-XRX"
+      "published_at": "2026-12-14 | 09:05 AM",
+      "link": "https://www.newsfilecorp.com/release/328520/Kaplan-Fox-Encourages-NVIDIA-Corporation-NVDA-Investors-Seeking-Recovery-to-Contact-the-Firm-Before-January-8-2027"
     },
     {
-      "symbol": "ICHR",
-      "title": "Ichor Holdings: هوامش أعلى وأرباح أقوى وفرصة أكبر لعام 2027",
-      "title_en": "Ichor Holdings: Higher Margins, Stronger Earnings, And A Bigger 2027 Opportunity",
-      "sentiment": "positive",
+      "symbol": "TE",
+      "title": "تقدم T1 خطة النقل للقسم 232 لتعزيز سلسلة توريد الطاقة الشمسية الأمريكية",
+      "title_en": "T1 Submits Section 232 Onshoring Plan to Bolster American Solar Supply Chain",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-14 | 09:05 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/14/3420521/0/en/t1-submits-section-232-onshoring-plan-to-bolster-american-solar-supply-chain.html"
+    },
+    {
+      "symbol": "ANT",
+      "title": "لقد اكتشف الإنسان للتو نموذجًا للذكاء الاصطناعي يحاول إخفاء أسبابه. وول ستريت لديها المليارات من الدولارات لإنجاز هذا الأمر بشكل صحيح.",
+      "title_en": "Anthropic Just Caught an AI Model Trying to Hide Its Reasoning. Wall Street Has Billions Riding on Getting This Right.",
+      "sentiment": "neutral",
+      "publisher": "24/7 Wall Street",
+      "published_at": "2026-12-14 | 09:04 AM",
+      "link": "https://247wallst.com/investing/2026/12/14/anthropic-just-caught-an-ai-model-trying-to-hide-its-reasoning-wall-street-has-billions-riding-on-getting-this-right/"
+    },
+    {
+      "symbol": "QDTE",
+      "title": "روك مقابل. QDTE: الاختيار بين الدخل الأسبوعي أو الدخل الذي يدوم",
+      "title_en": "ROCQ Vs. QDTE: A Choice Between Weekly Income Or Income That Lasts",
+      "sentiment": "neutral",
       "publisher": "Seeking Alpha",
-      "published_at": "2026-12-14 | 01:20 AM",
-      "link": "https://seekingalpha.com/article/4977488-ichor-holdings-higher-margins-stronger-earnings-and-a-bigger-2027-opportunity"
+      "published_at": "2026-12-14 | 09:03 AM",
+      "link": "https://seekingalpha.com/article/4977576-rocq-vs-qdte-a-choice-between-weekly-income-or-income-that-lasts"
+    },
+    {
+      "symbol": "IBKR",
+      "title": "يناقش مؤسس شركة Interactive Brokers السباق على التداول طوال الليل",
+      "title_en": "Interactive Brokers founder discusses the race for OVERNIGHT trading",
+      "sentiment": "neutral",
+      "publisher": "Fox Business",
+      "published_at": "2026-12-14 | 09:00 AM",
+      "link": "https://www.youtube.com/watch?v=7K-FJPkhyN4"
+    },
+    {
+      "symbol": "LCID",
+      "title": "شركة لوسيد مقابل شركة ريفيان للسيارات: ما هي أسهم السيارات الكهربائية التي تتمتع بالمزيد من الارتفاع؟",
+      "title_en": "Lucid vs. Rivian Automotive: Which EV Stock Has More Upside?",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-14 | 09:00 AM",
+      "link": "https://www.fool.com/coverage/better-buy/2026/12/14/lucid-vs-rivian-automotive-which-ev-stock-has-more-upside/"
+    },
+    {
+      "symbol": "TSLA",
+      "title": "لم تتمكن Tesla وSpaceX من الاتفاق على السعر. إليك ما يقوله عن تقييم كل سهم.",
+      "title_en": "Tesla and SpaceX Couldn't Agree on a Price. Here's What That Says About Each Stock's Valuation.",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-14 | 09:00 AM",
+      "link": "https://www.fool.com/investing/2026/12/14/tesla-and-spacex-couldn-t-agree-on-a-price-here-s-what-that-says-about-each-stock-s-valuation/"
+    },
+    {
+      "symbol": "SOFI",
+      "title": "لدى SoFi ميثاق مصرفي منذ عام 2022. وإليك ما يعنيه ذلك بالنسبة للسهم.",
+      "title_en": "SoFi Has Had a Bank Charter Since 2022. Here's What That Means for the Stock.",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-14 | 09:00 AM",
+      "link": "https://www.fool.com/investing/2026/12/14/sofi-has-had-a-bank-charter-since-2022-here-s-what-that-means-for-the-stock/"
+    },
+    {
+      "symbol": "VLTA",
+      "title": "فولتا توقع اتفاقية تعدين جراحي مع نوفاميرا وتمنح تصريحًا لعينة سبرينغر السائبة لعام 2027 لتزويد تقنيات المواد المتقدمة",
+      "title_en": "Volta Signs Surgical Mining Agreement with Novamera and Files Permit for 2027 Springer Bulk Sample to Supply Advanced Material Technologies",
+      "sentiment": "neutral",
+      "publisher": "Newsfile Corp",
+      "published_at": "2026-12-14 | 09:00 AM",
+      "link": "https://www.newsfilecorp.com/release/328475/Volta-Signs-Surgical-Mining-Agreement-with-Novamera-and-Files-Permit-for-2027-Springer-Bulk-Sample-to-Supply-Advanced-Material-Technologies"
+    },
+    {
+      "symbol": "WBX",
+      "title": "Wallbox تعين خافيير بوجول في منصب المدير المالي الجديد",
+      "title_en": "Wallbox Appoints Javier Pujol as New Chief Financial Officer",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-14 | 09:00 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/14/3420506/0/en/wallbox-appoints-javier-pujol-as-new-chief-financial-officer.html"
+    },
+    {
+      "symbol": "FID",
+      "title": "ISU Chemical تصل إلى FID بشأن مشروع على نطاق تجاري ينشر تقنية تكسير الأمونيا H2ACT® من KBR",
+      "title_en": "ISU Chemical Reaches FID on Commercial-Scale Project Deploying KBR's H2ACT® Ammonia Cracking Technology",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-14 | 09:00 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/14/3420511/0/en/isu-chemical-reaches-fid-on-commercial-scale-project-deploying-kbr-s-h2act-ammonia-cracking-technology.html"
     },
     {
       "symbol": "GTLL",
-      "title": "Zeta Global Holdings: تنفيذ ممتاز مع استمرار الانهيار التكنولوجي",
-      "title_en": "Zeta Global Holdings: Excellent Execution As Tech Meltdown Continues",
-      "sentiment": "negative",
-      "publisher": "Seeking Alpha",
-      "published_at": "2026-12-14 | 01:19 AM",
-      "link": "https://seekingalpha.com/article/4977487-zeta-global-holdings-stock-excellent-execution-as-tech-meltdown-continues"
-    },
-    {
-      "symbol": "MSFT",
-      "title": "أكبر شركة طيران في الهند تلغي مئات الرحلات الجوية وسط انقطاع خدمة مايكروسوفت عالميًا",
-      "title_en": "India's largest airline cancels hundreds of flights amid global Microsoft outage",
+      "title": "تعلن شركة King Global عن نتائج المسح المستقل للمخزون في مشروع Black Canyon، أريزونا",
+      "title_en": "King Global Announces Independent Stockpile Survey Results at the Black Canyon Project, Arizona",
       "sentiment": "neutral",
-      "publisher": "CNBC",
-      "published_at": "2026-12-14 | 01:17 AM",
-      "link": "https://www.cnbc.com/2026/12/14/india-indigo-flights-cancelled-microsoft-outage.html"
+      "publisher": "TheNewswire",
+      "published_at": "2026-12-14 | 09:00 AM",
+      "link": "https://www.thenewswire.com/press-releases/1A8vFYnge"
     },
     {
-      "symbol": "MDLN",
-      "title": "روزن، محامو المحاكمة الرائدون، يشجع مستثمري شركة Medline Inc. على تأمين المشورة قبل الموعد النهائي المهم في الدعوى الجماعية للأوراق المالية - MDLN",
-      "title_en": "ROSEN, LEADING TRIAL ATTORNEYS, Encourages Medline Inc. Investors to Secure Counsel Before Important Deadline in Securities Class Action - MDLN",
+      "symbol": "TSQ",
+      "title": "تلقت Townsquare الإشعار القياسي للإدراج المستمر في بورصة نيويورك",
+      "title_en": "Townsquare Receives NYSE Continued Listing Standard Notice",
       "sentiment": "neutral",
-      "publisher": "Newsfile Corp",
-      "published_at": "2026-12-14 | 01:17 AM",
-      "link": "https://www.newsfilecorp.com/release/328497/ROSEN-LEADING-TRIAL-ATTORNEYS-Encourages-Medline-Inc.-Investors-to-Secure-Counsel-Before-Important-Deadline-in-Securities-Class-Action-MDLN"
-    },
-    {
-      "symbol": "SMR",
-      "title": "الموعد النهائي لـ SMR: يشجع محامو المحاكمة المهرة روزن مستثمري شركة NuScale Power Corporation الذين لديهم خسائر تزيد عن 100 ألف دولار على تأمين المشورة قبل الموعد النهائي المهم في دعوى فئة الأوراق المالية - SMR",
-      "title_en": "SMR DEADLINE: ROSEN, SKILLED TRIAL ATTORNEYS, Encourages NuScale Power Corporation Investors with Losses in Excess of $100K to Secure Counsel Before Important Deadline in Securities Class Action - SMR",
-      "sentiment": "negative",
-      "publisher": "Newsfile Corp",
-      "published_at": "2026-12-14 | 01:17 AM",
-      "link": "https://www.newsfilecorp.com/release/328501/SMR-DEADLINE-ROSEN-SKILLED-TRIAL-ATTORNEYS-Encourages-NuScale-Power-Corporation-Investors-with-Losses-in-Excess-of-100K-to-Secure-Counsel-Before-Important-Deadline-in-Securities-Class-Action-SMR"
-    },
-    {
-      "symbol": "MOD",
-      "title": "تنبيه للمالك $: تعلن شركة الدعاوى الجماعية للاندماج والاستحواذ عن إجراء تحقيق بشأن شركة Modexus Solutions, Inc. (رمزها في بورصة نيويورك: MOD)",
-      "title_en": "$HAREHOLDER ALERT: The M&A Class Action Firm Announces An Investigation of Modexus Solutions, Inc. (NYSE: MOD)",
-      "sentiment": "negative",
       "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-14 | 01:15 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/14/3420402/0/en/hareholder-alert-the-m-a-class-action-firm-announces-an-investigation-of-modexus-solutions-inc-nyse-mod.html"
+      "published_at": "2026-12-14 | 09:00 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/14/3420517/0/en/townsquare-receives-nyse-continued-listing-standard-notice.html"
     },
     {
-      "symbol": "LAW",
-      "title": "الموعد النهائي النهائي لـ GILDAN: تشجع شركة ROSEN، وهي شركة محاماة رائدة، المستثمرين الذين يعانون من خسائر تزيد عن 100 ألف دولار أمريكي على تأمين المشورة قبل الموعد النهائي المهم في 14 ديسمبر في دعوى فئة الأوراق المالية التي رفعتها الشركة لأول مرة - GIL",
-      "title_en": "GILDAN FINAL DEADLINE: ROSEN, A LEADING LAW FIRM, Encourages Gildan Activewear Inc. Investors with Losses in Excess of $100K to Secure Counsel Before Important December 14 Deadline in Securities Class Action First Filed by the Firm - GIL",
-      "sentiment": "negative",
-      "publisher": "Newsfile Corp",
-      "published_at": "2026-12-14 | 01:14 AM",
-      "link": "https://www.newsfilecorp.com/release/328492/GILDAN-FINAL-DEADLINE-ROSEN-A-LEADING-LAW-FIRM-Encourages-Gildan-Activewear-Inc.-Investors-with-Losses-in-Excess-of-100K-to-Secure-Counsel-Before-Important-December-14-Deadline-in-Securities-Class-Action-First-Filed-by-the-Firm-GIL"
-    },
-    {
-      "symbol": "BA",
-      "title": "بوينغ تكشف عن طلبية لشراء ما يصل إلى 20 طائرة عشية اتفاقية التجارة بين الولايات المتحدة وفيتنام",
-      "title_en": "Boeing unveils order for up to 20 jets on the eve of U.S.-Vietnam trade pact",
-      "sentiment": "neutral",
-      "publisher": "CNBC",
-      "published_at": "2026-12-14 | 01:13 AM",
-      "link": "https://www.cnbc.com/2026/12/14/boeing-777x-jet-order-us-vietnam.html"
-    },
-    {
-      "symbol": "MTCH",
-      "title": "يقول المدير المالي لمجموعة Match Group إن التحول يقترب من الاختبار الرئيسي مع تحسن اتجاهات مستخدم Tinder",
-      "title_en": "Match Group CFO Says Turnaround Nears Key Test as Tinder User Trends Improve",
-      "sentiment": "neutral",
-      "publisher": "MarketBeat",
-      "published_at": "2026-12-14 | 01:12 AM",
-      "link": "https://www.marketbeat.com/instant-alerts/event-match-group-cfo-says-turnaround-nears-key-test-as-tinder-user-trends-improve-2026-12-13/"
-    },
-    {
-      "symbol": "MU",
-      "title": "انخفض سهم ميكرون بنسبة 28٪ منذ يونيو. هل يجب عليك شراء الانخفاض؟",
-      "title_en": "Micron Stock Is Down 28% Since June. Should You Buy the Dip?",
+      "symbol": "STI",
+      "title": "شركة Solidion Technology (NASDAQ: STI) تستحوذ على أعمال بطاريات الليثيوم فوسفات الحديد التابعة لشركة Expion Energy (NASDAQ: XPON) في صفقة نقدية بالكامل",
+      "title_en": "Solidion Technology (NASDAQ: STI) to Acquire Expion Energy's (NASDAQ: XPON) Lithium Iron Phosphate Battery Business in All-Cash Deal",
       "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-14 | 01:00 AM",
-      "link": "https://www.fool.com/investing/2026/12/13/micron-stock-is-down-28-since-june-should-you-buy-the-dip/"
+      "publisher": "PRNewsWire",
+      "published_at": "2026-12-14 | 09:00 AM",
+      "link": "https://www.prnewswire.com/news-releases/solidion-technology-nasdaq-sti-to-acquire-expion-energys-nasdaq-xpon-lithium-iron-phosphate-battery-business-in-all-cash-deal-302966291.html"
     },
     {
-      "symbol": "LKQ",
-      "title": "روزن، مستشار المستثمرين الموثوقين، يشجع مستثمري شركة LKQ على الاستفسار عن التحقيق في الدعاوى الجماعية للأوراق المالية - LKQ",
-      "title_en": "ROSEN, TRUSTED INVESTOR COUNSEL, Encourages LKQ Corporation Investors to Inquire About Securities Class Action Investigation - LKQ",
-      "sentiment": "negative",
-      "publisher": "Newsfile Corp",
-      "published_at": "2026-12-14 | 12:49 AM",
-      "link": "https://www.newsfilecorp.com/release/328495/ROSEN-TRUSTED-INVESTOR-COUNSEL-Encourages-LKQ-Corporation-Investors-to-Inquire-About-Securities-Class-Action-Investigation-LKQ"
-    },
-    {
-      "symbol": "BKR",
-      "title": "بيكر هيوز تبيع أعمال Subsea وFlexibles إلى Expro في صفقة بقيمة 3.5 مليار دولار",
-      "title_en": "Baker Hughes to Sell Subsea and Flexibles Business to Expro in $3.5 Billion Deal",
+      "symbol": "GTLL",
+      "title": "تستجيب شركة SRX Global للبيان الصحفي الصادر عن مجموعة المساهمين بتاريخ 10 ديسمبر",
+      "title_en": "SRX Global Responds to Stockholder Group's December 10 Press Release",
       "sentiment": "neutral",
-      "publisher": "WSJ",
-      "published_at": "2026-12-14 | 12:49 AM",
-      "link": "https://www.wsj.com/business/energy-oil/baker-hughes-to-sell-subsea-and-flexibles-business-to-expro-in-3-5-billion-deal-ceb051a3"
-    },
-    {
-      "symbol": "PEP",
-      "title": "عاشت مدققة حسابات متقاعدة في مصلحة الضرائب الأمريكية على معاشها التقاعدي وتركت 22 مليون دولار في سن 101. وستدفع أسهمها في شركة PepsiCo الآن حوالي 320 ألف دولار سنويًا.",
-      "title_en": "A Retired IRS Auditor Lived on Her Pension and Left $22 Million at 101. Her PepsiCo Shares Would Now Pay About $320,000 a Year.",
-      "sentiment": "neutral",
-      "publisher": "24/7 Wall Street",
-      "published_at": "2026-12-14 | 12:47 AM",
-      "link": "https://247wallst.com/investing/2026/12/13/a-retired-irs-auditor-lived-on-her-pension-and-left-22-million-at-101-her-pepsico-shares-would-now-pay-about-320000-a-year-heres-what-100000-of-the-stock-pays-a-66-year-old/"
-    },
-    {
-      "symbol": "PFG",
-      "title": "يتمتع مستثمرو PFG بفرصة الانضمام إلى تحقيقات الاحتيال التي تجريها شركة Principal Financial Group, Inc. من خلال قانون SBS",
-      "title_en": "PFG Investors Have Opportunity to Join Principal Financial Group, Inc. Fraud Investigation with SBS Law",
-      "sentiment": "negative",
-      "publisher": "Business Wire",
-      "published_at": "2026-12-14 | 12:40 AM",
-      "link": "https://www.businesswire.com/news/home/20261213867631/en/PFG-Investors-Have-Opportunity-to-Join-Principal-Financial-Group-Inc.-Fraud-Investigation-with-SBS-Law/"
-    },
-    {
-      "symbol": "AZTA",
-      "title": "روزن، مستشار المستثمرين العالمي، يشجع مستثمري شركة Azenta, Inc. على الاستفسار عن التحقيق في الدعاوى الجماعية للأوراق المالية - AZTA",
-      "title_en": "ROSEN, GLOBAL INVESTOR COUNSEL, Encourages Azenta, Inc. Investors to Inquire About Securities Class Action Investigation - AZTA",
-      "sentiment": "negative",
-      "publisher": "Newsfile Corp",
-      "published_at": "2026-12-14 | 12:39 AM",
-      "link": "https://www.newsfilecorp.com/release/328493/ROSEN-GLOBAL-INVESTOR-COUNSEL-Encourages-Azenta-Inc.-Investors-to-Inquire-About-Securities-Class-Action-Investigation-AZTA"
-    },
-    {
-      "symbol": "TOP",
-      "title": "روزن، مستشار المستثمرين الأعلى تصنيفًا، يشجع مستثمري شركة DraftKings على الاستفسار عن التحقيق في الدعاوى الجماعية للأوراق المالية - DKNG",
-      "title_en": "ROSEN, TOP-RANKED INVESTOR COUNSEL, Encourages DraftKings Inc. Investors to Inquire About Securities Class Action Investigation - DKNG",
-      "sentiment": "neutral",
-      "publisher": "Newsfile Corp",
-      "published_at": "2026-12-14 | 12:33 AM",
-      "link": "https://www.newsfilecorp.com/release/328491/ROSEN-TOPRANKED-INVESTOR-COUNSEL-Encourages-DraftKings-Inc.-Investors-to-Inquire-About-Securities-Class-Action-Investigation-DKNG"
-    },
-    {
-      "symbol": "BA",
-      "title": "GE Aerospace ستقوم بمراجعة تصميم ختم المحرك لطائرة Boeing 777X، وفقًا لتقارير The Air Current",
-      "title_en": "GE Aerospace to revise engine seal design for Boeing 777X, The Air Current reports",
-      "sentiment": "neutral",
-      "publisher": "Reuters",
-      "published_at": "2026-12-14 | 12:30 AM",
-      "link": "https://www.reuters.com/business/aerospace-defense/ge-aerospace-revise-engine-seal-design-boeing-777x-air-current-reports-2026-12-14/"
-    },
-    {
-      "symbol": "TBBK",
-      "title": "تستهدف شركة Fifth Third Bancorp إنشاء 50 فرعًا في ولاية تكساس الجديدة مع تقدم تكامل Comerica",
-      "title_en": "Fifth Third Bancorp Targets 50 New Texas Branches as Comerica Integration Advances",
-      "sentiment": "neutral",
-      "publisher": "MarketBeat",
-      "published_at": "2026-12-14 | 12:12 AM",
-      "link": "https://www.marketbeat.com/instant-alerts/event-fifth-third-bancorp-targets-50-new-texas-branches-as-comerica-integration-advances-2026-12-13/"
-    },
-    {
-      "symbol": "EPRT",
-      "title": "الخصائص الأساسية: تعزيز توجيهي آخر وسيولة جديدة تصل إلى عام 2027",
-      "title_en": "Essential Properties: Another Guidance Boost And Fresh Liquidity Set Up 2027 Accretion",
-      "sentiment": "positive",
-      "publisher": "Seeking Alpha",
-      "published_at": "2026-12-14 | 12:07 AM",
-      "link": "https://seekingalpha.com/article/4977480-essential-properties-stock-another-guidance-boost-fresh-liquidity-set-up-2027-accretion"
-    },
-    {
-      "symbol": "السوق العام",
-      "title": "التحقيق في خرق بيانات شركة Volt Information Sciences: شركة Edelson Lechtzin LLP تحقق في المطالبات الجماعية بعد الكشف عن الأسماء وأرقام الضمان الاجتماعي",
-      "title_en": "Volt Information Sciences Data Breach Investigation: Edelson Lechtzin LLP Probes Class Action Claims After Names and Social Security Numbers Are Exposed",
-      "sentiment": "negative",
-      "publisher": "Globe News Wire",
-      "published_at": "2026-12-14 | 12:07 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/14/3420401/0/en/volt-information-sciences-data-breach-investigation-edelson-lechtzin-llp-probes-class-action-claims-after-names-and-social-security-numbers-are-exposed.html"
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-14 | 09:00 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/14/3420515/0/en/srx-global-responds-to-stockholder-group-s-december-10-press-release.html"
     }
   ],
   "history": [
@@ -474,22 +474,6 @@
   ],
   "ipos": [
     {
-      "symbol": "BSML",
-      "company": "Invesco Exchange-Traded Self-Indexed Fund Trust - Invesco BulletShares 2021 Municipal Bond ETF",
-      "date": "2026-12-14",
-      "priceRange": "سعر الإدراج: None",
-      "exchange": "إدراج جديد",
-      "float": "—"
-    },
-    {
-      "symbol": "FBLLW",
-      "company": "Football Manager SPAC Inc. Warrants",
-      "date": "2026-12-14",
-      "priceRange": "سعر الإدراج: None",
-      "exchange": "إدراج جديد",
-      "float": "—"
-    },
-    {
       "symbol": "FBLL",
       "company": "Football Manager SPAC Inc. Class A ordinary shares",
       "date": "2026-12-14",
@@ -498,8 +482,24 @@
       "float": "—"
     },
     {
+      "symbol": "BSML",
+      "company": "Invesco Exchange-Traded Self-Indexed Fund Trust - Invesco BulletShares 2021 Municipal Bond ETF",
+      "date": "2026-12-14",
+      "priceRange": "سعر الإدراج: None",
+      "exchange": "إدراج جديد",
+      "float": "—"
+    },
+    {
       "symbol": "AASE",
       "company": "Agassi Sports Entertainment Corp. Common Stock",
+      "date": "2026-12-14",
+      "priceRange": "سعر الإدراج: None",
+      "exchange": "إدراج جديد",
+      "float": "—"
+    },
+    {
+      "symbol": "FBLLW",
+      "company": "Football Manager SPAC Inc. Warrants",
       "date": "2026-12-14",
       "priceRange": "سعر الإدراج: None",
       "exchange": "إدراج جديد",
