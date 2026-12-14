@@ -47,12 +47,13 @@
     .card.momentum { border-right: 4px solid var(--orange); }
 
     .card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; }
-    .sym-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .sym-wrap { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .symbol { font-size: 1.35rem; font-weight: 800; letter-spacing: 0.5px; direction: ltr; }
     .badge { font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: 6px; }
     .badge.pivot { background: var(--green-bg); color: var(--green); }
     .badge.momentum { background: var(--orange-bg); color: var(--orange); }
     .badge.ipo { background: var(--purple-bg); color: var(--purple); }
+    .badge.runner { background: rgba(239, 68, 68, 0.18); color: #fb923c; border: 1px solid rgba(251, 146, 60, 0.45); }
     .scan-time { font-size: 0.72rem; color: var(--muted); background: #0b0f19; padding: 2px 7px; border-radius: 6px; border: 1px solid var(--card-border); direction: ltr; }
     .price { font-size: 1.25rem; font-weight: 800; direction: ltr; color: #fff; }
     .company { font-size: 0.78rem; color: var(--muted); margin-bottom: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -198,8 +199,8 @@
 
     <div class="filters" id="perfFilters">
       <button class="filter-btn active" onclick="setPerfFilter('all', this)">الكل (<span id="pAll">0</span>)</button>
-      <button class="filter-btn" onclick="setPerfFilter('hit', this)">🟢 حقق الهدف (<span id="pHit">0</span>)</button>
-      <button class="filter-btn" onclick="setPerfFilter('stop', this)">🔴 كسر الوقف (<span id="pStop">0</span>)</button>
+      <button class="filter-btn" onclick="setPerfFilter('hit', this)">🟢 نجح (<span id="pHit">0</span>)</button>
+      <button class="filter-btn" onclick="setPerfFilter('stop', this)">🔴 فشل (<span id="pStop">0</span>)</button>
       <button class="filter-btn" onclick="setPerfFilter('active', this)">🔵 نشط (<span id="pActive">0</span>)</button>
     </div>
 
@@ -273,6 +274,9 @@
       container.innerHTML = filtered.map(s => {
         const trackLabel = s.track === 'pivot' ? 'ارتكاز (Track A)' : 'زخم (Track B)';
         const scanBadge = s.scanned_at ? '<span class="scan-time">🕒 ' + s.scanned_at + '</span>' : '';
+        const runnerBadge = s.former_runner
+          ? '<span class="badge runner">🔥 مضاربي سابق' + (s.max_spike ? ' (+' + s.max_spike + '%)' : '') + '</span>'
+          : '';
         const rsiMeta = getRsiMeta(s.rsi);
         const maMeta = getMaMeta(s.price, s.ma20);
         const floatVal = s.float || '—';
@@ -283,6 +287,7 @@
               <div class="sym-wrap">
                 <span class="symbol">${s.symbol || ''}</span>
                 <span class="badge ${s.track || 'pivot'}">${trackLabel}</span>
+                ${runnerBadge}
                 ${scanBadge}
               </div>
               <div class="price">$${s.price ?? '—'}</div>
@@ -419,17 +424,21 @@
       }).join('');
     }
 
+    function isFailedStatus(st) {
+      return st === 'ضرب الوقف' || st === 'فشل (انتهى اليوم)';
+    }
+
     function renderPerf() {
       const container = document.getElementById('perfContainer');
       const wins = allHistory.filter(h => h.status === 'حقق الهدف');
-      const stops = allHistory.filter(h => h.status === 'ضرب الوقف');
-      const actives = allHistory.filter(h => h.status !== 'حقق الهدف' && h.status !== 'ضرب الوقف');
+      const fails = allHistory.filter(h => isFailedStatus(h.status));
+      const actives = allHistory.filter(h => h.status !== 'حقق الهدف' && !isFailedStatus(h.status));
 
       document.getElementById('statTotal').textContent = allHistory.length;
       document.getElementById('statWins').textContent = wins.length;
       document.getElementById('pAll').textContent = allHistory.length;
       document.getElementById('pHit').textContent = wins.length;
-      document.getElementById('pStop').textContent = stops.length;
+      document.getElementById('pStop').textContent = fails.length;
       document.getElementById('pActive').textContent = actives.length;
 
       const avg = allHistory.length
@@ -441,11 +450,11 @@
 
       let list = allHistory;
       if (currentPerfFilter === 'hit') list = wins;
-      else if (currentPerfFilter === 'stop') list = stops;
+      else if (currentPerfFilter === 'stop') list = fails;
       else if (currentPerfFilter === 'active') list = actives;
 
       if (!list.length) {
-        container.innerHTML = '<div class="empty">سيبدأ احتساب مستوى الأداء تلقائياً من يوم الاثنين 2026-12-14 مع افتتاح السوق.</div>';
+        container.innerHTML = '<div class="empty">لا توجد صفقات في هذا التصنيف حالياً.</div>';
         return;
       }
 
@@ -455,10 +464,11 @@
         const pctBoxCls = isPos ? 'pos-bg' : 'neg-bg';
         const sign = chg > 0 ? '+' : '';
         const isHit = h.status === 'حقق الهدف';
-        const isStop = h.status === 'ضرب الوقف';
-        const rowCls = isHit ? 'perf-hit' : (isStop ? 'perf-stop' : 'perf-active');
-        const stCls = isHit ? 'status-hit' : (isStop ? 'status-stop' : 'status-active');
-        const stText = isHit ? '✅ حقق الهدف' : (isStop ? '❌ كسر الوقف' : '🔵 نشط');
+        const isFail = isFailedStatus(h.status);
+        const rowCls = isHit ? 'perf-hit' : (isFail ? 'perf-stop' : 'perf-active');
+        const stCls = isHit ? 'status-hit' : (isFail ? 'status-stop' : 'status-active');
+        const stText = isHit ? '✅ نجح (حقق الهدف)' : (h.status === 'فشل (انتهى اليوم)' ? '❌ فشل (أغلق اليوم)' : (isFail ? '❌ فشل (كسر الوقف)' : '🔵 نشط'));
+        const trackBadge = h.track === 'momentum' ? '<span class="badge momentum">زخم يومي</span>' : '<span class="badge pivot">ارتكاز</span>';
         const maxInfo = (h.max_pct !== undefined && Number(h.max_pct) > chg)
           ? ' • أعلى ربح: <strong style="color:var(--green);">+' + h.max_pct + '%</strong>'
           : '';
@@ -466,13 +476,14 @@
         return `
           <div class="list-row ${rowCls}">
             <div class="row-left">
-              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
                 <span class="symbol" style="font-size:1.15rem;">${h.symbol || ''}</span>
+                ${trackBadge}
                 <span class="status-tag ${stCls}">${stText}</span>
               </div>
               <div style="font-size:0.75rem;color:var(--muted);">رُصد: ${h.date || ''} (${h.scanned_at || ''})</div>
               <div style="font-size:0.78rem;color:var(--muted);">
-                الإشارة: <strong style="color:#fff;">$${h.signal_price ?? '—'}</strong> ← الحالي: <strong style="color:#fff;">$${h.current_price ?? '—'}</strong>
+                الإشارة: <strong style="color:#fff;">$${h.signal_price ?? '—'}</strong> ← الإغلاق/الحالي: <strong style="color:#fff;">$${h.current_price ?? '—'}</strong>
               </div>
               <div style="font-size:0.74rem;color:var(--muted);">
                 الهدف: <strong style="color:var(--green);">$${h.target20 ?? '—'}</strong> • الوقف: <strong style="color:var(--red);">$${h.stop ?? '—'}</strong>${maxInfo}

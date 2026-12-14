@@ -172,6 +172,25 @@ def calc_rsi(series, period=14):
     return round(float(val), 1)
 
 
+def check_former_runner(df):
+    """يفحص هل للسهم تاريخ مضاربي (فزة يومية >= 35% أو قمة يومية >= 45% خلال آخر سنة)"""
+    try:
+        close = df["Close"].dropna()
+        high = df["High"].dropna()
+        if len(close) < 25:
+            return False, 0.0
+        prev_close = close.shift(1)
+        close_pct = ((close - prev_close) / prev_close.replace(0, 1e-9)) * 100
+        high_pct = ((high - prev_close) / prev_close.replace(0, 1e-9)) * 100
+        max_close_spike = float(close_pct.max()) if not close_pct.empty else 0.0
+        max_high_spike = float(high_pct.max()) if not high_pct.empty else 0.0
+        best_spike = round(max(max_close_spike, max_high_spike), 0)
+        is_runner = (max_close_spike >= 35.0) or (max_high_spike >= 45.0)
+        return is_runner, best_spike
+    except Exception:
+        return False, 0.0
+
+
 def analyze_candle_behavior(df):
     try:
         o = float(df["Open"].dropna().iloc[-1])
@@ -230,6 +249,7 @@ def extract_symbol_df(batch_df, symbol, single_mode=False):
         return sub
     except Exception:
         return None
+
 
 def analyze_sentiment(title):
     t = title.lower()
@@ -458,6 +478,7 @@ def update_history(history, new_stocks, today_str):
         return []
     history = [h for h in history if h.get("date", "") >= PERF_START_DATE]
     existing_keys = {(h["symbol"], h["date"]) for h in history}
+
     for s in new_stocks:
         key = (s["symbol"], today_str)
         if key not in existing_keys:
@@ -465,27 +486,70 @@ def update_history(history, new_stocks, today_str):
                 "symbol": s["symbol"], "track": s["track"], "date": today_str,
                 "scanned_at": s["scanned_at"], "signal_price": s["price"],
                 "entry": s["entry"], "stop": s["stop"], "target20": s["target20"],
-                "current_price": s["price"], "change_pct": 0.0, "max_pct": 0.0, "status": "نشط"
+                "current_price": s["price"], "change_pct": 0.0, "max_pct": 0.0,
+                "status": "نشط", "closed": False
             })
             existing_keys.add(key)
 
     cutoff = max(PERF_START_DATE, (now_ksa() - timedelta(days=7)).strftime("%Y-%m-%d"))
     history = [h for h in history if h.get("date", "") >= cutoff][:40]
+
     for h in history:
+        # إذا كانت صفقة زخم مغلقة مسبقاً بنهاية يومها، لا يتم تمديدها أو تعديلها
+        if h.get("closed"):
+            continue
+
+        sig_date = h.get("date", today_str)
+        is_momentum = h.get("track") == "momentum"
+        is_past_day = sig_date < today_str
+
         try:
             df = yf.download(h["symbol"], period="7d", interval="1d", progress=False)
-            if not df.empty:
+            if df.empty:
+                if is_momentum and is_past_day:
+                    if h.get("status") != "حقق الهدف":
+                        h["status"] = "فشل (انتهى اليوم)"
+                    h["closed"] = True
+                continue
+
+            base = h["signal_price"] if h["signal_price"] > 0 else 1
+
+            if is_momentum and is_past_day:
+                # إغلاق نتيجة الزخم على شمعة يوم الإشارة فقط بدون تمديد لأيام أخرى
+                df_day = df[df.index.strftime("%Y-%m-%d") == sig_date]
+                if not df_day.empty:
+                    curr = round(float(df_day["Close"].squeeze().iloc[-1]), 3)
+                    high_day = round(float(df_day["High"].squeeze().max()), 3)
+                    h["current_price"] = curr
+                    h["change_pct"] = round(((curr - base) / base) * 100, 1)
+                    h["max_pct"] = round(((high_day - base) / base) * 100, 1)
+                    if high_day >= h["target20"] or h["change_pct"] >= 20:
+                        h["status"] = "حقق الهدف"
+                    elif curr <= h["stop"] or h["change_pct"] <= -8:
+                        h["status"] = "ضرب الوقف"
+                    else:
+                        h["status"] = "فشل (انتهى اليوم)"
+                else:
+                    if h.get("status") != "حقق الهدف":
+                        h["status"] = "فشل (انتهى اليوم)"
+                h["closed"] = True
+            else:
+                # تحديث حي لصفقات اليوم أو صفقات الارتكاز (سوينق)
                 curr = round(float(df["Close"].squeeze().iloc[-1]), 3)
                 h["current_price"] = curr
-                base = h["signal_price"] if h["signal_price"] > 0 else 1
                 h["change_pct"] = round(((curr - base) / base) * 100, 1)
-                df_since = df[df.index.strftime("%Y-%m-%d") >= h.get("date", today_str)]
+                df_since = df[df.index.strftime("%Y-%m-%d") >= sig_date]
                 high_since = round(float(df_since["High"].squeeze().max()), 3) if not df_since.empty else curr
                 h["max_pct"] = round(((high_since - base) / base) * 100, 1)
+
                 if high_since >= h["target20"] or h["change_pct"] >= 20:
                     h["status"] = "حقق الهدف"
+                    if is_momentum:
+                        h["closed"] = True
                 elif curr <= h["stop"] or h["change_pct"] <= -8:
                     h["status"] = "ضرب الوقف"
+                    if is_momentum:
+                        h["closed"] = True
                 else:
                     h["status"] = "نشط"
         except Exception:
@@ -513,13 +577,13 @@ def fetch_candidates():
     if not symbols:
         return [], []
 
-    # تحميل مجمّع سريع لتجنب حظر yfinance
+    # تحميل مجمّع لسنة كاملة لفحص التاريخ المضاربي (Former Runner) في نفس الطلب
     batch_df = None
     single_mode = len(symbols) == 1
     try:
         batch_df = yf.download(
             tickers=symbols if not single_mode else symbols[0],
-            period="3mo",
+            period="1y",
             interval="1d",
             group_by="ticker",
             threads=True,
@@ -535,7 +599,7 @@ def fetch_candidates():
         try:
             df = extract_symbol_df(batch_df, sym, single_mode=single_mode)
             if df is None:
-                df = yf.download(sym, period="3mo", interval="1d", progress=False)
+                df = yf.download(sym, period="1y", interval="1d", progress=False)
             if df is None or df.empty or len(df) < 20:
                 continue
 
@@ -574,6 +638,7 @@ def fetch_candidates():
             if not is_float_allowed(track, float_num):
                 continue
 
+            is_runner, best_spike = check_former_runner(df)
             float_str = format_shares(float_num)
             recent_low = float(low_s.tail(2).min())
             entry = round(max(recent_low * 0.995, price * 0.96), 3) if track == "pivot" else round(price * 0.98, 3)
@@ -584,8 +649,8 @@ def fetch_candidates():
             stocks.append({
                 "symbol": sym, "name": item.get("companyName", ""), "price": price,
                 "track": track, "status": status, "rsi": rsi, "ma20": ma20,
-                "float": float_str, "entry": entry, "stop": stop,
-                "target20": t20, "target30": t30,
+                "float": float_str, "former_runner": is_runner, "max_spike": best_spike,
+                "entry": entry, "stop": stop, "target20": t20, "target30": t30,
                 "sector": item.get("industry", "غير محدد"), "scanned_at": scan_time
             })
             all_news.extend(fetch_stock_news(sym, float_str))
