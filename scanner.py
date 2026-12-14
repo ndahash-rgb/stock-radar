@@ -11,9 +11,18 @@ from zoneinfo import ZoneInfo
 
 FMP_KEY = os.getenv("FMP_API_KEY")
 EXCLUDED_KEYWORDS = ["alcohol", "brewery", "winery", "casino", "gambling", "pork", "tobacco"]
+RED_FLAG_KEYWORDS = [
+    "chapter 11", "bankruptcy", "offering", "dilution", "reverse split",
+    "delist", "delisting", "public offering", "registered direct",
+    "private placement", "atm offering", "s-1", "warrant", "insolvency"
+]
+
 KSA_TZ = timezone(timedelta(hours=3))
 NY_TZ = ZoneInfo("America/New_York")
-PERF_START_DATE = "2026-12-14"
+
+# تصفير سجل "مستوانا" من نتائج التجارب اليوم، والبدء بسجل نظيف من الغد 2026-12-15
+PERF_START_DATE = "2026-12-15"
+
 FLOAT_CACHE = {}
 IBKR_SHORT_MAP = {}
 IBKR_LOADED = False
@@ -333,6 +342,25 @@ def calc_rsi(series, period=14):
     return round(float(val), 1)
 
 
+def calc_macd_bullish(series):
+    """فحص تباطؤ الزخم البيعي أو التقاطع الإيجابي لمؤشر MACD لتأكيد ارتكاز القاع"""
+    s = series.dropna()
+    if len(s) < 28:
+        return False
+    try:
+        ema12 = s.ewm(span=12, adjust=False).mean()
+        ema26 = s.ewm(span=26, adjust=False).mean()
+        macd_line = ema12 - ema26
+        signal_line = macd_line.ewm(span=9, adjust=False).mean()
+        hist = macd_line - signal_line
+        # تباطؤ الزخم البيعي (الهستوقرام يتحسن للأعلى) أو تقاطع إيجابي
+        tick_up = float(hist.iloc[-1]) > float(hist.iloc[-2])
+        bull_cross = float(macd_line.iloc[-1]) > float(signal_line.iloc[-1])
+        return tick_up or bull_cross
+    except Exception:
+        return False
+
+
 def calc_vwap(df):
     try:
         sub = df.tail(5).dropna(subset=["High", "Low", "Close", "Volume"])
@@ -346,6 +374,60 @@ def calc_vwap(df):
         return round(float((tp * vol).sum()) / total_vol, 3)
     except Exception:
         return None
+
+
+def enrich_with_intraday_vwap(stocks):
+    """حساب الـ VWAP اللحظي الحقيقي (شموع 5 دقائق لليوم الحالي) للأسهم المختارة فقط"""
+    if not stocks:
+        return stocks
+    symbols = [s["symbol"] for s in stocks]
+    try:
+        single_mode = len(symbols) == 1
+        intra_df = yf.download(
+            tickers=symbols if not single_mode else symbols[0],
+            period="1d",
+            interval="5m",
+            group_by="ticker",
+            prepost=True,
+            threads=True,
+            progress=False
+        )
+        if intra_df is None or intra_df.empty:
+            return stocks
+
+        for s in stocks:
+            sym = s["symbol"]
+            try:
+                if single_mode:
+                    sub = intra_df
+                elif hasattr(intra_df.columns, "levels") and sym in intra_df.columns.get_level_values(0):
+                    sub = intra_df[sym]
+                elif hasattr(intra_df.columns, "levels") and sym in intra_df.columns.get_level_values(1):
+                    sub = intra_df.xs(sym, axis=1, level=1)
+                else:
+                    continue
+
+                sub = sub.dropna(subset=["High", "Low", "Close", "Volume"])
+                if sub.empty:
+                    continue
+                vol = sub["Volume"]
+                total_vol = float(vol.sum())
+                if total_vol > 0:
+                    tp = (sub["High"] + sub["Low"] + sub["Close"]) / 3.0
+                    true_vwap = round(float((tp * vol).sum()) / total_vol, 3)
+                    s["vwap"] = true_vwap
+                    # تحديث منطقة الدخول للأسهم الممتدة لتعتمد على الـ VWAP اللحظي الدقيق
+                    if "ممتد" in str(s.get("status", "")) and true_vwap < s["price"]:
+                        new_entry = round(max(true_vwap, s["price"] * 0.92), 3)
+                        s["entry"] = new_entry
+                        s["stop"] = round(new_entry * 0.92, 3)
+                        s["target20"] = round(new_entry * 1.20, 3)
+                        s["target30"] = round(new_entry * 1.30, 3)
+            except Exception:
+                continue
+    except Exception as e:
+        print(f"[INTRADAY VWAP] Error: {e}")
+    return stocks
 
 
 def find_resistances_and_breakdown(df, current_price):
@@ -459,6 +541,25 @@ def analyze_sentiment(title):
     elif neg > pos:
         return "negative"
     return "neutral"
+
+
+def has_recent_red_flag(news_items, days=10):
+    """فحص أخبار السهم خلال آخر 10 أيام لاكتشاف مخاطر التخفيف (Offering) أو الإفلاس (Chapter 11)"""
+    cutoff_dt = now_ksa() - timedelta(days=days)
+    for item in (news_items or []):
+        title_en = str(item.get("title_en") or item.get("title") or "").lower()
+        if any(k in title_en for k in RED_FLAG_KEYWORDS):
+            pub_str = str(item.get("published_at") or "")
+            if len(pub_str) >= 10:
+                try:
+                    pub_dt = datetime.strptime(pub_str[:10], "%Y-%m-%d").replace(tzinfo=KSA_TZ)
+                    if pub_dt >= cutoff_dt:
+                        return True
+                except Exception:
+                    return True
+            else:
+                return True
+    return False
 
 
 def translate_to_arabic(text):
@@ -593,16 +694,15 @@ def fetch_nasdaq_screener_candidates(session):
                     "live_vol": vol
                 }
 
-                # 1. حوض مرشحي الزخم (أسهم صاعدة بقوة أو بسيولة عالية)
+                # 1. حوض مرشحي الزخم
                 if pct >= 6.0 or vol >= min_vol_mom:
                     obj_m = dict(base_obj)
                     obj_m["_rank"] = (max(pct, 0) * 3.5) + (vol / 250_000)
                     momentum_pool[sym] = obj_m
 
-                # 2. حوض مرشحي الارتكاز (أسهم نازفة أو مستقرة في قيعان بفوليوم معقول / جفاف سيولة)
+                # 2. حوض مرشحي الارتكاز
                 if -20.0 <= pct <= 3.0 and vol >= 15_000 and prc <= 6.0:
                     obj_p = dict(base_obj)
-                    # نعطي أولوية للأسهم التي عليها هبوط أو تداول متوسط (مرشحة للـ RSI المنخفض)
                     obj_p["_rank"] = abs(min(pct, 0)) * 2.0 + min(vol / 100_000, 10.0)
                     pivot_pool[sym] = obj_p
         except Exception as e:
@@ -743,7 +843,7 @@ def fetch_earnings_calendar():
 def fetch_stock_news(symbol):
     news_items = []
     try:
-        for n in (yf.Ticker(symbol).news or [])[:2]:
+        for n in (yf.Ticker(symbol).news or [])[:3]:
             content = n.get("content", n)
             title = content.get("title") or n.get("title")
             link = (content.get("canonicalUrl") or {}).get("url") or content.get("link") or n.get("link") or f"https://finance.yahoo.com/quote/{symbol}/news"
@@ -844,7 +944,7 @@ def is_float_allowed(track, float_num):
 
 
 def compute_quality_score(s):
-    """نظام تقييم عادل من 100 نقطة يضع أقوى الفرص (زخم وارتكاز) في أعلى الصفحة"""
+    """نظام تقييم عادل من 100 نقطة مع خصم تلقائي لمخاطر التخفيف والإفلاس ومكافأة تأكيد MACD"""
     score = 0.0
     track = s.get("track", "")
     status = str(s.get("status", ""))
@@ -852,7 +952,6 @@ def compute_quality_score(s):
     vwap = s.get("vwap") or 0
     rsi = s.get("rsi") or 50
 
-    # عوامل مشتركة (الفلوت، السوابق، ضغط الشورت، الـ VWAP)
     if s.get("former_runner"):
         score += 18.0
 
@@ -877,29 +976,31 @@ def compute_quality_score(s):
     if vwap > 0 and price >= vwap:
         score += 8.0
 
-    # عوامل خاصة بمسار الارتكاز (Pivot)
+    # مسار الارتكاز (Pivot)
     if track == "pivot":
         if 14 <= rsi < 23:
-            score += 24.0
+            score += 22.0
         elif 23 <= rsi <= 30:
-            score += 18.0
+            score += 16.0
         elif 30 < rsi <= 38:
-            score += 11.0
+            score += 10.0
 
         if "شمعة دوجي" in status or "ذيل سفلي" in status:
-            score += 12.0
+            score += 11.0
         elif "ارتداد أخضر" in status:
-            score += 10.0
+            score += 9.0
         if "جفاف سيولة" in status:
-            score += 8.0
+            score += 7.0
+        if s.get("macd_bullish") or "MACD" in status:
+            score += 10.0
 
-    # عوامل خاصة بمسار الزخم (Momentum)
+    # مسار الزخم (Momentum)
     else:
         m = re.search(r"\+(\d+)%", status)
         if m:
             spike = float(m.group(1))
             if spike >= 50.0:
-                score += 18.0  # تقليل التقييم قليلاً للأسهم الممتدة لتجنب المطاردة
+                score += 18.0
             else:
                 score += min(spike * 0.8, 28.0)
         vol_num = parse_shares_str(s.get("volume")) or 0
@@ -910,11 +1011,14 @@ def compute_quality_score(s):
         if (s.get("float_rotation") or 0) >= 0.5:
             score += 8.0
 
-    return round(min(score, 100.0), 1)
+    # خصم قوي إذا وُجد خبر تخفيف (Offering) أو إفلاس (Chapter 11) حديث
+    if s.get("red_flag") or "خطر تخفيف" in status:
+        score -= 25.0
+
+    return round(max(0.0, min(score, 100.0)), 1)
 
 
 def select_and_rank_stocks(stock_list, session):
-    """ضمان حصة عادلة لكل من الزخم والارتكاز وترتيب القائمة النهائية بحيث يظهر الأفضل في الأعلى"""
     for s in stock_list:
         s["score"] = compute_quality_score(s)
 
@@ -925,14 +1029,74 @@ def select_and_rank_stocks(stock_list, session):
     piv_list.sort(key=lambda x: x["score"], reverse=True)
 
     selected = mom_list[:session["max_momentum"]] + piv_list[:session["max_pivot"]]
-    # الترتيب النهائي للصفحة بالكامل من الأعلى تقييماً إلى الأقل
     selected.sort(key=lambda x: x["score"], reverse=True)
     return selected
 
 
-def merge_daily_stocks(old_stocks, new_stocks, session):
-    merged = {}
+def filter_dead_old_stocks(old_stocks, new_syms):
+    """تنظيف الواجهة تلقائياً: استبعاد الأسهم القديمة التي ضربت الوقف أو تراجعت بأكثر من 10%"""
+    kept = []
+    check_syms = [s["symbol"] for s in old_stocks if s["symbol"] not in new_syms]
+    live_prices = {}
+
+    if check_syms:
+        try:
+            single_mode = len(check_syms) == 1
+            df = yf.download(
+                tickers=check_syms if not single_mode else check_syms[0],
+                period="1d",
+                interval="5m",
+                group_by="ticker",
+                prepost=True,
+                threads=True,
+                progress=False
+            )
+            if df is not None and not df.empty:
+                for sym in check_syms:
+                    try:
+                        if single_mode:
+                            sub = df
+                        elif hasattr(df.columns, "levels") and sym in df.columns.get_level_values(0):
+                            sub = df[sym]
+                        elif hasattr(df.columns, "levels") and sym in df.columns.get_level_values(1):
+                            sub = df.xs(sym, axis=1, level=1)
+                        else:
+                            continue
+                        closes = sub["Close"].dropna()
+                        if not closes.empty:
+                            live_prices[sym] = float(closes.iloc[-1])
+                    except Exception:
+                        continue
+        except Exception:
+            pass
+
     for s in old_stocks:
+        sym = s["symbol"]
+        if sym in new_syms:
+            kept.append(s)
+            continue
+        if (s.get("price") or 0) < MIN_STOCK_PRICE:
+            continue
+        curr = live_prices.get(sym)
+        if curr is not None:
+            stop = s.get("stop") or 0
+            orig_prc = s.get("price") or curr
+            # استبعاد سهم الزخم إذا ضرب الوقف أو هبط بأكثر من 10%
+            if s.get("track") == "momentum" and (curr <= stop or curr <= orig_prc * 0.90):
+                print(f"[CLEANUP] Dropped dead momentum stock {sym} (curr: {curr:.3f}, stop: {stop})")
+                continue
+            # تحديث السعر الحالي للسهم المحتفظ به
+            s["price"] = round(curr, 3)
+        kept.append(s)
+    return kept
+
+
+def merge_daily_stocks(old_stocks, new_stocks, session):
+    new_syms = {s["symbol"] for s in new_stocks}
+    alive_old = filter_dead_old_stocks(old_stocks, new_syms)
+
+    merged = {}
+    for s in alive_old:
         sym = s["symbol"]
         f_num = parse_shares_str(s.get("float"))
         if f_num is None:
@@ -941,8 +1105,12 @@ def merge_daily_stocks(old_stocks, new_stocks, session):
         if is_float_allowed(s.get("track"), f_num):
             if "news" not in s:
                 s["news"] = fetch_stock_news(sym)
+            if has_recent_red_flag(s.get("news")) and "خطر تخفيف" not in str(s.get("status", "")):
+                s["red_flag"] = True
+                s["status"] = f"{s.get('status', '')} 🚨 خطر تخفيف/إفلاس".strip()
             s.update(get_short_info(sym, s.get("ce_exchange", "nasdaq")))
             merged[sym] = s
+
     for s in new_stocks:
         sym = s["symbol"]
         merged[sym] = s
@@ -951,6 +1119,7 @@ def merge_daily_stocks(old_stocks, new_stocks, session):
 
 
 def update_history(history, new_stocks, today_str):
+    # تصفير السجل إذا كان التاريخ قبل PERF_START_DATE (حذف نتائج التجارب بالكامل)
     if today_str < PERF_START_DATE:
         return []
     history = [h for h in history if h.get("date", "") >= PERF_START_DATE]
@@ -1113,6 +1282,7 @@ def fetch_candidates(session):
             rsi = calc_rsi(close_live)
             if rsi is None:
                 continue
+            macd_bull = calc_macd_bullish(close_live)
             ma20 = round(float(close_live.rolling(20).mean().iloc[-1]), 3) if len(close_live) >= 20 else price
             vwap = calc_vwap(df)
             has_candle_confirm, candle_signals = analyze_candle_behavior(df)
@@ -1130,19 +1300,21 @@ def fetch_candidates(session):
                 track = "momentum"
                 status = "زخم نشط"
 
-            # 2. مسار الارتكاز (قاع حقيقي RSI 14-38 تحت MA20)
+            # 2. مسار الارتكاز مع تأكيد MACD
             if track is None and price < ma20:
+                sigs = list(candle_signals)
+                if macd_bull:
+                    sigs.append("تباطؤ MACD")
+                tag = f" ({' + '.join(sigs)})" if sigs else ""
+
                 if 14 <= rsi < 23:
                     track = "pivot"
-                    tag = f" ({' + '.join(candle_signals)})" if candle_signals else ""
                     status = f"تطرف بيعي حاد{tag}"
                 elif 23 <= rsi <= 30:
                     track = "pivot"
-                    tag = f" ({' + '.join(candle_signals)})" if candle_signals else ""
                     status = f"ارتكاز كلاسيكي{tag}"
-                elif 30 < rsi <= 38 and has_candle_confirm:
+                elif 30 < rsi <= 38 and (has_candle_confirm or macd_bull):
                     track = "pivot"
-                    tag = f" ({' + '.join(candle_signals)})" if candle_signals else ""
                     status = f"إعادة اختبار دعم{tag}"
 
             if track is None:
@@ -1172,17 +1344,23 @@ def fetch_candidates(session):
             ce_exch = "nyseamerican" if ("amex" in exchange or "ase" in exchange) else "nasdaq"
             short_info = get_short_info(sym, ce_exch)
 
+            stock_news = fetch_stock_news(sym)
+            red_flag = has_recent_red_flag(stock_news)
+            if red_flag:
+                status = f"{status} 🚨 خطر تخفيف/إفلاس"
+
             stock_obj = {
                 "symbol": sym, "name": item.get("companyName", ""), "price": price,
                 "track": track, "status": status, "session": session["code"],
-                "rsi": rsi, "ma20": ma20, "vwap": vwap,
+                "rsi": rsi, "ma20": ma20, "vwap": vwap, "macd_bullish": macd_bull,
+                "red_flag": red_flag,
                 "float": float_str, "volume": vol_str, "float_rotation": float_rotation,
                 "r1": r1, "breakdown_head": breakdown_head,
                 "former_runner": is_runner, "max_spike": best_spike,
                 "ce_exchange": ce_exch,
                 "entry": entry, "stop": stop, "target20": t20, "target30": t30,
                 "sector": item.get("industry", "غير محدد"), "scanned_at": scan_time,
-                "news": fetch_stock_news(sym)
+                "news": stock_news
             }
             stock_obj.update(short_info)
             stocks.append(stock_obj)
@@ -1190,6 +1368,10 @@ def fetch_candidates(session):
             continue
 
     selected = select_and_rank_stocks(stocks, session)
+    # حساب الـ VWAP اللحظي الحقيقي لأفضل الأسهم المختارة ثم إعادة الترتيب النهائي
+    selected = enrich_with_intraday_vwap(selected)
+    selected = select_and_rank_stocks(selected, session)
+
     mom_c = sum(1 for s in selected if s["track"] == "momentum")
     piv_c = sum(1 for s in selected if s["track"] == "pivot")
     print(f"[SCANNER] Selected {len(selected)} top stocks (Momentum: {mom_c}, Pivot: {piv_c})")
@@ -1221,4 +1403,4 @@ if __name__ == "__main__":
     }
     with open("data.json", "w", encoding="utf-8") as f:
         json.dump(output, f, ensure_ascii=False, indent=2)
-    print(f"Saved ({today_str} - {session['label']}): {len(stocks)} stocks, {len(news)} market news.")
+    print(f"Saved ({today_str} - {session['label']}): {len(stocks)} stocks, {len(news)} market news, {len(history)} history.")
