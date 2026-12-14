@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- NEON TERMINAL v2.3 (Direct Standalone Instant Search) -->
+<!-- NEON TERMINAL v2.4 (Full Performance Tracking +30%/+20%/Active/Stop) -->
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
@@ -874,22 +874,38 @@
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
-      padding: 14px;
+      padding: 13px 10px;
       text-align: center;
       box-shadow: 0 6px 22px rgba(0, 0, 0, 0.4);
+      position: relative;
+      overflow: hidden;
     }
 
-    .kpi-label { font-size: 0.78rem; color: var(--text-dim); }
+    .kpi-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--kpi-accent, var(--neon-cyan)), transparent);
+    }
+
+    .kpi-label { font-size: 0.75rem; color: var(--text-dim); font-weight: 700; }
     .kpi-value {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 1.55rem;
+      font-size: 1.48rem;
       font-weight: 800;
       margin-top: 4px;
       color: var(--neon-cyan);
       text-shadow: 0 0 12px rgba(0, 245, 212, 0.3);
     }
     .kpi-value.green { color: var(--neon-green); text-shadow: 0 0 12px rgba(0, 255, 136, 0.3); }
+    .kpi-value.purple { color: #e0aaff; text-shadow: 0 0 12px rgba(199, 125, 255, 0.38); }
+    .kpi-value.blue { color: var(--neon-blue); text-shadow: 0 0 12px rgba(0, 187, 249, 0.32); }
+    .kpi-value.red { color: var(--neon-red); text-shadow: 0 0 12px rgba(255, 42, 109, 0.35); }
     .kpi-value.orange { color: var(--neon-orange); }
+    .kpi-sub { font-size: 0.68rem; color: var(--text-muted); margin-top: 3px; }
 
     /* List Cards (News, History) */
     .list-grid {
@@ -959,8 +975,10 @@
       background: rgba(255, 255, 255, 0.06);
       color: var(--text-main);
     }
+    .badge-pill.win30 { background: rgba(199, 125, 255, 0.18); border-color: var(--neon-purple); color: #e0aaff; box-shadow: 0 0 10px rgba(199, 125, 255, 0.25); }
     .badge-pill.win { background: rgba(0, 255, 136, 0.14); border-color: var(--neon-green); color: var(--neon-green); }
     .badge-pill.loss { background: rgba(255, 42, 109, 0.16); border-color: var(--neon-red); color: var(--neon-red); }
+    .badge-pill.expired { background: rgba(255, 159, 28, 0.14); border-color: var(--neon-orange); color: #ffd166; }
     .badge-pill.active { background: rgba(0, 187, 249, 0.15); border-color: var(--neon-blue); color: var(--neon-blue); }
 
     .empty-state {
@@ -1081,33 +1099,61 @@
     <!-- TAB 5: HISTORY / PERFORMANCE -->
     <section id="tab-history" class="tab-panel">
       <div class="kpi-grid">
-        <div class="kpi-card">
-          <div class="kpi-label">إشارات الأسبوع</div>
+        <div class="kpi-card" style="--kpi-accent: var(--neon-cyan);">
+          <div class="kpi-label">إجمالي الإشارات</div>
           <div class="kpi-value" id="kpiTotal">0</div>
+          <div class="kpi-sub" id="kpiScopeSub">كل المسارات</div>
         </div>
-        <div class="kpi-card">
-          <div class="kpi-label">حققت الهدف (+20%)</div>
-          <div class="kpi-value green" id="kpiWins">0</div>
+        <div class="kpi-card" style="--kpi-accent: var(--neon-purple);">
+          <div class="kpi-label">🚀 حقق هدف +30%</div>
+          <div class="kpi-value purple" id="kpiWin30">0</div>
+          <div class="kpi-sub">الهدف الثاني</div>
         </div>
-        <div class="kpi-card">
-          <div class="kpi-label">نسبة النجاح (المغلقة)</div>
-          <div class="kpi-value green" id="kpiWinRate">0%</div>
+        <div class="kpi-card" style="--kpi-accent: var(--neon-green);">
+          <div class="kpi-label">🎯 حقق هدف +20%</div>
+          <div class="kpi-value green" id="kpiWin20">0</div>
+          <div class="kpi-sub" id="kpiTotalWinsSub">إجمالي الناجح: 0</div>
         </div>
-        <div class="kpi-card">
-          <div class="kpi-label">متوسط أعلى صعود</div>
-          <div class="kpi-value orange" id="kpiAvgMax">0%</div>
+        <div class="kpi-card" style="--kpi-accent: var(--neon-blue);">
+          <div class="kpi-label">🔵 نشط (باقي)</div>
+          <div class="kpi-value blue" id="kpiActive">0</div>
+          <div class="kpi-sub">قيد المتابعة</div>
+        </div>
+        <div class="kpi-card" style="--kpi-accent: var(--neon-red);">
+          <div class="kpi-label">🛑 ضرب الوقف</div>
+          <div class="kpi-value red" id="kpiStopped">0</div>
+          <div class="kpi-sub" id="kpiExpiredSub">انتهى اليوم: 0</div>
+        </div>
+        <div class="kpi-card" style="--kpi-accent: var(--neon-orange);">
+          <div class="kpi-label">📊 نسبة النجاح</div>
+          <div class="kpi-value green" id="kpiWinRate">—</div>
+          <div class="kpi-sub" id="kpiAvgMaxSub">متوسط أعلى صعود: —</div>
         </div>
       </div>
 
+      <!-- فلاتر المسار (مطابقة للرادار) + بحث -->
+      <div class="toolbar" style="margin-bottom:10px;">
+        <div class="filter-group" id="historyTrackFilters">
+          <button class="filter-pill active" data-htrack="all">الكل (<span id="htAll">0</span>)</button>
+          <button class="filter-pill pivot" data-htrack="pivot">🟢 ارتكاز (<span id="htPivot">0</span>)</button>
+          <button class="filter-pill momentum" data-htrack="momentum">🟠 زخم (<span id="htMom">0</span>)</button>
+        </div>
+        <input type="text" id="historySearch" class="search-input" placeholder="🔍 ابحث برمز السهم في مستوانا..." />
+      </div>
+
+      <!-- فلاتر الحالة التفصيلية -->
       <div class="toolbar">
         <div class="filter-group" id="historyFilters">
-          <button class="filter-pill active" data-hfilter="all">الكل (<span id="hAll">0</span>)</button>
-          <button class="filter-pill pivot" data-hfilter="win">🟢 نجح (<span id="hWin">0</span>)</button>
-          <button class="filter-pill danger" data-hfilter="loss">🔴 فشل (<span id="hLoss">0</span>)</button>
-          <button class="filter-pill" data-hfilter="active">🔵 نشط (<span id="hActive">0</span>)</button>
+          <button class="filter-pill active" data-hfilter="all">كل الحالات (<span id="hAll">0</span>)</button>
+          <button class="filter-pill purple" data-hfilter="win30">🚀 حقق +30% (<span id="hWin30">0</span>)</button>
+          <button class="filter-pill pivot" data-hfilter="win20">🎯 حقق +20% (<span id="hWin20">0</span>)</button>
+          <button class="filter-pill" data-hfilter="active">🔵 نشط / باقي (<span id="hActive">0</span>)</button>
+          <button class="filter-pill danger" data-hfilter="stop">🛑 ضرب الوقف (<span id="hStop">0</span>)</button>
+          <button class="filter-pill momentum" data-hfilter="expired">⏱️ انتهى اليوم (<span id="hExpired">0</span>)</button>
         </div>
       </div>
-      <div id="historyGrid" class="list-grid"></div>
+
+      <div id="historyGrid" class="cards-grid"></div>
     </section>
   </main>
 
@@ -1121,7 +1167,9 @@
     let currentEarningsSearch = '';
     let currentNewsFilter = 'all';
     let currentNewsSearch = '';
+    let currentHistoryTrack = 'all';
     let currentHistoryFilter = 'all';
+    let currentHistorySearch = '';
 
     function esc(str) {
       if (str === null || str === undefined) return '';
@@ -2267,74 +2315,159 @@
     }
 
     /* ==================== TAB 5: HISTORY / PERFORMANCE ==================== */
+    function classifyHistoryStatus(h) {
+      const st = String(h.status || '');
+      const mx = Number(h.max_pct || 0);
+      const t30 = h.target30 || (h.entry ? Number((h.entry * 1.30).toFixed(3)) : null);
+      if (st === 'حقق هدف 30%' || (st.includes('حقق') && mx >= 30)) {
+        return { key: 'win30', label: '🚀 حقق هدف +30%', badge: 'win30', cardClass: 'track-purple' };
+      }
+      if (st === 'حقق هدف 20%' || st === 'حقق الهدف' || st.includes('حقق')) {
+        return { key: 'win20', label: '🎯 حقق هدف +20%', badge: 'win', cardClass: 'track-pivot' };
+      }
+      if (st === 'ضرب الوقف') {
+        return { key: 'stop', label: '🛑 ضرب الوقف', badge: 'loss', cardClass: 'has-redflag' };
+      }
+      if (st.includes('فشل') || st.includes('انتهى')) {
+        return { key: 'expired', label: '⏱️ انتهى اليوم', badge: 'expired', cardClass: 'track-momentum' };
+      }
+      return { key: 'active', label: '🔵 نشط (باقي)', badge: 'active', cardClass: 'track-blue' };
+    }
+
     function renderHistory() {
-      const list = GLOBAL_DATA.history || [];
-      document.getElementById('cntHistory').textContent = list.length;
+      const allList = GLOBAL_DATA.history || [];
+      document.getElementById('cntHistory').textContent = allList.length;
 
-      const wins = list.filter(h => h.status === 'حقق الهدف');
-      const losses = list.filter(h => h.status === 'ضرب الوقف' || String(h.status || '').includes('فشل'));
-      const actives = list.filter(h => h.status === 'نشط');
+      // عدادات المسارات (الكل / ارتكاز / زخم)
+      document.getElementById('htAll').textContent = allList.length;
+      document.getElementById('htPivot').textContent = allList.filter(h => h.track === 'pivot').length;
+      document.getElementById('htMom').textContent = allList.filter(h => h.track === 'momentum').length;
 
-      document.getElementById('hAll').textContent = list.length;
-      document.getElementById('hWin').textContent = wins.length;
-      document.getElementById('hLoss').textContent = losses.length;
-      document.getElementById('hActive').textContent = actives.length;
-
-      document.getElementById('kpiTotal').textContent = list.length;
-      document.getElementById('kpiWins').textContent = wins.length;
-      const resolved = wins.length + losses.length;
-      document.getElementById('kpiWinRate').textContent = resolved ? Math.round((wins.length / resolved) * 100) + '%' : '—';
-      const avgMax = list.length
-        ? (list.reduce((acc, h) => acc + Number(h.max_pct || 0), 0) / list.length).toFixed(1) + '%'
-        : '—';
-      document.getElementById('kpiAvgMax').textContent = avgMax;
-
-      const el = document.getElementById('historyGrid');
-      const filtered = list.filter(h => {
-        if (currentHistoryFilter === 'win') return h.status === 'حقق الهدف';
-        if (currentHistoryFilter === 'loss') return h.status === 'ضرب الوقف' || String(h.status || '').includes('فشل');
-        if (currentHistoryFilter === 'active') return h.status === 'نشط';
+      // تطبيق فلتر المسار أولاً لتحديث الإحصائيات وعدادات الحالات بدقة حسب المسار المختار
+      const trackList = allList.filter(h => {
+        if (currentHistoryTrack !== 'all' && h.track !== currentHistoryTrack) return false;
         return true;
       });
 
+      const classified = trackList.map(h => ({ item: h, meta: classifyHistoryStatus(h) }));
+
+      const win30List = classified.filter(x => x.meta.key === 'win30');
+      const win20List = classified.filter(x => x.meta.key === 'win20');
+      const activeList = classified.filter(x => x.meta.key === 'active');
+      const stopList = classified.filter(x => x.meta.key === 'stop');
+      const expiredList = classified.filter(x => x.meta.key === 'expired');
+
+      // تحديث عدادات أزرار الحالة
+      document.getElementById('hAll').textContent = classified.length;
+      document.getElementById('hWin30').textContent = win30List.length;
+      document.getElementById('hWin20').textContent = win20List.length;
+      document.getElementById('hActive').textContent = activeList.length;
+      document.getElementById('hStop').textContent = stopList.length;
+      document.getElementById('hExpired').textContent = expiredList.length;
+
+      // تحديث بطاقات الـ KPI
+      const totalWins = win30List.length + win20List.length;
+      const totalLosses = stopList.length + expiredList.length;
+      const resolved = totalWins + totalLosses;
+
+      document.getElementById('kpiTotal').textContent = classified.length;
+      document.getElementById('kpiScopeSub').textContent =
+        currentHistoryTrack === 'pivot' ? 'مسار الارتكاز فقط' :
+        (currentHistoryTrack === 'momentum' ? 'مسار الزخم فقط' : 'كل المسارات');
+
+      document.getElementById('kpiWin30').textContent = win30List.length;
+      document.getElementById('kpiWin20').textContent = win20List.length;
+      document.getElementById('kpiTotalWinsSub').textContent = `إجمالي الناجح (+20% فأكثر): ${totalWins}`;
+      document.getElementById('kpiActive').textContent = activeList.length;
+      document.getElementById('kpiStopped').textContent = stopList.length;
+      document.getElementById('kpiExpiredSub').textContent = `انتهى اليوم بلا هدف: ${expiredList.length}`;
+
+      document.getElementById('kpiWinRate').textContent = resolved ? Math.round((totalWins / resolved) * 100) + '%' : '—';
+      const avgMax = classified.length
+        ? (classified.reduce((acc, x) => acc + Number(x.item.max_pct || 0), 0) / classified.length).toFixed(1) + '%'
+        : '—';
+      document.getElementById('kpiAvgMaxSub').textContent = `متوسط أعلى صعود: ${avgMax}`;
+
+      // تطبيق فلتر الحالة والبحث
+      const filtered = classified.filter(({ item, meta }) => {
+        if (currentHistoryFilter !== 'all' && meta.key !== currentHistoryFilter) return false;
+        if (currentHistorySearch) {
+          const q = currentHistorySearch.toLowerCase();
+          return (item.symbol || '').toLowerCase().includes(q) || (item.date || '').includes(q);
+        }
+        return true;
+      });
+
+      const el = document.getElementById('historyGrid');
       if (!filtered.length) {
-        el.innerHTML = `
-          <div class="empty-state">
-            <strong>سجل «مستوانا» جاهز للانطلاقة الجديدة 🚀</strong>
-            تم تصفير نتائج التجارب السابقة ليبدأ القياس الرسمي النظيف بالنسخة المطوّرة ابتداءً من الجلسة القادمة.
-          </div>
-        `;
+        const msg = allList.length === 0
+          ? '<strong>سجل «مستوانا» جاهز للانطلاقة الجديدة 🚀</strong>تم تصفير نتائج التجارب السابقة ليبدأ القياس الرسمي النظيف بالنسخة المطوّرة ابتداءً من جلسة اليوم.'
+          : '<strong>لا توجد صفقات مطابقة لهذا الفلتر</strong>جرّب اختيار مسار أو حالة أخرى من الأعلى.';
+        el.innerHTML = `<div class="empty-state">${msg}</div>`;
         return;
       }
 
-      el.innerHTML = filtered.map(h => {
-        let stClass = 'active';
-        let accent = 'var(--neon-blue)';
-        if (h.status === 'حقق الهدف') { stClass = 'win'; accent = 'var(--neon-green)'; }
-        else if (h.status === 'ضرب الوقف' || String(h.status || '').includes('فشل')) { stClass = 'loss'; accent = 'var(--neon-red)'; }
+      el.innerHTML = filtered.map(({ item: h, meta }, idx) => {
+        const isPivot = h.track === 'pivot';
         const chg = Number(h.change_pct || 0);
         const mx = Number(h.max_pct || 0);
+        const t30 = h.target30 || (h.entry ? Number((h.entry * 1.30).toFixed(3)) : null);
+        const tvUrl = `https://www.tradingview.com/chart/?symbol=${encodeURIComponent(h.symbol)}`;
 
         return `
-          <div class="info-card" style="--card-accent:${accent};">
-            <div class="info-head">
-              <div style="display:flex;align-items:center;gap:8px;">
-                <a class="info-sym" href="https://www.tradingview.com/chart/?symbol=${encodeURIComponent(h.symbol)}" target="_blank" rel="noopener">${esc(h.symbol)}</a>
-                <span class="track-badge ${h.track === 'pivot' ? 'pivot' : 'momentum'}">${h.track === 'pivot' ? 'ارتكاز' : 'زخم'}</span>
+          <article class="stock-card ${meta.cardClass}">
+            <div class="card-top">
+              <div class="sym-block">
+                <div class="sym-row">
+                  <span class="rank-num">#${idx + 1}</span>
+                  <span class="ticker">${esc(h.symbol)}</span>
+                  <span class="track-badge ${isPivot ? 'pivot' : 'momentum'}">${isPivot ? '🟢 ارتكاز' : '🟠 زخم'}</span>
+                </div>
+                <div class="company-name">📅 ${esc(h.date || '—')} • 🕒 ${esc(h.scanned_at || '—')}</div>
               </div>
-              <span class="badge-pill ${stClass}">${esc(h.status)}</span>
+              <div class="price-block">
+                <span class="badge-pill ${meta.badge}">${meta.label}</span>
+              </div>
             </div>
-            <div class="info-footer">
-              <span>الإشارة: <strong class="mono">${fmtPrice(h.signal_price)}</strong></span>
-              <span>الحالي: <strong class="mono" style="color:#fff">${fmtPrice(h.current_price)}</strong></span>
-              <span>التغير: <strong class="mono" style="color:${chg >= 0 ? 'var(--neon-green)' : 'var(--neon-red)'}">${chg >= 0 ? '+' : ''}${chg}%</strong></span>
+
+            <div class="levels-grid">
+              <div class="level-box entry">
+                <span class="level-label">سعر الإشارة</span>
+                <span class="level-val">${fmtPrice(h.signal_price)}</span>
+              </div>
+              <div class="level-box">
+                <span class="level-label">السعر الحالي</span>
+                <span class="level-val" style="color:#fff;">${fmtPrice(h.current_price)}</span>
+              </div>
+              <div class="level-box ${chg >= 0 ? 't20' : 'stop'}">
+                <span class="level-label">التغير الحالي</span>
+                <span class="level-val">${chg >= 0 ? '+' : ''}${chg}%</span>
+              </div>
+              <div class="level-box ${mx >= 30 ? 'purple' : (mx >= 20 ? 't20' : 't30')}">
+                <span class="level-label">أعلى صعود</span>
+                <span class="level-val">${mx >= 0 ? '+' : ''}${mx}%</span>
+              </div>
             </div>
-            <div class="info-footer">
-              <span>أعلى صعود: <strong class="mono" style="color:var(--neon-cyan)">${mx >= 0 ? '+' : ''}${mx}%</strong></span>
-              <span>هدف 20%: <strong class="mono">${fmtPrice(h.target20)}</strong></span>
-              <span>${esc(h.date)} | ${esc(h.scanned_at)}</span>
+
+            <div class="levels-grid cols-3">
+              <div class="level-box stop">
+                <span class="level-label">🛑 الوقف</span>
+                <span class="level-val">${fmtPrice(h.stop)}</span>
+              </div>
+              <div class="level-box t20">
+                <span class="level-label">🎯 هدف 20%</span>
+                <span class="level-val">${fmtPrice(h.target20)}</span>
+              </div>
+              <div class="level-box purple">
+                <span class="level-label">🚀 هدف 30%</span>
+                <span class="level-val">${fmtPrice(t30)}</span>
+              </div>
             </div>
-          </div>
+
+            <div class="links-row">
+              <a class="ext-link" href="${tvUrl}" target="_blank" rel="noopener">📈 فتح الشارت في TradingView</a>
+            </div>
+          </article>
         `;
       }).join('');
     }
@@ -2435,6 +2568,20 @@
     document.getElementById('newsSearch').addEventListener('input', e => {
       currentNewsSearch = e.target.value.trim();
       renderNews();
+    });
+
+    document.getElementById('historyTrackFilters').addEventListener('click', e => {
+      const btn = e.target.closest('.filter-pill');
+      if (!btn) return;
+      document.querySelectorAll('#historyTrackFilters .filter-pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentHistoryTrack = btn.dataset.htrack;
+      renderHistory();
+    });
+
+    document.getElementById('historySearch').addEventListener('input', e => {
+      currentHistorySearch = e.target.value.trim();
+      renderHistory();
     });
 
     document.getElementById('historyFilters').addEventListener('click', e => {

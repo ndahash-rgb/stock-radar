@@ -1,3 +1,4 @@
+# Stock Radar Scanner — Final Version
 import os
 import re
 import io
@@ -1202,33 +1203,48 @@ def update_history(history, new_stocks, today_str):
             history.insert(0, {
                 "symbol": s["symbol"], "track": s["track"], "date": today_str,
                 "scanned_at": s["scanned_at"], "signal_price": s["price"],
-                "entry": s["entry"], "stop": s["stop"], "target20": s["target20"],
+                "entry": s["entry"], "stop": s["stop"],
+                "target20": s["target20"], "target30": s["target30"],
                 "current_price": s["price"], "change_pct": 0.0, "max_pct": 0.0,
                 "status": "نشط", "closed": False
             })
             existing_keys.add(key)
 
     cutoff = max(PERF_START_DATE, (now_ksa() - timedelta(days=7)).strftime("%Y-%m-%d"))
-    history = [h for h in history if h.get("date", "") >= cutoff][:40]
+    history = [h for h in history if h.get("date", "") >= cutoff][:50]
 
     for h in history:
+        # ضمان وجود حقل target30 حتى للسجلات السابقة
+        if not h.get("target30"):
+            entry_ref = h.get("entry") or h.get("signal_price") or 0
+            h["target30"] = round(entry_ref * 1.30, 3)
+
+        # توحيد المسمى القديم "حقق الهدف" مع النظام الجديد (+20% / +30%)
+        if h.get("status") == "حقق الهدف":
+            h["status"] = "حقق هدف 30%" if (h.get("max_pct") or 0) >= 30.0 else "حقق هدف 20%"
+
         if h.get("closed"):
             continue
 
         sig_date = h.get("date", today_str)
         is_momentum = h.get("track") == "momentum"
         is_past_day = sig_date < today_str
+        prev_status = h.get("status", "نشط")
+        already_hit_20 = prev_status in ("حقق هدف 20%", "حقق هدف 30%")
 
         try:
             df = yf.download(h["symbol"], period="7d", interval="1d", prepost=True, progress=False)
             if df.empty:
                 if is_momentum and is_past_day:
-                    if h.get("status") != "حقق الهدف":
+                    if not already_hit_20:
                         h["status"] = "فشل (انتهى اليوم)"
                     h["closed"] = True
                 continue
 
             base = h["signal_price"] if h["signal_price"] > 0 else 1
+            t20 = h["target20"]
+            t30 = h["target30"]
+            stop = h["stop"]
 
             if is_momentum and is_past_day:
                 df_day = df[df.index.strftime("%Y-%m-%d") == sig_date]
@@ -1237,15 +1253,19 @@ def update_history(history, new_stocks, today_str):
                     high_day = round(float(df_day["High"].squeeze().max()), 3)
                     h["current_price"] = curr
                     h["change_pct"] = round(((curr - base) / base) * 100, 1)
-                    h["max_pct"] = round(((high_day - base) / base) * 100, 1)
-                    if high_day >= h["target20"] or h["change_pct"] >= 20:
-                        h["status"] = "حقق الهدف"
-                    elif curr <= h["stop"] or h["change_pct"] <= -8:
+                    day_max_pct = round(((high_day - base) / base) * 100, 1)
+                    h["max_pct"] = max(float(h.get("max_pct") or 0.0), day_max_pct)
+
+                    if high_day >= t30 or h["max_pct"] >= 30.0 or h["change_pct"] >= 30.0:
+                        h["status"] = "حقق هدف 30%"
+                    elif already_hit_20 or high_day >= t20 or h["max_pct"] >= 20.0 or h["change_pct"] >= 20.0:
+                        h["status"] = "حقق هدف 20%"
+                    elif curr <= stop or h["change_pct"] <= -8.0:
                         h["status"] = "ضرب الوقف"
                     else:
                         h["status"] = "فشل (انتهى اليوم)"
                 else:
-                    if h.get("status") != "حقق الهدف":
+                    if not already_hit_20:
                         h["status"] = "فشل (انتهى اليوم)"
                 h["closed"] = True
             else:
@@ -1254,16 +1274,19 @@ def update_history(history, new_stocks, today_str):
                 h["change_pct"] = round(((curr - base) / base) * 100, 1)
                 df_since = df[df.index.strftime("%Y-%m-%d") >= sig_date]
                 high_since = round(float(df_since["High"].squeeze().max()), 3) if not df_since.empty else curr
-                h["max_pct"] = round(((high_since - base) / base) * 100, 1)
+                since_max_pct = round(((high_since - base) / base) * 100, 1)
+                h["max_pct"] = max(float(h.get("max_pct") or 0.0), since_max_pct)
 
-                if high_since >= h["target20"] or h["change_pct"] >= 20:
-                    h["status"] = "حقق الهدف"
-                    if is_momentum:
-                        h["closed"] = True
-                elif curr <= h["stop"] or h["change_pct"] <= -8:
+                # ترتيب التقييم: +30% أولاً، ثم +20% (بدون تراجع إلى ضرب وقف بعد تحقق الهدف)، ثم الوقف، ثم نشط
+                if high_since >= t30 or h["max_pct"] >= 30.0 or h["change_pct"] >= 30.0:
+                    h["status"] = "حقق هدف 30%"
+                    h["closed"] = True
+                elif already_hit_20 or high_since >= t20 or h["max_pct"] >= 20.0 or h["change_pct"] >= 20.0:
+                    h["status"] = "حقق هدف 20%"
+                    # نتركه مفتوحاً خلال نفس اليوم (أو الأسبوع للارتكاز) ليرصد لو واصل وحقق هدف 30%
+                elif curr <= stop or h["change_pct"] <= -8.0:
                     h["status"] = "ضرب الوقف"
-                    if is_momentum:
-                        h["closed"] = True
+                    h["closed"] = True
                 else:
                     h["status"] = "نشط"
         except Exception:
@@ -1474,4 +1497,5 @@ if __name__ == "__main__":
     }
     with open("data.json", "w", encoding="utf-8") as f:
         json.dump(output, f, ensure_ascii=False, indent=2)
+
     print(f"Saved ({today_str} - {session['label']}): {len(stocks)} stocks, {len(news)} market news, {len(history)} history.")
