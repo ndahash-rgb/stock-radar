@@ -21,6 +21,7 @@ IBKR_LOADED = False
 MAX_FLOAT_PIVOT = 45_000_000
 MAX_FLOAT_MOMENTUM = 25_000_000
 MAX_STOCK_PRICE = 10.0
+MIN_STOCK_PRICE = 0.30  # استبعاد الأسهم الأقل من 30 سنت لتقليل التذبذب وضرب الوقف
 
 BROWSER_HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
@@ -576,7 +577,7 @@ def fetch_nasdaq_screener_candidates(session):
                 vol = parse_num(row.get("volume")) or 0.0
                 mcap = parse_num(row.get("marketCap"))
 
-                if prc is None or prc <= 0.10 or prc > MAX_STOCK_PRICE:
+                if prc is None or prc < MIN_STOCK_PRICE or prc > MAX_STOCK_PRICE:
                     continue
                 if mcap is not None and mcap > 450_000_000:
                     continue
@@ -635,7 +636,7 @@ def get_fmp_list(session):
             sym = str(item.get("symbol") or "").strip().upper()
             prc = parse_num(item.get("price"))
             pct = parse_num(item.get("changesPercentage")) or 0.0
-            if sym and "." not in sym and len(sym) <= 5 and prc and 0.10 < prc <= MAX_STOCK_PRICE:
+            if sym and "." not in sym and len(sym) <= 5 and prc and MIN_STOCK_PRICE <= prc <= MAX_STOCK_PRICE:
                 if sym not in combined:
                     combined[sym] = {
                         "symbol": sym,
@@ -897,7 +898,10 @@ def compute_quality_score(s):
         m = re.search(r"\+(\d+)%", status)
         if m:
             spike = float(m.group(1))
-            score += min(spike * 0.8, 28.0)
+            if spike >= 50.0:
+                score += 18.0  # تقليل التقييم قليلاً للأسهم الممتدة لتجنب المطاردة
+            else:
+                score += min(spike * 0.8, 28.0)
         vol_num = parse_shares_str(s.get("volume")) or 0
         if vol_num >= 2_000_000:
             score += 14.0
@@ -1098,7 +1102,7 @@ def fetch_candidates(session):
                 hist_vol = float(vol_s.iloc[-1]) if not vol_s.empty else 0.0
                 curr_vol = float(live_vol if (live_vol and live_vol > hist_vol) else hist_vol)
 
-            if price <= 0.10 or price > MAX_STOCK_PRICE:
+            if price < MIN_STOCK_PRICE or price > MAX_STOCK_PRICE:
                 continue
 
             avg_vol10 = float(vol_s.tail(10).mean()) if len(vol_s) >= 10 else curr_vol
@@ -1118,7 +1122,10 @@ def fetch_candidates(session):
             # 1. مسار الزخم المضبوط حسب توقيت الجلسة
             if day_change_pct >= session["min_spike_pct"] and curr_vol >= session["min_spike_vol"]:
                 track = "momentum"
-                status = f"انفجار زخم (+{day_change_pct:.0f}%)"
+                if day_change_pct >= 50.0:
+                    status = f"انفجار زخم (+{day_change_pct:.0f}%) ⚠️ ممتد - انتظر تراجع"
+                else:
+                    status = f"انفجار زخم (+{day_change_pct:.0f}%)"
             elif rsi >= 52 and price >= ma20 and rvol >= session["min_rvol"] and curr_vol >= session["min_reg_vol"]:
                 track = "momentum"
                 status = "زخم نشط"
@@ -1152,7 +1159,12 @@ def fetch_candidates(session):
             float_str = format_shares(float_num)
             vol_str = format_shares(curr_vol)
             recent_low = float(low_s.tail(2).min())
-            entry = round(max(recent_low * 0.995, price * 0.96), 3) if track == "pivot" else round(price * 0.98, 3)
+            if track == "pivot":
+                entry = round(max(recent_low * 0.995, price * 0.96), 3)
+            elif day_change_pct >= 50.0 and vwap and vwap < price:
+                entry = round(max(vwap, price * 0.92), 3)
+            else:
+                entry = round(price * 0.98, 3)
             stop = round(entry * 0.92, 3)
             t20 = round(entry * 1.20, 3)
             t30 = round(entry * 1.30, 3)
