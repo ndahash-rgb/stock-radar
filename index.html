@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- NEON TERMINAL v2.4 (Full Performance Tracking +30%/+20%/Active/Stop) -->
+<!-- NEON TERMINAL v2.5 (Clean Performance Tab) -->
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
@@ -1131,16 +1131,6 @@
         </div>
       </div>
 
-      <!-- فلاتر المسار (مطابقة للرادار) + بحث -->
-      <div class="toolbar" style="margin-bottom:10px;">
-        <div class="filter-group" id="historyTrackFilters">
-          <button class="filter-pill active" data-htrack="all">الكل (<span id="htAll">0</span>)</button>
-          <button class="filter-pill pivot" data-htrack="pivot">🟢 ارتكاز (<span id="htPivot">0</span>)</button>
-          <button class="filter-pill momentum" data-htrack="momentum">🟠 زخم (<span id="htMom">0</span>)</button>
-        </div>
-        <input type="text" id="historySearch" class="search-input" placeholder="🔍 ابحث برمز السهم في مستوانا..." />
-      </div>
-
       <!-- فلاتر الحالة التفصيلية -->
       <div class="toolbar">
         <div class="filter-group" id="historyFilters">
@@ -1167,9 +1157,7 @@
     let currentEarningsSearch = '';
     let currentNewsFilter = 'all';
     let currentNewsSearch = '';
-    let currentHistoryTrack = 'all';
     let currentHistoryFilter = 'all';
-    let currentHistorySearch = '';
 
     function esc(str) {
       if (str === null || str === undefined) return '';
@@ -2338,18 +2326,7 @@
       const allList = GLOBAL_DATA.history || [];
       document.getElementById('cntHistory').textContent = allList.length;
 
-      // عدادات المسارات (الكل / ارتكاز / زخم)
-      document.getElementById('htAll').textContent = allList.length;
-      document.getElementById('htPivot').textContent = allList.filter(h => h.track === 'pivot').length;
-      document.getElementById('htMom').textContent = allList.filter(h => h.track === 'momentum').length;
-
-      // تطبيق فلتر المسار أولاً لتحديث الإحصائيات وعدادات الحالات بدقة حسب المسار المختار
-      const trackList = allList.filter(h => {
-        if (currentHistoryTrack !== 'all' && h.track !== currentHistoryTrack) return false;
-        return true;
-      });
-
-      const classified = trackList.map(h => ({ item: h, meta: classifyHistoryStatus(h) }));
+      const classified = allList.map(h => ({ item: h, meta: classifyHistoryStatus(h) }));
 
       const win30List = classified.filter(x => x.meta.key === 'win30');
       const win20List = classified.filter(x => x.meta.key === 'win20');
@@ -2371,9 +2348,7 @@
       const resolved = totalWins + totalLosses;
 
       document.getElementById('kpiTotal').textContent = classified.length;
-      document.getElementById('kpiScopeSub').textContent =
-        currentHistoryTrack === 'pivot' ? 'مسار الارتكاز فقط' :
-        (currentHistoryTrack === 'momentum' ? 'مسار الزخم فقط' : 'كل المسارات');
+      document.getElementById('kpiScopeSub').textContent = 'كل المسارات';
 
       document.getElementById('kpiWin30').textContent = win30List.length;
       document.getElementById('kpiWin20').textContent = win20List.length;
@@ -2388,13 +2363,9 @@
         : '—';
       document.getElementById('kpiAvgMaxSub').textContent = `متوسط أعلى صعود: ${avgMax}`;
 
-      // تطبيق فلتر الحالة والبحث
+      // تطبيق فلتر الحالة
       const filtered = classified.filter(({ item, meta }) => {
         if (currentHistoryFilter !== 'all' && meta.key !== currentHistoryFilter) return false;
-        if (currentHistorySearch) {
-          const q = currentHistorySearch.toLowerCase();
-          return (item.symbol || '').toLowerCase().includes(q) || (item.date || '').includes(q);
-        }
         return true;
       });
 
@@ -2568,20 +2539,6 @@
     document.getElementById('newsSearch').addEventListener('input', e => {
       currentNewsSearch = e.target.value.trim();
       renderNews();
-    });
-
-    document.getElementById('historyTrackFilters').addEventListener('click', e => {
-      const btn = e.target.closest('.filter-pill');
-      if (!btn) return;
-      document.querySelectorAll('#historyTrackFilters .filter-pill').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      currentHistoryTrack = btn.dataset.htrack;
-      renderHistory();
-    });
-
-    document.getElementById('historySearch').addEventListener('input', e => {
-      currentHistorySearch = e.target.value.trim();
-      renderHistory();
     });
 
     document.getElementById('historyFilters').addEventListener('click', e => {
