@@ -700,16 +700,19 @@ def fetch_nasdaq_screener_candidates(session):
                     obj_m["_rank"] = (max(pct, 0) * 3.5) + (vol / 250_000)
                     momentum_pool[sym] = obj_m
 
-                # 2. حوض مرشحي الارتكاز
-                if -20.0 <= pct <= 3.0 and vol >= 15_000 and prc <= 6.0:
+                # 2. حوض مرشحي الارتكاز (يدعم جفاف السيولة الحاد 5K+ للأسهم فوق $0.50 مثل TNMG، و 15K+ لما دونها)
+                is_valid_pivot_vol = (vol >= 5_000 and prc >= 0.50) or (vol >= 15_000)
+                if -20.0 <= pct <= 3.0 and is_valid_pivot_vol and prc <= 6.0:
                     obj_p = dict(base_obj)
-                    obj_p["_rank"] = abs(min(pct, 0)) * 2.0 + min(vol / 100_000, 10.0)
+                    # أولوية إضافية لأسهم المايكرو-كاب (قيمة سوقية <= 25M) لصيد قيعان الفلوت الخفيف بجفاف السيولة
+                    micro_bonus = 5.0 if (mcap is not None and mcap <= 25_000_000) else 0.0
+                    obj_p["_rank"] = abs(min(pct, 0)) * 2.0 + min(vol / 100_000, 8.0) + micro_bonus
                     pivot_pool[sym] = obj_p
         except Exception as e:
             print(f"[NASDAQ API] Error for {exch}: {e}")
 
     top_mom = sorted(momentum_pool.values(), key=lambda x: x.get("_rank", 0), reverse=True)[:100]
-    top_piv = sorted(pivot_pool.values(), key=lambda x: x.get("_rank", 0), reverse=True)[:110]
+    top_piv = sorted(pivot_pool.values(), key=lambda x: x.get("_rank", 0), reverse=True)[:120]
 
     combined = {}
     for item in top_mom + top_piv:
@@ -749,7 +752,7 @@ def get_fmp_list(session):
                         "live_vol": parse_num(item.get("volume")) or 0.0
                     }
 
-    return list(combined.values())[:220]
+    return list(combined.values())[:230]
 
 
 def fetch_nasdaq_ipos():
@@ -1050,9 +1053,11 @@ def build_stock_forecast(s):
             grade = "C (مراقبة القاع)"
 
         res_note = f" ومقاومة ${r1}" if r1 else ""
+        vol_num = parse_shares_str(s.get("volume")) or 0
+        dry_note = " (⚠️ سيولة جافة جداً - استخدم أمر محدد Limit وتجنب الشراء بأمر سوق)" if vol_num < 15_000 else ""
         forecast = (
             f"توقع ارتداد فني نحو ${target20} (+20%){res_note}، "
-            f"بشرط تماسك السعر في منطقة الطلب (${entry}) وعدم كسر وقف ${stop}."
+            f"بشرط تماسك السعر في منطقة الطلب (${entry}) وعدم كسر وقف ${stop}.{dry_note}"
         )
     else:
         if "ممتد" in status:
