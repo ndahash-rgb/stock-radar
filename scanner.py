@@ -7,19 +7,20 @@ import requests
 import yfinance as yf
 from urllib.parse import quote
 from datetime import datetime, timezone, timedelta
+from zoneinfo import ZoneInfo
 
 FMP_KEY = os.getenv("FMP_API_KEY")
 EXCLUDED_KEYWORDS = ["alcohol", "brewery", "winery", "casino", "gambling", "pork", "tobacco"]
 KSA_TZ = timezone(timedelta(hours=3))
+NY_TZ = ZoneInfo("America/New_York")
 PERF_START_DATE = "2026-12-14"
 FLOAT_CACHE = {}
 IBKR_SHORT_MAP = {}
 IBKR_LOADED = False
 
-# حدود مرنة لالتقاط أسهم السمول-كاب والمايكرو-كاب المتحركة
-MAX_FLOAT_PIVOT = 80_000_000
-MAX_FLOAT_MOMENTUM = 40_000_000
-MAX_STOCK_PRICE = 12.0
+MAX_FLOAT_PIVOT = 35_000_000
+MAX_FLOAT_MOMENTUM = 25_000_000
+MAX_STOCK_PRICE = 10.0
 
 BROWSER_HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
@@ -47,6 +48,58 @@ NEGATIVE_WORDS = [
 
 def now_ksa():
     return datetime.now(KSA_TZ)
+
+
+def get_market_session():
+    """تحديد جلسة السوق الأمريكي بدقة وضبط شروط الفلترة بناءً عليها"""
+    ny_now = datetime.now(NY_TZ)
+    mins = ny_now.hour * 60 + ny_now.minute
+    is_weekend = ny_now.weekday() >= 5
+
+    # أوقات نيويورك:
+    # Pre-market: 04:00 (240) -> 09:30 (570)
+    # Regular:    09:30 (570) -> 16:00 (960)
+    # After-hours:16:00 (960) -> 20:00 (1200)
+    if not is_weekend and 240 <= mins < 570:
+        return {
+            "code": "pre",
+            "label": "بري-ماركت (Pre-Market)",
+            "min_spike_pct": 8.0,
+            "min_spike_vol": 25_000,
+            "min_reg_vol": 35_000,
+            "min_rvol": 1.1,
+            "max_display": 15
+        }
+    elif not is_weekend and 570 <= mins < 960:
+        return {
+            "code": "regular",
+            "label": "السوق الرسمي (Regular)",
+            "min_spike_pct": 12.0,
+            "min_spike_vol": 150_000,
+            "min_reg_vol": 180_000,
+            "min_rvol": 1.5,
+            "max_display": 18
+        }
+    elif not is_weekend and 960 <= mins < 1200:
+        return {
+            "code": "after",
+            "label": "أفتر-آورز (After-Hours)",
+            "min_spike_pct": 7.0,
+            "min_spike_vol": 20_000,
+            "min_reg_vol": 30_000,
+            "min_rvol": 1.1,
+            "max_display": 12
+        }
+    else:
+        return {
+            "code": "closed",
+            "label": "السوق مغلق (إعداد للجلسة القادمة)",
+            "min_spike_pct": 10.0,
+            "min_spike_vol": 100_000,
+            "min_reg_vol": 120_000,
+            "min_rvol": 1.3,
+            "max_display": 15
+        }
 
 
 def format_shares(num):
@@ -348,10 +401,10 @@ def analyze_candle_behavior(df):
         body = abs(c - o)
         lower_wick = min(o, c) - l
 
-        is_doji = (body / rng) <= 0.25
-        is_hammer = (lower_wick / rng) >= 0.40 and (body / rng) <= 0.42
+        is_doji = (body / rng) <= 0.23
+        is_hammer = (lower_wick / rng) >= 0.42 and (body / rng) <= 0.40
         is_green_bounce = c > o and c >= prev_c
-        is_vol_dryup = avg_vol10 > 0 and curr_vol <= (avg_vol10 * 0.95)
+        is_vol_dryup = avg_vol10 > 0 and curr_vol <= (avg_vol10 * 0.90)
 
         signals = []
         if is_doji:
@@ -457,15 +510,45 @@ def fetch_fmp_endpoints(urls):
             data = r.json()
             if isinstance(data, list) and len(data) > 0:
                 return data
-            elif isinstance(data, dict) and data.get("Error Message"):
-                print(f"[FMP] API Warning: {data.get('Error Message')[:80]}")
         except Exception as e:
             print(f"[FMP] Request error: {e}")
     return []
 
 
-def fetch_nasdaq_screener_candidates():
-    """المصدر الأساسي الموثوق: سحب الأسهم اللحظية من NASDAQ Screener API الرسمي (يعمل دائماً في GitHub Actions بدون حجب)"""
+def fetch_extended_hours_snapshot(symbols, session_code):
+    """سحب السعر والفوليوم اللحظي الخاص بجلسة البري-ماركت أو الأفتر-آورز"""
+    if session_code not in ("pre", "after") or not symbols:
+        return {}
+    snap = {}
+    # تقسيم الرموز إلى دفعات من 50
+    for i in range(0, len(symbols), 50):
+        chunk = ",".join(symbols[i:i + 50])
+        try:
+            url = f"https://query1.finance.yahoo.com/v7/finance/quote?symbols={chunk}"
+            r = requests.get(url, headers=BROWSER_HEADERS, timeout=10)
+            results = ((r.json().get("quoteResponse") or {}).get("result")) or []
+            for q in results:
+                sym = q.get("symbol")
+                if not sym:
+                    continue
+                if session_code == "pre" and q.get("preMarketPrice"):
+                    snap[sym] = {
+                        "price": float(q["preMarketPrice"]),
+                        "pct": float(q.get("preMarketChangePercent") or 0.0),
+                        "vol": float(q.get("preMarketVolume") or q.get("regularMarketVolume") or 0.0)
+                    }
+                elif session_code == "after" and q.get("postMarketPrice"):
+                    snap[sym] = {
+                        "price": float(q["postMarketPrice"]),
+                        "pct": float(q.get("postMarketChangePercent") or 0.0),
+                        "vol": float(q.get("postMarketVolume") or q.get("regularMarketVolume") or 0.0)
+                    }
+        except Exception:
+            continue
+    return snap
+
+
+def fetch_nasdaq_screener_candidates(session):
     headers = {
         "User-Agent": BROWSER_HEADERS["User-Agent"],
         "Accept": "application/json, text/plain, */*",
@@ -473,12 +556,13 @@ def fetch_nasdaq_screener_candidates():
         "Referer": "https://www.nasdaq.com/"
     }
     candidates = {}
+    min_vol_discovery = 20_000 if session["code"] in ("pre", "after") else 200_000
+
     for exch in ("NASDAQ", "AMEX", "NYSE"):
         try:
             url = f"https://api.nasdaq.com/api/screener/stocks?tableonly=true&limit=2500&exchange={exch}&download=true"
             r = requests.get(url, headers=headers, timeout=20)
             rows = ((r.json().get("data") or {}).get("rows")) or []
-            print(f"[NASDAQ API] Fetched {len(rows)} rows for {exch}")
             for row in rows:
                 sym = str(row.get("symbol") or "").strip().upper()
                 if not sym or "." in sym or "^" in sym or "/" in sym or len(sym) > 5:
@@ -488,13 +572,11 @@ def fetch_nasdaq_screener_candidates():
                 vol = parse_num(row.get("volume")) or 0.0
                 mcap = parse_num(row.get("marketCap"))
 
-                if prc is None or prc <= 0.05 or prc > MAX_STOCK_PRICE:
+                if prc is None or prc <= 0.08 or prc > MAX_STOCK_PRICE:
                     continue
-                # استبعاد الشركات العملاقة فقط (فوق 600 مليون)
-                if mcap is not None and mcap > 600_000_000:
+                if mcap is not None and mcap > 450_000_000:
                     continue
-                # نختار الأسهم المتحركة اليوم (+4% فأكثر) أو التي عليها فوليوم نشط (> 50K)
-                if pct >= 4.0 or vol >= 50_000:
+                if pct >= 5.0 or vol >= min_vol_discovery:
                     candidates[sym] = {
                         "symbol": sym,
                         "companyName": row.get("name") or sym,
@@ -504,24 +586,21 @@ def fetch_nasdaq_screener_candidates():
                         "live_price": prc,
                         "live_pct": pct,
                         "live_vol": vol,
-                        "_rank": abs(pct) * 2 + (vol / 100_000)
+                        "_rank": (abs(pct) * 3) + (vol / 200_000)
                     }
         except Exception as e:
             print(f"[NASDAQ API] Error for {exch}: {e}")
 
     sorted_list = sorted(candidates.values(), key=lambda x: x.get("_rank", 0), reverse=True)
-    print(f"[NASDAQ API] Filtered active candidates under ${MAX_STOCK_PRICE}: {len(sorted_list)}")
-    return sorted_list[:220]
+    return sorted_list[:150]
 
 
-def get_fmp_list():
+def get_fmp_list(session):
     combined = {}
 
-    # 1. المصدر الرئيسي: NASDAQ Official Screener (الأكثر دقة وسرعة في GitHub Actions)
-    for item in fetch_nasdaq_screener_candidates():
+    for item in fetch_nasdaq_screener_candidates(session):
         combined[item["symbol"]] = item
 
-    # 2. تعزيز القائمة من FMP (أعلى الرابحين + السكرينر) إذا كانت الخطة تدعمها
     if FMP_KEY:
         gainers_urls = [
             f"https://financialmodelingprep.com/api/v3/stock_market/gainers?apikey={FMP_KEY}",
@@ -533,7 +612,7 @@ def get_fmp_list():
             sym = str(item.get("symbol") or "").strip().upper()
             prc = parse_num(item.get("price"))
             pct = parse_num(item.get("changesPercentage")) or 0.0
-            if sym and "." not in sym and len(sym) <= 5 and prc and 0.05 < prc <= MAX_STOCK_PRICE:
+            if sym and "." not in sym and len(sym) <= 5 and prc and 0.08 < prc <= MAX_STOCK_PRICE:
                 if sym not in combined:
                     combined[sym] = {
                         "symbol": sym,
@@ -546,19 +625,7 @@ def get_fmp_list():
                         "live_vol": parse_num(item.get("volume")) or 0.0
                     }
 
-        screener_urls = [
-            f"https://financialmodelingprep.com/api/v3/stock-screener?marketCapLowerThan=500000000&priceLowerThan={int(MAX_STOCK_PRICE)}&volumeMoreThan=20000&exchange=NASDAQ,AMEX,NYSE&limit=250&apikey={FMP_KEY}",
-            f"https://financialmodelingprep.com/stable/company-screener?marketCapLowerThan=500000000&priceLowerThan={int(MAX_STOCK_PRICE)}&volumeMoreThan=20000&exchange=NASDAQ,AMEX,NYSE&limit=250&apikey={FMP_KEY}"
-        ]
-        for item in fetch_fmp_endpoints(screener_urls):
-            if not isinstance(item, dict):
-                continue
-            sym = str(item.get("symbol") or "").strip().upper()
-            if sym and "." not in sym and len(sym) <= 5 and sym not in combined:
-                combined[sym] = item
-
-    print(f"[DISCOVERY] Total unique symbols to scan: {len(combined)}")
-    return list(combined.values())[:250]
+    return list(combined.values())[:180]
 
 
 def fetch_nasdaq_ipos():
@@ -752,8 +819,32 @@ def is_float_allowed(track, float_num):
     return float_num <= limit
 
 
-def merge_daily_stocks(old_stocks, new_stocks):
-    merged, order = {}, []
+def compute_quality_score(s):
+    score = 0.0
+    if s.get("former_runner"):
+        score += 25.0
+    f_num = parse_shares_str(s.get("float"))
+    if f_num:
+        if f_num <= 5_000_000:
+            score += 20.0
+        elif f_num <= 15_000_000:
+            score += 12.0
+    fee = s.get("borrow_fee_num")
+    if fee and fee >= 25.0:
+        score += 15.0
+    vol_num = parse_shares_str(s.get("volume")) or 0
+    if vol_num >= 1_000_000:
+        score += 15.0
+    elif vol_num >= 300_000:
+        score += 8.0
+    m = re.search(r"\+(\d+)%", str(s.get("status", "")))
+    if m:
+        score += min(float(m.group(1)), 60.0)
+    return score
+
+
+def merge_daily_stocks(old_stocks, new_stocks, max_display):
+    merged = {}
     for s in old_stocks:
         sym = s["symbol"]
         f_num = parse_shares_str(s.get("float"))
@@ -765,14 +856,13 @@ def merge_daily_stocks(old_stocks, new_stocks):
                 s["news"] = fetch_stock_news(sym)
             s.update(get_short_info(sym, s.get("ce_exchange", "nasdaq")))
             merged[sym] = s
-            order.append(sym)
     for s in new_stocks:
         sym = s["symbol"]
         merged[sym] = s
-        if sym in order:
-            order.remove(sym)
-        order.insert(0, sym)
-    return [merged[sym] for sym in order]
+
+    all_list = list(merged.values())
+    all_list.sort(key=compute_quality_score, reverse=True)
+    return all_list[:max_display]
 
 
 def update_history(history, new_stocks, today_str):
@@ -810,225 +900,4 @@ def update_history(history, new_stocks, today_str):
                 if is_momentum and is_past_day:
                     if h.get("status") != "حقق الهدف":
                         h["status"] = "فشل (انتهى اليوم)"
-                    h["closed"] = True
-                continue
-
-            base = h["signal_price"] if h["signal_price"] > 0 else 1
-
-            if is_momentum and is_past_day:
-                df_day = df[df.index.strftime("%Y-%m-%d") == sig_date]
-                if not df_day.empty:
-                    curr = round(float(df_day["Close"].squeeze().iloc[-1]), 3)
-                    high_day = round(float(df_day["High"].squeeze().max()), 3)
-                    h["current_price"] = curr
-                    h["change_pct"] = round(((curr - base) / base) * 100, 1)
-                    h["max_pct"] = round(((high_day - base) / base) * 100, 1)
-                    if high_day >= h["target20"] or h["change_pct"] >= 20:
-                        h["status"] = "حقق الهدف"
-                    elif curr <= h["stop"] or h["change_pct"] <= -8:
-                        h["status"] = "ضرب الوقف"
-                    else:
-                        h["status"] = "فشل (انتهى اليوم)"
-                else:
-                    if h.get("status") != "حقق الهدف":
-                        h["status"] = "فشل (انتهى اليوم)"
-                h["closed"] = True
-            else:
-                curr = round(float(df["Close"].squeeze().iloc[-1]), 3)
-                h["current_price"] = curr
-                h["change_pct"] = round(((curr - base) / base) * 100, 1)
-                df_since = df[df.index.strftime("%Y-%m-%d") >= sig_date]
-                high_since = round(float(df_since["High"].squeeze().max()), 3) if not df_since.empty else curr
-                h["max_pct"] = round(((high_since - base) / base) * 100, 1)
-
-                if high_since >= h["target20"] or h["change_pct"] >= 20:
-                    h["status"] = "حقق الهدف"
-                    if is_momentum:
-                        h["closed"] = True
-                elif curr <= h["stop"] or h["change_pct"] <= -8:
-                    h["status"] = "ضرب الوقف"
-                    if is_momentum:
-                        h["closed"] = True
-                else:
-                    h["status"] = "نشط"
-        except Exception:
-            continue
-    return history
-
-
-def fetch_candidates():
-    res = get_fmp_list()
-    if not res:
-        print("[SCANNER] No candidate items returned!")
-        return []
-
-    valid_items = {}
-    for item in res:
-        if not isinstance(item, dict):
-            continue
-        desc = f"{item.get('sector','')} {item.get('industry','')} {item.get('companyName','')}".lower()
-        if any(k in desc for k in EXCLUDED_KEYWORDS):
-            continue
-        sym = item.get("symbol")
-        if sym:
-            valid_items[sym] = item
-
-    symbols = list(valid_items.keys())
-    if not symbols:
-        return []
-
-    load_ibkr_short_data()
-
-    batch_df = None
-    single_mode = len(symbols) == 1
-    try:
-        batch_df = yf.download(
-            tickers=symbols if not single_mode else symbols[0],
-            period="6mo",
-            interval="1d",
-            group_by="ticker",
-            prepost=True,
-            threads=True,
-            progress=False
-        )
-    except Exception as e:
-        print(f"[YF] Batch download error: {e}")
-
-    stocks = []
-    scan_time = now_ksa().strftime("%I:%M %p")
-
-    for sym, item in valid_items.items():
-        try:
-            df = extract_symbol_df(batch_df, sym, single_mode=single_mode)
-            if df is None or df.empty or len(df) < 15:
-                continue
-
-            close = df["Close"].dropna()
-            low_s = df["Low"].dropna()
-            vol_s = df["Volume"].dropna()
-
-            # دمج السعر اللحظي من NASDAQ API مع بيانات الشموع التاريخية
-            hist_last = float(close.iloc[-1])
-            prev_close = float(close.iloc[-2]) if len(close) >= 2 else hist_last
-            live_prc = item.get("live_price")
-            price = round(float(live_prc if live_prc else hist_last), 3)
-
-            if price <= 0.05 or price > MAX_STOCK_PRICE:
-                continue
-
-            live_pct = item.get("live_pct")
-            if live_pct is not None and live_pct != 0:
-                day_change_pct = float(live_pct)
-            else:
-                day_change_pct = ((price - prev_close) / prev_close * 100) if prev_close > 0 else 0.0
-
-            live_vol = item.get("live_vol")
-            hist_vol = float(vol_s.iloc[-1]) if not vol_s.empty else 0.0
-            curr_vol = float(live_vol if (live_vol and live_vol > hist_vol) else hist_vol)
-            avg_vol10 = float(vol_s.tail(10).mean()) if len(vol_s) >= 10 else curr_vol
-            rvol = (curr_vol / avg_vol10) if avg_vol10 > 0 else 1.0
-
-            # تحديث سلسلة الإغلاق بالسعر اللحظي لحساب RSI دقيق
-            close_live = close.copy()
-            close_live.iloc[-1] = price
-            rsi = calc_rsi(close_live)
-            if rsi is None:
-                continue
-            ma20 = round(float(close_live.rolling(20).mean().iloc[-1]), 3) if len(close_live) >= 20 else price
-            vwap = calc_vwap(df)
-            has_candle_confirm, candle_signals = analyze_candle_behavior(df)
-
-            track, status = None, ""
-
-            # 1. مسار الزخم المرن: يصيد الانفجارات (+8% فأكثر) أو الزخم المستمر (RSI >= 45)
-            if day_change_pct >= 8.0 and curr_vol >= 20_000:
-                track = "momentum"
-                status = f"انفجار زخم (+{day_change_pct:.0f}%)"
-            elif rsi >= 45 and price >= (ma20 * 0.98) and (rvol >= 1.1 or day_change_pct >= 3.0):
-                track = "momentum"
-                status = "زخم نشط"
-
-            # 2. مسار الارتكاز المرن (نطاق RSI 12 - 44)
-            if track is None and price <= (ma20 * 1.05):
-                if 12 <= rsi < 23:
-                    track = "pivot"
-                    tag = f" ({' + '.join(candle_signals)})" if candle_signals else ""
-                    status = f"تطرف بيعي حاد{tag}"
-                elif 23 <= rsi <= 32:
-                    track = "pivot"
-                    tag = f" ({' + '.join(candle_signals)})" if candle_signals else ""
-                    status = f"ارتكاز كلاسيكي{tag}"
-                elif 32 < rsi <= 44 and (has_candle_confirm or day_change_pct > 0):
-                    track = "pivot"
-                    tag = f" ({' + '.join(candle_signals)})" if candle_signals else ""
-                    status = f"إعادة اختبار دعم{tag}"
-
-            if track is None:
-                continue
-
-            float_num = get_float_num(sym, item.get("marketCap"), price)
-            if not is_float_allowed(track, float_num):
-                continue
-
-            float_rotation = round(curr_vol / float_num, 2) if (float_num and float_num > 0) else 0.0
-            r1, breakdown_head = find_resistances_and_breakdown(df, price)
-            is_runner, best_spike = check_former_runner(df)
-
-            float_str = format_shares(float_num)
-            vol_str = format_shares(curr_vol)
-            recent_low = float(low_s.tail(2).min())
-            entry = round(max(recent_low * 0.995, price * 0.96), 3) if track == "pivot" else round(price * 0.98, 3)
-            stop = round(entry * 0.92, 3)
-            t20 = round(entry * 1.20, 3)
-            t30 = round(entry * 1.30, 3)
-            exchange = str(item.get("exchangeShortName") or "nasdaq").lower()
-            ce_exch = "nyseamerican" if ("amex" in exchange or "ase" in exchange) else "nasdaq"
-            short_info = get_short_info(sym, ce_exch)
-
-            stock_obj = {
-                "symbol": sym, "name": item.get("companyName", ""), "price": price,
-                "track": track, "status": status, "rsi": rsi, "ma20": ma20, "vwap": vwap,
-                "float": float_str, "volume": vol_str, "float_rotation": float_rotation,
-                "r1": r1, "breakdown_head": breakdown_head,
-                "former_runner": is_runner, "max_spike": best_spike,
-                "ce_exchange": ce_exch,
-                "entry": entry, "stop": stop, "target20": t20, "target30": t30,
-                "sector": item.get("industry", "غير محدد"), "scanned_at": scan_time,
-                "news": fetch_stock_news(sym),
-                "_sort_score": abs(day_change_pct) + (15 if is_runner else 0) + (rvol * 2)
-            }
-            stock_obj.update(short_info)
-            stocks.append(stock_obj)
-        except Exception:
-            continue
-
-    print(f"[SCANNER] Passed technical & float filters: {len(stocks)} stocks -> {[s['symbol'] for s in stocks[:15]]}")
-    stocks.sort(key=lambda x: x.pop("_sort_score", 0), reverse=True)
-    return stocks[:40]
-
-
-if __name__ == "__main__":
-    t_ksa = now_ksa()
-    today_str = t_ksa.strftime("%Y-%m-%d")
-    updated_str = t_ksa.strftime("%Y-%m-%d | %I:%M %p بتوقيت السعودية")
-
-    old_data = load_existing_data()
-    new_stocks = fetch_candidates()
-
-    if old_data.get("date") == today_str:
-        stocks = merge_daily_stocks(old_data.get("stocks", []), new_stocks)
-    else:
-        stocks = new_stocks
-
-    news = fetch_market_news()
-    history = update_history(old_data.get("history", []), new_stocks, today_str)
-    ipos = fetch_nasdaq_ipos()
-    earnings = fetch_earnings_calendar()
-
-    output = {
-        "date": today_str, "updated_at": updated_str, "stocks": stocks,
-        "news": news, "history": history, "ipos": ipos, "earnings": earnings
-    }
-    with open("data.json", "w", encoding="utf-8") as f:
-        json.dump(output, f, ensure_ascii=False, indent=2)
-    print(f"Saved ({today_str}): {len(stocks)} stocks, {len(news)} market news, {len(history)} history, {len(ipos)} IPOs, {len(earnings)} earnings.")
+                    h["closed"] =
