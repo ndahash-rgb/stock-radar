@@ -18,7 +18,7 @@ FLOAT_CACHE = {}
 IBKR_SHORT_MAP = {}
 IBKR_LOADED = False
 
-MAX_FLOAT_PIVOT = 35_000_000
+MAX_FLOAT_PIVOT = 45_000_000
 MAX_FLOAT_MOMENTUM = 25_000_000
 MAX_STOCK_PRICE = 10.0
 
@@ -51,7 +51,7 @@ def now_ksa():
 
 
 def get_market_session():
-    """تحديد جلسة السوق الأمريكي بدقة وضبط شروط الفلترة بناءً عليها"""
+    """تحديد جلسة السوق الأمريكي وضبط شروط الفلترة وحصص الزخم والارتكاز"""
     ny_now = datetime.now(NY_TZ)
     mins = ny_now.hour * 60 + ny_now.minute
     is_weekend = ny_now.weekday() >= 5
@@ -68,7 +68,8 @@ def get_market_session():
             "min_spike_vol": 25_000,
             "min_reg_vol": 35_000,
             "min_rvol": 1.1,
-            "max_display": 15
+            "max_momentum": 9,
+            "max_pivot": 7
         }
     elif not is_weekend and 570 <= mins < 960:
         return {
@@ -78,7 +79,8 @@ def get_market_session():
             "min_spike_vol": 150_000,
             "min_reg_vol": 180_000,
             "min_rvol": 1.5,
-            "max_display": 18
+            "max_momentum": 10,
+            "max_pivot": 8
         }
     elif not is_weekend and 960 <= mins < 1200:
         return {
@@ -88,7 +90,8 @@ def get_market_session():
             "min_spike_vol": 20_000,
             "min_reg_vol": 30_000,
             "min_rvol": 1.1,
-            "max_display": 12
+            "max_momentum": 7,
+            "max_pivot": 6
         }
     else:
         return {
@@ -98,7 +101,8 @@ def get_market_session():
             "min_spike_vol": 100_000,
             "min_reg_vol": 120_000,
             "min_rvol": 1.3,
-            "max_display": 15
+            "max_momentum": 8,
+            "max_pivot": 8
         }
 
 
@@ -401,8 +405,8 @@ def analyze_candle_behavior(df):
         body = abs(c - o)
         lower_wick = min(o, c) - l
 
-        is_doji = (body / rng) <= 0.23
-        is_hammer = (lower_wick / rng) >= 0.42 and (body / rng) <= 0.40
+        is_doji = (body / rng) <= 0.25
+        is_hammer = (lower_wick / rng) >= 0.40 and (body / rng) <= 0.42
         is_green_bounce = c > o and c >= prev_c
         is_vol_dryup = avg_vol10 > 0 and curr_vol <= (avg_vol10 * 0.90)
 
@@ -516,7 +520,6 @@ def fetch_fmp_endpoints(urls):
 
 
 def fetch_extended_hours_snapshot(symbols, session_code):
-    """سحب السعر والفوليوم اللحظي الخاص بجلسة البري-ماركت أو الأفتر-آورز"""
     if session_code not in ("pre", "after") or not symbols:
         return {}
     snap = {}
@@ -548,14 +551,16 @@ def fetch_extended_hours_snapshot(symbols, session_code):
 
 
 def fetch_nasdaq_screener_candidates(session):
+    """سحب مجموعتين منفصلتين: (1) مرشحي الزخم و (2) مرشحي الارتكاز والقيعان لضمان ظهور المسارين دائماً"""
     headers = {
         "User-Agent": BROWSER_HEADERS["User-Agent"],
         "Accept": "application/json, text/plain, */*",
         "Origin": "https://www.nasdaq.com",
         "Referer": "https://www.nasdaq.com/"
     }
-    candidates = {}
-    min_vol_discovery = 20_000 if session["code"] in ("pre", "after") else 200_000
+    momentum_pool = {}
+    pivot_pool = {}
+    min_vol_mom = 20_000 if session["code"] in ("pre", "after") else 150_000
 
     for exch in ("NASDAQ", "AMEX", "NYSE"):
         try:
@@ -571,27 +576,46 @@ def fetch_nasdaq_screener_candidates(session):
                 vol = parse_num(row.get("volume")) or 0.0
                 mcap = parse_num(row.get("marketCap"))
 
-                if prc is None or prc <= 0.08 or prc > MAX_STOCK_PRICE:
+                if prc is None or prc <= 0.10 or prc > MAX_STOCK_PRICE:
                     continue
                 if mcap is not None and mcap > 450_000_000:
                     continue
-                if pct >= 5.0 or vol >= min_vol_discovery:
-                    candidates[sym] = {
-                        "symbol": sym,
-                        "companyName": row.get("name") or sym,
-                        "marketCap": mcap,
-                        "exchangeShortName": exch,
-                        "industry": row.get("industry") or row.get("sector") or "غير محدد",
-                        "live_price": prc,
-                        "live_pct": pct,
-                        "live_vol": vol,
-                        "_rank": (abs(pct) * 3) + (vol / 200_000)
-                    }
+
+                base_obj = {
+                    "symbol": sym,
+                    "companyName": row.get("name") or sym,
+                    "marketCap": mcap,
+                    "exchangeShortName": exch,
+                    "industry": row.get("industry") or row.get("sector") or "غير محدد",
+                    "live_price": prc,
+                    "live_pct": pct,
+                    "live_vol": vol
+                }
+
+                # 1. حوض مرشحي الزخم (أسهم صاعدة بقوة أو بسيولة عالية)
+                if pct >= 6.0 or vol >= min_vol_mom:
+                    obj_m = dict(base_obj)
+                    obj_m["_rank"] = (max(pct, 0) * 3.5) + (vol / 250_000)
+                    momentum_pool[sym] = obj_m
+
+                # 2. حوض مرشحي الارتكاز (أسهم نازفة أو مستقرة في قيعان بفوليوم معقول / جفاف سيولة)
+                if -20.0 <= pct <= 3.0 and vol >= 15_000 and prc <= 6.0:
+                    obj_p = dict(base_obj)
+                    # نعطي أولوية للأسهم التي عليها هبوط أو تداول متوسط (مرشحة للـ RSI المنخفض)
+                    obj_p["_rank"] = abs(min(pct, 0)) * 2.0 + min(vol / 100_000, 10.0)
+                    pivot_pool[sym] = obj_p
         except Exception as e:
             print(f"[NASDAQ API] Error for {exch}: {e}")
 
-    sorted_list = sorted(candidates.values(), key=lambda x: x.get("_rank", 0), reverse=True)
-    return sorted_list[:150]
+    top_mom = sorted(momentum_pool.values(), key=lambda x: x.get("_rank", 0), reverse=True)[:100]
+    top_piv = sorted(pivot_pool.values(), key=lambda x: x.get("_rank", 0), reverse=True)[:110]
+
+    combined = {}
+    for item in top_mom + top_piv:
+        combined[item["symbol"]] = item
+
+    print(f"[DISCOVERY] Momentum pool: {len(top_mom)} | Pivot pool: {len(top_piv)} | Unique total: {len(combined)}")
+    return list(combined.values())
 
 
 def get_fmp_list(session):
@@ -611,7 +635,7 @@ def get_fmp_list(session):
             sym = str(item.get("symbol") or "").strip().upper()
             prc = parse_num(item.get("price"))
             pct = parse_num(item.get("changesPercentage")) or 0.0
-            if sym and "." not in sym and len(sym) <= 5 and prc and 0.08 < prc <= MAX_STOCK_PRICE:
+            if sym and "." not in sym and len(sym) <= 5 and prc and 0.10 < prc <= MAX_STOCK_PRICE:
                 if sym not in combined:
                     combined[sym] = {
                         "symbol": sym,
@@ -624,7 +648,7 @@ def get_fmp_list(session):
                         "live_vol": parse_num(item.get("volume")) or 0.0
                     }
 
-    return list(combined.values())[:180]
+    return list(combined.values())[:220]
 
 
 def fetch_nasdaq_ipos():
@@ -819,30 +843,90 @@ def is_float_allowed(track, float_num):
 
 
 def compute_quality_score(s):
+    """نظام تقييم عادل من 100 نقطة يضع أقوى الفرص (زخم وارتكاز) في أعلى الصفحة"""
     score = 0.0
+    track = s.get("track", "")
+    status = str(s.get("status", ""))
+    price = s.get("price") or 0
+    vwap = s.get("vwap") or 0
+    rsi = s.get("rsi") or 50
+
+    # عوامل مشتركة (الفلوت، السوابق، ضغط الشورت، الـ VWAP)
     if s.get("former_runner"):
-        score += 25.0
+        score += 18.0
+
     f_num = parse_shares_str(s.get("float"))
     if f_num:
         if f_num <= 5_000_000:
             score += 20.0
         elif f_num <= 15_000_000:
-            score += 12.0
+            score += 13.0
+        elif f_num <= 25_000_000:
+            score += 6.0
+
     fee = s.get("borrow_fee_num")
-    if fee and fee >= 25.0:
+    short_avail = s.get("short_avail_num")
+    if fee and fee >= 50.0:
         score += 15.0
-    vol_num = parse_shares_str(s.get("volume")) or 0
-    if vol_num >= 1_000_000:
-        score += 15.0
-    elif vol_num >= 300_000:
+    elif fee and fee >= 20.0:
+        score += 10.0
+    if short_avail is not None and short_avail <= 50_000:
+        score += 7.0
+
+    if vwap > 0 and price >= vwap:
         score += 8.0
-    m = re.search(r"\+(\d+)%", str(s.get("status", "")))
-    if m:
-        score += min(float(m.group(1)), 60.0)
-    return score
+
+    # عوامل خاصة بمسار الارتكاز (Pivot)
+    if track == "pivot":
+        if 14 <= rsi < 23:
+            score += 24.0
+        elif 23 <= rsi <= 30:
+            score += 18.0
+        elif 30 < rsi <= 38:
+            score += 11.0
+
+        if "شمعة دوجي" in status or "ذيل سفلي" in status:
+            score += 12.0
+        elif "ارتداد أخضر" in status:
+            score += 10.0
+        if "جفاف سيولة" in status:
+            score += 8.0
+
+    # عوامل خاصة بمسار الزخم (Momentum)
+    else:
+        m = re.search(r"\+(\d+)%", status)
+        if m:
+            spike = float(m.group(1))
+            score += min(spike * 0.8, 28.0)
+        vol_num = parse_shares_str(s.get("volume")) or 0
+        if vol_num >= 2_000_000:
+            score += 14.0
+        elif vol_num >= 500_000:
+            score += 9.0
+        if (s.get("float_rotation") or 0) >= 0.5:
+            score += 8.0
+
+    return round(min(score, 100.0), 1)
 
 
-def merge_daily_stocks(old_stocks, new_stocks, max_display):
+def select_and_rank_stocks(stock_list, session):
+    """ضمان حصة عادلة لكل من الزخم والارتكاز وترتيب القائمة النهائية بحيث يظهر الأفضل في الأعلى"""
+    for s in stock_list:
+        s["score"] = compute_quality_score(s)
+
+    mom_list = [s for s in stock_list if s.get("track") == "momentum"]
+    piv_list = [s for s in stock_list if s.get("track") == "pivot"]
+
+    mom_list.sort(key=lambda x: x["score"], reverse=True)
+    piv_list.sort(key=lambda x: x["score"], reverse=True)
+
+    selected = mom_list[:session["max_momentum"]] + piv_list[:session["max_pivot"]]
+    # الترتيب النهائي للصفحة بالكامل من الأعلى تقييماً إلى الأقل
+    selected.sort(key=lambda x: x["score"], reverse=True)
+    return selected
+
+
+def merge_daily_stocks(old_stocks, new_stocks, session):
     merged = {}
     for s in old_stocks:
         sym = s["symbol"]
@@ -859,9 +943,7 @@ def merge_daily_stocks(old_stocks, new_stocks, max_display):
         sym = s["symbol"]
         merged[sym] = s
 
-    all_list = list(merged.values())
-    all_list.sort(key=compute_quality_score, reverse=True)
-    return all_list[:max_display]
+    return select_and_rank_stocks(list(merged.values()), session)
 
 
 def update_history(history, new_stocks, today_str):
@@ -1016,7 +1098,7 @@ def fetch_candidates(session):
                 hist_vol = float(vol_s.iloc[-1]) if not vol_s.empty else 0.0
                 curr_vol = float(live_vol if (live_vol and live_vol > hist_vol) else hist_vol)
 
-            if price <= 0.08 or price > MAX_STOCK_PRICE:
+            if price <= 0.10 or price > MAX_STOCK_PRICE:
                 continue
 
             avg_vol10 = float(vol_s.tail(10).mean()) if len(vol_s) >= 10 else curr_vol
@@ -1041,7 +1123,7 @@ def fetch_candidates(session):
                 track = "momentum"
                 status = "زخم نشط"
 
-            # 2. مسار الارتكاز المضبوط (قاع حقيقي RSI 14-36)
+            # 2. مسار الارتكاز (قاع حقيقي RSI 14-38 تحت MA20)
             if track is None and price < ma20:
                 if 14 <= rsi < 23:
                     track = "pivot"
@@ -1051,7 +1133,7 @@ def fetch_candidates(session):
                     track = "pivot"
                     tag = f" ({' + '.join(candle_signals)})" if candle_signals else ""
                     status = f"ارتكاز كلاسيكي{tag}"
-                elif 30 < rsi <= 36 and has_candle_confirm:
+                elif 30 < rsi <= 38 and has_candle_confirm:
                     track = "pivot"
                     tag = f" ({' + '.join(candle_signals)})" if candle_signals else ""
                     status = f"إعادة اختبار دعم{tag}"
@@ -1095,8 +1177,11 @@ def fetch_candidates(session):
         except Exception:
             continue
 
-    stocks.sort(key=compute_quality_score, reverse=True)
-    return stocks[:session["max_display"]]
+    selected = select_and_rank_stocks(stocks, session)
+    mom_c = sum(1 for s in selected if s["track"] == "momentum")
+    piv_c = sum(1 for s in selected if s["track"] == "pivot")
+    print(f"[SCANNER] Selected {len(selected)} top stocks (Momentum: {mom_c}, Pivot: {piv_c})")
+    return selected
 
 
 if __name__ == "__main__":
@@ -1109,7 +1194,7 @@ if __name__ == "__main__":
     new_stocks = fetch_candidates(session)
 
     if old_data.get("date") == today_str:
-        stocks = merge_daily_stocks(old_data.get("stocks", []), new_stocks, session["max_display"])
+        stocks = merge_daily_stocks(old_data.get("stocks", []), new_stocks, session)
     else:
         stocks = new_stocks
 
