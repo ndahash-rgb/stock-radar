@@ -1,6 +1,6 @@
 {
   "date": "2026-12-14",
-  "updated_at": "2026-12-14 | 05:56 AM بتوقيت السعودية",
+  "updated_at": "2026-12-14 | 06:18 AM بتوقيت السعودية",
   "stocks": [
     {
       "symbol": "OMSE",
@@ -11,12 +11,14 @@
       "rsi": 82.5,
       "ma20": 4.207,
       "float": "15.30M",
+      "former_runner": false,
+      "max_spike": 17.0,
       "entry": 4.557,
       "stop": 4.192,
       "target20": 5.468,
       "target30": 5.924,
       "sector": "Oil & Gas Equipment & Services",
-      "scanned_at": "05:56 AM"
+      "scanned_at": "06:18 AM"
     },
     {
       "symbol": "CNCK",
@@ -27,12 +29,14 @@
       "rsi": 67.4,
       "ma20": 0.937,
       "float": "15.97M",
+      "former_runner": true,
+      "max_spike": 62.0,
       "entry": 1.117,
       "stop": 1.028,
       "target20": 1.34,
       "target30": 1.452,
       "sector": "Financial - Capital Markets",
-      "scanned_at": "05:56 AM"
+      "scanned_at": "06:18 AM"
     },
     {
       "symbol": "CSIQ",
@@ -43,12 +47,14 @@
       "rsi": 28.8,
       "ma20": 5.627,
       "float": "47.58M",
+      "former_runner": false,
+      "max_spike": 20.0,
       "entry": 3.552,
       "stop": 3.268,
       "target20": 4.262,
       "target30": 4.618,
       "sector": "Solar",
-      "scanned_at": "05:56 AM"
+      "scanned_at": "06:18 AM"
     },
     {
       "symbol": "VRXA",
@@ -59,12 +65,14 @@
       "rsi": 80.5,
       "ma20": 1.567,
       "float": "12.61M",
+      "former_runner": true,
+      "max_spike": 60.0,
       "entry": 1.926,
       "stop": 1.772,
       "target20": 2.311,
       "target30": 2.504,
       "sector": "Biotechnology",
-      "scanned_at": "05:56 AM"
+      "scanned_at": "06:18 AM"
     }
   ],
   "news": [
