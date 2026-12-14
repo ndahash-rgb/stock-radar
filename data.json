@@ -1,12 +1,12 @@
 {
   "date": "2026-12-15",
-  "updated_at": "2026-12-15 | 12:49 AM بتوقيت السعودية (أفتر-آورز (After-Hours))",
+  "updated_at": "2026-12-15 | 01:16 AM بتوقيت السعودية (أفتر-آورز (After-Hours))",
   "session": "أفتر-آورز (After-Hours)",
   "stocks": [
     {
       "symbol": "XTLB",
       "name": "XTL Biopharmaceuticals Ltd. American Depositary Shares",
-      "price": 1.82,
+      "price": 1.829,
       "track": "momentum",
       "status": "انفجار زخم (+54%) ⚠️ ممتد - انتظر تراجع",
       "session": "after",
@@ -51,7 +51,7 @@
     {
       "symbol": "WHLR",
       "name": "Wheeler Real Estate Investment Trust Inc. Common Stock",
-      "price": 0.313,
+      "price": 0.314,
       "track": "pivot",
       "status": "تطرف بيعي حاد (شمعة دوجي + جفاف سيولة + تباطؤ MACD)",
       "session": "after",
@@ -68,12 +68,12 @@
       "former_runner": true,
       "max_spike": 366.0,
       "ce_exchange": "nasdaq",
-      "entry": 0.3,
-      "stop": 0.276,
-      "target20": 0.36,
-      "target30": 0.39,
+      "entry": 0.301,
+      "stop": 0.277,
+      "target20": 0.361,
+      "target30": 0.391,
       "sector": "Real Estate Investment Trusts",
-      "scanned_at": "12:50 AM",
+      "scanned_at": "01:17 AM",
       "news": [
         {
           "title": "أعلى الخاسرين في منتصف النهار",
@@ -107,17 +107,17 @@
       "score": 100.0,
       "confidence_pct": 88,
       "confidence_grade": "A+ (ارتكاز مكتمل)",
-      "forecast": "توقع ارتداد فني نحو $0.36 (+20%) ومقاومة $0.34، بشرط تماسك السعر في منطقة الطلب ($0.3) وعدم كسر وقف $0.276. (⚠️ سيولة جافة جداً - استخدم أمر محدد Limit وتجنب الشراء بأمر سوق)"
+      "forecast": "توقع ارتداد فني نحو $0.361 (+20%) ومقاومة $0.34، بشرط تماسك السعر في منطقة الطلب ($0.301) وعدم كسر وقف $0.277. (⚠️ سيولة جافة جداً - استخدم أمر محدد Limit وتجنب الشراء بأمر سوق)"
     },
     {
       "symbol": "IMCC",
       "name": "IM Cannabis Corp. Common Shares",
-      "price": 0.372,
+      "price": 0.365,
       "track": "pivot",
       "status": "تطرف بيعي حاد (ذيل سفلي / مطرقة + جفاف سيولة + تباطؤ MACD)",
       "session": "after",
-      "rsi": 22.7,
-      "ma20": 0.991,
+      "rsi": 22.6,
+      "ma20": 0.99,
       "vwap": 0.374,
       "macd_bullish": true,
       "red_flag": false,
@@ -129,12 +129,12 @@
       "former_runner": true,
       "max_spike": 397.0,
       "ce_exchange": "nasdaq",
-      "entry": 0.357,
-      "stop": 0.328,
-      "target20": 0.428,
-      "target30": 0.464,
+      "entry": 0.35,
+      "stop": 0.322,
+      "target20": 0.42,
+      "target30": 0.455,
       "sector": " Medicinal Chemicals and Botanical Products ",
-      "scanned_at": "12:50 AM",
+      "scanned_at": "01:17 AM",
       "news": [
         {
           "title": "BC-الأسهم الأكثر نشاطًا",
@@ -168,7 +168,7 @@
       "score": 100.0,
       "confidence_pct": 88,
       "confidence_grade": "A+ (ارتكاز مكتمل)",
-      "forecast": "توقع ارتداد فني نحو $0.428 (+20%) ومقاومة $0.398، بشرط تماسك السعر في منطقة الطلب ($0.357) وعدم كسر وقف $0.328. (⚠️ سيولة جافة جداً - استخدم أمر محدد Limit وتجنب الشراء بأمر سوق)"
+      "forecast": "توقع ارتداد فني نحو $0.42 (+20%) ومقاومة $0.398، بشرط تماسك السعر في منطقة الطلب ($0.35) وعدم كسر وقف $0.322. (⚠️ سيولة جافة جداً - استخدم أمر محدد Limit وتجنب الشراء بأمر سوق)"
     },
     {
       "symbol": "GP",
@@ -195,7 +195,7 @@
       "target20": 1.082,
       "target30": 1.173,
       "sector": "Construction/Ag Equipment/Trucks",
-      "scanned_at": "12:50 AM",
+      "scanned_at": "01:17 AM",
       "news": [
         {
           "title": "BC-الأسهم الأكثر نشاطًا",
@@ -234,29 +234,29 @@
     {
       "symbol": "RZAI",
       "name": "Roze AI Inc. Common Shares",
-      "price": 0.796,
+      "price": 0.824,
       "track": "pivot",
       "status": "تطرف بيعي حاد (شمعة دوجي + جفاف سيولة + تباطؤ MACD)",
       "session": "after",
-      "rsi": 14.3,
-      "ma20": 1.248,
+      "rsi": 14.6,
+      "ma20": 1.249,
       "vwap": 0.803,
       "macd_bullish": true,
       "red_flag": false,
       "float": "13.88M",
       "volume": "0",
       "float_rotation": 0.0,
-      "r1": 0.85,
+      "r1": 0.92,
       "breakdown_head": 0.92,
       "former_runner": true,
       "max_spike": 62.0,
       "ce_exchange": "nasdaq",
-      "entry": 0.764,
-      "stop": 0.703,
-      "target20": 0.917,
-      "target30": 0.993,
+      "entry": 0.791,
+      "stop": 0.728,
+      "target20": 0.949,
+      "target30": 1.028,
       "sector": "EDP Services",
-      "scanned_at": "12:50 AM",
+      "scanned_at": "01:17 AM",
       "news": [],
       "short_avail": "15K",
       "short_avail_num": 15000,
@@ -265,12 +265,12 @@
       "score": 100.0,
       "confidence_pct": 88,
       "confidence_grade": "A+ (ارتكاز مكتمل)",
-      "forecast": "توقع ارتداد فني نحو $0.917 (+20%) ومقاومة $0.85، بشرط تماسك السعر في منطقة الطلب ($0.764) وعدم كسر وقف $0.703. (⚠️ سيولة جافة جداً - استخدم أمر محدد Limit وتجنب الشراء بأمر سوق)"
+      "forecast": "توقع ارتداد فني نحو $0.949 (+20%) ومقاومة $0.92، بشرط تماسك السعر في منطقة الطلب ($0.791) وعدم كسر وقف $0.728. (⚠️ سيولة جافة جداً - استخدم أمر محدد Limit وتجنب الشراء بأمر سوق)"
     },
     {
       "symbol": "DAIC",
       "name": "CID HoldCo Inc. Common Stock",
-      "price": 0.443,
+      "price": 0.451,
       "track": "pivot",
       "status": "ارتكاز كلاسيكي (ارتداد أخضر + جفاف سيولة + تباطؤ MACD)",
       "session": "after",
@@ -331,12 +331,12 @@
     {
       "symbol": "CODX",
       "name": "Co-Diagnostics Inc. Common Stock",
-      "price": 0.842,
+      "price": 0.85,
       "track": "pivot",
       "status": "تطرف بيعي حاد (ارتداد أخضر + جفاف سيولة + تباطؤ MACD)",
       "session": "after",
-      "rsi": 15.3,
-      "ma20": 2.512,
+      "rsi": 15.4,
+      "ma20": 2.513,
       "vwap": 0.851,
       "macd_bullish": true,
       "red_flag": false,
@@ -348,12 +348,12 @@
       "former_runner": true,
       "max_spike": 149.0,
       "ce_exchange": "nasdaq",
-      "entry": 0.808,
-      "stop": 0.743,
-      "target20": 0.97,
-      "target30": 1.05,
+      "entry": 0.816,
+      "stop": 0.751,
+      "target20": 0.979,
+      "target30": 1.061,
       "sector": "Medical/Dental Instruments",
-      "scanned_at": "12:50 AM",
+      "scanned_at": "01:17 AM",
       "news": [
         {
           "title": "حصل اختبار السل الذي أجرته شركة Co-Sara Diagnostics على الموافقة في الهند",
@@ -380,14 +380,14 @@
           "link": "https://finance.yahoo.com/markets/stocks/articles/bc-most-active-stocks-153314832.html"
         }
       ],
-      "short_avail": "90K",
-      "short_avail_num": 90000,
+      "short_avail": "100K",
+      "short_avail_num": 100000,
       "borrow_fee": "441.1%",
       "borrow_fee_num": 441.1,
       "score": 100.0,
       "confidence_pct": 88,
       "confidence_grade": "A+ (ارتكاز مكتمل)",
-      "forecast": "توقع ارتداد فني نحو $0.97 (+20%) ومقاومة $0.9، بشرط تماسك السعر في منطقة الطلب ($0.808) وعدم كسر وقف $0.743. (⚠️ سيولة جافة جداً - استخدم أمر محدد Limit وتجنب الشراء بأمر سوق)"
+      "forecast": "توقع ارتداد فني نحو $0.979 (+20%) ومقاومة $0.9، بشرط تماسك السعر في منطقة الطلب ($0.816) وعدم كسر وقف $0.751. (⚠️ سيولة جافة جداً - استخدم أمر محدد Limit وتجنب الشراء بأمر سوق)"
     },
     {
       "symbol": "PSIG",
@@ -435,9 +435,45 @@
       "forecast": "توقع استمرار الموجة نحو هدف $0.464 (+20%)، بشرط الثبات أعلى VWAP ($0.416) وعدم كسر وقف $0.356."
     },
     {
+      "symbol": "AIOK",
+      "name": "AI OKTO Corp.",
+      "price": 7.8,
+      "track": "momentum",
+      "status": "انفجار زخم (+38%)",
+      "session": "after",
+      "rsi": 63.9,
+      "ma20": 5.272,
+      "vwap": 7.764,
+      "macd_bullish": true,
+      "red_flag": false,
+      "float": "4.32M",
+      "volume": "927K",
+      "float_rotation": 0.21,
+      "r1": 8.74,
+      "breakdown_head": 11.521,
+      "former_runner": true,
+      "max_spike": 267.0,
+      "ce_exchange": "nasdaq",
+      "entry": 7.497,
+      "stop": 6.897,
+      "target20": 8.996,
+      "target30": 9.746,
+      "sector": "غير محدد",
+      "scanned_at": "12:36 AM",
+      "news": [],
+      "short_avail": "150K",
+      "short_avail_num": 150000,
+      "borrow_fee": "257.7%",
+      "borrow_fee_num": 257.7,
+      "score": 98.0,
+      "confidence_pct": 87,
+      "confidence_grade": "A+ (زخم قيادي)",
+      "forecast": "توقع استمرار الموجة نحو هدف $8.996 (+20%)، بشرط الثبات أعلى VWAP ($7.764) وعدم كسر وقف $6.897."
+    },
+    {
       "symbol": "NXAT",
       "name": "Nexus Advanced Technologies Inc. Ordinary Shares",
-      "price": 0.352,
+      "price": 0.345,
       "track": "momentum",
       "status": "انفجار زخم (+19%)",
       "session": "after",
@@ -469,272 +505,252 @@
       "confidence_pct": 87,
       "confidence_grade": "A+ (زخم قيادي)",
       "forecast": "توقع استمرار الموجة نحو هدف $0.395 (+20%)، بشرط الثبات أعلى VWAP ($0.354) وعدم كسر وقف $0.303."
-    },
-    {
-      "symbol": "AIOK",
-      "name": "AI OKTO Corp.",
-      "price": 7.41,
-      "track": "momentum",
-      "status": "انفجار زخم (+38%)",
-      "session": "after",
-      "rsi": 63.9,
-      "ma20": 5.272,
-      "vwap": 7.764,
-      "macd_bullish": true,
-      "red_flag": false,
-      "float": "4.32M",
-      "volume": "927K",
-      "float_rotation": 0.21,
-      "r1": 8.74,
-      "breakdown_head": 11.521,
-      "former_runner": true,
-      "max_spike": 267.0,
-      "ce_exchange": "nasdaq",
-      "entry": 7.497,
-      "stop": 6.897,
-      "target20": 8.996,
-      "target30": 9.746,
-      "sector": "غير محدد",
-      "scanned_at": "12:36 AM",
-      "news": [],
-      "short_avail": "150K",
-      "short_avail_num": 150000,
-      "borrow_fee": "257.7%",
-      "borrow_fee_num": 257.7,
-      "score": 90.0,
-      "confidence_pct": 84,
-      "confidence_grade": "A+ (زخم قيادي)",
-      "forecast": "توقع استمرار الموجة نحو هدف $8.996 (+20%)، بشرط الثبات أعلى VWAP ($7.764) وعدم كسر وقف $6.897."
     }
   ],
   "news": [
     {
-      "symbol": "ORCL",
-      "title": "تتفوق Oracle على التوقعات ربع السنوية مع ارتفاع إيرادات البنية التحتية السحابية",
-      "title_en": "Oracle beats quarterly forecasts as cloud infrastructure revenue surges",
-      "sentiment": "positive",
-      "publisher": "Proactive Investors",
-      "published_at": "2026-12-14 | 07:43 PM",
-      "link": "https://www.proactiveinvestors.com/companies/news/1103523"
-    },
-    {
-      "symbol": "BOX",
-      "title": "يقوم Jack in the Box بإغلاق المزيد من المتاجر: راجع قائمة المواقع التي خسرت فيها سلسلة الوجبات السريعة أكثر من غيرها",
-      "title_en": "Jack in the Box is closing more stores: See a list of locations where the fast food chain has been losing the most",
-      "sentiment": "neutral",
-      "publisher": "Fast Company",
-      "published_at": "2026-12-14 | 07:42 PM",
-      "link": "https://www.fastcompany.com/91657721/jack-in-the-box-store-closures-list-of-locations-that-lost-the-most"
-    },
-    {
-      "symbol": "BA",
-      "title": "يواجه التحول الذي طرأ على شركة بوينج اضطرابًا حيث يهدد إصلاح المحرك بانحدار التدفق النقدي",
-      "title_en": "Boeing's turnaround hits turbulence as an engine fix threatens cash-flow ramp",
-      "sentiment": "neutral",
-      "publisher": "Market Watch",
-      "published_at": "2026-12-14 | 07:39 PM",
-      "link": "https://www.marketwatch.com/story/boeings-turnaround-hits-turbulence-as-an-engine-fix-threatens-cash-flow-ramp-30984bb0"
-    },
-    {
-      "symbol": "AZTA",
-      "title": "شركة Rosen للمحاماة تشجع مستثمري شركة Azenta, Inc. على الاستفسار عن التحقيق في الدعاوى الجماعية للأوراق المالية - AZTA",
-      "title_en": "Rosen Law Firm Encourages Azenta, Inc. Investors to Inquire About Securities Class Action Investigation - AZTA",
+      "symbol": "DKNG",
+      "title": "تشجع شركة Rosen للمحاماة مستثمري شركة DraftKings Inc. على الاستفسار عن التحقيق في الدعاوى الجماعية للأوراق المالية - DKNG",
+      "title_en": "Rosen Law Firm Encourages DraftKings Inc. Investors to Inquire About Securities Class Action Investigation - DKNG",
       "sentiment": "negative",
       "publisher": "PRNewsWire",
-      "published_at": "2026-12-14 | 07:38 PM",
-      "link": "https://www.prnewswire.com/news-releases/rosen-law-firm-encourages-azenta-inc-investors-to-inquire-about-securities-class-action-investigation---azta-302966908.html"
+      "published_at": "2026-12-14 | 08:08 PM",
+      "link": "https://www.prnewswire.com/news-releases/rosen-law-firm-encourages-draftkings-inc-investors-to-inquire-about-securities-class-action-investigation--dkng-302966943.html"
     },
     {
-      "symbol": "ORCL",
-      "title": "سوق الأسهم اليوم، 14 ديسمبر: ارتفاع إيرادات الذكاء الاصطناعي لشركة Oracle بنسبة 146%، لكن الإنفاق الضخم يثير تساؤلات",
-      "title_en": "Stock Market Today, Dec. 14: Oracle's AI Revenue Surges 146%, but Massive Spending Raises Questions",
+      "symbol": "UNTC",
+      "title": "تقدم شركة Beyond Oil تحديثًا بشأن الاكتتاب الخاص بدون وسيط",
+      "title_en": "Beyond Oil Provides Update on Non-Brokered Private Placement",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-14 | 08:05 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/14/3421221/0/en/beyond-oil-provides-update-on-non-brokered-private-placement.html"
+    },
+    {
+      "symbol": "SVM",
+      "title": "تقدم شركة Silvercorp تحديثًا بشأن خطة البناء والجدول الزمني لتطوير مشروع Chaarat ZAAV",
+      "title_en": "Silvercorp Provides an Update on the Construction Plan and Schedule for the Development of the Chaarat ZAAV Project",
+      "sentiment": "neutral",
+      "publisher": "PRNewsWire",
+      "published_at": "2026-12-14 | 08:05 PM",
+      "link": "https://www.prnewswire.com/news-releases/silvercorp-provides-an-update-on-the-construction-plan-and-schedule-for-the-development-of-the-chaarat-zaav-project-302967032.html"
+    },
+    {
+      "symbol": "GIGA",
+      "title": "تحدد Giga Metals أهداف حفر متعددة في منطقة العلية في مشروع Turnagain وتخطط للاستكشاف في عام 2027",
+      "title_en": "Giga Metals Identifies Multiple Drill Targets in Attic Zone at Turnagain Project and Plans to Explore in 2027",
       "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-14 | 07:37 PM",
-      "link": "https://www.fool.com/coverage/stock-market-today/2026/12/14/stock-market-today-dec-14-oracle-s-ai-revenue-surges-146-but-massive-spending-raises-questions/"
+      "publisher": "Newsfile Corp",
+      "published_at": "2026-12-14 | 08:05 PM",
+      "link": "https://www.newsfilecorp.com/release/328594/Giga-Metals-Identifies-Multiple-Drill-Targets-in-Attic-Zone-at-Turnagain-Project-and-Plans-to-Explore-in-2027"
     },
     {
-      "symbol": "NVEC",
-      "title": "تشجع شركة Rosen Law Firm مستثمري شركة NVE على الاستفسار عن التحقيق في الدعاوى الجماعية للأوراق المالية - NVEC",
-      "title_en": "Rosen Law Firm Encourages NVE Corporation Investors to Inquire About Securities Class Action Investigation - NVEC",
+      "symbol": "UUUU",
+      "title": "التحقيق في الاحتيال في الأوراق المالية لشركة Energy Fuels Inc. - تقوم Robbins LLP بالتحقيق في خسائر المستثمرين في UUUU بسبب الانتهاكات المحتملة للاحتيال في الأوراق المالية",
+      "title_en": "Energy Fuels Inc. Securities Fraud Investigation - Robbins LLP is Investigating Investor Losses in UUUU Due to Possible Violations of Securities Fraud",
+      "sentiment": "negative",
+      "publisher": "Business Wire",
+      "published_at": "2026-12-14 | 08:05 PM",
+      "link": "https://www.businesswire.com/news/home/20261214543541/en/Energy-Fuels-Inc.-Securities-Fraud-Investigation---Robbins-LLP-is-Investigating-Investor-Losses-in-UUUU-Due-to-Possible-Violations-of-Securities-Fraud/"
+    },
+    {
+      "symbol": "GIL",
+      "title": "الموعد النهائي لـ Gildan Activewear: لدى مستثمري GIL فرصة لقيادة دعوى الاحتيال في الأوراق المالية لشركة Gildan Activewear Inc. المرفوعة من قبل شركة Rosen Law Firm",
+      "title_en": "Gildan Activewear Deadline: GIL Investors Have Opportunity to Lead Gildan Activewear Inc. Securities Fraud Lawsuit Filed by The Rosen Law Firm",
       "sentiment": "negative",
       "publisher": "PRNewsWire",
-      "published_at": "2026-12-14 | 07:36 PM",
-      "link": "https://www.prnewswire.com/news-releases/rosen-law-firm-encourages-nve-corporation-investors-to-inquire-about-securities-class-action-investigation---nvec-302966901.html"
+      "published_at": "2026-12-14 | 08:03 PM",
+      "link": "https://www.prnewswire.com/news-releases/gildan-activewear-deadline-gil-investors-have-opportunity-to-lead-gildan-activewear-inc-securities-fraud-lawsuit-filed-by-the-rosen-law-firm-302966923.html"
     },
     {
-      "symbol": "CMG",
-      "title": "تتخلص شركة Chipotle من أسطح الشوايات غير اللاصقة بعد ردود الفعل العنيفة عبر الإنترنت، على الرغم من أنها تقول إنها آمنة",
-      "title_en": "Chipotle is ditching its nonstick grill surfaces after online backlash, even though it says they're safe",
-      "sentiment": "neutral",
-      "publisher": "Business Insider",
-      "published_at": "2026-12-14 | 07:35 PM",
-      "link": "https://www.businessinsider.com/chipotle-drops-nonstick-grills-online-backlash-teflon-safe-2026-12"
-    },
-    {
-      "symbol": "السوق العام",
-      "title": "تطلق GoSun المصفوفة: محطة طاقة شمسية محمولة بقدرة 1100 واط وشاحن EV يمكن الذهاب إلى أي مكان",
-      "title_en": "GoSun Launches the Array: A 1,100-Watt Portable Solar Power Plant and EV Charger That Goes Anywhere",
-      "sentiment": "positive",
-      "publisher": "Newsfile Corp",
-      "published_at": "2026-12-14 | 07:34 PM",
-      "link": "https://www.newsfilecorp.com/release/328279/GoSun-Launches-the-Array-A-1100Watt-Portable-Solar-Power-Plant-and-EV-Charger-That-Goes-Anywhere"
-    },
-    {
-      "symbol": "FRVO",
-      "title": "تشجع شركة ROSEN، وهي شركة طويلة الأمد، مستثمري شركة Fervo Energy على الحصول على المشورة قبل الموعد النهائي المهم في الدعوى الجماعية للأوراق المالية - FRVO",
-      "title_en": "ROSEN, A LONGSTANDING FIRM, Encourages Fervo Energy Company Investors to Secure Counsel Before Important Deadline in Securities Class Action - FRVO",
+      "symbol": "LAW",
+      "title": "روزن، شركة محاماة ماهرة ورائدة، تشجع شركة Build-A-Bear Workshop, Inc. المستثمرين على الحصول على المشورة قبل الموعد النهائي المهم في الدعوى الجماعية للأوراق المالية التي رفعتها الشركة لأول مرة - BBW",
+      "title_en": "ROSEN, A SKILLED AND LEADING LAW FIRM, Encourages Build-A-Bear Workshop, Inc. Investors to Secure Counsel Before Important Deadline in Securities Class Action First Filed by the Firm - BBW",
       "sentiment": "neutral",
       "publisher": "Newsfile Corp",
-      "published_at": "2026-12-14 | 07:33 PM",
-      "link": "https://www.newsfilecorp.com/release/328658/ROSEN-A-LONGSTANDING-FIRM-Encourages-Fervo-Energy-Company-Investors-to-Secure-Counsel-Before-Important-Deadline-in-Securities-Class-Action-FRVO"
+      "published_at": "2026-12-14 | 08:02 PM",
+      "link": "https://www.newsfilecorp.com/release/328644/ROSEN-A-SKILLED-AND-LEADING-LAW-FIRM-Encourages-BuildABear-Workshop-Inc.-Investors-to-Secure-Counsel-Before-Important-Deadline-in-Securities-Class-Action-First-Filed-by-the-Firm-BBW"
     },
     {
-      "symbol": "CMG",
-      "title": "يتعهد Chipotle بأنه \"سينتقل إلى إجراء طهي جديد\" حيث أن طرح الشواية يثير رد فعل عنيف من العملاء",
-      "title_en": "Chipotle vows it will ‘transition to a new cooking procedure' as grill rollout provokes a customer backlash",
-      "sentiment": "neutral",
-      "publisher": "Fast Company",
-      "published_at": "2026-12-14 | 07:32 PM",
-      "link": "https://www.fastcompany.com/91657949/chipotle-vows-it-will-transition-to-a-new-cooking-procedure-as-customers-express-safety-concerns-over-grills"
-    },
-    {
-      "symbol": "WAVE",
-      "title": "الموعد النهائي لـ D-WAVE QUANTUM غدًا: ROSEN، مستشار المستثمرين المهرة، يشجع مستثمري D-Wave Quantum Inc. على الحصول على المشورة قبل الموعد النهائي المهم في 15 ديسمبر في دعوى فئة الأوراق المالية - QBTS",
-      "title_en": "D-WAVE QUANTUM DEADLINE TOMORROW: ROSEN, SKILLED INVESTOR COUNSEL, Encourages D-Wave Quantum Inc. Investors to Secure Counsel Before Important December 15 Deadline in Securities Class Action – QBTS",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-14 | 07:32 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/14/3421205/673/en/d-wave-quantum-deadline-tomorrow-rosen-skilled-investor-counsel-encourages-d-wave-quantum-inc-investors-to-secure-counsel-before-important-december-15-deadline-in-securities-class-.html"
-    },
-    {
-      "symbol": "JOF",
-      "title": "تعلن شركة Japan Smaller Capitalization, Inc. عن توزيع أرباح رأسمالية قصيرة الأجل بقيمة 0.03251 دولارًا أمريكيًا وتوزيع أرباح رأسمالية طويلة الأجل بقيمة 0.83239 دولارًا أمريكيًا",
-      "title_en": "Japan Smaller Capitalization Fund, Inc. Announces $0.03251 Short-Term Capital Gains Distribution and $0.83239 Long-Term Capital Gains Distribution",
-      "sentiment": "positive",
-      "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-14 | 07:30 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/14/3421203/0/en/japan-smaller-capitalization-fund-inc-announces-0-03251-short-term-capital-gains-distribution-and-0-83239-long-term-capital-gains-distribution.html"
-    },
-    {
-      "symbol": "ESOA",
-      "title": "خدمات الطاقة الأمريكية تعلن عن نتائج الربع الرابع والعام المالي 2026 بأكمله",
-      "title_en": "Energy Services of America Reports Fourth Quarter and Full Year Fiscal 2026 Results",
-      "sentiment": "neutral",
-      "publisher": "PRNewsWire",
-      "published_at": "2026-12-14 | 07:30 PM",
-      "link": "https://www.prnewswire.com/news-releases/energy-services-of-america-reports-fourth-quarter-and-full-year-fiscal-2026-results-302966859.html"
-    },
-    {
-      "symbol": "ORCL",
-      "title": "أسهم Oracle تقفز بعد تفوق الأرباح والصفقات السحابية الجديدة",
-      "title_en": "Oracle's shares jump after earnings beat and new cloud deals",
-      "sentiment": "positive",
-      "publisher": "Market Watch",
-      "published_at": "2026-12-14 | 07:30 PM",
-      "link": "https://www.marketwatch.com/story/oracles-shares-jump-after-earnings-beat-and-new-cloud-deals-4f4eb981"
-    },
-    {
-      "symbol": "T",
-      "title": "تعلن AT&T عن توزيع الأرباح على الأسهم العادية والمفضلة",
-      "title_en": "AT&T Declares Dividends on Common and Preferred Shares",
-      "sentiment": "positive",
-      "publisher": "PRNewsWire",
-      "published_at": "2026-12-14 | 07:30 PM",
-      "link": "https://www.prnewswire.com/news-releases/att-declares-dividends-on-common-and-preferred-shares-302966829.html"
-    },
-    {
-      "symbol": "MTD",
-      "title": "تعلن شركة Mettler-Toledo International Inc. عن انتقال الرئيس التنفيذي",
-      "title_en": "Mettler-Toledo International Inc. Announces CEO Transition",
+      "symbol": "EAF",
+      "title": "إشعار لمستثمري EAF: تذكر Robbins LLP مساهمي شركة GrafTech International Ltd بأنها تحقق مع EAF لتحديد ما إذا كانت قد انتهكت قوانين الأوراق المالية",
+      "title_en": "EAF INVESTOR NOTICE: Robbins LLP Reminds GrafTech International Ltd. Shareholders that It is Investigating EAF to Determine if It Violated Securities Laws",
       "sentiment": "neutral",
       "publisher": "Business Wire",
-      "published_at": "2026-12-14 | 07:30 PM",
-      "link": "https://www.businesswire.com/news/home/20261214154881/en/Mettler-Toledo-International-Inc.-Announces-CEO-Transition/"
+      "published_at": "2026-12-14 | 08:02 PM",
+      "link": "https://www.businesswire.com/news/home/20261214773435/en/EAF-INVESTOR-NOTICE-Robbins-LLP-Reminds-GrafTech-International-Ltd.-Shareholders-that-It-is-Investigating-EAF-to-Determine-if-It-Violated-Securities-Laws/"
     },
     {
-      "symbol": "WHY.V",
-      "title": "تعلن شركة West High Yield (W.H.Y.) Resources Ltd. عن الإغلاق النهائي للاكتتاب الخاص",
-      "title_en": "West High Yield (W.H.Y.) Resources Ltd. Announces Final Closing of Private Placement",
+      "symbol": "SHCAY",
+      "title": "تعلن شركة Sharp Therapeutics عن استقالة أعضاء مجلس الإدارة",
+      "title_en": "Sharp Therapeutics Announces Resignation of Board Members",
       "sentiment": "neutral",
       "publisher": "Newsfile Corp",
-      "published_at": "2026-12-14 | 07:30 PM",
-      "link": "https://www.newsfilecorp.com/release/328631/West-High-Yield-W.H.Y.-Resources-Ltd.-Announces-Final-Closing-of-Private-Placement"
+      "published_at": "2026-12-14 | 08:01 PM",
+      "link": "https://www.newsfilecorp.com/release/328626/Sharp-Therapeutics-Announces-Resignation-of-Board-Members"
     },
     {
-      "symbol": "السوق العام",
-      "title": "تُكمل Mineral Road الشريحة الثانية من الاكتتاب الخاص بدون وسيط",
-      "title_en": "Mineral Road Completes Second Tranche of Its Non-Brokered Private Placement",
-      "sentiment": "positive",
+      "symbol": "HIMS",
+      "title": "Hims & Hers: كتاب عام 1958 ينذر بوحش 2027",
+      "title_en": "Hims & Hers: A 1958 Book Foreshadows A Monster 2027",
+      "sentiment": "neutral",
+      "publisher": "Seeking Alpha",
+      "published_at": "2026-12-14 | 08:00 PM",
+      "link": "https://seekingalpha.com/article/4977752-hims-and-hers-1958-book-foreshadows-monster-2027"
+    },
+    {
+      "symbol": "JD",
+      "title": "يثير تحذير جي دي فانس للشركات الأمريكية ردود فعل متباينة",
+      "title_en": "JD Vance's warning to US corporations draws mixed reactions",
+      "sentiment": "negative",
+      "publisher": "Fox Business",
+      "published_at": "2026-12-14 | 08:00 PM",
+      "link": "https://www.youtube.com/watch?v=5ud2qzvFatU"
+    },
+    {
+      "symbol": "UNTC",
+      "title": "وزارة الطاقة توافق على بقاء الوحدة المركزية 2 متاحة للتشغيل لمدة 90 يومًا إضافية",
+      "title_en": "Department of Energy Mandates Centralia Unit 2 Remain Available for Operation for Additional 90 Days",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-14 | 08:00 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/14/3421219/0/en/department-of-energy-mandates-centralia-unit-2-remain-available-for-operation-for-additional-90-days.html"
+    },
+    {
+      "symbol": "RVLGF",
+      "title": "تعلن شركة Revival Gold عن منحة الخيار السنوي واتفاقية التسويق",
+      "title_en": "Revival Gold Announces Annual Option Grant and Marketing Agreement",
+      "sentiment": "neutral",
       "publisher": "Newsfile Corp",
-      "published_at": "2026-12-14 | 07:30 PM",
-      "link": "https://www.newsfilecorp.com/release/328692/Mineral-Road-Completes-Second-Tranche-of-Its-NonBrokered-Private-Placement"
+      "published_at": "2026-12-14 | 08:00 PM",
+      "link": "https://www.newsfilecorp.com/release/328682/Revival-Gold-Announces-Annual-Option-Grant-and-Marketing-Agreement"
     },
     {
-      "symbol": "YTRA",
-      "title": "Yatra تبيع حصتها المسيطرة إلى ixigo",
-      "title_en": "Yatra to Sell Controlling Stake to ixigo",
+      "symbol": "GTLL",
+      "title": "تعلن شركة Century Aluminium عن تعيين ليفي شافين في منصب نائب الرئيس التنفيذي للعمليات العالمية",
+      "title_en": "Century Aluminum Announces Appointment of Levi Chaffin as Executive Vice President, Global Operations",
+      "sentiment": "negative",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-14 | 08:00 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/14/3421214/0/en/century-aluminum-announces-appointment-of-levi-chaffin-as-executive-vice-president-global-operations.html"
+    },
+    {
+      "symbol": "VMET",
+      "title": "تعمل حقوق ملكية شركة Versamet على زيادة التسهيلات الائتمانية المتجددة وإلغاء القرض لأجل",
+      "title_en": "Versamet Royalties Increases Revolving Credit Facility and Retires Term Loan",
+      "sentiment": "neutral",
+      "publisher": "Newsfile Corp",
+      "published_at": "2026-12-14 | 08:00 PM",
+      "link": "https://www.newsfilecorp.com/release/328700/Versamet-Royalties-Increases-Revolving-Credit-Facility-and-Retires-Term-Loan"
+    },
+    {
+      "symbol": "MTX",
+      "title": "تعلن شركة Critical Minerals الكندية عن إغلاق إضافي للتمويل المتدفق",
+      "title_en": "Canadian Critical Minerals Announces Additional Closing of Flow-Through Financing",
+      "sentiment": "neutral",
+      "publisher": "Newsfile Corp",
+      "published_at": "2026-12-14 | 08:00 PM",
+      "link": "https://www.newsfilecorp.com/release/328694/Canadian-Critical-Minerals-Announces-Additional-Closing-of-FlowThrough-Financing"
+    },
+    {
+      "symbol": "TTEC",
+      "title": "حصلت TTEC Digital على لقب الشريك النجم الصاعد للقطاع العام في AWS لعام 2026",
+      "title_en": "TTEC Digital named 2026 AWS Public Sector Rising Star Partner of the Year",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-14 | 08:00 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/14/3421218/0/en/ttec-digital-named-2026-aws-public-sector-rising-star-partner-of-the-year.html"
+    },
+    {
+      "symbol": "GTLL",
+      "title": "تعلن شركة سونوكو عن تعيين غابي هايدي في منصب نائب الرئيس لعلاقات المستثمرين والتسويق العالمي والاتصالات",
+      "title_en": "Sonoco Announces Appointment of Gabe Hajde as Vice President, Investor Relations and Global Marketing and Communications",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-14 | 08:00 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/14/3421215/26553/en/sonoco-announces-appointment-of-gabe-hajde-as-vice-president-investor-relations-and-global-marketing-and-communications.html"
+    },
+    {
+      "symbol": "HIHO",
+      "title": "تطلق Kodiak AI خدمة الطرق السريعة التجارية اليومية بدون سائق",
+      "title_en": "Kodiak AI Launches Daily Commercial, Driverless Highway Service",
+      "sentiment": "positive",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-14 | 08:00 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/14/3421216/0/en/kodiak-ai-launches-daily-commercial-driverless-highway-service.html"
+    },
+    {
+      "symbol": "TRCTF",
+      "title": "تعلن شركة Traction Uranium عن إغلاق الاكتتاب الخاص للأسهم المتدفقة دون وسيط",
+      "title_en": "Traction Uranium Announces Closing of Non-Brokered Private Placement of Flow-Through Shares",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-14 | 08:00 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/14/3421217/0/en/traction-uranium-announces-closing-of-non-brokered-private-placement-of-flow-through-shares.html"
+    },
+    {
+      "symbol": "DOX",
+      "title": "تشجع شركة Rosen للمحاماة مستثمري شركة Amdocs المحدودة على الاستفسار عن التحقيق في الدعاوى الجماعية للأوراق المالية - DOX",
+      "title_en": "Rosen Law Firm Encourages Amdocs Limited Investors to Inquire About Securities Class Action Investigation - DOX",
       "sentiment": "negative",
       "publisher": "PRNewsWire",
-      "published_at": "2026-12-14 | 07:29 PM",
-      "link": "https://www.prnewswire.com/news-releases/yatra-to-sell-controlling-stake-to-ixigo-302967010.html"
+      "published_at": "2026-12-14 | 07:58 PM",
+      "link": "https://www.prnewswire.com/news-releases/rosen-law-firm-encourages-amdocs-limited-investors-to-inquire-about-securities-class-action-investigation--dox-302966934.html"
+    },
+    {
+      "symbol": "DASH",
+      "title": "DoorDash مقابل Uber Technologies: قد يكون لسهم واحد مساحة أكبر للتشغيل",
+      "title_en": "DoorDash vs. Uber Technologies: One Stock Could Have More Room to Run",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-14 | 07:56 PM",
+      "link": "https://www.fool.com/coverage/better-buy/2026/12/14/doordash-vs-uber-technologies-one-stock-could-have-more-room-to-run/"
+    },
+    {
+      "symbol": "GOOG",
+      "title": "أعلنت مؤسسة المليارديرات لورا وجون أرنولد عن محفظة 13F بقيمة 345 مليون دولار، بزيادة 4.5%، مع 5 مراكز فقط والأبجدية كأكبر أسهمها",
+      "title_en": "Billionaires Laura and John Arnold's Foundation Reported a $345 Million 13F Portfolio, Up 4.5%, With Just 5 Positions and Alphabet as Its Biggest Stock",
+      "sentiment": "neutral",
+      "publisher": "24/7 Wall Street",
+      "published_at": "2026-12-14 | 07:56 PM",
+      "link": "https://247wallst.com/investing/2026/12/14/billionaires-laura-and-john-arnolds-foundation-reported-a-345-million-13f-portfolio-up-4-5-with-just-5-positions-and-alphabet-as-its-biggest-stock/"
+    },
+    {
+      "symbol": "DXJ",
+      "title": "قائمة مراقبة الأسواق العالمية: 14 ديسمبر 2026",
+      "title_en": "World Markets Watchlist: December 14, 2026",
+      "sentiment": "neutral",
+      "publisher": "ETF Trends",
+      "published_at": "2026-12-14 | 07:56 PM",
+      "link": "https://www.etftrends.com/china-insights-content-hub/world-markets-watchlist-december-14-2026/"
     },
     {
       "symbol": "DAVE",
-      "title": "سهم Dave & Buster يقفز بعد أن تجاوزت إيرادات الربع الثالث التقديرات",
-      "title_en": "Dave & Buster's Stock Jumps After Q3 Revenue Tops Estimates",
-      "sentiment": "positive",
-      "publisher": "Benzinga",
-      "published_at": "2026-12-14 | 07:27 PM",
-      "link": "https://www.benzinga.com/markets/earnings/26/12/64145661/dave-and-busters-q3-fy26"
-    },
-    {
-      "symbol": "EWA",
-      "title": "EWA: من الأفضل التركيز على الأسهم الأسترالية الأرخص والمقاومة للركود",
-      "title_en": "EWA: Better To Focus On Cheaper And Recession Resistant Select Australian Equities",
-      "sentiment": "neutral",
-      "publisher": "Seeking Alpha",
-      "published_at": "2026-12-14 | 07:26 PM",
-      "link": "https://seekingalpha.com/article/4977744-ewa-better-to-focus-on-cheaper-and-recession-resistant-select-australian-equities"
-    },
-    {
-      "symbol": "TENX",
-      "title": "الموعد النهائي لـ TENX: تحث شركة Rosen Law Firm المساهمين في Tenax Therapeutics, Inc. (NASDAQ: TENX) على الاتصال بالشركة للحصول على معلومات حول حقوقهم",
-      "title_en": "TENX Deadline: Rosen Law Firm Urges Tenax Therapeutics, Inc. (NASDAQ: TENX) Stockholders to Contact the Firm for Information About Their Rights",
-      "sentiment": "neutral",
-      "publisher": "Business Wire",
-      "published_at": "2026-12-14 | 07:26 PM",
-      "link": "https://www.businesswire.com/news/home/20261214165767/en/TENX-Deadline-Rosen-Law-Firm-Urges-Tenax-Therapeutics-Inc.-NASDAQ-TENX-Stockholders-to-Contact-the-Firm-for-Information-About-Their-Rights/"
-    },
-    {
-      "symbol": "MU",
-      "title": "ميكرون: شراء قوي يتجاوز دورة تسعير الذاكرة الفائقة",
-      "title_en": "Micron: Strong Buy Beyond The Memory Pricing Supercycle",
-      "sentiment": "positive",
-      "publisher": "Seeking Alpha",
-      "published_at": "2026-12-14 | 07:24 PM",
-      "link": "https://seekingalpha.com/article/4977742-micron-strong-buy-beyond-the-memory-pricing-supercycle"
-    },
-    {
-      "symbol": "MBX",
-      "title": "تعلن شركة MBX Biosciences عن إغلاق الطرح العام للأسهم العادية بما في ذلك الممارسة الكاملة لخيار الضامنين في شراء أسهم إضافية",
-      "title_en": "MBX Biosciences Announces Closing of Public Offering of Common Stock Including Full Exercise of Underwriters' Option to Purchase Additional Shares",
+      "title": "ديف آند باستر يعلن عن خسارة أوسع في الربع الثالث وانخفاض مبيعات المتجر نفسه",
+      "title_en": "Dave & Buster's Posts Wider Third-Quarter Loss, Lower Same-Store Sales",
       "sentiment": "negative",
-      "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-14 | 07:24 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/14/3421201/0/en/mbx-biosciences-announces-closing-of-public-offering-of-common-stock-including-full-exercise-of-underwriters-option-to-purchase-additional-shares.html"
-    },
-    {
-      "symbol": "ORCL",
-      "title": "أوراكل تعلن عن ارتفاع نمو السحابة، وتكمل مركز بيانات تكساس",
-      "title_en": "Oracle Reports Surging Cloud Growth, Completes Texas Data Center",
-      "sentiment": "positive",
       "publisher": "WSJ",
-      "published_at": "2026-12-14 | 07:20 PM",
-      "link": "https://www.wsj.com/business/earnings/oracle-reports-surging-cloud-growth-completes-texas-data-center-87684998"
+      "published_at": "2026-12-14 | 07:56 PM",
+      "link": "https://www.wsj.com/business/earnings/dave-busters-posts-wider-third-quarter-loss-lower-same-store-sales-79cb55de"
     }
   ],
   "history": [
+    {
+      "symbol": "EVRL",
+      "track": "pivot",
+      "date": "2026-12-15",
+      "scanned_at": "01:17 AM",
+      "signal_price": 0.421,
+      "entry": 0.404,
+      "stop": 0.372,
+      "target20": 0.485,
+      "target30": 0.525,
+      "current_price": 0.376,
+      "change_pct": -10.7,
+      "max_pct": 0.0,
+      "status": "ضرب الوقف",
+      "closed": true
+    },
     {
       "symbol": "CODX",
       "track": "pivot",
