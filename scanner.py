@@ -520,7 +520,6 @@ def fetch_extended_hours_snapshot(symbols, session_code):
     if session_code not in ("pre", "after") or not symbols:
         return {}
     snap = {}
-    # تقسيم الرموز إلى دفعات من 50
     for i in range(0, len(symbols), 50):
         chunk = ",".join(symbols[i:i + 50])
         try:
@@ -900,4 +899,229 @@ def update_history(history, new_stocks, today_str):
                 if is_momentum and is_past_day:
                     if h.get("status") != "حقق الهدف":
                         h["status"] = "فشل (انتهى اليوم)"
-                    h["closed"] =
+                    h["closed"] = True
+                continue
+
+            base = h["signal_price"] if h["signal_price"] > 0 else 1
+
+            if is_momentum and is_past_day:
+                df_day = df[df.index.strftime("%Y-%m-%d") == sig_date]
+                if not df_day.empty:
+                    curr = round(float(df_day["Close"].squeeze().iloc[-1]), 3)
+                    high_day = round(float(df_day["High"].squeeze().max()), 3)
+                    h["current_price"] = curr
+                    h["change_pct"] = round(((curr - base) / base) * 100, 1)
+                    h["max_pct"] = round(((high_day - base) / base) * 100, 1)
+                    if high_day >= h["target20"] or h["change_pct"] >= 20:
+                        h["status"] = "حقق الهدف"
+                    elif curr <= h["stop"] or h["change_pct"] <= -8:
+                        h["status"] = "ضرب الوقف"
+                    else:
+                        h["status"] = "فشل (انتهى اليوم)"
+                else:
+                    if h.get("status") != "حقق الهدف":
+                        h["status"] = "فشل (انتهى اليوم)"
+                h["closed"] = True
+            else:
+                curr = round(float(df["Close"].squeeze().iloc[-1]), 3)
+                h["current_price"] = curr
+                h["change_pct"] = round(((curr - base) / base) * 100, 1)
+                df_since = df[df.index.strftime("%Y-%m-%d") >= sig_date]
+                high_since = round(float(df_since["High"].squeeze().max()), 3) if not df_since.empty else curr
+                h["max_pct"] = round(((high_since - base) / base) * 100, 1)
+
+                if high_since >= h["target20"] or h["change_pct"] >= 20:
+                    h["status"] = "حقق الهدف"
+                    if is_momentum:
+                        h["closed"] = True
+                elif curr <= h["stop"] or h["change_pct"] <= -8:
+                    h["status"] = "ضرب الوقف"
+                    if is_momentum:
+                        h["closed"] = True
+                else:
+                    h["status"] = "نشط"
+        except Exception:
+            continue
+    return history
+
+
+def fetch_candidates(session):
+    print(f"[SESSION] Active market session: {session['label']}")
+    res = get_fmp_list(session)
+    if not res:
+        return []
+
+    valid_items = {}
+    for item in res:
+        if not isinstance(item, dict):
+            continue
+        desc = f"{item.get('sector','')} {item.get('industry','')} {item.get('companyName','')}".lower()
+        if any(k in desc for k in EXCLUDED_KEYWORDS):
+            continue
+        sym = item.get("symbol")
+        if sym:
+            valid_items[sym] = item
+
+    symbols = list(valid_items.keys())
+    if not symbols:
+        return []
+
+    load_ibkr_short_data()
+    ext_snap = fetch_extended_hours_snapshot(symbols, session["code"])
+
+    batch_df = None
+    single_mode = len(symbols) == 1
+    try:
+        batch_df = yf.download(
+            tickers=symbols if not single_mode else symbols[0],
+            period="6mo",
+            interval="1d",
+            group_by="ticker",
+            prepost=True,
+            threads=True,
+            progress=False
+        )
+    except Exception as e:
+        print(f"[YF] Batch download error: {e}")
+
+    stocks = []
+    scan_time = now_ksa().strftime("%I:%M %p")
+
+    for sym, item in valid_items.items():
+        try:
+            df = extract_symbol_df(batch_df, sym, single_mode=single_mode)
+            if df is None or df.empty or len(df) < 15:
+                continue
+
+            close = df["Close"].dropna()
+            low_s = df["Low"].dropna()
+            vol_s = df["Volume"].dropna()
+
+            hist_last = float(close.iloc[-1])
+            prev_close = float(close.iloc[-2]) if len(close) >= 2 else hist_last
+
+            if sym in ext_snap:
+                price = round(ext_snap[sym]["price"], 3)
+                day_change_pct = ext_snap[sym]["pct"]
+                curr_vol = ext_snap[sym]["vol"]
+            else:
+                live_prc = item.get("live_price")
+                price = round(float(live_prc if live_prc else hist_last), 3)
+                live_pct = item.get("live_pct")
+                if live_pct is not None and live_pct != 0:
+                    day_change_pct = float(live_pct)
+                else:
+                    day_change_pct = ((price - prev_close) / prev_close * 100) if prev_close > 0 else 0.0
+                live_vol = item.get("live_vol")
+                hist_vol = float(vol_s.iloc[-1]) if not vol_s.empty else 0.0
+                curr_vol = float(live_vol if (live_vol and live_vol > hist_vol) else hist_vol)
+
+            if price <= 0.08 or price > MAX_STOCK_PRICE:
+                continue
+
+            avg_vol10 = float(vol_s.tail(10).mean()) if len(vol_s) >= 10 else curr_vol
+            rvol = (curr_vol / avg_vol10) if avg_vol10 > 0 else 1.0
+
+            close_live = close.copy()
+            close_live.iloc[-1] = price
+            rsi = calc_rsi(close_live)
+            if rsi is None:
+                continue
+            ma20 = round(float(close_live.rolling(20).mean().iloc[-1]), 3) if len(close_live) >= 20 else price
+            vwap = calc_vwap(df)
+            has_candle_confirm, candle_signals = analyze_candle_behavior(df)
+
+            track, status = None, ""
+
+            # 1. مسار الزخم المضبوط حسب توقيت الجلسة
+            if day_change_pct >= session["min_spike_pct"] and curr_vol >= session["min_spike_vol"]:
+                track = "momentum"
+                status = f"انفجار زخم (+{day_change_pct:.0f}%)"
+            elif rsi >= 52 and price >= ma20 and rvol >= session["min_rvol"] and curr_vol >= session["min_reg_vol"]:
+                track = "momentum"
+                status = "زخم نشط"
+
+            # 2. مسار الارتكاز المضبوط (قاع حقيقي RSI 14-36)
+            if track is None and price < ma20:
+                if 14 <= rsi < 23:
+                    track = "pivot"
+                    tag = f" ({' + '.join(candle_signals)})" if candle_signals else ""
+                    status = f"تطرف بيعي حاد{tag}"
+                elif 23 <= rsi <= 30:
+                    track = "pivot"
+                    tag = f" ({' + '.join(candle_signals)})" if candle_signals else ""
+                    status = f"ارتكاز كلاسيكي{tag}"
+                elif 30 < rsi <= 36 and has_candle_confirm:
+                    track = "pivot"
+                    tag = f" ({' + '.join(candle_signals)})" if candle_signals else ""
+                    status = f"إعادة اختبار دعم{tag}"
+
+            if track is None:
+                continue
+
+            float_num = get_float_num(sym, item.get("marketCap"), price)
+            if not is_float_allowed(track, float_num):
+                continue
+
+            float_rotation = round(curr_vol / float_num, 2) if (float_num and float_num > 0) else 0.0
+            r1, breakdown_head = find_resistances_and_breakdown(df, price)
+            is_runner, best_spike = check_former_runner(df)
+
+            float_str = format_shares(float_num)
+            vol_str = format_shares(curr_vol)
+            recent_low = float(low_s.tail(2).min())
+            entry = round(max(recent_low * 0.995, price * 0.96), 3) if track == "pivot" else round(price * 0.98, 3)
+            stop = round(entry * 0.92, 3)
+            t20 = round(entry * 1.20, 3)
+            t30 = round(entry * 1.30, 3)
+            exchange = str(item.get("exchangeShortName") or "nasdaq").lower()
+            ce_exch = "nyseamerican" if ("amex" in exchange or "ase" in exchange) else "nasdaq"
+            short_info = get_short_info(sym, ce_exch)
+
+            stock_obj = {
+                "symbol": sym, "name": item.get("companyName", ""), "price": price,
+                "track": track, "status": status, "session": session["code"],
+                "rsi": rsi, "ma20": ma20, "vwap": vwap,
+                "float": float_str, "volume": vol_str, "float_rotation": float_rotation,
+                "r1": r1, "breakdown_head": breakdown_head,
+                "former_runner": is_runner, "max_spike": best_spike,
+                "ce_exchange": ce_exch,
+                "entry": entry, "stop": stop, "target20": t20, "target30": t30,
+                "sector": item.get("industry", "غير محدد"), "scanned_at": scan_time,
+                "news": fetch_stock_news(sym)
+            }
+            stock_obj.update(short_info)
+            stocks.append(stock_obj)
+        except Exception:
+            continue
+
+    stocks.sort(key=compute_quality_score, reverse=True)
+    return stocks[:session["max_display"]]
+
+
+if __name__ == "__main__":
+    t_ksa = now_ksa()
+    today_str = t_ksa.strftime("%Y-%m-%d")
+    session = get_market_session()
+    updated_str = f"{t_ksa.strftime('%Y-%m-%d | %I:%M %p')} بتوقيت السعودية ({session['label']})"
+
+    old_data = load_existing_data()
+    new_stocks = fetch_candidates(session)
+
+    if old_data.get("date") == today_str:
+        stocks = merge_daily_stocks(old_data.get("stocks", []), new_stocks, session["max_display"])
+    else:
+        stocks = new_stocks
+
+    news = fetch_market_news()
+    history = update_history(old_data.get("history", []), new_stocks, today_str)
+    ipos = fetch_nasdaq_ipos()
+    earnings = fetch_earnings_calendar()
+
+    output = {
+        "date": today_str, "updated_at": updated_str, "session": session["label"],
+        "stocks": stocks, "news": news, "history": history, "ipos": ipos, "earnings": earnings
+    }
+    with open("data.json", "w", encoding="utf-8") as f:
+        json.dump(output, f, ensure_ascii=False, indent=2)
+    print(f"Saved ({today_str} - {session['label']}): {len(stocks)} stocks, {len(news)} market news.")
