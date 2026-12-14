@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- NEON TERMINAL v2.3 (Direct Standalone Instant Search) -->
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
@@ -282,16 +283,25 @@
       box-shadow: 0 0 12px rgba(199, 125, 255, 0.24);
     }
 
+
+    /* Instant Stock Analyzer Controls */
+    .search-analyzer {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
     .search-input {
       background: rgba(11, 17, 32, 0.9);
-      border: 1px solid rgba(0, 245, 212, 0.25);
+      border: 1px solid rgba(0, 245, 212, 0.28);
       color: var(--text-main);
       font-family: inherit;
       font-size: 0.84rem;
       padding: 7px 14px;
       border-radius: 999px;
       outline: none;
-      width: 220px;
+      width: 235px;
       transition: all 0.2s ease;
     }
 
@@ -299,6 +309,118 @@
       border-color: var(--neon-cyan);
       box-shadow: 0 0 14px rgba(0, 245, 212, 0.28);
     }
+
+    .analyze-btn {
+      background: linear-gradient(135deg, rgba(0, 245, 212, 0.22), rgba(0, 187, 249, 0.22));
+      border: 1px solid var(--neon-cyan);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 7px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 0 14px rgba(0, 245, 212, 0.25);
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .analyze-btn:hover {
+      background: linear-gradient(135deg, rgba(0, 245, 212, 0.36), rgba(0, 187, 249, 0.34));
+      box-shadow: 0 0 20px rgba(0, 245, 212, 0.48);
+      transform: translateY(-1px);
+    }
+
+    .analyze-btn:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    /* Instant Result Wrapper */
+    .instant-wrapper {
+      margin-bottom: 20px;
+      padding: 14px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, rgba(0, 245, 212, 0.06), rgba(199, 125, 255, 0.06));
+      border: 1px solid rgba(0, 245, 212, 0.42);
+      box-shadow: 0 0 28px rgba(0, 245, 212, 0.12);
+      display: none;
+    }
+
+    .instant-wrapper.show {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .instant-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .instant-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--neon-cyan);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .close-instant-btn {
+      background: rgba(255, 42, 109, 0.14);
+      border: 1px solid rgba(255, 42, 109, 0.45);
+      color: #ff6b96;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .close-instant-btn:hover {
+      background: rgba(255, 42, 109, 0.26);
+    }
+
+    .instant-card-slot {
+      max-width: 460px;
+    }
+
+    .stock-card.track-outside {
+      --card-accent: #94a3b8;
+      border-color: rgba(148, 163, 184, 0.34);
+    }
+
+    .reasons-box {
+      background: rgba(255, 159, 28, 0.07);
+      border: 1px dashed rgba(255, 159, 28, 0.42);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .reasons-title {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--neon-orange);
+    }
+
+    .reasons-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 0.74rem;
+      color: #e2eeff;
+    }
+
+
 
     /* Unified Radar-Style Cards Grid */
     .cards-grid {
@@ -894,8 +1016,20 @@
           <button class="filter-pill pivot" data-filter="pivot">🟢 ارتكاز (<span id="fPivot">0</span>)</button>
           <button class="filter-pill momentum" data-filter="momentum">🟠 زخم (<span id="fMom">0</span>)</button>
         </div>
-        <input type="text" id="stockSearch" class="search-input" placeholder="🔍 ابحث برمز السهم..." />
+        <div class="search-analyzer">
+          <input type="text" id="stockSearch" class="search-input" placeholder="🔍 ابحث أو افحص أي سهم (مثل TNMG)..." />
+          <button type="button" id="analyzeBtn" class="analyze-btn" onclick="analyzeAnyStock()">⚡ فحص فوري</button>
+        </div>
       </div>
+
+      <div id="instantWrapper" class="instant-wrapper">
+        <div class="instant-header">
+          <div class="instant-title" id="instantTitle">⚡ نتيجة الفحص الفوري على استراتيجية الرادار</div>
+          <button type="button" class="close-instant-btn" onclick="clearInstantResult()">✕ إغلاق</button>
+        </div>
+        <div id="instantCardSlot" class="instant-card-slot"></div>
+      </div>
+
       <div id="stocksGrid" class="cards-grid">
         <div class="empty-state"><strong>جاري سحب بيانات الرادار...</strong>انتظر لحظة لتحديث الأسهم.</div>
       </div>
@@ -1073,6 +1207,686 @@
       return { pct, grade, forecast };
     }
 
+    /* ==================== REUSABLE NEON STOCK CARD ==================== */
+    function renderStockCardHtml(s, idx, opts = {}) {
+      const isPivot = s.track === 'pivot';
+      const isOutside = s.track === 'outside';
+      const statusStr = String(s.status || '');
+      const hasRedFlag = Boolean(s.red_flag || statusStr.includes('خطر تخفيف'));
+      const isExtended = statusStr.includes('ممتد');
+      const { pct, grade, forecast } = getFallbackForecast(s);
+
+      let cardTrackClass = isPivot ? 'track-pivot' : (isOutside ? 'track-outside' : 'track-momentum');
+      let trackBadgeClass = isPivot ? 'pivot' : (isOutside ? 'neutral' : 'momentum');
+      let trackBadgeLabel = isPivot ? '🟢 ارتكاز' : (isOutside ? '⚪ خارج الشروط' : '🟠 زخم');
+
+      let gradeClass = 'grade-mid';
+      if (hasRedFlag || grade.startsWith('C')) gradeClass = 'grade-danger';
+      else if (isOutside) gradeClass = 'grade-blue';
+      else if (grade.startsWith('A')) gradeClass = 'grade-high';
+
+      const statusClass = hasRedFlag ? 'danger' : (isExtended || isOutside ? 'warn' : '');
+      const rsiClass = (s.rsi <= 30) ? 'good' : (s.rsi >= 75 ? 'alert' : '');
+      const feeNum = Number(s.borrow_fee_num || 0);
+      const feeClass = feeNum >= 50 ? 'alert' : (feeNum >= 20 ? 'hot' : '');
+      const aboveVwap = s.vwap && s.price >= s.vwap;
+      const ceExch = s.ce_exchange || 'nasdaq';
+      const tvUrl = `https://www.tradingview.com/chart/?symbol=${encodeURIComponent(s.symbol)}`;
+      const ceUrl = `https://chartexchange.com/symbol/${encodeURIComponent(ceExch)}-${encodeURIComponent((s.symbol || '').toLowerCase())}/borrow-fee/`;
+      const secUrl = `https://www.sec.gov/edgar/browse/?CIK=${encodeURIComponent(s.symbol)}`;
+
+      const reasonsHtml = (s.reasons && s.reasons.length)
+        ? `<div class="reasons-box">
+            <div class="reasons-title">⚠️ لماذا لم يطابق كامل شروط الرادار؟</div>
+            <ul class="reasons-list">${s.reasons.map(r => `<li>• ${esc(r)}</li>`).join('')}</ul>
+          </div>`
+        : '';
+
+      const newsHtml = (s.news && s.news.length)
+        ? `<div class="card-news">${s.news.slice(0, 2).map(n => `
+            <a class="news-mini" href="${esc(n.link)}" target="_blank" rel="noopener">
+              <span class="sent-dot ${esc(n.sentiment || 'neutral')}"></span>
+              <span>${esc(n.title)} <span style="color:var(--text-muted);font-size:0.7rem;">(${esc(n.published_at || n.publisher || '')})</span></span>
+            </a>
+          `).join('')}</div>`
+        : '';
+
+      const rankBadge = opts.isInstant ? '⚡ حي' : `#${idx + 1}`;
+
+      return `
+        <article class="stock-card ${cardTrackClass} ${hasRedFlag ? 'has-redflag' : ''}">
+          <div class="card-top">
+            <div class="sym-block">
+              <div class="sym-row">
+                <span class="rank-num">${rankBadge}</span>
+                <span class="ticker">${esc(s.symbol)}</span>
+                <span class="track-badge ${trackBadgeClass}">${trackBadgeLabel}</span>
+              </div>
+              <div class="company-name" title="${esc(s.name)}">${esc(s.name || s.sector || '')}</div>
+            </div>
+            <div class="price-block">
+              <div class="live-price">${fmtPrice(s.price)}</div>
+              <div class="scan-time">${esc(s.scanned_at || '—')}</div>
+            </div>
+          </div>
+
+          <div class="status-bar">
+            <span class="status-chip ${statusClass}">${esc(statusStr)}</span>
+            ${s.former_runner ? `<span class="status-chip runner">🔥 Former Runner (+${Math.round(s.max_spike || 0)}%)</span>` : ''}
+          </div>
+
+          ${reasonsHtml}
+
+          <div class="forecast-box ${gradeClass}">
+            <div class="conf-header">
+              <span class="conf-grade">🎯 ${esc(grade)}</span>
+              <span class="conf-pct">${pct}% ثقة السيت-أب</span>
+            </div>
+            <div class="conf-bar-track">
+              <div class="conf-bar-fill" style="width:${Math.min(pct, 100)}%"></div>
+            </div>
+            <div class="forecast-text">${esc(forecast)}</div>
+          </div>
+
+          <div class="levels-grid">
+            <div class="level-box entry">
+              <span class="level-label">الدخول</span>
+              <span class="level-val">${fmtPrice(s.entry)}</span>
+            </div>
+            <div class="level-box stop">
+              <span class="level-label">الوقف</span>
+              <span class="level-val">${fmtPrice(s.stop)}</span>
+            </div>
+            <div class="level-box t20">
+              <span class="level-label">هدف 20%</span>
+              <span class="level-val">${fmtPrice(s.target20)}</span>
+            </div>
+            <div class="level-box t30">
+              <span class="level-label">هدف 30%</span>
+              <span class="level-val">${fmtPrice(s.target30)}</span>
+            </div>
+          </div>
+
+          <div class="metrics-grid">
+            <div class="metric-cell">
+              <span class="m-label">RSI (14)</span>
+              <span class="m-val ${rsiClass}">${s.rsi ?? '—'}</span>
+            </div>
+            <div class="metric-cell">
+              <span class="m-label">VWAP</span>
+              <span class="m-val ${aboveVwap ? 'good' : 'alert'}">${fmtPrice(s.vwap)} ${s.vwap ? (aboveVwap ? '▲' : '▼') : ''}</span>
+            </div>
+            <div class="metric-cell">
+              <span class="m-label">MA 20</span>
+              <span class="m-val">${fmtPrice(s.ma20)}</span>
+            </div>
+            <div class="metric-cell">
+              <span class="m-label">الفلوت (Float)</span>
+              <span class="m-val">${esc(s.float || '—')}</span>
+            </div>
+            <div class="metric-cell">
+              <span class="m-label">الفوليوم / الدوران</span>
+              <span class="m-val">${esc(s.volume || '—')} ${s.float_rotation ? '(' + s.float_rotation + 'x)' : ''}</span>
+            </div>
+            <div class="metric-cell">
+              <span class="m-label">الشورت / الفائدة</span>
+              <span class="m-val ${feeClass}">${esc(s.short_avail || '—')} | ${esc(s.borrow_fee || '—')}</span>
+            </div>
+            <div class="metric-cell">
+              <span class="m-label">مقاومة R1</span>
+              <span class="m-val">${fmtPrice(s.r1)}</span>
+            </div>
+            <div class="metric-cell">
+              <span class="m-label">رأس الكسر</span>
+              <span class="m-val">${fmtPrice(s.breakdown_head)}</span>
+            </div>
+            <div class="metric-cell">
+              <span class="m-label">التقييم</span>
+              <span class="m-val ${isOutside ? 'hot' : 'good'}">${s.score ?? '—'}/100</span>
+            </div>
+          </div>
+
+          <div class="links-row">
+            <a class="ext-link" href="${tvUrl}" target="_blank" rel="noopener">📈 TradingView</a>
+            <a class="ext-link" href="${ceUrl}" target="_blank" rel="noopener">📊 Short / CTB</a>
+            <a class="ext-link" href="${secUrl}" target="_blank" rel="noopener">📑 SEC</a>
+          </div>
+
+          ${newsHtml}
+        </article>
+      `;
+    }
+
+    /* ==================== INSTANT DIRECT SEARCH (NO EXTERNAL ACCOUNT — NO SAVING) ==================== */
+    const DIRECT_MAX_FLOAT_PIVOT = 45_000_000;
+    const DIRECT_MAX_FLOAT_MOMENTUM = 25_000_000;
+    const DIRECT_MAX_PRICE = 10.0;
+    const DIRECT_MIN_PRICE = 0.30;
+
+    const DIRECT_RED_FLAGS = [
+      'chapter 11', 'bankruptcy', 'offering', 'dilution', 'reverse split',
+      'delist', 'delisting', 'public offering', 'registered direct',
+      'private placement', 'atm offering', 's-1', 'warrant', 'insolvency'
+    ];
+
+    const DIRECT_POS_WORDS = [
+      'surge', 'surges', 'soar', 'soars', 'jump', 'jumps', 'rally', 'rallies', 'gain', 'gains',
+      'beat', 'beats', 'tops', 'top', 'upgrade', 'upgrades', 'buy', 'bullish', 'approval', 'approved',
+      'fda', 'contract', 'deal', 'partnership', 'growth', 'record', 'profit', 'profits', 'raises',
+      'higher', 'breakout', 'strong', 'positive', 'wins', 'win', 'awarded', 'launches', 'launch',
+      'expands', 'expand', 'dividend', 'buyback', 'outperform', 'upside', 'boost', 'boosts',
+      'exceeds', 'acquire', 'acquires', 'acquisition', 'completes', 'completed', 'adds', 'added'
+    ];
+
+    const DIRECT_NEG_WORDS = [
+      'drop', 'drops', 'plunge', 'plunges', 'fall', 'falls', 'slump', 'slumps', 'miss', 'misses',
+      'downgrade', 'downgrades', 'sell', 'bearish', 'offering', 'dilution', 'investigation',
+      'lawsuit', 'delisting', 'delist', 'bankruptcy', 'loss', 'losses', 'decline', 'declines',
+      'cut', 'cuts', 'lower', 'weak', 'warns', 'warning', 'delay', 'delays', 'rejected', 'rejects',
+      'halts', 'halt', 'recall', 'resigns', 'layoffs', 'reverse split', 'default', 'sinks', 'tumbles'
+    ];
+
+    function dRound(n, dec = 3) {
+      if (n === null || n === undefined || isNaN(n)) return null;
+      const p = Math.pow(10, dec);
+      return Math.round(n * p) / p;
+    }
+
+    function dFmtShares(num) {
+      if (num === null || num === undefined || isNaN(num) || num < 0) return '—';
+      if (num === 0) return '0';
+      if (num >= 1e9) return (num / 1e9).toFixed(2) + 'B';
+      if (num >= 1e6) return (num / 1e6).toFixed(2) + 'M';
+      if (num >= 1e3) return Math.round(num / 1e3) + 'K';
+      return String(Math.round(num));
+    }
+
+    function dKsaTime(date = new Date()) {
+      try {
+        const parts = new Intl.DateTimeFormat('en-US', {
+          timeZone: 'Asia/Riyadh', hour: '2-digit', minute: '2-digit', hour12: true
+        }).formatToParts(date);
+        const get = t => (parts.find(p => p.type === t) || {}).value || '';
+        return `${get('hour')}:${get('minute')} ${get('dayPeriod')}`;
+      } catch {
+        return 'الآن';
+      }
+    }
+
+    function dFormatDateKsa(tsSec) {
+      if (!tsSec) return '';
+      try {
+        const dt = new Date(tsSec * 1000);
+        if (isNaN(dt.getTime())) return '';
+        const dPart = new Intl.DateTimeFormat('en-CA', {
+          timeZone: 'Asia/Riyadh', year: 'numeric', month: '2-digit', day: '2-digit'
+        }).format(dt);
+        return `${dPart} | ${dKsaTime(dt)}`;
+      } catch {
+        return '';
+      }
+    }
+
+    function dGetMarketSession() {
+      const parts = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'America/New_York', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false
+      }).formatToParts(new Date());
+      const wd = (parts.find(p => p.type === 'weekday') || {}).value || 'Mon';
+      const hr = parseInt((parts.find(p => p.type === 'hour') || {}).value || '12', 10);
+      const mn = parseInt((parts.find(p => p.type === 'minute') || {}).value || '0', 10);
+      const isWeekend = wd === 'Sat' || wd === 'Sun';
+      const mins = (hr % 24) * 60 + mn;
+
+      if (!isWeekend && mins >= 240 && mins < 570) {
+        return { code: 'pre', label: 'بري-ماركت (Pre-Market)', min_spike_pct: 8.0, min_spike_vol: 25_000, min_reg_vol: 35_000, min_rvol: 1.1 };
+      }
+      if (!isWeekend && mins >= 570 && mins < 960) {
+        return { code: 'regular', label: 'السوق الرسمي (Regular)', min_spike_pct: 12.0, min_spike_vol: 150_000, min_reg_vol: 180_000, min_rvol: 1.5 };
+      }
+      if (!isWeekend && mins >= 960 && mins < 1200) {
+        return { code: 'after', label: 'أفتر-آورز (After-Hours)', min_spike_pct: 7.0, min_spike_vol: 20_000, min_reg_vol: 30_000, min_rvol: 1.1 };
+      }
+      return { code: 'closed', label: 'السوق مغلق (تحليل آخر إغلاق)', min_spike_pct: 10.0, min_spike_vol: 100_000, min_reg_vol: 120_000, min_rvol: 1.3 };
+    }
+
+    async function fetchJsonViaCorsFallback(targetUrl, timeoutMs = 8000) {
+      const proxies = [
+        url => `https://corsproxy.io/?url=${encodeURIComponent(url)}`,
+        url => `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`,
+        url => `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(url)}`
+      ];
+
+      for (const buildProxy of proxies) {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+        try {
+          const res = await fetch(buildProxy(targetUrl), { signal: ctrl.signal });
+          clearTimeout(timer);
+          if (!res.ok) continue;
+          const text = await res.text();
+          if (!text || text.trim().startsWith('<')) continue;
+          return JSON.parse(text);
+        } catch {
+          clearTimeout(timer);
+        }
+      }
+      return null;
+    }
+
+    async function dFetchYahooChart(symbol, range, interval) {
+      const target = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?range=${range}&interval=${interval}&includePrePost=true`;
+      const data = await fetchJsonViaCorsFallback(target);
+      const result = data && data.chart && data.chart.result && data.chart.result[0];
+      if (!result) return null;
+
+      const ts = result.timestamp || [];
+      const q = (result.indicators && result.indicators.quote && result.indicators.quote[0]) || {};
+      const candles = [];
+      for (let i = 0; i < ts.length; i++) {
+        const o = q.open && q.open[i];
+        const h = q.high && q.high[i];
+        const l = q.low && q.low[i];
+        const c = q.close && q.close[i];
+        const v = (q.volume && q.volume[i]) || 0;
+        if (c !== null && c !== undefined && !isNaN(c) && h !== null && l !== null) {
+          candles.push({ ts: ts[i], open: Number(o ?? c), high: Number(h), low: Number(l), close: Number(c), volume: Number(v || 0) });
+        }
+      }
+      return { meta: result.meta || {}, candles };
+    }
+
+    async function dFetchYahooNews(symbol) {
+      try {
+        const target = `https://query1.finance.yahoo.com/v1/finance/search?q=${encodeURIComponent(symbol)}&quotesCount=0&newsCount=3`;
+        const data = await fetchJsonViaCorsFallback(target, 6000);
+        if (!data || !Array.isArray(data.news)) return [];
+        return data.news.slice(0, 3).map(n => ({
+          title_en: n.title || '',
+          publisher: n.publisher || 'Yahoo Finance',
+          link: n.link || `https://finance.yahoo.com/quote/${symbol}/news`,
+          pub_ts: n.providerPublishTime ? n.providerPublishTime * 1000 : null,
+          published_at: dFormatDateKsa(n.providerPublishTime)
+        }));
+      } catch {
+        return [];
+      }
+    }
+
+    async function dTranslateAr(text) {
+      if (!text) return '';
+      try {
+        const r = await fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=ar&dt=t&q=${encodeURIComponent(text)}`);
+        if (r.ok) {
+          const data = await r.json();
+          const tr = (data[0] || []).map(p => (p && p[0]) || '').join('');
+          if (tr) return tr;
+        }
+      } catch {}
+      return text;
+    }
+
+    function dCalcRsi(closes, period = 14) {
+      if (!closes || closes.length <= period) return null;
+      const deltas = [];
+      for (let i = 1; i < closes.length; i++) deltas.push(closes[i] - closes[i - 1]);
+      const recent = deltas.slice(-period);
+      let g = 0, l = 0;
+      for (const d of recent) { if (d > 0) g += d; else l += Math.abs(d); }
+      const rs = (g / period) / ((l / period) === 0 ? 1e-9 : (l / period));
+      return dRound(100 - 100 / (1 + rs), 1);
+    }
+
+    function dCalcEma(values, span) {
+      const k = 2 / (span + 1);
+      const out = [values[0]];
+      for (let i = 1; i < values.length; i++) out.push(values[i] * k + out[i - 1] * (1 - k));
+      return out;
+    }
+
+    function dCalcMacdBullish(closes) {
+      if (!closes || closes.length < 28) return false;
+      const ema12 = dCalcEma(closes, 12);
+      const ema26 = dCalcEma(closes, 26);
+      const macd = ema12.map((v, i) => v - ema26[i]);
+      const sig = dCalcEma(macd, 9);
+      const n = macd.length;
+      return (macd[n - 1] - sig[n - 1]) > (macd[n - 2] - sig[n - 2]) || macd[n - 1] > sig[n - 1];
+    }
+
+    function dCalcVwap(candles) {
+      let tpVol = 0, totVol = 0;
+      for (const c of candles) {
+        if (c.high > 0 && c.low > 0 && c.close > 0 && c.volume > 0) {
+          tpVol += ((c.high + c.low + c.close) / 3) * c.volume;
+          totVol += c.volume;
+        }
+      }
+      return totVol > 0 ? dRound(tpVol / totVol, 3) : null;
+    }
+
+    function dFindResAndBreak(candles, price) {
+      const sub = candles.slice(-30);
+      if (sub.length < 5) return { r1: null, breakdown_head: null };
+      const highs = sub.map(c => c.high).filter(h => h >= price * 1.05 && h <= price * 1.50);
+      const r1 = highs.length ? dRound(Math.min(...highs), 3) : dRound(price * 1.15, 3);
+      let head = null;
+      for (let i = sub.length - 2; i >= 0; i--) {
+        const { open, high, close } = sub[i];
+        if (open > 0 && close < open && ((open - close) / open) * 100 >= 7.0 && high > price * 1.08) {
+          head = dRound(high, 3);
+          break;
+        }
+      }
+      return { r1, breakdown_head: head };
+    }
+
+    function dCheckRunner(candles) {
+      if (candles.length < 15) return { isRunner: false, bestSpike: 0 };
+      let maxC = 0, maxH = 0;
+      for (let i = 1; i < candles.length; i++) {
+        const prev = candles[i - 1].close;
+        if (prev <= 0) continue;
+        const cp = ((candles[i].close - prev) / prev) * 100;
+        const hp = ((candles[i].high - prev) / prev) * 100;
+        if (cp > maxC) maxC = cp;
+        if (hp > maxH) maxH = hp;
+      }
+      return { isRunner: maxC >= 30.0 || maxH >= 40.0, bestSpike: Math.round(Math.max(maxC, maxH)) };
+    }
+
+    function dAnalyzeCandle(candles) {
+      if (candles.length < 2) return { hasConfirm: false, signals: [] };
+      const last = candles[candles.length - 1];
+      const prev = candles[candles.length - 2];
+      const vols = candles.slice(-10).map(c => c.volume);
+      const avgVol10 = vols.reduce((a, b) => a + b, 0) / vols.length;
+      const rng = Math.max(last.high - last.low, 1e-6);
+      const body = Math.abs(last.close - last.open);
+      const lowerWick = Math.min(last.open, last.close) - last.low;
+
+      const isDoji = body / rng <= 0.25;
+      const isHammer = lowerWick / rng >= 0.40 && body / rng <= 0.42;
+      const isGreen = last.close > last.open && last.close >= prev.close;
+      const isDry = avgVol10 > 0 && last.volume <= avgVol10 * 0.90;
+
+      const signals = [];
+      if (isDoji) signals.push('شمعة دوجي');
+      else if (isHammer) signals.push('ذيل سفلي / مطرقة');
+      else if (isGreen) signals.push('ارتداد أخضر');
+      if (isDry) signals.push('جفاف سيولة');
+      return { hasConfirm: isDoji || isHammer || isGreen || isDry, signals };
+    }
+
+    function dSentiment(title) {
+      const t = String(title || '').toLowerCase();
+      let p = 0, n = 0;
+      for (const w of DIRECT_POS_WORDS) if (t.includes(w)) p++;
+      for (const w of DIRECT_NEG_WORDS) if (t.includes(w)) n++;
+      return p > n ? 'positive' : (n > p ? 'negative' : 'neutral');
+    }
+
+    function dHasRedFlag(newsItems, days = 10) {
+      const cutoff = Date.now() - days * 86400 * 1000;
+      for (const item of newsItems || []) {
+        const t = String(item.title_en || item.title || '').toLowerCase();
+        if (DIRECT_RED_FLAGS.some(k => t.includes(k))) {
+          if (!item.pub_ts || item.pub_ts >= cutoff) return true;
+        }
+      }
+      return false;
+    }
+
+    function clearInstantResult() {
+      document.getElementById('instantWrapper').classList.remove('show');
+      document.getElementById('instantCardSlot').innerHTML = '';
+    }
+
+    async function analyzeAnyStock() {
+      const raw = document.getElementById('stockSearch').value.trim().toUpperCase().replace(/[^A-Z0-9.\-]/g, '');
+      if (!raw) return;
+
+      const wrapper = document.getElementById('instantWrapper');
+      const slot = document.getElementById('instantCardSlot');
+      const title = document.getElementById('instantTitle');
+      const btn = document.getElementById('analyzeBtn');
+
+      wrapper.classList.add('show');
+      title.textContent = `⏳ جاري البحث وفحص $${raw} مباشرة من السوق...`;
+      slot.innerHTML = `<div class="empty-state" style="padding:22px;"><strong>جاري سحب الشموع والمؤشرات والـ VWAP اللحظي لـ $${esc(raw)}...</strong></div>`;
+      btn.disabled = true;
+
+      try {
+        const session = dGetMarketSession();
+        const existingRadar = (GLOBAL_DATA.stocks || []).find(x => (x.symbol || '').toUpperCase() === raw);
+
+        const [dailyData, intraData, rawNews] = await Promise.all([
+          dFetchYahooChart(raw, '6mo', '1d'),
+          dFetchYahooChart(raw, '1d', '5m'),
+          dFetchYahooNews(raw)
+        ]);
+
+        if (!dailyData || !dailyData.candles || dailyData.candles.length < 15) {
+          throw new Error(`تعذر جلب بيانات السهم $${raw}. تأكد من صحة الرمز أو أعد المحاولة بعد ثوانٍ.`);
+        }
+
+        const candles = dailyData.candles;
+        const meta = dailyData.meta || {};
+        const intraCandles = (intraData && intraData.candles) || [];
+
+        const closes = candles.map(c => c.close);
+        const lastDaily = candles[candles.length - 1];
+        const prevClose = candles.length >= 2 ? candles[candles.length - 2].close : lastDaily.close;
+
+        let price = meta.regularMarketPrice || lastDaily.close;
+        if (intraCandles.length > 0 && ['pre', 'regular', 'after'].includes(session.code)) {
+          const latestIntra = intraCandles[intraCandles.length - 1].close;
+          if (latestIntra > 0) price = latestIntra;
+        }
+        price = dRound(price, 3);
+
+        const basePrev = (intraData && intraData.meta && intraData.meta.chartPreviousClose > 0 ? intraData.meta.chartPreviousClose : null)
+          || (meta.regularMarketPreviousClose > 0 ? meta.regularMarketPreviousClose : null)
+          || (prevClose > 0 ? prevClose : price);
+        const dayChangePct = basePrev > 0 ? ((price - basePrev) / basePrev) * 100 : 0;
+
+        const intraVol = intraCandles.reduce((a, c) => a + (c.volume || 0), 0);
+        const currVol = Math.max(meta.regularMarketVolume || 0, intraVol, lastDaily.volume || 0);
+        const vol10 = candles.slice(-10).map(c => c.volume || 0);
+        const avgVol10 = vol10.reduce((a, b) => a + b, 0) / Math.max(vol10.length, 1);
+        const rvol = avgVol10 > 0 ? currVol / avgVol10 : 1.0;
+
+        const liveCloses = closes.slice();
+        liveCloses[liveCloses.length - 1] = price;
+
+        const rsi = dCalcRsi(liveCloses, 14);
+        const macdBull = dCalcMacdBullish(liveCloses);
+        const ma20Slice = liveCloses.slice(-20);
+        const ma20 = dRound(ma20Slice.reduce((a, b) => a + b, 0) / ma20Slice.length, 3);
+        const vwap = dCalcVwap(intraCandles) || dCalcVwap(candles.slice(-5));
+        const { hasConfirm, signals: candleSignals } = dAnalyzeCandle(candles);
+        const { r1, breakdown_head } = dFindResAndBreak(candles, price);
+        const { isRunner, bestSpike } = dCheckRunner(candles);
+
+        // استخدام الفلوت والشورت من الرادار إن كان السهم مرصوداً فيه مسبقاً
+        const floatStr = existingRadar ? existingRadar.float : '—';
+        const floatNum = parseFloatShares(floatStr);
+        const floatRot = floatNum && floatNum > 0 ? dRound(currVol / floatNum, 2) : 0;
+
+        let track = null;
+        let status = '';
+        const reasons = [];
+
+        const priceInRange = price >= DIRECT_MIN_PRICE && price <= DIRECT_MAX_PRICE;
+        if (price < DIRECT_MIN_PRICE) reasons.push(`السعر ($${price}) أقل من الحد الأدنى ($${DIRECT_MIN_PRICE})`);
+        if (price > DIRECT_MAX_PRICE) reasons.push(`السعر ($${price}) أعلى من سقف الاستراتيجية ($${DIRECT_MAX_PRICE})`);
+
+        if (dayChangePct >= session.min_spike_pct && currVol >= session.min_spike_vol) {
+          track = 'momentum';
+          status = dayChangePct >= 50
+            ? `انفجار زخم (+${Math.round(dayChangePct)}%) ⚠️ ممتد - انتظر تراجع`
+            : `انفجار زخم (+${Math.round(dayChangePct)}%)`;
+        } else if (rsi !== null && rsi >= 52 && price >= ma20 && rvol >= session.min_rvol && currVol >= session.min_reg_vol) {
+          track = 'momentum';
+          status = 'زخم نشط';
+        }
+
+        if (!track && price < ma20 && rsi !== null) {
+          const sigs = [...candleSignals];
+          if (macdBull) sigs.push('تباطؤ MACD');
+          const tag = sigs.length ? ` (${sigs.join(' + ')})` : '';
+          if (rsi >= 14 && rsi < 23) { track = 'pivot'; status = `تطرف بيعي حاد${tag}`; }
+          else if (rsi >= 23 && rsi <= 30) { track = 'pivot'; status = `ارتكاز كلاسيكي${tag}`; }
+          else if (rsi > 30 && rsi <= 38 && (hasConfirm || macdBull)) { track = 'pivot'; status = `إعادة اختبار دعم${tag}`; }
+        }
+
+        if (track === 'momentum' && floatNum && floatNum > DIRECT_MAX_FLOAT_MOMENTUM) {
+          reasons.push(`الفلوت (${floatStr}) أعلى من سقف الزخم (25M)`);
+        }
+        if (track === 'pivot' && floatNum && floatNum > DIRECT_MAX_FLOAT_PIVOT) {
+          reasons.push(`الفلوت (${floatStr}) أعلى من سقف الارتكاز (45M)`);
+        }
+
+        if (!track) {
+          track = 'outside';
+          status = `خارج الشروط (${dayChangePct >= 0 ? '+' : ''}${dRound(dayChangePct, 1)}%)`;
+          if (rsi !== null && rsi > 38 && rsi < 52) reasons.push(`RSI (${rsi}) في المنطقة الرمادية (بين 38 و 52)`);
+          else if (rsi !== null && rsi > 30 && rsi <= 38 && !hasConfirm && !macdBull) reasons.push(`RSI (${rsi}) يحتاج تأكيد شمعة انعكاسية أو تباطؤ MACD`);
+          else if (price >= ma20 && rvol < session.min_rvol) reasons.push(`السيولة النسبية RVOL (${dRound(rvol, 2)}x) أقل من شرط الجلسة (${session.min_rvol}x)`);
+          else if (currVol < session.min_reg_vol) reasons.push(`الفوليوم (${dFmtShares(currVol)}) أقل من حد الزخم للجلسة (${dFmtShares(session.min_reg_vol)})`);
+          else if (price < ma20 && rsi !== null && rsi > 38) reasons.push(`السعر تحت MA20 والـ RSI (${rsi}) لم يصل لقاع ارتكاز (≤ 38)`);
+          else if (rsi !== null && rsi < 14) reasons.push(`RSI (${rsi}) في انهيار متطرف جداً (< 14)`);
+        } else if (!priceInRange || reasons.length > 0) {
+          status = `${status} • خارج نطاق السمول-كاب`;
+          track = 'outside';
+        }
+
+        const redFlag = dHasRedFlag(rawNews);
+        if (redFlag) status = `${status} 🚨 خطر تخفيف/إفلاس`;
+
+        const newsTranslated = await Promise.all(
+          rawNews.slice(0, 2).map(async n => ({
+            title: await dTranslateAr(n.title_en),
+            title_en: n.title_en,
+            sentiment: dSentiment(n.title_en),
+            publisher: n.publisher,
+            published_at: n.published_at,
+            link: n.link
+          }))
+        );
+
+        const recentLow = Math.min(...candles.slice(-2).map(c => c.low));
+        let entry;
+        if (track === 'pivot') entry = dRound(Math.max(recentLow * 0.995, price * 0.96), 3);
+        else if (dayChangePct >= 50 && vwap && vwap < price) entry = dRound(Math.max(vwap, price * 0.92), 3);
+        else entry = dRound(price * 0.98, 3);
+
+        const stop = dRound(entry * 0.92, 3);
+        const target20 = dRound(entry * 1.20, 3);
+        const target30 = dRound(entry * 1.30, 3);
+
+        // حساب التقييم من 100
+        let score = 0;
+        if (isRunner) score += 18;
+        if (floatNum) {
+          if (floatNum <= 5_000_000) score += 20;
+          else if (floatNum <= 15_000_000) score += 13;
+          else if (floatNum <= 25_000_000) score += 6;
+        }
+        if (vwap && price >= vwap) score += 8;
+        if (track === 'pivot') {
+          if (rsi >= 14 && rsi < 23) score += 22;
+          else if (rsi >= 23 && rsi <= 30) score += 16;
+          else if (rsi > 30 && rsi <= 38) score += 10;
+          if (status.includes('شمعة دوجي') || status.includes('ذيل سفلي')) score += 11;
+          else if (status.includes('ارتداد أخضر')) score += 9;
+          if (status.includes('جفاف سيولة')) score += 7;
+          if (macdBull) score += 10;
+        } else if (track === 'momentum') {
+          const m = status.match(/\+(\d+)%/);
+          if (m) { const sp = parseFloat(m[1]); score += sp >= 50 ? 18 : Math.min(sp * 0.8, 28); }
+          if (currVol >= 2_000_000) score += 14;
+          else if (currVol >= 500_000) score += 9;
+          if (floatRot >= 0.5) score += 8;
+        } else {
+          if (macdBull) score += 6;
+          score = Math.min(score, 52);
+        }
+        if (redFlag) score -= 25;
+        score = dRound(Math.max(0, Math.min(score, 100)), 1);
+
+        const confPct = Math.round(45 + score * 0.43);
+        let grade = '', forecast = '';
+        if (redFlag) {
+          grade = 'C (حذر - خطر تخفيف/إفلاس)';
+          forecast = `توقع تذبذب حاد ومخاطرة مرتفعة لوجود خبر تخفيف أو إفلاس؛ يُفضّل التجنب أو الاكتفاء بمضاربة لحظية بوقف صارم عند $${stop}.`;
+        } else if (track === 'outside') {
+          grade = '⚪ خارج شروط الاستراتيجية حالياً';
+          const mainR = reasons.length ? reasons.slice(0, 2).join(' • ') : 'لا يحقق شروط الارتكاز أو الزخم';
+          forecast = `السهم غير مؤهل للدخول حالياً وفق شروط الرادار (${mainR}). راقب اقترابه من دعم $${entry} أو اختراقه مع سيولة واضحة قبل التفكير بالدخول.`;
+        } else if (track === 'pivot') {
+          grade = score >= 88 ? 'A+ (ارتكاز مكتمل)' : (score >= 75 ? 'A (ارتكاز قوي)' : (score >= 60 ? 'B (ارتكاز جيد)' : 'C (مراقبة القاع)'));
+          const resNote = r1 ? ` ومقاومة $${r1}` : '';
+          const dryNote = currVol < 15_000 ? ' (⚠️ سيولة جافة جداً - استخدم أمر محدد Limit وتجنب الشراء بأمر سوق)' : '';
+          forecast = `توقع ارتداد فني نحو $${target20} (+20%)${resNote}، بشرط تماسك السعر في منطقة الطلب ($${entry}) وعدم كسر وقف $${stop}.${dryNote}`;
+        } else if (status.includes('ممتد')) {
+          grade = 'B (ممتد - انتظر تراجع)';
+          forecast = `السهم ممتد؛ يُرجّح تراجعه لاختبار منطقة $${entry} (قرب VWAP) قبل استئناف الصعود نحو $${target20}، ويلغى السيناريو بكسر $${stop}.`;
+        } else {
+          grade = score >= 88 ? 'A+ (زخم قيادي)' : (score >= 75 ? 'A (زخم قوي)' : (score >= 60 ? 'B (زخم جيد)' : 'C (زخم للمراقبة)'));
+          const supRef = vwap ? `VWAP ($${vwap})` : `دعم $${entry}`;
+          forecast = `توقع استمرار الموجة نحو هدف $${target20} (+20%)، بشرط الثبات أعلى ${supRef} وعدم كسر وقف $${stop}.`;
+        }
+
+        const exRaw = String(meta.exchangeName || 'nasdaq').toLowerCase();
+        const ceExch = exRaw.includes('amex') || exRaw.includes('ase') ? 'nyseamerican' : (exRaw.includes('nyse') ? 'nyse' : 'nasdaq');
+
+        const stockObj = {
+          symbol: raw,
+          name: meta.longName || meta.shortName || (existingRadar && existingRadar.name) || raw,
+          price,
+          track,
+          status,
+          reasons,
+          session: session.code,
+          rsi,
+          ma20,
+          vwap,
+          macd_bullish: macdBull,
+          red_flag: redFlag,
+          float: floatStr,
+          volume: dFmtShares(currVol),
+          float_rotation: floatRot,
+          r1,
+          breakdown_head,
+          former_runner: isRunner,
+          max_spike: bestSpike,
+          ce_exchange: ceExch,
+          entry,
+          stop,
+          target20,
+          target30,
+          scanned_at: `فحص مباشر ${dKsaTime()}`,
+          news: newsTranslated,
+          short_avail: existingRadar ? existingRadar.short_avail : '—',
+          short_avail_num: existingRadar ? existingRadar.short_avail_num : null,
+          borrow_fee: existingRadar ? existingRadar.borrow_fee : '—',
+          borrow_fee_num: existingRadar ? existingRadar.borrow_fee_num : null,
+          score,
+          confidence_pct: confPct,
+          confidence_grade: grade,
+          forecast
+        };
+
+        title.textContent = `⚡ نتيجة الفحص المباشر لـ $${raw} • ${session.label} (عرض فقط - لا يُحفظ)`;
+        slot.innerHTML = renderStockCardHtml(stockObj, 0, { isInstant: true });
+      } catch (err) {
+        title.textContent = `⚠️ تعذر فحص $${raw}`;
+        slot.innerHTML = `<div class="empty-state" style="padding:20px;"><strong>${esc(err.message || 'حدث خطأ أثناء الاتصال')}</strong>تأكد من صحة رمز السهم وجرّب الضغط على «⚡ فحص فوري» مرة أخرى.</div>`;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
     /* ==================== TAB 1: RADAR ==================== */
     function renderStocks() {
       const grid = document.getElementById('stocksGrid');
@@ -1095,141 +1909,14 @@
       });
 
       if (!filtered.length) {
-        grid.innerHTML = `<div class="empty-state"><strong>لا توجد أسهم مطابقة حالياً</strong>جرّب تغيير الفلتر أو انتظار السحبة القادمة للرادار.</div>`;
+        const searchHint = currentSearch
+          ? `السهم <strong>${esc(currentSearch.toUpperCase())}</strong> غير موجود في قائمة الرادار الحالية — اضغط <strong>⚡ فحص فوري</strong> لتطبيق الاستراتيجية عليه لحظياً.`
+          : 'جرّب تغيير الفلتر أو انتظار السحبة القادمة للرادار.';
+        grid.innerHTML = `<div class="empty-state"><strong>لا توجد أسهم مطابقة في قائمة الرادار</strong>${searchHint}</div>`;
         return;
       }
 
-      grid.innerHTML = filtered.map((s, idx) => {
-        const isPivot = s.track === 'pivot';
-        const statusStr = String(s.status || '');
-        const hasRedFlag = Boolean(s.red_flag || statusStr.includes('خطر تخفيف'));
-        const isExtended = statusStr.includes('ممتد');
-        const { pct, grade, forecast } = getFallbackForecast(s);
-
-        let gradeClass = 'grade-mid';
-        if (hasRedFlag || grade.startsWith('C')) gradeClass = 'grade-danger';
-        else if (grade.startsWith('A')) gradeClass = 'grade-high';
-
-        const statusClass = hasRedFlag ? 'danger' : (isExtended ? 'warn' : '');
-        const rsiClass = (s.rsi <= 30) ? 'good' : (s.rsi >= 75 ? 'alert' : '');
-        const feeNum = Number(s.borrow_fee_num || 0);
-        const feeClass = feeNum >= 50 ? 'alert' : (feeNum >= 20 ? 'hot' : '');
-        const aboveVwap = s.vwap && s.price >= s.vwap;
-        const ceExch = s.ce_exchange || 'nasdaq';
-        const tvUrl = `https://www.tradingview.com/chart/?symbol=${encodeURIComponent(s.symbol)}`;
-        const ceUrl = `https://chartexchange.com/symbol/${encodeURIComponent(ceExch)}-${encodeURIComponent((s.symbol || '').toLowerCase())}/borrow-fee/`;
-        const secUrl = `https://www.sec.gov/edgar/browse/?CIK=${encodeURIComponent(s.symbol)}`;
-
-        const newsHtml = (s.news && s.news.length)
-          ? `<div class="card-news">${s.news.slice(0, 2).map(n => `
-              <a class="news-mini" href="${esc(n.link)}" target="_blank" rel="noopener">
-                <span class="sent-dot ${esc(n.sentiment || 'neutral')}"></span>
-                <span>${esc(n.title)} <span style="color:var(--text-muted);font-size:0.7rem;">(${esc(n.published_at || n.publisher || '')})</span></span>
-              </a>
-            `).join('')}</div>`
-          : '';
-
-        return `
-          <article class="stock-card ${isPivot ? 'track-pivot' : 'track-momentum'} ${hasRedFlag ? 'has-redflag' : ''}">
-            <div class="card-top">
-              <div class="sym-block">
-                <div class="sym-row">
-                  <span class="rank-num">#${idx + 1}</span>
-                  <span class="ticker">${esc(s.symbol)}</span>
-                  <span class="track-badge ${isPivot ? 'pivot' : 'momentum'}">${isPivot ? '🟢 ارتكاز' : '🟠 زخم'}</span>
-                </div>
-                <div class="company-name" title="${esc(s.name)}">${esc(s.name || s.sector || '')}</div>
-              </div>
-              <div class="price-block">
-                <div class="live-price">${fmtPrice(s.price)}</div>
-                <div class="scan-time">سحب: ${esc(s.scanned_at || '—')}</div>
-              </div>
-            </div>
-
-            <div class="status-bar">
-              <span class="status-chip ${statusClass}">${esc(statusStr)}</span>
-              ${s.former_runner ? `<span class="status-chip runner">🔥 Former Runner (+${Math.round(s.max_spike || 0)}%)</span>` : ''}
-            </div>
-
-            <div class="forecast-box ${gradeClass}">
-              <div class="conf-header">
-                <span class="conf-grade">🎯 ${esc(grade)}</span>
-                <span class="conf-pct">${pct}% ثقة السيت-أب</span>
-              </div>
-              <div class="conf-bar-track">
-                <div class="conf-bar-fill" style="width:${Math.min(pct, 100)}%"></div>
-              </div>
-              <div class="forecast-text">${esc(forecast)}</div>
-            </div>
-
-            <div class="levels-grid">
-              <div class="level-box entry">
-                <span class="level-label">الدخول</span>
-                <span class="level-val">${fmtPrice(s.entry)}</span>
-              </div>
-              <div class="level-box stop">
-                <span class="level-label">الوقف</span>
-                <span class="level-val">${fmtPrice(s.stop)}</span>
-              </div>
-              <div class="level-box t20">
-                <span class="level-label">هدف 20%</span>
-                <span class="level-val">${fmtPrice(s.target20)}</span>
-              </div>
-              <div class="level-box t30">
-                <span class="level-label">هدف 30%</span>
-                <span class="level-val">${fmtPrice(s.target30)}</span>
-              </div>
-            </div>
-
-            <div class="metrics-grid">
-              <div class="metric-cell">
-                <span class="m-label">RSI (14)</span>
-                <span class="m-val ${rsiClass}">${s.rsi ?? '—'}</span>
-              </div>
-              <div class="metric-cell">
-                <span class="m-label">VWAP</span>
-                <span class="m-val ${aboveVwap ? 'good' : 'alert'}">${fmtPrice(s.vwap)} ${s.vwap ? (aboveVwap ? '▲' : '▼') : ''}</span>
-              </div>
-              <div class="metric-cell">
-                <span class="m-label">MA 20</span>
-                <span class="m-val">${fmtPrice(s.ma20)}</span>
-              </div>
-              <div class="metric-cell">
-                <span class="m-label">الفلوت (Float)</span>
-                <span class="m-val">${esc(s.float || '—')}</span>
-              </div>
-              <div class="metric-cell">
-                <span class="m-label">الفوليوم / الدوران</span>
-                <span class="m-val">${esc(s.volume || '—')} ${s.float_rotation ? '(' + s.float_rotation + 'x)' : ''}</span>
-              </div>
-              <div class="metric-cell">
-                <span class="m-label">الشورت / الفائدة</span>
-                <span class="m-val ${feeClass}">${esc(s.short_avail || '—')} | ${esc(s.borrow_fee || '—')}</span>
-              </div>
-              <div class="metric-cell">
-                <span class="m-label">مقاومة R1</span>
-                <span class="m-val">${fmtPrice(s.r1)}</span>
-              </div>
-              <div class="metric-cell">
-                <span class="m-label">رأس الكسر</span>
-                <span class="m-val">${fmtPrice(s.breakdown_head)}</span>
-              </div>
-              <div class="metric-cell">
-                <span class="m-label">التقييم</span>
-                <span class="m-val good">${s.score ?? '—'}/100</span>
-              </div>
-            </div>
-
-            <div class="links-row">
-              <a class="ext-link" href="${tvUrl}" target="_blank" rel="noopener">📈 TradingView</a>
-              <a class="ext-link" href="${ceUrl}" target="_blank" rel="noopener">📊 Short / CTB</a>
-              <a class="ext-link" href="${secUrl}" target="_blank" rel="noopener">📑 SEC</a>
-            </div>
-
-            ${newsHtml}
-          </article>
-        `;
-      }).join('');
+      grid.innerHTML = filtered.map((s, idx) => renderStockCardHtml(s, idx)).join('');
     }
 
     /* ==================== TAB 2: NASDAQ ADDITIONS / IPOS (RADAR STYLE) ==================== */
@@ -1699,6 +2386,13 @@
     document.getElementById('stockSearch').addEventListener('input', e => {
       currentSearch = e.target.value.trim();
       renderStocks();
+    });
+
+    document.getElementById('stockSearch').addEventListener('keydown', e => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        analyzeAnyStock();
+      }
     });
 
     document.getElementById('ipoFilters').addEventListener('click', e => {
