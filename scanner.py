@@ -1,6 +1,8 @@
 import os
 import re
+import io
 import json
+import ftplib
 import requests
 import yfinance as yf
 from urllib.parse import quote
@@ -11,7 +13,8 @@ EXCLUDED_KEYWORDS = ["alcohol", "brewery", "winery", "casino", "gambling", "pork
 KSA_TZ = timezone(timedelta(hours=3))
 PERF_START_DATE = "2026-12-14"
 FLOAT_CACHE = {}
-SHORT_CACHE = {}
+IBKR_SHORT_MAP = {}
+IBKR_LOADED = False
 
 MAX_FLOAT_PIVOT = 50_000_000
 MAX_FLOAT_MOMENTUM = 20_000_000
@@ -76,6 +79,90 @@ def parse_shares_str(s):
         return None
 
 
+def parse_ibkr_usa_text(text):
+    """تحليل ملف IBKR الرسمي usa.txt (المصدر الأساسي لـ ChartExchange)"""
+    mapping = {}
+    for line in text.splitlines():
+        if not line or line.startswith("#"):
+            continue
+        parts = line.split("|")
+        if len(parts) < 8:
+            continue
+        sym = parts[0].strip().upper()
+        if not sym:
+            continue
+        fee_raw = parts[6].strip()
+        avail_raw = parts[7].strip().replace(">", "").replace(",", "")
+        fee_val = None
+        avail_num = None
+        try:
+            if fee_raw and fee_raw.upper() != "NA":
+                fee_val = round(float(fee_raw), 1)
+        except Exception:
+            pass
+        try:
+            if avail_raw and avail_raw.upper() != "NA":
+                avail_num = int(float(avail_raw))
+        except Exception:
+            pass
+        mapping[sym] = (avail_num, fee_val)
+    return mapping
+
+
+def load_ibkr_short_data():
+    """تحميل ملف الشورت المتاح وفائدة الاقتراض (CTB) من سيرفر IBKR الرسمي مرة واحدة فقط"""
+    global IBKR_SHORT_MAP, IBKR_LOADED
+    if IBKR_LOADED:
+        return
+    for host in ("ftp3.interactivebrokers.com", "ftp2.interactivebrokers.com"):
+        try:
+            ftp = ftplib.FTP(host, timeout=15)
+            ftp.login("shortstock", "")
+            buf = io.BytesIO()
+            ftp.retrbinary("RETR usa.txt", buf.write)
+            ftp.quit()
+            text = buf.getvalue().decode("utf-8", errors="ignore")
+            parsed = parse_ibkr_usa_text(text)
+            if len(parsed) > 500:
+                IBKR_SHORT_MAP = parsed
+                IBKR_LOADED = True
+                print(f"Loaded IBKR short data for {len(parsed)} tickers from {host}")
+                return
+        except Exception as e:
+            print(f"IBKR FTP ({host}) error: {e}")
+            continue
+
+
+def get_short_info(symbol, ce_exch="nasdaq"):
+    """جلب الشورت المتاح ونسبة CTB من بيانات IBKR الرسمية"""
+    if not symbol or symbol == "N/A":
+        return {"short_avail": "—", "short_avail_num": None, "borrow_fee": "—", "borrow_fee_num": None}
+
+    if not IBKR_LOADED:
+        load_ibkr_short_data()
+
+    sym_u = symbol.upper()
+    if IBKR_LOADED:
+        if sym_u in IBKR_SHORT_MAP:
+            avail_num, fee_val = IBKR_SHORT_MAP[sym_u]
+            return {
+                "short_avail": format_shares(avail_num) if avail_num is not None else "0",
+                "short_avail_num": avail_num if avail_num is not None else 0,
+                "borrow_fee": f"{fee_val}%" if fee_val is not None else "—",
+                "borrow_fee_num": fee_val
+            }
+        else:
+            # عدم وجود السهم في ملف IBKR الرسمي يعني 0 أسهم متاحة للشورت
+            return {
+                "short_avail": "0",
+                "short_avail_num": 0,
+                "borrow_fee": "—",
+                "borrow_fee_num": None
+            }
+
+    return {"short_avail": "—", "short_avail_num": None, "borrow_fee": "—", "borrow_fee_num": None}
+
+
 def get_float_num(symbol, fallback_mcap=None, fallback_price=None):
     if not symbol or symbol == "N/A":
         return None
@@ -132,94 +219,6 @@ def get_float_num(symbol, fallback_mcap=None, fallback_price=None):
 
 def get_float_shares(symbol, fallback_mcap=None, fallback_price=None):
     return format_shares(get_float_num(symbol, fallback_mcap, fallback_price))
-
-
-def parse_chartexchange_html(html):
-    """استخراج الشورت المتاح ونسبة الفائدة (CTB) من صفحة ChartExchange"""
-    avail_num = None
-    fee_val = None
-
-    # 1) البحث في النص الظاهر في ملخص الصفحة (مثل: 10,000 shares available ... 45.2% fee)
-    m_avail = re.search(r"([0-9][0-9,]*)\s*(?:shares?\s+available|available\s+to\s+short)", html, re.I)
-    if m_avail:
-        try:
-            avail_num = int(m_avail.group(1).replace(",", ""))
-        except Exception:
-            pass
-
-    m_fee = re.search(r"(?:borrow\s*fee|fee\s*rate)[^0-9]{0,40}([0-9]+(?:\.[0-9]+)?)\s*%", html, re.I)
-    if m_fee:
-        try:
-            fee_val = round(float(m_fee.group(1)), 1)
-        except Exception:
-            pass
-
-    # 2) البحث في أول صف من جدول البيانات (Fee | Available | Updated)
-    if avail_num is None or fee_val is None:
-        m_row = re.search(
-            r"<tr[^>]*>\s*<td[^>]*>\s*([0-9]+(?:\.[0-9]+)?)\s*%\s*</td>\s*<td[^>]*>\s*([0-9][0-9,]*)\s*</td>",
-            html,
-            re.I | re.S
-        )
-        if m_row:
-            try:
-                if fee_val is None:
-                    fee_val = round(float(m_row.group(1)), 1)
-                if avail_num is None:
-                    avail_num = int(m_row.group(2).replace(",", ""))
-            except Exception:
-                pass
-
-    return avail_num, fee_val
-
-
-def get_short_info(symbol, ce_exch="nasdaq"):
-    """جلب الشورت المتاح (Short Available) ونسبة الفائدة (CTB) تلقائياً"""
-    if not symbol or symbol == "N/A":
-        return {"short_avail": "—", "short_avail_num": None, "borrow_fee": "—", "borrow_fee_num": None}
-    if symbol in SHORT_CACHE:
-        return SHORT_CACHE[symbol]
-
-    avail_num = None
-    fee_val = None
-
-    # 1) المحاولة الأولى: ChartExchange مباشرة
-    try:
-        url = f"https://chartexchange.com/symbol/{ce_exch}-{symbol.lower()}/borrow-fee/"
-        r = requests.get(url, headers=BROWSER_HEADERS, timeout=12)
-        if r.status_code == 200 and r.text:
-            avail_num, fee_val = parse_chartexchange_html(r.text)
-    except Exception:
-        pass
-
-    # 2) المحاولة الثانية (احتياطي لنفس بيانات IBKR): iBorrowDesk API
-    if avail_num is None and fee_val is None:
-        try:
-            r = requests.get(
-                f"https://iborrowdesk.com/api/ticker/{symbol.upper()}",
-                headers={"User-Agent": BROWSER_HEADERS["User-Agent"], "Accept": "application/json"},
-                timeout=10
-            )
-            if r.status_code == 200:
-                data = r.json() or {}
-                series = data.get("real_time") or data.get("daily") or []
-                if isinstance(series, list) and len(series) > 0:
-                    latest = series[-1]
-                    if latest.get("available") is not None:
-                        avail_num = int(float(latest["available"]))
-                    if latest.get("fee") is not None:
-                        fee_val = round(float(latest["fee"]), 1)
-        except Exception:
-            pass
-
-    res = {
-        "short_avail": format_shares(avail_num) if avail_num is not None else "—",
-        "short_avail_num": avail_num,
-        "borrow_fee": f"{fee_val}%" if fee_val is not None else "—",
-        "borrow_fee_num": fee_val
-    }
-    SHORT_CACHE[symbol] = res
-    return res
 
 
 def parse_eps(val):
@@ -668,8 +667,8 @@ def merge_daily_stocks(old_stocks, new_stocks):
         if is_float_allowed(s.get("track"), f_num):
             if "news" not in s:
                 s["news"] = fetch_stock_news(sym)
-            if "short_avail" not in s:
-                s.update(get_short_info(sym, s.get("ce_exchange", "nasdaq")))
+            # تحديث الشورت دائماً حتى لو كان محفوظاً سابقاً بقيمة فارغة
+            s.update(get_short_info(sym, s.get("ce_exchange", "nasdaq")))
             merged[sym] = s
             order.append(sym)
     for s in new_stocks:
@@ -781,6 +780,9 @@ def fetch_candidates():
     symbols = list(valid_items.keys())
     if not symbols:
         return []
+
+    # تحميل ملف الشورت من IBKR مرة واحدة قبل البدء
+    load_ibkr_short_data()
 
     batch_df = None
     single_mode = len(symbols) == 1
