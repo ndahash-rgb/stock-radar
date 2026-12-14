@@ -268,6 +268,20 @@
       box-shadow: 0 0 12px rgba(255, 159, 28, 0.22);
     }
 
+    .filter-pill.danger.active {
+      border-color: var(--neon-red);
+      color: var(--neon-red);
+      background: rgba(255, 42, 109, 0.14);
+      box-shadow: 0 0 12px rgba(255, 42, 109, 0.24);
+    }
+
+    .filter-pill.purple.active {
+      border-color: var(--neon-purple);
+      color: var(--neon-purple);
+      background: rgba(199, 125, 255, 0.14);
+      box-shadow: 0 0 12px rgba(199, 125, 255, 0.24);
+    }
+
     .search-input {
       background: rgba(11, 17, 32, 0.9);
       border: 1px solid rgba(0, 245, 212, 0.25);
@@ -277,7 +291,7 @@
       padding: 7px 14px;
       border-radius: 999px;
       outline: none;
-      width: 210px;
+      width: 220px;
       transition: all 0.2s ease;
     }
 
@@ -286,7 +300,7 @@
       box-shadow: 0 0 14px rgba(0, 245, 212, 0.28);
     }
 
-    /* Stock Cards Grid */
+    /* Unified Radar-Style Cards Grid */
     .cards-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(345px, 1fr));
@@ -325,6 +339,8 @@
 
     .stock-card.track-pivot { --card-accent: var(--neon-green); border-color: rgba(0, 255, 136, 0.22); }
     .stock-card.track-momentum { --card-accent: var(--neon-orange); border-color: rgba(255, 159, 28, 0.24); }
+    .stock-card.track-purple { --card-accent: var(--neon-purple); border-color: rgba(199, 125, 255, 0.26); }
+    .stock-card.track-blue { --card-accent: var(--neon-blue); border-color: rgba(0, 187, 249, 0.24); }
     .stock-card.has-redflag { --card-accent: var(--neon-red); border-color: rgba(255, 42, 109, 0.45); box-shadow: 0 0 22px rgba(255, 42, 109, 0.14); }
 
     .stock-card:hover {
@@ -344,7 +360,7 @@
     .sym-block {
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: 3px;
       min-width: 0;
     }
 
@@ -391,6 +407,26 @@
       color: var(--neon-orange);
       border: 1px solid rgba(255, 159, 28, 0.45);
     }
+    .track-badge.danger {
+      background: rgba(255, 42, 109, 0.15);
+      color: #ff6b96;
+      border: 1px solid rgba(255, 42, 109, 0.52);
+    }
+    .track-badge.purple {
+      background: rgba(199, 125, 255, 0.15);
+      color: #e0aaff;
+      border: 1px solid rgba(199, 125, 255, 0.48);
+    }
+    .track-badge.blue {
+      background: rgba(0, 187, 249, 0.14);
+      color: var(--neon-blue);
+      border: 1px solid rgba(0, 187, 249, 0.45);
+    }
+    .track-badge.neutral {
+      background: rgba(148, 163, 184, 0.14);
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+    }
 
     .company-name {
       font-size: 0.78rem;
@@ -398,7 +434,7 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      max-width: 220px;
+      max-width: 230px;
     }
 
     .price-block {
@@ -408,15 +444,24 @@
 
     .live-price {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 1.35rem;
+      font-size: 1.32rem;
       font-weight: 800;
       color: var(--neon-cyan);
       text-shadow: 0 0 14px rgba(0, 245, 212, 0.38);
     }
 
+    .live-date {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--neon-cyan);
+      text-shadow: 0 0 10px rgba(0, 245, 212, 0.32);
+    }
+
     .scan-time {
       font-size: 0.7rem;
       color: var(--text-muted);
+      margin-top: 2px;
     }
 
     /* Status & Badges Row */
@@ -428,13 +473,18 @@
     }
 
     .status-chip {
-      font-size: 0.77rem;
+      font-size: 0.76rem;
       font-weight: 700;
       padding: 4px 10px;
       border-radius: var(--radius-sm);
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(255, 255, 255, 0.1);
       color: #e2eeff;
+    }
+    .status-chip.good {
+      background: rgba(0, 255, 136, 0.12);
+      border-color: rgba(0, 255, 136, 0.45);
+      color: var(--neon-green);
     }
     .status-chip.warn {
       background: rgba(255, 159, 28, 0.14);
@@ -452,6 +502,11 @@
       border-color: rgba(199, 125, 255, 0.45);
       color: #e0aaff;
     }
+    .status-chip.cyan {
+      background: rgba(0, 245, 212, 0.12);
+      border-color: rgba(0, 245, 212, 0.45);
+      color: var(--neon-cyan);
+    }
 
     /* Confidence & Forecast Neon Box */
     .forecast-box {
@@ -467,9 +522,17 @@
       background: linear-gradient(135deg, rgba(0, 255, 136, 0.09), rgba(0, 245, 212, 0.06));
       border-color: rgba(0, 255, 136, 0.38);
     }
+    .forecast-box.grade-mid {
+      background: linear-gradient(135deg, rgba(255, 159, 28, 0.09), rgba(0, 187, 249, 0.06));
+      border-color: rgba(255, 159, 28, 0.38);
+    }
     .forecast-box.grade-danger {
       background: linear-gradient(135deg, rgba(255, 42, 109, 0.14), rgba(255, 159, 28, 0.06));
       border-color: rgba(255, 42, 109, 0.52);
+    }
+    .forecast-box.grade-blue {
+      background: linear-gradient(135deg, rgba(0, 187, 249, 0.10), rgba(0, 245, 212, 0.06));
+      border-color: rgba(0, 187, 249, 0.40);
     }
 
     .conf-header {
@@ -488,13 +551,14 @@
 
     .conf-pct {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.82rem;
+      font-size: 0.80rem;
       font-weight: 800;
       color: var(--neon-green);
       text-shadow: 0 0 10px rgba(0, 255, 136, 0.4);
     }
     .forecast-box.grade-mid .conf-pct { color: var(--neon-orange); text-shadow: 0 0 10px rgba(255, 159, 28, 0.4); }
     .forecast-box.grade-danger .conf-pct { color: var(--neon-red); text-shadow: 0 0 10px rgba(255, 42, 109, 0.45); }
+    .forecast-box.grade-blue .conf-pct { color: var(--neon-blue); text-shadow: 0 0 10px rgba(0, 187, 249, 0.45); }
 
     .conf-bar-track {
       width: 100%;
@@ -519,9 +583,13 @@
       background: linear-gradient(90deg, var(--neon-red), #ff758f);
       box-shadow: 0 0 10px rgba(255, 42, 109, 0.55);
     }
+    .forecast-box.grade-blue .conf-bar-fill {
+      background: linear-gradient(90deg, var(--neon-purple), var(--neon-cyan));
+      box-shadow: 0 0 10px rgba(0, 245, 212, 0.5);
+    }
 
     .forecast-text {
-      font-size: 0.79rem;
+      font-size: 0.78rem;
       color: #dceaff;
       line-height: 1.5;
     }
@@ -531,6 +599,9 @@
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 7px;
+    }
+    .levels-grid.cols-3 {
+      grid-template-columns: repeat(3, 1fr);
     }
 
     .level-box {
@@ -542,17 +613,20 @@
     }
 
     .level-label {
-      font-size: 0.67rem;
+      font-size: 0.66rem;
       color: var(--text-dim);
       display: block;
     }
 
     .level-val {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 800;
       margin-top: 2px;
       display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .level-box.entry { border-color: rgba(0, 187, 249, 0.35); }
@@ -566,6 +640,12 @@
 
     .level-box.t30 { border-color: rgba(0, 245, 212, 0.35); }
     .level-box.t30 .level-val { color: var(--neon-cyan); }
+
+    .level-box.purple { border-color: rgba(199, 125, 255, 0.38); }
+    .level-box.purple .level-val { color: #e0aaff; }
+
+    .level-box.orange { border-color: rgba(255, 159, 28, 0.38); }
+    .level-box.orange .level-val { color: var(--neon-orange); }
 
     /* Metrics Grid */
     .metrics-grid {
@@ -598,12 +678,14 @@
     .m-val.hot { color: var(--neon-orange); }
     .m-val.good { color: var(--neon-green); }
     .m-val.alert { color: var(--neon-red); }
+    .m-val.cyan { color: var(--neon-cyan); }
 
     /* Action Links */
     .links-row {
       display: flex;
       gap: 7px;
       flex-wrap: wrap;
+      margin-top: auto;
     }
 
     .ext-link {
@@ -687,14 +769,15 @@
     .kpi-value.green { color: var(--neon-green); text-shadow: 0 0 12px rgba(0, 255, 136, 0.3); }
     .kpi-value.orange { color: var(--neon-orange); }
 
-    /* List Cards (IPOs, Earnings, News, History) */
+    /* List Cards (News, History) */
     .list-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
       gap: 12px;
     }
 
     .info-card {
+      position: relative;
       background: var(--bg-card);
       border: 1px solid rgba(142, 164, 200, 0.16);
       border-radius: var(--radius-md);
@@ -702,9 +785,23 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      transition: border-color 0.2s ease;
+      overflow: hidden;
+      transition: border-color 0.2s ease, transform 0.18s ease;
     }
-    .info-card:hover { border-color: rgba(0, 245, 212, 0.42); }
+    .info-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--card-accent, var(--neon-cyan)), transparent);
+      opacity: 0.75;
+    }
+    .info-card:hover {
+      border-color: var(--card-accent, rgba(0, 245, 212, 0.45));
+      transform: translateY(-1px);
+    }
 
     .info-head {
       display: flex;
@@ -719,11 +816,6 @@
       font-weight: 800;
       color: var(--neon-cyan);
       text-decoration: none;
-    }
-
-    .info-sub {
-      font-size: 0.78rem;
-      color: var(--text-dim);
     }
 
     .info-footer {
@@ -750,6 +842,7 @@
     .badge-pill.active { background: rgba(0, 187, 249, 0.15); border-color: var(--neon-blue); color: var(--neon-blue); }
 
     .empty-state {
+      grid-column: 1 / -1;
       background: var(--bg-card);
       border: 1px dashed rgba(0, 245, 212, 0.35);
       border-radius: var(--radius-lg);
@@ -808,14 +901,33 @@
       </div>
     </section>
 
-    <!-- TAB 2: IPOS / NASDAQ ADDITIONS -->
+    <!-- TAB 2: IPOS / NASDAQ ADDITIONS (RADAR STYLE) -->
     <section id="tab-ipos" class="tab-panel">
-      <div id="iposGrid" class="list-grid"></div>
+      <div class="toolbar">
+        <div class="filter-group" id="ipoFilters">
+          <button class="filter-pill active" data-ifilter="all">الكل (<span id="iAll">0</span>)</button>
+          <button class="filter-pill pivot" data-ifilter="lowfloat">🔥 فلوت خفيف &lt;10M (<span id="iLow">0</span>)</button>
+          <button class="filter-pill momentum" data-ifilter="new">🚀 إدراج جديد (<span id="iNew">0</span>)</button>
+          <button class="filter-pill purple" data-ifilter="n100">⭐ Nasdaq-100 (<span id="iN100">0</span>)</button>
+        </div>
+        <input type="text" id="ipoSearch" class="search-input" placeholder="🔍 ابحث في الإضافات..." />
+      </div>
+      <div id="iposGrid" class="cards-grid"></div>
     </section>
 
-    <!-- TAB 3: EARNINGS -->
+    <!-- TAB 3: EARNINGS (RADAR STYLE) -->
     <section id="tab-earnings" class="tab-panel">
-      <div id="earningsGrid" class="list-grid"></div>
+      <div class="toolbar">
+        <div class="filter-group" id="earningsFilters">
+          <button class="filter-pill active" data-efilter="all">الكل (<span id="eAll">0</span>)</button>
+          <button class="filter-pill pivot" data-efilter="positive">🟢 توقع إيجابي (<span id="ePos">0</span>)</button>
+          <button class="filter-pill danger" data-efilter="negative">🔴 توقع سلبي (<span id="eNeg">0</span>)</button>
+          <button class="filter-pill momentum" data-efilter="pre">🌅 قبل الافتتاح (<span id="ePre">0</span>)</button>
+          <button class="filter-pill purple" data-efilter="after">🌙 بعد الإغلاق (<span id="eAfter">0</span>)</button>
+        </div>
+        <input type="text" id="earningsSearch" class="search-input" placeholder="🔍 ابحث في الأرباح..." />
+      </div>
+      <div id="earningsGrid" class="cards-grid"></div>
     </section>
 
     <!-- TAB 4: MARKET NEWS -->
@@ -824,9 +936,10 @@
         <div class="filter-group" id="newsFilters">
           <button class="filter-pill active" data-nfilter="all">الكل</button>
           <button class="filter-pill pivot" data-nfilter="positive">🟢 إيجابي</button>
-          <button class="filter-pill momentum" data-nfilter="negative">🔴 سلبي</button>
+          <button class="filter-pill danger" data-nfilter="negative">🔴 سلبي</button>
           <button class="filter-pill" data-nfilter="neutral">⚪ محايد</button>
         </div>
+        <input type="text" id="newsSearch" class="search-input" placeholder="🔍 ابحث في الأخبار..." />
       </div>
       <div id="newsGrid" class="list-grid"></div>
     </section>
@@ -856,7 +969,7 @@
         <div class="filter-group" id="historyFilters">
           <button class="filter-pill active" data-hfilter="all">الكل (<span id="hAll">0</span>)</button>
           <button class="filter-pill pivot" data-hfilter="win">🟢 نجح (<span id="hWin">0</span>)</button>
-          <button class="filter-pill momentum" data-hfilter="loss">🔴 فشل (<span id="hLoss">0</span>)</button>
+          <button class="filter-pill danger" data-hfilter="loss">🔴 فشل (<span id="hLoss">0</span>)</button>
           <button class="filter-pill" data-hfilter="active">🔵 نشط (<span id="hActive">0</span>)</button>
         </div>
       </div>
@@ -865,10 +978,15 @@
   </main>
 
   <script>
-    let GLOBAL_DATA = { stocks: [], ipos: [], earnings: [], news: [], history: [] };
+    let GLOBAL_DATA = { date: '', stocks: [], ipos: [], earnings: [], news: [], history: [] };
     let currentRadarFilter = 'all';
     let currentSearch = '';
+    let currentIpoFilter = 'all';
+    let currentIpoSearch = '';
+    let currentEarningsFilter = 'all';
+    let currentEarningsSearch = '';
     let currentNewsFilter = 'all';
+    let currentNewsSearch = '';
     let currentHistoryFilter = 'all';
 
     function esc(str) {
@@ -885,6 +1003,52 @@
       const n = Number(v);
       if (isNaN(n)) return esc(v);
       return '$' + (n < 1 ? n.toFixed(3) : n.toFixed(2));
+    }
+
+    function parseFloatShares(str) {
+      if (!str || str === '—') return null;
+      const s = String(str).trim().toUpperCase().replace(/,/g, '');
+      const num = parseFloat(s);
+      if (isNaN(num)) return null;
+      if (s.endsWith('B')) return num * 1e9;
+      if (s.endsWith('M')) return num * 1e6;
+      if (s.endsWith('K')) return num * 1e3;
+      return num;
+    }
+
+    function parseEpsNum(val) {
+      if (val === null || val === undefined) return null;
+      let s = String(val).trim();
+      if (!s || ['N/A', 'NA', 'NONE', '—', '-'].includes(s.toUpperCase())) return null;
+      let neg = false;
+      if (s.startsWith('(') && s.endsWith(')')) {
+        neg = true;
+        s = s.slice(1, -1);
+      }
+      s = s.replace(/[^0-9.\-]/g, '');
+      if (!s || s === '-' || s === '.') return null;
+      const n = parseFloat(s);
+      if (isNaN(n)) return null;
+      return neg ? -Math.abs(n) : n;
+    }
+
+    function fmtCompactMoney(val) {
+      if (!val || val === '—' || val === 'N/A') return '—';
+      const cleaned = String(val).replace(/[^0-9.\-]/g, '');
+      const n = parseFloat(cleaned);
+      if (isNaN(n) || n <= 0) return esc(val);
+      if (n >= 1e12) return '$' + (n / 1e12).toFixed(2) + 'T';
+      if (n >= 1e9) return '$' + (n / 1e9).toFixed(2) + 'B';
+      if (n >= 1e6) return '$' + (n / 1e6).toFixed(1) + 'M';
+      if (n >= 1e3) return '$' + (n / 1e3).toFixed(0) + 'K';
+      return '$' + n.toFixed(0);
+    }
+
+    function cleanPriceRange(pr) {
+      if (!pr) return 'غير محدد';
+      const s = String(pr).replace(/سعر الإدراج:\s*/i, '').trim();
+      if (!s || s.toLowerCase() === 'none' || s === 'N/A') return 'غير محدد';
+      return s;
     }
 
     function getFallbackForecast(s) {
@@ -909,6 +1073,7 @@
       return { pct, grade, forecast };
     }
 
+    /* ==================== TAB 1: RADAR ==================== */
     function renderStocks() {
       const grid = document.getElementById('stocksGrid');
       const all = GLOBAL_DATA.stocks || [];
@@ -920,7 +1085,7 @@
       document.getElementById('fMom').textContent = momCnt;
       document.getElementById('cntRadar').textContent = all.length;
 
-      let filtered = all.filter(s => {
+      const filtered = all.filter(s => {
         if (currentRadarFilter !== 'all' && s.track !== currentRadarFilter) return false;
         if (currentSearch) {
           const q = currentSearch.toLowerCase();
@@ -1067,85 +1232,354 @@
       }).join('');
     }
 
+    /* ==================== TAB 2: NASDAQ ADDITIONS / IPOS (RADAR STYLE) ==================== */
+    function classifyIpo(i) {
+      const comp = String(i.company || '').toLowerCase();
+      const exch = String(i.exchange || '');
+      const fNum = parseFloatShares(i.float);
+      const isN100 = exch.toLowerCase().includes('nasdaq-100');
+      const isEtf = comp.includes('etf') || comp.includes('trust') || comp.includes('fund');
+      const isWarrant = comp.includes('warrant') || String(i.symbol || '').endsWith('W');
+      const isSpac = comp.includes('spac') || comp.includes('acquisition');
+      const isLowFloat = fNum !== null && fNum <= 10_000_000 && !isEtf && !isWarrant;
+
+      let assetType = 'سهم عادي (Common)';
+      if (isEtf) assetType = 'صندوق مؤشر (ETF)';
+      else if (isWarrant) assetType = 'ضمانات (Warrants)';
+      else if (isSpac) assetType = 'شركة استحواذ (SPAC)';
+
+      let score = 55;
+      let grade = 'B (متابعة الافتتاح)';
+      let gradeClass = 'grade-blue';
+      let cardClass = 'track-blue';
+      let forecast = 'راقب تفاعل السيولة عند الافتتاح؛ لا تدخل بأمر سوق وانتظر أول تراجع مستقر فوق VWAP على فريم 5 دقائق.';
+
+      if (isN100) {
+        score = 86;
+        grade = 'A+ (إضافة لمؤشر Nasdaq-100)';
+        gradeClass = 'grade-high';
+        cardClass = 'track-purple';
+        forecast = 'إضافة لمؤشر Nasdaq-100 تجذب سيولة صناديق مؤسسية (Index Rebalancing)؛ يُفضّل متابعة الارتدادات فوق الدعم اليومي.';
+      } else if (isWarrant || isEtf) {
+        score = 48;
+        grade = isEtf ? 'C (صندوق ETF - تذبذب محدود)' : 'C (Warrants - مخاطر عالية)';
+        gradeClass = 'grade-danger';
+        cardClass = 'has-redflag';
+        forecast = isEtf
+          ? 'صناديق ETF لا تعطي انفجارات مضاربية سريعة مثل أسهم الفلوت الخفيف؛ للمراقبة السعرية فقط.'
+          : 'عقود Warrants ذات سبريد واسع وتذبذب حاد جداً؛ يُفضّل تجنبها والتركيز على السهم العادي.';
+      } else if (fNum !== null && fNum <= 10_000_000) {
+        score = fNum <= 5_000_000 ? 88 : 80;
+        grade = fNum <= 5_000_000 ? 'A+ (فلوت خفيف جداً - مرشح انفجار)' : 'A (فلوت خفيف - زخم أول يوم)';
+        gradeClass = 'grade-high';
+        cardClass = 'track-pivot';
+        forecast = `فلوت خفيف (${i.float}) يعطي قابلية عالية لحركة قوية يوم الإضافة؛ انتظر تشكل أول موجة ثم ادخل على تراجع VWAP بوقف صارم 2%.`;
+      } else if (isSpac) {
+        score = 62;
+        grade = 'B (SPAC - راقب السيولة)';
+        gradeClass = 'grade-mid';
+        cardClass = 'track-momentum';
+        forecast = 'سهم SPAC جديد؛ غالباً يتحرك بنطاق ضيق ما لم تدخله سيولة مضاربية مفاجئة تتجاوز دوران الفلوت.';
+      }
+
+      return { fNum, isN100, isEtf, isWarrant, isSpac, isLowFloat, assetType, score, grade, gradeClass, cardClass, forecast };
+    }
+
     function renderIpos() {
-      const list = GLOBAL_DATA.ipos || [];
-      document.getElementById('cntIpos').textContent = list.length;
+      const rawList = GLOBAL_DATA.ipos || [];
+      document.getElementById('cntIpos').textContent = rawList.length;
+
+      const enriched = rawList.map(i => ({ item: i, meta: classifyIpo(i) }));
+      // ترتيب بحيث تظهر الأفضل (الفلوت الخفيف وإضافات Nasdaq-100) في الأعلى
+      enriched.sort((a, b) => b.meta.score - a.meta.score);
+
+      const lowCnt = enriched.filter(x => x.meta.isLowFloat).length;
+      const newCnt = enriched.filter(x => !x.meta.isN100).length;
+      const n100Cnt = enriched.filter(x => x.meta.isN100).length;
+
+      document.getElementById('iAll').textContent = enriched.length;
+      document.getElementById('iLow').textContent = lowCnt;
+      document.getElementById('iNew').textContent = newCnt;
+      document.getElementById('iN100').textContent = n100Cnt;
+
+      const filtered = enriched.filter(({ item, meta }) => {
+        if (currentIpoFilter === 'lowfloat' && !meta.isLowFloat) return false;
+        if (currentIpoFilter === 'new' && meta.isN100) return false;
+        if (currentIpoFilter === 'n100' && !meta.isN100) return false;
+        if (currentIpoSearch) {
+          const q = currentIpoSearch.toLowerCase();
+          return (item.symbol || '').toLowerCase().includes(q) || (item.company || '').toLowerCase().includes(q);
+        }
+        return true;
+      });
+
       const el = document.getElementById('iposGrid');
-      if (!list.length) {
-        el.innerHTML = `<div class="empty-state"><strong>لا توجد إضافات ناسداك مسجلة حالياً</strong></div>`;
+      if (!filtered.length) {
+        el.innerHTML = `<div class="empty-state"><strong>لا توجد إضافات ناسداك مطابقة حالياً</strong>جرّب تغيير الفلتر أو البحث برمز آخر.</div>`;
         return;
       }
-      el.innerHTML = list.map(i => `
-        <div class="info-card">
-          <div class="info-head">
-            <a class="info-sym" href="https://www.tradingview.com/chart/?symbol=${encodeURIComponent(i.symbol)}" target="_blank" rel="noopener">${esc(i.symbol)}</a>
-            <span class="badge-pill active">${esc(i.exchange || 'إدراج جديد')}</span>
-          </div>
-          <div class="info-sub">${esc(i.company)}</div>
-          <div class="info-footer">
-            <span>📅 ${esc(i.date || '—')}</span>
-            <span>الفلوت: <strong class="mono" style="color:var(--neon-cyan)">${esc(i.float || '—')}</strong></span>
-            <span>${esc(i.priceRange || '')}</span>
-          </div>
-        </div>
-      `).join('');
+
+      const todayStr = GLOBAL_DATA.date || '';
+
+      el.innerHTML = filtered.map(({ item: i, meta }, idx) => {
+        const isToday = todayStr && i.date === todayStr;
+        const priceClean = cleanPriceRange(i.priceRange);
+        const sym = i.symbol || 'N/A';
+        const tvUrl = `https://www.tradingview.com/chart/?symbol=${encodeURIComponent(sym)}`;
+        const ceUrl = `https://chartexchange.com/symbol/nasdaq-${encodeURIComponent(sym.toLowerCase())}/`;
+        const secUrl = `https://www.sec.gov/edgar/browse/?CIK=${encodeURIComponent(sym)}`;
+
+        return `
+          <article class="stock-card ${meta.cardClass}">
+            <div class="card-top">
+              <div class="sym-block">
+                <div class="sym-row">
+                  <span class="rank-num">#${idx + 1}</span>
+                  <span class="ticker">${esc(sym)}</span>
+                  <span class="track-badge ${meta.isN100 ? 'purple' : 'momentum'}">${meta.isN100 ? '⭐ Nasdaq-100' : '🚀 إدراج جديد'}</span>
+                </div>
+                <div class="company-name" title="${esc(i.company)}">${esc(i.company)}</div>
+              </div>
+              <div class="price-block">
+                <div class="live-date">${esc(i.date || '—')}</div>
+                <div class="scan-time">${isToday ? '⚡ إدراج اليوم' : 'جدول ناسداك'}</div>
+              </div>
+            </div>
+
+            <div class="status-bar">
+              <span class="status-chip ${meta.isLowFloat ? 'good' : (meta.isEtf || meta.isWarrant ? 'danger' : 'cyan')}">${esc(meta.assetType)}</span>
+              ${meta.isLowFloat ? `<span class="status-chip runner">🔥 فلوت خفيف (${esc(i.float)})</span>` : ''}
+              ${isToday ? `<span class="status-chip warn">⚡ اليوم</span>` : ''}
+            </div>
+
+            <div class="forecast-box ${meta.gradeClass}">
+              <div class="conf-header">
+                <span class="conf-grade">🎯 ${esc(meta.grade)}</span>
+                <span class="conf-pct">${meta.score}% أولوية المتابعة</span>
+              </div>
+              <div class="conf-bar-track">
+                <div class="conf-bar-fill" style="width:${meta.score}%"></div>
+              </div>
+              <div class="forecast-text">${esc(meta.forecast)}</div>
+            </div>
+
+            <div class="levels-grid cols-3">
+              <div class="level-box t20">
+                <span class="level-label">الفلوت (Float)</span>
+                <span class="level-val">${esc(i.float || '—')}</span>
+              </div>
+              <div class="level-box entry">
+                <span class="level-label">تاريخ الإضافة</span>
+                <span class="level-val">${esc(i.date || '—')}</span>
+              </div>
+              <div class="level-box purple">
+                <span class="level-label">السعر / النطاق</span>
+                <span class="level-val" style="font-size:0.74rem;">${esc(priceClean)}</span>
+              </div>
+            </div>
+
+            <div class="links-row">
+              <a class="ext-link" href="${tvUrl}" target="_blank" rel="noopener">📈 TradingView</a>
+              <a class="ext-link" href="${ceUrl}" target="_blank" rel="noopener">📊 ChartExchange</a>
+              <a class="ext-link" href="${secUrl}" target="_blank" rel="noopener">📑 ملفات SEC</a>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    /* ==================== TAB 3: EARNINGS (RADAR STYLE) ==================== */
+    function analyzeEarning(e) {
+      const sent = e.sentiment || 'neutral';
+      const fc = parseEpsNum(e.eps);
+      const ly = parseEpsNum(e.lastYearEps);
+      const timeStr = String(e.time || 'غير محدد');
+      const isPre = timeStr.includes('قبل');
+      const isAfter = timeStr.includes('بعد');
+
+      let deltaText = '—';
+      let deltaClass = '';
+      let pctBar = 55;
+      let grade = 'B (توقع محايد - راقب المفاجأة)';
+      let gradeClass = 'grade-blue';
+      let cardClass = 'track-blue';
+      let badgeText = '⚪ محايد';
+      let badgeClass = 'neutral';
+      let forecast = 'لا توجد تقديرات مقارنة مكتملة؛ يُفضّل مراقبة رد فعل الفجوة السعرية بعد صدور الإعلان بدل الدخول المسبق.';
+
+      if (fc !== null && ly !== null) {
+        const diff = fc - ly;
+        if (Math.abs(ly) > 0.001) {
+          const pctChg = (diff / Math.abs(ly)) * 100;
+          deltaText = (pctChg >= 0 ? '+' : '') + Math.round(pctChg) + '%';
+        } else {
+          deltaText = (diff >= 0 ? '+' : '') + '$' + diff.toFixed(2);
+        }
+        deltaClass = diff > 0 ? 't20' : (diff < 0 ? 'stop' : '');
+      }
+
+      if (sent === 'positive') {
+        pctBar = 82;
+        grade = 'A (نمو متوقع في الربحية EPS)';
+        gradeClass = 'grade-high';
+        cardClass = 'track-pivot';
+        badgeText = '🟢 توقع إيجابي';
+        badgeClass = 'pivot';
+        forecast = `تقديرات EPS (${e.eps}) أعلى من العام الماضي (${e.lastYearEps})؛ راقب فجوة الافتتاح وتماسك السعر أعلى VWAP لتأكيد استمرار الزخم.`;
+      } else if (sent === 'negative') {
+        pctBar = 42;
+        grade = 'C (تراجع متوقع في الربحية EPS)';
+        gradeClass = 'grade-danger';
+        cardClass = 'has-redflag';
+        badgeText = '🔴 توقع سلبي';
+        badgeClass = 'danger';
+        forecast = `تقديرات EPS (${e.eps}) أقل من العام الماضي (${e.lastYearEps})؛ مخاطرة فجوة هابطة مرتفعة — لا يُنصح بالاحتفاظ قبل الإعلان.`;
+      }
+
+      return { isPre, isAfter, deltaText, deltaClass, pctBar, grade, gradeClass, cardClass, badgeText, badgeClass, forecast };
     }
 
     function renderEarnings() {
       const list = GLOBAL_DATA.earnings || [];
       document.getElementById('cntEarnings').textContent = list.length;
+
+      const enriched = list.map(e => ({ item: e, meta: analyzeEarning(e) }));
+
+      document.getElementById('eAll').textContent = enriched.length;
+      document.getElementById('ePos').textContent = enriched.filter(x => x.item.sentiment === 'positive').length;
+      document.getElementById('eNeg').textContent = enriched.filter(x => x.item.sentiment === 'negative').length;
+      document.getElementById('ePre').textContent = enriched.filter(x => x.meta.isPre).length;
+      document.getElementById('eAfter').textContent = enriched.filter(x => x.meta.isAfter).length;
+
+      const filtered = enriched.filter(({ item, meta }) => {
+        if (currentEarningsFilter === 'positive' && item.sentiment !== 'positive') return false;
+        if (currentEarningsFilter === 'negative' && item.sentiment !== 'negative') return false;
+        if (currentEarningsFilter === 'pre' && !meta.isPre) return false;
+        if (currentEarningsFilter === 'after' && !meta.isAfter) return false;
+        if (currentEarningsSearch) {
+          const q = currentEarningsSearch.toLowerCase();
+          return (item.symbol || '').toLowerCase().includes(q) || (item.date || '').includes(q);
+        }
+        return true;
+      });
+
       const el = document.getElementById('earningsGrid');
-      if (!list.length) {
-        el.innerHTML = `<div class="empty-state"><strong>لا توجد إعلانات أرباح قريبة</strong></div>`;
+      if (!filtered.length) {
+        el.innerHTML = `<div class="empty-state"><strong>لا توجد إعلانات أرباح مطابقة حالياً</strong>جرّب تغيير الفلتر أو البحث برمز آخر.</div>`;
         return;
       }
-      el.innerHTML = list.map(e => `
-        <div class="info-card">
-          <div class="info-head">
-            <div style="display:flex;align-items:center;gap:8px;">
-              <span class="sent-dot ${esc(e.sentiment || 'neutral')}" style="margin-top:0;"></span>
-              <a class="info-sym" href="https://www.tradingview.com/chart/?symbol=${encodeURIComponent(e.symbol)}" target="_blank" rel="noopener">${esc(e.symbol)}</a>
+
+      const todayStr = GLOBAL_DATA.date || '';
+
+      el.innerHTML = filtered.map(({ item: e, meta }, idx) => {
+        const isToday = todayStr && e.date === todayStr;
+        const sym = e.symbol || 'N/A';
+        const mcapCompact = fmtCompactMoney(e.revenue);
+        const timeIcon = meta.isPre ? '🌅 ' : (meta.isAfter ? '🌙 ' : '🕒 ');
+        const tvUrl = `https://www.tradingview.com/chart/?symbol=${encodeURIComponent(sym)}`;
+        const ceUrl = `https://chartexchange.com/symbol/nasdaq-${encodeURIComponent(sym.toLowerCase())}/`;
+        const nasdaqUrl = `https://www.nasdaq.com/market-activity/stocks/${encodeURIComponent(sym.toLowerCase())}/earnings`;
+
+        return `
+          <article class="stock-card ${meta.cardClass}">
+            <div class="card-top">
+              <div class="sym-block">
+                <div class="sym-row">
+                  <span class="rank-num">#${idx + 1}</span>
+                  <span class="ticker">${esc(sym)}</span>
+                  <span class="track-badge ${meta.badgeClass}">${meta.badgeText}</span>
+                </div>
+                <div class="company-name">إعلان نتائج ربع سنوية • ${esc(e.time || 'غير محدد')}</div>
+              </div>
+              <div class="price-block">
+                <div class="live-date">${esc(e.date || '—')}</div>
+                <div class="scan-time">${isToday ? '⚡ إعلان اليوم' : 'الأسبوع الحالي'}</div>
+              </div>
             </div>
-            <span class="badge-pill">${esc(e.time || 'غير محدد')}</span>
-          </div>
-          <div class="info-footer">
-            <span>📅 ${esc(e.date)}</span>
-            <span>توقع EPS: <strong class="mono" style="color:#fff">${esc(e.eps)}</strong></span>
-            <span>السابق: <strong class="mono">${esc(e.lastYearEps)}</strong></span>
-          </div>
-          <div class="info-footer">
-            <span>القيمة السوقية: <span class="mono">${esc(e.revenue)}</span></span>
-          </div>
-        </div>
-      `).join('');
+
+            <div class="status-bar">
+              <span class="status-chip ${meta.isPre ? 'warn' : (meta.isAfter ? 'runner' : '')}">${timeIcon}${esc(e.time || 'غير محدد')}</span>
+              ${isToday ? `<span class="status-chip cyan">⚡ اليوم</span>` : ''}
+            </div>
+
+            <div class="forecast-box ${meta.gradeClass}">
+              <div class="conf-header">
+                <span class="conf-grade">🎯 ${esc(meta.grade)}</span>
+                <span class="conf-pct">${meta.deltaText !== '—' ? 'تغير EPS: ' + meta.deltaText : 'تقييم الأرباح'}</span>
+              </div>
+              <div class="conf-bar-track">
+                <div class="conf-bar-fill" style="width:${meta.pctBar}%"></div>
+              </div>
+              <div class="forecast-text">${esc(meta.forecast)}</div>
+            </div>
+
+            <div class="levels-grid">
+              <div class="level-box entry">
+                <span class="level-label">توقع EPS</span>
+                <span class="level-val">${esc(e.eps || '—')}</span>
+              </div>
+              <div class="level-box">
+                <span class="level-label">العام الماضي</span>
+                <span class="level-val" style="color:var(--text-dim);">${esc(e.lastYearEps || '—')}</span>
+              </div>
+              <div class="level-box ${meta.deltaClass || 'orange'}">
+                <span class="level-label">التغير %</span>
+                <span class="level-val">${esc(meta.deltaText)}</span>
+              </div>
+              <div class="level-box t30">
+                <span class="level-label">القيمة السوقية</span>
+                <span class="level-val">${esc(mcapCompact)}</span>
+              </div>
+            </div>
+
+            <div class="links-row">
+              <a class="ext-link" href="${tvUrl}" target="_blank" rel="noopener">📈 TradingView</a>
+              <a class="ext-link" href="${ceUrl}" target="_blank" rel="noopener">📊 ChartExchange</a>
+              <a class="ext-link" href="${nasdaqUrl}" target="_blank" rel="noopener">💰 تفاصيل الأرباح</a>
+            </div>
+          </article>
+        `;
+      }).join('');
     }
 
+    /* ==================== TAB 4: MARKET NEWS ==================== */
     function renderNews() {
       const list = GLOBAL_DATA.news || [];
       document.getElementById('cntNews').textContent = list.length;
       const el = document.getElementById('newsGrid');
-      const filtered = list.filter(n => currentNewsFilter === 'all' || n.sentiment === currentNewsFilter);
+      const filtered = list.filter(n => {
+        if (currentNewsFilter !== 'all' && n.sentiment !== currentNewsFilter) return false;
+        if (currentNewsSearch) {
+          const q = currentNewsSearch.toLowerCase();
+          return (n.symbol || '').toLowerCase().includes(q) || (n.title || '').toLowerCase().includes(q);
+        }
+        return true;
+      });
       if (!filtered.length) {
         el.innerHTML = `<div class="empty-state"><strong>لا توجد أخبار ضمن هذا التصنيف</strong></div>`;
         return;
       }
-      el.innerHTML = filtered.map(n => `
-        <a class="info-card" href="${esc(n.link)}" target="_blank" rel="noopener" style="text-decoration:none;">
-          <div class="info-head">
-            <div style="display:flex;align-items:center;gap:8px;">
-              <span class="sent-dot ${esc(n.sentiment || 'neutral')}" style="margin-top:0;"></span>
-              <span class="info-sym">${esc(n.symbol || 'السوق العام')}</span>
+      el.innerHTML = filtered.map(n => {
+        const accent = n.sentiment === 'positive' ? 'var(--neon-green)' : (n.sentiment === 'negative' ? 'var(--neon-red)' : 'var(--neon-cyan)');
+        return `
+          <a class="info-card" href="${esc(n.link)}" target="_blank" rel="noopener" style="text-decoration:none;--card-accent:${accent};">
+            <div class="info-head">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span class="sent-dot ${esc(n.sentiment || 'neutral')}" style="margin-top:0;"></span>
+                <span class="info-sym">${esc(n.symbol || 'السوق العام')}</span>
+              </div>
+              <span style="font-size:0.72rem;color:var(--text-muted);">${esc(n.publisher || '')}</span>
             </div>
-            <span style="font-size:0.72rem;color:var(--text-muted);">${esc(n.publisher || '')}</span>
-          </div>
-          <div style="font-size:0.86rem;color:var(--text-main);font-weight:600;line-height:1.5;">${esc(n.title)}</div>
-          <div class="info-footer">
-            <span>🕒 ${esc(n.published_at || '')}</span>
-          </div>
-        </a>
-      `).join('');
+            <div style="font-size:0.86rem;color:var(--text-main);font-weight:600;line-height:1.5;">${esc(n.title)}</div>
+            <div class="info-footer">
+              <span>🕒 ${esc(n.published_at || '')}</span>
+            </div>
+          </a>
+        `;
+      }).join('');
     }
 
+    /* ==================== TAB 5: HISTORY / PERFORMANCE ==================== */
     function renderHistory() {
       const list = GLOBAL_DATA.history || [];
       document.getElementById('cntHistory').textContent = list.length;
@@ -1178,7 +1612,7 @@
 
       if (!filtered.length) {
         el.innerHTML = `
-          <div class="empty-state" style="grid-column:1/-1;">
+          <div class="empty-state">
             <strong>سجل «مستوانا» جاهز للانطلاقة الجديدة 🚀</strong>
             تم تصفير نتائج التجارب السابقة ليبدأ القياس الرسمي النظيف بالنسخة المطوّرة ابتداءً من الجلسة القادمة.
           </div>
@@ -1188,13 +1622,14 @@
 
       el.innerHTML = filtered.map(h => {
         let stClass = 'active';
-        if (h.status === 'حقق الهدف') stClass = 'win';
-        else if (h.status === 'ضرب الوقف' || String(h.status || '').includes('فشل')) stClass = 'loss';
+        let accent = 'var(--neon-blue)';
+        if (h.status === 'حقق الهدف') { stClass = 'win'; accent = 'var(--neon-green)'; }
+        else if (h.status === 'ضرب الوقف' || String(h.status || '').includes('فشل')) { stClass = 'loss'; accent = 'var(--neon-red)'; }
         const chg = Number(h.change_pct || 0);
         const mx = Number(h.max_pct || 0);
 
         return `
-          <div class="info-card">
+          <div class="info-card" style="--card-accent:${accent};">
             <div class="info-head">
               <div style="display:flex;align-items:center;gap:8px;">
                 <a class="info-sym" href="https://www.tradingview.com/chart/?symbol=${encodeURIComponent(h.symbol)}" target="_blank" rel="noopener">${esc(h.symbol)}</a>
@@ -1242,7 +1677,7 @@
       }
     }
 
-    // Event Listeners
+    /* Event Listeners */
     document.getElementById('mainTabs').addEventListener('click', e => {
       const btn = e.target.closest('.tab-btn');
       if (!btn) return;
@@ -1266,12 +1701,45 @@
       renderStocks();
     });
 
+    document.getElementById('ipoFilters').addEventListener('click', e => {
+      const btn = e.target.closest('.filter-pill');
+      if (!btn) return;
+      document.querySelectorAll('#ipoFilters .filter-pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentIpoFilter = btn.dataset.ifilter;
+      renderIpos();
+    });
+
+    document.getElementById('ipoSearch').addEventListener('input', e => {
+      currentIpoSearch = e.target.value.trim();
+      renderIpos();
+    });
+
+    document.getElementById('earningsFilters').addEventListener('click', e => {
+      const btn = e.target.closest('.filter-pill');
+      if (!btn) return;
+      document.querySelectorAll('#earningsFilters .filter-pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentEarningsFilter = btn.dataset.efilter;
+      renderEarnings();
+    });
+
+    document.getElementById('earningsSearch').addEventListener('input', e => {
+      currentEarningsSearch = e.target.value.trim();
+      renderEarnings();
+    });
+
     document.getElementById('newsFilters').addEventListener('click', e => {
       const btn = e.target.closest('.filter-pill');
       if (!btn) return;
       document.querySelectorAll('#newsFilters .filter-pill').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       currentNewsFilter = btn.dataset.nfilter;
+      renderNews();
+    });
+
+    document.getElementById('newsSearch').addEventListener('input', e => {
+      currentNewsSearch = e.target.value.trim();
       renderNews();
     });
 
