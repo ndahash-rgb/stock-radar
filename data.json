@@ -1,6 +1,6 @@
 {
   "date": "2026-12-14",
-  "updated_at": "2026-12-14 | 09:38 PM بتوقيت السعودية (السوق الرسمي (Regular))",
+  "updated_at": "2026-12-14 | 10:51 PM بتوقيت السعودية (السوق الرسمي (Regular))",
   "session": "السوق الرسمي (Regular)",
   "stocks": [
     {
@@ -12,7 +12,7 @@
       "session": "regular",
       "rsi": 70.0,
       "ma20": 1.413,
-      "vwap": 1.793,
+      "vwap": 1.808,
       "macd_bullish": true,
       "red_flag": false,
       "float": "9.23M",
@@ -23,12 +23,12 @@
       "former_runner": true,
       "max_spike": 65.0,
       "ce_exchange": "nasdaq",
-      "entry": 1.793,
-      "stop": 1.65,
-      "target20": 2.152,
-      "target30": 2.331,
+      "entry": 1.808,
+      "stop": 1.663,
+      "target20": 2.17,
+      "target30": 2.35,
       "sector": "Biotechnology: Pharmaceutical Preparations",
-      "scanned_at": "09:39 PM",
+      "scanned_at": "10:52 PM",
       "news": [
         {
           "title": "أعلى الرابحين في منتصف النهار",
@@ -46,7 +46,7 @@
       "score": 100.0,
       "confidence_pct": 88,
       "confidence_grade": "B (ممتد - انتظر تراجع)",
-      "forecast": "السهم ممتد؛ يُرجّح تراجعه لاختبار منطقة $1.793 (قرب VWAP) قبل استئناف الصعود نحو $2.152، ويلغى السيناريو بكسر $1.65."
+      "forecast": "السهم ممتد؛ يُرجّح تراجعه لاختبار منطقة $1.808 (قرب VWAP) قبل استئناف الصعود نحو $2.17، ويلغى السيناريو بكسر $1.663."
     },
     {
       "symbol": "ELPW",
@@ -57,7 +57,7 @@
       "session": "regular",
       "rsi": 61.3,
       "ma20": 0.834,
-      "vwap": 0.823,
+      "vwap": 0.826,
       "macd_bullish": true,
       "red_flag": false,
       "float": "147K",
@@ -73,7 +73,7 @@
       "target20": 1.223,
       "target30": 1.325,
       "sector": "Industrial Machinery/Components",
-      "scanned_at": "09:39 PM",
+      "scanned_at": "10:52 PM",
       "news": [
         {
           "title": "\"إلونج باور\" توقع اتفاقية توزيع سنوية بقيمة 25.5 مليون دولار أمريكي من خلال شركة تابعة لها في هونج كونج",
@@ -84,7 +84,7 @@
           "link": "https://investorshub.advfn.com/market-news/article/38825/elong-power-signs-25-5-million-annual-distribution-agreement-through-hong-kong-subsidiary"
         },
         {
-          "title": "انخفاض النفط يفتح الباب أمام عمليات الشراء الأربع هذه بسعر أقل من 30 دولارًا",
+          "title": "انخفاض النفط يفتح الباب أمام عمليات الشراء الأربعة بسعر أقل من 30 دولارًا",
           "title_en": "Oil’s Decline Opens the Door on These 4 Sub-$30 Buys",
           "sentiment": "neutral",
           "publisher": "24/7 Wall St.",
@@ -102,12 +102,12 @@
       ],
       "short_avail": "65K",
       "short_avail_num": 65000,
-      "borrow_fee": "305.0%",
-      "borrow_fee_num": 305.0,
+      "borrow_fee": "304.0%",
+      "borrow_fee_num": 304.0,
       "score": 100.0,
       "confidence_pct": 88,
       "confidence_grade": "A+ (زخم قيادي)",
-      "forecast": "توقع استمرار الموجة نحو هدف $1.223 (+20%)، بشرط الثبات أعلى VWAP ($0.823) وعدم كسر وقف $0.937."
+      "forecast": "توقع استمرار الموجة نحو هدف $1.223 (+20%)، بشرط الثبات أعلى VWAP ($0.826) وعدم كسر وقف $0.937."
     },
     {
       "symbol": "VEEA",
@@ -118,7 +118,7 @@
       "session": "regular",
       "rsi": 44.3,
       "ma20": 4.863,
-      "vwap": 3.086,
+      "vwap": 3.079,
       "macd_bullish": false,
       "red_flag": false,
       "float": "440K",
@@ -134,7 +134,7 @@
       "target20": 3.822,
       "target30": 4.141,
       "sector": "EDP Services",
-      "scanned_at": "09:39 PM",
+      "scanned_at": "10:52 PM",
       "news": [
         {
           "title": "Veea توقع اتفاقية نهائية لتبادل الأسهم مع NovaGen Longevity في صفقة تقدر قيمتها بحوالي 1.08 مليار دولار",
@@ -152,7 +152,7 @@
       "score": 100.0,
       "confidence_pct": 88,
       "confidence_grade": "A+ (زخم قيادي)",
-      "forecast": "توقع استمرار الموجة نحو هدف $3.822 (+20%)، بشرط الثبات أعلى VWAP ($3.086) وعدم كسر وقف $2.93."
+      "forecast": "توقع استمرار الموجة نحو هدف $3.822 (+20%)، بشرط الثبات أعلى VWAP ($3.079) وعدم كسر وقف $2.93."
     },
     {
       "symbol": "SDOT",
@@ -163,7 +163,7 @@
       "session": "regular",
       "rsi": 22.8,
       "ma20": 2.8,
-      "vwap": 1.219,
+      "vwap": 1.187,
       "macd_bullish": true,
       "red_flag": false,
       "float": "928K",
@@ -179,7 +179,7 @@
       "target20": 1.411,
       "target30": 1.529,
       "sector": "Restaurants",
-      "scanned_at": "09:39 PM",
+      "scanned_at": "10:52 PM",
       "news": [
         {
           "title": "توفر مجموعة Sadot تحديثًا للتكامل التكنولوجي مع بقاء منصات التداول قيد الاختبار الخاضع للرقابة",
@@ -198,7 +198,7 @@
           "link": "https://finance.yahoo.com/markets/commodities/articles/3-stocks-higher-u-sugar-042205276.html"
         },
         {
-          "title": "ارتفاع أسهم مجموعة سادوت بعد تسجيل الطرح الثانوي",
+          "title": "أسهم مجموعة سادوت ترتفع بعد تسجيل الطرح الثانوي",
           "title_en": "Sadot Group shares surge after secondary offering registration",
           "sentiment": "neutral",
           "publisher": "InvestorsHub",
@@ -208,8 +208,8 @@
       ],
       "short_avail": "25K",
       "short_avail_num": 25000,
-      "borrow_fee": "91.4%",
-      "borrow_fee_num": 91.4,
+      "borrow_fee": "92.2%",
+      "borrow_fee_num": 92.2,
       "score": 100.0,
       "confidence_pct": 88,
       "confidence_grade": "A+ (ارتكاز مكتمل)",
@@ -224,12 +224,12 @@
       "session": "regular",
       "rsi": 22.5,
       "ma20": 0.989,
-      "vwap": 0.377,
+      "vwap": 0.374,
       "macd_bullish": true,
       "red_flag": false,
       "float": "200K",
-      "volume": "1.24M",
-      "float_rotation": 6.2,
+      "volume": "1.25M",
+      "float_rotation": 6.25,
       "r1": 0.398,
       "breakdown_head": 0.415,
       "former_runner": true,
@@ -240,7 +240,7 @@
       "target20": 0.413,
       "target30": 0.447,
       "sector": " Medicinal Chemicals and Botanical Products ",
-      "scanned_at": "09:39 PM",
+      "scanned_at": "10:52 PM",
       "news": [
         {
           "title": "BC-الأسهم الأكثر نشاطًا",
@@ -269,8 +269,8 @@
       ],
       "short_avail": "250K",
       "short_avail_num": 250000,
-      "borrow_fee": "282.7%",
-      "borrow_fee_num": 282.7,
+      "borrow_fee": "285.7%",
+      "borrow_fee_num": 285.7,
       "score": 100.0,
       "confidence_pct": 88,
       "confidence_grade": "A+ (ارتكاز مكتمل)",
@@ -301,7 +301,7 @@
       "target20": 0.396,
       "target30": 0.429,
       "sector": "Real Estate Investment Trusts",
-      "scanned_at": "09:39 PM",
+      "scanned_at": "10:52 PM",
       "news": [
         {
           "title": "أعلى الخاسرين في منتصف النهار",
@@ -330,8 +330,8 @@
       ],
       "short_avail": "300K",
       "short_avail_num": 300000,
-      "borrow_fee": "776.0%",
-      "borrow_fee_num": 776.0,
+      "borrow_fee": "773.3%",
+      "borrow_fee_num": 773.3,
       "score": 100.0,
       "confidence_pct": 88,
       "confidence_grade": "A+ (ارتكاز مكتمل)",
@@ -346,12 +346,12 @@
       "session": "regular",
       "rsi": 22.2,
       "ma20": 3.16,
-      "vwap": 0.451,
+      "vwap": 0.445,
       "macd_bullish": true,
       "red_flag": false,
       "float": "3.92M",
-      "volume": "2.23M",
-      "float_rotation": 0.57,
+      "volume": "2.43M",
+      "float_rotation": 0.62,
       "r1": 0.962,
       "breakdown_head": 0.987,
       "former_runner": true,
@@ -362,7 +362,7 @@
       "target20": 0.944,
       "target30": 1.023,
       "sector": "Business Services",
-      "scanned_at": "09:39 PM",
+      "scanned_at": "10:52 PM",
       "news": [
         {
           "title": "BC-الأسهم الأكثر نشاطًا",
@@ -391,6 +391,67 @@
       "forecast": "توقع ارتداد فني نحو $0.944 (+20%) ومقاومة $0.962، بشرط تماسك السعر في منطقة الطلب ($0.787) وعدم كسر وقف $0.724."
     },
     {
+      "symbol": "ELTX",
+      "name": "Elicio Therapeutics Inc. Common Stock",
+      "price": 0.842,
+      "track": "pivot",
+      "status": "تطرف بيعي حاد (شمعة دوجي + جفاف سيولة + تباطؤ MACD)",
+      "session": "regular",
+      "rsi": 22.9,
+      "ma20": 1.313,
+      "vwap": 0.758,
+      "macd_bullish": true,
+      "red_flag": false,
+      "float": "8.88M",
+      "volume": "2.05M",
+      "float_rotation": 0.23,
+      "r1": 1.028,
+      "breakdown_head": 1.028,
+      "former_runner": true,
+      "max_spike": 141.0,
+      "ce_exchange": "nasdaq",
+      "entry": 0.808,
+      "stop": 0.743,
+      "target20": 0.97,
+      "target30": 1.05,
+      "sector": "Biotechnology: Pharmaceutical Preparations",
+      "scanned_at": "10:52 PM",
+      "news": [
+        {
+          "title": "Elicio Therapeutics: لقطة أرباح الربع الثالث",
+          "title_en": "Elicio Therapeutics: Q3 Earnings Snapshot",
+          "sentiment": "neutral",
+          "publisher": "Associated Press",
+          "published_at": "2026-11-06 | 12:15 AM",
+          "link": "https://finance.yahoo.com/healthcare/articles/elicio-therapeutics-q3-earnings-snapshot-211509375.html"
+        },
+        {
+          "title": "ضربة أخرى لـ ELTX؟ Elicio يرفع رأس المال الجديد لأسابيع بعد خيبة الأمل في المحاكمة",
+          "title_en": "Another Blow For ELTX? Elicio Raises Fresh Capital Weeks After Trial Disappointment",
+          "sentiment": "positive",
+          "publisher": "Stocktwits",
+          "published_at": "2026-07-02 | 02:22 PM",
+          "link": "https://stocktwits.com/news-articles/markets/equity/why-is-eltx-stock-falling-today-stock-offering/cZme18vR7S9"
+        },
+        {
+          "title": "يتم تداول قوة الأرباح الشهرية هذه وفقًا لتقييم سلة الصفقات",
+          "title_en": "This Monthly Dividend Powerhouse Is Trading at a Bargain-Bin Valuation",
+          "sentiment": "positive",
+          "publisher": "Barchart",
+          "published_at": "2026-06-16 | 09:00 PM",
+          "link": "https://www.barchart.com/story/news/2499738/this-monthly-dividend-powerhouse-is-trading-at-a-bargain-bin-valuation"
+        }
+      ],
+      "short_avail": "1.30M",
+      "short_avail_num": 1300000,
+      "borrow_fee": "25.4%",
+      "borrow_fee_num": 25.4,
+      "score": 99.0,
+      "confidence_pct": 88,
+      "confidence_grade": "A+ (ارتكاز مكتمل)",
+      "forecast": "توقع ارتداد فني نحو $0.97 (+20%) ومقاومة $1.028، بشرط تماسك السعر في منطقة الطلب ($0.808) وعدم كسر وقف $0.743."
+    },
+    {
       "symbol": "RZAI",
       "name": "Roze AI Inc. Common Shares",
       "price": 0.836,
@@ -399,7 +460,7 @@
       "session": "regular",
       "rsi": 14.7,
       "ma20": 1.25,
-      "vwap": 0.804,
+      "vwap": 0.806,
       "macd_bullish": true,
       "red_flag": false,
       "float": "13.88M",
@@ -415,16 +476,16 @@
       "target20": 0.983,
       "target30": 1.065,
       "sector": "EDP Services",
-      "scanned_at": "09:39 PM",
+      "scanned_at": "10:52 PM",
       "news": [],
-      "short_avail": "25K",
-      "short_avail_num": 25000,
+      "short_avail": "15K",
+      "short_avail_num": 15000,
       "borrow_fee": "960.9%",
       "borrow_fee_num": 960.9,
       "score": 98.2,
       "confidence_pct": 87,
       "confidence_grade": "A+ (زخم قيادي)",
-      "forecast": "توقع استمرار الموجة نحو هدف $0.983 (+20%)، بشرط الثبات أعلى VWAP ($0.804) وعدم كسر وقف $0.753."
+      "forecast": "توقع استمرار الموجة نحو هدف $0.983 (+20%)، بشرط الثبات أعلى VWAP ($0.806) وعدم كسر وقف $0.753."
     },
     {
       "symbol": "PSIG",
@@ -435,7 +496,7 @@
       "session": "regular",
       "rsi": 7.7,
       "ma20": 1.926,
-      "vwap": 0.422,
+      "vwap": 0.421,
       "macd_bullish": true,
       "red_flag": false,
       "float": "2.69M",
@@ -451,7 +512,7 @@
       "target20": 0.464,
       "target30": 0.503,
       "sector": "Integrated Freight & Logistics",
-      "scanned_at": "09:39 PM",
+      "scanned_at": "10:52 PM",
       "news": [
         {
           "title": "BlockchaIn تقوم بتأمين مركز بيانات الذكاء الاصطناعي بقدرة 20 ميجاوات، وتنطلق الأسهم",
@@ -469,7 +530,7 @@
       "score": 98.0,
       "confidence_pct": 87,
       "confidence_grade": "A+ (زخم قيادي)",
-      "forecast": "توقع استمرار الموجة نحو هدف $0.464 (+20%)، بشرط الثبات أعلى VWAP ($0.422) وعدم كسر وقف $0.356."
+      "forecast": "توقع استمرار الموجة نحو هدف $0.464 (+20%)، بشرط الثبات أعلى VWAP ($0.421) وعدم كسر وقف $0.356."
     },
     {
       "symbol": "NXAT",
@@ -480,7 +541,7 @@
       "session": "regular",
       "rsi": 49.6,
       "ma20": 0.483,
-      "vwap": 0.353,
+      "vwap": 0.354,
       "macd_bullish": true,
       "red_flag": false,
       "float": "1.81M",
@@ -496,7 +557,7 @@
       "target20": 0.395,
       "target30": 0.428,
       "sector": "Movies/Entertainment",
-      "scanned_at": "09:39 PM",
+      "scanned_at": "10:52 PM",
       "news": [],
       "short_avail": "35K",
       "short_avail_num": 35000,
@@ -505,7 +566,7 @@
       "score": 97.2,
       "confidence_pct": 87,
       "confidence_grade": "A+ (زخم قيادي)",
-      "forecast": "توقع استمرار الموجة نحو هدف $0.395 (+20%)، بشرط الثبات أعلى VWAP ($0.353) وعدم كسر وقف $0.303."
+      "forecast": "توقع استمرار الموجة نحو هدف $0.395 (+20%)، بشرط الثبات أعلى VWAP ($0.354) وعدم كسر وقف $0.303."
     },
     {
       "symbol": "GVH",
@@ -516,7 +577,7 @@
       "session": "regular",
       "rsi": 70.0,
       "ma20": 0.768,
-      "vwap": 0.866,
+      "vwap": 0.859,
       "macd_bullish": true,
       "red_flag": false,
       "float": "2.30M",
@@ -532,7 +593,7 @@
       "target20": 1.165,
       "target30": 1.262,
       "sector": "Integrated Freight & Logistics",
-      "scanned_at": "09:39 PM",
+      "scanned_at": "10:52 PM",
       "news": [
         {
           "title": "Globavend توقع اتفاقية توزيع DramaBox لتوسيع الوصول العالمي للدراما الصغيرة المنتجة بواسطة الذكاء الاصطناعي",
@@ -593,7 +654,7 @@
       "target20": 0.574,
       "target30": 0.621,
       "sector": "Diversified Commercial Services",
-      "scanned_at": "09:39 PM",
+      "scanned_at": "10:52 PM",
       "news": [
         {
           "title": "تعمل شركة Primech على تسريع طرح روبوت التنظيف الذي يعمل بالذكاء الاصطناعي في الولايات المتحدة",
@@ -616,29 +677,29 @@
     {
       "symbol": "YAAS",
       "name": "Youxin Technology Ltd",
-      "price": 3.05,
+      "price": 2.77,
       "track": "momentum",
-      "status": "انفجار زخم (+77%) ⚠️ ممتد - انتظر تراجع",
+      "status": "انفجار زخم (+68%) ⚠️ ممتد - انتظر تراجع",
       "session": "regular",
-      "rsi": 42.3,
-      "ma20": 3.922,
-      "vwap": 4.089,
+      "rsi": 41.1,
+      "ma20": 3.914,
+      "vwap": 3.744,
       "macd_bullish": true,
       "red_flag": false,
       "float": "2.53M",
-      "volume": "28.44M",
-      "float_rotation": 11.22,
+      "volume": "42.04M",
+      "float_rotation": 16.59,
       "r1": 3.701,
       "breakdown_head": 5.019,
       "former_runner": true,
       "max_spike": 291.0,
       "ce_exchange": "nasdaq",
-      "entry": 2.87,
-      "stop": 2.64,
-      "target20": 3.444,
-      "target30": 3.731,
+      "entry": 2.715,
+      "stop": 2.498,
+      "target20": 3.258,
+      "target30": 3.53,
       "sector": "غير محدد",
-      "scanned_at": "08:09 PM",
+      "scanned_at": "10:52 PM",
       "news": [
         {
           "title": "إيرادات Youxin Technology تقفز بنسبة 444% حيث أدى الاستحواذ على Celnet إلى دفع النمو في النصف الأول",
@@ -656,7 +717,7 @@
       "score": 95.0,
       "confidence_pct": 86,
       "confidence_grade": "B (ممتد - انتظر تراجع)",
-      "forecast": "السهم ممتد؛ يُرجّح تراجعه لاختبار منطقة $2.87 (قرب VWAP) قبل استئناف الصعود نحو $3.444، ويلغى السيناريو بكسر $2.64."
+      "forecast": "السهم ممتد؛ يُرجّح تراجعه لاختبار منطقة $2.715 (قرب VWAP) قبل استئناف الصعود نحو $3.258، ويلغى السيناريو بكسر $2.498."
     },
     {
       "symbol": "DAIC",
@@ -667,12 +728,12 @@
       "session": "regular",
       "rsi": 26.6,
       "ma20": 0.583,
-      "vwap": 0.404,
+      "vwap": 0.429,
       "macd_bullish": true,
       "red_flag": false,
       "float": "810K",
-      "volume": "1.17M",
-      "float_rotation": 1.45,
+      "volume": "1.66M",
+      "float_rotation": 2.04,
       "r1": 0.42,
       "breakdown_head": 0.42,
       "former_runner": true,
@@ -683,7 +744,7 @@
       "target20": 0.43,
       "target30": 0.465,
       "sector": "EDP Services",
-      "scanned_at": "09:39 PM",
+      "scanned_at": "10:52 PM",
       "news": [
         {
           "title": "Dot Ai تكمل عملية استحواذ بقيمة 65 مليون دولار على Envoy Technologies، وتستهدف الامتثال للإدراج في بورصة ناسداك",
@@ -789,7 +850,7 @@
       "session": "regular",
       "rsi": 17.9,
       "ma20": 0.509,
-      "vwap": 0.318,
+      "vwap": 0.317,
       "macd_bullish": true,
       "red_flag": false,
       "float": "50K",
@@ -805,7 +866,7 @@
       "target20": 0.354,
       "target30": 0.384,
       "sector": "Integrated Freight & Logistics",
-      "scanned_at": "09:39 PM",
+      "scanned_at": "10:52 PM",
       "news": [
         {
           "title": "تتقاعد شركة Freight Technologies من الأسهم الممتازة وتمسح ضمانات عام 2023 مع بدء سريان التقسيم العكسي بنسبة 1 مقابل 10",
@@ -842,320 +903,267 @@
       "forecast": "توقع ارتداد فني نحو $0.354 (+20%) ومقاومة $0.341، بشرط تماسك السعر في منطقة الطلب ($0.295) وعدم كسر وقف $0.271."
     },
     {
-      "symbol": "UFG",
-      "name": "Uni-Fuels Holdings Limited Class A Ordinary Shares",
-      "price": 0.864,
-      "track": "pivot",
-      "status": "ارتكاز كلاسيكي (شمعة دوجي + جفاف سيولة + تباطؤ MACD)",
-      "session": "regular",
-      "rsi": 29.0,
-      "ma20": 1.599,
-      "vwap": 0.887,
-      "macd_bullish": true,
-      "red_flag": false,
-      "float": "538K",
-      "volume": "43K",
-      "float_rotation": 0.08,
-      "r1": 0.922,
-      "breakdown_head": 1.02,
-      "former_runner": true,
-      "max_spike": 100.0,
-      "ce_exchange": "nasdaq",
-      "entry": 0.829,
-      "stop": 0.763,
-      "target20": 0.995,
-      "target30": 1.078,
-      "sector": "Oil Refining/Marketing",
-      "scanned_at": "09:39 PM",
-      "news": [
-        {
-          "title": "تعلن Uni-Fuels عن نمو في الإيرادات بنسبة 62% وترفع توجيهاتها للعام بأكمله إلى 410 مليون دولار أمريكي - 430 مليون دولار أمريكي",
-          "title_en": "Uni-Fuels Reports 62% Revenue Growth and Raises Full-Year Guidance to US$410 Million–US$430 Million",
-          "sentiment": "positive",
-          "publisher": "InvestorsHub",
-          "published_at": "2026-11-27 | 06:28 PM",
-          "link": "https://investorshub.advfn.com/market-news/article/40822/uni-fuels-reports-62-revenue-growth-and-raises-full-year-guidance-to-us410-million-us430-million"
-        },
-        {
-          "title": "قد تواجه Uni-Fuels Holdings (NASDAQ:UFG) صعوبة في تخصيص رأس المال",
-          "title_en": "Uni-Fuels Holdings (NASDAQ:UFG) Could Be Struggling To Allocate Capital",
-          "sentiment": "neutral",
-          "publisher": "Simply Wall St.",
-          "published_at": "2026-01-13 | 02:01 PM",
-          "link": "https://finance.yahoo.com/news/uni-fuels-holdings-nasdaq-ufg-110109829.html"
-        }
-      ],
-      "short_avail": "95K",
-      "short_avail_num": 95000,
-      "borrow_fee": "34.0%",
-      "borrow_fee_num": 34.0,
-      "score": 92.0,
-      "confidence_pct": 85,
-      "confidence_grade": "A+ (ارتكاز مكتمل)",
-      "forecast": "توقع ارتداد فني نحو $0.995 (+20%) ومقاومة $0.922، بشرط تماسك السعر في منطقة الطلب ($0.829) وعدم كسر وقف $0.763."
-    },
-    {
       "symbol": "AIOK",
       "name": "AI OKTO Corp.",
-      "price": 7.55,
+      "price": 7.62,
       "track": "momentum",
-      "status": "انفجار زخم (+36%)",
+      "status": "انفجار زخم (+38%)",
       "session": "regular",
-      "rsi": 63.4,
-      "ma20": 5.267,
-      "vwap": 7.77,
+      "rsi": 63.7,
+      "ma20": 5.271,
+      "vwap": 7.768,
       "macd_bullish": true,
       "red_flag": false,
       "float": "4.32M",
-      "volume": "835K",
-      "float_rotation": 0.19,
+      "volume": "862K",
+      "float_rotation": 0.2,
       "r1": 8.74,
       "breakdown_head": 11.521,
       "former_runner": true,
       "max_spike": 267.0,
       "ce_exchange": "nasdaq",
-      "entry": 7.399,
-      "stop": 6.807,
-      "target20": 8.879,
-      "target30": 9.619,
+      "entry": 7.468,
+      "stop": 6.871,
+      "target20": 8.962,
+      "target30": 9.708,
       "sector": "غير محدد",
-      "scanned_at": "09:39 PM",
+      "scanned_at": "10:52 PM",
       "news": [],
       "short_avail": "150K",
       "short_avail_num": 150000,
-      "borrow_fee": "259.6%",
-      "borrow_fee_num": 259.6,
+      "borrow_fee": "257.7%",
+      "borrow_fee_num": 257.7,
       "score": 90.0,
       "confidence_pct": 84,
       "confidence_grade": "A+ (زخم قيادي)",
-      "forecast": "توقع استمرار الموجة نحو هدف $8.879 (+20%)، بشرط الثبات أعلى VWAP ($7.77) وعدم كسر وقف $6.807."
+      "forecast": "توقع استمرار الموجة نحو هدف $8.962 (+20%)، بشرط الثبات أعلى VWAP ($7.768) وعدم كسر وقف $6.871."
     }
   ],
   "news": [
     {
-      "symbol": "INOD",
-      "title": "دعوى قضائية ضد شركة Innodata Inc. بسبب انتهاكات قانون الأوراق المالية - اتصل بمجموعة DJS القانونية لمناقشة حقوقك - INOD",
-      "title_en": "Innodata Inc. Sued for Securities Law Violations - Contact the DJS Law Group to Discuss Your Rights - INOD",
-      "sentiment": "neutral",
-      "publisher": "PRNewsWire",
-      "published_at": "2026-12-14 | 04:34 PM",
-      "link": "https://www.prnewswire.com/news-releases/innodata-inc-sued-for-securities-law-violations---contact-the-djs-law-group-to-discuss-your-rights--inod-302966780.html"
+      "symbol": "COST",
+      "title": "لا يزال لدى كوستكو مجال لكسب حصة في السوق ولكن مساحة أقل للحشد: المحللون",
+      "title_en": "Costco still has room to gain market share but less room to rally: analysts",
+      "sentiment": "positive",
+      "publisher": "Proactive Investors",
+      "published_at": "2026-12-14 | 05:41 PM",
+      "link": "https://www.proactiveinvestors.com/companies/news/1103516"
     },
     {
-      "symbol": "MNTK",
-      "title": "دعوى قضائية ضد شركة Montauk Renewables, Inc. بسبب انتهاكات قانون الأوراق المالية - تواصل مع مجموعة قانون DJS لمناقشة حقوقك - MNTK",
-      "title_en": "Montauk Renewables, Inc. Sued for Securities Law Violations - Contact the DJS Law Group to Discuss Your Rights - MNTK",
-      "sentiment": "neutral",
-      "publisher": "PRNewsWire",
-      "published_at": "2026-12-14 | 04:34 PM",
-      "link": "https://www.prnewswire.com/news-releases/montauk-renewables-inc-sued-for-securities-law-violations---contact-the-djs-law-group-to-discuss-your-rights--mntk-302966791.html"
+      "symbol": "AVAV",
+      "title": "إعادة ضبط التقييمات مع تزايد الرياح الخلفية لصندوق الاستثمار المتداول لتكنولوجيا الدفاع",
+      "title_en": "Valuations Resetting as Tailwinds Build for This Defense Tech ETF",
+      "sentiment": "positive",
+      "publisher": "ETF Trends",
+      "published_at": "2026-12-14 | 05:41 PM",
+      "link": "https://www.etftrends.com/thematic-investing-content-hub/valuations-resetting-tailwinds-build-defense-tech-etf-drnz/"
     },
     {
-      "symbol": "FMC",
-      "title": "يتمتع مستثمرو FMC بفرصة قيادة دعوى احتيال في الأوراق المالية لشركة FMC بموجب قانون SBS",
-      "title_en": "FMC Investors Have Opportunity to Lead FMC Corporation Securities Fraud Lawsuit with SBS Law",
+      "symbol": "ETR",
+      "title": "استثمار Meta بقيمة مليون دولار هو الأول من التزام بقيمة 120 مليون دولار أمريكي لصالح The Power to Care، لدعم عملاء Entergy Louisiana المحتاجين.",
+      "title_en": "Meta's $1M investment the first of $120M commitment to The Power to Care, supporting Entergy Louisiana customers in need",
+      "sentiment": "neutral",
+      "publisher": "PRNewsWire",
+      "published_at": "2026-12-14 | 05:41 PM",
+      "link": "https://www.prnewswire.com/news-releases/metas-1m-investment-the-first-of-120m-commitment-to-the-power-to-care-supporting-entergy-louisiana-customers-in-need-302966933.html"
+    },
+    {
+      "symbol": "SE",
+      "title": "بي بي توقع صفقة بقيمة 3.6 مليار دولار للخروج من بحر الشمال في المملكة المتحدة بعد 60 عامًا",
+      "title_en": "BP Inks $3.6 Billion Deal To Exit U.K. North Sea After 60 Years",
+      "sentiment": "positive",
+      "publisher": "Forbes",
+      "published_at": "2026-12-14 | 05:40 PM",
+      "link": "https://www.forbes.com/sites/gauravsharma/2026/12/14/bp-inks-36-billion-deal-to-exit-uk-north-sea-after-60-years/"
+    },
+    {
+      "symbol": "IOT",
+      "title": "الإشارة: يمكن أن يكون لسهم Samsara بداية قوية حتى عام 2027",
+      "title_en": "Signal: Samsara Stock Could Have a Strong Start to 2027",
+      "sentiment": "positive",
+      "publisher": "Schaeffers Research",
+      "published_at": "2026-12-14 | 05:39 PM",
+      "link": "https://www.schaeffersresearch.com/content/analysis/2026/12/14/signal-samsara-stock-could-have-a-strong-start-to-2027"
+    },
+    {
+      "symbol": "P-PLYR",
+      "title": "تعرضت ديموقراطية أريزونا لحظر من شركة Polymarket لمدة خمس سنوات بسبب رهان مزعوم بقيمة 75 دولارًا على انتخابها",
+      "title_en": "Arizona Democrat slapped with five-year Polymarket ban over alleged $75 bet on her own election",
+      "sentiment": "neutral",
+      "publisher": "New York Post",
+      "published_at": "2026-12-14 | 05:38 PM",
+      "link": "https://nypost.com/2026/12/14/business/arizona-democrat-slapped-with-five-year-polymarket-ban-over-alleged-75-bet-on-her-own-election/"
+    },
+    {
+      "symbol": "P-OPEA",
+      "title": "يوفر Skydive من OpenAI استخدامًا عالي السرعة للكمبيوتر يتم التحكم فيه صوتيًا",
+      "title_en": "OpenAI's Skydive offers high-speed voice-controlled computer use",
+      "sentiment": "neutral",
+      "publisher": "TechCrunch",
+      "published_at": "2026-12-14 | 05:38 PM",
+      "link": "https://techcrunch.com/2026/12/14/openais-skydive-offers-high-speed-voice-controlled-computer-use/"
+    },
+    {
+      "symbol": "MNTN",
+      "title": "اقتراب الموعد النهائي لمستثمري MNTN: تذكر شركة Faruqi & Faruqi, LLP مستثمري MNTN (MNTN) بدعوى قضائية جماعية في الأوراق المالية بالموعد النهائي في 19 يناير 2027",
+      "title_en": "MNTN INVESTOR DEADLINE APPROACHING: Faruqi & Faruqi, LLP Reminds MNTN (MNTN) Investors of Securities Class Action Lawsuit Deadline on January 19, 2027",
       "sentiment": "negative",
-      "publisher": "PRNewsWire",
-      "published_at": "2026-12-14 | 04:32 PM",
-      "link": "https://www.prnewswire.com/news-releases/fmc-investors-have-opportunity-to-lead-fmc-corporation-securities-fraud-lawsuit-with-sbs-law-302966774.html"
+      "publisher": "Newsfile Corp",
+      "published_at": "2026-12-14 | 05:38 PM",
+      "link": "https://www.newsfilecorp.com/release/328643/MNTN-INVESTOR-DEADLINE-APPROACHING-Faruqi-Faruqi-LLP-Reminds-MNTN-MNTN-Investors-of-Securities-Class-Action-Lawsuit-Deadline-on-January-19-2027"
     },
     {
-      "symbol": "FMC",
-      "title": "دعوى قضائية ضد شركة FMC بسبب مخالفات قانون الأوراق المالية - اتصل بالمجموعة القانونية DJS لمناقشة حقوقك - FMC",
-      "title_en": "FMC Corporation Sued for Securities Law Violations - Contact the DJS Law Group to Discuss Your Rights - FMC",
-      "sentiment": "neutral",
-      "publisher": "PRNewsWire",
-      "published_at": "2026-12-14 | 04:32 PM",
-      "link": "https://www.prnewswire.com/news-releases/fmc-corporation-sued-for-securities-law-violations---contact-the-djs-law-group-to-discuss-your-rights--fmc-302966772.html"
-    },
-    {
-      "symbol": "MNTK",
-      "title": "لدى مستثمري MNTK فرصة لقيادة دعوى الاحتيال في الأوراق المالية لشركة Montauk Renewables, Inc. مع قانون SBS",
-      "title_en": "MNTK Investors Have Opportunity to Lead Montauk Renewables, Inc. Securities Fraud Lawsuit with SBS Law",
+      "symbol": "OI",
+      "title": "اقتراب الموعد النهائي لمستثمري OI: تذكر شركة Faruqi & Faruqi, LLP شركة O-I Glass (OI) لمستثمري الأوراق المالية بالموعد النهائي لدعوى الدعوى الجماعية في 28 ديسمبر 2026",
+      "title_en": "OI INVESTOR DEADLINE APPROACHING: Faruqi & Faruqi, LLP Reminds O-I Glass (OI) Investors of Securities Class Action Lawsuit Deadline on December 28, 2026",
       "sentiment": "negative",
-      "publisher": "PRNewsWire",
-      "published_at": "2026-12-14 | 04:32 PM",
-      "link": "https://www.prnewswire.com/news-releases/mntk-investors-have-opportunity-to-lead-montauk-renewables-inc-securities-fraud-lawsuit-with-sbs-law-302966778.html"
+      "publisher": "Newsfile Corp",
+      "published_at": "2026-12-14 | 05:37 PM",
+      "link": "https://www.newsfilecorp.com/release/328641/OI-INVESTOR-DEADLINE-APPROACHING-Faruqi-Faruqi-LLP-Reminds-OI-Glass-OI-Investors-of-Securities-Class-Action-Lawsuit-Deadline-on-December-28-2026"
     },
     {
-      "symbol": "UAL",
-      "title": "تقدم UAL رحلة حصرية إلى سابورو مع تجربة فيل روزنتال",
-      "title_en": "UAL Offers Exclusive Sapporo Trip With Phil Rosenthal Experience",
-      "sentiment": "neutral",
-      "publisher": "Zacks Investment Research",
-      "published_at": "2026-12-14 | 04:30 PM",
-      "link": "https://www.zacks.com/stock/news/3045265/ual-offers-exclusive-sapporo-trip-with-phil-rosenthal-experience?cid=CS-STOCKNEWSAPI-FT-analyst_blog|company_news_corporate_actions-3045265"
+      "symbol": "NVDA",
+      "title": "يضغط أعضاء مجلس الشيوخ من أجل الوقف الفوري لمبيعات شرائح Nvidia AI إلى الصين وجنوب شرق آسيا",
+      "title_en": "Senators push for an immediate halt of Nvidia AI chip sales to China and Southeast Asia",
+      "sentiment": "negative",
+      "publisher": "Market Watch",
+      "published_at": "2026-12-14 | 05:37 PM",
+      "link": "https://www.marketwatch.com/story/senators-push-for-an-immediate-halt-of-nvidia-ai-chip-sales-to-china-and-southeast-asia-66c2ec36"
     },
     {
       "symbol": "ANT",
-      "title": "هل يمكن أن يساعدك استثمار 100 دولار شهريًا في الأنثروبيك على التقاعد كمليونير؟",
-      "title_en": "Could Investing $100 a Month in Anthropic Help You Retire a Millionaire?",
+      "title": "يحذر داريو أمودي من الأنثروبيك من \"تأثير كرة الثلج\" في الذكاء الاصطناعي الذي يتقدم خارج نطاق سيطرة الإنسان",
+      "title_en": "Anthropic's Dario Amodei warns of ‘snowball effect' in AI advancing beyond human control",
+      "sentiment": "negative",
+      "publisher": "New York Post",
+      "published_at": "2026-12-14 | 05:36 PM",
+      "link": "https://nypost.com/2026/12/14/business/anthropics-dario-amodei-warns-of-ai-snowball-effect/"
+    },
+    {
+      "symbol": "PTLO",
+      "title": "اقتراب الموعد النهائي لمستثمري PTLO: تذكر شركة Faruqi & Faruqi, LLP مستثمري Portillo (PTLO) في الدعوى الجماعية للأوراق المالية بالموعد النهائي في 11 يناير 2027",
+      "title_en": "PTLO INVESTOR DEADLINE APPROACHING: Faruqi & Faruqi, LLP Reminds Portillo's (PTLO) Investors of Securities Class Action Lawsuit Deadline on January 11, 2027",
+      "sentiment": "negative",
+      "publisher": "Newsfile Corp",
+      "published_at": "2026-12-14 | 05:36 PM",
+      "link": "https://www.newsfilecorp.com/release/328638/PTLO-INVESTOR-DEADLINE-APPROACHING-Faruqi-Faruqi-LLP-Reminds-Portillos-PTLO-Investors-of-Securities-Class-Action-Lawsuit-Deadline-on-January-11-2027"
+    },
+    {
+      "symbol": "P-OPEA",
+      "title": "تطرح OpenAI تقنية الذكاء الاصطناعي التي تتيح للمستخدمين التحكم في جهاز الكمبيوتر من خلال التحدث إليه",
+      "title_en": "OpenAI rolls out AI that lets users control a computer by talking to it",
       "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-14 | 04:30 PM",
-      "link": "https://www.fool.com/investing/2026/12/14/could-investing-usd100-a-month-in-anthropic-help-you-retire-a-millionaire/"
+      "publisher": "CNBC",
+      "published_at": "2026-12-14 | 05:35 PM",
+      "link": "https://www.cnbc.com/2026/12/14/openai-rolls-out-skydive-lets-users-control-computer-by-talking-to-it.html"
+    },
+    {
+      "symbol": "FDIS",
+      "title": "FDIS: لوحة معلومات القطاع التقديري للمستهلك لشهر ديسمبر",
+      "title_en": "FDIS: Consumer Discretionary Sector Dashboard For  December",
+      "sentiment": "neutral",
+      "publisher": "Seeking Alpha",
+      "published_at": "2026-12-14 | 05:35 PM",
+      "link": "https://seekingalpha.com/article/4977724-fdis-consumer-discretionary-sector-dashboard-for-december"
+    },
+    {
+      "symbol": "DOX",
+      "title": "يتمتع مستثمرو DOX بفرصة الانضمام إلى تحقيقات Amdocs المحدودة في مجال الاحتيال من خلال قانون SBS",
+      "title_en": "DOX Investors Have Opportunity to Join Amdocs Limited Fraud Investigation with SBS Law",
+      "sentiment": "negative",
+      "publisher": "PRNewsWire",
+      "published_at": "2026-12-14 | 05:35 PM",
+      "link": "https://www.prnewswire.com/news-releases/dox-investors-have-opportunity-to-join-amdocs-limited-fraud-investigation-with-sbs-law-302966797.html"
+    },
+    {
+      "symbol": "ALHC",
+      "title": "يتمتع مستثمرو ALHC بفرصة الانضمام إلى تحقيقات Alignment Healthcare, Inc. في عمليات الاحتيال مع شركة Schall Law Firm",
+      "title_en": "ALHC Investors Have Opportunity to Join Alignment Healthcare, Inc. Fraud Investigation with the Schall Law Firm",
+      "sentiment": "negative",
+      "publisher": "PRNewsWire",
+      "published_at": "2026-12-14 | 05:35 PM",
+      "link": "https://www.prnewswire.com/news-releases/alhc-investors-have-opportunity-to-join-alignment-healthcare-inc-fraud-investigation-with-the-schall-law-firm-302966813.html"
     },
     {
       "symbol": "ORCL",
-      "title": "لماذا ارتفع سهم Oracle اليوم؟",
-      "title_en": "Why Oracle Stock Is Up Today",
+      "title": "يرى تجار الخيارات تحركات كبيرة لأرباح أوراكل. هنا الصفقات",
+      "title_en": "Options traders see big moves for Oracle's earnings. Here are the trades",
       "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-14 | 04:30 PM",
-      "link": "https://www.fool.com/investing/2026/12/14/why-oracle-stock-is-up-today/"
+      "publisher": "CNBC",
+      "published_at": "2026-12-14 | 05:34 PM",
+      "link": "https://www.cnbc.com/2026/12/14/options-traders-see-big-moves-for-oracles-earnings-here-are-the-trades.html"
     },
     {
-      "symbol": "HTGC",
-      "title": "Hercules Capital: عائد قوي بنسبة 12% مع محرك النمو الخفي",
-      "title_en": "Hercules Capital: Powerful 12% Yield With Hidden Growth Engine",
+      "symbol": "ZDGE",
+      "title": "Zedge, Inc. (ZDGE) نص مكالمة أرباح الربع الأول من عام 2027",
+      "title_en": "Zedge, Inc. (ZDGE) Q1 2027 Earnings Call Transcript",
+      "sentiment": "neutral",
+      "publisher": "Seeking Alpha",
+      "published_at": "2026-12-14 | 05:34 PM",
+      "link": "https://seekingalpha.com/article/4977696-zedge-inc-zdge-q1-2027-earnings-call-transcript"
+    },
+    {
+      "symbol": "YRD",
+      "title": "اقتراب الموعد النهائي لمستثمري YRD: تذكر شركة Faruqi & Faruqi, LLP مستثمري شركة Yiren Digital (YRD) بدعوى قضائية جماعية في الأوراق المالية بالموعد النهائي في 28 ديسمبر 2026",
+      "title_en": "YRD INVESTOR DEADLINE APPROACHING: Faruqi & Faruqi, LLP Reminds Yiren Digital (YRD) Investors of Securities Class Action Lawsuit Deadline on December 28, 2026",
+      "sentiment": "negative",
+      "publisher": "Newsfile Corp",
+      "published_at": "2026-12-14 | 05:34 PM",
+      "link": "https://www.newsfilecorp.com/release/328637/YRD-INVESTOR-DEADLINE-APPROACHING-Faruqi-Faruqi-LLP-Reminds-Yiren-Digital-YRD-Investors-of-Securities-Class-Action-Lawsuit-Deadline-on-December-28-2026"
+    },
+    {
+      "symbol": "P-OPEA",
+      "title": "يتيح Skydive من OpenAI لـ ChatGPT تشغيل جهاز Mac الخاص بك عن طريق الصوت، مما يقلل أوقات المهام من 11 دقيقة إلى دقيقتين",
+      "title_en": "OpenAI's Skydive lets ChatGPT run your Mac by voice, cutting task times from 11 minutes to 2",
+      "sentiment": "negative",
+      "publisher": "StockAnalysis",
+      "published_at": "2026-12-14 | 05:32 PM",
+      "link": "https://stockanalysis.com/news/openai-skydive-voice-computer-control/"
+    },
+    {
+      "symbol": "TRIN",
+      "title": "رأس المال الثالوث: قسط الدهون وعائد الأرباح المزدوج",
+      "title_en": "Trinity Capital: Fat Premium And Double-Digit Dividend Yield",
       "sentiment": "positive",
       "publisher": "Seeking Alpha",
-      "published_at": "2026-12-14 | 04:30 PM",
-      "link": "https://seekingalpha.com/article/4977682-hercules-capital-powerful-12-percent-yield-with-hidden-growth-engine"
+      "published_at": "2026-12-14 | 05:31 PM",
+      "link": "https://seekingalpha.com/article/4977721-trinity-capital-fat-premium-and-double-digit-dividend-yield"
     },
     {
-      "symbol": "BA",
-      "title": "رفعت كابلان فوكس دعوى جماعية للأوراق المالية ضد شركة Boeing (NYSE: BA) وتشجع المستثمرين على الاتصال بالشركة قبل 2 فبراير 2027",
-      "title_en": "Kaplan Fox Has Filed a Securities Class Action Against The Boeing Company (NYSE: BA) and Encourages Investors to Contact the Firm Before February 2, 2027",
-      "sentiment": "positive",
-      "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-14 | 04:30 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/14/3421103/1020/en/kaplan-fox-has-filed-a-securities-class-action-against-the-boeing-company-nyse-ba-and-encourages-investors-to-contact-the-firm-before-february-2-2027.html"
+      "symbol": "SNDK",
+      "title": "لماذا ظهرت أسهم سانديسك اليوم؟",
+      "title_en": "Why Did Sandisk Stock Pop Today?",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-14 | 05:31 PM",
+      "link": "https://www.fool.com/investing/2026/12/14/why-did-sandisk-stock-pop-today/"
     },
     {
-      "symbol": "BBW",
-      "title": "دعوى قضائية ضد شركة Build-A-Bear Workshop, Inc. بسبب انتهاكات قانون الأوراق المالية - اتصل بمجموعة DJS Law لمناقشة حقوقك - BBW",
-      "title_en": "Build-A-Bear Workshop, Inc. Sued for Securities Law Violations - Contact the DJS Law Group to Discuss Your Rights - BBW",
+      "symbol": "PFE",
+      "title": "في مثل هذا اليوم من عام 2020، أغلقت شركة Pfizer عند سعر 28.76 دولارًا أمريكيًا مع بدء عمليات التطعيم الجماعية ضد فيروس كورونا في الولايات المتحدة، ولكن بعد مرور ست سنوات، اشترى رئيسها التنفيذي 38000 سهم بسعر أقل",
+      "title_en": "On This Day in 2020, Pfizer Closed at $28.76 as U.S. Mass COVID Vaccinations Began, but Six Years Later Its CEO Bought 38,000 Shares for Less",
+      "sentiment": "neutral",
+      "publisher": "24/7 Wall Street",
+      "published_at": "2026-12-14 | 05:30 PM",
+      "link": "https://247wallst.com/investing/2026/12/14/on-this-day-in-2020-pfizer-closed-at-28-76-as-u-s-mass-covid-vaccinations-began-but-six-years-later-its-ceo-bought-38000-shares-for-less/"
+    },
+    {
+      "symbol": "CVR",
+      "title": "شركاء CVR: 3 نصائح أساسية للمستثمرين على المدى الطويل",
+      "title_en": "CVR Partners: 3 Key Takeaways for Long-Term Investors",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-14 | 05:30 PM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/14/cvr-partners-3-key-takeaways-for-long-term-investors/"
+    },
+    {
+      "symbol": "STLD",
+      "title": "شركة Steel Dynamics تعين بول إدجيرلي في مجلس إدارة الشركة",
+      "title_en": "Steel Dynamics Appoints Paul Edgerley to the Company's Board of Directors",
       "sentiment": "neutral",
       "publisher": "PRNewsWire",
-      "published_at": "2026-12-14 | 04:30 PM",
-      "link": "https://www.prnewswire.com/news-releases/build-a-bear-workshop-inc-sued-for-securities-law-violations---contact-the-djs-law-group-to-discuss-your-rights--bbw-302966788.html"
-    },
-    {
-      "symbol": "BBW",
-      "title": "يتمتع مستثمرو BBW بفرصة قيادة دعوى الاحتيال في شركة Build-A-Bear Workshop, Inc. في الأوراق المالية بموجب قانون SBS",
-      "title_en": "BBW Investors Have Opportunity to Lead Build-A-Bear Workshop, Inc. Securities Fraud Lawsuit with SBS Law",
-      "sentiment": "negative",
-      "publisher": "PRNewsWire",
-      "published_at": "2026-12-14 | 04:30 PM",
-      "link": "https://www.prnewswire.com/news-releases/bbw-investors-have-opportunity-to-lead-build-a-bear-workshop-inc-securities-fraud-lawsuit-with-sbs-law-302966769.html"
-    },
-    {
-      "symbol": "META",
-      "title": "طلبت هيئة مراقبة المنافسة في المملكة المتحدة من شركة Meta السماح لعملاء الذكاء الاصطناعي المنافسين بالعمل على WhatsApp",
-      "title_en": "UK's competition watchdog orders Meta to allow rival AI agents to operate on WhatsApp",
-      "sentiment": "neutral",
-      "publisher": "Reuters",
-      "published_at": "2026-12-14 | 04:29 PM",
-      "link": "https://www.reuters.com/technology/uks-competition-watchdog-orders-meta-allow-rival-ai-agents-operate-whatsapp-2026-12-14/"
-    },
-    {
-      "symbol": "NOW",
-      "title": "تصحيح: ServiceNow, Inc. (NYSE: NOW) المستثمرون: Bronstein, Gewirtz & Grossman يرفعون دعوى قضائية جماعية للأوراق المالية - الموعد النهائي للمدعي الرئيسي 11 فبراير 2027 - اتصل بـ Bronstein, Gewirtz & Grossman",
-      "title_en": "CORRECTION: ServiceNow, Inc. (NYSE: NOW) Investors: Bronstein, Gewirtz & Grossman Files Securities Class Action Lawsuit – Lead Plaintiff Deadline February 11, 2027 – Contact Bronstein, Gewirtz & Grossman",
-      "sentiment": "negative",
-      "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-14 | 04:28 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/14/3421101/9788/en/correction-servicenow-inc-nyse-now-investors-bronstein-gewirtz-grossman-files-securities-class-action-lawsuit-lead-plaintiff-deadline-february-11-2027-contact-bronstein-gewirtz-gro.html"
-    },
-    {
-      "symbol": "FRVO",
-      "title": "دعوى قضائية ضد شركة Fervo Energy بسبب انتهاكات قانون الأوراق المالية - اتصل بمجموعة DJS القانونية لمناقشة حقوقك - FRVO",
-      "title_en": "Fervo Energy Company Sued for Securities Law Violations - Contact the DJS Law Group to Discuss Your Rights - FRVO",
-      "sentiment": "neutral",
-      "publisher": "PRNewsWire",
-      "published_at": "2026-12-14 | 04:28 PM",
-      "link": "https://www.prnewswire.com/news-releases/fervo-energy-company-sued-for-securities-law-violations---contact-the-djs-law-group-to-discuss-your-rights---frvo-302966767.html"
-    },
-    {
-      "symbol": "ATCO",
-      "title": "خارج الشبكة في تكساس: Atlas One من AZIO والوديعة البالغة 10 ملايين دولار المدفوعة الآن بالكامل",
-      "title_en": "Off the Grid in Texas: AZIO's Atlas One and the $10 Million Deposit Now Paid in Full",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-14 | 04:28 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/14/3421102/0/en/off-the-grid-in-texas-azio-s-atlas-one-and-the-10-million-deposit-now-paid-in-full.html"
-    },
-    {
-      "symbol": "SBS",
-      "title": "لدى مستثمري FRVO فرصة لقيادة دعوى احتيال في الأوراق المالية لشركة Fervo Energy مع قانون SBS",
-      "title_en": "FRVO Investors Have Opportunity to Lead Fervo Energy Company Securities Fraud Lawsuit with SBS Law",
-      "sentiment": "negative",
-      "publisher": "PRNewsWire",
-      "published_at": "2026-12-14 | 04:28 PM",
-      "link": "https://www.prnewswire.com/news-releases/frvo-investors-have-opportunity-to-lead-fervo-energy-company-securities-fraud-lawsuit-with-sbs-law-302966758.html"
-    },
-    {
-      "symbol": "IVV",
-      "title": "المخاوف من رفع أسعار الفائدة الفيدرالية ترفع الدولار مع تراجع مؤشر ستاندرد آند بورز 500 وبيتكوين",
-      "title_en": "Fed Rate Hike Fears Lift Dollar as S&P 500 and Bitcoin Slide",
-      "sentiment": "neutral",
-      "publisher": "FXEmpire",
-      "published_at": "2026-12-14 | 04:26 PM",
-      "link": "https://www.fxempire.com/forecasts/article/fed-rate-hike-fears-lift-dollar-as-sp-500-and-bitcoin-slide-1652247"
-    },
-    {
-      "symbol": "AAPL",
-      "title": "ترتفع شركة Apple بنسبة 25٪ خلال عام: شراء أو بيع أو الاحتفاظ بأسهم AAPL؟",
-      "title_en": "Apple Rises 25% in a Year: Buy, Sell or Hold the AAPL Stock?",
-      "sentiment": "neutral",
-      "publisher": "Zacks Investment Research",
-      "published_at": "2026-12-14 | 04:26 PM",
-      "link": "https://www.zacks.com/stock/news/3045261/apple-rises-25-in-a-year-buy-sell-or-hold-the-aapl-stock?cid=CS-STOCKNEWSAPI-FT-analyst_blog|most_popular_stocks-3045261"
-    },
-    {
-      "symbol": "LUV",
-      "title": "تخطط LUV لأكبر صالة طيران في الأمريكتين في مطار دنفر",
-      "title_en": "LUV Plans Largest Airline Lounge in the Americas at Denver Airport",
-      "sentiment": "neutral",
-      "publisher": "Zacks Investment Research",
-      "published_at": "2026-12-14 | 04:26 PM",
-      "link": "https://www.zacks.com/stock/news/3045262/luv-plans-largest-airline-lounge-in-the-americas-at-denver-airport?cid=CS-STOCKNEWSAPI-FT-analyst_blog|company_news_corporate_actions-3045262"
-    },
-    {
-      "symbol": "NOW",
-      "title": "تم رفع دعوى جماعية للأوراق المالية ضد شركة ServiceNow, Inc. - الآن يتم تشجيع المستثمرين على الاتصال بشركة Kirby McInerney LLP",
-      "title_en": "Securities Class Action Filed Against ServiceNow, Inc. – NOW Investors Encouraged to Contact Kirby McInerney LLP",
-      "sentiment": "positive",
-      "publisher": "Business Wire",
-      "published_at": "2026-12-14 | 04:26 PM",
-      "link": "https://www.businesswire.com/news/home/20261214100348/en/Securities-Class-Action-Filed-Against-ServiceNow-Inc.-%E2%80%93-NOW-Investors-Encouraged-to-Contact-Kirby-McInerney-LLP/"
-    },
-    {
-      "symbol": "TGT",
-      "title": "كيف يخطط بنك M&T للوصول إلى هدف ROTCE البالغ 17٪ في عام 2027؟",
-      "title_en": "How Does M&T Bank Plan to Reach Its 17% ROTCE Target in 2027?",
-      "sentiment": "neutral",
-      "publisher": "Zacks Investment Research",
-      "published_at": "2026-12-14 | 04:21 PM",
-      "link": "https://www.zacks.com/stock/news/3045258/how-does-m-t-bank-plan-to-reach-its-17-rotce-target-in-2027?cid=CS-STOCKNEWSAPI-FT-analyst_blog|company_news_finance_sector-3045258"
-    },
-    {
-      "symbol": "DELL",
-      "title": "تم تقدير قيمة DELL بأقل من قيمتها عند 8.85X مكرر الربحية: لهذا السبب يجب عليك شراء السهم",
-      "title_en": "DELL is Undervalued at 8.85X P/E: Here's Why You Should Buy the Stock",
-      "sentiment": "positive",
-      "publisher": "Zacks Investment Research",
-      "published_at": "2026-12-14 | 04:20 PM",
-      "link": "https://www.zacks.com/stock/news/3045257/dell-is-undervalued-at-8-85x-p-e-here-s-why-you-should-buy-the-stock?cid=CS-STOCKNEWSAPI-FT-analyst_blog|most_popular_stocks-3045257"
-    },
-    {
-      "symbol": "MRNA",
-      "title": "لقاح الإنفلونزا الخاص بـMRNA يحصل على موافقة CHMP، ويقوم بتحديث البيانات حول علاج المايلوما المتعددة",
-      "title_en": "MRNA's Flu Jab Gets CHMP Nod, Updates Data on Multiple Myeloma Therapy",
-      "sentiment": "neutral",
-      "publisher": "Zacks Investment Research",
-      "published_at": "2026-12-14 | 04:20 PM",
-      "link": "https://www.zacks.com/stock/news/3045259/mrna-s-flu-jab-gets-chmp-nod-updates-data-on-multiple-myeloma-therapy?cid=CS-STOCKNEWSAPI-FT-analyst_blog|investment_ideas-3045259"
-    },
-    {
-      "symbol": "NOW",
-      "title": "الآن مبالغ في قيمته عند 15.92X مضاعف الربحية: شراء أو بيع أو الاحتفاظ بالسهم؟",
-      "title_en": "NOW is Overvalued at 15.92X P/E: Buy, Sell or Hold the Stock?",
-      "sentiment": "neutral",
-      "publisher": "Zacks Investment Research",
-      "published_at": "2026-12-14 | 04:20 PM",
-      "link": "https://www.zacks.com/stock/news/3045260/now-is-overvalued-at-15-92x-p-e-buy-sell-or-hold-the-stock?cid=CS-STOCKNEWSAPI-FT-analyst_blog|most_popular_stocks-3045260"
+      "published_at": "2026-12-14 | 05:30 PM",
+      "link": "https://www.prnewswire.com/news-releases/steel-dynamics-appoints-paul-edgerley-to-the-companys-board-of-directors-302966911.html"
     }
   ],
   "history": [],
