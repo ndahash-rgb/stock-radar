@@ -3,607 +3,1289 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>رادار الارتكاز والزخم</title>
-  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <title>رادار الارتكاز والزخم | NEON TERMINAL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0b0f19;
-      --card: #131a2a;
-      --card-border: #1f2b44;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --green: #10b981;
-      --green-bg: rgba(16, 185, 129, 0.14);
-      --orange: #f59e0b;
-      --orange-bg: rgba(245, 158, 11, 0.14);
-      --red: #ef4444;
-      --red-bg: rgba(239, 68, 68, 0.14);
-      --blue: #3b82f6;
-      --blue-bg: rgba(59, 130, 246, 0.14);
-      --purple: #a855f7;
-      --purple-bg: rgba(168, 85, 247, 0.14);
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Tajawal', system-ui, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding: 14px; padding-bottom: 40px; max-width: 600px; margin: 0 auto; }
+      --bg-base: #050811;
+      --bg-card: rgba(11, 17, 32, 0.86);
+      --bg-card-elev: rgba(16, 25, 46, 0.92);
+      --bg-box: rgba(6, 10, 22, 0.78);
+      --border-subtle: rgba(0, 245, 212, 0.16);
+      --border-glow: rgba(0, 245, 212, 0.45);
 
-    .header { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
-    .header-top { display: flex; justify-content: space-between; align-items: center; }
-    .title { font-size: 1.25rem; font-weight: 800; display: flex; align-items: center; gap: 8px; }
-    .dot { width: 10px; height: 10px; background: var(--green); border-radius: 50%; box-shadow: 0 0 10px var(--green); }
-    .updated { font-size: 0.75rem; color: var(--muted); background: var(--card); padding: 5px 10px; border-radius: 20px; border: 1px solid var(--card-border); width: fit-content; }
+      --neon-cyan: #00f5d4;
+      --neon-blue: #00bbf9;
+      --neon-green: #00ff88;
+      --neon-orange: #ff9f1c;
+      --neon-red: #ff2a6d;
+      --neon-purple: #c77dff;
 
-    .main-tabs { display: flex; gap: 6px; margin-bottom: 14px; background: var(--card); padding: 6px; border-radius: 14px; border: 1px solid var(--card-border); overflow-x: auto; scrollbar-width: none; }
-    .main-tabs::-webkit-scrollbar { display: none; }
-    .main-tab { background: transparent; border: none; color: var(--muted); padding: 8px 12px; border-radius: 10px; font-size: 0.85rem; font-weight: 700; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
-    .main-tab.active { background: var(--blue); color: #fff; }
-
-    .filters { display: flex; gap: 8px; margin-bottom: 14px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
-    .filters::-webkit-scrollbar { display: none; }
-    .filter-btn { background: var(--card); border: 1px solid var(--card-border); color: var(--muted); padding: 7px 14px; border-radius: 20px; font-size: 0.82rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
-    .filter-btn.active { background: var(--text); color: var(--bg); border-color: var(--text); }
-
-    .card { background: var(--card); border: 1px solid var(--card-border); border-radius: 16px; padding: 14px; margin-bottom: 14px; }
-    .card.pivot { border-right: 4px solid var(--green); }
-    .card.momentum { border-right: 4px solid var(--orange); }
-
-    .card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; }
-    .sym-wrap { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .symbol { font-size: 1.35rem; font-weight: 800; letter-spacing: 0.5px; direction: ltr; }
-    .badge { font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: 6px; }
-    .badge.pivot { background: var(--green-bg); color: var(--green); }
-    .badge.momentum { background: var(--orange-bg); color: var(--orange); }
-    .badge.ipo { background: var(--purple-bg); color: var(--purple); }
-    .badge.runner { background: rgba(239, 68, 68, 0.18); color: #fb923c; border: 1px solid rgba(251, 146, 60, 0.45); }
-    .scan-time { font-size: 0.72rem; color: var(--muted); background: #0b0f19; padding: 2px 7px; border-radius: 6px; border: 1px solid var(--card-border); direction: ltr; }
-    .price { font-size: 1.25rem; font-weight: 800; direction: ltr; color: #fff; }
-    .company { font-size: 0.78rem; color: var(--muted); margin-bottom: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-    .metrics { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 12px; }
-    .pill { background: #0b0f19; border: 1px solid var(--card-border); padding: 4px 9px; border-radius: 8px; font-size: 0.74rem; color: var(--muted); display: inline-flex; align-items: center; gap: 4px; }
-    .pill strong { color: var(--text); direction: ltr; display: inline-block; }
-    .pill.m-green { border-color: rgba(16, 185, 129, 0.45); background: var(--green-bg); color: var(--green); }
-    .pill.m-green strong { color: #fff; }
-    .pill.m-orange { border-color: rgba(245, 158, 11, 0.45); background: var(--orange-bg); color: var(--orange); }
-    .pill.m-orange strong { color: #fff; }
-    .pill.m-red { border-color: rgba(239, 68, 68, 0.5); background: var(--red-bg); color: var(--red); }
-    .pill.m-red strong { color: #fff; }
-    .pill.m-blue { border-color: rgba(59, 130, 246, 0.45); background: var(--blue-bg); color: #60a5fa; }
-    .pill.m-blue strong { color: #fff; }
-    .pill.m-purple { border-color: rgba(168, 85, 247, 0.45); background: var(--purple-bg); color: #c084fc; }
-    .pill.m-purple strong { color: #fff; }
-
-    .plan { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 10px; }
-    .box { background: #0b0f19; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--card-border); }
-    .box-title { font-size: 0.72rem; color: var(--muted); margin-bottom: 2px; }
-    .box-val { font-size: 0.98rem; font-weight: 800; direction: ltr; text-align: right; }
-    .box.entry .box-val { color: var(--blue); }
-    .box.stop .box-val { color: var(--red); }
-    .box.target .box-val { color: var(--green); }
-    .box-sub { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
-
-    .levels-bar { display: flex; gap: 8px; flex-wrap: wrap; background: #0b0f19; border: 1px solid var(--card-border); border-radius: 10px; padding: 7px 10px; margin-bottom: 10px; font-size: 0.75rem; color: var(--muted); }
-    .levels-bar strong { color: #fff; direction: ltr; display: inline-block; }
-
-    .card-news { background: #0b0f19; border: 1px solid var(--card-border); border-radius: 10px; padding: 8px 10px; margin-bottom: 10px; }
-    .card-news-hdr { font-size: 0.72rem; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
-    .mini-news { display: flex; align-items: flex-start; gap: 7px; text-decoration: none; color: var(--text); font-size: 0.8rem; line-height: 1.45; padding: 5px 0; border-top: 1px solid rgba(31, 43, 68, 0.6); }
-    .mini-news:first-of-type { border-top: none; padding-top: 0; }
-    .mini-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; margin-top: 6px; }
-    .mini-dot.positive { background: var(--green); }
-    .mini-dot.negative { background: var(--red); }
-    .mini-dot.neutral { background: var(--orange); }
-    .mini-time { display: block; font-size: 0.68rem; color: var(--muted); margin-top: 2px; direction: ltr; text-align: right; }
-
-    .tv-btn {
-      display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%;
-      padding: 9px 12px; background: var(--blue-bg); border: 1px solid rgba(59, 130, 246, 0.35);
-      color: #60a5fa; text-decoration: none; border-radius: 10px; font-size: 0.85rem; font-weight: 700;
-    }
-    .tv-btn:active { background: var(--blue); color: #fff; }
-    .tv-mini {
-      display: inline-block; margin-top: 4px; font-size: 0.72rem; font-weight: 700;
-      color: #60a5fa; text-decoration: none; background: var(--blue-bg); padding: 3px 8px; border-radius: 6px;
+      --text-main: #eef6ff;
+      --text-dim: #8ea4c8;
+      --text-muted: #5c7194;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
     }
 
-    .news-item { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
-    .sent-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; margin-top: 16px; }
-    .sent-dot.positive { background: var(--green); box-shadow: 0 0 8px var(--green); }
-    .sent-dot.negative { background: var(--red); box-shadow: 0 0 8px var(--red); }
-    .sent-dot.neutral { background: var(--orange); box-shadow: 0 0 8px var(--orange); }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
-    .news-card { flex: 1; display: block; text-decoration: none; color: inherit; background: var(--card); border: 1px solid var(--card-border); border-radius: 14px; padding: 12px 14px; }
-    .news-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; font-size: 0.75rem; color: var(--muted); }
-    .news-sym { background: var(--blue-bg); color: var(--blue); font-weight: 800; padding: 2px 8px; border-radius: 6px; direction: ltr; }
-    .news-time { font-size: 0.72rem; color: var(--muted); background: #0b0f19; padding: 2px 7px; border-radius: 6px; border: 1px solid var(--card-border); direction: ltr; }
-    .news-title { font-size: 0.94rem; font-weight: 700; line-height: 1.5; color: var(--text); text-align: right; }
+    body {
+      font-family: 'Cairo', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(0, 245, 212, 0.11), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(199, 125, 255, 0.10), transparent 38%),
+        radial-gradient(circle at 50% 95%, rgba(0, 187, 249, 0.08), transparent 45%);
+      background-attachment: fixed;
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.55;
+      padding-bottom: 48px;
+      -webkit-font-smoothing: antialiased;
+    }
 
-    .earn-tag { font-size: 0.7rem; font-weight: 700; padding: 2px 7px; border-radius: 6px; }
-    .earn-tag.positive { background: var(--green-bg); color: var(--green); }
-    .earn-tag.negative { background: var(--red-bg); color: var(--red); }
-    .earn-tag.neutral { background: var(--orange-bg); color: var(--orange); }
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+      direction: ltr;
+      unicode-bidi: embed;
+    }
 
-    .perf-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
-    .stat-box { background: var(--card); border: 1px solid var(--card-border); border-radius: 12px; padding: 10px; text-align: center; }
-    .stat-label { font-size: 0.72rem; color: var(--muted); margin-bottom: 4px; }
-    .stat-num { font-size: 1.15rem; font-weight: 800; direction: ltr; }
-    .pos { color: var(--green); }
-    .neg { color: var(--red); }
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(5, 8, 17, 0.84);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(0, 245, 212, 0.22);
+      box-shadow: 0 4px 28px rgba(0, 0, 0, 0.55), 0 1px 12px rgba(0, 245, 212, 0.08);
+    }
 
-    .list-row { flex: 1; background: var(--card); border: 1px solid var(--card-border); border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    .news-item .list-row { margin-bottom: 0; }
-    .list-row.perf-hit { border: 1px solid rgba(16, 185, 129, 0.45); border-right: 5px solid var(--green); background: linear-gradient(90deg, var(--card) 0%, rgba(16, 185, 129, 0.14) 100%); }
-    .list-row.perf-stop { border: 1px solid rgba(239, 68, 68, 0.45); border-right: 5px solid var(--red); background: linear-gradient(90deg, var(--card) 0%, rgba(239, 68, 68, 0.14) 100%); }
-    .list-row.perf-active { border-right: 4px solid var(--blue); }
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 16px 10px;
+    }
 
-    .row-left { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-    .row-right { text-align: left; display: flex; flex-direction: column; gap: 5px; align-items: flex-end; flex-shrink: 0; }
-    .pct-box { padding: 5px 10px; border-radius: 10px; text-align: center; min-width: 74px; }
-    .pct-box.pos-bg { background: var(--green-bg); border: 1px solid rgba(16, 185, 129, 0.35); color: var(--green); }
-    .pct-box.neg-bg { background: var(--red-bg); border: 1px solid rgba(239, 68, 68, 0.35); color: var(--red); }
-    .pct-label { font-size: 0.65rem; color: var(--muted); display: block; }
-    .pct-val { font-size: 1.15rem; font-weight: 800; direction: ltr; display: block; }
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
 
-    .status-tag { font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 6px; }
-    .status-hit { background: var(--green); color: #052e16; }
-    .status-stop { background: var(--red); color: #fff; }
-    .status-active { background: var(--blue-bg); color: var(--blue); }
-    .date-pill { font-size: 0.78rem; font-weight: 700; background: #0b0f19; border: 1px solid var(--card-border); padding: 4px 9px; border-radius: 8px; direction: ltr; color: var(--text); }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
 
-    .section { display: none; }
-    .section.active { display: block; }
-    .empty { text-align: center; padding: 40px 20px; color: var(--muted); background: var(--card); border-radius: 16px; border: 1px dashed var(--card-border); }
-    .refresh-btn { margin-top: 12px; background: var(--blue); color: #fff; border: none; padding: 8px 16px; border-radius: 8px; font-weight: 700; cursor: pointer; }
+    .pulse-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--neon-cyan);
+      box-shadow: 0 0 10px var(--neon-cyan), 0 0 22px var(--neon-cyan);
+      animation: pulse 1.8s infinite ease-in-out;
+      flex-shrink: 0;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.25); opacity: 0.65; }
+    }
+
+    .brand h1 {
+      font-size: 1.25rem;
+      font-weight: 900;
+      letter-spacing: -0.3px;
+      background: linear-gradient(90deg, #ffffff 0%, var(--neon-cyan) 60%, var(--neon-blue) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 24px rgba(0, 245, 212, 0.25);
+    }
+
+    .meta-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .session-pill {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(0, 245, 212, 0.10);
+      border: 1px solid rgba(0, 245, 212, 0.42);
+      color: var(--neon-cyan);
+      box-shadow: 0 0 12px rgba(0, 245, 212, 0.14);
+    }
+
+    .updated-text {
+      font-size: 0.76rem;
+      color: var(--text-dim);
+    }
+
+    .refresh-btn {
+      background: rgba(0, 187, 249, 0.12);
+      border: 1px solid rgba(0, 187, 249, 0.45);
+      color: var(--neon-blue);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .refresh-btn:hover {
+      background: rgba(0, 187, 249, 0.24);
+      box-shadow: 0 0 14px rgba(0, 187, 249, 0.4);
+      transform: translateY(-1px);
+    }
+
+    /* Navigation Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      flex: 0 0 auto;
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid rgba(142, 164, 200, 0.18);
+      color: var(--text-dim);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      padding: 8px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tab-btn .count-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-main);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(0, 245, 212, 0.18), rgba(0, 187, 249, 0.18));
+      border-color: var(--neon-cyan);
+      color: #ffffff;
+      box-shadow: 0 0 16px rgba(0, 245, 212, 0.28), inset 0 0 10px rgba(0, 245, 212, 0.12);
+    }
+
+    .tab-btn.active .count-badge {
+      background: var(--neon-cyan);
+      color: #041016;
+      font-weight: 800;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1200px;
+      margin: 18px auto 0;
+      padding: 0 14px;
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.25s ease; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Filter Bar */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .filter-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-pill {
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid rgba(142, 164, 200, 0.2);
+      color: var(--text-dim);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .filter-pill.active {
+      border-color: var(--neon-cyan);
+      color: var(--neon-cyan);
+      background: rgba(0, 245, 212, 0.12);
+      box-shadow: 0 0 12px rgba(0, 245, 212, 0.2);
+    }
+
+    .filter-pill.pivot.active {
+      border-color: var(--neon-green);
+      color: var(--neon-green);
+      background: rgba(0, 255, 136, 0.12);
+      box-shadow: 0 0 12px rgba(0, 255, 136, 0.22);
+    }
+
+    .filter-pill.momentum.active {
+      border-color: var(--neon-orange);
+      color: var(--neon-orange);
+      background: rgba(255, 159, 28, 0.12);
+      box-shadow: 0 0 12px rgba(255, 159, 28, 0.22);
+    }
+
+    .search-input {
+      background: rgba(11, 17, 32, 0.9);
+      border: 1px solid rgba(0, 245, 212, 0.25);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.84rem;
+      padding: 7px 14px;
+      border-radius: 999px;
+      outline: none;
+      width: 210px;
+      transition: all 0.2s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--neon-cyan);
+      box-shadow: 0 0 14px rgba(0, 245, 212, 0.28);
+    }
+
+    /* Stock Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(345px, 1fr));
+      gap: 16px;
+    }
+
+    @media (max-width: 480px) {
+      .cards-grid { grid-template-columns: 1fr; }
+      .search-input { width: 100%; }
+    }
+
+    .stock-card {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      overflow: hidden;
+    }
+
+    .stock-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--card-accent, var(--neon-cyan)), transparent);
+      opacity: 0.9;
+    }
+
+    .stock-card.track-pivot { --card-accent: var(--neon-green); border-color: rgba(0, 255, 136, 0.22); }
+    .stock-card.track-momentum { --card-accent: var(--neon-orange); border-color: rgba(255, 159, 28, 0.24); }
+    .stock-card.has-redflag { --card-accent: var(--neon-red); border-color: rgba(255, 42, 109, 0.45); box-shadow: 0 0 22px rgba(255, 42, 109, 0.14); }
+
+    .stock-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--card-accent, var(--neon-cyan));
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.6), 0 0 18px rgba(0, 245, 212, 0.14);
+    }
+
+    /* Card Header */
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .sym-block {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .sym-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .rank-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(0, 245, 212, 0.14);
+      color: var(--neon-cyan);
+      border: 1px solid rgba(0, 245, 212, 0.35);
+    }
+
+    .ticker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.38rem;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: 0.6px;
+      text-shadow: 0 0 12px rgba(255, 255, 255, 0.22);
+    }
+
+    .track-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .track-badge.pivot {
+      background: rgba(0, 255, 136, 0.13);
+      color: var(--neon-green);
+      border: 1px solid rgba(0, 255, 136, 0.45);
+    }
+    .track-badge.momentum {
+      background: rgba(255, 159, 28, 0.14);
+      color: var(--neon-orange);
+      border: 1px solid rgba(255, 159, 28, 0.45);
+    }
+
+    .company-name {
+      font-size: 0.78rem;
+      color: var(--text-dim);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 220px;
+    }
+
+    .price-block {
+      text-align: left;
+      flex-shrink: 0;
+    }
+
+    .live-price {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--neon-cyan);
+      text-shadow: 0 0 14px rgba(0, 245, 212, 0.38);
+    }
+
+    .scan-time {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    /* Status & Badges Row */
+    .status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .status-chip {
+      font-size: 0.77rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #e2eeff;
+    }
+    .status-chip.warn {
+      background: rgba(255, 159, 28, 0.14);
+      border-color: rgba(255, 159, 28, 0.48);
+      color: #ffd166;
+    }
+    .status-chip.danger {
+      background: rgba(255, 42, 109, 0.18);
+      border-color: rgba(255, 42, 109, 0.65);
+      color: #ff6b96;
+      box-shadow: 0 0 12px rgba(255, 42, 109, 0.25);
+    }
+    .status-chip.runner {
+      background: rgba(199, 125, 255, 0.14);
+      border-color: rgba(199, 125, 255, 0.45);
+      color: #e0aaff;
+    }
+
+    /* Confidence & Forecast Neon Box */
+    .forecast-box {
+      background: linear-gradient(135deg, rgba(199, 125, 255, 0.09), rgba(0, 245, 212, 0.07));
+      border: 1px solid rgba(199, 125, 255, 0.34);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .forecast-box.grade-high {
+      background: linear-gradient(135deg, rgba(0, 255, 136, 0.09), rgba(0, 245, 212, 0.06));
+      border-color: rgba(0, 255, 136, 0.38);
+    }
+    .forecast-box.grade-danger {
+      background: linear-gradient(135deg, rgba(255, 42, 109, 0.14), rgba(255, 159, 28, 0.06));
+      border-color: rgba(255, 42, 109, 0.52);
+    }
+
+    .conf-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .conf-grade {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .conf-pct {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--neon-green);
+      text-shadow: 0 0 10px rgba(0, 255, 136, 0.4);
+    }
+    .forecast-box.grade-mid .conf-pct { color: var(--neon-orange); text-shadow: 0 0 10px rgba(255, 159, 28, 0.4); }
+    .forecast-box.grade-danger .conf-pct { color: var(--neon-red); text-shadow: 0 0 10px rgba(255, 42, 109, 0.45); }
+
+    .conf-bar-track {
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .conf-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--neon-blue), var(--neon-green));
+      box-shadow: 0 0 10px rgba(0, 255, 136, 0.55);
+      transition: width 0.4s ease;
+    }
+    .forecast-box.grade-mid .conf-bar-fill {
+      background: linear-gradient(90deg, var(--neon-orange), #ffd166);
+      box-shadow: 0 0 10px rgba(255, 159, 28, 0.5);
+    }
+    .forecast-box.grade-danger .conf-bar-fill {
+      background: linear-gradient(90deg, var(--neon-red), #ff758f);
+      box-shadow: 0 0 10px rgba(255, 42, 109, 0.55);
+    }
+
+    .forecast-text {
+      font-size: 0.79rem;
+      color: #dceaff;
+      line-height: 1.5;
+    }
+
+    /* Trade Levels Strip */
+    .levels-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+    }
+
+    .level-box {
+      background: var(--bg-box);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius-sm);
+      padding: 7px 5px;
+      text-align: center;
+    }
+
+    .level-label {
+      font-size: 0.67rem;
+      color: var(--text-dim);
+      display: block;
+    }
+
+    .level-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.84rem;
+      font-weight: 800;
+      margin-top: 2px;
+      display: block;
+    }
+
+    .level-box.entry { border-color: rgba(0, 187, 249, 0.35); }
+    .level-box.entry .level-val { color: var(--neon-blue); }
+
+    .level-box.stop { border-color: rgba(255, 42, 109, 0.38); }
+    .level-box.stop .level-val { color: var(--neon-red); }
+
+    .level-box.t20 { border-color: rgba(0, 255, 136, 0.35); }
+    .level-box.t20 .level-val { color: var(--neon-green); }
+
+    .level-box.t30 { border-color: rgba(0, 245, 212, 0.35); }
+    .level-box.t30 .level-val { color: var(--neon-cyan); }
+
+    /* Metrics Grid */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+
+    .metric-cell {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: var(--radius-sm);
+      padding: 6px 8px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .m-label {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+    }
+
+    .m-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .m-val.hot { color: var(--neon-orange); }
+    .m-val.good { color: var(--neon-green); }
+    .m-val.alert { color: var(--neon-red); }
+
+    /* Action Links */
+    .links-row {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .ext-link {
+      flex: 1;
+      text-align: center;
+      text-decoration: none;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 6px 8px;
+      border-radius: var(--radius-sm);
+      background: rgba(0, 245, 212, 0.07);
+      border: 1px solid rgba(0, 245, 212, 0.25);
+      color: var(--neon-cyan);
+      transition: all 0.18s ease;
+    }
+
+    .ext-link:hover {
+      background: rgba(0, 245, 212, 0.18);
+      box-shadow: 0 0 12px rgba(0, 245, 212, 0.25);
+    }
+
+    /* Card News */
+    .card-news {
+      border-top: 1px dashed rgba(142, 164, 200, 0.18);
+      padding-top: 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .news-mini {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      text-decoration: none;
+      color: var(--text-dim);
+      font-size: 0.76rem;
+      line-height: 1.45;
+      transition: color 0.15s ease;
+    }
+
+    .news-mini:hover { color: #ffffff; }
+
+    .sent-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-top: 6px;
+      flex-shrink: 0;
+    }
+    .sent-dot.positive { background: var(--neon-green); box-shadow: 0 0 8px var(--neon-green); }
+    .sent-dot.negative { background: var(--neon-red); box-shadow: 0 0 8px var(--neon-red); }
+    .sent-dot.neutral { background: #94a3b8; }
+
+    /* KPI Summary Cards (History / Stats) */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      text-align: center;
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.4);
+    }
+
+    .kpi-label { font-size: 0.78rem; color: var(--text-dim); }
+    .kpi-value {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.55rem;
+      font-weight: 800;
+      margin-top: 4px;
+      color: var(--neon-cyan);
+      text-shadow: 0 0 12px rgba(0, 245, 212, 0.3);
+    }
+    .kpi-value.green { color: var(--neon-green); text-shadow: 0 0 12px rgba(0, 255, 136, 0.3); }
+    .kpi-value.orange { color: var(--neon-orange); }
+
+    /* List Cards (IPOs, Earnings, News, History) */
+    .list-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 12px;
+    }
+
+    .info-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(142, 164, 200, 0.16);
+      border-radius: var(--radius-md);
+      padding: 13px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 0.2s ease;
+    }
+    .info-card:hover { border-color: rgba(0, 245, 212, 0.42); }
+
+    .info-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .info-sym {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--neon-cyan);
+      text-decoration: none;
+    }
+
+    .info-sub {
+      font-size: 0.78rem;
+      color: var(--text-dim);
+    }
+
+    .info-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-main);
+    }
+    .badge-pill.win { background: rgba(0, 255, 136, 0.14); border-color: var(--neon-green); color: var(--neon-green); }
+    .badge-pill.loss { background: rgba(255, 42, 109, 0.16); border-color: var(--neon-red); color: var(--neon-red); }
+    .badge-pill.active { background: rgba(0, 187, 249, 0.15); border-color: var(--neon-blue); color: var(--neon-blue); }
+
+    .empty-state {
+      background: var(--bg-card);
+      border: 1px dashed rgba(0, 245, 212, 0.35);
+      border-radius: var(--radius-lg);
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--text-dim);
+      font-size: 0.92rem;
+    }
+    .empty-state strong {
+      display: block;
+      color: var(--neon-cyan);
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
   </style>
 </head>
 <body>
 
-  <div class="header">
-    <div class="header-top">
-      <div class="title"><span class="dot"></span> رادار الارتكاز والزخم</div>
-    </div>
-    <div class="updated" id="updatedAt">جاري التحميل...</div>
-  </div>
-
-  <div class="main-tabs">
-    <button class="main-tab active" onclick="switchTab('radar', this)">📡 الرادار</button>
-    <button class="main-tab" onclick="switchTab('ipos', this)">🚀 إضافات ناسداك</button>
-    <button class="main-tab" onclick="switchTab('earnings', this)">💰 الأرباح</button>
-    <button class="main-tab" onclick="switchTab('news', this)">🌍 أخبار السوق</button>
-    <button class="main-tab" onclick="switchTab('perf', this)">📊 مستوانا</button>
-  </div>
-
-  <div id="tab-radar" class="section active">
-    <div class="filters">
-      <button class="filter-btn active" onclick="setFilter('all', this)">الكل (<span id="countAll">0</span>)</button>
-      <button class="filter-btn" onclick="setFilter('pivot', this)">🟢 ارتكاز (<span id="countPivot">0</span>)</button>
-      <button class="filter-btn" onclick="setFilter('momentum', this)">🟠 زخم (<span id="countMom">0</span>)</button>
-    </div>
-    <div id="cardsContainer"></div>
-  </div>
-
-  <div id="tab-ipos" class="section">
-    <div id="iposContainer"></div>
-  </div>
-
-  <div id="tab-earnings" class="section">
-    <div id="earningsContainer"></div>
-  </div>
-
-  <div id="tab-news" class="section">
-    <div id="newsContainer"></div>
-  </div>
-
-  <div id="tab-perf" class="section">
-    <div class="perf-summary">
-      <div class="stat-box">
-        <div class="stat-label">إشارات الأسبوع</div>
-        <div class="stat-num" id="statTotal">0</div>
+  <header class="header">
+    <div class="header-inner">
+      <div class="top-bar">
+        <div class="brand">
+          <span class="pulse-dot"></span>
+          <h1>رادار الارتكاز والزخم</h1>
+        </div>
+        <div class="meta-controls">
+          <span id="sessionBadge" class="session-pill">جاري التحميل...</span>
+          <span id="updatedAt" class="updated-text"></span>
+          <button class="refresh-btn" onclick="loadData(true)">🔄 تحديث</button>
+        </div>
       </div>
-      <div class="stat-box">
-        <div class="stat-label">حققت الهدف</div>
-        <div class="stat-num pos" id="statWins">0</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-label">متوسط الأداء</div>
-        <div class="stat-num" id="statAvg">0%</div>
-      </div>
-    </div>
 
-    <div class="filters" id="perfFilters">
-      <button class="filter-btn active" onclick="setPerfFilter('all', this)">الكل (<span id="pAll">0</span>)</button>
-      <button class="filter-btn" onclick="setPerfFilter('hit', this)">🟢 نجح (<span id="pHit">0</span>)</button>
-      <button class="filter-btn" onclick="setPerfFilter('stop', this)">🔴 فشل (<span id="pStop">0</span>)</button>
-      <button class="filter-btn" onclick="setPerfFilter('active', this)">🔵 نشط (<span id="pActive">0</span>)</button>
+      <nav class="tabs" id="mainTabs">
+        <button class="tab-btn active" data-tab="radar">📡 الرادار <span class="count-badge" id="cntRadar">0</span></button>
+        <button class="tab-btn" data-tab="ipos">🚀 إضافات ناسداك <span class="count-badge" id="cntIpos">0</span></button>
+        <button class="tab-btn" data-tab="earnings">💰 الأرباح <span class="count-badge" id="cntEarnings">0</span></button>
+        <button class="tab-btn" data-tab="news">🌍 أخبار السوق <span class="count-badge" id="cntNews">0</span></button>
+        <button class="tab-btn" data-tab="history">📊 مستوانا <span class="count-badge" id="cntHistory">0</span></button>
+      </nav>
     </div>
+  </header>
 
-    <div id="perfContainer"></div>
-  </div>
+  <main class="container">
+    <!-- TAB 1: RADAR -->
+    <section id="tab-radar" class="tab-panel active">
+      <div class="toolbar">
+        <div class="filter-group" id="radarFilters">
+          <button class="filter-pill active" data-filter="all">الكل (<span id="fAll">0</span>)</button>
+          <button class="filter-pill pivot" data-filter="pivot">🟢 ارتكاز (<span id="fPivot">0</span>)</button>
+          <button class="filter-pill momentum" data-filter="momentum">🟠 زخم (<span id="fMom">0</span>)</button>
+        </div>
+        <input type="text" id="stockSearch" class="search-input" placeholder="🔍 ابحث برمز السهم..." />
+      </div>
+      <div id="stocksGrid" class="cards-grid">
+        <div class="empty-state"><strong>جاري سحب بيانات الرادار...</strong>انتظر لحظة لتحديث الأسهم.</div>
+      </div>
+    </section>
+
+    <!-- TAB 2: IPOS / NASDAQ ADDITIONS -->
+    <section id="tab-ipos" class="tab-panel">
+      <div id="iposGrid" class="list-grid"></div>
+    </section>
+
+    <!-- TAB 3: EARNINGS -->
+    <section id="tab-earnings" class="tab-panel">
+      <div id="earningsGrid" class="list-grid"></div>
+    </section>
+
+    <!-- TAB 4: MARKET NEWS -->
+    <section id="tab-news" class="tab-panel">
+      <div class="toolbar">
+        <div class="filter-group" id="newsFilters">
+          <button class="filter-pill active" data-nfilter="all">الكل</button>
+          <button class="filter-pill pivot" data-nfilter="positive">🟢 إيجابي</button>
+          <button class="filter-pill momentum" data-nfilter="negative">🔴 سلبي</button>
+          <button class="filter-pill" data-nfilter="neutral">⚪ محايد</button>
+        </div>
+      </div>
+      <div id="newsGrid" class="list-grid"></div>
+    </section>
+
+    <!-- TAB 5: HISTORY / PERFORMANCE -->
+    <section id="tab-history" class="tab-panel">
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">إشارات الأسبوع</div>
+          <div class="kpi-value" id="kpiTotal">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">حققت الهدف (+20%)</div>
+          <div class="kpi-value green" id="kpiWins">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">نسبة النجاح (المغلقة)</div>
+          <div class="kpi-value green" id="kpiWinRate">0%</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">متوسط أعلى صعود</div>
+          <div class="kpi-value orange" id="kpiAvgMax">0%</div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="filter-group" id="historyFilters">
+          <button class="filter-pill active" data-hfilter="all">الكل (<span id="hAll">0</span>)</button>
+          <button class="filter-pill pivot" data-hfilter="win">🟢 نجح (<span id="hWin">0</span>)</button>
+          <button class="filter-pill momentum" data-hfilter="loss">🔴 فشل (<span id="hLoss">0</span>)</button>
+          <button class="filter-pill" data-hfilter="active">🔵 نشط (<span id="hActive">0</span>)</button>
+        </div>
+      </div>
+      <div id="historyGrid" class="list-grid"></div>
+    </section>
+  </main>
 
   <script>
-    let allStocks = [];
-    let allNews = [];
-    let allHistory = [];
-    let allIpos = [];
-    let allEarnings = [];
-    let currentFilter = 'all';
-    let currentPerfFilter = 'all';
+    let GLOBAL_DATA = { stocks: [], ipos: [], earnings: [], news: [], history: [] };
+    let currentRadarFilter = 'all';
+    let currentSearch = '';
+    let currentNewsFilter = 'all';
+    let currentHistoryFilter = 'all';
 
-    function switchTab(name, el) {
-      document.querySelectorAll('.main-tab').forEach(b => b.classList.remove('active'));
-      if (el) el.classList.add('active');
-      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-      const target = document.getElementById('tab-' + name);
-      if (target) target.classList.add('active');
+    function esc(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
     }
 
-    function setFilter(type, el) {
-      currentFilter = type;
-      document.querySelectorAll('#tab-radar .filter-btn').forEach(b => b.classList.remove('active'));
-      if (el) el.classList.add('active');
-      renderRadar();
+    function fmtPrice(v) {
+      if (v === null || v === undefined || v === '') return '—';
+      const n = Number(v);
+      if (isNaN(n)) return esc(v);
+      return '$' + (n < 1 ? n.toFixed(3) : n.toFixed(2));
     }
 
-    function setPerfFilter(type, el) {
-      currentPerfFilter = type;
-      document.querySelectorAll('#perfFilters .filter-btn').forEach(b => b.classList.remove('active'));
-      if (el) el.classList.add('active');
-      renderPerf();
-    }
-
-    function tvUrl(symbol) {
-      return 'https://www.tradingview.com/chart/?symbol=' + encodeURIComponent(symbol || '');
-    }
-
-    function getRsiMeta(rsi) {
-      const val = Number(rsi);
-      if (isNaN(val)) return { cls: 'm-blue', label: 'غير محدد' };
-      if (val <= 35) return { cls: 'm-green', label: 'تشبّع بيع' };
-      if (val >= 70) return { cls: 'm-red', label: 'تشبّع شراء' };
-      if (val >= 55) return { cls: 'm-orange', label: 'زخم إيجابي' };
-      return { cls: 'm-blue', label: 'محايد' };
-    }
-
-    function getMaMeta(price, ma20) {
-      if (Number(price) >= Number(ma20)) return { cls: 'm-green', label: 'فوق MA20' };
-      return { cls: 'm-orange', label: 'تحت MA20' };
-    }
-
-    function getShortPillHtml(s) {
-      const avail = s.short_avail;
-      const availNum = s.short_avail_num;
-      const fee = s.borrow_fee;
-      const feeNum = s.borrow_fee_num;
-      let html = '';
-
-      if (avail && avail !== '—') {
-        let cls = 'm-blue';
-        let note = '';
-        if (availNum === 0) {
-          cls = 'm-green';
-          note = ' (مصفّر 🔥)';
-        } else if (availNum !== null && availNum <= 50000) {
-          cls = 'm-green';
-          note = ' (شحيح)';
+    function getFallbackForecast(s) {
+      const score = Number(s.score || 65);
+      const pct = s.confidence_pct || Math.round(45 + Math.min(Math.max(score, 0), 100) * 0.43);
+      let grade = s.confidence_grade;
+      if (!grade) {
+        if (s.red_flag || String(s.status || '').includes('خطر تخفيف')) grade = 'C (حذر - خطر تخفيف/إفلاس)';
+        else if (score >= 88) grade = s.track === 'pivot' ? 'A+ (ارتكاز مكتمل)' : 'A+ (زخم قيادي)';
+        else if (score >= 75) grade = s.track === 'pivot' ? 'A (ارتكاز قوي)' : 'A (زخم قوي)';
+        else if (score >= 60) grade = 'B (فرصة جيدة)';
+        else grade = 'C (للمراقبة)';
+      }
+      let forecast = s.forecast;
+      if (!forecast) {
+        if (s.track === 'pivot') {
+          forecast = `توقع ارتداد فني نحو ${fmtPrice(s.target20)} (+20%) بشرط التماسك قرب ${fmtPrice(s.entry)} وعدم كسر وقف ${fmtPrice(s.stop)}.`;
+        } else {
+          forecast = `توقع استمرار الموجة نحو ${fmtPrice(s.target20)} (+20%) بشرط الثبات أعلى ${s.vwap ? 'VWAP (' + fmtPrice(s.vwap) + ')' : fmtPrice(s.entry)} وعدم كسر ${fmtPrice(s.stop)}.`;
         }
-        html += '<div class="pill ' + cls + '">🩳 شورت متاح: <strong>' + avail + '</strong>' + note + '</div>';
-      } else {
-        html += '<div class="pill">🩳 شورت متاح: <strong>—</strong></div>';
       }
-
-      if (fee && fee !== '—') {
-        const feeCls = (feeNum !== null && feeNum >= 20) ? 'm-orange' : 'm-blue';
-        html += '<div class="pill ' + feeCls + '">CTB: <strong>' + fee + '</strong></div>';
-      }
-      return html;
+      return { pct, grade, forecast };
     }
 
-    function updateCounts() {
-      document.getElementById('countAll').textContent = allStocks.length;
-      document.getElementById('countPivot').textContent = allStocks.filter(s => s.track === 'pivot').length;
-      document.getElementById('countMom').textContent = allStocks.filter(s => s.track === 'momentum').length;
-    }
+    function renderStocks() {
+      const grid = document.getElementById('stocksGrid');
+      const all = GLOBAL_DATA.stocks || [];
+      const pivotCnt = all.filter(s => s.track === 'pivot').length;
+      const momCnt = all.filter(s => s.track === 'momentum').length;
 
-    function renderRadar() {
-      const container = document.getElementById('cardsContainer');
-      const filtered = currentFilter === 'all' ? allStocks : allStocks.filter(s => s.track === currentFilter);
+      document.getElementById('fAll').textContent = all.length;
+      document.getElementById('fPivot').textContent = pivotCnt;
+      document.getElementById('fMom').textContent = momCnt;
+      document.getElementById('cntRadar').textContent = all.length;
+
+      let filtered = all.filter(s => {
+        if (currentRadarFilter !== 'all' && s.track !== currentRadarFilter) return false;
+        if (currentSearch) {
+          const q = currentSearch.toLowerCase();
+          return (s.symbol || '').toLowerCase().includes(q) || (s.name || '').toLowerCase().includes(q);
+        }
+        return true;
+      });
 
       if (!filtered.length) {
-        container.innerHTML = '<div class="empty">لا توجد أسهم مطابقة حالياً.<br/><button class="refresh-btn" onclick="loadData()">تحديث الآن</button></div>';
+        grid.innerHTML = `<div class="empty-state"><strong>لا توجد أسهم مطابقة حالياً</strong>جرّب تغيير الفلتر أو انتظار السحبة القادمة للرادار.</div>`;
         return;
       }
 
-      container.innerHTML = filtered.map(s => {
-        const trackLabel = s.track === 'pivot' ? 'ارتكاز (Track A)' : 'زخم (Track B)';
-        const scanBadge = s.scanned_at ? '<span class="scan-time">🕒 ' + s.scanned_at + '</span>' : '';
-        const runnerBadge = s.former_runner
-          ? '<span class="badge runner">🔥 مضاربي سابق' + (s.max_spike ? ' (+' + s.max_spike + '%)' : '') + '</span>'
-          : '';
-        const rsiMeta = getRsiMeta(s.rsi);
-        const maMeta = getMaMeta(s.price, s.ma20);
-        const floatVal = s.float || '—';
-        const rot = Number(s.float_rotation) || 0;
-        const rotCls = rot >= 1.0 ? 'm-green' : 'm-blue';
-        const vwapPill = s.vwap
-          ? '<div class="pill ' + (Number(s.price) >= Number(s.vwap) ? 'm-green' : 'm-orange') + '">VWAP: <strong>$' + s.vwap + '</strong></div>'
-          : '';
-        const volPill = s.volume
-          ? '<div class="pill ' + rotCls + '">فوليوم: <strong>' + s.volume + '</strong>' + (rot > 0 ? ' (دوران ' + rot + 'x)' : '') + '</div>'
-          : '';
-        const shortPills = getShortPillHtml(s);
+      grid.innerHTML = filtered.map((s, idx) => {
+        const isPivot = s.track === 'pivot';
+        const statusStr = String(s.status || '');
+        const hasRedFlag = Boolean(s.red_flag || statusStr.includes('خطر تخفيف'));
+        const isExtended = statusStr.includes('ممتد');
+        const { pct, grade, forecast } = getFallbackForecast(s);
 
-        const levelsParts = [];
-        if (s.r1) levelsParts.push('مقاومة أولى R1: <strong>$' + s.r1 + '</strong>');
-        if (s.breakdown_head) levelsParts.push('رأس شمعة ساقطة: <strong style="color:var(--orange);">$' + s.breakdown_head + '</strong>');
-        const levelsHtml = levelsParts.length
-          ? '<div class="levels-bar">🧱 ' + levelsParts.join(' • ') + '</div>'
-          : '';
+        let gradeClass = 'grade-mid';
+        if (hasRedFlag || grade.startsWith('C')) gradeClass = 'grade-danger';
+        else if (grade.startsWith('A')) gradeClass = 'grade-high';
 
-        const stockNewsHtml = (Array.isArray(s.news) && s.news.length)
-          ? '<div class="card-news"><div class="card-news-hdr">📰 آخر أخبار السهم</div>' +
-            s.news.map(n => `
-              <a class="mini-news" href="${n.link || '#'}" target="_blank" rel="noopener">
-                <span class="mini-dot ${n.sentiment || 'neutral'}"></span>
-                <div>
-                  ${n.title || ''}
-                  ${n.published_at ? '<span class="mini-time">🕒 ' + n.published_at + '</span>' : ''}
-                </div>
+        const statusClass = hasRedFlag ? 'danger' : (isExtended ? 'warn' : '');
+        const rsiClass = (s.rsi <= 30) ? 'good' : (s.rsi >= 75 ? 'alert' : '');
+        const feeNum = Number(s.borrow_fee_num || 0);
+        const feeClass = feeNum >= 50 ? 'alert' : (feeNum >= 20 ? 'hot' : '');
+        const aboveVwap = s.vwap && s.price >= s.vwap;
+        const ceExch = s.ce_exchange || 'nasdaq';
+        const tvUrl = `https://www.tradingview.com/chart/?symbol=${encodeURIComponent(s.symbol)}`;
+        const ceUrl = `https://chartexchange.com/symbol/${encodeURIComponent(ceExch)}-${encodeURIComponent((s.symbol || '').toLowerCase())}/borrow-fee/`;
+        const secUrl = `https://www.sec.gov/edgar/browse/?CIK=${encodeURIComponent(s.symbol)}`;
+
+        const newsHtml = (s.news && s.news.length)
+          ? `<div class="card-news">${s.news.slice(0, 2).map(n => `
+              <a class="news-mini" href="${esc(n.link)}" target="_blank" rel="noopener">
+                <span class="sent-dot ${esc(n.sentiment || 'neutral')}"></span>
+                <span>${esc(n.title)} <span style="color:var(--text-muted);font-size:0.7rem;">(${esc(n.published_at || n.publisher || '')})</span></span>
               </a>
-            `).join('') + '</div>'
+            `).join('')}</div>`
           : '';
 
         return `
-          <div class="card ${s.track || 'pivot'}">
+          <article class="stock-card ${isPivot ? 'track-pivot' : 'track-momentum'} ${hasRedFlag ? 'has-redflag' : ''}">
             <div class="card-top">
-              <div class="sym-wrap">
-                <span class="symbol">${s.symbol || ''}</span>
-                <span class="badge ${s.track || 'pivot'}">${trackLabel}</span>
-                ${runnerBadge}
-                ${scanBadge}
+              <div class="sym-block">
+                <div class="sym-row">
+                  <span class="rank-num">#${idx + 1}</span>
+                  <span class="ticker">${esc(s.symbol)}</span>
+                  <span class="track-badge ${isPivot ? 'pivot' : 'momentum'}">${isPivot ? '🟢 ارتكاز' : '🟠 زخم'}</span>
+                </div>
+                <div class="company-name" title="${esc(s.name)}">${esc(s.name || s.sector || '')}</div>
               </div>
-              <div class="price">$${s.price ?? '—'}</div>
-            </div>
-            <div class="company">${s.name || ''} • ${s.sector || ''}</div>
-
-            <div class="metrics">
-              <div class="pill ${rsiMeta.cls}">RSI: <strong>${s.rsi ?? '—'}</strong> • ${rsiMeta.label}</div>
-              <div class="pill ${maMeta.cls}">MA20: <strong>$${s.ma20 ?? '—'}</strong></div>
-              ${vwapPill}
-              <div class="pill m-purple">حرة: <strong>${floatVal}</strong></div>
-              ${volPill}
-              ${shortPills}
-            </div>
-
-            <div class="plan">
-              <div class="box entry">
-                <div class="box-title">🔵 الدخول المقترح (Limit)</div>
-                <div class="box-val">$${s.entry ?? '—'}</div>
-                <div class="box-sub">${s.status || ''}</div>
-              </div>
-              <div class="box stop">
-                <div class="box-title">🔴 وقف الخسارة (-8%)</div>
-                <div class="box-val">$${s.stop ?? '—'}</div>
-                <div class="box-sub">إغلاق تحت الوقف</div>
-              </div>
-              <div class="box target">
-                <div class="box-title">🟢 هدف سريع (+20%)</div>
-                <div class="box-val">$${s.target20 ?? '—'}</div>
-                <div class="box-sub">أو ملامسة VWAP</div>
-              </div>
-              <div class="box target">
-                <div class="box-title">🚀 هدف ممتد (+30%)</div>
-                <div class="box-val">$${s.target30 ?? '—'}</div>
-                <div class="box-sub">هدف الزخم</div>
+              <div class="price-block">
+                <div class="live-price">${fmtPrice(s.price)}</div>
+                <div class="scan-time">سحب: ${esc(s.scanned_at || '—')}</div>
               </div>
             </div>
 
-            ${levelsHtml}
-            ${stockNewsHtml}
+            <div class="status-bar">
+              <span class="status-chip ${statusClass}">${esc(statusStr)}</span>
+              ${s.former_runner ? `<span class="status-chip runner">🔥 Former Runner (+${Math.round(s.max_spike || 0)}%)</span>` : ''}
+            </div>
 
-            <a class="tv-btn" href="${tvUrl(s.symbol)}" target="_blank" rel="noopener">
-              📈 فتح الشارت في TradingView
-            </a>
-          </div>
+            <div class="forecast-box ${gradeClass}">
+              <div class="conf-header">
+                <span class="conf-grade">🎯 ${esc(grade)}</span>
+                <span class="conf-pct">${pct}% ثقة السيت-أب</span>
+              </div>
+              <div class="conf-bar-track">
+                <div class="conf-bar-fill" style="width:${Math.min(pct, 100)}%"></div>
+              </div>
+              <div class="forecast-text">${esc(forecast)}</div>
+            </div>
+
+            <div class="levels-grid">
+              <div class="level-box entry">
+                <span class="level-label">الدخول</span>
+                <span class="level-val">${fmtPrice(s.entry)}</span>
+              </div>
+              <div class="level-box stop">
+                <span class="level-label">الوقف</span>
+                <span class="level-val">${fmtPrice(s.stop)}</span>
+              </div>
+              <div class="level-box t20">
+                <span class="level-label">هدف 20%</span>
+                <span class="level-val">${fmtPrice(s.target20)}</span>
+              </div>
+              <div class="level-box t30">
+                <span class="level-label">هدف 30%</span>
+                <span class="level-val">${fmtPrice(s.target30)}</span>
+              </div>
+            </div>
+
+            <div class="metrics-grid">
+              <div class="metric-cell">
+                <span class="m-label">RSI (14)</span>
+                <span class="m-val ${rsiClass}">${s.rsi ?? '—'}</span>
+              </div>
+              <div class="metric-cell">
+                <span class="m-label">VWAP</span>
+                <span class="m-val ${aboveVwap ? 'good' : 'alert'}">${fmtPrice(s.vwap)} ${s.vwap ? (aboveVwap ? '▲' : '▼') : ''}</span>
+              </div>
+              <div class="metric-cell">
+                <span class="m-label">MA 20</span>
+                <span class="m-val">${fmtPrice(s.ma20)}</span>
+              </div>
+              <div class="metric-cell">
+                <span class="m-label">الفلوت (Float)</span>
+                <span class="m-val">${esc(s.float || '—')}</span>
+              </div>
+              <div class="metric-cell">
+                <span class="m-label">الفوليوم / الدوران</span>
+                <span class="m-val">${esc(s.volume || '—')} ${s.float_rotation ? '(' + s.float_rotation + 'x)' : ''}</span>
+              </div>
+              <div class="metric-cell">
+                <span class="m-label">الشورت / الفائدة</span>
+                <span class="m-val ${feeClass}">${esc(s.short_avail || '—')} | ${esc(s.borrow_fee || '—')}</span>
+              </div>
+              <div class="metric-cell">
+                <span class="m-label">مقاومة R1</span>
+                <span class="m-val">${fmtPrice(s.r1)}</span>
+              </div>
+              <div class="metric-cell">
+                <span class="m-label">رأس الكسر</span>
+                <span class="m-val">${fmtPrice(s.breakdown_head)}</span>
+              </div>
+              <div class="metric-cell">
+                <span class="m-label">التقييم</span>
+                <span class="m-val good">${s.score ?? '—'}/100</span>
+              </div>
+            </div>
+
+            <div class="links-row">
+              <a class="ext-link" href="${tvUrl}" target="_blank" rel="noopener">📈 TradingView</a>
+              <a class="ext-link" href="${ceUrl}" target="_blank" rel="noopener">📊 Short / CTB</a>
+              <a class="ext-link" href="${secUrl}" target="_blank" rel="noopener">📑 SEC</a>
+            </div>
+
+            ${newsHtml}
+          </article>
         `;
       }).join('');
     }
 
     function renderIpos() {
-      const container = document.getElementById('iposContainer');
-      if (!allIpos.length) {
-        container.innerHTML = '<div class="empty">لا توجد إضافات أو إدراجات جديدة في ناسداك مسجلة حالياً.</div>';
+      const list = GLOBAL_DATA.ipos || [];
+      document.getElementById('cntIpos').textContent = list.length;
+      const el = document.getElementById('iposGrid');
+      if (!list.length) {
+        el.innerHTML = `<div class="empty-state"><strong>لا توجد إضافات ناسداك مسجلة حالياً</strong></div>`;
         return;
       }
-      container.innerHTML = allIpos.map(i => `
-        <div class="list-row">
-          <div class="row-left">
-            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-              <span class="symbol" style="font-size:1.1rem;">${i.symbol || ''}</span>
-              <span class="badge ipo">${i.exchange || ''}</span>
-            </div>
-            <div style="font-size:0.82rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${i.company || ''}</div>
-            <div style="font-size:0.76rem;color:var(--muted);">
-              ${i.priceRange || ''} • الأسهم الحرة: <strong style="color:#c084fc;direction:ltr;display:inline-block;">${i.float || '—'}</strong>
-            </div>
+      el.innerHTML = list.map(i => `
+        <div class="info-card">
+          <div class="info-head">
+            <a class="info-sym" href="https://www.tradingview.com/chart/?symbol=${encodeURIComponent(i.symbol)}" target="_blank" rel="noopener">${esc(i.symbol)}</a>
+            <span class="badge-pill active">${esc(i.exchange || 'إدراج جديد')}</span>
           </div>
-          <div class="row-right">
-            <div class="date-pill">📅 ${i.date || ''}</div>
-            <a class="tv-mini" href="${tvUrl(i.symbol)}" target="_blank" rel="noopener">📈 الشارت</a>
+          <div class="info-sub">${esc(i.company)}</div>
+          <div class="info-footer">
+            <span>📅 ${esc(i.date || '—')}</span>
+            <span>الفلوت: <strong class="mono" style="color:var(--neon-cyan)">${esc(i.float || '—')}</strong></span>
+            <span>${esc(i.priceRange || '')}</span>
           </div>
         </div>
       `).join('');
     }
 
     function renderEarnings() {
-      const container = document.getElementById('earningsContainer');
-      if (!allEarnings.length) {
-        container.innerHTML = '<div class="empty">لا توجد إعلانات أرباح قريبة مسجلة حالياً.</div>';
+      const list = GLOBAL_DATA.earnings || [];
+      document.getElementById('cntEarnings').textContent = list.length;
+      const el = document.getElementById('earningsGrid');
+      if (!list.length) {
+        el.innerHTML = `<div class="empty-state"><strong>لا توجد إعلانات أرباح قريبة</strong></div>`;
         return;
       }
-      const sentLabels = { positive: 'إيجابي', negative: 'سلبي', neutral: 'عادي' };
-      container.innerHTML = allEarnings.map(e => {
-        const sent = e.sentiment || 'neutral';
-        const sentLabel = sentLabels[sent] || 'عادي';
-        const lyText = (e.lastYearEps && e.lastYearEps !== '—') ? ' • العام الماضي: <strong style="color:var(--muted);direction:ltr;display:inline-block;">' + e.lastYearEps + '</strong>' : '';
-        return `
-          <div class="news-item">
-            <span class="sent-dot ${sent}" title="${sentLabel}"></span>
-            <div class="list-row">
-              <div class="row-left">
-                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-                  <span class="symbol" style="font-size:1.1rem;">${e.symbol || ''}</span>
-                  <span class="earn-tag ${sent}">${sentLabel}</span>
-                  <span class="status-tag status-active">${e.time || ''}</span>
-                </div>
-                <div style="font-size:0.78rem;color:var(--muted);">
-                  توقع EPS: <strong style="color:#fff;direction:ltr;display:inline-block;">${e.eps || '—'}</strong>${lyText}
-                </div>
-                <div style="font-size:0.74rem;color:var(--muted);">
-                  القيمة السوقية: <strong style="color:#fff;direction:ltr;display:inline-block;">${e.revenue || '—'}</strong>
-                </div>
-              </div>
-              <div class="row-right">
-                <div class="date-pill">📅 ${e.date || ''}</div>
-                <a class="tv-mini" href="${tvUrl(e.symbol)}" target="_blank" rel="noopener">📈 الشارت</a>
-              </div>
+      el.innerHTML = list.map(e => `
+        <div class="info-card">
+          <div class="info-head">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span class="sent-dot ${esc(e.sentiment || 'neutral')}" style="margin-top:0;"></span>
+              <a class="info-sym" href="https://www.tradingview.com/chart/?symbol=${encodeURIComponent(e.symbol)}" target="_blank" rel="noopener">${esc(e.symbol)}</a>
             </div>
+            <span class="badge-pill">${esc(e.time || 'غير محدد')}</span>
           </div>
-        `;
-      }).join('');
+          <div class="info-footer">
+            <span>📅 ${esc(e.date)}</span>
+            <span>توقع EPS: <strong class="mono" style="color:#fff">${esc(e.eps)}</strong></span>
+            <span>السابق: <strong class="mono">${esc(e.lastYearEps)}</strong></span>
+          </div>
+          <div class="info-footer">
+            <span>القيمة السوقية: <span class="mono">${esc(e.revenue)}</span></span>
+          </div>
+        </div>
+      `).join('');
     }
 
     function renderNews() {
-      const container = document.getElementById('newsContainer');
-      if (!allNews.length) {
-        container.innerHTML = '<div class="empty">لا توجد أخبار سوق محدثة حالياً. شغّل الفحص لتحديث الأخبار.</div>';
+      const list = GLOBAL_DATA.news || [];
+      document.getElementById('cntNews').textContent = list.length;
+      const el = document.getElementById('newsGrid');
+      const filtered = list.filter(n => currentNewsFilter === 'all' || n.sentiment === currentNewsFilter);
+      if (!filtered.length) {
+        el.innerHTML = `<div class="empty-state"><strong>لا توجد أخبار ضمن هذا التصنيف</strong></div>`;
         return;
       }
-      container.innerHTML = allNews.map(n => {
-        const sent = n.sentiment || 'neutral';
-        const timeTag = n.published_at ? '<span class="news-time">🕒 ' + n.published_at + '</span>' : '';
-        return `
-          <div class="news-item">
-            <span class="sent-dot ${sent}" title="${sent}"></span>
-            <a class="news-card" href="${n.link || '#'}" target="_blank" rel="noopener">
-              <div class="news-meta">
-                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-                  <span class="news-sym">${n.symbol || 'السوق العام'}</span>
-                  ${timeTag}
-                </div>
-                <span>${n.publisher || ''}</span>
-              </div>
-              <div class="news-title">${n.title || ''}</div>
-            </a>
+      el.innerHTML = filtered.map(n => `
+        <a class="info-card" href="${esc(n.link)}" target="_blank" rel="noopener" style="text-decoration:none;">
+          <div class="info-head">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span class="sent-dot ${esc(n.sentiment || 'neutral')}" style="margin-top:0;"></span>
+              <span class="info-sym">${esc(n.symbol || 'السوق العام')}</span>
+            </div>
+            <span style="font-size:0.72rem;color:var(--text-muted);">${esc(n.publisher || '')}</span>
+          </div>
+          <div style="font-size:0.86rem;color:var(--text-main);font-weight:600;line-height:1.5;">${esc(n.title)}</div>
+          <div class="info-footer">
+            <span>🕒 ${esc(n.published_at || '')}</span>
+          </div>
+        </a>
+      `).join('');
+    }
+
+    function renderHistory() {
+      const list = GLOBAL_DATA.history || [];
+      document.getElementById('cntHistory').textContent = list.length;
+
+      const wins = list.filter(h => h.status === 'حقق الهدف');
+      const losses = list.filter(h => h.status === 'ضرب الوقف' || String(h.status || '').includes('فشل'));
+      const actives = list.filter(h => h.status === 'نشط');
+
+      document.getElementById('hAll').textContent = list.length;
+      document.getElementById('hWin').textContent = wins.length;
+      document.getElementById('hLoss').textContent = losses.length;
+      document.getElementById('hActive').textContent = actives.length;
+
+      document.getElementById('kpiTotal').textContent = list.length;
+      document.getElementById('kpiWins').textContent = wins.length;
+      const resolved = wins.length + losses.length;
+      document.getElementById('kpiWinRate').textContent = resolved ? Math.round((wins.length / resolved) * 100) + '%' : '—';
+      const avgMax = list.length
+        ? (list.reduce((acc, h) => acc + Number(h.max_pct || 0), 0) / list.length).toFixed(1) + '%'
+        : '—';
+      document.getElementById('kpiAvgMax').textContent = avgMax;
+
+      const el = document.getElementById('historyGrid');
+      const filtered = list.filter(h => {
+        if (currentHistoryFilter === 'win') return h.status === 'حقق الهدف';
+        if (currentHistoryFilter === 'loss') return h.status === 'ضرب الوقف' || String(h.status || '').includes('فشل');
+        if (currentHistoryFilter === 'active') return h.status === 'نشط';
+        return true;
+      });
+
+      if (!filtered.length) {
+        el.innerHTML = `
+          <div class="empty-state" style="grid-column:1/-1;">
+            <strong>سجل «مستوانا» جاهز للانطلاقة الجديدة 🚀</strong>
+            تم تصفير نتائج التجارب السابقة ليبدأ القياس الرسمي النظيف بالنسخة المطوّرة ابتداءً من الجلسة القادمة.
           </div>
         `;
-      }).join('');
-    }
-
-    function isFailedStatus(st) {
-      return st === 'ضرب الوقف' || st === 'فشل (انتهى اليوم)';
-    }
-
-    function renderPerf() {
-      const container = document.getElementById('perfContainer');
-      const wins = allHistory.filter(h => h.status === 'حقق الهدف');
-      const fails = allHistory.filter(h => isFailedStatus(h.status));
-      const actives = allHistory.filter(h => h.status !== 'حقق الهدف' && !isFailedStatus(h.status));
-
-      document.getElementById('statTotal').textContent = allHistory.length;
-      document.getElementById('statWins').textContent = wins.length;
-      document.getElementById('pAll').textContent = allHistory.length;
-      document.getElementById('pHit').textContent = wins.length;
-      document.getElementById('pStop').textContent = fails.length;
-      document.getElementById('pActive').textContent = actives.length;
-
-      const avg = allHistory.length
-        ? (allHistory.reduce((acc, h) => acc + (Number(h.change_pct) || 0), 0) / allHistory.length).toFixed(1)
-        : '0.0';
-      const avgEl = document.getElementById('statAvg');
-      avgEl.textContent = (avg > 0 ? '+' : '') + avg + '%';
-      avgEl.className = 'stat-num ' + (avg >= 0 ? 'pos' : 'neg');
-
-      let list = allHistory;
-      if (currentPerfFilter === 'hit') list = wins;
-      else if (currentPerfFilter === 'stop') list = fails;
-      else if (currentPerfFilter === 'active') list = actives;
-
-      if (!list.length) {
-        container.innerHTML = '<div class="empty">لا توجد صفقات في هذا التصنيف حالياً.</div>';
         return;
       }
 
-      container.innerHTML = list.map(h => {
-        const chg = Number(h.change_pct) || 0;
-        const isPos = chg >= 0;
-        const pctBoxCls = isPos ? 'pos-bg' : 'neg-bg';
-        const sign = chg > 0 ? '+' : '';
-        const isHit = h.status === 'حقق الهدف';
-        const isFail = isFailedStatus(h.status);
-        const rowCls = isHit ? 'perf-hit' : (isFail ? 'perf-stop' : 'perf-active');
-        const stCls = isHit ? 'status-hit' : (isFail ? 'status-stop' : 'status-active');
-        const stText = isHit ? '✅ نجح (حقق الهدف)' : (h.status === 'فشل (انتهى اليوم)' ? '❌ فشل (أغلق اليوم)' : (isFail ? '❌ فشل (كسر الوقف)' : '🔵 نشط'));
-        const trackBadge = h.track === 'momentum' ? '<span class="badge momentum">زخم يومي</span>' : '<span class="badge pivot">ارتكاز</span>';
-        const maxInfo = (h.max_pct !== undefined && Number(h.max_pct) > chg)
-          ? ' • أعلى ربح: <strong style="color:var(--green);">+' + h.max_pct + '%</strong>'
-          : '';
+      el.innerHTML = filtered.map(h => {
+        let stClass = 'active';
+        if (h.status === 'حقق الهدف') stClass = 'win';
+        else if (h.status === 'ضرب الوقف' || String(h.status || '').includes('فشل')) stClass = 'loss';
+        const chg = Number(h.change_pct || 0);
+        const mx = Number(h.max_pct || 0);
 
         return `
-          <div class="list-row ${rowCls}">
-            <div class="row-left">
-              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-                <span class="symbol" style="font-size:1.15rem;">${h.symbol || ''}</span>
-                ${trackBadge}
-                <span class="status-tag ${stCls}">${stText}</span>
+          <div class="info-card">
+            <div class="info-head">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <a class="info-sym" href="https://www.tradingview.com/chart/?symbol=${encodeURIComponent(h.symbol)}" target="_blank" rel="noopener">${esc(h.symbol)}</a>
+                <span class="track-badge ${h.track === 'pivot' ? 'pivot' : 'momentum'}">${h.track === 'pivot' ? 'ارتكاز' : 'زخم'}</span>
               </div>
-              <div style="font-size:0.75rem;color:var(--muted);">رُصد: ${h.date || ''} (${h.scanned_at || ''})</div>
-              <div style="font-size:0.78rem;color:var(--muted);">
-                الإشارة: <strong style="color:#fff;">$${h.signal_price ?? '—'}</strong> ← الإغلاق/الحالي: <strong style="color:#fff;">$${h.current_price ?? '—'}</strong>
-              </div>
-              <div style="font-size:0.74rem;color:var(--muted);">
-                الهدف: <strong style="color:var(--green);">$${h.target20 ?? '—'}</strong> • الوقف: <strong style="color:var(--red);">$${h.stop ?? '—'}</strong>${maxInfo}
-              </div>
+              <span class="badge-pill ${stClass}">${esc(h.status)}</span>
             </div>
-            <div class="row-right">
-              <div class="pct-box ${pctBoxCls}">
-                <span class="pct-label">نسبة الربح</span>
-                <span class="pct-val">${sign}${chg}%</span>
-              </div>
-              <a class="tv-mini" href="${tvUrl(h.symbol)}" target="_blank" rel="noopener">📈 الشارت</a>
+            <div class="info-footer">
+              <span>الإشارة: <strong class="mono">${fmtPrice(h.signal_price)}</strong></span>
+              <span>الحالي: <strong class="mono" style="color:#fff">${fmtPrice(h.current_price)}</strong></span>
+              <span>التغير: <strong class="mono" style="color:${chg >= 0 ? 'var(--neon-green)' : 'var(--neon-red)'}">${chg >= 0 ? '+' : ''}${chg}%</strong></span>
+            </div>
+            <div class="info-footer">
+              <span>أعلى صعود: <strong class="mono" style="color:var(--neon-cyan)">${mx >= 0 ? '+' : ''}${mx}%</strong></span>
+              <span>هدف 20%: <strong class="mono">${fmtPrice(h.target20)}</strong></span>
+              <span>${esc(h.date)} | ${esc(h.scanned_at)}</span>
             </div>
           </div>
         `;
       }).join('');
     }
 
-    async function loadData() {
+    async function loadData(force = false) {
+      const btn = document.querySelector('.refresh-btn');
+      if (force && btn) btn.textContent = '⏳ جاري التحديث...';
       try {
-        const res = await fetch('data.json?t=' + Date.now());
+        const res = await fetch('data.json?t=' + Date.now(), { cache: 'no-store' });
         if (!res.ok) throw new Error('HTTP ' + res.status);
-        const rawText = await res.text();
-        const safeText = rawText.replace(/:\s*NaN/g, ': null');
-        const data = JSON.parse(safeText);
+        GLOBAL_DATA = await res.json();
 
-        allStocks = Array.isArray(data.stocks) ? data.stocks : [];
-        allNews = Array.isArray(data.news) ? data.news : [];
-        allHistory = Array.isArray(data.history) ? data.history : [];
-        allIpos = Array.isArray(data.ipos) ? data.ipos : [];
-        allEarnings = Array.isArray(data.earnings) ? data.earnings : [];
+        document.getElementById('sessionBadge').textContent = GLOBAL_DATA.session || 'رادار حي';
+        document.getElementById('updatedAt').textContent = GLOBAL_DATA.updated_at || '';
 
-        document.getElementById('updatedAt').textContent = data.updated_at ? 'تحديث: ' + data.updated_at : 'بانتظار أول فحص';
-        updateCounts();
-        try { renderRadar(); } catch (e) {}
-        try { renderIpos(); } catch (e) {}
-        try { renderEarnings(); } catch (e) {}
-        try { renderNews(); } catch (e) {}
-        try { renderPerf(); } catch (e) {}
-      } catch (e) {
-        document.getElementById('updatedAt').textContent = 'تعذر قراءة البيانات';
-        document.getElementById('cardsContainer').innerHTML =
-          '<div class="empty">تعذر تحميل ملف البيانات (data.json).<br/><button class="refresh-btn" onclick="loadData()">إعادة المحاولة</button></div>';
+        renderStocks();
+        renderIpos();
+        renderEarnings();
+        renderNews();
+        renderHistory();
+      } catch (err) {
+        document.getElementById('stocksGrid').innerHTML = `
+          <div class="empty-state"><strong>تعذر تحميل ملف data.json</strong>تأكد من وجود data.json في نفس المجلد ثم أعد التحديث.</div>
+        `;
+      } finally {
+        if (force && btn) btn.textContent = '🔄 تحديث';
       }
     }
+
+    // Event Listeners
+    document.getElementById('mainTabs').addEventListener('click', e => {
+      const btn = e.target.closest('.tab-btn');
+      if (!btn) return;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+    });
+
+    document.getElementById('radarFilters').addEventListener('click', e => {
+      const btn = e.target.closest('.filter-pill');
+      if (!btn) return;
+      document.querySelectorAll('#radarFilters .filter-pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentRadarFilter = btn.dataset.filter;
+      renderStocks();
+    });
+
+    document.getElementById('stockSearch').addEventListener('input', e => {
+      currentSearch = e.target.value.trim();
+      renderStocks();
+    });
+
+    document.getElementById('newsFilters').addEventListener('click', e => {
+      const btn = e.target.closest('.filter-pill');
+      if (!btn) return;
+      document.querySelectorAll('#newsFilters .filter-pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentNewsFilter = btn.dataset.nfilter;
+      renderNews();
+    });
+
+    document.getElementById('historyFilters').addEventListener('click', e => {
+      const btn = e.target.closest('.filter-pill');
+      if (!btn) return;
+      document.querySelectorAll('#historyFilters .filter-pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentHistoryFilter = btn.dataset.hfilter;
+      renderHistory();
+    });
 
     loadData();
+    setInterval(() => loadData(false), 120000);
   </script>
 </body>
 </html>

@@ -1018,9 +1018,75 @@ def compute_quality_score(s):
     return round(max(0.0, min(score, 100.0)), 1)
 
 
+def build_stock_forecast(s):
+    """توليد تقييم الثقة وتوقع مشروط واقعي بناءً على المعطيات الفنية والسلوكية"""
+    score = float(s.get("score") or 0.0)
+    track = s.get("track", "")
+    status = str(s.get("status", ""))
+    vwap = s.get("vwap")
+    entry = s.get("entry")
+    stop = s.get("stop")
+    target20 = s.get("target20")
+    r1 = s.get("r1")
+    red_flag = bool(s.get("red_flag") or "خطر تخفيف" in status)
+
+    # تحويل النقاط الداخلية إلى نسبة احتمالية واقعية (بحد أقصى 88% لتجنب المبالغة)
+    conf_pct = int(round(45 + (min(max(score, 0.0), 100.0) * 0.43)))
+
+    if red_flag:
+        grade = "C (حذر - خطر تخفيف/إفلاس)"
+        forecast = (
+            f"توقع تذبذب حاد ومخاطرة مرتفعة لوجود خبر تخفيف أو إفلاس؛ "
+            f"يُفضّل التجنب أو الاكتفاء بمضاربة لحظية بوقف صارم عند ${stop}."
+        )
+    elif track == "pivot":
+        if score >= 88:
+            grade = "A+ (ارتكاز مكتمل)"
+        elif score >= 75:
+            grade = "A (ارتكاز قوي)"
+        elif score >= 60:
+            grade = "B (ارتكاز جيد)"
+        else:
+            grade = "C (مراقبة القاع)"
+
+        res_note = f" ومقاومة ${r1}" if r1 else ""
+        forecast = (
+            f"توقع ارتداد فني نحو ${target20} (+20%){res_note}، "
+            f"بشرط تماسك السعر في منطقة الطلب (${entry}) وعدم كسر وقف ${stop}."
+        )
+    else:
+        if "ممتد" in status:
+            grade = "B (ممتد - انتظر تراجع)"
+            forecast = (
+                f"السهم ممتد؛ يُرجّح تراجعه لاختبار منطقة ${entry} (قرب VWAP) "
+                f"قبل استئناف الصعود نحو ${target20}، ويلغى السيناريو بكسر ${stop}."
+            )
+        else:
+            if score >= 88:
+                grade = "A+ (زخم قيادي)"
+            elif score >= 75:
+                grade = "A (زخم قوي)"
+            elif score >= 60:
+                grade = "B (زخم جيد)"
+            else:
+                grade = "C (زخم للمراقبة)"
+
+            support_ref = f"VWAP (${vwap})" if vwap else f"دعم ${entry}"
+            forecast = (
+                f"توقع استمرار الموجة نحو هدف ${target20} (+20%)، "
+                f"بشرط الثبات أعلى {support_ref} وعدم كسر وقف ${stop}."
+            )
+
+    s["confidence_pct"] = conf_pct
+    s["confidence_grade"] = grade
+    s["forecast"] = forecast
+    return s
+
+
 def select_and_rank_stocks(stock_list, session):
     for s in stock_list:
         s["score"] = compute_quality_score(s)
+        build_stock_forecast(s)
 
     mom_list = [s for s in stock_list if s.get("track") == "momentum"]
     piv_list = [s for s in stock_list if s.get("track") == "pivot"]
