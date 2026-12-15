@@ -1,7 +1,7 @@
 {
   "date": "2026-12-15",
   "ny_date": "2026-12-15",
-  "updated_at": "2026-12-15 | 11:41 PM بتوقيت السعودية (السوق الرسمي (Regular))",
+  "updated_at": "2026-12-15 | 11:46 PM بتوقيت السعودية (السوق الرسمي (Regular))",
   "session": "السوق الرسمي (Regular)",
   "stocks": [
     {
@@ -9,7 +9,7 @@
       "name": "Sadot Group Inc. Common Stock",
       "price": 1.105,
       "track": "pivot",
-      "status": "تطرف بيعي حاد (شمعة دوجي + جفاف سيولة + تباطؤ MACD)",
+      "status": "تطرف بيعي حاد (ارتداد أخضر + جفاف سيولة + تباطؤ MACD)",
       "session": "regular",
       "rsi": 21.0,
       "ma20": 2.627,
@@ -30,7 +30,7 @@
       "target20": 1.273,
       "target30": 1.379,
       "sector": "Restaurants",
-      "scanned_at": "11:41 PM",
+      "scanned_at": "11:46 PM",
       "news": [
         {
           "title": "توفر مجموعة Sadot تحديثًا للتكامل التكنولوجي مع بقاء منصات التداول قيد الاختبار الخاضع للرقابة",
@@ -61,8 +61,8 @@
       "short_avail_num": 1000,
       "borrow_fee": "95.9%",
       "borrow_fee_num": 95.9,
-      "score": 92.0,
-      "confidence_pct": 85,
+      "score": 90.0,
+      "confidence_pct": 84,
       "confidence_grade": "A+ (ارتكاز مكتمل)",
       "forecast": "توقع ارتداد فني نحو $1.273 (+20%) ومقاومة $1.25، بشرط تماسك السعر في منطقة الطلب ($1.061) وعدم كسر وقف $0.976."
     },
@@ -75,7 +75,7 @@
       "session": "regular",
       "rsi": 61.6,
       "ma20": 5.364,
-      "vwap": 7.483,
+      "vwap": 7.484,
       "macd_bullish": true,
       "red_flag": false,
       "float": "4.32M",
@@ -92,7 +92,7 @@
       "target20": 8.879,
       "target30": 9.619,
       "sector": "Marine Transportation",
-      "scanned_at": "11:41 PM",
+      "scanned_at": "11:46 PM",
       "news": [],
       "short_avail": "100K",
       "short_avail_num": 100000,
@@ -101,7 +101,69 @@
       "score": 78.4,
       "confidence_pct": 79,
       "confidence_grade": "A (زخم قوي)",
-      "forecast": "توقع استمرار الموجة نحو هدف $8.879 (+20%)، بشرط الثبات أعلى VWAP ($7.483) وعدم كسر وقف $6.807."
+      "forecast": "توقع استمرار الموجة نحو هدف $8.879 (+20%)، بشرط الثبات أعلى VWAP ($7.484) وعدم كسر وقف $6.807."
+    },
+    {
+      "symbol": "GOSS",
+      "name": "Gossamer Bio, Inc.",
+      "price": 8.725,
+      "track": "pivot",
+      "status": "ارتكاز كلاسيكي (ارتداد أخضر + تباطؤ MACD)",
+      "session": "regular",
+      "rsi": 28.9,
+      "ma20": 10.543,
+      "vwap": 8.076,
+      "macd_bullish": true,
+      "red_flag": false,
+      "float": "1.61M",
+      "volume": "293K",
+      "float_rotation": 0.18,
+      "r1": 9.35,
+      "breakdown_head": 12.05,
+      "former_runner": true,
+      "max_spike": 57.0,
+      "ce_exchange": "nasdaq",
+      "entry": 8.376,
+      "stop": 7.706,
+      "target10": 9.214,
+      "target20": 10.051,
+      "target30": 10.889,
+      "sector": "غير محدد",
+      "scanned_at": "11:46 PM",
+      "news": [
+        {
+          "title": "تسلط مدونة Zacks Analyst الضوء على Abivax وRelmada Therapeutics وGossamer Bio",
+          "title_en": "The Zacks Analyst Blog Highlights Abivax, Relmada Therapeutics and Gossamer Bio",
+          "sentiment": "neutral",
+          "publisher": "Zacks",
+          "published_at": "2026-12-15 | 08:16 PM",
+          "link": "https://finance.yahoo.com/healthcare/articles/zacks-analyst-blog-highlights-abivax-171600366.html"
+        },
+        {
+          "title": "3 أسهم في مجال التكنولوجيا الحيوية متضررة للشراء من أجل التحول في عام 2027",
+          "title_en": "3 Beaten-Down Biotech Stocks to Buy for a 2027 Turnaround",
+          "sentiment": "positive",
+          "publisher": "Zacks",
+          "published_at": "2026-12-14 | 07:11 PM",
+          "link": "https://finance.yahoo.com/healthcare/articles/3-beaten-down-biotech-stocks-161100970.html"
+        },
+        {
+          "title": "يعتقد محللو وول ستريت أن شركة Gossamer Bio (GOSS) قد ترتفع بنسبة 724.11%: إليك كيفية التداول",
+          "title_en": "Wall Street Analysts Believe Gossamer Bio (GOSS) Could Rally 724.11%: Here's is How to Trade",
+          "sentiment": "positive",
+          "publisher": "Zacks",
+          "published_at": "2026-12-03 | 04:55 PM",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/wall-street-analysts-believe-gossamer-135503392.html"
+        }
+      ],
+      "short_avail": "100K",
+      "short_avail_num": 100000,
+      "borrow_fee": "5.2%",
+      "borrow_fee_num": 5.2,
+      "score": 71.0,
+      "confidence_pct": 76,
+      "confidence_grade": "B (ارتكاز جيد)",
+      "forecast": "توقع ارتداد فني نحو $10.051 (+20%) ومقاومة $9.35، بشرط تماسك السعر في منطقة الطلب ($8.376) وعدم كسر وقف $7.706."
     },
     {
       "symbol": "AIMD",
@@ -112,7 +174,7 @@
       "session": "regular",
       "rsi": 32.0,
       "ma20": 0.894,
-      "vwap": 0.704,
+      "vwap": 0.705,
       "macd_bullish": true,
       "red_flag": false,
       "float": "3.53M",
@@ -129,7 +191,7 @@
       "target20": 0.9,
       "target30": 0.975,
       "sector": "Computer peripheral equipment",
-      "scanned_at": "11:41 PM",
+      "scanned_at": "11:46 PM",
       "news": [
         {
           "title": "تعلن Ainos عن زيادة في الإيرادات بنسبة 29,567% لتصل إلى 642,889 دولارًا أمريكيًا في الربع الثالث مع تقلص صافي الخسارة بنسبة 36%",
@@ -163,10 +225,46 @@
       "score": 67.3,
       "confidence_pct": 74,
       "confidence_grade": "B (زخم جيد)",
-      "forecast": "توقع استمرار الموجة نحو هدف $0.9 (+20%)، بشرط الثبات أعلى VWAP ($0.704) وعدم كسر وقف $0.69."
+      "forecast": "توقع استمرار الموجة نحو هدف $0.9 (+20%)، بشرط الثبات أعلى VWAP ($0.705) وعدم كسر وقف $0.69."
     }
   ],
   "news": [
+    {
+      "symbol": "TMF",
+      "title": "محاربة الاتجاه في السندات مع صندوق TMF ETF ذو الرافعة المالية في عام 2027",
+      "title_en": "Battling The Trend In Bonds With The Leveraged TMF ETF In 2027",
+      "sentiment": "neutral",
+      "publisher": "Seeking Alpha",
+      "published_at": "2026-12-15 | 06:43 PM",
+      "link": "https://seekingalpha.com/article/4978079-battling-the-trend-in-bonds-with-the-leveraged-tmf-etf-in-2027"
+    },
+    {
+      "symbol": "ORCL",
+      "title": "Oracle Stock: 3 نصائح أساسية يجب على المستثمرين معرفتها",
+      "title_en": "Oracle Stock: 3 Key Takeaways Investors Should Know",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-15 | 06:41 PM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/15/oracle-stock-3-key-takeaways-investors-should-know/"
+    },
+    {
+      "symbol": "INOD",
+      "title": "ما التالي بالنسبة لمساهمي Innodata Inc. بعد انخفاض الأسهم بنسبة 25.32%؟ توضح شركة Glancy Prongay Wolke & Rotter LLP الموعد النهائي للمدعي الرئيسي في قضية الاحتيال في الأوراق المالية",
+      "title_en": "What's Next for Innodata Inc. Shareholders After 25.32% Stock Drop? Glancy Prongay Wolke & Rotter LLP Explains Securities Fraud Class Action Lead Plaintiff Deadline",
+      "sentiment": "negative",
+      "publisher": "PRNewsWire",
+      "published_at": "2026-12-15 | 06:40 PM",
+      "link": "https://www.prnewswire.com/news-releases/whats-next-for-innodata-inc-shareholders-after-25-32-stock-drop-glancy-prongay-wolke--rotter-llp-explains-securities-fraud-class-action-lead-plaintiff-deadline-302967612.html"
+    },
+    {
+      "symbol": "MU",
+      "title": "سوف تعرض أرباح ميكرون نقاشًا جديدًا حول شرائح الذاكرة مع تزايد المخاوف من الانكماش",
+      "title_en": "Micron's earnings will put a new memory-chip debate on display as downturn fears creep in",
+      "sentiment": "neutral",
+      "publisher": "Market Watch",
+      "published_at": "2026-12-15 | 06:37 PM",
+      "link": "https://www.marketwatch.com/story/microns-earnings-will-put-a-new-memory-chip-debate-on-display-as-downturn-fears-creep-in-eae747ff"
+    },
     {
       "symbol": "AMZN",
       "title": "الخوف من الذكاء الاصطناعي يصل إلى ذروته مع استمرار ارتفاع النفقات الرأسمالية",
@@ -355,45 +453,28 @@
       "publisher": "Invezz",
       "published_at": "2026-12-15 | 06:09 PM",
       "link": "https://invezz.com/news/2026/12/15/broadcom-stock-rises-as-bernstein-names-chipmaker-its-top-semiconductor-pick/"
-    },
-    {
-      "symbol": "USAR",
-      "title": "لماذا يستمر مخزون الأرض النادرة في الولايات المتحدة في الانخفاض؟",
-      "title_en": "Why USA Rare Earth Stock Continues to Plummet",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-15 | 06:06 PM",
-      "link": "https://www.fool.com/investing/2026/12/15/why-usa-rare-earth-stock-continues-to-plummet/"
-    },
-    {
-      "symbol": "ADM",
-      "title": "يساعد ابتكار آرتشر دانيلز وانضباط التكلفة على آفاق النمو",
-      "title_en": "Archer Daniels' Innovation and Cost Discipline Aid Growth Prospects",
-      "sentiment": "positive",
-      "publisher": "Zacks Investment Research",
-      "published_at": "2026-12-15 | 06:06 PM",
-      "link": "https://www.zacks.com/stock/news/3045911/archer-daniels-innovation-and-cost-discipline-aid-growth-prospects?cid=CS-STOCKNEWSAPI-FT-analyst_blog|rank_focused-3045911"
-    },
-    {
-      "symbol": "AZTA",
-      "title": "أخبار المستثمرين: Azenta, Inc.: إذا تعرضت لخسائر في شركة Azenta, Inc.، فنحن نشجعك على الاتصال بمكتب Rosen للمحاماة بشأن حقوقك",
-      "title_en": "Azenta, Inc. Investor News: If You Have Suffered Losses in Azenta, Inc., You Are Encouraged to Contact The Rosen Law Firm About Your Rights",
-      "sentiment": "negative",
-      "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-15 | 06:06 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/15/3422094/673/en/azenta-inc-investor-news-if-you-have-suffered-losses-in-azenta-inc-you-are-encouraged-to-contact-the-rosen-law-firm-about-your-rights.html"
-    },
-    {
-      "symbol": "ABNB",
-      "title": "Airbnb مقابل Dick's Sporting Goods: ما هو السهم الأفضل للشراء لعام 2027؟",
-      "title_en": "Airbnb vs. Dick's Sporting Goods: Which Stock Is a Better Buy for 2027?",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-15 | 06:05 PM",
-      "link": "https://www.fool.com/coverage/better-buy/2026/12/15/airbnb-vs-dick-s-sporting-goods-which-stock-is-a-better-buy-for-2027/"
     }
   ],
   "history": [
+    {
+      "symbol": "GOSS",
+      "track": "pivot",
+      "date": "2026-12-15",
+      "ny_date": "2026-12-15",
+      "scanned_at": "11:46 PM",
+      "scanned_ts": 1797367656,
+      "signal_price": 8.725,
+      "entry": 8.376,
+      "stop": 7.706,
+      "target10": 9.214,
+      "target20": 10.051,
+      "target30": 10.889,
+      "current_price": 8.725,
+      "change_pct": 0.0,
+      "max_pct": 0.0,
+      "status": "نشط",
+      "closed": false
+    },
     {
       "symbol": "AIMD",
       "track": "momentum",
@@ -407,8 +488,8 @@
       "target10": 0.825,
       "target20": 0.9,
       "target30": 0.975,
-      "current_price": 0.739,
-      "change_pct": -3.4,
+      "current_price": 0.719,
+      "change_pct": -6.0,
       "max_pct": 0.0,
       "status": "نشط",
       "closed": false
@@ -426,8 +507,8 @@
       "target10": 3.929,
       "target20": 4.286,
       "target30": 4.644,
-      "current_price": 3.5,
-      "change_pct": -4.0,
+      "current_price": 3.515,
+      "change_pct": -3.6,
       "max_pct": 0.1,
       "status": "نشط",
       "closed": false
@@ -502,8 +583,8 @@
       "target10": 0.961,
       "target20": 1.049,
       "target30": 1.136,
-      "current_price": 0.877,
-      "change_pct": -1.7,
+      "current_price": 0.861,
+      "change_pct": -3.5,
       "max_pct": 0.9,
       "status": "نشط",
       "closed": false
@@ -537,8 +618,8 @@
       "stop": 0.342,
       "target20": 0.446,
       "target30": 0.484,
-      "current_price": 0.417,
-      "change_pct": 9.7,
+      "current_price": 0.414,
+      "change_pct": 8.9,
       "max_pct": 10.5,
       "status": "حقق هدف 10%",
       "closed": false,
@@ -663,8 +744,8 @@
       "stop": 6.807,
       "target20": 8.879,
       "target30": 9.619,
-      "current_price": 7.4,
-      "change_pct": -2.0,
+      "current_price": 7.31,
+      "change_pct": -3.2,
       "max_pct": 5.8,
       "status": "نشط",
       "closed": false,
@@ -699,8 +780,8 @@
       "stop": 0.991,
       "target20": 1.292,
       "target30": 1.4,
-      "current_price": 1.17,
-      "change_pct": 4.3,
+      "current_price": 1.18,
+      "change_pct": 5.2,
       "max_pct": 11.4,
       "status": "حقق هدف 10%",
       "closed": false,
