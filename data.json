@@ -1,7 +1,7 @@
 {
   "date": "2026-12-15",
   "ny_date": "2026-12-15",
-  "updated_at": "2026-12-15 | 11:33 PM بتوقيت السعودية (السوق الرسمي (Regular))",
+  "updated_at": "2026-12-15 | 11:41 PM بتوقيت السعودية (السوق الرسمي (Regular))",
   "session": "السوق الرسمي (Regular)",
   "stocks": [
     {
@@ -9,11 +9,11 @@
       "name": "Sadot Group Inc. Common Stock",
       "price": 1.105,
       "track": "pivot",
-      "status": "تطرف بيعي حاد (ارتداد أخضر + جفاف سيولة + تباطؤ MACD)",
+      "status": "تطرف بيعي حاد (شمعة دوجي + جفاف سيولة + تباطؤ MACD)",
       "session": "regular",
       "rsi": 21.0,
       "ma20": 2.627,
-      "vwap": 1.147,
+      "vwap": 1.16,
       "macd_bullish": true,
       "red_flag": false,
       "float": "928K",
@@ -30,7 +30,7 @@
       "target20": 1.273,
       "target30": 1.379,
       "sector": "Restaurants",
-      "scanned_at": "11:33 PM",
+      "scanned_at": "11:41 PM",
       "news": [
         {
           "title": "توفر مجموعة Sadot تحديثًا للتكامل التكنولوجي مع بقاء منصات التداول قيد الاختبار الخاضع للرقابة",
@@ -49,7 +49,7 @@
           "link": "https://finance.yahoo.com/markets/commodities/articles/3-stocks-higher-u-sugar-042205276.html"
         },
         {
-          "title": "أسهم مجموعة سادوت ترتفع بعد تسجيل الطرح الثانوي",
+          "title": "ارتفاع أسهم مجموعة سادوت بعد تسجيل الطرح الثانوي",
           "title_en": "Sadot Group shares surge after secondary offering registration",
           "sentiment": "neutral",
           "publisher": "InvestorsHub",
@@ -61,72 +61,10 @@
       "short_avail_num": 1000,
       "borrow_fee": "95.9%",
       "borrow_fee_num": 95.9,
-      "score": 90.0,
-      "confidence_pct": 84,
+      "score": 92.0,
+      "confidence_pct": 85,
       "confidence_grade": "A+ (ارتكاز مكتمل)",
       "forecast": "توقع ارتداد فني نحو $1.273 (+20%) ومقاومة $1.25، بشرط تماسك السعر في منطقة الطلب ($1.061) وعدم كسر وقف $0.976."
-    },
-    {
-      "symbol": "JUNS",
-      "name": "Jupiter Neurosciences Inc. Common Stock",
-      "price": 0.778,
-      "track": "pivot",
-      "status": "إعادة اختبار دعم (جفاف سيولة + تباطؤ MACD)",
-      "session": "regular",
-      "rsi": 35.0,
-      "ma20": 1.212,
-      "vwap": 0.735,
-      "macd_bullish": true,
-      "red_flag": false,
-      "float": "564K",
-      "volume": "98K",
-      "float_rotation": 0.17,
-      "r1": 0.833,
-      "breakdown_head": 1.35,
-      "former_runner": true,
-      "max_spike": 140.0,
-      "ce_exchange": "nasdaq",
-      "entry": 0.747,
-      "stop": 0.687,
-      "target10": 0.822,
-      "target20": 0.896,
-      "target30": 0.971,
-      "sector": "Biotechnology: Pharmaceutical Preparations",
-      "scanned_at": "11:33 PM",
-      "news": [
-        {
-          "title": "تحديث القطاع: تباينت أسهم الرعاية الصحية في وقت متأخر بعد الظهر",
-          "title_en": "Sector Update: Healthcare Stocks Mixed Late Afternoon",
-          "sentiment": "neutral",
-          "publisher": "MT Newswires",
-          "published_at": "2026-10-06 | 10:51 PM",
-          "link": "https://finance.yahoo.com/healthcare/articles/sector-healthcare-stocks-mixed-afternoon-195138823.html"
-        },
-        {
-          "title": "تحديث القطاع: أسهم الرعاية الصحية متباينة بعد ظهر الثلاثاء",
-          "title_en": "Sector Update: Healthcare Stocks Mixed Tuesday Afternoon",
-          "sentiment": "neutral",
-          "publisher": "MT Newswires",
-          "published_at": "2026-10-06 | 08:46 PM",
-          "link": "https://finance.yahoo.com/healthcare/articles/sector-healthcare-stocks-mixed-tuesday-174634597.html"
-        },
-        {
-          "title": "تقرير إخباري أسبوعي عن قطاع القنب وقطاع المخدر",
-          "title_en": "Weekly Roundup on the Cannabis Sector & Psychedelic Sector",
-          "sentiment": "neutral",
-          "publisher": "Market Exclusive",
-          "published_at": "2026-08-31 | 05:12 PM",
-          "link": "https://finance.yahoo.com/healthcare/articles/weekly-roundup-cannabis-sector-psychedelic-141211556.html"
-        }
-      ],
-      "short_avail": "25K",
-      "short_avail_num": 25000,
-      "borrow_fee": "137.8%",
-      "borrow_fee_num": 137.8,
-      "score": 79.0,
-      "confidence_pct": 79,
-      "confidence_grade": "A (ارتكاز قوي)",
-      "forecast": "توقع ارتداد فني نحو $0.896 (+20%) ومقاومة $0.833، بشرط تماسك السعر في منطقة الطلب ($0.747) وعدم كسر وقف $0.687."
     },
     {
       "symbol": "AIOK",
@@ -154,7 +92,7 @@
       "target20": 8.879,
       "target30": 9.619,
       "sector": "Marine Transportation",
-      "scanned_at": "11:33 PM",
+      "scanned_at": "11:41 PM",
       "news": [],
       "short_avail": "100K",
       "short_avail_num": 100000,
@@ -191,10 +129,10 @@
       "target20": 0.9,
       "target30": 0.975,
       "sector": "Computer peripheral equipment",
-      "scanned_at": "11:33 PM",
+      "scanned_at": "11:41 PM",
       "news": [
         {
-          "title": "Ainos تعلن عن زيادة في الإيرادات بنسبة 29,567% إلى 642,889 دولارًا أمريكيًا في الربع الثالث مع تقلص صافي الخسارة بنسبة 36%",
+          "title": "تعلن Ainos عن زيادة في الإيرادات بنسبة 29,567% لتصل إلى 642,889 دولارًا أمريكيًا في الربع الثالث مع تقلص صافي الخسارة بنسبة 36%",
           "title_en": "Ainos Reports 29,567% Revenue Increase to $642,889 in Q3 as Net Loss Narrows 36%",
           "sentiment": "negative",
           "publisher": "InvestorsHub",
@@ -230,6 +168,78 @@
   ],
   "news": [
     {
+      "symbol": "AMZN",
+      "title": "الخوف من الذكاء الاصطناعي يصل إلى ذروته مع استمرار ارتفاع النفقات الرأسمالية",
+      "title_en": "AI Fear Peaks as CAPEX Continues to Surge",
+      "sentiment": "positive",
+      "publisher": "Zacks Investment Research",
+      "published_at": "2026-12-15 | 06:36 PM",
+      "link": "https://www.zacks.com/commentary/3045916/ai-fear-peaks-as-capex-continues-to-surge?cid=CS-STOCKNEWSAPI-FT-investment_ideas-3045916"
+    },
+    {
+      "symbol": "DELL",
+      "title": "Dell Technologies مقابل Marvell Technology: ما هي أسهم التكنولوجيا الأفضل للشراء لعام 2027؟",
+      "title_en": "Dell Technologies vs. Marvell Technology: Which Tech Stock Is a Better Buy for 2027?",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-15 | 06:33 PM",
+      "link": "https://www.fool.com/coverage/better-buy/2026/12/15/dell-technologies-vs-marvell-technology-which-tech-stock-is-a-better-buy-for-2027/"
+    },
+    {
+      "symbol": "NVDA",
+      "title": "يشير التاريخ إلى أن هذا ما يحدث لسهم Nvidia بعد انخفاضه بنسبة 47٪",
+      "title_en": "History Suggests This Is What Happens to Nvidia Stock After a 47% Plunge",
+      "sentiment": "negative",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-15 | 06:33 PM",
+      "link": "https://www.fool.com/investing/2026/12/15/history-suggests-what-happens-nvidia-stock-after-47-plunge/"
+    },
+    {
+      "symbol": "GTLL",
+      "title": "المساهمين المعنيين في SRX Global يرفضون توصيف مجلس الإدارة لمبادرة المساهمين ويجددون الدعوة للمساءلة",
+      "title_en": "Concerned Stockholders of SRX Global Reject Board's Characterization of Stockholder Initiative and Renew Call for Accountability",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-15 | 06:33 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/15/3422125/0/en/concerned-stockholders-of-srx-global-reject-board-s-characterization-of-stockholder-initiative-and-renew-call-for-accountability.html"
+    },
+    {
+      "symbol": "CNM",
+      "title": "تعلن مجموعة جلف ستار عن استحواذ شركة Core & Main على شركة Gajeske",
+      "title_en": "GulfStar Group Announces the Acquisition of Gajeske by Core & Main",
+      "sentiment": "positive",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-15 | 06:32 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/15/3422123/0/en/gulfstar-group-announces-the-acquisition-of-gajeske-by-core-main.html"
+    },
+    {
+      "symbol": "RBLX",
+      "title": "يمكن لسهم Roblox أن يحمل زخمًا في العام الجديد",
+      "title_en": "Roblox Stock Could Carry Momentum into the New Year",
+      "sentiment": "neutral",
+      "publisher": "Schaeffers Research",
+      "published_at": "2026-12-15 | 06:30 PM",
+      "link": "https://www.schaeffersresearch.com/content/analysis/2026/12/15/roblox-stock-could-carry-momentum-into-the-new-year"
+    },
+    {
+      "symbol": "CBRS",
+      "title": "Cerebras: القيمة السوقية البالغة 25.6 مليار دولار، و26.1 مليار دولار من الأعمال المتراكمة وصفقة Nvidia (ترقية التصنيف)",
+      "title_en": "Cerebras: $25.6B Market Cap, $26.1B Backlog And Nvidia Deal (Rating Upgrade)",
+      "sentiment": "positive",
+      "publisher": "Seeking Alpha",
+      "published_at": "2026-12-15 | 06:28 PM",
+      "link": "https://seekingalpha.com/article/4978074-cerebras-25_6b-market-cap-26_1b-backlog-and-nvidia-deal"
+    },
+    {
+      "symbol": "QQQ",
+      "title": "تطلق Coinbase العقود الآجلة للأسهم الدائمة لعملاء الولايات المتحدة في اتجاه التداول على مدار الساعة",
+      "title_en": "Coinbase launches stock perpetual futures for U.S. customers in push toward round-the-clock trading",
+      "sentiment": "positive",
+      "publisher": "CNBC",
+      "published_at": "2026-12-15 | 06:25 PM",
+      "link": "https://www.cnbc.com/2026/12/15/coinbase-us-stock-perpetual-futures.html"
+    },
+    {
       "symbol": "DAVE",
       "title": "سهم Dave & Buster: 3 نصائح رئيسية يجب على المستثمرين معرفتها",
       "title_en": "Dave & Buster's Stock: 3 Key Takeaways Investors Should Know",
@@ -264,6 +274,15 @@
       "publisher": "Barrons",
       "published_at": "2026-12-15 | 06:18 PM",
       "link": "https://www.barrons.com/articles/chipotle-stock-grills-pfas-forever-chemicals-e0772748"
+    },
+    {
+      "symbol": "WAFD",
+      "title": "برنت بيردال من بنك الوفد: يجب أن نفكر في الهجوم السيبراني باعتباره \"متى\" وليس \"إذا\"",
+      "title_en": "WaFd Bank's Brent Beardall: Have to think about a cyber attack as a 'when' and not an 'if'",
+      "sentiment": "neutral",
+      "publisher": "CNBC Television",
+      "published_at": "2026-12-15 | 06:17 PM",
+      "link": "https://www.youtube.com/watch?v=YwBOKRG1J-k"
     },
     {
       "symbol": "GEV",
@@ -330,7 +349,7 @@
     },
     {
       "symbol": "AVGOP",
-      "title": "يرتفع سهم Broadcom حيث عينت شركة Bernstein شركة تصنيع الرقائق على أنها أفضل اختيار لأشباه الموصلات",
+      "title": "يرتفع سهم Broadcom حيث عينت شركة Bernstein شركة صناعة الرقائق على أنها أفضل اختيار لأشباه الموصلات",
       "title_en": "Broadcom stock rises as Bernstein names chipmaker its top semiconductor pick",
       "sentiment": "positive",
       "publisher": "Invezz",
@@ -348,7 +367,7 @@
     },
     {
       "symbol": "ADM",
-      "title": "يساعد ابتكار آرتشر دانييلز وانضباط التكلفة على آفاق النمو",
+      "title": "يساعد ابتكار آرتشر دانيلز وانضباط التكلفة على آفاق النمو",
       "title_en": "Archer Daniels' Innovation and Cost Discipline Aid Growth Prospects",
       "sentiment": "positive",
       "publisher": "Zacks Investment Research",
@@ -372,87 +391,6 @@
       "publisher": "The Motley Fool",
       "published_at": "2026-12-15 | 06:05 PM",
       "link": "https://www.fool.com/coverage/better-buy/2026/12/15/airbnb-vs-dick-s-sporting-goods-which-stock-is-a-better-buy-for-2027/"
-    },
-    {
-      "symbol": "AVGOP",
-      "title": "التنبؤ: سيكون هذا هو سعر سهم Broadcom في نهاية عام 2027",
-      "title_en": "Prediction: This Will Be Broadcom's Stock Price at the End of 2027",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-15 | 06:05 PM",
-      "link": "https://www.fool.com/investing/2026/12/15/prediction-this-will-be-broadcoms-stock-price-at-the-end-of-2027/"
-    },
-    {
-      "symbol": "BHM",
-      "title": "تعلن شركة Bluerock Homes Trust (BHM) عن توزيع أرباح الربع الرابع على الأسهم العادية",
-      "title_en": "Bluerock Homes Trust (BHM) Announces Fourth Quarter Dividends on Common Stock",
-      "sentiment": "positive",
-      "publisher": "PRNewsWire",
-      "published_at": "2026-12-15 | 06:05 PM",
-      "link": "https://www.prnewswire.com/news-releases/bluerock-homes-trust-bhm-announces-fourth-quarter-dividends-on-common-stock-302968086.html"
-    },
-    {
-      "symbol": "GRAL",
-      "title": "وافقت إدارة الغذاء والدواء الأمريكية على Grail's Galleri كأول اختبار دم متعدد السرطان حيث تقوم الشركة بتخفيض الأسعار وتوقعات النمو",
-      "title_en": "FDA approves Grail's Galleri as first multi-cancer blood test as company cuts price and growth outlook",
-      "sentiment": "neutral",
-      "publisher": "StockAnalysis",
-      "published_at": "2026-12-15 | 06:02 PM",
-      "link": "https://stockanalysis.com/news/fda-approves-grail-galleri-cancer-blood-test/"
-    },
-    {
-      "symbol": "MSTR",
-      "title": "اشترت استراتيجية مايكل سايلور 500 بيتكوين فقط الأسبوع الماضي. ومع ذلك، انخفض سهم MSTR بنسبة 49٪ خلال شهر واحد إلى أدنى مستوى له منذ عدة سنوات",
-      "title_en": "Michael Saylor's Strategy Bought Just 500 Bitcoin Last Week. Yet, MSTR Stock Has Plunged 49% in a Month to a Multi-Year Low",
-      "sentiment": "negative",
-      "publisher": "24/7 Wall Street",
-      "published_at": "2026-12-15 | 06:02 PM",
-      "link": "https://247wallst.com/investing/2026/12/15/michael-saylors-strategy-bought-just-500-bitcoin-last-week-yet-mstr-stock-has-plunged-49-in-a-month-to-a-multi-year-low/"
-    },
-    {
-      "symbol": "META",
-      "title": "وكيل Meta's Muse AI يكتسب زخمًا - لماذا يمكن أن تكون أوروبا حيث تؤتي ثمارها",
-      "title_en": "Meta's Muse AI Agent Is Gaining Traction—Why Europe Could Be Where It Pays Off",
-      "sentiment": "positive",
-      "publisher": "MarketBeat",
-      "published_at": "2026-12-15 | 06:01 PM",
-      "link": "https://www.marketbeat.com/articles/metas-muse-ai-agent-is-gaining-tractionwhy-europe-could-be-where-it-pays-off/"
-    },
-    {
-      "symbol": "QMCO",
-      "title": "ارتفاع أسهم Xanadu Quantum بعد دعوة وول ستريت الصعودية: ما الذي يحدث؟",
-      "title_en": "Xanadu Quantum Stock Soars After Bullish Wall Street Call: What's Going On?",
-      "sentiment": "positive",
-      "publisher": "Benzinga",
-      "published_at": "2026-12-15 | 06:01 PM",
-      "link": "https://www.benzinga.com/trading-ideas/movers/26/12/64183710/xanadu-quantum-stock-soars-after-bullish-wall-street-call-whats-going-on"
-    },
-    {
-      "symbol": "MSFT",
-      "title": "Bull v. Bear: MSFT في قائمة \"Focus\" لعام 2027 بعد انخفاض السهم من مستوى قياسي",
-      "title_en": "Bull v. Bear: MSFT on \"Focus\" List for 2027 After Stock's Plunge from Record High",
-      "sentiment": "neutral",
-      "publisher": "Schwab Network",
-      "published_at": "2026-12-15 | 06:00 PM",
-      "link": "https://www.youtube.com/watch?v=jxl_noBP1Ds"
-    },
-    {
-      "symbol": "NCDL",
-      "title": "يمكن للمستثمرين الحصول على عائد إضافي في هذه السندات المعفاة من الضرائب \"المثالية\".",
-      "title_en": "Investors can pick up extra yield in these 'quintessential' tax-free bonds",
-      "sentiment": "neutral",
-      "publisher": "CNBC",
-      "published_at": "2026-12-15 | 05:59 PM",
-      "link": "https://www.cnbc.com/2026/12/15/get-extra-yield-with-toll-road-munis.html"
-    },
-    {
-      "symbol": " RCAT",
-      "title": "Red Cat Holdings, Inc. (NASDAQ: RCAT) تنبيه للمساهمين: قد يسعى المستثمرون الذين يعانون من خسائر إلى قيادة الدعوى الجماعية في دعوى الأوراق المالية لشركة Red Cat Holdings, Inc. - اتصل بشركة Portnoy Law Firm",
-      "title_en": "Red Cat Holdings, Inc. (NASDAQ: RCAT) SHAREHOLDER ALERT: Investors With Losses May Seek to Lead the Class Action in Red Cat Holdings, Inc. Securities Lawsuit - Contact Portnoy Law Firm",
-      "sentiment": "negative",
-      "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-15 | 05:54 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/15/3422090/0/en/red-cat-holdings-inc-nasdaq-rcat-shareholder-alert-investors-with-losses-may-seek-to-lead-the-class-action-in-red-cat-holdings-inc-securities-lawsuit-contact-portnoy-law-firm.html"
     }
   ],
   "history": [
@@ -488,8 +426,8 @@
       "target10": 3.929,
       "target20": 4.286,
       "target30": 4.644,
-      "current_price": 3.53,
-      "change_pct": -3.2,
+      "current_price": 3.5,
+      "change_pct": -4.0,
       "max_pct": 0.1,
       "status": "نشط",
       "closed": false
@@ -526,11 +464,11 @@
       "target10": 0.822,
       "target20": 0.896,
       "target30": 0.971,
-      "current_price": 0.75,
-      "change_pct": -3.6,
+      "current_price": 0.692,
+      "change_pct": -11.1,
       "max_pct": 1.5,
-      "status": "نشط",
-      "closed": false
+      "status": "ضرب الوقف",
+      "closed": true
     },
     {
       "symbol": "TWG",
@@ -564,8 +502,8 @@
       "target10": 0.961,
       "target20": 1.049,
       "target30": 1.136,
-      "current_price": 0.851,
-      "change_pct": -4.6,
+      "current_price": 0.877,
+      "change_pct": -1.7,
       "max_pct": 0.9,
       "status": "نشط",
       "closed": false
@@ -599,9 +537,9 @@
       "stop": 0.342,
       "target20": 0.446,
       "target30": 0.484,
-      "current_price": 0.401,
-      "change_pct": 5.5,
-      "max_pct": 7.9,
+      "current_price": 0.417,
+      "change_pct": 9.7,
+      "max_pct": 10.5,
       "status": "حقق هدف 10%",
       "closed": false,
       "target10": 0.409
@@ -689,8 +627,8 @@
       "stop": 0.817,
       "target20": 1.066,
       "target30": 1.154,
-      "current_price": 0.89,
-      "change_pct": -3.8,
+      "current_price": 0.86,
+      "change_pct": -7.0,
       "max_pct": 9.2,
       "status": "حقق هدف 10%",
       "closed": false,
@@ -725,8 +663,8 @@
       "stop": 6.807,
       "target20": 8.879,
       "target30": 9.619,
-      "current_price": 7.535,
-      "change_pct": -0.2,
+      "current_price": 7.4,
+      "change_pct": -2.0,
       "max_pct": 5.8,
       "status": "نشط",
       "closed": false,
@@ -761,8 +699,8 @@
       "stop": 0.991,
       "target20": 1.292,
       "target30": 1.4,
-      "current_price": 1.24,
-      "change_pct": 10.5,
+      "current_price": 1.17,
+      "change_pct": 4.3,
       "max_pct": 11.4,
       "status": "حقق هدف 10%",
       "closed": false,
