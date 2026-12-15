@@ -1,69 +1,9 @@
 {
   "date": "2026-12-15",
-  "updated_at": "2026-12-15 | 05:54 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "ny_date": "2026-12-14",
+  "updated_at": "2026-12-15 | 06:03 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "stocks": [
-    {
-      "symbol": "DAIC",
-      "name": "CID HoldCo Inc. Common Stock",
-      "price": 0.479,
-      "track": "momentum",
-      "status": "انفجار زخم (+31%)",
-      "session": "closed",
-      "rsi": 39.4,
-      "ma20": 0.589,
-      "vwap": 0.444,
-      "macd_bullish": true,
-      "red_flag": false,
-      "float": "810K",
-      "volume": "2.11M",
-      "float_rotation": 2.6,
-      "r1": 0.51,
-      "breakdown_head": 0.545,
-      "former_runner": true,
-      "max_spike": 635.0,
-      "ce_exchange": "nasdaq",
-      "entry": 0.469,
-      "stop": 0.431,
-      "target20": 0.563,
-      "target30": 0.61,
-      "sector": "EDP Services",
-      "scanned_at": "05:55 AM",
-      "news": [
-        {
-          "title": "Dot Ai تكمل عملية استحواذ بقيمة 65 مليون دولار على Envoy Technologies، وتستهدف الامتثال للإدراج في بورصة ناسداك",
-          "title_en": "Dot Ai Completes $65 Million Envoy Technologies Acquisition, Targets Nasdaq Listing Compliance",
-          "sentiment": "positive",
-          "publisher": "InvestorsHub",
-          "published_at": "2026-10-12 | 05:50 PM",
-          "link": "https://investorshub.advfn.com/market-news/article/37910/dot-ai-completes-65-million-envoy-technologies-acquisition-targets-nasdaq-listing-compliance"
-        },
-        {
-          "title": "ترتفع أسهم CID HoldCo مع استمرار زخم المضاربة",
-          "title_en": "CID HoldCo shares soar as speculative momentum continues",
-          "sentiment": "positive",
-          "publisher": "InvestorsHub",
-          "published_at": "2026-08-26 | 01:29 PM",
-          "link": "https://investorshub.advfn.com/market-news/article/35075/cid-holdco-shares-soar-as-speculative-momentum-continues"
-        },
-        {
-          "title": "تقسيمات الأسهم القادمة هذا الأسبوع (من 1 يونيو إلى 5 يونيو) – ابقَ مستثمرًا",
-          "title_en": "Upcoming Stock Splits This Week (June 1 to June 5) – Stay Invested",
-          "sentiment": "neutral",
-          "publisher": "TipRanks",
-          "published_at": "2026-06-01 | 09:14 AM",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/upcoming-stock-splits-week-june-061400116.html"
-        }
-      ],
-      "short_avail": "150K",
-      "short_avail_num": 150000,
-      "borrow_fee": "185.7%",
-      "borrow_fee_num": 185.7,
-      "score": 100.0,
-      "confidence_pct": 88,
-      "confidence_grade": "A+ (زخم قيادي)",
-      "forecast": "توقع استمرار الموجة نحو هدف $0.563 (+20%)، بشرط الثبات أعلى VWAP ($0.444) وعدم كسر وقف $0.431."
-    },
     {
       "symbol": "YAAS",
       "name": "Youxin Technology Ltd Class A Ordinary shares",
@@ -89,7 +29,7 @@
       "target20": 2.764,
       "target30": 2.994,
       "sector": "Computer Software: Prepackaged Software",
-      "scanned_at": "05:55 AM",
+      "scanned_at": "06:04 AM",
       "news": [
         {
           "title": "إيرادات Youxin Technology تقفز بنسبة 444% حيث أدى الاستحواذ على Celnet إلى دفع النمو في النصف الأول",
@@ -134,7 +74,7 @@
       "target20": 2.176,
       "target30": 2.357,
       "sector": " Medicinal Chemicals and Botanical Products ",
-      "scanned_at": "05:55 AM",
+      "scanned_at": "06:04 AM",
       "news": [
         {
           "title": "BC-الأسهم الأكثر نشاطًا",
@@ -171,6 +111,67 @@
       "forecast": "توقع استمرار الموجة نحو هدف $2.176 (+20%)، بشرط الثبات أعلى VWAP ($1.838) وعدم كسر وقف $1.668."
     },
     {
+      "symbol": "DAIC",
+      "name": "CID HoldCo Inc. Common Stock",
+      "price": 0.479,
+      "track": "momentum",
+      "status": "انفجار زخم (+31%)",
+      "session": "closed",
+      "rsi": 39.4,
+      "ma20": 0.589,
+      "vwap": 0.444,
+      "macd_bullish": true,
+      "red_flag": false,
+      "float": "810K",
+      "volume": "2.11M",
+      "float_rotation": 2.6,
+      "r1": 0.51,
+      "breakdown_head": 0.545,
+      "former_runner": true,
+      "max_spike": 635.0,
+      "ce_exchange": "nasdaq",
+      "entry": 0.469,
+      "stop": 0.431,
+      "target20": 0.563,
+      "target30": 0.61,
+      "sector": "EDP Services",
+      "scanned_at": "06:04 AM",
+      "news": [
+        {
+          "title": "Dot Ai تكمل عملية استحواذ بقيمة 65 مليون دولار على Envoy Technologies، وتستهدف الامتثال للإدراج في بورصة ناسداك",
+          "title_en": "Dot Ai Completes $65 Million Envoy Technologies Acquisition, Targets Nasdaq Listing Compliance",
+          "sentiment": "positive",
+          "publisher": "InvestorsHub",
+          "published_at": "2026-10-12 | 05:50 PM",
+          "link": "https://investorshub.advfn.com/market-news/article/37910/dot-ai-completes-65-million-envoy-technologies-acquisition-targets-nasdaq-listing-compliance"
+        },
+        {
+          "title": "ترتفع أسهم CID HoldCo مع استمرار زخم المضاربة",
+          "title_en": "CID HoldCo shares soar as speculative momentum continues",
+          "sentiment": "positive",
+          "publisher": "InvestorsHub",
+          "published_at": "2026-08-26 | 01:29 PM",
+          "link": "https://investorshub.advfn.com/market-news/article/35075/cid-holdco-shares-soar-as-speculative-momentum-continues"
+        },
+        {
+          "title": "تقسيمات الأسهم القادمة هذا الأسبوع (من 1 يونيو إلى 5 يونيو) – ابقَ مستثمرًا",
+          "title_en": "Upcoming Stock Splits This Week (June 1 to June 5) – Stay Invested",
+          "sentiment": "neutral",
+          "publisher": "TipRanks",
+          "published_at": "2026-06-01 | 09:14 AM",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/upcoming-stock-splits-week-june-061400116.html"
+        }
+      ],
+      "short_avail": "150K",
+      "short_avail_num": 150000,
+      "borrow_fee": "185.7%",
+      "borrow_fee_num": 185.7,
+      "score": 100.0,
+      "confidence_pct": 88,
+      "confidence_grade": "A+ (زخم قيادي)",
+      "forecast": "توقع استمرار الموجة نحو هدف $0.563 (+20%)، بشرط الثبات أعلى VWAP ($0.444) وعدم كسر وقف $0.431."
+    },
+    {
       "symbol": "TWG",
       "name": "Top Wealth Group Holding Limited Class A Ordinary Shares",
       "price": 1.675,
@@ -195,7 +196,7 @@
       "target20": 1.969,
       "target30": 2.133,
       "sector": "Packaged Foods",
-      "scanned_at": "05:55 AM",
+      "scanned_at": "06:04 AM",
       "news": [
         {
           "title": "تواجه شركات التأمين التابعة لمارك والتر ضغطًا تمويليًا مع استحقاق القروض التابعة - وول ستريت جورنال",
@@ -232,6 +233,51 @@
       "forecast": "توقع استمرار الموجة نحو هدف $1.969 (+20%)، بشرط الثبات أعلى VWAP ($1.662) وعدم كسر وقف $1.51."
     },
     {
+      "symbol": "UK",
+      "name": "Ucommune International Ltd Class A Ordinary Shares",
+      "price": 0.325,
+      "track": "pivot",
+      "status": "تطرف بيعي حاد (شمعة دوجي + تباطؤ MACD)",
+      "session": "closed",
+      "rsi": 14.8,
+      "ma20": 0.834,
+      "vwap": 0.295,
+      "macd_bullish": true,
+      "red_flag": false,
+      "float": "197K",
+      "volume": "7.41M",
+      "float_rotation": 37.57,
+      "r1": 0.385,
+      "breakdown_head": 0.385,
+      "former_runner": true,
+      "max_spike": 60.0,
+      "ce_exchange": "nasdaq",
+      "entry": 0.312,
+      "stop": 0.287,
+      "target20": 0.374,
+      "target30": 0.406,
+      "sector": "Business Services",
+      "scanned_at": "06:04 AM",
+      "news": [
+        {
+          "title": "Ucommune تكمل عملية اندماج Aero Velocity بقيمة 135 مليون دولار وتخرج من أعمال المساحات المكتبية الصينية",
+          "title_en": "Ucommune Completes $135 Million Aero Velocity Merger and Exits Chinese Office Space Business",
+          "sentiment": "positive",
+          "publisher": "InvestorsHub",
+          "published_at": "2026-12-02 | 06:28 PM",
+          "link": "https://investorshub.advfn.com/market-news/article/41128/ucommune-completes-135-million-aero-velocity-merger-and-exits-chinese-office-space-business"
+        }
+      ],
+      "short_avail": "40K",
+      "short_avail_num": 40000,
+      "borrow_fee": "63.1%",
+      "borrow_fee_num": 63.1,
+      "score": 100.0,
+      "confidence_pct": 88,
+      "confidence_grade": "A+ (ارتكاز مكتمل)",
+      "forecast": "توقع ارتداد فني نحو $0.374 (+20%) ومقاومة $0.385، بشرط تماسك السعر في منطقة الطلب ($0.312) وعدم كسر وقف $0.287."
+    },
+    {
       "symbol": "WHLR",
       "name": "Wheeler Real Estate Investment Trust Inc. Common Stock",
       "price": 0.309,
@@ -256,7 +302,7 @@
       "target20": 0.356,
       "target30": 0.386,
       "sector": "Real Estate Investment Trusts",
-      "scanned_at": "05:55 AM",
+      "scanned_at": "06:04 AM",
       "news": [
         {
           "title": "أعلى الخاسرين في منتصف النهار",
@@ -293,270 +339,6 @@
       "forecast": "توقع ارتداد فني نحو $0.356 (+20%) ومقاومة $0.34، بشرط تماسك السعر في منطقة الطلب ($0.297) وعدم كسر وقف $0.273."
     },
     {
-      "symbol": "IMCC",
-      "name": "IM Cannabis Corp. Common Shares",
-      "price": 0.372,
-      "track": "pivot",
-      "status": "تطرف بيعي حاد (ذيل سفلي / مطرقة + جفاف سيولة + تباطؤ MACD)",
-      "session": "after",
-      "rsi": 22.6,
-      "ma20": 0.99,
-      "vwap": 0.374,
-      "macd_bullish": true,
-      "red_flag": false,
-      "float": "200K",
-      "volume": "0",
-      "float_rotation": 0.0,
-      "r1": 0.398,
-      "breakdown_head": 0.415,
-      "former_runner": true,
-      "max_spike": 397.0,
-      "ce_exchange": "nasdaq",
-      "entry": 0.35,
-      "stop": 0.322,
-      "target20": 0.42,
-      "target30": 0.455,
-      "sector": " Medicinal Chemicals and Botanical Products ",
-      "scanned_at": "01:17 AM",
-      "news": [
-        {
-          "title": "BC-الأسهم الأكثر نشاطًا",
-          "title_en": "BC-Most Active Stocks",
-          "sentiment": "neutral",
-          "publisher": "Associated Press",
-          "published_at": "2026-12-08 | 06:30 PM",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/bc-most-active-stocks-153027017.html"
-        },
-        {
-          "title": "IM Cannabis توقع اتفاقية نهائية للاستحواذ على 51% من ابتكارات الدفاع الفضائي مقابل 3.27 مليون دولار أمريكي",
-          "title_en": "IM Cannabis Signs Definitive Agreement to Acquire 51% of Space Defense Innovations for US$3.27 Million",
-          "sentiment": "positive",
-          "publisher": "InvestorsHub",
-          "published_at": "2026-12-02 | 06:26 PM",
-          "link": "https://investorshub.advfn.com/market-news/article/41124/im-cannabis-signs-definitive-agreement-to-acquire-51-of-space-defense-innovations-for-us3-27-million"
-        },
-        {
-          "title": "توافق IM Cannabis على بيع الأصول الأوروبية حيث تستهدف الصفقة تحسين الأسهم بقيمة 3 ملايين دولار كندي",
-          "title_en": "IM Cannabis Agrees European Asset Sale as Transaction Targets C$3 Million Equity Improvement",
-          "sentiment": "neutral",
-          "publisher": "InvestorsHub",
-          "published_at": "2026-08-17 | 05:52 PM",
-          "link": "https://investorshub.advfn.com/market-news/article/34444/im-cannabis-agrees-european-asset-sale-as-transaction-targets-c3-million-equity-improvement"
-        }
-      ],
-      "short_avail": "250K",
-      "short_avail_num": 250000,
-      "borrow_fee": "282.7%",
-      "borrow_fee_num": 282.7,
-      "score": 100.0,
-      "confidence_pct": 88,
-      "confidence_grade": "A+ (ارتكاز مكتمل)",
-      "forecast": "توقع ارتداد فني نحو $0.42 (+20%) ومقاومة $0.398، بشرط تماسك السعر في منطقة الطلب ($0.35) وعدم كسر وقف $0.322. (⚠️ سيولة جافة جداً - استخدم أمر محدد Limit وتجنب الشراء بأمر سوق)"
-    },
-    {
-      "symbol": "GP",
-      "name": "GreenPower Motor Company Inc. Common Shares",
-      "price": 0.9,
-      "track": "pivot",
-      "status": "تطرف بيعي حاد (ارتداد أخضر + جفاف سيولة + تباطؤ MACD)",
-      "session": "after",
-      "rsi": 19.8,
-      "ma20": 1.69,
-      "vwap": 0.91,
-      "macd_bullish": true,
-      "red_flag": false,
-      "float": "1.58M",
-      "volume": "0",
-      "float_rotation": 0.0,
-      "r1": 0.99,
-      "breakdown_head": 1.18,
-      "former_runner": true,
-      "max_spike": 228.0,
-      "ce_exchange": "nasdaq",
-      "entry": 0.902,
-      "stop": 0.83,
-      "target20": 1.082,
-      "target30": 1.173,
-      "sector": "Construction/Ag Equipment/Trucks",
-      "scanned_at": "01:17 AM",
-      "news": [
-        {
-          "title": "BC-الأسهم الأكثر نشاطًا",
-          "title_en": "BC-Most Active Stocks",
-          "sentiment": "neutral",
-          "publisher": "Associated Press",
-          "published_at": "2026-10-15 | 05:30 PM",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/bc-most-active-stocks-143017705.html"
-        },
-        {
-          "title": "Grameenphone Ltd (DHA:GP) أبرز نقاط الاتصال بأرباح الربع الرابع من عام 2025: الاستحواذ الاستراتيجي على الطيف ...",
-          "title_en": "Grameenphone Ltd (DHA:GP) Q4 2025 Earnings Call Highlights: Strategic Spectrum Acquisition and ...",
-          "sentiment": "positive",
-          "publisher": "GuruFocus.com",
-          "published_at": "2026-02-17 | 04:00 AM",
-          "link": "https://finance.yahoo.com/news/grameenphone-ltd-dha-gp-q4-010026241.html"
-        },
-        {
-          "title": "أعلى الرابحين في منتصف النهار",
-          "title_en": "Top Midday Gainers",
-          "sentiment": "positive",
-          "publisher": "MT Newswires",
-          "published_at": "2026-01-09 | 10:25 PM",
-          "link": "https://finance.yahoo.com/news/top-midday-gainers-192557986.html"
-        }
-      ],
-      "short_avail": "90K",
-      "short_avail_num": 90000,
-      "borrow_fee": "777.5%",
-      "borrow_fee_num": 777.5,
-      "score": 100.0,
-      "confidence_pct": 88,
-      "confidence_grade": "A+ (ارتكاز مكتمل)",
-      "forecast": "توقع ارتداد فني نحو $1.082 (+20%) ومقاومة $0.99، بشرط تماسك السعر في منطقة الطلب ($0.902) وعدم كسر وقف $0.83. (⚠️ سيولة جافة جداً - استخدم أمر محدد Limit وتجنب الشراء بأمر سوق)"
-    },
-    {
-      "symbol": "RZAI",
-      "name": "Roze AI Inc. Common Shares",
-      "price": 0.81,
-      "track": "pivot",
-      "status": "تطرف بيعي حاد (شمعة دوجي + جفاف سيولة + تباطؤ MACD)",
-      "session": "after",
-      "rsi": 14.6,
-      "ma20": 1.249,
-      "vwap": 0.803,
-      "macd_bullish": true,
-      "red_flag": false,
-      "float": "13.88M",
-      "volume": "0",
-      "float_rotation": 0.0,
-      "r1": 0.92,
-      "breakdown_head": 0.92,
-      "former_runner": true,
-      "max_spike": 62.0,
-      "ce_exchange": "nasdaq",
-      "entry": 0.791,
-      "stop": 0.728,
-      "target20": 0.949,
-      "target30": 1.028,
-      "sector": "EDP Services",
-      "scanned_at": "01:17 AM",
-      "news": [],
-      "short_avail": "6K",
-      "short_avail_num": 6000,
-      "borrow_fee": "957.5%",
-      "borrow_fee_num": 957.5,
-      "score": 100.0,
-      "confidence_pct": 88,
-      "confidence_grade": "A+ (ارتكاز مكتمل)",
-      "forecast": "توقع ارتداد فني نحو $0.949 (+20%) ومقاومة $0.92، بشرط تماسك السعر في منطقة الطلب ($0.791) وعدم كسر وقف $0.728. (⚠️ سيولة جافة جداً - استخدم أمر محدد Limit وتجنب الشراء بأمر سوق)"
-    },
-    {
-      "symbol": "CODX",
-      "name": "Co-Diagnostics Inc. Common Stock",
-      "price": 0.86,
-      "track": "pivot",
-      "status": "تطرف بيعي حاد (ارتداد أخضر + جفاف سيولة + تباطؤ MACD)",
-      "session": "after",
-      "rsi": 15.4,
-      "ma20": 2.513,
-      "vwap": 0.851,
-      "macd_bullish": true,
-      "red_flag": false,
-      "float": "417K",
-      "volume": "0",
-      "float_rotation": 0.0,
-      "r1": 0.9,
-      "breakdown_head": 0.99,
-      "former_runner": true,
-      "max_spike": 149.0,
-      "ce_exchange": "nasdaq",
-      "entry": 0.816,
-      "stop": 0.751,
-      "target20": 0.979,
-      "target30": 1.061,
-      "sector": "Medical/Dental Instruments",
-      "scanned_at": "01:17 AM",
-      "news": [
-        {
-          "title": "حصل اختبار السل الذي أجرته شركة Co-Sara Diagnostics على الموافقة في الهند",
-          "title_en": "Co-Sara Diagnostics’ tuberculosis test receives clearance in India",
-          "sentiment": "neutral",
-          "publisher": "Medical Device Network",
-          "published_at": "2026-12-10 | 01:19 PM",
-          "link": "https://www.medicaldevice-network.com/news/co-sara-diagnostics-tuberculosis-test-receives-clearance-in-india/"
-        },
-        {
-          "title": "مشروع Co-Diagnostics المشترك يحصل على تصريح تنظيمي هندي لإجراء اختبار السل في نقطة الرعاية",
-          "title_en": "Co-Diagnostics Joint Venture Receives Indian Regulatory Clearance for Point-of-Care Tuberculosis Test",
-          "sentiment": "neutral",
-          "publisher": "InvestorsHub",
-          "published_at": "2026-12-09 | 06:38 PM",
-          "link": "https://investorshub.advfn.com/market-news/article/41584/co-diagnostics-joint-venture-receives-indian-regulatory-clearance-for-point-of-care-tuberculosis-test"
-        },
-        {
-          "title": "BC-الأسهم الأكثر نشاطًا",
-          "title_en": "BC-Most Active Stocks",
-          "sentiment": "neutral",
-          "publisher": "Associated Press",
-          "published_at": "2026-12-09 | 06:33 PM",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/bc-most-active-stocks-153314832.html"
-        }
-      ],
-      "short_avail": "100K",
-      "short_avail_num": 100000,
-      "borrow_fee": "409.1%",
-      "borrow_fee_num": 409.1,
-      "score": 100.0,
-      "confidence_pct": 88,
-      "confidence_grade": "A+ (ارتكاز مكتمل)",
-      "forecast": "توقع ارتداد فني نحو $0.979 (+20%) ومقاومة $0.9، بشرط تماسك السعر في منطقة الطلب ($0.816) وعدم كسر وقف $0.751. (⚠️ سيولة جافة جداً - استخدم أمر محدد Limit وتجنب الشراء بأمر سوق)"
-    },
-    {
-      "symbol": "UK",
-      "name": "Ucommune International Ltd Class A Ordinary Shares",
-      "price": 0.325,
-      "track": "pivot",
-      "status": "تطرف بيعي حاد (شمعة دوجي + تباطؤ MACD)",
-      "session": "closed",
-      "rsi": 14.8,
-      "ma20": 0.834,
-      "vwap": 0.295,
-      "macd_bullish": true,
-      "red_flag": false,
-      "float": "197K",
-      "volume": "7.41M",
-      "float_rotation": 37.57,
-      "r1": 0.385,
-      "breakdown_head": 0.385,
-      "former_runner": true,
-      "max_spike": 60.0,
-      "ce_exchange": "nasdaq",
-      "entry": 0.312,
-      "stop": 0.287,
-      "target20": 0.374,
-      "target30": 0.406,
-      "sector": "Business Services",
-      "scanned_at": "05:55 AM",
-      "news": [
-        {
-          "title": "Ucommune تكمل عملية اندماج Aero Velocity بقيمة 135 مليون دولار وتخرج من أعمال المساحات المكتبية الصينية",
-          "title_en": "Ucommune Completes $135 Million Aero Velocity Merger and Exits Chinese Office Space Business",
-          "sentiment": "positive",
-          "publisher": "InvestorsHub",
-          "published_at": "2026-12-02 | 06:28 PM",
-          "link": "https://investorshub.advfn.com/market-news/article/41128/ucommune-completes-135-million-aero-velocity-merger-and-exits-chinese-office-space-business"
-        }
-      ],
-      "short_avail": "40K",
-      "short_avail_num": 40000,
-      "borrow_fee": "63.1%",
-      "borrow_fee_num": 63.1,
-      "score": 100.0,
-      "confidence_pct": 88,
-      "confidence_grade": "A+ (ارتكاز مكتمل)",
-      "forecast": "توقع ارتداد فني نحو $0.374 (+20%) ومقاومة $0.385، بشرط تماسك السعر في منطقة الطلب ($0.312) وعدم كسر وقف $0.287."
-    },
-    {
       "symbol": "SPRC",
       "name": "SciSparc Ltd. Ordinary Shares",
       "price": 0.538,
@@ -581,7 +363,7 @@
       "target20": 0.619,
       "target30": 0.671,
       "sector": "Biotechnology: Pharmaceutical Preparations",
-      "scanned_at": "05:55 AM",
+      "scanned_at": "06:04 AM",
       "news": [
         {
           "title": "SciSparc توقع اتفاقية غير ملزمة للاستحواذ على حوالي 52% من أسهم شركة تكنولوجيا الطائرات بدون طيار التي تعمل بالذكاء الاصطناعي",
@@ -642,7 +424,7 @@
       "target20": 2.13,
       "target30": 2.308,
       "sector": "Diversified Commercial Services",
-      "scanned_at": "05:55 AM",
+      "scanned_at": "06:04 AM",
       "news": [
         {
           "title": "BC-الأسهم الأكثر نشاطًا",
@@ -703,7 +485,7 @@
       "target20": 2.482,
       "target30": 2.688,
       "sector": "Durable Goods",
-      "scanned_at": "05:55 AM",
+      "scanned_at": "06:04 AM",
       "news": [
         {
           "title": "BC-الأسهم الأكثر نشاطًا",
@@ -764,7 +546,7 @@
       "target20": 8.879,
       "target30": 9.619,
       "sector": "Marine Transportation",
-      "scanned_at": "05:55 AM",
+      "scanned_at": "06:04 AM",
       "news": [],
       "short_avail": "150K",
       "short_avail_num": 150000,
@@ -800,7 +582,7 @@
       "target20": 1.452,
       "target30": 1.573,
       "sector": "Telecommunications Equipment",
-      "scanned_at": "05:55 AM",
+      "scanned_at": "06:04 AM",
       "news": [
         {
           "title": "تقوم Core AI Holdings بتوسيع شراكة TikTok لتعزيز البنية التحتية للتوزيع المدعومة بالذكاء الاصطناعي",
@@ -837,6 +619,67 @@
       "forecast": "توقع ارتداد فني نحو $1.452 (+20%) ومقاومة $1.33، بشرط تماسك السعر في منطقة الطلب ($1.21) وعدم كسر وقف $1.113."
     },
     {
+      "symbol": "TRUG",
+      "name": "TruGolf Holdings Inc. Class A Common Stock",
+      "price": 0.534,
+      "track": "pivot",
+      "status": "ارتكاز كلاسيكي (جفاف سيولة + تباطؤ MACD)",
+      "session": "closed",
+      "rsi": 25.1,
+      "ma20": 1.301,
+      "vwap": 0.581,
+      "macd_bullish": true,
+      "red_flag": false,
+      "float": "470K",
+      "volume": "161K",
+      "float_rotation": 0.34,
+      "r1": 0.64,
+      "breakdown_head": 0.677,
+      "former_runner": true,
+      "max_spike": 204.0,
+      "ce_exchange": "nasdaq",
+      "entry": 0.514,
+      "stop": 0.473,
+      "target20": 0.617,
+      "target30": 0.668,
+      "sector": "Recreational Games/Products/Toys",
+      "scanned_at": "06:04 AM",
+      "news": [
+        {
+          "title": "TruGolf قم بشراء Polymath، الشركة التي تقف وراء Polymesh",
+          "title_en": "TruGolf Buy Polymath, the Company Behind Polymesh",
+          "sentiment": "positive",
+          "publisher": "Sporting Crypto",
+          "published_at": "2026-10-19 | 07:00 PM",
+          "link": "https://newsletter.sportingcrypto.com/p/trugolf-buy-polymath"
+        },
+        {
+          "title": "تعلن TruGolf عن التقسيم العكسي للأسهم وتغييرات القيادة",
+          "title_en": "TruGolf Announces Reverse Stock Split and Leadership Changes",
+          "sentiment": "neutral",
+          "publisher": "InvestorsHub",
+          "published_at": "2026-09-28 | 03:14 PM",
+          "link": "https://investorshub.advfn.com/market-news/article/36988/trugolf-announces-reverse-stock-split-and-leadership-changes"
+        },
+        {
+          "title": "TruGolf Holdings توقع عقدًا مع المطور الإقليمي في لاس فيغاس، وتعلن عن أول موقع للعبة Pickleball ذات العلامة التجارية المشتركة",
+          "title_en": "TruGolf Holdings Signs Las Vegas Regional Developer, Announces First Co-Branded Pickleball Location",
+          "sentiment": "neutral",
+          "publisher": "InvestorsHub",
+          "published_at": "2026-09-16 | 05:33 PM",
+          "link": "https://investorshub.advfn.com/market-news/article/36431/trugolf-holdings-signs-las-vegas-regional-developer-announces-first-co-branded-pickleball-location"
+        }
+      ],
+      "short_avail": "150K",
+      "short_avail_num": 150000,
+      "borrow_fee": "529.1%",
+      "borrow_fee_num": 529.1,
+      "score": 86.0,
+      "confidence_pct": 82,
+      "confidence_grade": "A (ارتكاز قوي)",
+      "forecast": "توقع ارتداد فني نحو $0.617 (+20%) ومقاومة $0.64، بشرط تماسك السعر في منطقة الطلب ($0.514) وعدم كسر وقف $0.473."
+    },
+    {
       "symbol": "ESYN",
       "name": "EnerSyn Global Inc. Common Stock",
       "price": 2.94,
@@ -861,7 +704,7 @@
       "target20": 3.428,
       "target30": 3.714,
       "sector": "Other Pharmaceuticals",
-      "scanned_at": "05:55 AM",
+      "scanned_at": "06:04 AM",
       "news": [],
       "short_avail": "0",
       "short_avail_num": 0,
@@ -871,12 +714,170 @@
       "confidence_pct": 82,
       "confidence_grade": "B (ممتد - انتظر تراجع)",
       "forecast": "السهم ممتد؛ يُرجّح تراجعه لاختبار منطقة $2.857 (قرب VWAP) قبل استئناف الصعود نحو $3.428، ويلغى السيناريو بكسر $2.628."
+    },
+    {
+      "symbol": "IPST",
+      "name": "IP Strategy Holdings Inc. Common Stock",
+      "price": 1.16,
+      "track": "pivot",
+      "status": "تطرف بيعي حاد (تباطؤ MACD)",
+      "session": "closed",
+      "rsi": 22.7,
+      "ma20": 1.472,
+      "vwap": 1.257,
+      "macd_bullish": true,
+      "red_flag": false,
+      "float": "488K",
+      "volume": "33K",
+      "float_rotation": 0.07,
+      "r1": 1.4,
+      "breakdown_head": 1.45,
+      "former_runner": true,
+      "max_spike": 339.0,
+      "ce_exchange": "nasdaq",
+      "entry": 1.151,
+      "stop": 1.059,
+      "target20": 1.381,
+      "target30": 1.496,
+      "sector": "Beverages (Production/Distribution)",
+      "scanned_at": "06:04 AM",
+      "news": [
+        {
+          "title": "يتوقع بائع الويسكي الحائز على جوائز خسارة تصل إلى 92.5 مليون دولار",
+          "title_en": "Award-winning whiskey seller forecasts up to $92.5M loss",
+          "sentiment": "negative",
+          "publisher": "TheStreet",
+          "published_at": "2026-11-23 | 03:21 AM",
+          "link": "https://www.thestreet.com/crypto/markets/award-winning-whiskey-seller-forecasts-92-5m-loss"
+        },
+        {
+          "title": "يُطلق هذان السهمان أجراس الإنذار الفنية بسعر يزيد عن 1000 دولار. هذه هي الشركة التي أراهن عليها على المدى الطويل.",
+          "title_en": "These 2 Stocks Are Setting Off Technical Alarm Bells with $1,000+ Price Tags. Here’s the Company I’d Bet on for the Long Term.",
+          "sentiment": "neutral",
+          "publisher": "Barchart",
+          "published_at": "2026-08-18 | 11:22 PM",
+          "link": "https://www.barchart.com/story/news/3915069/these-2-stocks-are-setting-off-technical-alarm-bells-with-1-000-price-tags-heres-the-company-id-bet-on-for-the-long-term"
+        },
+        {
+          "title": "تهدف استراتيجية Dogecoin IP إلى جلب حقوق منشئ المحتوى على السلسلة",
+          "title_en": "Dogecoin IP Strategy Push Aims to Bring Creator Rights Onchain",
+          "sentiment": "neutral",
+          "publisher": "CryptoProwl",
+          "published_at": "2026-05-21 | 06:18 PM",
+          "link": "https://www.cryptoprowl.com/releases/dogecoin-ip-strategy-push-aims-to-bring-creator-rights-onchain-5576"
+        }
+      ],
+      "short_avail": "75K",
+      "short_avail_num": 75000,
+      "borrow_fee": "79.2%",
+      "borrow_fee_num": 79.2,
+      "score": 85.0,
+      "confidence_pct": 82,
+      "confidence_grade": "A (ارتكاز قوي)",
+      "forecast": "توقع ارتداد فني نحو $1.381 (+20%) ومقاومة $1.4، بشرط تماسك السعر في منطقة الطلب ($1.151) وعدم كسر وقف $1.059."
+    },
+    {
+      "symbol": "SDOT",
+      "name": "Sadot Group Inc. Common Stock",
+      "price": 1.105,
+      "track": "pivot",
+      "status": "تطرف بيعي حاد (جفاف سيولة + تباطؤ MACD)",
+      "session": "closed",
+      "rsi": 21.9,
+      "ma20": 2.794,
+      "vwap": 1.174,
+      "macd_bullish": true,
+      "red_flag": false,
+      "float": "928K",
+      "volume": "391K",
+      "float_rotation": 0.42,
+      "r1": 1.309,
+      "breakdown_head": 1.51,
+      "former_runner": true,
+      "max_spike": 268.0,
+      "ce_exchange": "nasdaq",
+      "entry": 1.061,
+      "stop": 0.976,
+      "target20": 1.273,
+      "target30": 1.379,
+      "sector": "Restaurants",
+      "scanned_at": "06:04 AM",
+      "news": [
+        {
+          "title": "توفر مجموعة Sadot تحديثًا للتكامل التكنولوجي مع بقاء منصات التداول قيد الاختبار الخاضع للرقابة",
+          "title_en": "Sadot Group Provides Technology Integration Update as Trading Platforms Remain in Controlled Testing",
+          "sentiment": "neutral",
+          "publisher": "InvestorsHub",
+          "published_at": "2026-12-02 | 02:44 PM",
+          "link": "https://investorshub.advfn.com/market-news/article/41081/sadot-group-provides-technology-integration-update-as-trading-platforms-remain-in-controlled-testing"
+        },
+        {
+          "title": "3 أسهم لارتفاع تعريفات السكر الأمريكية بما في ذلك Bunge Global",
+          "title_en": "3 Stocks for Higher U.S. Sugar Tariffs Including Bunge Global",
+          "sentiment": "positive",
+          "publisher": "Simply Wall St.",
+          "published_at": "2026-12-01 | 07:22 AM",
+          "link": "https://finance.yahoo.com/markets/commodities/articles/3-stocks-higher-u-sugar-042205276.html"
+        },
+        {
+          "title": "ارتفاع أسهم مجموعة سادوت بعد تسجيل الطرح الثانوي",
+          "title_en": "Sadot Group shares surge after secondary offering registration",
+          "sentiment": "neutral",
+          "publisher": "InvestorsHub",
+          "published_at": "2026-08-26 | 01:28 PM",
+          "link": "https://investorshub.advfn.com/market-news/article/35073/sadot-group-shares-surge-after-secondary-offering-registration"
+        }
+      ],
+      "short_avail": "0",
+      "short_avail_num": 0,
+      "borrow_fee": "—",
+      "borrow_fee_num": null,
+      "score": 84.0,
+      "confidence_pct": 81,
+      "confidence_grade": "A (ارتكاز قوي)",
+      "forecast": "توقع ارتداد فني نحو $1.273 (+20%) ومقاومة $1.309، بشرط تماسك السعر في منطقة الطلب ($1.061) وعدم كسر وقف $0.976."
+    },
+    {
+      "symbol": "DETX",
+      "name": "Liberty Defense Holdings Ltd. Common Shares",
+      "price": 0.445,
+      "track": "pivot",
+      "status": "تطرف بيعي حاد (جفاف سيولة + تباطؤ MACD)",
+      "session": "closed",
+      "rsi": 19.4,
+      "ma20": 0.71,
+      "vwap": 0.458,
+      "macd_bullish": true,
+      "red_flag": false,
+      "float": "4.52M",
+      "volume": "54K",
+      "float_rotation": 0.01,
+      "r1": 0.47,
+      "breakdown_head": 0.72,
+      "former_runner": true,
+      "max_spike": 40.0,
+      "ce_exchange": "nasdaq",
+      "entry": 0.428,
+      "stop": 0.394,
+      "target20": 0.514,
+      "target30": 0.556,
+      "sector": "Industrial Machinery/Components",
+      "scanned_at": "06:04 AM",
+      "news": [],
+      "short_avail": "30K",
+      "short_avail_num": 30000,
+      "borrow_fee": "6.5%",
+      "borrow_fee_num": 6.5,
+      "score": 84.0,
+      "confidence_pct": 81,
+      "confidence_grade": "A (ارتكاز قوي)",
+      "forecast": "توقع ارتداد فني نحو $0.514 (+20%) ومقاومة $0.47، بشرط تماسك السعر في منطقة الطلب ($0.428) وعدم كسر وقف $0.394."
     }
   ],
   "news": [
     {
       "symbol": "CRDO",
-      "title": "العقيدة: الرهان البصري الذي كنت أخشاه أصبح الآن بمثابة التحوط",
+      "title": "العقيدة: رهان البصريات الذي كنت أخشاه أصبح الآن بمثابة التحوط",
       "title_en": "Credo: The Optics Bet I Feared Is Now Its Hedge",
       "sentiment": "neutral",
       "publisher": "Seeking Alpha",
@@ -1105,7 +1106,8 @@
       "symbol": "DETX",
       "track": "pivot",
       "date": "2026-12-15",
-      "scanned_at": "05:55 AM",
+      "ny_date": "2026-12-14",
+      "scanned_at": "06:04 AM",
       "signal_price": 0.445,
       "entry": 0.428,
       "stop": 0.394,
@@ -1118,10 +1120,28 @@
       "closed": false
     },
     {
+      "symbol": "SDOT",
+      "track": "pivot",
+      "date": "2026-12-15",
+      "ny_date": "2026-12-14",
+      "scanned_at": "06:04 AM",
+      "signal_price": 1.105,
+      "entry": 1.061,
+      "stop": 0.976,
+      "target20": 1.273,
+      "target30": 1.379,
+      "current_price": 1.105,
+      "change_pct": 0.0,
+      "max_pct": 0.0,
+      "status": "نشط",
+      "closed": false
+    },
+    {
       "symbol": "IPST",
       "track": "pivot",
       "date": "2026-12-15",
-      "scanned_at": "05:55 AM",
+      "ny_date": "2026-12-14",
+      "scanned_at": "06:04 AM",
       "signal_price": 1.16,
       "entry": 1.151,
       "stop": 1.059,
@@ -1134,26 +1154,11 @@
       "closed": false
     },
     {
-      "symbol": "ESYN",
-      "track": "momentum",
-      "date": "2026-12-15",
-      "scanned_at": "05:55 AM",
-      "signal_price": 2.94,
-      "entry": 2.857,
-      "stop": 2.628,
-      "target20": 3.428,
-      "target30": 3.714,
-      "current_price": 2.94,
-      "change_pct": 0.0,
-      "max_pct": 0.0,
-      "status": "نشط",
-      "closed": false
-    },
-    {
       "symbol": "TRUG",
       "track": "pivot",
       "date": "2026-12-15",
-      "scanned_at": "05:55 AM",
+      "ny_date": "2026-12-14",
+      "scanned_at": "06:04 AM",
       "signal_price": 0.534,
       "entry": 0.514,
       "stop": 0.473,
@@ -1169,7 +1174,8 @@
       "symbol": "CHAI",
       "track": "pivot",
       "date": "2026-12-15",
-      "scanned_at": "05:55 AM",
+      "ny_date": "2026-12-14",
+      "scanned_at": "06:04 AM",
       "signal_price": 1.26,
       "entry": 1.21,
       "stop": 1.113,
@@ -1180,6 +1186,142 @@
       "max_pct": 0.0,
       "status": "نشط",
       "closed": false
+    },
+    {
+      "symbol": "SPRC",
+      "track": "pivot",
+      "date": "2026-12-15",
+      "ny_date": "2026-12-14",
+      "scanned_at": "06:04 AM",
+      "signal_price": 0.538,
+      "entry": 0.516,
+      "stop": 0.475,
+      "target20": 0.619,
+      "target30": 0.671,
+      "current_price": 0.538,
+      "change_pct": 0.0,
+      "max_pct": 0.0,
+      "status": "نشط",
+      "closed": false
+    },
+    {
+      "symbol": "WHLR",
+      "track": "pivot",
+      "date": "2026-12-15",
+      "ny_date": "2026-12-14",
+      "scanned_at": "06:04 AM",
+      "signal_price": 0.309,
+      "entry": 0.297,
+      "stop": 0.273,
+      "target20": 0.356,
+      "target30": 0.386,
+      "current_price": 0.309,
+      "change_pct": 0.0,
+      "max_pct": 0.0,
+      "status": "نشط",
+      "closed": false
+    },
+    {
+      "symbol": "UK",
+      "track": "pivot",
+      "date": "2026-12-15",
+      "ny_date": "2026-12-14",
+      "scanned_at": "06:04 AM",
+      "signal_price": 0.325,
+      "entry": 0.312,
+      "stop": 0.287,
+      "target20": 0.374,
+      "target30": 0.406,
+      "current_price": 0.325,
+      "change_pct": 0.0,
+      "max_pct": 0.0,
+      "status": "نشط",
+      "closed": false
+    },
+    {
+      "symbol": "DETX",
+      "track": "pivot",
+      "date": "2026-12-15",
+      "scanned_at": "05:55 AM",
+      "signal_price": 0.445,
+      "entry": 0.428,
+      "stop": 0.394,
+      "target20": 0.514,
+      "target30": 0.556,
+      "current_price": 0.445,
+      "change_pct": 0.0,
+      "max_pct": 0.0,
+      "status": "نشط",
+      "closed": false,
+      "ny_date": "2026-12-15"
+    },
+    {
+      "symbol": "IPST",
+      "track": "pivot",
+      "date": "2026-12-15",
+      "scanned_at": "05:55 AM",
+      "signal_price": 1.16,
+      "entry": 1.151,
+      "stop": 1.059,
+      "target20": 1.381,
+      "target30": 1.496,
+      "current_price": 1.16,
+      "change_pct": 0.0,
+      "max_pct": 0.0,
+      "status": "نشط",
+      "closed": false,
+      "ny_date": "2026-12-15"
+    },
+    {
+      "symbol": "ESYN",
+      "track": "momentum",
+      "date": "2026-12-15",
+      "scanned_at": "05:55 AM",
+      "signal_price": 2.94,
+      "entry": 2.857,
+      "stop": 2.628,
+      "target20": 3.428,
+      "target30": 3.714,
+      "current_price": 2.94,
+      "change_pct": 0.0,
+      "max_pct": 0.0,
+      "status": "نشط",
+      "closed": false,
+      "ny_date": "2026-12-15"
+    },
+    {
+      "symbol": "TRUG",
+      "track": "pivot",
+      "date": "2026-12-15",
+      "scanned_at": "05:55 AM",
+      "signal_price": 0.534,
+      "entry": 0.514,
+      "stop": 0.473,
+      "target20": 0.617,
+      "target30": 0.668,
+      "current_price": 0.534,
+      "change_pct": 0.0,
+      "max_pct": 0.0,
+      "status": "نشط",
+      "closed": false,
+      "ny_date": "2026-12-15"
+    },
+    {
+      "symbol": "CHAI",
+      "track": "pivot",
+      "date": "2026-12-15",
+      "scanned_at": "05:55 AM",
+      "signal_price": 1.26,
+      "entry": 1.21,
+      "stop": 1.113,
+      "target20": 1.452,
+      "target30": 1.573,
+      "current_price": 1.26,
+      "change_pct": 0.0,
+      "max_pct": 0.0,
+      "status": "نشط",
+      "closed": false,
+      "ny_date": "2026-12-15"
     },
     {
       "symbol": "GNLN",
@@ -1195,7 +1337,8 @@
       "change_pct": 0.0,
       "max_pct": 0.0,
       "status": "نشط",
-      "closed": false
+      "closed": false,
+      "ny_date": "2026-12-15"
     },
     {
       "symbol": "BIYA",
@@ -1211,7 +1354,8 @@
       "change_pct": 0.0,
       "max_pct": 0.0,
       "status": "نشط",
-      "closed": false
+      "closed": false,
+      "ny_date": "2026-12-15"
     },
     {
       "symbol": "SPRC",
@@ -1227,7 +1371,8 @@
       "change_pct": 0.0,
       "max_pct": 0.0,
       "status": "نشط",
-      "closed": false
+      "closed": false,
+      "ny_date": "2026-12-15"
     },
     {
       "symbol": "UK",
@@ -1243,7 +1388,8 @@
       "change_pct": 0.0,
       "max_pct": 0.0,
       "status": "نشط",
-      "closed": false
+      "closed": false,
+      "ny_date": "2026-12-15"
     },
     {
       "symbol": "TWG",
@@ -1259,7 +1405,8 @@
       "change_pct": 0.0,
       "max_pct": 0.0,
       "status": "نشط",
-      "closed": false
+      "closed": false,
+      "ny_date": "2026-12-15"
     },
     {
       "symbol": "AKAN",
@@ -1275,7 +1422,8 @@
       "change_pct": 0.0,
       "max_pct": 0.0,
       "status": "نشط",
-      "closed": false
+      "closed": false,
+      "ny_date": "2026-12-15"
     },
     {
       "symbol": "EVRL",
@@ -1307,7 +1455,8 @@
       "change_pct": 0.8,
       "max_pct": 0.8,
       "status": "نشط",
-      "closed": false
+      "closed": false,
+      "ny_date": "2026-12-14"
     },
     {
       "symbol": "AIOK",
@@ -1323,7 +1472,8 @@
       "max_pct": 0.0,
       "status": "نشط",
       "closed": false,
-      "target30": 9.746
+      "target30": 9.746,
+      "ny_date": "2026-12-14"
     },
     {
       "symbol": "FRGT",
@@ -1339,7 +1489,8 @@
       "max_pct": 1.0,
       "status": "نشط",
       "closed": false,
-      "target30": 0.384
+      "target30": 0.384,
+      "ny_date": "2026-12-14"
     },
     {
       "symbol": "DAIC",
@@ -1371,7 +1522,8 @@
       "max_pct": 6.8,
       "status": "نشط",
       "closed": false,
-      "target30": 0.428
+      "target30": 0.428,
+      "ny_date": "2026-12-14"
     },
     {
       "symbol": "PSIG",
@@ -1387,7 +1539,8 @@
       "max_pct": -1.3,
       "status": "نشط",
       "closed": false,
-      "target30": 0.503
+      "target30": 0.503,
+      "ny_date": "2026-12-14"
     },
     {
       "symbol": "RZAI",
@@ -1403,7 +1556,8 @@
       "max_pct": 0.2,
       "status": "نشط",
       "closed": false,
-      "target30": 1.065
+      "target30": 1.065,
+      "ny_date": "2026-12-14"
     },
     {
       "symbol": "SDOT",
@@ -1435,7 +1589,8 @@
       "max_pct": 5.7,
       "status": "نشط",
       "closed": false,
-      "target30": 1.099
+      "target30": 1.099,
+      "ny_date": "2026-12-14"
     },
     {
       "symbol": "IMCC",
@@ -1451,7 +1606,8 @@
       "max_pct": 10.0,
       "status": "نشط",
       "closed": false,
-      "target30": 0.447
+      "target30": 0.447,
+      "ny_date": "2026-12-14"
     },
     {
       "symbol": "WHLR",
@@ -1467,7 +1623,8 @@
       "max_pct": -7.3,
       "status": "نشط",
       "closed": false,
-      "target30": 0.429
+      "target30": 0.429,
+      "ny_date": "2026-12-14"
     },
     {
       "symbol": "YAAS",
@@ -1483,7 +1640,8 @@
       "max_pct": 0.0,
       "status": "نشط",
       "closed": false,
-      "target30": 3.02
+      "target30": 3.02,
+      "ny_date": "2026-12-14"
     },
     {
       "symbol": "ELPW",
@@ -1515,7 +1673,8 @@
       "max_pct": -2.9,
       "status": "نشط",
       "closed": false,
-      "target30": 2.366
+      "target30": 2.366,
+      "ny_date": "2026-12-14"
     }
   ],
   "ipos": [
