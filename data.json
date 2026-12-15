@@ -1,7 +1,7 @@
 {
   "date": "2026-12-15",
   "ny_date": "2026-12-14",
-  "updated_at": "2026-12-15 | 06:33 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "updated_at": "2026-12-15 | 06:43 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "stocks": [
     {
@@ -29,7 +29,7 @@
       "target20": 2.764,
       "target30": 2.994,
       "sector": "Computer Software: Prepackaged Software",
-      "scanned_at": "06:33 AM",
+      "scanned_at": "06:43 AM",
       "news": [
         {
           "title": "إيرادات Youxin Technology تقفز بنسبة 444% حيث أدى الاستحواذ على Celnet إلى دفع النمو في النصف الأول",
@@ -74,7 +74,7 @@
       "target20": 2.176,
       "target30": 2.357,
       "sector": " Medicinal Chemicals and Botanical Products ",
-      "scanned_at": "06:33 AM",
+      "scanned_at": "06:43 AM",
       "news": [
         {
           "title": "BC-الأسهم الأكثر نشاطًا",
@@ -135,7 +135,7 @@
       "target20": 0.563,
       "target30": 0.61,
       "sector": "EDP Services",
-      "scanned_at": "06:33 AM",
+      "scanned_at": "06:43 AM",
       "news": [
         {
           "title": "Dot Ai تكمل عملية استحواذ بقيمة 65 مليون دولار على Envoy Technologies، وتستهدف الامتثال للإدراج في بورصة ناسداك",
@@ -196,7 +196,7 @@
       "target20": 0.374,
       "target30": 0.406,
       "sector": "Business Services",
-      "scanned_at": "06:33 AM",
+      "scanned_at": "06:43 AM",
       "news": [
         {
           "title": "Ucommune تكمل عملية اندماج Aero Velocity بقيمة 135 مليون دولار وتخرج من أعمال المساحات المكتبية الصينية",
@@ -241,7 +241,7 @@
       "target20": 0.356,
       "target30": 0.386,
       "sector": "Real Estate Investment Trusts",
-      "scanned_at": "06:33 AM",
+      "scanned_at": "06:43 AM",
       "news": [
         {
           "title": "أعلى الخاسرين في منتصف النهار",
@@ -302,7 +302,7 @@
       "target20": 0.619,
       "target30": 0.671,
       "sector": "Biotechnology: Pharmaceutical Preparations",
-      "scanned_at": "06:33 AM",
+      "scanned_at": "06:43 AM",
       "news": [
         {
           "title": "SciSparc توقع اتفاقية غير ملزمة للاستحواذ على حوالي 52% من أسهم شركة تكنولوجيا الطائرات بدون طيار التي تعمل بالذكاء الاصطناعي",
