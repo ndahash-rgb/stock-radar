@@ -516,6 +516,64 @@
       .header-actions { width: 100%; }
       .header-actions .btn-primary { flex: 1; }
     }
+  
+    .search-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+    }
+    .recent-searches-box {
+      display: none;
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 0;
+      left: 0;
+      background: #0e1626;
+      border: 1px solid var(--cyan);
+      border-radius: 12px;
+      padding: 8px;
+      z-index: 60;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+    }
+    .recent-searches-box.show { display: block; }
+    .recent-searches-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: var(--muted);
+      padding: 2px 6px 6px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 6px;
+    }
+    .recent-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .recent-chip {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border-strong);
+      color: #fff;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      direction: ltr;
+      touch-action: manipulation;
+    }
+    .recent-chip:active { transform: scale(0.96); background: rgba(56, 189, 248, 0.22); }
+    .clear-recent-btn {
+      background: none;
+      border: none;
+      color: #f87171;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 2px 6px;
+    }
+
   </style>
 </head>
 <body>
@@ -558,17 +616,27 @@
         </div>
 
         <form id="quickSearchForm" class="quick-search-form" autocomplete="off" novalidate>
-          <input
-            id="quickSearchInput"
-            type="search"
-            class="quick-search-input"
-            placeholder="رمز السهم (مثلاً TWG)"
-            inputmode="text"
-            autocapitalize="characters"
-            autocorrect="off"
-            spellcheck="false"
-            enterkeyhint="search"
-          />
+          <div class="search-wrap" id="searchWrap">
+            <input
+              id="quickSearchInput"
+              type="search"
+              class="quick-search-input"
+              style="width:100%;"
+              placeholder="رمز السهم (مثلاً FBLG)"
+              inputmode="text"
+              autocapitalize="characters"
+              autocorrect="off"
+              spellcheck="false"
+              enterkeyhint="search"
+            />
+            <div id="recentSearchesBox" class="recent-searches-box" role="listbox" aria-label="آخر 5 أسهم تم البحث عنها">
+              <div class="recent-searches-head">
+                <span>🕒 آخر 5 أسهم بحثت عنها</span>
+                <button id="clearRecentBtn" type="button" class="clear-recent-btn">مسح</button>
+              </div>
+              <div id="recentChips" class="recent-chips"></div>
+            </div>
+          </div>
           <button id="quickSearchBtn" type="submit" class="btn btn-cyan">⚡ فحص فوري</button>
         </form>
       </div>
@@ -757,29 +825,119 @@
       PAT_KEYS.forEach(k => localStorage.removeItem(k));
     }
 
-    /* Mobile-safe fetch with AbortController (avoids AbortSignal.timeout iOS Safari bug) */
-    async function fetchWithTimeout(url, options = {}, timeoutMs = 9500) {
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), timeoutMs);
+    /* Mobile-safe fetch with safe timeout (never aborts fast racers prematurely) */
+    async function fetchWithTimeout(url, options = {}, timeoutMs = 11000) {
+      const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+      const timer = controller ? setTimeout(() => {
+        try { controller.abort("timeout"); } catch (_) { try { controller.abort(); } catch (__) {} }
+      }, timeoutMs) : null;
       try {
-        const res = await fetch(url, { ...options, signal: controller.signal });
-        return res;
+        const fetchOpts = { ...options };
+        if (controller) fetchOpts.signal = controller.signal;
+        return await fetch(url, fetchOpts);
+      } catch (err) {
+        if (err && (err.name === "AbortError" || String(err.message || "").toLowerCase().includes("abort"))) {
+          throw new Error("انتهت مهلة الاتصال بالمصدر");
+        }
+        throw err;
       } finally {
-        clearTimeout(timer);
+        if (timer) clearTimeout(timer);
       }
     }
 
-    /* ---------- LOAD DATA.JSON ---------- */
+    /* ---------- LOAD DATA.JSON (تحديث البيانات من GitHub Raw أو المسار المحلي) ---------- */
     async function loadData() {
-      try {
-        const res = await fetchWithTimeout("data.json?t=" + Date.now(), { cache: "no-store" }, 10000);
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        appData = await res.json();
-        document.getElementById("updatedAt").textContent = appData.updated_at || "تم التحديث";
-        renderAll();
-      } catch (e) {
-        document.getElementById("updatedAt").textContent = "تعذر تحميل data.json — أعد المحاولة";
+      const refreshBtn = document.getElementById("refreshBtn");
+      const updatedEl = document.getElementById("updatedAt");
+      if (refreshBtn) {
+        refreshBtn.disabled = true;
+        refreshBtn.textContent = "⏳ جاري التحديث...";
       }
+
+      const sources = [
+        `data.json?t=${Date.now()}&r=${Math.random().toString(36).slice(2)}`,
+        `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/main/data.json?t=${Date.now()}`
+      ];
+
+      let loaded = false;
+      for (const src of sources) {
+        try {
+          const res = await fetchWithTimeout(src, { cache: "no-store" }, 10000);
+          if (!res.ok) continue;
+          const parsed = await res.json();
+          if (parsed && (Array.isArray(parsed.stocks) || Array.isArray(parsed.history))) {
+            appData = parsed;
+            updatedEl.textContent = appData.updated_at || ("تم التحديث • " + new Date().toLocaleTimeString("ar-SA"));
+            renderAll();
+            loaded = true;
+            break;
+          }
+        } catch (_) {}
+      }
+
+      if (!loaded) {
+        updatedEl.textContent = "⚠️ تعذر جلب أحدث نسخة الآن — أعد المحاولة";
+      }
+
+      if (refreshBtn) {
+        refreshBtn.disabled = false;
+        refreshBtn.textContent = "🔄 تحديث";
+      }
+    }
+
+    /* ---------- RECENT 5 SEARCHES (آخر 5 أسهم بحثت عنها) ---------- */
+    const RECENT_SEARCH_KEY = "radar_recent_searches_v1";
+
+    function getRecentSearches() {
+      try {
+        const raw = localStorage.getItem(RECENT_SEARCH_KEY);
+        const arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr.slice(0, 5) : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function pushRecentSearch(sym) {
+      if (!sym) return;
+      const current = getRecentSearches().filter(x => x !== sym);
+      current.unshift(sym);
+      const trimmed = current.slice(0, 5);
+      try { localStorage.setItem(RECENT_SEARCH_KEY, JSON.stringify(trimmed)); } catch (_) {}
+      renderRecentSearches();
+    }
+
+    function clearRecentSearches() {
+      try { localStorage.removeItem(RECENT_SEARCH_KEY); } catch (_) {}
+      renderRecentSearches();
+    }
+
+    function renderRecentSearches() {
+      const box = document.getElementById("recentSearchesBox");
+      const chips = document.getElementById("recentChips");
+      if (!box || !chips) return;
+      const list = getRecentSearches();
+      if (!list.length) {
+        box.classList.remove("show");
+        chips.innerHTML = "";
+        return;
+      }
+      chips.innerHTML = list.map(sym =>
+        `<button type="button" class="recent-chip" data-recent-sym="${esc(sym)}">${esc(sym)}</button>`
+      ).join("");
+    }
+
+    function showRecentSearchesIfAvailable() {
+      renderRecentSearches();
+      const box = document.getElementById("recentSearchesBox");
+      if (box && getRecentSearches().length > 0) {
+        box.classList.add("show");
+      }
+    }
+
+    function hideRecentSearches() {
+      const box = document.getElementById("recentSearchesBox");
+      if (box) box.classList.remove("show");
     }
 
     function renderAll() {
@@ -1106,16 +1264,16 @@
     }
 
     /* ---------- MOBILE-PROOF INSTANT MANUAL SEARCH (فحص فوري) ---------- */
-    function raceFirstSuccess(promises) {
+    function resolveFirstSuccess(promises) {
       return new Promise((resolve, reject) => {
-        let rejectedCount = 0;
+        let rejected = 0;
         let lastErr = null;
         if (!promises.length) return reject(new Error("لا توجد مصادر متاحة"));
         promises.forEach(p => {
           Promise.resolve(p).then(resolve).catch(err => {
             lastErr = err;
-            rejectedCount++;
-            if (rejectedCount === promises.length) {
+            rejected++;
+            if (rejected === promises.length) {
               reject(lastErr || new Error("تعذر الاتصال بمزود البيانات"));
             }
           });
@@ -1134,36 +1292,40 @@
     }
 
     async function fetchYahooChartMobileSafe(symbol) {
-      const urlQ1 = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?range=3mo&interval=1d&includePrePost=true`;
-      const urlQ2 = `https://query2.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?range=3mo&interval=1d&includePrePost=true`;
+      const targetUrl = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?range=3mo&interval=1d&includePrePost=true`;
 
-      // تشغيل جميع المسارات بالتوازي وأخذ أسرع استجابة صالحة (1-2 ثانية على الجوال)
-      const tasks = [
-        (async () => {
-          const r = await fetchWithTimeout(`https://corsproxy.io/?url=${encodeURIComponent(urlQ1)}`, {}, 7500);
-          if (!r.ok) throw new Error("corsproxy-q1 " + r.status);
-          return validateYahooPayload(await r.json());
-        })(),
-        (async () => {
-          const r = await fetchWithTimeout(`https://api.allorigins.win/get?url=${encodeURIComponent(urlQ2)}`, {}, 7500);
+      // استخدام مسارات سريعة متوافقة مع الجوال بدون إلغاء طلبات متوازية
+      const runners = [
+        async () => {
+          const r = await fetchWithTimeout(`https://api.allorigins.win/get?url=${encodeURIComponent(targetUrl)}`, {}, 9500);
           if (!r.ok) throw new Error("allorigins-get " + r.status);
           const wrapper = await r.json();
           if (!wrapper || !wrapper.contents) throw new Error("empty contents");
           return validateYahooPayload(JSON.parse(wrapper.contents));
-        })(),
-        (async () => {
-          const r = await fetchWithTimeout(`https://api.allorigins.win/raw?url=${encodeURIComponent(urlQ1)}`, {}, 7500);
+        },
+        async () => {
+          const r = await fetchWithTimeout(`https://api.allorigins.win/raw?url=${encodeURIComponent(targetUrl)}`, {}, 9500);
           if (!r.ok) throw new Error("allorigins-raw " + r.status);
           return validateYahooPayload(await r.json());
-        })(),
-        (async () => {
-          const r = await fetchWithTimeout(`https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(urlQ2)}`, {}, 7500);
+        },
+        async () => {
+          const r = await fetchWithTimeout(`https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(targetUrl)}`, {}, 9500);
           if (!r.ok) throw new Error("codetabs " + r.status);
           return validateYahooPayload(await r.json());
-        })()
+        },
+        async () => {
+          const r = await fetchWithTimeout(`https://corsproxy.io/?url=${encodeURIComponent(targetUrl)}`, {}, 9500);
+          if (!r.ok) throw new Error("corsproxy " + r.status);
+          return validateYahooPayload(await r.json());
+        }
       ];
 
-      return await raceFirstSuccess(tasks);
+      // تجربة أول اثنين بسرعة ثم باقي المسارات إذا تعذرا
+      try {
+        return await resolveFirstSuccess([runners[0](), runners[1]()]);
+      } catch (_) {
+        return await resolveFirstSuccess([runners[2](), runners[3]()]);
+      }
     }
 
     function calcRsiArray(closes, period = 14) {
@@ -1193,6 +1355,8 @@
         return;
       }
 
+      pushRecentSearch(sym);
+      hideRecentSearches();
       box.classList.add("show");
       body.innerHTML = `<div style="color:var(--cyan);font-size:0.88rem;">⏳ جاري فحص <strong>${esc(sym)}</strong> وسحب البيانات اللحظية...</div>`;
       btn.disabled = true;
@@ -1457,11 +1621,36 @@
     bindFilters("earnFilters", "earn", renderEarnings);
     bindFilters("newsFilters", "news", renderNews);
 
+    const quickInputEl = document.getElementById("quickSearchInput");
+    quickInputEl.addEventListener("focus", showRecentSearchesIfAvailable);
+    quickInputEl.addEventListener("click", showRecentSearchesIfAvailable);
+
+    document.getElementById("recentChips").addEventListener("click", (e) => {
+      const chip = e.target.closest(".recent-chip");
+      if (!chip) return;
+      const s = chip.getAttribute("data-recent-sym") || "";
+      quickInputEl.value = s;
+      hideRecentSearches();
+      runQuickSearch(s);
+    });
+
+    document.getElementById("clearRecentBtn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      clearRecentSearches();
+    });
+
+    document.addEventListener("click", (e) => {
+      const wrap = document.getElementById("searchWrap");
+      if (wrap && !wrap.contains(e.target)) {
+        hideRecentSearches();
+      }
+    });
+
     document.getElementById("quickSearchForm").addEventListener("submit", (e) => {
       e.preventDefault();
-      const inp = document.getElementById("quickSearchInput");
-      inp.blur(); // Dismiss mobile keyboard
-      runQuickSearch(inp.value);
+      hideRecentSearches();
+      quickInputEl.blur(); // Dismiss mobile keyboard
+      runQuickSearch(quickInputEl.value);
     });
 
     document.getElementById("closeQuickBtn").addEventListener("click", () => {
@@ -1490,6 +1679,7 @@
       triggerGitHubScan();
     });
 
+    renderRecentSearches();
     loadData();
   </script>
 </body>
