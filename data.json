@@ -1,7 +1,7 @@
 {
   "date": "2026-12-15",
   "ny_date": "2026-12-15",
-  "updated_at": "2026-12-15 | 01:23 PM بتوقيت السعودية (بري-ماركت (Pre-Market))",
+  "updated_at": "2026-12-15 | 01:53 PM بتوقيت السعودية (بري-ماركت (Pre-Market))",
   "session": "بري-ماركت (Pre-Market)",
   "stocks": [
     {
@@ -29,7 +29,7 @@
       "target20": 0.346,
       "target30": 0.374,
       "sector": "Real Estate Investment Trusts",
-      "scanned_at": "01:25 PM",
+      "scanned_at": "01:55 PM",
       "news": [
         {
           "title": "أعلى الخاسرين في منتصف النهار",
@@ -56,8 +56,8 @@
           "link": "https://finance.yahoo.com/news/wheeler-real-estate-q4-earnings-220427243.html"
         }
       ],
-      "short_avail": "350K",
-      "short_avail_num": 350000,
+      "short_avail": "200K",
+      "short_avail_num": 200000,
       "borrow_fee": "769.6%",
       "borrow_fee_num": 769.6,
       "score": 88.0,
@@ -113,7 +113,7 @@
     {
       "symbol": "SDOT",
       "name": "Sadot Group Inc. Common Stock",
-      "price": 1.1,
+      "price": 1.101,
       "track": "pivot",
       "status": "تطرف بيعي حاد (جفاف سيولة + تباطؤ MACD)",
       "session": "pre",
@@ -130,12 +130,12 @@
       "former_runner": true,
       "max_spike": 268.0,
       "ce_exchange": "nasdaq",
-      "entry": 1.056,
+      "entry": 1.057,
       "stop": 0.972,
-      "target20": 1.267,
-      "target30": 1.373,
+      "target20": 1.268,
+      "target30": 1.374,
       "sector": "Restaurants",
-      "scanned_at": "01:25 PM",
+      "scanned_at": "01:55 PM",
       "news": [
         {
           "title": "توفر مجموعة Sadot تحديثًا للتكامل التكنولوجي مع بقاء منصات التداول قيد الاختبار الخاضع للرقابة",
@@ -169,46 +169,127 @@
       "score": 82.0,
       "confidence_pct": 80,
       "confidence_grade": "A (ارتكاز قوي)",
-      "forecast": "توقع ارتداد فني نحو $1.267 (+20%) ومقاومة $1.309، بشرط تماسك السعر في منطقة الطلب ($1.056) وعدم كسر وقف $0.972. (⚠️ سيولة جافة جداً - استخدم أمر محدد Limit وتجنب الشراء بأمر سوق)"
-    },
-    {
-      "symbol": "AIOK",
-      "name": "AI OKTO CORP. Common Stock",
-      "price": 7.55,
-      "track": "momentum",
-      "status": "انفجار زخم (+36%)",
-      "session": "pre",
-      "rsi": 63.4,
-      "ma20": 5.267,
-      "vwap": 6.617,
-      "macd_bullish": true,
-      "red_flag": false,
-      "float": "4.32M",
-      "volume": "941K",
-      "float_rotation": 0.22,
-      "r1": 8.75,
-      "breakdown_head": 11.521,
-      "former_runner": true,
-      "max_spike": 267.0,
-      "ce_exchange": "nasdaq",
-      "entry": 7.399,
-      "stop": 6.807,
-      "target20": 8.879,
-      "target30": 9.619,
-      "sector": "Marine Transportation",
-      "scanned_at": "01:25 PM",
-      "news": [],
-      "short_avail": "150K",
-      "short_avail_num": 150000,
-      "borrow_fee": "257.7%",
-      "borrow_fee_num": 257.7,
-      "score": 78.4,
-      "confidence_pct": 79,
-      "confidence_grade": "A (زخم قوي)",
-      "forecast": "توقع استمرار الموجة نحو هدف $8.879 (+20%)، بشرط الثبات أعلى VWAP ($6.617) وعدم كسر وقف $6.807."
+      "forecast": "توقع ارتداد فني نحو $1.268 (+20%) ومقاومة $1.309، بشرط تماسك السعر في منطقة الطلب ($1.057) وعدم كسر وقف $0.972. (⚠️ سيولة جافة جداً - استخدم أمر محدد Limit وتجنب الشراء بأمر سوق)"
     }
   ],
   "news": [
+    {
+      "symbol": "ORCL",
+      "title": "أوراكل تحرق 24 مليار دولار في ربع واحد رجل يبلغ من العمر 61 عامًا اشترى 1000 سهم في السجل لديه 12 يوم تداول ليقرر ما يجب فعله بخسارة قدرها 230 ألف دولار",
+      "title_en": "Oracle Just Burned $24 Billion in One Quarter. A 61-Year-Old Who Bought 1,000 Shares at the Record Has 12 Trading Days to Decide What to Do With a $230,000 Loss",
+      "sentiment": "neutral",
+      "publisher": "24/7 Wall Street",
+      "published_at": "2026-12-15 | 08:43 AM",
+      "link": "https://247wallst.com/investing/2026/12/15/oracle-just-burned-24-billion-in-one-quarter-a-61-year-old-who-bought-1000-shares-at-the-record-has-12-trading-days-to-decide-what-to-do-with-a-230000-loss/"
+    },
+    {
+      "symbol": "BNO",
+      "title": "خام برنت يهبط إلى 85 دولارًا مع تلاشي مخاطر الحرب وعودة الإمدادات",
+      "title_en": "Brent Crude Oil Falls to $85 as War Risk Fades and Supply Returns",
+      "sentiment": "negative",
+      "publisher": "FXEmpire",
+      "published_at": "2026-12-15 | 08:36 AM",
+      "link": "https://www.fxempire.com/forecasts/article/brent-crude-oil-falls-to-85-as-war-risk-fades-and-supply-returns-1652431"
+    },
+    {
+      "symbol": "LULU",
+      "title": "Lululemon يترك الأحذية. مشكلتها الأكبر هي انخفاض المبيعات بنسبة 19٪ في الأمريكتين.",
+      "title_en": "Lululemon Is Quitting Footwear. Its Bigger Problem Is a 19% Comparable-Sales Drop in the Americas.",
+      "sentiment": "negative",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-15 | 08:35 AM",
+      "link": "https://www.fool.com/investing/2026/12/15/lululemon-is-quitting-footwear-its-bigger-problem-is-a-19-comparable-sales-drop-in-the-americas/"
+    },
+    {
+      "symbol": "EDV",
+      "title": "يحافظ Stifel على تصنيف \"الشراء\" على Endeavour مع ارتفاع موارد الذهب في Houndé",
+      "title_en": "Stifel keeps 'buy' rating on Endeavour as Houndé gold resource jumps",
+      "sentiment": "positive",
+      "publisher": "Proactive Investors",
+      "published_at": "2026-12-15 | 08:33 AM",
+      "link": "https://www.proactiveinvestors.com/companies/news/1103566"
+    },
+    {
+      "symbol": "NKTR",
+      "title": "نكتار: حرق الأموال النقدية والمنافسة أمران حقيقيان، لكن التقييم رخيص (ترقية التصنيف)",
+      "title_en": "Nektar: Cash Burn And Competition Are Real, But Valuation Cheap (Rating Upgrade)",
+      "sentiment": "positive",
+      "publisher": "Seeking Alpha",
+      "published_at": "2026-12-15 | 08:32 AM",
+      "link": "https://seekingalpha.com/article/4977875-nektar-cash-burn-competition-real-valuation-too-cheap-rating-upgrade"
+    },
+    {
+      "symbol": "MU",
+      "title": "هل سيتم شراء سهم ميكرون بسعر 740 دولارًا؟ إليك ما أشاهده عندما تعلن عن الأرباح في 17 ديسمبر",
+      "title_en": "Is Micron Stock a Buy at $740? Here's What I'm Watching When It Reports Earnings on Dec. 17",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-15 | 08:32 AM",
+      "link": "https://www.fool.com/investing/2026/12/15/is-micron-stock-a-buy-at-740-here-s-what-im-watching-when-it-reports-earnings-on-dec-17/"
+    },
+    {
+      "symbol": "ONYX",
+      "title": "حملة Onyx Gold Caps الاختراقية في Munro-Croesus باستخدام نظام Argus Gold الموسع وأهداف جديدة متعددة",
+      "title_en": "Onyx Gold Caps Breakthrough Campaign at Munro-Croesus with Expanded Argus Gold System and Multiple New Targets",
+      "sentiment": "positive",
+      "publisher": "Newsfile Corp",
+      "published_at": "2026-12-15 | 08:30 AM",
+      "link": "https://www.newsfilecorp.com/release/328726/Onyx-Gold-Caps-Breakthrough-Campaign-at-MunroCroesus-with-Expanded-Argus-Gold-System-and-Multiple-New-Targets"
+    },
+    {
+      "symbol": "ORCL",
+      "title": "أوراكل تقف على حافة سكين الذكاء الاصطناعي",
+      "title_en": "Oracle Sits on an AI Knife-Edge",
+      "sentiment": "neutral",
+      "publisher": "WSJ",
+      "published_at": "2026-12-15 | 08:30 AM",
+      "link": "https://www.wsj.com/finance/oracle-sits-on-an-ai-knife-edge-26cf1fbc"
+    },
+    {
+      "symbol": "SPAZF",
+      "title": "الذهب الإسباني الجبلي يعترض 19.8 متر تصنيف 5.6 جرام/طن ذهب ضمن الوديعة الرئيسية",
+      "title_en": "Spanish Mountain Gold Intercepts 19.8 metres Grading 5.6 g/t Gold Within the Main Deposit",
+      "sentiment": "neutral",
+      "publisher": "Business Wire",
+      "published_at": "2026-12-15 | 08:30 AM",
+      "link": "https://www.businesswire.com/news/home/20261215488757/en/Spanish-Mountain-Gold-Intercepts-19.8-metres-Grading-5.6-gt-Gold-Within-the-Main-Deposit/"
+    },
+    {
+      "symbol": "ELMD",
+      "title": "Electromed: قضية تسميتها بمجمع الرعاية الصحية",
+      "title_en": "Electromed: The Case For Calling It A Health Care Compounder",
+      "sentiment": "neutral",
+      "publisher": "Seeking Alpha",
+      "published_at": "2026-12-15 | 08:26 AM",
+      "link": "https://seekingalpha.com/article/4977874-electromed-the-case-for-calling-it-a-health-care-compounder"
+    },
+    {
+      "symbol": "TSLA",
+      "title": "يقول جيم كريمر إن المساهمين في SpaceX تجنبوا رصاصة مع انهيار اندماج Tesla: \"لقد حصلت بالفعل على Elon Musk\"",
+      "title_en": "Jim Cramer Says SpaceX Shareholders Dodged a Bullet With Tesla Merger Collapse: ‘You Already Got Elon Musk'",
+      "sentiment": "neutral",
+      "publisher": "Benzinga",
+      "published_at": "2026-12-15 | 08:26 AM",
+      "link": "https://www.benzinga.com/markets/equities/26/12/64151207/jim-cramer-says-spacex-shareholders-dodged-a-bullet-with-tesla-merger-collapse-you-already-got-elon-musk"
+    },
+    {
+      "symbol": "AAPL",
+      "title": "30.8% من محفظة بيركشاير هاثاواي البالغة 342 مليار دولار متوقفة في سهمين من أسهم الذكاء الاصطناعي",
+      "title_en": "30.8% of Berkshire Hathaway's $342 Billion Portfolio Is Parked in 2 Artificial Intelligence (AI) Stocks",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-15 | 08:19 AM",
+      "link": "https://www.fool.com/investing/2026/12/15/30-8-berkshire-hathaway-s-usd342-billion-portfolio-parked-2-artificial-intelligence-ai-stocks/"
+    },
+    {
+      "symbol": "TEN",
+      "title": "3 أشياء يجب أن يعرفها المستثمرون عن أرباح Tsakos Energy Navigation للربع الثالث",
+      "title_en": "3 Things Investors Should Know About Tsakos Energy Navigation's Q3 Earnings",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-15 | 08:16 AM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/15/3-things-investors-should-know-about-tsakos-energy-navigation-s-q3-earnings/"
+    },
     {
       "symbol": "IVV",
       "title": "جي بي مورجان وجيفريز يخفضان أهداف مؤشر ستاندرد آند بورز 500 لعام 2027 مع غموض بنك الاحتياطي الفيدرالي بقيادة كيفن وارش في التوقعات",
@@ -217,6 +298,15 @@
       "publisher": "Market Watch",
       "published_at": "2026-12-15 | 08:16 AM",
       "link": "https://www.marketwatch.com/story/jpmorgan-and-jefferies-slash-2027-s-p-500-targets-as-kevin-warshs-fed-clouds-the-outlook-1c541160"
+    },
+    {
+      "symbol": "XXII",
+      "title": "3 أشياء يجب أن يعرفها المستثمرون عن أرباح الربع الثالث من القرن الثاني والعشرين",
+      "title_en": "3 Things Investors Should Know About 22nd Century's Q3 Earnings",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-15 | 08:16 AM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/15/3-things-investors-should-know-about-22nd-century-s-q3-earnings/"
     },
     {
       "symbol": "MU",
@@ -307,132 +397,6 @@
       "publisher": "The Motley Fool",
       "published_at": "2026-12-15 | 08:00 AM",
       "link": "https://www.fool.com/coverage/better-buy/2026/12/15/apple-vs-intel-as-ai-stocks-face-growing-scrutiny-which-tech-giant-offers-better-value-for-2027/"
-    },
-    {
-      "symbol": "CRCW",
-      "title": "مع ارتفاع شعبية أسواق التنبؤ، يواصل المنظمون إصدار قواعد جديدة. إليك ما يحتاج مستثمرو العملات المشفرة إلى معرفته.",
-      "title_en": "As Prediction Markets Soar in Popularity, Regulators Continue to Issue New Rules. Here's What Crypto Investors Need to Know.",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-15 | 08:00 AM",
-      "link": "https://www.fool.com/investing/2026/12/15/as-prediction-markets-soar-in-popularity-regulators-continue-to-issue-new-rules-heres-what-crypto-investors-need-to-know/"
-    },
-    {
-      "symbol": "XOM",
-      "title": "وأبلغت إكسون أعضاء مجلس الشيوخ أن ضريبة النفط غير المتوقعة المقترحة ستؤدي إلى رفع تكاليف الوقود",
-      "title_en": "Exxon told senators a proposed oil windfall tax would raise fuel costs",
-      "sentiment": "neutral",
-      "publisher": "CNBC",
-      "published_at": "2026-12-15 | 08:00 AM",
-      "link": "https://www.cnbc.com/2026/12/15/exxon-windfall-tax-iran-war-oil-profits.html"
-    },
-    {
-      "symbol": "Y6B",
-      "title": "زيفيرو ينشر ورقة بحثية حول كيف يمكن لسد آبار النفط والغاز القديمة أن يمهد الطريق لبناء مركز البيانات الأمريكي",
-      "title_en": "Zefiro Publishes White Paper on How Plugging Legacy Oil and Gas Wells Can Clear the Way for America's Data Center Buildout",
-      "sentiment": "neutral",
-      "publisher": "Newsfile Corp",
-      "published_at": "2026-12-15 | 08:00 AM",
-      "link": "https://www.newsfilecorp.com/release/328150/Zefiro-Publishes-White-Paper-on-How-Plugging-Legacy-Oil-and-Gas-Wells-Can-Clear-the-Way-for-Americas-Data-Center-Buildout"
-    },
-    {
-      "symbol": "ORCL",
-      "title": "تقدم Oracle أرصدة Oracle Cloud Universal لمساعدة العملاء على تسريع اعتماد الذكاء الاصطناعي",
-      "title_en": "Oracle Introduces Oracle Cloud Universal Credits to Help Customers Accelerate AI Adoption",
-      "sentiment": "neutral",
-      "publisher": "PRNewsWire",
-      "published_at": "2026-12-15 | 08:00 AM",
-      "link": "https://www.prnewswire.com/news-releases/oracle-introduces-oracle-cloud-universal-credits-to-help-customers-accelerate-ai-adoption-302966985.html"
-    },
-    {
-      "symbol": "GMHS",
-      "title": "تعلن شركة Gamehaus Holdings Inc. عن النتائج المالية غير المدققة للربع الأول من السنة المالية 2027 المنتهية في 30 سبتمبر 2026",
-      "title_en": "Gamehaus Holdings Inc. Announces Unaudited Financial Results for the First Quarter of Fiscal 2027 Ended September 30, 2026",
-      "sentiment": "neutral",
-      "publisher": "PRNewsWire",
-      "published_at": "2026-12-15 | 08:00 AM",
-      "link": "https://www.prnewswire.com/news-releases/gamehaus-holdings-inc-announces-unaudited-financial-results-for-the-first-quarter-of-fiscal-2027-ended-september-30-2026-302967622.html"
-    },
-    {
-      "symbol": "AVGOP",
-      "title": "يحدد خبير التداول التاريخ الذي سترتفع فيه أسهم Broadcom (AVGO) بنسبة 145% إلى 850 دولارًا",
-      "title_en": "Trading expert sets date when Broadcom (AVGO) will surge 145% to $850",
-      "sentiment": "positive",
-      "publisher": "Finbold",
-      "published_at": "2026-12-15 | 07:57 AM",
-      "link": "https://finbold.com/trading-expert-sets-date-when-broadcom-avgo-will-surge-145-to-850/"
-    },
-    {
-      "symbol": "FRHC",
-      "title": "تجري كابلان فوكس تحقيقًا مع شركة Freedom Holding Corp. (FRHC) نيابة عن المستثمرين بشأن انتهاكات محتملة لقانون الأوراق المالية",
-      "title_en": "Kaplan Fox is Investigating Freedom Holding Corp. (FRHC) on Behalf of Investors for Potential Securities Law Violations",
-      "sentiment": "neutral",
-      "publisher": "Newsfile Corp",
-      "published_at": "2026-12-15 | 07:55 AM",
-      "link": "https://www.newsfilecorp.com/release/328742/Kaplan-Fox-is-Investigating-Freedom-Holding-Corp.-FRHC-on-Behalf-of-Investors-for-Potential-Securities-Law-Violations"
-    },
-    {
-      "symbol": "YY",
-      "title": "3 نقاط سريعة من أرباح JOYY للربع الثالث: الأعمال الإعلانية تتفوق على البث المباشر",
-      "title_en": "3 Takeaways From JOYY's Q3 Earnings: Ad Business Outpaces Livestreaming",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-15 | 07:54 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/15/3-takeaways-from-joyy-s-q3-earnings-ad-business-outpaces-livestreaming/"
-    },
-    {
-      "symbol": "ORCL",
-      "title": "سوق الأوراق المالية اليوم: أرباح أوراكل تعطي دفعة للعقود الآجلة للأسهم",
-      "title_en": "Stock Market Today: Oracle Earnings Give Stock Futures a Lift",
-      "sentiment": "neutral",
-      "publisher": "WSJ",
-      "published_at": "2026-12-15 | 07:54 AM",
-      "link": "https://www.wsj.com/livecoverage/stock-market-today-dow-sp-500-nasdaq-12-15-2026"
-    },
-    {
-      "symbol": "AVGOP",
-      "title": "Broadcom: ارتفاع بنسبة 2.5% على أساس سنوي بينما ترتفع إيرادات الذكاء الاصطناعي بنسبة 245%، وهو مسار واضح يتجاوز 2 تريليون دولار",
-      "title_en": "Broadcom: Up 2.5% YoY While AI Revenue Surges 245%, A Clear Path Beyond $2 Trillion",
-      "sentiment": "positive",
-      "publisher": "Seeking Alpha",
-      "published_at": "2026-12-15 | 07:53 AM",
-      "link": "https://seekingalpha.com/article/4977870-broadcom-up-2-5-percent-yoy-while-ai-revenue-surges-245-percent-a-clear-path-beyond-2-trillion"
-    },
-    {
-      "symbol": "IBM",
-      "title": "يقوم المحللون بتحديث السعر المستهدف لسهم IBM لمدة 12 شهرًا",
-      "title_en": "Analysts update IBM stock price target for 12 months",
-      "sentiment": "neutral",
-      "publisher": "Finbold",
-      "published_at": "2026-12-15 | 07:46 AM",
-      "link": "https://finbold.com/analysts-update-ibm-stock-price-target-for-12-months/"
-    },
-    {
-      "symbol": "NVDA",
-      "title": "انخفض سهم Nvidia بنسبة 3.1% إلى أدنى مستوى له خلال 19 شهرًا، ليغلق دون سعره قبل عودة هوانغ",
-      "title_en": "Nvidia falls 3.1% to 19-month low, closing below its price before Huang's return",
-      "sentiment": "negative",
-      "publisher": "StockAnalysis",
-      "published_at": "2026-12-15 | 07:45 AM",
-      "link": "https://stockanalysis.com/news/nvidia-closes-below-pre-huang-return-price/"
-    },
-    {
-      "symbol": "ANT",
-      "title": "إليك أذكى طريقة لتحقيق النمو الإنساني إلى جانب شراء الأسهم",
-      "title_en": "Here's the Smartest Way to Play Anthropic's Growth Besides Buying the Stock",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-15 | 07:45 AM",
-      "link": "https://www.fool.com/investing/2026/12/15/smartest-way-play-anthropic-growth-besides-buying-stock-nebius/"
-    },
-    {
-      "symbol": "BA",
-      "title": "ترفع كابلان فوكس دعوى جماعية ضد شركة بوينغ (BA) وتذكر المستثمرين بالموعد النهائي للمدعي الرئيسي في 2 فبراير 2027",
-      "title_en": "Kaplan Fox Files a Class Action Against The Boeing Company (BA) and Reminds Investors of the February 2, 2027 Lead Plaintiff Deadline",
-      "sentiment": "positive",
-      "publisher": "Newsfile Corp",
-      "published_at": "2026-12-15 | 07:45 AM",
-      "link": "https://www.newsfilecorp.com/release/328741/Kaplan-Fox-Files-a-Class-Action-Against-The-Boeing-Company-BA-and-Reminds-Investors-of-the-February-2-2027-Lead-Plaintiff-Deadline"
     }
   ],
   "history": [
