@@ -1,7 +1,7 @@
 {
   "date": "2026-12-15",
   "ny_date": "2026-12-15",
-  "updated_at": "2026-12-15 | 11:46 PM بتوقيت السعودية (السوق الرسمي (Regular))",
+  "updated_at": "2026-12-15 | 11:54 PM بتوقيت السعودية (السوق الرسمي (Regular))",
   "session": "السوق الرسمي (Regular)",
   "stocks": [
     {
@@ -30,7 +30,7 @@
       "target20": 1.273,
       "target30": 1.379,
       "sector": "Restaurants",
-      "scanned_at": "11:46 PM",
+      "scanned_at": "11:54 PM",
       "news": [
         {
           "title": "توفر مجموعة Sadot تحديثًا للتكامل التكنولوجي مع بقاء منصات التداول قيد الاختبار الخاضع للرقابة",
@@ -49,7 +49,7 @@
           "link": "https://finance.yahoo.com/markets/commodities/articles/3-stocks-higher-u-sugar-042205276.html"
         },
         {
-          "title": "ارتفاع أسهم مجموعة سادوت بعد تسجيل الطرح الثانوي",
+          "title": "أسهم مجموعة سادوت ترتفع بعد تسجيل الطرح الثانوي",
           "title_en": "Sadot Group shares surge after secondary offering registration",
           "sentiment": "neutral",
           "publisher": "InvestorsHub",
@@ -75,7 +75,7 @@
       "session": "regular",
       "rsi": 61.6,
       "ma20": 5.364,
-      "vwap": 7.484,
+      "vwap": 7.483,
       "macd_bullish": true,
       "red_flag": false,
       "float": "4.32M",
@@ -92,7 +92,7 @@
       "target20": 8.879,
       "target30": 9.619,
       "sector": "Marine Transportation",
-      "scanned_at": "11:46 PM",
+      "scanned_at": "11:54 PM",
       "news": [],
       "short_avail": "100K",
       "short_avail_num": 100000,
@@ -101,35 +101,35 @@
       "score": 78.4,
       "confidence_pct": 79,
       "confidence_grade": "A (زخم قوي)",
-      "forecast": "توقع استمرار الموجة نحو هدف $8.879 (+20%)، بشرط الثبات أعلى VWAP ($7.484) وعدم كسر وقف $6.807."
+      "forecast": "توقع استمرار الموجة نحو هدف $8.879 (+20%)، بشرط الثبات أعلى VWAP ($7.483) وعدم كسر وقف $6.807."
     },
     {
       "symbol": "GOSS",
       "name": "Gossamer Bio, Inc.",
-      "price": 8.725,
+      "price": 8.71,
       "track": "pivot",
       "status": "ارتكاز كلاسيكي (ارتداد أخضر + تباطؤ MACD)",
       "session": "regular",
-      "rsi": 28.9,
-      "ma20": 10.543,
-      "vwap": 8.076,
+      "rsi": 28.8,
+      "ma20": 10.542,
+      "vwap": 8.11,
       "macd_bullish": true,
       "red_flag": false,
       "float": "1.61M",
-      "volume": "293K",
-      "float_rotation": 0.18,
+      "volume": "306K",
+      "float_rotation": 0.19,
       "r1": 9.35,
       "breakdown_head": 12.05,
       "former_runner": true,
       "max_spike": 57.0,
       "ce_exchange": "nasdaq",
-      "entry": 8.376,
-      "stop": 7.706,
-      "target10": 9.214,
-      "target20": 10.051,
-      "target30": 10.889,
+      "entry": 8.362,
+      "stop": 7.693,
+      "target10": 9.198,
+      "target20": 10.034,
+      "target30": 10.871,
       "sector": "غير محدد",
-      "scanned_at": "11:46 PM",
+      "scanned_at": "11:54 PM",
       "news": [
         {
           "title": "تسلط مدونة Zacks Analyst الضوء على Abivax وRelmada Therapeutics وGossamer Bio",
@@ -163,7 +163,7 @@
       "score": 71.0,
       "confidence_pct": 76,
       "confidence_grade": "B (ارتكاز جيد)",
-      "forecast": "توقع ارتداد فني نحو $10.051 (+20%) ومقاومة $9.35، بشرط تماسك السعر في منطقة الطلب ($8.376) وعدم كسر وقف $7.706."
+      "forecast": "توقع ارتداد فني نحو $10.034 (+20%) ومقاومة $9.35، بشرط تماسك السعر في منطقة الطلب ($8.362) وعدم كسر وقف $7.693."
     },
     {
       "symbol": "AIMD",
@@ -191,10 +191,10 @@
       "target20": 0.9,
       "target30": 0.975,
       "sector": "Computer peripheral equipment",
-      "scanned_at": "11:46 PM",
+      "scanned_at": "11:54 PM",
       "news": [
         {
-          "title": "تعلن Ainos عن زيادة في الإيرادات بنسبة 29,567% لتصل إلى 642,889 دولارًا أمريكيًا في الربع الثالث مع تقلص صافي الخسارة بنسبة 36%",
+          "title": "Ainos تعلن عن زيادة في الإيرادات بنسبة 29,567% إلى 642,889 دولارًا أمريكيًا في الربع الثالث مع تقلص صافي الخسارة بنسبة 36%",
           "title_en": "Ainos Reports 29,567% Revenue Increase to $642,889 in Q3 as Net Loss Narrows 36%",
           "sentiment": "negative",
           "publisher": "InvestorsHub",
@@ -285,7 +285,7 @@
     },
     {
       "symbol": "NVDA",
-      "title": "يشير التاريخ إلى أن هذا ما يحدث لسهم Nvidia بعد انخفاضه بنسبة 47٪",
+      "title": "يشير التاريخ إلى أن هذا هو ما يحدث لسهم Nvidia بعد انخفاضه بنسبة 47٪",
       "title_en": "History Suggests This Is What Happens to Nvidia Stock After a 47% Plunge",
       "sentiment": "negative",
       "publisher": "The Motley Fool",
@@ -336,6 +336,15 @@
       "publisher": "CNBC",
       "published_at": "2026-12-15 | 06:25 PM",
       "link": "https://www.cnbc.com/2026/12/15/coinbase-us-stock-perpetual-futures.html"
+    },
+    {
+      "symbol": "HEI",
+      "title": "Heico، مورد طائرات F-16، يتداول في منطقة الشراء قبل الأرباح، ويرفع توزيعات الأرباح",
+      "title_en": "Heico, F-16 Supplier, Trades In Buy Zone Ahead Of Earnings, Hikes Dividend",
+      "sentiment": "positive",
+      "publisher": "Investors Business Daily",
+      "published_at": "2026-12-15 | 06:23 PM",
+      "link": "https://www.investors.com/news/heico-earnings-q4-2026-defense-aerospace-supplier-hei-stock-buy-point-f-16/"
     },
     {
       "symbol": "DAVE",
@@ -444,15 +453,6 @@
       "publisher": "Newsfile Corp",
       "published_at": "2026-12-15 | 06:10 PM",
       "link": "https://www.newsfilecorp.com/release/328826/Elauwit-Connection-Inc.-ELWT-to-Present-at-the-Starting-Five-Virtual-Conference-December-16-2026"
-    },
-    {
-      "symbol": "AVGOP",
-      "title": "يرتفع سهم Broadcom حيث عينت شركة Bernstein شركة صناعة الرقائق على أنها أفضل اختيار لأشباه الموصلات",
-      "title_en": "Broadcom stock rises as Bernstein names chipmaker its top semiconductor pick",
-      "sentiment": "positive",
-      "publisher": "Invezz",
-      "published_at": "2026-12-15 | 06:09 PM",
-      "link": "https://invezz.com/news/2026/12/15/broadcom-stock-rises-as-bernstein-names-chipmaker-its-top-semiconductor-pick/"
     }
   ],
   "history": [
@@ -469,8 +469,8 @@
       "target10": 9.214,
       "target20": 10.051,
       "target30": 10.889,
-      "current_price": 8.725,
-      "change_pct": 0.0,
+      "current_price": 8.71,
+      "change_pct": -0.2,
       "max_pct": 0.0,
       "status": "نشط",
       "closed": false
@@ -488,8 +488,8 @@
       "target10": 0.825,
       "target20": 0.9,
       "target30": 0.975,
-      "current_price": 0.719,
-      "change_pct": -6.0,
+      "current_price": 0.739,
+      "change_pct": -3.4,
       "max_pct": 0.0,
       "status": "نشط",
       "closed": false
@@ -507,8 +507,8 @@
       "target10": 3.929,
       "target20": 4.286,
       "target30": 4.644,
-      "current_price": 3.515,
-      "change_pct": -3.6,
+      "current_price": 3.39,
+      "change_pct": -7.0,
       "max_pct": 0.1,
       "status": "نشط",
       "closed": false
@@ -583,8 +583,8 @@
       "target10": 0.961,
       "target20": 1.049,
       "target30": 1.136,
-      "current_price": 0.861,
-      "change_pct": -3.5,
+      "current_price": 0.885,
+      "change_pct": -0.8,
       "max_pct": 0.9,
       "status": "نشط",
       "closed": false
@@ -618,8 +618,8 @@
       "stop": 0.342,
       "target20": 0.446,
       "target30": 0.484,
-      "current_price": 0.414,
-      "change_pct": 8.9,
+      "current_price": 0.416,
+      "change_pct": 9.5,
       "max_pct": 10.5,
       "status": "حقق هدف 10%",
       "closed": false,
@@ -708,8 +708,8 @@
       "stop": 0.817,
       "target20": 1.066,
       "target30": 1.154,
-      "current_price": 0.86,
-      "change_pct": -7.0,
+      "current_price": 0.85,
+      "change_pct": -8.1,
       "max_pct": 9.2,
       "status": "حقق هدف 10%",
       "closed": false,
@@ -780,8 +780,8 @@
       "stop": 0.991,
       "target20": 1.292,
       "target30": 1.4,
-      "current_price": 1.18,
-      "change_pct": 5.2,
+      "current_price": 1.172,
+      "change_pct": 4.5,
       "max_pct": 11.4,
       "status": "حقق هدف 10%",
       "closed": false,
