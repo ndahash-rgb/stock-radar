@@ -570,7 +570,7 @@ def analyze_sentiment(title):
     return "neutral"
 
 
-def has_recent_red_flag(news_items, days=10):
+def has_recent_red_flag(news_items, days=2):
     """فحص أخبار السهم خلال آخر 10 أيام لاكتشاف مخاطر التخفيف (Offering) أو الإفلاس (Chapter 11)"""
     cutoff_dt = now_ksa() - timedelta(days=days)
     for item in (news_items or []):
@@ -943,11 +943,66 @@ def fetch_nasdaq_screener_candidates(session):
     return list(combined.values())
 
 
+def fetch_yahoo_live_movers(session):
+    """سحب المتحركين اللحظيين (بري-ماركت / الأكثر ارتفاعاً / الأكثر نشاطاً) من Yahoo Finance لاقتناص قفزات البري-ماركت مثل AUUD و BZAI"""
+    movers = {}
+    scr_ids = ["day_gainers", "most_actives", "small_cap_gainers"]
+    for scr_id in scr_ids:
+        try:
+            url = f"https://query1.finance.yahoo.com/v1/finance/screener/predefined/saved?formatted=false&scrIds={scr_id}&count=60"
+            r = requests.get(url, headers=BROWSER_HEADERS, timeout=12)
+            if r.status_code != 200:
+                continue
+            quotes = (((r.json().get("finance") or {}).get("result") or [{}])[0]).get("quotes") or []
+            for q in quotes:
+                sym = str(q.get("symbol") or "").strip().upper()
+                if not sym or "." in sym or "^" in sym or "-" in sym or len(sym) > 5:
+                    continue
+                # اختيار السعر الأنسب حسب الجلسة (بري-ماركت أو أفتر-آورز أو رسمي)
+                if session["code"] == "pre" and q.get("preMarketPrice"):
+                    prc = parse_num(q.get("preMarketPrice"))
+                    pct = parse_num(q.get("preMarketChangePercent")) or 0.0
+                elif session["code"] == "after" and q.get("postMarketPrice"):
+                    prc = parse_num(q.get("postMarketPrice"))
+                    pct = parse_num(q.get("postMarketChangePercent")) or 0.0
+                else:
+                    prc = parse_num(q.get("regularMarketPrice"))
+                    pct = parse_num(q.get("regularMarketChangePercent")) or 0.0
+
+                vol = parse_num(q.get("regularMarketVolume")) or 0.0
+                mcap = parse_num(q.get("marketCap"))
+                if prc is None or prc < MIN_STOCK_PRICE or prc > MAX_STOCK_PRICE:
+                    continue
+                if mcap is not None and mcap > 500_000_000:
+                    continue
+                if sym not in movers:
+                    movers[sym] = {
+                        "symbol": sym,
+                        "companyName": q.get("shortName") or q.get("longName") or sym,
+                        "marketCap": mcap,
+                        "exchangeShortName": q.get("exchange") or "NASDAQ",
+                        "industry": "غير محدد",
+                        "live_price": prc,
+                        "live_pct": pct,
+                        "live_vol": vol
+                    }
+        except Exception as e:
+            print(f"[YAHOO MOVERS] Error ({scr_id}): {e}")
+    if movers:
+        print(f"[YAHOO MOVERS] Discovered {len(movers)} live small-cap movers")
+    return list(movers.values())
+
+
 def get_fmp_list(session):
     combined = {}
 
-    for item in fetch_nasdaq_screener_candidates(session):
+    # 1. أولوية للمتحركين اللحظيين (بري-ماركت + أكثر ارتفاعاً) عشان ما تفوتنا قفزات مثل AUUD و BZAI
+    for item in fetch_yahoo_live_movers(session):
         combined[item["symbol"]] = item
+
+    for item in fetch_nasdaq_screener_candidates(session):
+        if item["symbol"] not in combined:
+            combined[item["symbol"]] = item
 
     if FMP_KEY:
         gainers_urls = [
@@ -1311,7 +1366,7 @@ def build_stock_forecast(s):
 
 
 def select_and_rank_stocks(stock_list, session):
-    """انتقاء النخبة فقط: حد أقصى 6 صفقات (3 زخم + 3 ارتكاز)، تقييم >= 70، واستبعاد أي سهم عليه خطر تخفيف/إفلاس"""
+    """انتقاء النخبة: حد أقصى 8 صفقات (حتى 5 زخم + 3 ارتكاز)، تقييم >= 65، واستبعاد أخبار التخفيف/الإفلاس خلال آخر 48 ساعة"""
     qualified = []
     for s in stock_list:
         s["score"] = compute_quality_score(s)
@@ -1320,7 +1375,7 @@ def select_and_rank_stocks(stock_list, session):
         has_red = bool(s.get("red_flag") or "خطر تخفيف" in status_str)
         if has_red:
             continue
-        if float(s.get("score") or 0.0) < 70.0:
+        if float(s.get("score") or 0.0) < 65.0:
             continue
         qualified.append(s)
 
@@ -1330,12 +1385,12 @@ def select_and_rank_stocks(stock_list, session):
     mom_list.sort(key=lambda x: x["score"], reverse=True)
     piv_list.sort(key=lambda x: x["score"], reverse=True)
 
-    max_m = min(int(session.get("max_momentum", 3)), 3)
+    max_m = min(int(session.get("max_momentum", 5)), 5)
     max_p = min(int(session.get("max_pivot", 3)), 3)
 
     selected = mom_list[:max_m] + piv_list[:max_p]
     selected.sort(key=lambda x: x["score"], reverse=True)
-    return selected[:6]
+    return selected[:8]
 
 
 def filter_dead_old_stocks(old_stocks, new_syms):
@@ -1757,10 +1812,10 @@ def fetch_candidates(session):
 
             # 1. مسار الزخم المضبوط (منع مطاردة القمم: سقف +35% + ثبات أعلى VWAP وبُعد <= 15% عنه)
             vwap_ok = (vwap is None) or (price >= vwap and ((price - vwap) / max(vwap, 1e-6) * 100.0) <= 15.0)
-            if day_change_pct >= session["min_spike_pct"] and day_change_pct <= 35.0 and curr_vol >= session["min_spike_vol"] and vwap_ok:
+            if day_change_pct >= session["min_spike_pct"] and day_change_pct <= 45.0 and curr_vol >= session["min_spike_vol"] and vwap_ok:
                 track = "momentum"
                 status = f"انفجار زخم (+{day_change_pct:.0f}%)"
-            elif rsi >= 52 and price >= ma20 and rvol >= session["min_rvol"] and curr_vol >= session["min_reg_vol"] and day_change_pct <= 35.0 and vwap_ok:
+            elif rsi >= 52 and price >= ma20 and rvol >= session["min_rvol"] and curr_vol >= session["min_reg_vol"] and day_change_pct <= 45.0 and vwap_ok:
                 track = "momentum"
                 status = "زخم نشط"
 
@@ -1880,7 +1935,7 @@ if __name__ == "__main__":
     else:
         stocks = new_stocks
 
-    stocks = [s for s in stocks if s["symbol"] not in closed_today_syms][:6]
+    stocks = [s for s in stocks if s["symbol"] not in closed_today_syms][:8]
 
     # 3. تسجيل الأسهم الجديدة المؤهلة في السجل وفحصها فوراً، ثم إخراج أي سهم يُغلق منها من الرادار
     history = update_history(history, stocks, today_str, session["code"])
@@ -1888,7 +1943,7 @@ if __name__ == "__main__":
         h["symbol"] for h in history
         if h.get("closed") and (h.get("ny_date") == ny_today_str or h.get("date") == today_str)
     }
-    stocks = [s for s in stocks if s["symbol"] not in closed_today_syms][:6]
+    stocks = [s for s in stocks if s["symbol"] not in closed_today_syms][:8]
 
     news = fetch_market_news()
     ipos = fetch_nasdaq_ipos()
