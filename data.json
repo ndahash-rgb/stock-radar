@@ -1,7 +1,7 @@
 {
   "date": "2026-12-15",
   "ny_date": "2026-12-15",
-  "updated_at": "2026-12-15 | 11:04 PM بتوقيت السعودية (السوق الرسمي (Regular))",
+  "updated_at": "2026-12-15 | 11:12 PM بتوقيت السعودية (السوق الرسمي (Regular))",
   "session": "السوق الرسمي (Regular)",
   "stocks": [
     {
@@ -13,7 +13,7 @@
       "session": "regular",
       "rsi": 21.0,
       "ma20": 2.627,
-      "vwap": 1.133,
+      "vwap": 1.134,
       "macd_bullish": true,
       "red_flag": false,
       "float": "928K",
@@ -30,7 +30,7 @@
       "target20": 1.273,
       "target30": 1.379,
       "sector": "Restaurants",
-      "scanned_at": "11:05 PM",
+      "scanned_at": "11:13 PM",
       "news": [
         {
           "title": "توفر مجموعة Sadot تحديثًا للتكامل التكنولوجي مع بقاء منصات التداول قيد الاختبار الخاضع للرقابة",
@@ -67,68 +67,6 @@
       "forecast": "توقع ارتداد فني نحو $1.273 (+20%) ومقاومة $1.18، بشرط تماسك السعر في منطقة الطلب ($1.061) وعدم كسر وقف $0.976."
     },
     {
-      "symbol": "TWG",
-      "name": "Top Wealth Group Holding Limited Class A Ordinary Shares",
-      "price": 1.675,
-      "track": "momentum",
-      "status": "انفجار زخم (+25%)",
-      "session": "regular",
-      "rsi": 49.8,
-      "ma20": 1.956,
-      "vwap": 1.48,
-      "macd_bullish": true,
-      "red_flag": false,
-      "float": "161K",
-      "volume": "1.98M",
-      "float_rotation": 12.29,
-      "r1": 1.78,
-      "breakdown_head": 1.95,
-      "former_runner": true,
-      "max_spike": 196.0,
-      "ce_exchange": "nasdaq",
-      "entry": 1.641,
-      "stop": 1.51,
-      "target10": 1.805,
-      "target20": 1.969,
-      "target30": 2.133,
-      "sector": "Packaged Foods",
-      "scanned_at": "11:05 PM",
-      "news": [
-        {
-          "title": "تواجه شركات التأمين التابعة لمارك والتر ضغطًا تمويليًا مع استحقاق القروض التابعة - وول ستريت جورنال",
-          "title_en": "Mark Walter’s insurers face funding squeeze as affiliate loans mature - WSJ",
-          "sentiment": "neutral",
-          "publisher": "Investing.com",
-          "published_at": "2026-08-30 | 05:00 AM",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/mark-walter-insurers-face-funding-020017980.html"
-        },
-        {
-          "title": "Truist، منتجات الإيقاف المؤقت الخامسة مرتبطة بشركة Mark Walter وسط التحقيق",
-          "title_en": "Truist, Fifth Third pause products tied to Mark Walter firm amid probe",
-          "sentiment": "neutral",
-          "publisher": "Investing.com",
-          "published_at": "2026-08-29 | 03:39 AM",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/truist-fifth-third-pause-products-003931923.html"
-        },
-        {
-          "title": "تنفي TWG Global مزاعم الاحتيال؛ يقول المراوغين ليسوا للبيع",
-          "title_en": "TWG Global denies fraud allegations; Says Dodgers are not for sale",
-          "sentiment": "neutral",
-          "publisher": "Investing.com",
-          "published_at": "2026-08-26 | 03:57 PM",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/twg-global-denies-fraud-allegations-125739273.html"
-        }
-      ],
-      "short_avail": "50K",
-      "short_avail_num": 50000,
-      "borrow_fee": "800.3%",
-      "borrow_fee_num": 800.3,
-      "score": 83.2,
-      "confidence_pct": 81,
-      "confidence_grade": "A (زخم قوي)",
-      "forecast": "توقع استمرار الموجة نحو هدف $1.969 (+20%)، بشرط الثبات أعلى VWAP ($1.48) وعدم كسر وقف $1.51."
-    },
-    {
       "symbol": "JUNS",
       "name": "Jupiter Neurosciences Inc. Common Stock",
       "price": 0.778,
@@ -154,7 +92,7 @@
       "target20": 0.896,
       "target30": 0.971,
       "sector": "Biotechnology: Pharmaceutical Preparations",
-      "scanned_at": "11:05 PM",
+      "scanned_at": "11:13 PM",
       "news": [
         {
           "title": "تحديث القطاع: تباينت أسهم الرعاية الصحية في وقت متأخر بعد الظهر",
@@ -165,7 +103,7 @@
           "link": "https://finance.yahoo.com/healthcare/articles/sector-healthcare-stocks-mixed-afternoon-195138823.html"
         },
         {
-          "title": "تحديث القطاع: أسهم الرعاية الصحية متباينة بعد ظهر يوم الثلاثاء",
+          "title": "تحديث القطاع: أسهم الرعاية الصحية متباينة بعد ظهر الثلاثاء",
           "title_en": "Sector Update: Healthcare Stocks Mixed Tuesday Afternoon",
           "sentiment": "neutral",
           "publisher": "MT Newswires",
@@ -191,69 +129,151 @@
       "forecast": "توقع ارتداد فني نحو $0.896 (+20%) ومقاومة $0.833، بشرط تماسك السعر في منطقة الطلب ($0.747) وعدم كسر وقف $0.687."
     },
     {
-      "symbol": "UCAR",
-      "name": "U Power Limited",
-      "price": 3.645,
+      "symbol": "AIOK",
+      "name": "AI OKTO CORP. Common Stock",
+      "price": 7.55,
       "track": "momentum",
-      "status": "انفجار زخم (+28%)",
+      "status": "انفجار زخم (+36%)",
       "session": "regular",
-      "rsi": 60.7,
-      "ma20": 3.081,
-      "vwap": 3.249,
+      "rsi": 61.6,
+      "ma20": 5.364,
+      "vwap": 6.653,
       "macd_bullish": true,
       "red_flag": false,
-      "float": "2K",
-      "volume": "5.75M",
-      "float_rotation": 3022.43,
-      "r1": 4.192,
+      "float": "4.32M",
+      "volume": "941K",
+      "float_rotation": 0.22,
+      "r1": 7.99,
       "breakdown_head": null,
-      "former_runner": false,
-      "max_spike": 31.0,
+      "former_runner": true,
+      "max_spike": 267.0,
       "ce_exchange": "nasdaq",
-      "entry": 3.572,
-      "stop": 3.286,
-      "target10": 3.929,
-      "target20": 4.286,
-      "target30": 4.644,
-      "sector": "غير محدد",
-      "scanned_at": "11:05 PM",
+      "entry": 7.399,
+      "stop": 6.807,
+      "target10": 8.139,
+      "target20": 8.879,
+      "target30": 9.619,
+      "sector": "Marine Transportation",
+      "scanned_at": "11:13 PM",
+      "news": [],
+      "short_avail": "100K",
+      "short_avail_num": 100000,
+      "borrow_fee": "287.3%",
+      "borrow_fee_num": 287.3,
+      "score": 78.4,
+      "confidence_pct": 79,
+      "confidence_grade": "A (زخم قوي)",
+      "forecast": "توقع استمرار الموجة نحو هدف $8.879 (+20%)، بشرط الثبات أعلى VWAP ($6.653) وعدم كسر وقف $6.807."
+    },
+    {
+      "symbol": "AIMD",
+      "name": "Ainos Inc. Common Stock",
+      "price": 0.765,
+      "track": "momentum",
+      "status": "انفجار زخم (+19%)",
+      "session": "regular",
+      "rsi": 32.0,
+      "ma20": 0.894,
+      "vwap": 0.704,
+      "macd_bullish": true,
+      "red_flag": false,
+      "float": "3.53M",
+      "volume": "754K",
+      "float_rotation": 0.21,
+      "r1": 0.866,
+      "breakdown_head": 0.866,
+      "former_runner": true,
+      "max_spike": 312.0,
+      "ce_exchange": "nasdaq",
+      "entry": 0.75,
+      "stop": 0.69,
+      "target10": 0.825,
+      "target20": 0.9,
+      "target30": 0.975,
+      "sector": "Computer peripheral equipment",
+      "scanned_at": "11:13 PM",
       "news": [
         {
-          "title": "U Power توقع اتفاقية بيانات AI بقيمة تصل إلى 5 ملايين دولار مع HF Helios لتطوير مبادلة البطاريات الآلية",
-          "title_en": "U Power Signs AI Data Agreement Worth Up to $5 Million With HF Helios to Advance Robotic Battery Swapping",
+          "title": "تعلن Ainos عن زيادة في الإيرادات بنسبة 29,567% لتصل إلى 642,889 دولارًا أمريكيًا في الربع الثالث مع تقلص صافي الخسارة بنسبة 36%",
+          "title_en": "Ainos Reports 29,567% Revenue Increase to $642,889 in Q3 as Net Loss Narrows 36%",
+          "sentiment": "negative",
+          "publisher": "InvestorsHub",
+          "published_at": "2026-11-16 | 06:39 PM",
+          "link": "https://investorshub.advfn.com/market-news/article/40130/ainos-reports-29567-revenue-increase-to-642889-in-q3-as-net-loss-narrows-36"
+        },
+        {
+          "title": "BC-الأسهم الأكثر نشاطًا",
+          "title_en": "BC-Most Active Stocks",
+          "sentiment": "neutral",
+          "publisher": "Associated Press",
+          "published_at": "2026-11-12 | 06:30 PM",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/bc-most-active-stocks-153019739.html"
+        },
+        {
+          "title": "ارتفعت أسهم Ainos بنسبة 6.9٪ بعد تلقي الطلبات الأولية لأشباه الموصلات ذات الذكاء الاصطناعي",
+          "title_en": "Ainos Shares Rise 6.9% After Receiving Initial AI Nose Semiconductor Orders",
           "sentiment": "neutral",
           "publisher": "InvestorsHub",
-          "published_at": "2026-12-15 | 06:33 PM",
-          "link": "https://investorshub.advfn.com/market-news/article/41918/u-power-signs-ai-data-agreement-worth-up-to-5-million-with-hf-helios-to-advance-robotic-battery-swapping"
-        },
-        {
-          "title": "شركة U Power Limited (UCAR) توقع اتفاقية مع شركة Guofu Hydrogen Energy وCloud Digital Chain Limited",
-          "title_en": "U Power Limited (UCAR) Signs Agreement with Guofu Hydrogen Energy and Cloud Digital Chain Limited",
-          "sentiment": "neutral",
-          "publisher": "Insider Monkey",
-          "published_at": "2026-05-07 | 08:29 PM",
-          "link": "https://finance.yahoo.com/sectors/energy/articles/u-power-limited-ucar-signs-172959653.html"
-        },
-        {
-          "title": "Ford وApplied Digital وU Power وBlock وAlphabet: لماذا أصبحت هذه الأسهم الخمسة على رادار المستثمرين اليوم",
-          "title_en": "Ford, Applied Digital, U Power, Block And Alphabet: Why These 5 Stocks Are On Investors' Radars Today",
-          "sentiment": "neutral",
-          "publisher": "Benzinga",
-          "published_at": "2026-04-11 | 02:31 AM",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/ford-applied-digital-u-power-233104188.html"
+          "published_at": "2026-09-14 | 05:08 PM",
+          "link": "https://investorshub.advfn.com/market-news/article/36233/ainos-shares-rise-6-9-after-receiving-initial-ai-nose-semiconductor-orders"
         }
       ],
-      "short_avail": "500",
-      "short_avail_num": 500,
-      "borrow_fee": "52.5%",
-      "borrow_fee_num": 52.5,
-      "score": 76.2,
-      "confidence_pct": 78,
-      "confidence_grade": "A (زخم قوي)",
-      "forecast": "توقع استمرار الموجة نحو هدف $4.286 (+20%)، بشرط الثبات أعلى VWAP ($3.249) وعدم كسر وقف $3.286."
+      "short_avail": "250K",
+      "short_avail_num": 250000,
+      "borrow_fee": "212.7%",
+      "borrow_fee_num": 212.7,
+      "score": 67.3,
+      "confidence_pct": 74,
+      "confidence_grade": "B (زخم جيد)",
+      "forecast": "توقع استمرار الموجة نحو هدف $0.9 (+20%)، بشرط الثبات أعلى VWAP ($0.704) وعدم كسر وقف $0.69."
     }
   ],
   "news": [
+    {
+      "symbol": "ADM",
+      "title": "يساعد ابتكار آرتشر دانيلز وانضباط التكلفة على آفاق النمو",
+      "title_en": "Archer Daniels' Innovation and Cost Discipline Aid Growth Prospects",
+      "sentiment": "positive",
+      "publisher": "Zacks Investment Research",
+      "published_at": "2026-12-15 | 06:06 PM",
+      "link": "https://www.zacks.com/stock/news/3045911/archer-daniels-innovation-and-cost-discipline-aid-growth-prospects?cid=CS-STOCKNEWSAPI-FT-analyst_blog|rank_focused-3045911"
+    },
+    {
+      "symbol": "BHM",
+      "title": "تعلن شركة Bluerock Homes Trust (BHM) عن توزيع أرباح الربع الرابع على الأسهم العادية",
+      "title_en": "Bluerock Homes Trust (BHM) Announces Fourth Quarter Dividends on Common Stock",
+      "sentiment": "positive",
+      "publisher": "PRNewsWire",
+      "published_at": "2026-12-15 | 06:05 PM",
+      "link": "https://www.prnewswire.com/news-releases/bluerock-homes-trust-bhm-announces-fourth-quarter-dividends-on-common-stock-302968086.html"
+    },
+    {
+      "symbol": "GRAL",
+      "title": "وافقت إدارة الغذاء والدواء الأمريكية على Grail's Galleri كأول اختبار دم متعدد السرطان حيث تقوم الشركة بتخفيض الأسعار وتوقعات النمو",
+      "title_en": "FDA approves Grail's Galleri as first multi-cancer blood test as company cuts price and growth outlook",
+      "sentiment": "neutral",
+      "publisher": "StockAnalysis",
+      "published_at": "2026-12-15 | 06:02 PM",
+      "link": "https://stockanalysis.com/news/fda-approves-grail-galleri-cancer-blood-test/"
+    },
+    {
+      "symbol": "META",
+      "title": "وكيل Meta's Muse AI يكتسب زخمًا - لماذا يمكن أن تكون أوروبا حيث تؤتي ثمارها",
+      "title_en": "Meta's Muse AI Agent Is Gaining Traction—Why Europe Could Be Where It Pays Off",
+      "sentiment": "positive",
+      "publisher": "MarketBeat",
+      "published_at": "2026-12-15 | 06:01 PM",
+      "link": "https://www.marketbeat.com/articles/metas-muse-ai-agent-is-gaining-tractionwhy-europe-could-be-where-it-pays-off/"
+    },
+    {
+      "symbol": "NCDL",
+      "title": "يمكن للمستثمرين الحصول على عائد إضافي في هذه السندات المعفاة من الضرائب \"المثالية\".",
+      "title_en": "Investors can pick up extra yield in these 'quintessential' tax-free bonds",
+      "sentiment": "neutral",
+      "publisher": "CNBC",
+      "published_at": "2026-12-15 | 05:59 PM",
+      "link": "https://www.cnbc.com/2026/12/15/get-extra-yield-with-toll-road-munis.html"
+    },
     {
       "symbol": " RCAT",
       "title": "Red Cat Holdings, Inc. (NASDAQ: RCAT) تنبيه للمساهمين: قد يسعى المستثمرون الذين يعانون من خسائر إلى قيادة الدعوى الجماعية في دعوى الأوراق المالية لشركة Red Cat Holdings, Inc. - اتصل بشركة Portnoy Law Firm",
@@ -265,7 +285,7 @@
     },
     {
       "symbol": "DELL",
-      "title": "يمكن أن ينتعش سهم Dell Technologies من خط الاتجاه الصعودي",
+      "title": "قد ينتعش سهم Dell Technologies من خط الاتجاه الصعودي",
       "title_en": "Dell Technologies Stock Could Rebound Off Bullish Trendline",
       "sentiment": "positive",
       "publisher": "Schaeffers Research",
@@ -336,6 +356,15 @@
       "link": "https://247wallst.com/investing/2026/12/15/archer-aviation-slides-7-despite-expanding-its-exclusive-korean-air-partnership-to-unmanned-and-defense-aircraft/"
     },
     {
+      "symbol": "SOFI",
+      "title": "خسر سهم SoFi أكثر من نصف قيمته في عام 2026: ما الذي يحدث؟",
+      "title_en": "SoFi Stock Has Lost More Than Half Its Value In 2026: What's Going On?",
+      "sentiment": "neutral",
+      "publisher": "Benzinga",
+      "published_at": "2026-12-15 | 05:48 PM",
+      "link": "https://www.benzinga.com/trading-ideas/movers/26/12/64182989/sofi-stock-has-lost-more-than-half-its-value-in-2026-whats-going-on"
+    },
+    {
       "symbol": "VNCE",
       "title": "شركة فينس القابضة (VNCE) تتفوق على أرباح الربع الثالث وتقديرات الإيرادات",
       "title_en": "Vince Holding Corp. (VNCE) Beats Q3 Earnings and Revenue Estimates",
@@ -343,6 +372,15 @@
       "publisher": "Zacks Investment Research",
       "published_at": "2026-12-15 | 05:46 PM",
       "link": "https://www.zacks.com/stock/news/3045908/vince-holding-corp-vnce-beats-q3-earnings-and-revenue-estimates?cid=CS-STOCKNEWSAPI-FT-fundamental_analysis|yseop_template_4-3045908"
+    },
+    {
+      "symbol": "ORCL",
+      "title": "يلتقي Boom Cloud من Oracle مع توترات الذكاء الاصطناعي من Nvidia",
+      "title_en": "Oracle's Cloud Boom Meets Nvidia's AI Jitters",
+      "sentiment": "neutral",
+      "publisher": "Bloomberg Markets and Finance",
+      "published_at": "2026-12-15 | 05:45 PM",
+      "link": "https://www.youtube.com/watch?v=1cZD9PQh38c"
     },
     {
       "symbol": "OKLO",
@@ -373,7 +411,7 @@
     },
     {
       "symbol": "PHOS",
-      "title": "الشراء الأول للفوسفات من الداخل يعزز ثقة نوبل في آفاق التنمية",
+      "title": "أول شراء من الداخل للفوسفات يعزز ثقة نوبل في آفاق التنمية",
       "title_en": "First Phosphate insider buying reinforces Noble's confidence in development outlook",
       "sentiment": "positive",
       "publisher": "Proactive Investors",
@@ -382,7 +420,7 @@
     },
     {
       "symbol": "INTU",
-      "title": "تعمل Intuit على توسيع الوصول إلى TurboTax من خلال Chime: هل ستفتح الباب للنمو؟",
+      "title": "تعمل شركة Intuit على توسيع نطاق الوصول إلى TurboTax من خلال Chime: هل ستفتح الباب أمام النمو؟",
       "title_en": "Intuit Expands TurboTax Access Through Chime: Will It Unlock Growth?",
       "sentiment": "positive",
       "publisher": "Zacks Investment Research",
@@ -415,72 +453,28 @@
       "publisher": "Schaeffers Research",
       "published_at": "2026-12-15 | 05:40 PM",
       "link": "https://www.schaeffersresearch.com/content/bgs/2026/12/15/naughty-or-nice-its-time-to-talk-about-nike-stock"
-    },
-    {
-      "symbol": "FRVO",
-      "title": "ماذا يعني انخفاض أسهم شركة Fervo Energy بنسبة 71% بالنسبة للمستثمرين؟ مكاتب المحاماة لهوارد ج.",
-      "title_en": "What Does Fervo Energy Company's 71% Stock Drop Mean for Investors? The Law Offices of Howard G.",
-      "sentiment": "negative",
-      "publisher": "PRNewsWire",
-      "published_at": "2026-12-15 | 05:40 PM",
-      "link": "https://www.prnewswire.com/news-releases/what-does-fervo-energy-companys-71-stock-drop-mean-for-investors-the-law-offices-of-howard-g-smith-outlines-securities-fraud-class-action-lead-plaintiff-deadline-302967608.html"
-    },
-    {
-      "symbol": "GS",
-      "title": "انخفض سهم Goldman Sachs بأكثر من 20% منذ أوائل شهر يوليو، لكن سعر 1000 دولار منذ خمس سنوات لا يزال يساوي أكثر من 2200 دولار",
-      "title_en": "Goldman Sachs Is Down More Than 20% Since Early July, but $1,000 From Five Years Ago Is Still Worth More Than $2,200",
-      "sentiment": "neutral",
-      "publisher": "24/7 Wall Street",
-      "published_at": "2026-12-15 | 05:37 PM",
-      "link": "https://247wallst.com/investing/2026/12/15/goldman-sachs-is-down-more-than-20-since-early-july-but-1000-from-five-years-ago-is-still-worth-more-than-2200/"
-    },
-    {
-      "symbol": "CSCO",
-      "title": "تم المبالغة في تقدير قيمة CSCO عند 20.79X مضاعف الربحية: هل لا يزال يتعين عليك شراء السهم؟",
-      "title_en": "CSCO is Overvalued at 20.79X P/E: Should You Still Buy the Stock?",
-      "sentiment": "positive",
-      "publisher": "Zacks Investment Research",
-      "published_at": "2026-12-15 | 05:36 PM",
-      "link": "https://www.zacks.com/stock/news/3045899/csco-is-overvalued-at-20-79x-p-e-should-you-still-buy-the-stock?cid=CS-STOCKNEWSAPI-FT-analyst_blog|most_popular_stocks-3045899"
-    },
-    {
-      "symbol": "KLAC",
-      "title": "يرتفع سهم KLA بنسبة 16٪ خلال عام: إليك سبب شراء السهم",
-      "title_en": "KLA Stock Rises 16% in a Year: Here is Why You Should Buy the Stock",
-      "sentiment": "positive",
-      "publisher": "Zacks Investment Research",
-      "published_at": "2026-12-15 | 05:36 PM",
-      "link": "https://www.zacks.com/stock/news/3045904/kla-stock-rises-16-in-a-year-here-is-why-you-should-buy-the-stock?cid=CS-STOCKNEWSAPI-FT-analyst_blog|most_popular_stocks-3045904"
-    },
-    {
-      "symbol": "CRCL",
-      "title": "تراجعت أسهم الدائرة مع انخفاض عملة البيتكوين إلى أقل من 45000 دولار",
-      "title_en": "Circle Stock Tumbles as Bitcoin Dips Below $45,000",
-      "sentiment": "negative",
-      "publisher": "Benzinga",
-      "published_at": "2026-12-15 | 05:35 PM",
-      "link": "https://www.benzinga.com/trading-ideas/movers/26/12/64182381/circle-stock-tumbles-as-bitcoin-dips-below-45000"
-    },
-    {
-      "symbol": "KOD",
-      "title": "Kodiak Sciences Inc. (KOD) نتائج المرحلة الثالثة من الذروة لـ Keyzelody في نسخة MESI",
-      "title_en": "Kodiak Sciences Inc. (KOD) PEAK Phase 3 Topline Results for Keyzelody in MESI Transcript",
-      "sentiment": "positive",
-      "publisher": "Seeking Alpha",
-      "published_at": "2026-12-15 | 05:34 PM",
-      "link": "https://seekingalpha.com/article/4978076-kodiak-sciences-inc-kod-peak-phase-3-topline-results-for-keyzelody-in-mesi-transcript"
-    },
-    {
-      "symbol": "CA",
-      "title": "Perimeter Medical Imaging AI, Inc. (PINK:CA) نص الملاحظات المعدة للمساهم/المحلل",
-      "title_en": "Perimeter Medical Imaging AI, Inc. (PINK:CA) Shareholder/Analyst Call Prepared Remarks Transcript",
-      "sentiment": "neutral",
-      "publisher": "Seeking Alpha",
-      "published_at": "2026-12-15 | 05:34 PM",
-      "link": "https://seekingalpha.com/article/4978067-perimeter-medical-imaging-ai-inc-pink-ca-shareholder-analyst-call-prepared-remarks-transcript"
     }
   ],
   "history": [
+    {
+      "symbol": "AIMD",
+      "track": "momentum",
+      "date": "2026-12-15",
+      "ny_date": "2026-12-15",
+      "scanned_at": "11:13 PM",
+      "scanned_ts": 1797365684,
+      "signal_price": 0.765,
+      "entry": 0.75,
+      "stop": 0.69,
+      "target10": 0.825,
+      "target20": 0.9,
+      "target30": 0.975,
+      "current_price": 0.765,
+      "change_pct": 0.0,
+      "max_pct": 0.0,
+      "status": "نشط",
+      "closed": false
+    },
     {
       "symbol": "UCAR",
       "track": "momentum",
@@ -494,8 +488,8 @@
       "target10": 3.929,
       "target20": 4.286,
       "target30": 4.644,
-      "current_price": 3.645,
-      "change_pct": 0.0,
+      "current_price": 3.62,
+      "change_pct": -0.7,
       "max_pct": 0.0,
       "status": "نشط",
       "closed": false
@@ -532,9 +526,9 @@
       "target10": 0.822,
       "target20": 0.896,
       "target30": 0.971,
-      "current_price": 0.778,
-      "change_pct": 0.0,
-      "max_pct": 0.0,
+      "current_price": 0.79,
+      "change_pct": 1.5,
+      "max_pct": 1.5,
       "status": "نشط",
       "closed": false
     },
@@ -551,11 +545,11 @@
       "target10": 1.805,
       "target20": 1.969,
       "target30": 2.133,
-      "current_price": 1.675,
-      "change_pct": 0.0,
+      "current_price": 1.523,
+      "change_pct": -9.1,
       "max_pct": 0.0,
-      "status": "نشط",
-      "closed": false
+      "status": "ضرب الوقف",
+      "closed": true
     },
     {
       "symbol": "YFOR",
@@ -570,8 +564,8 @@
       "target10": 0.961,
       "target20": 1.049,
       "target30": 1.136,
-      "current_price": 0.9,
-      "change_pct": 0.9,
+      "current_price": 0.879,
+      "change_pct": -1.5,
       "max_pct": 0.9,
       "status": "نشط",
       "closed": false
@@ -605,8 +599,8 @@
       "stop": 0.342,
       "target20": 0.446,
       "target30": 0.484,
-      "current_price": 0.4,
-      "change_pct": 5.3,
+      "current_price": 0.393,
+      "change_pct": 3.4,
       "max_pct": 7.9,
       "status": "حقق هدف 10%",
       "closed": false,
@@ -731,8 +725,8 @@
       "stop": 6.807,
       "target20": 8.879,
       "target30": 9.619,
-      "current_price": 7.46,
-      "change_pct": -1.2,
+      "current_price": 7.48,
+      "change_pct": -0.9,
       "max_pct": 5.8,
       "status": "نشط",
       "closed": false,
@@ -767,8 +761,8 @@
       "stop": 0.991,
       "target20": 1.292,
       "target30": 1.4,
-      "current_price": 1.16,
-      "change_pct": 3.4,
+      "current_price": 1.17,
+      "change_pct": 4.3,
       "max_pct": 5.2,
       "status": "نشط",
       "closed": false,
