@@ -398,6 +398,7 @@ def enrich_with_intraday_vwap(stocks):
                     new_entry = round(max(true_vwap, s["price"] * 0.92), 3)
                     s["entry"] = new_entry
                     s["stop"] = round(new_entry * 0.92, 3)
+                    s["target10"] = round(new_entry * 1.10, 3)
                     s["target20"] = round(new_entry * 1.20, 3)
                     s["target30"] = round(new_entry * 1.30, 3)
                 continue
@@ -446,6 +447,7 @@ def enrich_with_intraday_vwap(stocks):
                         new_entry = round(max(true_vwap, s["price"] * 0.92), 3)
                         s["entry"] = new_entry
                         s["stop"] = round(new_entry * 0.92, 3)
+                        s["target10"] = round(new_entry * 1.10, 3)
                         s["target20"] = round(new_entry * 1.20, 3)
                         s["target30"] = round(new_entry * 1.30, 3)
             except Exception:
@@ -870,8 +872,16 @@ def fetch_nasdaq_screener_candidates(session):
     for exch in ("NASDAQ", "AMEX", "NYSE"):
         try:
             url = f"https://api.nasdaq.com/api/screener/stocks?tableonly=true&limit=2500&exchange={exch}&download=true"
-            r = requests.get(url, headers=headers, timeout=20)
-            rows = ((r.json().get("data") or {}).get("rows")) or []
+            rows = []
+            for _attempt in range(2):
+                try:
+                    r = requests.get(url, headers=headers, timeout=22)
+                    if r.status_code == 200:
+                        rows = ((r.json().get("data") or {}).get("rows")) or []
+                        if rows:
+                            break
+                except Exception as _e:
+                    print(f"[NASDAQ API] Retry {_attempt+1} for {exch}: {_e}")
             for row in rows:
                 sym = str(row.get("symbol") or "").strip().upper()
                 if not sym or "." in sym or "^" in sym or "/" in sym or len(sym) > 5:
@@ -1409,6 +1419,14 @@ def merge_daily_stocks(old_stocks, new_stocks, session):
     return select_and_rank_stocks(list(merged.values()), session)
 
 
+def _safe_series(df, col_name):
+    """استخراج عمود رقمي كـ Series بأمان حتى لو كان DataFrame بصف واحد أو أعمدة متعددة المستويات"""
+    col = df[col_name]
+    if hasattr(col, "ndim") and col.ndim > 1:
+        col = col.iloc[:, 0]
+    return col.dropna()
+
+
 def update_history(history, qualified_stocks, today_str, session_code="regular"):
     ny_now = datetime.now(NY_TZ)
     ny_today = ny_now.strftime("%Y-%m-%d")
@@ -1437,6 +1455,7 @@ def update_history(history, qualified_stocks, today_str, session_code="regular")
                 "date": today_str, "ny_date": ny_today,
                 "scanned_at": s["scanned_at"], "signal_price": s["price"],
                 "entry": s["entry"], "stop": s["stop"],
+                "target10": s.get("target10") or round(s["entry"] * 1.10, 3),
                 "target20": s["target20"], "target30": s["target30"],
                 "current_price": s["price"], "change_pct": 0.0, "max_pct": 0.0,
                 "status": "نشط", "closed": False
@@ -1447,8 +1466,10 @@ def update_history(history, qualified_stocks, today_str, session_code="regular")
     history = [h for h in history if h.get("date", "") >= cutoff][:25]
 
     for h in history:
+        entry_ref = h.get("entry") or h.get("signal_price") or 0
+        if not h.get("target10"):
+            h["target10"] = round(entry_ref * 1.10, 3)
         if not h.get("target30"):
-            entry_ref = h.get("entry") or h.get("signal_price") or 0
             h["target30"] = round(entry_ref * 1.30, 3)
 
         if h.get("status") == "حقق الهدف":
@@ -1470,54 +1491,95 @@ def update_history(history, qualified_stocks, today_str, session_code="regular")
             h["ny_date"] = sig_ny_date
 
         is_momentum = h.get("track") == "momentum"
-        # إغلاق حتمي لأسهم الزخم بنهاية يوم التداول الأمريكي (بعد 20:00 نيويورك أو في يوم لاحق)
         session_ended = (sig_ny_date < ny_today) or (sig_ny_date == ny_today and ny_mins >= 1200)
 
         if h.get("closed"):
-            if is_momentum and h.get("status") == "نشط":
-                h["status"] = "فشل (انتهى اليوم)"
+            if h.get("status") == "نشط":
+                h["status"] = "فشل (انتهى اليوم)" if is_momentum else "نشط"
             continue
 
         prev_status = h.get("status", "نشط")
         already_hit_20 = prev_status in ("حقق هدف 20%", "حقق هدف 30%")
+        already_hit_10 = prev_status in ("حقق هدف 10%", "حقق هدف 20%", "حقق هدف 30%")
 
         try:
             df = yf.download(h["symbol"], period="7d", interval="1d", prepost=True, progress=False)
-            if df.empty:
-                if is_momentum and session_ended:
-                    if not already_hit_20:
-                        h["status"] = "فشل (انتهى اليوم)"
-                    h["closed"] = True
-                continue
+            base = float(h.get("signal_price") or 0)
+            if base <= 0:
+                base = 1.0
+            t10 = float(h.get("target10") or round(base * 1.10, 3))
+            t20 = float(h.get("target20") or round(base * 1.20, 3))
+            t30 = float(h.get("target30") or round(base * 1.30, 3))
+            stop = float(h.get("stop") or round(base * 0.92, 3))
 
-            base = h["signal_price"] if h["signal_price"] > 0 else 1
-            t20 = h["target20"]
-            t30 = h["target30"]
-            stop = h["stop"]
+            curr = float(h.get("current_price") or base)
+            high_win = curr
+            low_win = curr
 
-            sub_df = df[df.index.strftime("%Y-%m-%d") == sig_ny_date] if is_momentum else df[df.index.strftime("%Y-%m-%d") >= sig_ny_date]
-            if sub_df.empty:
-                sub_df = df.tail(1)
+            if df is not None and not df.empty:
+                sub_df = df[df.index.strftime("%Y-%m-%d") == sig_ny_date] if is_momentum else df[df.index.strftime("%Y-%m-%d") >= sig_ny_date]
+                if sub_df.empty:
+                    sub_df = df.tail(1)
+                c_s = _safe_series(sub_df, "Close")
+                h_s = _safe_series(sub_df, "High")
+                l_s = _safe_series(sub_df, "Low")
+                if not c_s.empty:
+                    curr = round(float(c_s.iloc[-1]), 3)
+                if not h_s.empty:
+                    high_win = max(high_win, round(float(h_s.max()), 3))
+                if not l_s.empty:
+                    low_win = min(low_win, round(float(l_s.min()), 3))
 
-            curr = round(float(sub_df["Close"].squeeze().iloc[-1]), 3)
-            high_win = round(float(sub_df["High"].squeeze().max()), 3)
+            # تدقيق الشموع اللحظية (5m) من FMP ثم yfinance لالتقاط ملامسة الهدف أو الوقف فوراً
+            c5 = fetch_fmp_intraday_5m(h["symbol"], sig_ny_date) or fetch_fmp_intraday_5m(h["symbol"], None)
+            if c5:
+                curr = round(float(c5[-1]["close"]), 3)
+                high_win = max(high_win, round(max(r["high"] for r in c5), 3))
+                low_win = min(low_win, round(min(r["low"] for r in c5), 3))
+            else:
+                try:
+                    idf = yf.download(h["symbol"], period="2d", interval="5m", prepost=True, progress=False)
+                    if idf is not None and not idf.empty:
+                        idx_ny = idf.index
+                        if idx_ny.tz is None:
+                            idx_ny = idx_ny.tz_localize("UTC").tz_convert(NY_TZ)
+                        else:
+                            idx_ny = idx_ny.tz_convert(NY_TZ)
+                        idf = idf.copy()
+                        idf.index = idx_ny
+                        sub_i = idf[idf.index.strftime("%Y-%m-%d") == sig_ny_date] if is_momentum else idf[idf.index.strftime("%Y-%m-%d") >= sig_ny_date]
+                        if not sub_i.empty:
+                            ic_s = _safe_series(sub_i, "Close")
+                            ih_s = _safe_series(sub_i, "High")
+                            il_s = _safe_series(sub_i, "Low")
+                            if not ic_s.empty:
+                                curr = round(float(ic_s.iloc[-1]), 3)
+                            if not ih_s.empty:
+                                high_win = max(high_win, round(float(ih_s.max()), 3))
+                            if not il_s.empty:
+                                low_win = min(low_win, round(float(il_s.min()), 3))
+                except Exception:
+                    pass
+
             h["current_price"] = curr
             h["change_pct"] = round(((curr - base) / base) * 100, 1)
             win_max_pct = round(((high_win - base) / base) * 100, 1)
             h["max_pct"] = max(float(h.get("max_pct") or 0.0), win_max_pct)
 
+            # إغلاق فوري عند +20% / +30% أو الوقف، مع تثبيت +10% كهدف أول ومواصلة المتابعة لـ +20%
             if high_win >= t30 or h["max_pct"] >= 30.0 or h["change_pct"] >= 30.0:
                 h["status"] = "حقق هدف 30%"
-                if is_momentum or session_ended:
-                    h["closed"] = True
+                h["closed"] = True
             elif already_hit_20 or high_win >= t20 or h["max_pct"] >= 20.0 or h["change_pct"] >= 20.0:
                 h["status"] = "حقق هدف 20%"
+                h["closed"] = True
+            elif already_hit_10 or high_win >= t10 or h["max_pct"] >= 10.0 or h["change_pct"] >= 10.0:
+                h["status"] = "حقق هدف 10%"
                 if is_momentum and session_ended:
                     h["closed"] = True
-            elif curr <= stop or h["change_pct"] <= -8.0:
+            elif low_win <= stop or curr <= stop or h["change_pct"] <= -8.0:
                 h["status"] = "ضرب الوقف"
-                if is_momentum or session_ended:
-                    h["closed"] = True
+                h["closed"] = True
             else:
                 if is_momentum and session_ended:
                     h["status"] = "فشل (انتهى اليوم)"
@@ -1525,7 +1587,7 @@ def update_history(history, qualified_stocks, today_str, session_code="regular")
                 else:
                     h["status"] = "نشط"
         except Exception:
-            if is_momentum and session_ended and not already_hit_20:
+            if is_momentum and session_ended and not already_hit_10:
                 h["status"] = "فشل (انتهى اليوم)"
                 h["closed"] = True
             continue
@@ -1670,6 +1732,7 @@ def fetch_candidates(session):
             else:
                 entry = round(price * 0.98, 3)
             stop = round(entry * 0.92, 3)
+            t10 = round(entry * 1.10, 3)
             t20 = round(entry * 1.20, 3)
             t30 = round(entry * 1.30, 3)
             exchange = str(item.get("exchangeShortName") or "nasdaq").lower()
@@ -1690,7 +1753,7 @@ def fetch_candidates(session):
                 "r1": r1, "breakdown_head": breakdown_head,
                 "former_runner": is_runner, "max_spike": best_spike,
                 "ce_exchange": ce_exch,
-                "entry": entry, "stop": stop, "target20": t20, "target30": t30,
+                "entry": entry, "stop": stop, "target10": t10, "target20": t20, "target30": t30,
                 "sector": item.get("industry", "غير محدد"), "scanned_at": scan_time,
                 "news": stock_news
             }
@@ -1717,20 +1780,39 @@ if __name__ == "__main__":
     updated_str = f"{t_ksa.strftime('%Y-%m-%d | %I:%M %p')} بتوقيت السعودية ({session['label']})"
 
     old_data = load_existing_data()
-    new_stocks = fetch_candidates(session)
-
     ny_today_str = datetime.now(NY_TZ).strftime("%Y-%m-%d")
     old_ny_date = old_data.get("ny_date") or old_data.get("date")
 
+    # 1. تحديث سجل الصفقات أولاً لاكتشاف أي سهم وصل هدفه أو ضرب وقفه وإغلاقه فوراً
+    history = update_history(old_data.get("history", []), [], today_str, session["code"])
+    closed_today_syms = {
+        h["symbol"] for h in history
+        if h.get("closed") and (h.get("ny_date") == ny_today_str or h.get("date") == today_str)
+    }
+
+    # 2. سحب المرشحين الجدد واستبعاد أي سهم تم إغلاقه اليوم
+    new_stocks = [s for s in fetch_candidates(session) if s["symbol"] not in closed_today_syms]
+
     if old_ny_date == ny_today_str and session["code"] != "closed":
-        prev_stocks = [x for x in old_data.get("stocks", []) if x.get("track") != "momentum"]
+        prev_stocks = [
+            x for x in old_data.get("stocks", [])
+            if x.get("track") != "momentum" and x["symbol"] not in closed_today_syms
+        ]
         stocks = merge_daily_stocks(prev_stocks, new_stocks, session)
     else:
         stocks = new_stocks
 
+    stocks = [s for s in stocks if s["symbol"] not in closed_today_syms][:6]
+
+    # 3. تسجيل الأسهم الجديدة المؤهلة في السجل وفحصها فوراً، ثم إخراج أي سهم يُغلق منها من الرادار
+    history = update_history(history, stocks, today_str, session["code"])
+    closed_today_syms = {
+        h["symbol"] for h in history
+        if h.get("closed") and (h.get("ny_date") == ny_today_str or h.get("date") == today_str)
+    }
+    stocks = [s for s in stocks if s["symbol"] not in closed_today_syms][:6]
+
     news = fetch_market_news()
-    stocks = stocks[:6]
-    history = update_history(old_data.get("history", []), stocks, today_str, session["code"])
     ipos = fetch_nasdaq_ipos()
     earnings = fetch_earnings_calendar()
 

@@ -1,631 +1,299 @@
 <!DOCTYPE html>
-<!-- NEON TERMINAL v2.6 (Manual Market Scan Button via GitHub Actions) -->
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>رادار الارتكاز والزخم | NEON TERMINAL</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-base: #050811;
-      --bg-card: rgba(11, 17, 32, 0.86);
-      --bg-card-elev: rgba(16, 25, 46, 0.92);
-      --bg-box: rgba(6, 10, 22, 0.78);
-      --border-subtle: rgba(0, 245, 212, 0.16);
-      --border-glow: rgba(0, 245, 212, 0.45);
-
-      --neon-cyan: #00f5d4;
-      --neon-blue: #00bbf9;
-      --neon-green: #00ff88;
-      --neon-orange: #ff9f1c;
-      --neon-red: #ff2a6d;
-      --neon-purple: #c77dff;
-
-      --text-main: #eef6ff;
-      --text-dim: #8ea4c8;
-      --text-muted: #5c7194;
-      --radius-lg: 18px;
-      --radius-md: 12px;
-      --radius-sm: 8px;
+      --bg: #070b14;
+      --bg-card: #0e1626;
+      --bg-card-2: #121d32;
+      --border: rgba(56, 189, 248, 0.18);
+      --border-strong: rgba(56, 189, 248, 0.42);
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --cyan: #38bdf8;
+      --green: #10b981;
+      --green-soft: rgba(16, 185, 129, 0.14);
+      --teal: #14b8a6;
+      --orange: #f59e0b;
+      --orange-soft: rgba(245, 158, 11, 0.15);
+      --red: #ef4444;
+      --red-soft: rgba(239, 68, 68, 0.15);
+      --purple: #a855f7;
+      --purple-soft: rgba(168, 85, 247, 0.16);
+      --blue-soft: rgba(56, 189, 248, 0.14);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     body {
-      font-family: 'Cairo', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg-base);
-      background-image:
-        radial-gradient(circle at 12% 10%, rgba(0, 245, 212, 0.11), transparent 36%),
-        radial-gradient(circle at 88% 18%, rgba(199, 125, 255, 0.10), transparent 38%),
-        radial-gradient(circle at 50% 95%, rgba(0, 187, 249, 0.08), transparent 45%);
-      background-attachment: fixed;
-      color: var(--text-main);
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: radial-gradient(circle at top right, #0f1c34 0%, var(--bg) 55%);
+      color: var(--text);
       min-height: 100vh;
-      line-height: 1.55;
-      padding-bottom: 48px;
-      -webkit-font-smoothing: antialiased;
+      padding-bottom: 40px;
     }
 
-    .mono {
-      font-family: 'JetBrains Mono', monospace;
-      direction: ltr;
-      unicode-bidi: embed;
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px;
     }
 
     /* Header */
     .header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(5, 8, 17, 0.84);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid rgba(0, 245, 212, 0.22);
-      box-shadow: 0 4px 28px rgba(0, 0, 0, 0.55), 0 1px 12px rgba(0, 245, 212, 0.08);
+      background: linear-gradient(135deg, rgba(14, 22, 38, 0.96), rgba(18, 29, 50, 0.96));
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
     }
 
-    .header-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 14px 16px 10px;
-    }
-
-    .top-bar {
+    .header-top {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+    }
+
+    .title-wrap h1 {
+      margin: 0 0 4px;
+      font-size: 1.35rem;
+      color: #fff;
+      letter-spacing: 0.2px;
+    }
+
+    .updated-at {
+      font-size: 0.82rem;
+      color: var(--cyan);
+    }
+
+    .header-actions {
+      display: flex;
       flex-wrap: wrap;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .pulse-dot {
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      background: var(--neon-cyan);
-      box-shadow: 0 0 10px var(--neon-cyan), 0 0 22px var(--neon-cyan);
-      animation: pulse 1.8s infinite ease-in-out;
-      flex-shrink: 0;
-    }
-
-    @keyframes pulse {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.25); opacity: 0.65; }
-    }
-
-    .brand h1 {
-      font-size: 1.25rem;
-      font-weight: 900;
-      letter-spacing: -0.3px;
-      background: linear-gradient(90deg, #ffffff 0%, var(--neon-cyan) 60%, var(--neon-blue) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      text-shadow: 0 0 24px rgba(0, 245, 212, 0.25);
-    }
-
-    .meta-controls {
-      display: flex;
-      align-items: center;
       gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .session-pill {
-      font-size: 0.76rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(0, 245, 212, 0.10);
-      border: 1px solid rgba(0, 245, 212, 0.42);
-      color: var(--neon-cyan);
-      box-shadow: 0 0 12px rgba(0, 245, 212, 0.14);
-    }
-
-    .updated-text {
-      font-size: 0.76rem;
-      color: var(--text-dim);
-    }
-
-    .refresh-btn {
-      background: rgba(0, 187, 249, 0.12);
-      border: 1px solid rgba(0, 187, 249, 0.45);
-      color: var(--neon-blue);
-      font-family: inherit;
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 5px 12px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .refresh-btn:hover {
-      background: rgba(0, 187, 249, 0.24);
-      box-shadow: 0 0 14px rgba(0, 187, 249, 0.4);
-      transform: translateY(-1px);
-    }
-
-    .scan-now-btn {
-      background: linear-gradient(135deg, rgba(0, 255, 136, 0.18), rgba(0, 245, 212, 0.18));
-      border: 1px solid var(--neon-green);
-      color: #ffffff;
-      font-family: inherit;
-      font-size: 0.78rem;
-      font-weight: 800;
-      padding: 5px 13px;
-      border-radius: 999px;
-      cursor: pointer;
-      box-shadow: 0 0 12px rgba(0, 255, 136, 0.22);
-      transition: all 0.2s ease;
-    }
-
-    .scan-now-btn:hover:not(:disabled) {
-      background: linear-gradient(135deg, rgba(0, 255, 136, 0.30), rgba(0, 245, 212, 0.28));
-      box-shadow: 0 0 18px rgba(0, 255, 136, 0.45);
-      transform: translateY(-1px);
-    }
-
-    .scan-now-btn:disabled {
-      opacity: 0.65;
-      cursor: wait;
-    }
-
-    .token-cfg-btn {
-      background: rgba(142, 164, 200, 0.10);
-      border: 1px solid rgba(142, 164, 200, 0.28);
-      color: var(--text-dim);
-      font-family: inherit;
-      font-size: 0.76rem;
-      padding: 5px 9px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .token-cfg-btn:hover {
-      border-color: var(--neon-cyan);
-      color: var(--neon-cyan);
-    }
-
-    /* Live Manual Scan Status Banner */
-    .scan-banner {
-      display: none;
-      margin-bottom: 16px;
-      padding: 12px 15px;
-      border-radius: var(--radius-md);
-      background: rgba(11, 17, 32, 0.92);
-      border: 1px solid rgba(0, 245, 212, 0.42);
-      box-shadow: 0 0 22px rgba(0, 245, 212, 0.14);
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
     }
 
-    .scan-banner.show { display: flex; animation: fadeIn 0.25s ease; }
-    .scan-banner.success { border-color: rgba(0, 255, 136, 0.55); box-shadow: 0 0 22px rgba(0, 255, 136, 0.16); }
-    .scan-banner.error { border-color: rgba(255, 42, 109, 0.58); box-shadow: 0 0 22px rgba(255, 42, 109, 0.16); }
-
-    .scan-banner-text {
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--text-main);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .scan-banner-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    /* Token Modal */
-    .token-modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 999;
-      background: rgba(3, 6, 14, 0.82);
-      backdrop-filter: blur(8px);
-      display: none;
+    .btn {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card-2);
+      color: #fff;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      gap: 6px;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+      touch-action: manipulation;
     }
 
-    .token-modal-backdrop.show { display: flex; animation: fadeIn 0.2s ease; }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
 
-    .token-modal {
-      width: 100%;
-      max-width: 470px;
-      background: #0b1224;
-      border: 1px solid rgba(0, 245, 212, 0.45);
-      border-radius: var(--radius-lg);
-      padding: 20px;
-      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.7), 0 0 28px rgba(0, 245, 212, 0.16);
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+    .btn-primary {
+      background: linear-gradient(135deg, #059669, #10b981);
+      border-color: #34d399;
+      color: #fff;
+      box-shadow: 0 0 14px rgba(16, 185, 129, 0.3);
     }
 
-    .token-modal h3 {
-      font-size: 1.05rem;
-      color: var(--neon-cyan);
+    .btn-cyan {
+      background: linear-gradient(135deg, #0284c7, #0ea5e9);
+      border-color: #38bdf8;
+      color: #fff;
     }
 
-    .token-modal p {
-      font-size: 0.82rem;
-      color: var(--text-dim);
-      line-height: 1.65;
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.16);
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
     }
 
-    .token-input {
-      width: 100%;
-      background: rgba(5, 8, 17, 0.9);
-      border: 1px solid rgba(0, 245, 212, 0.35);
-      color: #ffffff;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.82rem;
-      padding: 10px 12px;
-      border-radius: var(--radius-sm);
-      outline: none;
-      direction: ltr;
+    .btn-ghost {
+      background: rgba(148, 163, 184, 0.1);
+      border-color: rgba(148, 163, 184, 0.25);
+      color: var(--text);
     }
 
-    .token-input:focus {
-      border-color: var(--neon-cyan);
-      box-shadow: 0 0 12px rgba(0, 245, 212, 0.25);
+    /* Live scan banner */
+    .scan-banner {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      font-size: 0.86rem;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
+    .scan-banner.show { display: flex; }
 
-    .token-modal-btns {
-      display: flex;
-      gap: 8px;
-      justify-content: flex-end;
-      flex-wrap: wrap;
-      margin-top: 4px;
-    }
-
-    /* Navigation Tabs */
+    /* Tabs */
     .tabs {
       display: flex;
       gap: 8px;
-      margin-top: 12px;
       overflow-x: auto;
-      padding-bottom: 4px;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+      -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
     }
     .tabs::-webkit-scrollbar { display: none; }
 
     .tab-btn {
       flex: 0 0 auto;
-      background: rgba(15, 23, 42, 0.7);
-      border: 1px solid rgba(142, 164, 200, 0.18);
-      color: var(--text-dim);
-      font-family: inherit;
-      font-size: 0.86rem;
-      font-weight: 700;
-      padding: 8px 15px;
-      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
       cursor: pointer;
-      transition: all 0.2s ease;
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      touch-action: manipulation;
     }
 
-    .tab-btn .count-badge {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.74rem;
-      padding: 1px 7px;
+    .tab-btn .count {
+      background: rgba(148, 163, 184, 0.16);
+      color: var(--text);
+      padding: 2px 7px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--text-main);
+      font-size: 0.76rem;
     }
 
     .tab-btn.active {
-      background: linear-gradient(135deg, rgba(0, 245, 212, 0.18), rgba(0, 187, 249, 0.18));
-      border-color: var(--neon-cyan);
-      color: #ffffff;
-      box-shadow: 0 0 16px rgba(0, 245, 212, 0.28), inset 0 0 10px rgba(0, 245, 212, 0.12);
+      background: rgba(56, 189, 248, 0.16);
+      border-color: var(--cyan);
+      color: #fff;
     }
-
-    .tab-btn.active .count-badge {
-      background: var(--neon-cyan);
-      color: #041016;
-      font-weight: 800;
-    }
-
-    /* Container */
-    .container {
-      max-width: 1200px;
-      margin: 18px auto 0;
-      padding: 0 14px;
+    .tab-btn.active .count {
+      background: var(--cyan);
+      color: #070b14;
     }
 
     .tab-panel { display: none; }
-    .tab-panel.active { display: block; animation: fadeIn 0.25s ease; }
+    .tab-panel.active { display: block; }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Filter Bar */
-    .toolbar {
+    /* Controls & Filters */
+    .controls-row {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
-    .filter-group {
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .filter-btn.active {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: var(--cyan);
+      color: #fff;
+    }
+
+    /* Instant Manual Search */
+    .quick-search-form {
       display: flex;
       gap: 8px;
-      flex-wrap: wrap;
+      width: 100%;
+      max-width: 390px;
     }
 
-    .filter-pill {
-      background: rgba(15, 23, 42, 0.75);
-      border: 1px solid rgba(142, 164, 200, 0.2);
-      color: var(--text-dim);
-      font-family: inherit;
-      font-size: 0.82rem;
-      font-weight: 700;
-      padding: 6px 13px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.18s ease;
-    }
-
-    .filter-pill.active {
-      border-color: var(--neon-cyan);
-      color: var(--neon-cyan);
-      background: rgba(0, 245, 212, 0.12);
-      box-shadow: 0 0 12px rgba(0, 245, 212, 0.2);
-    }
-
-    .filter-pill.pivot.active {
-      border-color: var(--neon-green);
-      color: var(--neon-green);
-      background: rgba(0, 255, 136, 0.12);
-      box-shadow: 0 0 12px rgba(0, 255, 136, 0.22);
-    }
-
-    .filter-pill.momentum.active {
-      border-color: var(--neon-orange);
-      color: var(--neon-orange);
-      background: rgba(255, 159, 28, 0.12);
-      box-shadow: 0 0 12px rgba(255, 159, 28, 0.22);
-    }
-
-    .filter-pill.danger.active {
-      border-color: var(--neon-red);
-      color: var(--neon-red);
-      background: rgba(255, 42, 109, 0.14);
-      box-shadow: 0 0 12px rgba(255, 42, 109, 0.24);
-    }
-
-    .filter-pill.purple.active {
-      border-color: var(--neon-purple);
-      color: var(--neon-purple);
-      background: rgba(199, 125, 255, 0.14);
-      box-shadow: 0 0 12px rgba(199, 125, 255, 0.24);
-    }
-
-
-    /* Instant Stock Analyzer Controls */
-    .search-analyzer {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      flex-wrap: wrap;
-    }
-
-    .search-input {
-      background: rgba(11, 17, 32, 0.9);
-      border: 1px solid rgba(0, 245, 212, 0.28);
-      color: var(--text-main);
-      font-family: inherit;
-      font-size: 0.84rem;
-      padding: 7px 14px;
-      border-radius: 999px;
+    .quick-search-input {
+      flex: 1;
+      min-width: 0;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      color: #fff;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 16px; /* Prevents iOS auto-zoom on focus */
+      text-transform: uppercase;
+      direction: ltr;
+      text-align: left;
       outline: none;
-      width: 235px;
-      transition: all 0.2s ease;
     }
 
-    .search-input:focus {
-      border-color: var(--neon-cyan);
-      box-shadow: 0 0 14px rgba(0, 245, 212, 0.28);
+    .quick-search-input:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.22);
     }
 
-    .analyze-btn {
-      background: linear-gradient(135deg, rgba(0, 245, 212, 0.22), rgba(0, 187, 249, 0.22));
-      border: 1px solid var(--neon-cyan);
-      color: #ffffff;
-      font-family: inherit;
-      font-size: 0.82rem;
-      font-weight: 800;
-      padding: 7px 15px;
-      border-radius: 999px;
-      cursor: pointer;
-      box-shadow: 0 0 14px rgba(0, 245, 212, 0.25);
-      transition: all 0.2s ease;
-      white-space: nowrap;
-    }
-
-    .analyze-btn:hover {
-      background: linear-gradient(135deg, rgba(0, 245, 212, 0.36), rgba(0, 187, 249, 0.34));
-      box-shadow: 0 0 20px rgba(0, 245, 212, 0.48);
-      transform: translateY(-1px);
-    }
-
-    .analyze-btn:disabled {
-      opacity: 0.6;
-      cursor: wait;
-    }
-
-    /* Instant Result Wrapper */
-    .instant-wrapper {
-      margin-bottom: 20px;
-      padding: 14px;
-      border-radius: var(--radius-lg);
-      background: linear-gradient(135deg, rgba(0, 245, 212, 0.06), rgba(199, 125, 255, 0.06));
-      border: 1px solid rgba(0, 245, 212, 0.42);
-      box-shadow: 0 0 28px rgba(0, 245, 212, 0.12);
+    .quick-result-box {
       display: none;
+      background: linear-gradient(145deg, #0f1b30, #0b1322);
+      border: 1px solid var(--cyan);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 24px rgba(2, 132, 199, 0.2);
     }
+    .quick-result-box.show { display: block; }
 
-    .instant-wrapper.show {
-      display: block;
-      animation: fadeIn 0.25s ease;
-    }
-
-    .instant-header {
+    .quick-result-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
-    }
-
-    .instant-title {
-      font-size: 0.9rem;
-      font-weight: 800;
-      color: var(--neon-cyan);
-      display: flex;
-      align-items: center;
       gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
     }
 
-    .close-instant-btn {
-      background: rgba(255, 42, 109, 0.14);
-      border: 1px solid rgba(255, 42, 109, 0.45);
-      color: #ff6b96;
-      font-family: inherit;
-      font-size: 0.76rem;
-      font-weight: 700;
-      padding: 4px 11px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-
-    .close-instant-btn:hover {
-      background: rgba(255, 42, 109, 0.26);
-    }
-
-    .instant-card-slot {
-      max-width: 460px;
-    }
-
-    .stock-card.track-outside {
-      --card-accent: #94a3b8;
-      border-color: rgba(148, 163, 184, 0.34);
-    }
-
-    .reasons-box {
-      background: rgba(255, 159, 28, 0.07);
-      border: 1px dashed rgba(255, 159, 28, 0.42);
-      border-radius: var(--radius-sm);
-      padding: 8px 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .reasons-title {
-      font-size: 0.72rem;
-      font-weight: 800;
-      color: var(--neon-orange);
-    }
-
-    .reasons-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-      font-size: 0.74rem;
-      color: #e2eeff;
-    }
-
-
-
-    /* Unified Radar-Style Cards Grid */
+    /* Cards Grid */
     .cards-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(345px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 14px;
     }
 
-    @media (max-width: 480px) {
-      .cards-grid { grid-template-columns: 1fr; }
-      .search-input { width: 100%; }
-    }
-
-    .stock-card {
-      position: relative;
+    .card {
       background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-      overflow: hidden;
+      gap: 10px;
     }
 
-    .stock-card::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      right: 0;
-      left: 0;
-      height: 3px;
-      background: linear-gradient(90deg, transparent, var(--card-accent, var(--neon-cyan)), transparent);
-      opacity: 0.9;
-    }
-
-    .stock-card.track-pivot { --card-accent: var(--neon-green); border-color: rgba(0, 255, 136, 0.22); }
-    .stock-card.track-momentum { --card-accent: var(--neon-orange); border-color: rgba(255, 159, 28, 0.24); }
-    .stock-card.track-purple { --card-accent: var(--neon-purple); border-color: rgba(199, 125, 255, 0.26); }
-    .stock-card.track-blue { --card-accent: var(--neon-blue); border-color: rgba(0, 187, 249, 0.24); }
-    .stock-card.has-redflag { --card-accent: var(--neon-red); border-color: rgba(255, 42, 109, 0.45); box-shadow: 0 0 22px rgba(255, 42, 109, 0.14); }
-
-    .stock-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--card-accent, var(--neon-cyan));
-      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.6), 0 0 18px rgba(0, 245, 212, 0.14);
-    }
-
-    /* Card Header */
     .card-top {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
       gap: 10px;
-    }
-
-    .sym-block {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-      min-width: 0;
     }
 
     .sym-row {
@@ -635,2327 +303,1194 @@
       flex-wrap: wrap;
     }
 
-    .rank-num {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
+    .sym {
+      font-size: 1.25rem;
       font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 6px;
-      background: rgba(0, 245, 212, 0.14);
-      color: var(--neon-cyan);
-      border: 1px solid rgba(0, 245, 212, 0.35);
+      color: #fff;
+      letter-spacing: 0.5px;
     }
 
-    .ticker {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 1.38rem;
+    .price {
+      font-size: 1.15rem;
       font-weight: 800;
-      color: #ffffff;
-      letter-spacing: 0.6px;
-      text-shadow: 0 0 12px rgba(255, 255, 255, 0.22);
+      color: var(--cyan);
+      direction: ltr;
     }
 
-    .track-badge {
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 2px 9px;
-      border-radius: 999px;
-    }
-    .track-badge.pivot {
-      background: rgba(0, 255, 136, 0.13);
-      color: var(--neon-green);
-      border: 1px solid rgba(0, 255, 136, 0.45);
-    }
-    .track-badge.momentum {
-      background: rgba(255, 159, 28, 0.14);
-      color: var(--neon-orange);
-      border: 1px solid rgba(255, 159, 28, 0.45);
-    }
-    .track-badge.danger {
-      background: rgba(255, 42, 109, 0.15);
-      color: #ff6b96;
-      border: 1px solid rgba(255, 42, 109, 0.52);
-    }
-    .track-badge.purple {
-      background: rgba(199, 125, 255, 0.15);
-      color: #e0aaff;
-      border: 1px solid rgba(199, 125, 255, 0.48);
-    }
-    .track-badge.blue {
-      background: rgba(0, 187, 249, 0.14);
-      color: var(--neon-blue);
-      border: 1px solid rgba(0, 187, 249, 0.45);
-    }
-    .track-badge.neutral {
-      background: rgba(148, 163, 184, 0.14);
-      color: #cbd5e1;
-      border: 1px solid rgba(148, 163, 184, 0.35);
-    }
-
-    .company-name {
-      font-size: 0.78rem;
-      color: var(--text-dim);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 230px;
-    }
-
-    .price-block {
-      text-align: left;
-      flex-shrink: 0;
-    }
-
-    .live-price {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 1.32rem;
-      font-weight: 800;
-      color: var(--neon-cyan);
-      text-shadow: 0 0 14px rgba(0, 245, 212, 0.38);
-    }
-
-    .live-date {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.92rem;
-      font-weight: 800;
-      color: var(--neon-cyan);
-      text-shadow: 0 0 10px rgba(0, 245, 212, 0.32);
-    }
-
-    .scan-time {
-      font-size: 0.7rem;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    /* Status & Badges Row */
-    .status-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
+    .badge {
+      display: inline-flex;
       align-items: center;
-    }
-
-    .status-chip {
-      font-size: 0.76rem;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.75rem;
       font-weight: 700;
-      padding: 4px 10px;
-      border-radius: var(--radius-sm);
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      color: #e2eeff;
     }
-    .status-chip.good {
-      background: rgba(0, 255, 136, 0.12);
-      border-color: rgba(0, 255, 136, 0.45);
-      color: var(--neon-green);
-    }
-    .status-chip.warn {
-      background: rgba(255, 159, 28, 0.14);
-      border-color: rgba(255, 159, 28, 0.48);
-      color: #ffd166;
-    }
-    .status-chip.danger {
-      background: rgba(255, 42, 109, 0.18);
-      border-color: rgba(255, 42, 109, 0.65);
-      color: #ff6b96;
-      box-shadow: 0 0 12px rgba(255, 42, 109, 0.25);
-    }
-    .status-chip.runner {
-      background: rgba(199, 125, 255, 0.14);
-      border-color: rgba(199, 125, 255, 0.45);
-      color: #e0aaff;
-    }
-    .status-chip.cyan {
-      background: rgba(0, 245, 212, 0.12);
-      border-color: rgba(0, 245, 212, 0.45);
-      color: var(--neon-cyan);
+    .b-pivot { background: var(--green-soft); color: #34d399; border: 1px solid rgba(16,185,129,0.35); }
+    .b-mom { background: var(--orange-soft); color: #fbbf24; border: 1px solid rgba(245,158,11,0.35); }
+    .b-conf { background: var(--purple-soft); color: #d8b4fe; border: 1px solid rgba(168,85,247,0.35); }
+    .b-pos { background: var(--green-soft); color: #34d399; }
+    .b-neg { background: var(--red-soft); color: #f87171; }
+    .b-neu { background: rgba(148,163,184,0.16); color: #cbd5e1; }
+    .b-t10 { background: rgba(20, 184, 166, 0.16); color: #2dd4bf; border: 1px solid rgba(20, 184, 166, 0.4); }
+    .b-t20 { background: var(--green-soft); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4); }
+    .b-t30 { background: var(--purple-soft); color: #d8b4fe; border: 1px solid rgba(168, 85, 247, 0.45); }
+    .b-active { background: var(--blue-soft); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.4); }
+    .b-stop { background: var(--red-soft); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.4); }
+    .b-expired { background: rgba(148,163,184,0.15); color: #94a3b8; border: 1px solid rgba(148,163,184,0.3); }
+
+    .status-line {
+      font-size: 0.84rem;
+      color: #cbd5e1;
+      background: rgba(255,255,255,0.03);
+      padding: 6px 10px;
+      border-radius: 8px;
+      border-right: 3px solid var(--cyan);
     }
 
-    /* Confidence & Forecast Neon Box */
-    .forecast-box {
-      background: linear-gradient(135deg, rgba(199, 125, 255, 0.09), rgba(0, 245, 212, 0.07));
-      border: 1px solid rgba(199, 125, 255, 0.34);
-      border-radius: var(--radius-md);
-      padding: 10px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-    .forecast-box.grade-high {
-      background: linear-gradient(135deg, rgba(0, 255, 136, 0.09), rgba(0, 245, 212, 0.06));
-      border-color: rgba(0, 255, 136, 0.38);
-    }
-    .forecast-box.grade-mid {
-      background: linear-gradient(135deg, rgba(255, 159, 28, 0.09), rgba(0, 187, 249, 0.06));
-      border-color: rgba(255, 159, 28, 0.38);
-    }
-    .forecast-box.grade-danger {
-      background: linear-gradient(135deg, rgba(255, 42, 109, 0.14), rgba(255, 159, 28, 0.06));
-      border-color: rgba(255, 42, 109, 0.52);
-    }
-    .forecast-box.grade-blue {
-      background: linear-gradient(135deg, rgba(0, 187, 249, 0.10), rgba(0, 245, 212, 0.06));
-      border-color: rgba(0, 187, 249, 0.40);
-    }
-
-    .conf-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .conf-grade {
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: #ffffff;
-    }
-
-    .conf-pct {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.80rem;
-      font-weight: 800;
-      color: var(--neon-green);
-      text-shadow: 0 0 10px rgba(0, 255, 136, 0.4);
-    }
-    .forecast-box.grade-mid .conf-pct { color: var(--neon-orange); text-shadow: 0 0 10px rgba(255, 159, 28, 0.4); }
-    .forecast-box.grade-danger .conf-pct { color: var(--neon-red); text-shadow: 0 0 10px rgba(255, 42, 109, 0.45); }
-    .forecast-box.grade-blue .conf-pct { color: var(--neon-blue); text-shadow: 0 0 10px rgba(0, 187, 249, 0.45); }
-
-    .conf-bar-track {
-      width: 100%;
-      height: 5px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      overflow: hidden;
-    }
-
-    .conf-bar-fill {
-      height: 100%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--neon-blue), var(--neon-green));
-      box-shadow: 0 0 10px rgba(0, 255, 136, 0.55);
-      transition: width 0.4s ease;
-    }
-    .forecast-box.grade-mid .conf-bar-fill {
-      background: linear-gradient(90deg, var(--neon-orange), #ffd166);
-      box-shadow: 0 0 10px rgba(255, 159, 28, 0.5);
-    }
-    .forecast-box.grade-danger .conf-bar-fill {
-      background: linear-gradient(90deg, var(--neon-red), #ff758f);
-      box-shadow: 0 0 10px rgba(255, 42, 109, 0.55);
-    }
-    .forecast-box.grade-blue .conf-bar-fill {
-      background: linear-gradient(90deg, var(--neon-purple), var(--neon-cyan));
-      box-shadow: 0 0 10px rgba(0, 245, 212, 0.5);
-    }
-
-    .forecast-text {
-      font-size: 0.78rem;
-      color: #dceaff;
-      line-height: 1.5;
-    }
-
-    /* Trade Levels Strip */
-    .levels-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 7px;
-    }
-    .levels-grid.cols-3 {
-      grid-template-columns: repeat(3, 1fr);
-    }
-
-    .level-box {
-      background: var(--bg-box);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: var(--radius-sm);
-      padding: 7px 5px;
-      text-align: center;
-    }
-
-    .level-label {
-      font-size: 0.66rem;
-      color: var(--text-dim);
-      display: block;
-    }
-
-    .level-val {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.82rem;
-      font-weight: 800;
-      margin-top: 2px;
-      display: block;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .level-box.entry { border-color: rgba(0, 187, 249, 0.35); }
-    .level-box.entry .level-val { color: var(--neon-blue); }
-
-    .level-box.stop { border-color: rgba(255, 42, 109, 0.38); }
-    .level-box.stop .level-val { color: var(--neon-red); }
-
-    .level-box.t20 { border-color: rgba(0, 255, 136, 0.35); }
-    .level-box.t20 .level-val { color: var(--neon-green); }
-
-    .level-box.t30 { border-color: rgba(0, 245, 212, 0.35); }
-    .level-box.t30 .level-val { color: var(--neon-cyan); }
-
-    .level-box.purple { border-color: rgba(199, 125, 255, 0.38); }
-    .level-box.purple .level-val { color: #e0aaff; }
-
-    .level-box.orange { border-color: rgba(255, 159, 28, 0.38); }
-    .level-box.orange .level-val { color: var(--neon-orange); }
-
-    /* Metrics Grid */
     .metrics-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 7px;
+      gap: 6px;
     }
 
-    .metric-cell {
-      background: rgba(255, 255, 255, 0.025);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: var(--radius-sm);
-      padding: 6px 8px;
-      display: flex;
-      flex-direction: column;
+    .metric {
+      background: var(--bg-card-2);
+      border: 1px solid rgba(148, 163, 184, 0.1);
+      border-radius: 8px;
+      padding: 7px 8px;
+      text-align: center;
     }
 
-    .m-label {
-      font-size: 0.68rem;
-      color: var(--text-muted);
+    .metric .lbl {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-bottom: 2px;
     }
 
-    .m-val {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.82rem;
+    .metric .val {
+      font-size: 0.86rem;
       font-weight: 700;
-      color: var(--text-main);
+      color: #fff;
+      direction: ltr;
+      display: inline-block;
     }
 
-    .m-val.hot { color: var(--neon-orange); }
-    .m-val.good { color: var(--neon-green); }
-    .m-val.alert { color: var(--neon-red); }
-    .m-val.cyan { color: var(--neon-cyan); }
+    .levels-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+    }
 
-    /* Action Links */
+    .lvl-box {
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid rgba(148,163,184,0.14);
+      border-radius: 8px;
+      padding: 6px 4px;
+      text-align: center;
+    }
+    .lvl-box .lbl { font-size: 0.67rem; color: var(--muted); display: block; }
+    .lvl-box .val { font-size: 0.8rem; font-weight: 700; direction: ltr; display: inline-block; }
+
+    .forecast-box {
+      font-size: 0.82rem;
+      line-height: 1.5;
+      color: #cbd5e1;
+      background: rgba(56, 189, 248, 0.06);
+      border: 1px solid rgba(56, 189, 248, 0.16);
+      border-radius: 9px;
+      padding: 8px 10px;
+    }
+
     .links-row {
       display: flex;
-      gap: 7px;
       flex-wrap: wrap;
-      margin-top: auto;
+      gap: 6px;
     }
 
     .ext-link {
-      flex: 1;
-      text-align: center;
+      font-size: 0.78rem;
+      color: var(--cyan);
       text-decoration: none;
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 6px 8px;
-      border-radius: var(--radius-sm);
-      background: rgba(0, 245, 212, 0.07);
-      border: 1px solid rgba(0, 245, 212, 0.25);
-      color: var(--neon-cyan);
-      transition: all 0.18s ease;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-weight: 600;
     }
 
-    .ext-link:hover {
-      background: rgba(0, 245, 212, 0.18);
-      box-shadow: 0 0 12px rgba(0, 245, 212, 0.25);
-    }
-
-    /* Card News */
-    .card-news {
-      border-top: 1px dashed rgba(142, 164, 200, 0.18);
-      padding-top: 9px;
+    .news-mini {
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
       display: flex;
       flex-direction: column;
       gap: 6px;
     }
 
-    .news-mini {
-      display: flex;
-      align-items: flex-start;
-      gap: 7px;
+    .news-mini a {
+      color: #e2e8f0;
       text-decoration: none;
-      color: var(--text-dim);
-      font-size: 0.76rem;
-      line-height: 1.45;
-      transition: color 0.15s ease;
+      font-size: 0.8rem;
+      line-height: 1.4;
+      display: block;
     }
 
-    .news-mini:hover { color: #ffffff; }
-
-    .sent-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      margin-top: 6px;
-      flex-shrink: 0;
-    }
-    .sent-dot.positive { background: var(--neon-green); box-shadow: 0 0 8px var(--neon-green); }
-    .sent-dot.negative { background: var(--neon-red); box-shadow: 0 0 8px var(--neon-red); }
-    .sent-dot.neutral { background: #94a3b8; }
-
-    /* KPI Summary Cards (History / Stats) */
+    /* Performance KPI Grid */
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 12px;
-      margin-bottom: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
     }
 
     .kpi-card {
       background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 13px 10px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
       text-align: center;
-      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.4);
-      position: relative;
-      overflow: hidden;
     }
+    .kpi-card .kpi-title { font-size: 0.78rem; color: var(--muted); margin-bottom: 4px; }
+    .kpi-card .kpi-num { font-size: 1.45rem; font-weight: 800; color: #fff; }
+    .kpi-card .kpi-sub { font-size: 0.72rem; color: var(--muted); margin-top: 3px; }
 
-    .kpi-card::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      right: 0;
-      left: 0;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, var(--kpi-accent, var(--neon-cyan)), transparent);
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 7, 18, 0.78);
+      backdrop-filter: blur(5px);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
     }
+    .modal-backdrop.show { display: flex; }
 
-    .kpi-label { font-size: 0.75rem; color: var(--text-dim); font-weight: 700; }
-    .kpi-value {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 1.48rem;
-      font-weight: 800;
-      margin-top: 4px;
-      color: var(--neon-cyan);
-      text-shadow: 0 0 12px rgba(0, 245, 212, 0.3);
-    }
-    .kpi-value.green { color: var(--neon-green); text-shadow: 0 0 12px rgba(0, 255, 136, 0.3); }
-    .kpi-value.purple { color: #e0aaff; text-shadow: 0 0 12px rgba(199, 125, 255, 0.38); }
-    .kpi-value.blue { color: var(--neon-blue); text-shadow: 0 0 12px rgba(0, 187, 249, 0.32); }
-    .kpi-value.red { color: var(--neon-red); text-shadow: 0 0 12px rgba(255, 42, 109, 0.35); }
-    .kpi-value.orange { color: var(--neon-orange); }
-    .kpi-sub { font-size: 0.68rem; color: var(--text-muted); margin-top: 3px; }
-
-    /* List Cards (News, History) */
-    .list-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 12px;
-    }
-
-    .info-card {
-      position: relative;
+    .modal-box {
+      width: 100%;
+      max-width: 480px;
       background: var(--bg-card);
-      border: 1px solid rgba(142, 164, 200, 0.16);
-      border-radius: var(--radius-md);
-      padding: 13px 15px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      overflow: hidden;
-      transition: border-color 0.2s ease, transform 0.18s ease;
-    }
-    .info-card::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      right: 0;
-      left: 0;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, var(--card-accent, var(--neon-cyan)), transparent);
-      opacity: 0.75;
-    }
-    .info-card:hover {
-      border-color: var(--card-accent, rgba(0, 245, 212, 0.45));
-      transform: translateY(-1px);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
     }
 
-    .info-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
+    .modal-box h3 { margin: 0 0 10px; font-size: 1.05rem; color: #fff; }
+    .modal-box p { font-size: 0.84rem; color: var(--muted); line-height: 1.55; margin: 0 0 12px; }
+    .modal-input {
+      width: 100%;
+      background: #070b14;
+      border: 1px solid var(--border-strong);
+      color: #fff;
+      padding: 11px 12px;
+      border-radius: 10px;
+      font-size: 15px;
+      direction: ltr;
+      margin-bottom: 14px;
     }
-
-    .info-sym {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 1.08rem;
-      font-weight: 800;
-      color: var(--neon-cyan);
-      text-decoration: none;
-    }
-
-    .info-footer {
+    .modal-actions {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.74rem;
-      color: var(--text-muted);
-      gap: 8px;
       flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
     }
-
-    .badge-pill {
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 2px 9px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--text-main);
-    }
-    .badge-pill.win30 { background: rgba(199, 125, 255, 0.18); border-color: var(--neon-purple); color: #e0aaff; box-shadow: 0 0 10px rgba(199, 125, 255, 0.25); }
-    .badge-pill.win { background: rgba(0, 255, 136, 0.14); border-color: var(--neon-green); color: var(--neon-green); }
-    .badge-pill.loss { background: rgba(255, 42, 109, 0.16); border-color: var(--neon-red); color: var(--neon-red); }
-    .badge-pill.expired { background: rgba(255, 159, 28, 0.14); border-color: var(--neon-orange); color: #ffd166; }
-    .badge-pill.active { background: rgba(0, 187, 249, 0.15); border-color: var(--neon-blue); color: var(--neon-blue); }
 
     .empty-state {
-      grid-column: 1 / -1;
-      background: var(--bg-card);
-      border: 1px dashed rgba(0, 245, 212, 0.35);
-      border-radius: var(--radius-lg);
-      padding: 36px 20px;
       text-align: center;
-      color: var(--text-dim);
-      font-size: 0.92rem;
+      padding: 36px 16px;
+      color: var(--muted);
+      background: var(--bg-card);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
     }
-    .empty-state strong {
-      display: block;
-      color: var(--neon-cyan);
-      font-size: 1.05rem;
-      margin-bottom: 6px;
+
+    @media (max-width: 600px) {
+      .container { padding: 10px; }
+      .cards-grid { grid-template-columns: 1fr; }
+      .levels-grid { grid-template-columns: repeat(3, 1fr); }
+      .quick-search-form { max-width: 100%; }
+      .header-actions { width: 100%; }
+      .header-actions .btn-primary { flex: 1; }
     }
   </style>
 </head>
 <body>
-
-  <header class="header">
-    <div class="header-inner">
-      <div class="top-bar">
-        <div class="brand">
-          <span class="pulse-dot"></span>
-          <h1>رادار الارتكاز والزخم</h1>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <div class="header-top">
+        <div class="title-wrap">
+          <h1>📡 رادار الارتكاز والزخم</h1>
+          <div id="updatedAt" class="updated-at">جاري التحميل...</div>
         </div>
-        <div class="meta-controls">
-          <span id="sessionBadge" class="session-pill">جاري التحميل...</span>
-          <span id="updatedAt" class="updated-text"></span>
-          <button id="manualScanBtn" class="scan-now-btn" onclick="triggerManualScan()">⚡ مسح السوق الآن</button>
-          <button class="refresh-btn" onclick="loadData(true)">🔄 تحديث</button>
-          <button class="token-cfg-btn" title="إعداد مفتاح GitHub للمسح اليدوي" onclick="openTokenModal(false)">⚙️</button>
+        <div class="header-actions">
+          <button id="scanNowBtn" type="button" class="btn btn-primary">⚡ مسح السوق الآن</button>
+          <button id="refreshBtn" type="button" class="btn btn-ghost">🔄 تحديث</button>
+          <button id="settingsBtn" type="button" class="btn btn-ghost" title="إعدادات GitHub">⚙️</button>
         </div>
       </div>
-
-      <nav class="tabs" id="mainTabs">
-        <button class="tab-btn active" data-tab="radar">📡 الرادار <span class="count-badge" id="cntRadar">0</span></button>
-        <button class="tab-btn" data-tab="ipos">🚀 إضافات ناسداك <span class="count-badge" id="cntIpos">0</span></button>
-        <button class="tab-btn" data-tab="earnings">💰 الأرباح <span class="count-badge" id="cntEarnings">0</span></button>
-        <button class="tab-btn" data-tab="news">🌍 أخبار السوق <span class="count-badge" id="cntNews">0</span></button>
-        <button class="tab-btn" data-tab="history">📊 مستوانا <span class="count-badge" id="cntHistory">0</span></button>
-      </nav>
+      <div id="scanBanner" class="scan-banner">
+        <span id="scanBannerText">جاري تشغيل المسح...</span>
+        <button id="closeBannerBtn" type="button" class="btn btn-ghost" style="padding:4px 10px;font-size:0.78rem;">✕ إغلاق</button>
+      </div>
     </div>
-  </header>
 
-  <main class="container">
-    <div id="scanBanner" class="scan-banner">
-      <div id="scanBannerText" class="scan-banner-text"></div>
-      <div id="scanBannerActions" class="scan-banner-actions">
-        <button type="button" class="close-instant-btn" onclick="hideScanBanner()">✕ إغلاق</button>
-      </div>
+    <!-- Navigation Tabs -->
+    <div class="tabs">
+      <button type="button" class="tab-btn active" data-tab="radar">📡 الرادار <span id="cnt-radar" class="count">0</span></button>
+      <button type="button" class="tab-btn" data-tab="perf">📊 مستوانا <span id="cnt-perf" class="count">0</span></button>
+      <button type="button" class="tab-btn" data-tab="ipos">🚀 إضافات ناسداك <span id="cnt-ipos" class="count">0</span></button>
+      <button type="button" class="tab-btn" data-tab="earnings">💰 الأرباح <span id="cnt-earnings" class="count">0</span></button>
+      <button type="button" class="tab-btn" data-tab="news">🌍 أخبار السوق <span id="cnt-news" class="count">0</span></button>
     </div>
 
     <!-- TAB 1: RADAR -->
-    <section id="tab-radar" class="tab-panel active">
-      <div class="toolbar">
-        <div class="filter-group" id="radarFilters">
-          <button class="filter-pill active" data-filter="all">الكل (<span id="fAll">0</span>)</button>
-          <button class="filter-pill pivot" data-filter="pivot">🟢 ارتكاز (<span id="fPivot">0</span>)</button>
-          <button class="filter-pill momentum" data-filter="momentum">🟠 زخم (<span id="fMom">0</span>)</button>
+    <div id="tab-radar" class="tab-panel active">
+      <div class="controls-row">
+        <div class="filters" id="radarFilters">
+          <button type="button" class="filter-btn active" data-filter="all">الكل (<span id="rf-all">0</span>)</button>
+          <button type="button" class="filter-btn" data-filter="pivot">🟢 ارتكاز (<span id="rf-pivot">0</span>)</button>
+          <button type="button" class="filter-btn" data-filter="momentum">🟠 زخم (<span id="rf-mom">0</span>)</button>
         </div>
-        <div class="search-analyzer">
-          <input type="text" id="stockSearch" class="search-input" placeholder="🔍 ابحث أو افحص أي سهم (مثل TNMG)..." />
-          <button type="button" id="analyzeBtn" class="analyze-btn" onclick="analyzeAnyStock()">⚡ فحص فوري</button>
-        </div>
+
+        <form id="quickSearchForm" class="quick-search-form" autocomplete="off" novalidate>
+          <input
+            id="quickSearchInput"
+            type="search"
+            class="quick-search-input"
+            placeholder="رمز السهم (مثلاً TWG)"
+            inputmode="text"
+            autocapitalize="characters"
+            autocorrect="off"
+            spellcheck="false"
+            enterkeyhint="search"
+          />
+          <button id="quickSearchBtn" type="submit" class="btn btn-cyan">⚡ فحص فوري</button>
+        </form>
       </div>
 
-      <div id="instantWrapper" class="instant-wrapper">
-        <div class="instant-header">
-          <div class="instant-title" id="instantTitle">⚡ نتيجة الفحص الفوري على استراتيجية الرادار</div>
-          <button type="button" class="close-instant-btn" onclick="clearInstantResult()">✕ إغلاق</button>
+      <!-- Instant Search Result Box -->
+      <div id="quickResultBox" class="quick-result-box">
+        <div class="quick-result-header">
+          <strong>⚡ نتيجة الفحص الفوري على استراتيجية الرادار</strong>
+          <button id="closeQuickBtn" type="button" class="btn btn-ghost" style="padding:4px 10px;font-size:0.78rem;">✕ إغلاق</button>
         </div>
-        <div id="instantCardSlot" class="instant-card-slot"></div>
+        <div id="quickResultBody"></div>
       </div>
 
-      <div id="stocksGrid" class="cards-grid">
-        <div class="empty-state"><strong>جاري سحب بيانات الرادار...</strong>انتظر لحظة لتحديث الأسهم.</div>
+      <div id="radarList" class="cards-grid">
+        <div class="empty-state"><strong>جاري سحب بيانات الرادار...</strong><br/>انتظر لحظة لتحديث الأسهم.</div>
       </div>
-    </section>
+    </div>
 
-    <!-- TAB 2: IPOS / NASDAQ ADDITIONS (RADAR STYLE) -->
-    <section id="tab-ipos" class="tab-panel">
-      <div class="toolbar">
-        <div class="filter-group" id="ipoFilters">
-          <button class="filter-pill active" data-ifilter="all">الكل (<span id="iAll">0</span>)</button>
-          <button class="filter-pill pivot" data-ifilter="lowfloat">🔥 فلوت خفيف &lt;10M (<span id="iLow">0</span>)</button>
-          <button class="filter-pill momentum" data-ifilter="new">🚀 إدراج جديد (<span id="iNew">0</span>)</button>
-          <button class="filter-pill purple" data-ifilter="n100">⭐ Nasdaq-100 (<span id="iN100">0</span>)</button>
-        </div>
-        <input type="text" id="ipoSearch" class="search-input" placeholder="🔍 ابحث في الإضافات..." />
-      </div>
-      <div id="iposGrid" class="cards-grid"></div>
-    </section>
-
-    <!-- TAB 3: EARNINGS (RADAR STYLE) -->
-    <section id="tab-earnings" class="tab-panel">
-      <div class="toolbar">
-        <div class="filter-group" id="earningsFilters">
-          <button class="filter-pill active" data-efilter="all">الكل (<span id="eAll">0</span>)</button>
-          <button class="filter-pill pivot" data-efilter="positive">🟢 توقع إيجابي (<span id="ePos">0</span>)</button>
-          <button class="filter-pill danger" data-efilter="negative">🔴 توقع سلبي (<span id="eNeg">0</span>)</button>
-          <button class="filter-pill momentum" data-efilter="pre">🌅 قبل الافتتاح (<span id="ePre">0</span>)</button>
-          <button class="filter-pill purple" data-efilter="after">🌙 بعد الإغلاق (<span id="eAfter">0</span>)</button>
-        </div>
-        <input type="text" id="earningsSearch" class="search-input" placeholder="🔍 ابحث في الأرباح..." />
-      </div>
-      <div id="earningsGrid" class="cards-grid"></div>
-    </section>
-
-    <!-- TAB 4: MARKET NEWS -->
-    <section id="tab-news" class="tab-panel">
-      <div class="toolbar">
-        <div class="filter-group" id="newsFilters">
-          <button class="filter-pill active" data-nfilter="all">الكل</button>
-          <button class="filter-pill pivot" data-nfilter="positive">🟢 إيجابي</button>
-          <button class="filter-pill danger" data-nfilter="negative">🔴 سلبي</button>
-          <button class="filter-pill" data-nfilter="neutral">⚪ محايد</button>
-        </div>
-        <input type="text" id="newsSearch" class="search-input" placeholder="🔍 ابحث في الأخبار..." />
-      </div>
-      <div id="newsGrid" class="list-grid"></div>
-    </section>
-
-    <!-- TAB 5: HISTORY / PERFORMANCE -->
-    <section id="tab-history" class="tab-panel">
+    <!-- TAB 2: PERFORMANCE (مستوانا) -->
+    <div id="tab-perf" class="tab-panel">
       <div class="kpi-grid">
-        <div class="kpi-card" style="--kpi-accent: var(--neon-cyan);">
-          <div class="kpi-label">إجمالي الإشارات</div>
-          <div class="kpi-value" id="kpiTotal">0</div>
-          <div class="kpi-sub" id="kpiScopeSub">كل المسارات</div>
+        <div class="kpi-card">
+          <div class="kpi-title">إجمالي الإشارات</div>
+          <div id="kpi-total" class="kpi-num">0</div>
+          <div class="kpi-sub">كل المسارات</div>
         </div>
-        <div class="kpi-card" style="--kpi-accent: var(--neon-purple);">
-          <div class="kpi-label">🚀 حقق هدف +30%</div>
-          <div class="kpi-value purple" id="kpiWin30">0</div>
+        <div class="kpi-card">
+          <div class="kpi-title">🚀 حقق هدف +30%</div>
+          <div id="kpi-t30" class="kpi-num" style="color:#d8b4fe;">0</div>
+          <div class="kpi-sub">الهدف الثالث</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-title">🎯 حقق هدف +20%</div>
+          <div id="kpi-t20" class="kpi-num" style="color:#34d399;">0</div>
           <div class="kpi-sub">الهدف الثاني</div>
         </div>
-        <div class="kpi-card" style="--kpi-accent: var(--neon-green);">
-          <div class="kpi-label">🎯 حقق هدف +20%</div>
-          <div class="kpi-value green" id="kpiWin20">0</div>
-          <div class="kpi-sub" id="kpiTotalWinsSub">إجمالي الناجح: 0</div>
+        <div class="kpi-card">
+          <div class="kpi-title">✅ حقق هدف +10%</div>
+          <div id="kpi-t10" class="kpi-num" style="color:#2dd4bf;">0</div>
+          <div id="kpi-sub">الهدف الأول</div>
         </div>
-        <div class="kpi-card" style="--kpi-accent: var(--neon-blue);">
-          <div class="kpi-label">🔵 نشط (باقي)</div>
-          <div class="kpi-value blue" id="kpiActive">0</div>
+        <div class="kpi-card">
+          <div class="kpi-title">🔵 نشط (باقي)</div>
+          <div id="kpi-active" class="kpi-num" style="color:#38bdf8;">0</div>
           <div class="kpi-sub">قيد المتابعة</div>
         </div>
-        <div class="kpi-card" style="--kpi-accent: var(--neon-red);">
-          <div class="kpi-label">🛑 ضرب الوقف</div>
-          <div class="kpi-value red" id="kpiStopped">0</div>
-          <div class="kpi-sub" id="kpiExpiredSub">انتهى اليوم: 0</div>
+        <div class="kpi-card">
+          <div class="kpi-title">🛑 ضرب الوقف</div>
+          <div id="kpi-stop" class="kpi-num" style="color:#f87171;">0</div>
+          <div id="kpi-expired-sub" class="kpi-sub">انتهى اليوم: 0</div>
         </div>
-        <div class="kpi-card" style="--kpi-accent: var(--neon-orange);">
-          <div class="kpi-label">📊 نسبة النجاح</div>
-          <div class="kpi-value green" id="kpiWinRate">—</div>
-          <div class="kpi-sub" id="kpiAvgMaxSub">متوسط أعلى صعود: —</div>
-        </div>
-      </div>
-
-      <!-- فلاتر الحالة التفصيلية -->
-      <div class="toolbar">
-        <div class="filter-group" id="historyFilters">
-          <button class="filter-pill active" data-hfilter="all">كل الحالات (<span id="hAll">0</span>)</button>
-          <button class="filter-pill purple" data-hfilter="win30">🚀 حقق +30% (<span id="hWin30">0</span>)</button>
-          <button class="filter-pill pivot" data-hfilter="win20">🎯 حقق +20% (<span id="hWin20">0</span>)</button>
-          <button class="filter-pill" data-hfilter="active">🔵 نشط / باقي (<span id="hActive">0</span>)</button>
-          <button class="filter-pill danger" data-hfilter="stop">🛑 ضرب الوقف (<span id="hStop">0</span>)</button>
-          <button class="filter-pill momentum" data-hfilter="expired">⏱️ انتهى اليوم (<span id="hExpired">0</span>)</button>
+        <div class="kpi-card">
+          <div class="kpi-title">📊 نسبة النجاح</div>
+          <div id="kpi-winrate" class="kpi-num" style="color:#fbbf24;">—</div>
+          <div id="kpi-avgmax" class="kpi-sub">متوسط أعلى صعود: —</div>
         </div>
       </div>
 
-      <div id="historyGrid" class="cards-grid"></div>
-    </section>
-  </main>
+      <div class="controls-row">
+        <div class="filters" id="perfFilters">
+          <button type="button" class="filter-btn active" data-filter="all">كل الحالات (<span id="pf-all">0</span>)</button>
+          <button type="button" class="filter-btn" data-filter="t30">🚀 حقق +30% (<span id="pf-t30">0</span>)</button>
+          <button type="button" class="filter-btn" data-filter="t20">🎯 حقق +20% (<span id="pf-t20">0</span>)</button>
+          <button type="button" class="filter-btn" data-filter="t10">✅ حقق +10% (<span id="pf-t10">0</span>)</button>
+          <button type="button" class="filter-btn" data-filter="active">🔵 نشط / باقي (<span id="pf-active">0</span>)</button>
+          <button type="button" class="filter-btn" data-filter="stop">🛑 ضرب الوقف (<span id="pf-stop">0</span>)</button>
+          <button type="button" class="filter-btn" data-filter="expired">⏱️ انتهى اليوم (<span id="pf-expired">0</span>)</button>
+        </div>
+      </div>
 
-  <!-- GitHub Token Modal for Manual Market Scan -->
-  <div id="tokenModalBackdrop" class="token-modal-backdrop" onclick="if(event.target===this) closeTokenModal()">
-    <div class="token-modal">
+      <div id="perfList" class="cards-grid"></div>
+    </div>
+
+    <!-- TAB 3: IPOS -->
+    <div id="tab-ipos" class="tab-panel">
+      <div class="controls-row">
+        <div class="filters" id="ipoFilters">
+          <button type="button" class="filter-btn active" data-filter="all">الكل (<span id="if-all">0</span>)</button>
+          <button type="button" class="filter-btn" data-filter="lowfloat">🔥 فلوت خفيف &lt;10M (<span id="if-low">0</span>)</button>
+          <button type="button" class="filter-btn" data-filter="debut">🚀 إدراج جديد (<span id="if-debut">0</span>)</button>
+          <button type="button" class="filter-btn" data-filter="n100">⭐ Nasdaq-100 (<span id="if-n100">0</span>)</button>
+        </div>
+      </div>
+      <div id="ipoList" class="cards-grid"></div>
+    </div>
+
+    <!-- TAB 4: EARNINGS -->
+    <div id="tab-earnings" class="tab-panel">
+      <div class="controls-row">
+        <div class="filters" id="earnFilters">
+          <button type="button" class="filter-btn active" data-filter="all">الكل (<span id="ef-all">0</span>)</button>
+          <button type="button" class="filter-btn" data-filter="positive">🟢 توقع إيجابي (<span id="ef-pos">0</span>)</button>
+          <button type="button" class="filter-btn" data-filter="negative">🔴 توقع سلبي (<span id="ef-neg">0</span>)</button>
+          <button type="button" class="filter-btn" data-filter="pre">🌅 قبل الافتتاح (<span id="ef-pre">0</span>)</button>
+          <button type="button" class="filter-btn" data-filter="after">🌙 بعد الإغلاق (<span id="ef-after">0</span>)</button>
+        </div>
+      </div>
+      <div id="earnList" class="cards-grid"></div>
+    </div>
+
+    <!-- TAB 5: NEWS -->
+    <div id="tab-news" class="tab-panel">
+      <div class="controls-row">
+        <div class="filters" id="newsFilters">
+          <button type="button" class="filter-btn active" data-filter="all">الكل</button>
+          <button type="button" class="filter-btn" data-filter="positive">🟢 إيجابي</button>
+          <button type="button" class="filter-btn" data-filter="negative">🔴 سلبي</button>
+          <button type="button" class="filter-btn" data-filter="neutral">⚪ محايد</button>
+        </div>
+      </div>
+      <div id="newsList" class="cards-grid"></div>
+    </div>
+  </div>
+
+  <!-- GitHub PAT Modal -->
+  <div id="patModal" class="modal-backdrop">
+    <div class="modal-box">
       <h3>🔑 ربط زر «مسح السوق الآن» بـ GitHub</h3>
       <p>
-        لتشغيل السكانر يدوياً من هذه الشاشة، الصق <strong>Fine-grained Personal Access Token</strong> من GitHub بصلاحية
-        <span class="mono" style="color:var(--neon-cyan)">Actions: Read and write</span> على مستودع <span class="mono">stock-radar</span> فقط.
-        <br>يُحفظ المفتاح في متصفحك فقط (<span class="mono">localStorage</span>) ولا يُرفع أبداً على الإنترنت.
+        لتشغيل السكانر يدوياً من هذه الشاشة، الصق <strong>Fine-grained Personal Access Token</strong>
+        من GitHub بصلاحية <code>Actions: Read and write</code> على مستودع <code>stock-radar</code> فقط.<br/>
+        يُحفظ المفتاح في متصفحك فقط (<code>localStorage</code>) ولا يُرفع أبداً على الإنترنت.
       </p>
-      <input type="password" id="ghTokenInput" class="token-input" placeholder="github_pat_..." autocomplete="off" />
-      <div class="token-modal-btns">
-        <button type="button" id="clearTokenBtn" class="close-instant-btn" style="margin-left:auto;display:none;" onclick="clearGhToken()">🗑️ حذف المفتاح</button>
-        <button type="button" class="token-cfg-btn" onclick="closeTokenModal()">إلغاء</button>
-        <button type="button" class="scan-now-btn" onclick="saveTokenAndMaybeScan()">💾 حفظ وتشغيل</button>
+      <input id="patInput" type="password" class="modal-input" placeholder="github_pat_..." autocomplete="off" />
+      <div class="modal-actions">
+        <button id="deletePatBtn" type="button" class="btn btn-danger">🗑️ حذف المفتاح</button>
+        <button id="cancelPatBtn" type="button" class="btn btn-ghost">إلغاء</button>
+        <button id="savePatBtn" type="button" class="btn btn-primary">💾 حفظ وتشغيل</button>
       </div>
     </div>
   </div>
 
   <script>
-    let GLOBAL_DATA = { date: '', stocks: [], ipos: [], earnings: [], news: [], history: [] };
-    let currentRadarFilter = 'all';
-    let currentSearch = '';
-    let currentIpoFilter = 'all';
-    let currentIpoSearch = '';
-    let currentEarningsFilter = 'all';
-    let currentEarningsSearch = '';
-    let currentNewsFilter = 'all';
-    let currentNewsSearch = '';
-    let currentHistoryFilter = 'all';
+    const REPO_OWNER = "ndahash-rgb";
+    const REPO_NAME = "stock-radar";
+    const PAT_KEYS = ["gh_radar_pat", "github_pat", "radar_gh_token", "stock_radar_pat"];
 
-    function esc(str) {
-      if (str === null || str === undefined) return '';
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+    let appData = { stocks: [], history: [], ipos: [], earnings: [], news: [] };
+    let activeFilters = { radar: "all", perf: "all", ipo: "all", earn: "all", news: "all" };
+
+    function esc(s) {
+      return String(s == null ? "" : s)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
     }
 
     function fmtPrice(v) {
-      if (v === null || v === undefined || v === '') return '—';
+      if (v == null || isNaN(Number(v))) return "—";
       const n = Number(v);
-      if (isNaN(n)) return esc(v);
-      return '$' + (n < 1 ? n.toFixed(3) : n.toFixed(2));
+      return "$" + (n < 1 ? n.toFixed(3) : n.toFixed(2));
     }
 
-    function parseFloatShares(str) {
-      if (!str || str === '—') return null;
-      const s = String(str).trim().toUpperCase().replace(/,/g, '');
-      const num = parseFloat(s);
-      if (isNaN(num)) return null;
-      if (s.endsWith('B')) return num * 1e9;
-      if (s.endsWith('M')) return num * 1e6;
-      if (s.endsWith('K')) return num * 1e3;
-      return num;
+    function parseShares(s) {
+      if (!s || s === "—") return null;
+      const str = String(s).trim().toUpperCase().replace(/,/g, "");
+      if (str.endsWith("B")) return parseFloat(str) * 1e9;
+      if (str.endsWith("M")) return parseFloat(str) * 1e6;
+      if (str.endsWith("K")) return parseFloat(str) * 1e3;
+      const n = parseFloat(str);
+      return isNaN(n) ? null : n;
     }
 
-    function parseEpsNum(val) {
-      if (val === null || val === undefined) return null;
-      let s = String(val).trim();
-      if (!s || ['N/A', 'NA', 'NONE', '—', '-'].includes(s.toUpperCase())) return null;
-      let neg = false;
-      if (s.startsWith('(') && s.endsWith(')')) {
-        neg = true;
-        s = s.slice(1, -1);
+    function formatShares(n) {
+      if (n == null || isNaN(n)) return "—";
+      if (n >= 1e9) return (n / 1e9).toFixed(2) + "B";
+      if (n >= 1e6) return (n / 1e6).toFixed(2) + "M";
+      if (n >= 1e3) return Math.round(n / 1e3) + "K";
+      return String(Math.round(n));
+    }
+
+    function getSavedPat() {
+      for (const k of PAT_KEYS) {
+        const v = localStorage.getItem(k);
+        if (v && v.trim()) return v.trim();
       }
-      s = s.replace(/[^0-9.\-]/g, '');
-      if (!s || s === '-' || s === '.') return null;
-      const n = parseFloat(s);
-      if (isNaN(n)) return null;
-      return neg ? -Math.abs(n) : n;
+      return "";
     }
 
-    function fmtCompactMoney(val) {
-      if (!val || val === '—' || val === 'N/A') return '—';
-      const cleaned = String(val).replace(/[^0-9.\-]/g, '');
-      const n = parseFloat(cleaned);
-      if (isNaN(n) || n <= 0) return esc(val);
-      if (n >= 1e12) return '$' + (n / 1e12).toFixed(2) + 'T';
-      if (n >= 1e9) return '$' + (n / 1e9).toFixed(2) + 'B';
-      if (n >= 1e6) return '$' + (n / 1e6).toFixed(1) + 'M';
-      if (n >= 1e3) return '$' + (n / 1e3).toFixed(0) + 'K';
-      return '$' + n.toFixed(0);
+    function savePat(token) {
+      localStorage.setItem(PAT_KEYS[0], token.trim());
     }
 
-    function cleanPriceRange(pr) {
-      if (!pr) return 'غير محدد';
-      const s = String(pr).replace(/سعر الإدراج:\s*/i, '').trim();
-      if (!s || s.toLowerCase() === 'none' || s === 'N/A') return 'غير محدد';
-      return s;
+    function clearPat() {
+      PAT_KEYS.forEach(k => localStorage.removeItem(k));
     }
 
-    function getFallbackForecast(s) {
-      const score = Number(s.score || 65);
-      const pct = s.confidence_pct || Math.round(45 + Math.min(Math.max(score, 0), 100) * 0.43);
-      let grade = s.confidence_grade;
-      if (!grade) {
-        if (s.red_flag || String(s.status || '').includes('خطر تخفيف')) grade = 'C (حذر - خطر تخفيف/إفلاس)';
-        else if (score >= 88) grade = s.track === 'pivot' ? 'A+ (ارتكاز مكتمل)' : 'A+ (زخم قيادي)';
-        else if (score >= 75) grade = s.track === 'pivot' ? 'A (ارتكاز قوي)' : 'A (زخم قوي)';
-        else if (score >= 60) grade = 'B (فرصة جيدة)';
-        else grade = 'C (للمراقبة)';
+    /* Mobile-safe fetch with AbortController (avoids AbortSignal.timeout iOS Safari bug) */
+    async function fetchWithTimeout(url, options = {}, timeoutMs = 9500) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        const res = await fetch(url, { ...options, signal: controller.signal });
+        return res;
+      } finally {
+        clearTimeout(timer);
       }
-      let forecast = s.forecast;
-      if (!forecast) {
-        if (s.track === 'pivot') {
-          forecast = `توقع ارتداد فني نحو ${fmtPrice(s.target20)} (+20%) بشرط التماسك قرب ${fmtPrice(s.entry)} وعدم كسر وقف ${fmtPrice(s.stop)}.`;
-        } else {
-          forecast = `توقع استمرار الموجة نحو ${fmtPrice(s.target20)} (+20%) بشرط الثبات أعلى ${s.vwap ? 'VWAP (' + fmtPrice(s.vwap) + ')' : fmtPrice(s.entry)} وعدم كسر ${fmtPrice(s.stop)}.`;
-        }
-      }
-      return { pct, grade, forecast };
     }
 
-    /* ==================== REUSABLE NEON STOCK CARD ==================== */
-    function renderStockCardHtml(s, idx, opts = {}) {
-      const isPivot = s.track === 'pivot';
-      const isOutside = s.track === 'outside';
-      const statusStr = String(s.status || '');
-      const hasRedFlag = Boolean(s.red_flag || statusStr.includes('خطر تخفيف'));
-      const isExtended = statusStr.includes('ممتد');
-      const { pct, grade, forecast } = getFallbackForecast(s);
+    /* ---------- LOAD DATA.JSON ---------- */
+    async function loadData() {
+      try {
+        const res = await fetchWithTimeout("data.json?t=" + Date.now(), { cache: "no-store" }, 10000);
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        appData = await res.json();
+        document.getElementById("updatedAt").textContent = appData.updated_at || "تم التحديث";
+        renderAll();
+      } catch (e) {
+        document.getElementById("updatedAt").textContent = "تعذر تحميل data.json — أعد المحاولة";
+      }
+    }
 
-      let cardTrackClass = isPivot ? 'track-pivot' : (isOutside ? 'track-outside' : 'track-momentum');
-      let trackBadgeClass = isPivot ? 'pivot' : (isOutside ? 'neutral' : 'momentum');
-      let trackBadgeLabel = isPivot ? '🟢 ارتكاز' : (isOutside ? '⚪ خارج الشروط' : '🟠 زخم');
+    function renderAll() {
+      renderRadar();
+      renderPerf();
+      renderIpos();
+      renderEarnings();
+      renderNews();
+    }
 
-      let gradeClass = 'grade-mid';
-      if (hasRedFlag || grade.startsWith('C')) gradeClass = 'grade-danger';
-      else if (isOutside) gradeClass = 'grade-blue';
-      else if (grade.startsWith('A')) gradeClass = 'grade-high';
+    /* ---------- RENDER RADAR ---------- */
+    function renderRadar() {
+      const list = appData.stocks || [];
+      const pivots = list.filter(s => s.track === "pivot");
+      const moms = list.filter(s => s.track === "momentum");
 
-      const statusClass = hasRedFlag ? 'danger' : (isExtended || isOutside ? 'warn' : '');
-      const rsiClass = (s.rsi <= 30) ? 'good' : (s.rsi >= 75 ? 'alert' : '');
-      const feeNum = Number(s.borrow_fee_num || 0);
-      const feeClass = feeNum >= 50 ? 'alert' : (feeNum >= 20 ? 'hot' : '');
-      const aboveVwap = s.vwap && s.price >= s.vwap;
-      const ceExch = s.ce_exchange || 'nasdaq';
-      const tvUrl = `https://www.tradingview.com/chart/?symbol=${encodeURIComponent(s.symbol)}`;
-      const ceUrl = `https://chartexchange.com/symbol/${encodeURIComponent(ceExch)}-${encodeURIComponent((s.symbol || '').toLowerCase())}/borrow-fee/`;
-      const secUrl = `https://www.sec.gov/edgar/browse/?CIK=${encodeURIComponent(s.symbol)}`;
+      document.getElementById("cnt-radar").textContent = list.length;
+      document.getElementById("rf-all").textContent = list.length;
+      document.getElementById("rf-pivot").textContent = pivots.length;
+      document.getElementById("rf-mom").textContent = moms.length;
 
-      const reasonsHtml = (s.reasons && s.reasons.length)
-        ? `<div class="reasons-box">
-            <div class="reasons-title">⚠️ لماذا لم يطابق كامل شروط الرادار؟</div>
-            <ul class="reasons-list">${s.reasons.map(r => `<li>• ${esc(r)}</li>`).join('')}</ul>
-          </div>`
-        : '';
+      const filtered = activeFilters.radar === "all"
+        ? list
+        : list.filter(s => s.track === activeFilters.radar);
 
-      const newsHtml = (s.news && s.news.length)
-        ? `<div class="card-news">${s.news.slice(0, 2).map(n => `
-            <a class="news-mini" href="${esc(n.link)}" target="_blank" rel="noopener">
-              <span class="sent-dot ${esc(n.sentiment || 'neutral')}"></span>
-              <span>${esc(n.title)} <span style="color:var(--text-muted);font-size:0.7rem;">(${esc(n.published_at || n.publisher || '')})</span></span>
-            </a>
-          `).join('')}</div>`
-        : '';
+      const container = document.getElementById("radarList");
+      if (!filtered.length) {
+        container.innerHTML = `<div class="empty-state">لا توجد صفقات نشطة في هذا المسار حالياً.</div>`;
+        return;
+      }
 
-      const rankBadge = opts.isInstant ? '⚡ حي' : `#${idx + 1}`;
+      container.innerHTML = filtered.map(s => {
+        const isPivot = s.track === "pivot";
+        const t10 = s.target10 || (s.entry ? Number((s.entry * 1.10).toFixed(3)) : null);
+        const ceExch = s.ce_exchange || "nasdaq";
+        const newsHtml = (s.news || []).slice(0, 2).map(n => {
+          const sentCls = n.sentiment === "positive" ? "b-pos" : (n.sentiment === "negative" ? "b-neg" : "b-neu");
+          const sentTxt = n.sentiment === "positive" ? "إيجابي" : (n.sentiment === "negative" ? "سلبي" : "محايد");
+          return `<a href="${esc(n.link)}" target="_blank" rel="noopener">
+            <span class="badge ${sentCls}" style="margin-left:5px;">${sentTxt}</span>${esc(n.title)}
+          </a>`;
+        }).join("");
 
-      return `
-        <article class="stock-card ${cardTrackClass} ${hasRedFlag ? 'has-redflag' : ''}">
-          <div class="card-top">
-            <div class="sym-block">
-              <div class="sym-row">
-                <span class="rank-num">${rankBadge}</span>
-                <span class="ticker">${esc(s.symbol)}</span>
-                <span class="track-badge ${trackBadgeClass}">${trackBadgeLabel}</span>
+        return `
+          <div class="card">
+            <div class="card-top">
+              <div>
+                <div class="sym-row">
+                  <span class="sym">${esc(s.symbol)}</span>
+                  <span class="badge ${isPivot ? "b-pivot" : "b-mom"}">${isPivot ? "🟢 ارتكاز" : "🟠 زخم"}</span>
+                  ${s.confidence_pct ? `<span class="badge b-conf">${esc(s.confidence_pct)}%</span>` : ""}
+                  ${s.former_runner ? `<span class="badge b-mom">🔥 Runner +${esc(s.max_spike || "")}%</span>` : ""}
+                </div>
+                <div style="font-size:0.78rem;color:var(--muted);margin-top:3px;">${esc(s.name || s.sector || "")}</div>
               </div>
-              <div class="company-name" title="${esc(s.name)}">${esc(s.name || s.sector || '')}</div>
+              <div style="text-align:left;">
+                <div class="price">${fmtPrice(s.price)}</div>
+                <div style="font-size:0.72rem;color:var(--muted);">${esc(s.scanned_at || "")}</div>
+              </div>
             </div>
-            <div class="price-block">
-              <div class="live-price">${fmtPrice(s.price)}</div>
-              <div class="scan-time">${esc(s.scanned_at || '—')}</div>
+
+            <div class="status-line">${esc(s.status || "")}</div>
+
+            <div class="metrics-grid">
+              <div class="metric"><span class="lbl">RSI 14</span><span class="val">${esc(s.rsi ?? "—")}</span></div>
+              <div class="metric"><span class="lbl">VWAP</span><span class="val">${fmtPrice(s.vwap)}</span></div>
+              <div class="metric"><span class="lbl">MA 20</span><span class="val">${fmtPrice(s.ma20)}</span></div>
+              <div class="metric"><span class="lbl">الفلوت</span><span class="val">${esc(s.float || "—")}</span></div>
+              <div class="metric"><span class="lbl">الفوليوم</span><span class="val">${esc(s.volume || "—")}</span></div>
+              <div class="metric"><span class="lbl">الشورت / الفائدة</span><span class="val">${esc(s.short_avail || "—")} / ${esc(s.borrow_fee || "—")}</span></div>
             </div>
+
+            <div class="levels-grid">
+              <div class="lvl-box"><span class="lbl">الدخول</span><span class="val" style="color:#38bdf8;">${fmtPrice(s.entry)}</span></div>
+              <div class="lvl-box"><span class="lbl">الوقف</span><span class="val" style="color:#f87171;">${fmtPrice(s.stop)}</span></div>
+              <div class="lvl-box"><span class="lbl">+10%</span><span class="val" style="color:#2dd4bf;">${fmtPrice(t10)}</span></div>
+              <div class="lvl-box"><span class="lbl">+20%</span><span class="val" style="color:#34d399;">${fmtPrice(s.target20)}</span></div>
+              <div class="lvl-box"><span class="lbl">+30%</span><span class="val" style="color:#d8b4fe;">${fmtPrice(s.target30)}</span></div>
+            </div>
+
+            ${s.forecast ? `<div class="forecast-box"><strong>${esc(s.confidence_grade || "التوقع")}:</strong> ${esc(s.forecast)}</div>` : ""}
+
+            <div class="links-row">
+              <a class="ext-link" href="https://www.tradingview.com/chart/?symbol=${encodeURIComponent(s.symbol)}" target="_blank" rel="noopener">📈 TradingView</a>
+              <a class="ext-link" href="https://chartexchange.com/symbol/${encodeURIComponent(ceExch)}-${encodeURIComponent(s.symbol.toLowerCase())}/borrow-fee/" target="_blank" rel="noopener">📊 ChartExchange</a>
+              <a class="ext-link" href="https://finance.yahoo.com/quote/${encodeURIComponent(s.symbol)}" target="_blank" rel="noopener">🔎 Yahoo</a>
+            </div>
+
+            ${newsHtml ? `<div class="news-mini">${newsHtml}</div>` : ""}
           </div>
-
-          <div class="status-bar">
-            <span class="status-chip ${statusClass}">${esc(statusStr)}</span>
-            ${s.former_runner ? `<span class="status-chip runner">🔥 Former Runner (+${Math.round(s.max_spike || 0)}%)</span>` : ''}
-          </div>
-
-          ${reasonsHtml}
-
-          <div class="forecast-box ${gradeClass}">
-            <div class="conf-header">
-              <span class="conf-grade">🎯 ${esc(grade)}</span>
-              <span class="conf-pct">${pct}% ثقة السيت-أب</span>
-            </div>
-            <div class="conf-bar-track">
-              <div class="conf-bar-fill" style="width:${Math.min(pct, 100)}%"></div>
-            </div>
-            <div class="forecast-text">${esc(forecast)}</div>
-          </div>
-
-          <div class="levels-grid">
-            <div class="level-box entry">
-              <span class="level-label">الدخول</span>
-              <span class="level-val">${fmtPrice(s.entry)}</span>
-            </div>
-            <div class="level-box stop">
-              <span class="level-label">الوقف</span>
-              <span class="level-val">${fmtPrice(s.stop)}</span>
-            </div>
-            <div class="level-box t20">
-              <span class="level-label">هدف 20%</span>
-              <span class="level-val">${fmtPrice(s.target20)}</span>
-            </div>
-            <div class="level-box t30">
-              <span class="level-label">هدف 30%</span>
-              <span class="level-val">${fmtPrice(s.target30)}</span>
-            </div>
-          </div>
-
-          <div class="metrics-grid">
-            <div class="metric-cell">
-              <span class="m-label">RSI (14)</span>
-              <span class="m-val ${rsiClass}">${s.rsi ?? '—'}</span>
-            </div>
-            <div class="metric-cell">
-              <span class="m-label">VWAP</span>
-              <span class="m-val ${aboveVwap ? 'good' : 'alert'}">${fmtPrice(s.vwap)} ${s.vwap ? (aboveVwap ? '▲' : '▼') : ''}</span>
-            </div>
-            <div class="metric-cell">
-              <span class="m-label">MA 20</span>
-              <span class="m-val">${fmtPrice(s.ma20)}</span>
-            </div>
-            <div class="metric-cell">
-              <span class="m-label">الفلوت (Float)</span>
-              <span class="m-val">${esc(s.float || '—')}</span>
-            </div>
-            <div class="metric-cell">
-              <span class="m-label">الفوليوم / الدوران</span>
-              <span class="m-val">${esc(s.volume || '—')} ${s.float_rotation ? '(' + s.float_rotation + 'x)' : ''}</span>
-            </div>
-            <div class="metric-cell">
-              <span class="m-label">الشورت / الفائدة</span>
-              <span class="m-val ${feeClass}">${esc(s.short_avail || '—')} | ${esc(s.borrow_fee || '—')}</span>
-            </div>
-            <div class="metric-cell">
-              <span class="m-label">مقاومة R1</span>
-              <span class="m-val">${fmtPrice(s.r1)}</span>
-            </div>
-            <div class="metric-cell">
-              <span class="m-label">رأس الكسر</span>
-              <span class="m-val">${fmtPrice(s.breakdown_head)}</span>
-            </div>
-            <div class="metric-cell">
-              <span class="m-label">التقييم</span>
-              <span class="m-val ${isOutside ? 'hot' : 'good'}">${s.score ?? '—'}/100</span>
-            </div>
-          </div>
-
-          <div class="links-row">
-            <a class="ext-link" href="${tvUrl}" target="_blank" rel="noopener">📈 TradingView</a>
-            <a class="ext-link" href="${ceUrl}" target="_blank" rel="noopener">📊 Short / CTB</a>
-            <a class="ext-link" href="${secUrl}" target="_blank" rel="noopener">📑 SEC</a>
-          </div>
-
-          ${newsHtml}
-        </article>
-      `;
+        `;
+      }).join("");
     }
 
-    /* ==================== INSTANT DIRECT SEARCH (NO EXTERNAL ACCOUNT — NO SAVING) ==================== */
-    const DIRECT_MAX_FLOAT_PIVOT = 45_000_000;
-    const DIRECT_MAX_FLOAT_MOMENTUM = 25_000_000;
-    const DIRECT_MAX_PRICE = 10.0;
-    const DIRECT_MIN_PRICE = 0.30;
-
-    const DIRECT_RED_FLAGS = [
-      'chapter 11', 'bankruptcy', 'offering', 'dilution', 'reverse split',
-      'delist', 'delisting', 'public offering', 'registered direct',
-      'private placement', 'atm offering', 's-1', 'warrant', 'insolvency'
-    ];
-
-    const DIRECT_POS_WORDS = [
-      'surge', 'surges', 'soar', 'soars', 'jump', 'jumps', 'rally', 'rallies', 'gain', 'gains',
-      'beat', 'beats', 'tops', 'top', 'upgrade', 'upgrades', 'buy', 'bullish', 'approval', 'approved',
-      'fda', 'contract', 'deal', 'partnership', 'growth', 'record', 'profit', 'profits', 'raises',
-      'higher', 'breakout', 'strong', 'positive', 'wins', 'win', 'awarded', 'launches', 'launch',
-      'expands', 'expand', 'dividend', 'buyback', 'outperform', 'upside', 'boost', 'boosts',
-      'exceeds', 'acquire', 'acquires', 'acquisition', 'completes', 'completed', 'adds', 'added'
-    ];
-
-    const DIRECT_NEG_WORDS = [
-      'drop', 'drops', 'plunge', 'plunges', 'fall', 'falls', 'slump', 'slumps', 'miss', 'misses',
-      'downgrade', 'downgrades', 'sell', 'bearish', 'offering', 'dilution', 'investigation',
-      'lawsuit', 'delisting', 'delist', 'bankruptcy', 'loss', 'losses', 'decline', 'declines',
-      'cut', 'cuts', 'lower', 'weak', 'warns', 'warning', 'delay', 'delays', 'rejected', 'rejects',
-      'halts', 'halt', 'recall', 'resigns', 'layoffs', 'reverse split', 'default', 'sinks', 'tumbles'
-    ];
-
-    function dRound(n, dec = 3) {
-      if (n === null || n === undefined || isNaN(n)) return null;
-      const p = Math.pow(10, dec);
-      return Math.round(n * p) / p;
+    /* ---------- RENDER PERFORMANCE (مستوانا) ---------- */
+    function classifyHistoryStatus(h) {
+      const st = String(h.status || "");
+      if (st.includes("30%")) return "t30";
+      if (st.includes("20%")) return "t20";
+      if (st.includes("10%")) return "t10";
+      if (st.includes("الوقف")) return "stop";
+      if (st.includes("انتهى") || st.includes("فشل")) return "expired";
+      return "active";
     }
 
-    function dFmtShares(num) {
-      if (num === null || num === undefined || isNaN(num) || num < 0) return '—';
-      if (num === 0) return '0';
-      if (num >= 1e9) return (num / 1e9).toFixed(2) + 'B';
-      if (num >= 1e6) return (num / 1e6).toFixed(2) + 'M';
-      if (num >= 1e3) return Math.round(num / 1e3) + 'K';
-      return String(Math.round(num));
-    }
+    function renderPerf() {
+      const list = appData.history || [];
+      let c30 = 0, c20 = 0, c10 = 0, cAct = 0, cStop = 0, cExp = 0;
+      let sumMax = 0;
 
-    function dKsaTime(date = new Date()) {
-      try {
-        const parts = new Intl.DateTimeFormat('en-US', {
-          timeZone: 'Asia/Riyadh', hour: '2-digit', minute: '2-digit', hour12: true
-        }).formatToParts(date);
-        const get = t => (parts.find(p => p.type === t) || {}).value || '';
-        return `${get('hour')}:${get('minute')} ${get('dayPeriod')}`;
-      } catch {
-        return 'الآن';
+      list.forEach(h => {
+        const cls = classifyHistoryStatus(h);
+        if (cls === "t30") c30++;
+        else if (cls === "t20") c20++;
+        else if (cls === "t10") c10++;
+        else if (cls === "stop") cStop++;
+        else if (cls === "expired") cExp++;
+        else cAct++;
+        sumMax += Number(h.max_pct || 0);
+      });
+
+      const wins = c30 + c20 + c10;
+      const decided = wins + cStop + cExp;
+      const winRate = decided > 0 ? Math.round((wins / decided) * 100) + "%" : "—";
+      const avgMax = list.length > 0 ? "+" + (sumMax / list.length).toFixed(1) + "%" : "—";
+
+      document.getElementById("cnt-perf").textContent = list.length;
+      document.getElementById("kpi-total").textContent = list.length;
+      document.getElementById("kpi-t30").textContent = c30;
+      document.getElementById("kpi-t20").textContent = c20;
+      document.getElementById("kpi-t10").textContent = c10;
+      document.getElementById("kpi-active").textContent = cAct;
+      document.getElementById("kpi-stop").textContent = cStop;
+      document.getElementById("kpi-expired-sub").textContent = `انتهى اليوم: ${cExp}`;
+      document.getElementById("kpi-winrate").textContent = winRate;
+      document.getElementById("kpi-avgmax").textContent = `متوسط أعلى صعود: ${avgMax}`;
+
+      document.getElementById("pf-all").textContent = list.length;
+      document.getElementById("pf-t30").textContent = c30;
+      document.getElementById("pf-t20").textContent = c20;
+      document.getElementById("pf-t10").textContent = c10;
+      document.getElementById("pf-active").textContent = cAct;
+      document.getElementById("pf-stop").textContent = cStop;
+      document.getElementById("pf-expired").textContent = cExp;
+
+      const filtered = activeFilters.perf === "all"
+        ? list
+        : list.filter(h => classifyHistoryStatus(h) === activeFilters.perf);
+
+      const container = document.getElementById("perfList");
+      if (!filtered.length) {
+        container.innerHTML = `<div class="empty-state">لا توجد صفقات مطابقة في سجل «مستوانا».</div>`;
+        return;
       }
+
+      container.innerHTML = filtered.map(h => {
+        const cls = classifyHistoryStatus(h);
+        const badgeMap = {
+          t30: ["b-t30", "🚀 حقق هدف 30%"],
+          t20: ["b-t20", "🎯 حقق هدف 20%"],
+          t10: ["b-t10", "✅ حقق هدف 10%"],
+          active: ["b-active", "🔵 نشط"],
+          stop: ["b-stop", "🛑 ضرب الوقف"],
+          expired: ["b-expired", "⏱️ انتهى اليوم"]
+        };
+        const [bCls, bTxt] = badgeMap[cls];
+        const isPivot = h.track === "pivot";
+        const t10 = h.target10 || (h.entry ? Number((h.entry * 1.10).toFixed(3)) : (h.signal_price ? Number((h.signal_price * 1.10).toFixed(3)) : null));
+        const chg = Number(h.change_pct || 0);
+        const maxp = Number(h.max_pct || 0);
+
+        return `
+          <div class="card">
+            <div class="card-top">
+              <div>
+                <div class="sym-row">
+                  <span class="sym">${esc(h.symbol)}</span>
+                  <span class="badge ${isPivot ? "b-pivot" : "b-mom"}">${isPivot ? "ارتكاز" : "زخم"}</span>
+                  <span class="badge ${bCls}">${bTxt}</span>
+                </div>
+                <div style="font-size:0.75rem;color:var(--muted);margin-top:4px;">${esc(h.date || "")} | ${esc(h.scanned_at || "")} ${h.closed ? "• مغلقة" : "• مفتوحة"}</div>
+              </div>
+              <div style="text-align:left;">
+                <div class="price">${fmtPrice(h.current_price)}</div>
+                <div style="font-size:0.78rem;font-weight:700;direction:ltr;color:${chg >= 0 ? "#34d399" : "#f87171"};">
+                  ${chg >= 0 ? "+" : ""}${chg.toFixed(1)}% (أعلى: +${maxp.toFixed(1)}%)
+                </div>
+              </div>
+            </div>
+
+            <div class="levels-grid">
+              <div class="lvl-box"><span class="lbl">الإشارة</span><span class="val">${fmtPrice(h.signal_price)}</span></div>
+              <div class="lvl-box"><span class="lbl">الوقف</span><span class="val" style="color:#f87171;">${fmtPrice(h.stop)}</span></div>
+              <div class="lvl-box"><span class="lbl">+10%</span><span class="val" style="color:#2dd4bf;">${fmtPrice(t10)}</span></div>
+              <div class="lvl-box"><span class="lbl">+20%</span><span class="val" style="color:#34d399;">${fmtPrice(h.target20)}</span></div>
+              <div class="lvl-box"><span class="lbl">+30%</span><span class="val" style="color:#d8b4fe;">${fmtPrice(h.target30)}</span></div>
+            </div>
+          </div>
+        `;
+      }).join("");
     }
 
-    function dFormatDateKsa(tsSec) {
-      if (!tsSec) return '';
-      try {
-        const dt = new Date(tsSec * 1000);
-        if (isNaN(dt.getTime())) return '';
-        const dPart = new Intl.DateTimeFormat('en-CA', {
-          timeZone: 'Asia/Riyadh', year: 'numeric', month: '2-digit', day: '2-digit'
-        }).format(dt);
-        return `${dPart} | ${dKsaTime(dt)}`;
-      } catch {
-        return '';
+    /* ---------- RENDER IPOS ---------- */
+    function renderIpos() {
+      const list = appData.ipos || [];
+      const lowF = list.filter(x => { const f = parseShares(x.float); return f && f < 10e6; });
+      const debut = list.filter(x => String(x.exchange || "").includes("إدراج"));
+      const n100 = list.filter(x => String(x.exchange || "").includes("100"));
+
+      document.getElementById("cnt-ipos").textContent = list.length;
+      document.getElementById("if-all").textContent = list.length;
+      document.getElementById("if-low").textContent = lowF.length;
+      document.getElementById("if-debut").textContent = debut.length;
+      document.getElementById("if-n100").textContent = n100.length;
+
+      let filtered = list;
+      if (activeFilters.ipo === "lowfloat") filtered = lowF;
+      else if (activeFilters.ipo === "debut") filtered = debut;
+      else if (activeFilters.ipo === "n100") filtered = n100;
+
+      const c = document.getElementById("ipoList");
+      if (!filtered.length) {
+        c.innerHTML = `<div class="empty-state">لا توجد إدراجات مطابقة حالياً.</div>`;
+        return;
       }
+      c.innerHTML = filtered.map(i => `
+        <div class="card">
+          <div class="card-top">
+            <div class="sym-row">
+              <span class="sym">${esc(i.symbol)}</span>
+              <span class="badge b-active">${esc(i.exchange || "")}</span>
+            </div>
+            <span style="font-size:0.8rem;color:var(--muted);">${esc(i.date || "")}</span>
+          </div>
+          <div style="font-size:0.88rem;">${esc(i.company || "")}</div>
+          <div class="metrics-grid" style="grid-template-columns:repeat(2,1fr);">
+            <div class="metric"><span class="lbl">النطاق / النوع</span><span class="val" style="direction:rtl;">${esc(i.priceRange || "—")}</span></div>
+            <div class="metric"><span class="lbl">الفلوت</span><span class="val">${esc(i.float || "—")}</span></div>
+          </div>
+        </div>
+      `).join("");
     }
 
-    function dGetMarketSession() {
-      const parts = new Intl.DateTimeFormat('en-US', {
-        timeZone: 'America/New_York', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false
-      }).formatToParts(new Date());
-      const wd = (parts.find(p => p.type === 'weekday') || {}).value || 'Mon';
-      const hr = parseInt((parts.find(p => p.type === 'hour') || {}).value || '12', 10);
-      const mn = parseInt((parts.find(p => p.type === 'minute') || {}).value || '0', 10);
-      const isWeekend = wd === 'Sat' || wd === 'Sun';
-      const mins = (hr % 24) * 60 + mn;
+    /* ---------- RENDER EARNINGS ---------- */
+    function renderEarnings() {
+      const list = appData.earnings || [];
+      const pos = list.filter(x => x.sentiment === "positive");
+      const neg = list.filter(x => x.sentiment === "negative");
+      const pre = list.filter(x => String(x.time || "").includes("قبل"));
+      const after = list.filter(x => String(x.time || "").includes("بعد"));
 
-      if (!isWeekend && mins >= 240 && mins < 570) {
-        return { code: 'pre', label: 'بري-ماركت (Pre-Market)', min_spike_pct: 8.0, min_spike_vol: 25_000, min_reg_vol: 35_000, min_rvol: 1.1 };
+      document.getElementById("cnt-earnings").textContent = list.length;
+      document.getElementById("ef-all").textContent = list.length;
+      document.getElementById("ef-pos").textContent = pos.length;
+      document.getElementById("ef-neg").textContent = neg.length;
+      document.getElementById("ef-pre").textContent = pre.length;
+      document.getElementById("ef-after").textContent = after.length;
+
+      let filtered = list;
+      if (activeFilters.earn === "positive") filtered = pos;
+      else if (activeFilters.earn === "negative") filtered = neg;
+      else if (activeFilters.earn === "pre") filtered = pre;
+      else if (activeFilters.earn === "after") filtered = after;
+
+      const c = document.getElementById("earnList");
+      if (!filtered.length) {
+        c.innerHTML = `<div class="empty-state">لا توجد إعلانات أرباح مطابقة.</div>`;
+        return;
       }
-      if (!isWeekend && mins >= 570 && mins < 960) {
-        return { code: 'regular', label: 'السوق الرسمي (Regular)', min_spike_pct: 12.0, min_spike_vol: 150_000, min_reg_vol: 180_000, min_rvol: 1.5 };
-      }
-      if (!isWeekend && mins >= 960 && mins < 1200) {
-        return { code: 'after', label: 'أفتر-آورز (After-Hours)', min_spike_pct: 7.0, min_spike_vol: 20_000, min_reg_vol: 30_000, min_rvol: 1.1 };
-      }
-      return { code: 'closed', label: 'السوق مغلق (تحليل آخر إغلاق)', min_spike_pct: 10.0, min_spike_vol: 100_000, min_reg_vol: 120_000, min_rvol: 1.3 };
+      c.innerHTML = filtered.map(e => {
+        const sCls = e.sentiment === "positive" ? "b-pos" : (e.sentiment === "negative" ? "b-neg" : "b-neu");
+        const sTxt = e.sentiment === "positive" ? "توقع إيجابي" : (e.sentiment === "negative" ? "توقع سلبي" : "محايد");
+        return `
+          <div class="card">
+            <div class="card-top">
+              <div class="sym-row">
+                <span class="sym">${esc(e.symbol)}</span>
+                <span class="badge ${sCls}">${sTxt}</span>
+              </div>
+              <span style="font-size:0.78rem;color:var(--muted);">${esc(e.date)} • ${esc(e.time)}</span>
+            </div>
+            <div class="metrics-grid">
+              <div class="metric"><span class="lbl">توقع EPS</span><span class="val">${esc(e.eps || "—")}</span></div>
+              <div class="metric"><span class="lbl">العام الماضي</span><span class="val">${esc(e.lastYearEps || "—")}</span></div>
+              <div class="metric"><span class="lbl">القيمة السوقية</span><span class="val">${esc(e.revenue || "—")}</span></div>
+            </div>
+          </div>
+        `;
+      }).join("");
     }
 
-    async function fetchJsonViaCorsFallback(targetUrl, timeoutMs = 8000) {
-      const proxies = [
-        url => `https://corsproxy.io/?url=${encodeURIComponent(url)}`,
-        url => `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`,
-        url => `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(url)}`
+    /* ---------- RENDER NEWS ---------- */
+    function renderNews() {
+      const list = appData.news || [];
+      document.getElementById("cnt-news").textContent = list.length;
+      const filtered = activeFilters.news === "all"
+        ? list
+        : list.filter(n => n.sentiment === activeFilters.news);
+
+      const c = document.getElementById("newsList");
+      if (!filtered.length) {
+        c.innerHTML = `<div class="empty-state">لا توجد أخبار مطابقة.</div>`;
+        return;
+      }
+      c.innerHTML = filtered.map(n => {
+        const sCls = n.sentiment === "positive" ? "b-pos" : (n.sentiment === "negative" ? "b-neg" : "b-neu");
+        const sTxt = n.sentiment === "positive" ? "إيجابي" : (n.sentiment === "negative" ? "سلبي" : "محايد");
+        return `
+          <div class="card">
+            <div class="card-top">
+              <div class="sym-row">
+                <span class="badge b-active">${esc(n.symbol || "السوق")}</span>
+                <span class="badge ${sCls}">${sTxt}</span>
+              </div>
+              <span style="font-size:0.74rem;color:var(--muted);">${esc(n.published_at || "")}</span>
+            </div>
+            <a href="${esc(n.link)}" target="_blank" rel="noopener" style="color:#fff;text-decoration:none;font-size:0.92rem;line-height:1.5;font-weight:600;">
+              ${esc(n.title)}
+            </a>
+            <div style="font-size:0.76rem;color:var(--muted);">المصدر: ${esc(n.publisher || "")}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    /* ---------- MOBILE-PROOF INSTANT MANUAL SEARCH (فحص فوري) ---------- */
+    function raceFirstSuccess(promises) {
+      return new Promise((resolve, reject) => {
+        let rejectedCount = 0;
+        let lastErr = null;
+        if (!promises.length) return reject(new Error("لا توجد مصادر متاحة"));
+        promises.forEach(p => {
+          Promise.resolve(p).then(resolve).catch(err => {
+            lastErr = err;
+            rejectedCount++;
+            if (rejectedCount === promises.length) {
+              reject(lastErr || new Error("تعذر الاتصال بمزود البيانات"));
+            }
+          });
+        });
+      });
+    }
+
+    function validateYahooPayload(data) {
+      if (data && data.chart && Array.isArray(data.chart.result) && data.chart.result.length > 0) {
+        return data.chart.result[0];
+      }
+      if (data && data.chart && data.chart.error) {
+        throw new Error(data.chart.error.description || "رمز السهم غير موجود");
+      }
+      throw new Error("استجابة غير مكتملة");
+    }
+
+    async function fetchYahooChartMobileSafe(symbol) {
+      const urlQ1 = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?range=3mo&interval=1d&includePrePost=true`;
+      const urlQ2 = `https://query2.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?range=3mo&interval=1d&includePrePost=true`;
+
+      // تشغيل جميع المسارات بالتوازي وأخذ أسرع استجابة صالحة (1-2 ثانية على الجوال)
+      const tasks = [
+        (async () => {
+          const r = await fetchWithTimeout(`https://corsproxy.io/?url=${encodeURIComponent(urlQ1)}`, {}, 7500);
+          if (!r.ok) throw new Error("corsproxy-q1 " + r.status);
+          return validateYahooPayload(await r.json());
+        })(),
+        (async () => {
+          const r = await fetchWithTimeout(`https://api.allorigins.win/get?url=${encodeURIComponent(urlQ2)}`, {}, 7500);
+          if (!r.ok) throw new Error("allorigins-get " + r.status);
+          const wrapper = await r.json();
+          if (!wrapper || !wrapper.contents) throw new Error("empty contents");
+          return validateYahooPayload(JSON.parse(wrapper.contents));
+        })(),
+        (async () => {
+          const r = await fetchWithTimeout(`https://api.allorigins.win/raw?url=${encodeURIComponent(urlQ1)}`, {}, 7500);
+          if (!r.ok) throw new Error("allorigins-raw " + r.status);
+          return validateYahooPayload(await r.json());
+        })(),
+        (async () => {
+          const r = await fetchWithTimeout(`https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(urlQ2)}`, {}, 7500);
+          if (!r.ok) throw new Error("codetabs " + r.status);
+          return validateYahooPayload(await r.json());
+        })()
       ];
 
-      for (const buildProxy of proxies) {
-        const ctrl = new AbortController();
-        const timer = setTimeout(() => ctrl.abort(), timeoutMs);
-        try {
-          const res = await fetch(buildProxy(targetUrl), { signal: ctrl.signal });
-          clearTimeout(timer);
-          if (!res.ok) continue;
-          const text = await res.text();
-          if (!text || text.trim().startsWith('<')) continue;
-          return JSON.parse(text);
-        } catch {
-          clearTimeout(timer);
-        }
+      return await raceFirstSuccess(tasks);
+    }
+
+    function calcRsiArray(closes, period = 14) {
+      if (closes.length <= period) return null;
+      let gains = 0, losses = 0;
+      for (let i = closes.length - period; i < closes.length; i++) {
+        const diff = closes[i] - closes[i - 1];
+        if (diff > 0) gains += diff;
+        else losses += Math.abs(diff);
       }
-      return null;
+      const avgGain = gains / period;
+      const avgLoss = losses / period;
+      if (avgLoss === 0) return 100;
+      const rs = avgGain / avgLoss;
+      return Number((100 - 100 / (1 + rs)).toFixed(1));
     }
 
-    async function dFetchYahooChart(symbol, range, interval) {
-      const target = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?range=${range}&interval=${interval}&includePrePost=true`;
-      const data = await fetchJsonViaCorsFallback(target);
-      const result = data && data.chart && data.chart.result && data.chart.result[0];
-      if (!result) return null;
+    async function runQuickSearch(rawSymbol) {
+      const sym = String(rawSymbol || "").trim().toUpperCase().replace(/[^A-Z0-9.-]/g, "");
+      const box = document.getElementById("quickResultBox");
+      const body = document.getElementById("quickResultBody");
+      const btn = document.getElementById("quickSearchBtn");
 
-      const ts = result.timestamp || [];
-      const q = (result.indicators && result.indicators.quote && result.indicators.quote[0]) || {};
-      const candles = [];
-      for (let i = 0; i < ts.length; i++) {
-        const o = q.open && q.open[i];
-        const h = q.high && q.high[i];
-        const l = q.low && q.low[i];
-        const c = q.close && q.close[i];
-        const v = (q.volume && q.volume[i]) || 0;
-        if (c !== null && c !== undefined && !isNaN(c) && h !== null && l !== null) {
-          candles.push({ ts: ts[i], open: Number(o ?? c), high: Number(h), low: Number(l), close: Number(c), volume: Number(v || 0) });
-        }
+      if (!sym) {
+        box.classList.add("show");
+        body.innerHTML = `<div style="color:#fbbf24;font-size:0.86rem;">اكتب رمز سهم صحيح أولاً (مثلاً: TWG أو AAPL).</div>`;
+        return;
       }
-      return { meta: result.meta || {}, candles };
-    }
 
-    async function dFetchYahooNews(symbol) {
-      try {
-        const target = `https://query1.finance.yahoo.com/v1/finance/search?q=${encodeURIComponent(symbol)}&quotesCount=0&newsCount=3`;
-        const data = await fetchJsonViaCorsFallback(target, 6000);
-        if (!data || !Array.isArray(data.news)) return [];
-        return data.news.slice(0, 3).map(n => ({
-          title_en: n.title || '',
-          publisher: n.publisher || 'Yahoo Finance',
-          link: n.link || `https://finance.yahoo.com/quote/${symbol}/news`,
-          pub_ts: n.providerPublishTime ? n.providerPublishTime * 1000 : null,
-          published_at: dFormatDateKsa(n.providerPublishTime)
-        }));
-      } catch {
-        return [];
-      }
-    }
-
-    async function dTranslateAr(text) {
-      if (!text) return '';
-      try {
-        const r = await fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=ar&dt=t&q=${encodeURIComponent(text)}`);
-        if (r.ok) {
-          const data = await r.json();
-          const tr = (data[0] || []).map(p => (p && p[0]) || '').join('');
-          if (tr) return tr;
-        }
-      } catch {}
-      return text;
-    }
-
-    function dCalcRsi(closes, period = 14) {
-      if (!closes || closes.length <= period) return null;
-      const deltas = [];
-      for (let i = 1; i < closes.length; i++) deltas.push(closes[i] - closes[i - 1]);
-      const recent = deltas.slice(-period);
-      let g = 0, l = 0;
-      for (const d of recent) { if (d > 0) g += d; else l += Math.abs(d); }
-      const rs = (g / period) / ((l / period) === 0 ? 1e-9 : (l / period));
-      return dRound(100 - 100 / (1 + rs), 1);
-    }
-
-    function dCalcEma(values, span) {
-      const k = 2 / (span + 1);
-      const out = [values[0]];
-      for (let i = 1; i < values.length; i++) out.push(values[i] * k + out[i - 1] * (1 - k));
-      return out;
-    }
-
-    function dCalcMacdBullish(closes) {
-      if (!closes || closes.length < 28) return false;
-      const ema12 = dCalcEma(closes, 12);
-      const ema26 = dCalcEma(closes, 26);
-      const macd = ema12.map((v, i) => v - ema26[i]);
-      const sig = dCalcEma(macd, 9);
-      const n = macd.length;
-      return (macd[n - 1] - sig[n - 1]) > (macd[n - 2] - sig[n - 2]) || macd[n - 1] > sig[n - 1];
-    }
-
-    function dCalcVwap(candles) {
-      let tpVol = 0, totVol = 0;
-      for (const c of candles) {
-        if (c.high > 0 && c.low > 0 && c.close > 0 && c.volume > 0) {
-          tpVol += ((c.high + c.low + c.close) / 3) * c.volume;
-          totVol += c.volume;
-        }
-      }
-      return totVol > 0 ? dRound(tpVol / totVol, 3) : null;
-    }
-
-    function dFindResAndBreak(candles, price) {
-      const sub = candles.slice(-30);
-      if (sub.length < 5) return { r1: null, breakdown_head: null };
-      const highs = sub.map(c => c.high).filter(h => h >= price * 1.05 && h <= price * 1.50);
-      const r1 = highs.length ? dRound(Math.min(...highs), 3) : dRound(price * 1.15, 3);
-      let head = null;
-      for (let i = sub.length - 2; i >= 0; i--) {
-        const { open, high, close } = sub[i];
-        if (open > 0 && close < open && ((open - close) / open) * 100 >= 7.0 && high > price * 1.08) {
-          head = dRound(high, 3);
-          break;
-        }
-      }
-      return { r1, breakdown_head: head };
-    }
-
-    function dCheckRunner(candles) {
-      if (candles.length < 15) return { isRunner: false, bestSpike: 0 };
-      let maxC = 0, maxH = 0;
-      for (let i = 1; i < candles.length; i++) {
-        const prev = candles[i - 1].close;
-        if (prev <= 0) continue;
-        const cp = ((candles[i].close - prev) / prev) * 100;
-        const hp = ((candles[i].high - prev) / prev) * 100;
-        if (cp > maxC) maxC = cp;
-        if (hp > maxH) maxH = hp;
-      }
-      return { isRunner: maxC >= 30.0 || maxH >= 40.0, bestSpike: Math.round(Math.max(maxC, maxH)) };
-    }
-
-    function dAnalyzeCandle(candles) {
-      if (candles.length < 2) return { hasConfirm: false, signals: [] };
-      const last = candles[candles.length - 1];
-      const prev = candles[candles.length - 2];
-      const vols = candles.slice(-10).map(c => c.volume);
-      const avgVol10 = vols.reduce((a, b) => a + b, 0) / vols.length;
-      const rng = Math.max(last.high - last.low, 1e-6);
-      const body = Math.abs(last.close - last.open);
-      const lowerWick = Math.min(last.open, last.close) - last.low;
-
-      const isDoji = body / rng <= 0.25;
-      const isHammer = lowerWick / rng >= 0.40 && body / rng <= 0.42;
-      const isGreen = last.close > last.open && last.close >= prev.close;
-      const isDry = avgVol10 > 0 && last.volume <= avgVol10 * 0.90;
-
-      const signals = [];
-      if (isDoji) signals.push('شمعة دوجي');
-      else if (isHammer) signals.push('ذيل سفلي / مطرقة');
-      else if (isGreen) signals.push('ارتداد أخضر');
-      if (isDry) signals.push('جفاف سيولة');
-      return { hasConfirm: isDoji || isHammer || isGreen || isDry, signals };
-    }
-
-    function dSentiment(title) {
-      const t = String(title || '').toLowerCase();
-      let p = 0, n = 0;
-      for (const w of DIRECT_POS_WORDS) if (t.includes(w)) p++;
-      for (const w of DIRECT_NEG_WORDS) if (t.includes(w)) n++;
-      return p > n ? 'positive' : (n > p ? 'negative' : 'neutral');
-    }
-
-    function dHasRedFlag(newsItems, days = 10) {
-      const cutoff = Date.now() - days * 86400 * 1000;
-      for (const item of newsItems || []) {
-        const t = String(item.title_en || item.title || '').toLowerCase();
-        if (DIRECT_RED_FLAGS.some(k => t.includes(k))) {
-          if (!item.pub_ts || item.pub_ts >= cutoff) return true;
-        }
-      }
-      return false;
-    }
-
-    function clearInstantResult() {
-      document.getElementById('instantWrapper').classList.remove('show');
-      document.getElementById('instantCardSlot').innerHTML = '';
-    }
-
-    async function analyzeAnyStock() {
-      const raw = document.getElementById('stockSearch').value.trim().toUpperCase().replace(/[^A-Z0-9.\-]/g, '');
-      if (!raw) return;
-
-      const wrapper = document.getElementById('instantWrapper');
-      const slot = document.getElementById('instantCardSlot');
-      const title = document.getElementById('instantTitle');
-      const btn = document.getElementById('analyzeBtn');
-
-      wrapper.classList.add('show');
-      title.textContent = `⏳ جاري البحث وفحص $${raw} مباشرة من السوق...`;
-      slot.innerHTML = `<div class="empty-state" style="padding:22px;"><strong>جاري سحب الشموع والمؤشرات والـ VWAP اللحظي لـ $${esc(raw)}...</strong></div>`;
+      box.classList.add("show");
+      body.innerHTML = `<div style="color:var(--cyan);font-size:0.88rem;">⏳ جاري فحص <strong>${esc(sym)}</strong> وسحب البيانات اللحظية...</div>`;
       btn.disabled = true;
 
+      // 1. Check if ticker already exists in radar or history (مستوانا)
+      const localMatch = (appData.stocks || []).find(s => String(s.symbol || "").toUpperCase() === sym);
+      const histMatch = (appData.history || []).find(h => String(h.symbol || "").toUpperCase() === sym);
+
       try {
-        const session = dGetMarketSession();
-        const existingRadar = (GLOBAL_DATA.stocks || []).find(x => (x.symbol || '').toUpperCase() === raw);
+        const res = await fetchYahooChartMobileSafe(sym);
+        const meta = res.meta || {};
+        const q = (res.indicators && res.indicators.quote && res.indicators.quote[0]) || {};
+        const rawCloses = q.close || [];
+        const rawHighs = q.high || [];
+        const rawLows = q.low || [];
+        const rawVols = q.volume || [];
 
-        const [dailyData, intraData, rawNews] = await Promise.all([
-          dFetchYahooChart(raw, '6mo', '1d'),
-          dFetchYahooChart(raw, '1d', '5m'),
-          dFetchYahooNews(raw)
-        ]);
-
-        if (!dailyData || !dailyData.candles || dailyData.candles.length < 15) {
-          throw new Error(`تعذر جلب بيانات السهم $${raw}. تأكد من صحة الرمز أو أعد المحاولة بعد ثوانٍ.`);
+        const closes = [], highs = [], lows = [], vols = [];
+        for (let i = 0; i < rawCloses.length; i++) {
+          if (rawCloses[i] != null && !isNaN(rawCloses[i])) {
+            closes.push(Number(rawCloses[i]));
+            highs.push(Number(rawHighs[i] ?? rawCloses[i]));
+            lows.push(Number(rawLows[i] ?? rawCloses[i]));
+            vols.push(Number(rawVols[i] ?? 0));
+          }
         }
 
-        const candles = dailyData.candles;
-        const meta = dailyData.meta || {};
-        const intraCandles = (intraData && intraData.candles) || [];
+        if (closes.length < 5) throw new Error("بيانات السهم غير كافية للتحليل");
 
-        const closes = candles.map(c => c.close);
-        const lastDaily = candles[candles.length - 1];
-        const prevClose = candles.length >= 2 ? candles[candles.length - 2].close : lastDaily.close;
+        const price = Number(meta.regularMarketPrice || closes[closes.length - 1]);
+        const prevClose = Number(meta.chartPreviousClose || meta.previousClose || closes[closes.length - 2] || price);
+        const changePct = prevClose > 0 ? ((price - prevClose) / prevClose) * 100 : 0;
 
-        let price = meta.regularMarketPrice || lastDaily.close;
-        if (intraCandles.length > 0 && ['pre', 'regular', 'after'].includes(session.code)) {
-          const latestIntra = intraCandles[intraCandles.length - 1].close;
-          if (latestIntra > 0) price = latestIntra;
+        closes[closes.length - 1] = price;
+        const rsi = calcRsiArray(closes, 14);
+        const ma20Slice = closes.slice(-20);
+        const ma20 = ma20Slice.reduce((a, b) => a + b, 0) / ma20Slice.length;
+
+        // 5-day VWAP approximation
+        let tpVol = 0, totVol = 0;
+        const startIdx = Math.max(0, closes.length - 5);
+        for (let i = startIdx; i < closes.length; i++) {
+          const tp = (highs[i] + lows[i] + closes[i]) / 3;
+          tpVol += tp * vols[i];
+          totVol += vols[i];
         }
-        price = dRound(price, 3);
+        const vwap = totVol > 0 ? tpVol / totVol : price;
+        const currVol = Number(meta.regularMarketVolume || vols[vols.length - 1] || 0);
+        const avgVol10 = vols.slice(-10).reduce((a, b) => a + b, 0) / Math.min(10, vols.length);
+        const rvol = avgVol10 > 0 ? (currVol / avgVol10) : 1;
 
-        const basePrev = (intraData && intraData.meta && intraData.meta.chartPreviousClose > 0 ? intraData.meta.chartPreviousClose : null)
-          || (meta.regularMarketPreviousClose > 0 ? meta.regularMarketPreviousClose : null)
-          || (prevClose > 0 ? prevClose : price);
-        const dayChangePct = basePrev > 0 ? ((price - basePrev) / basePrev) * 100 : 0;
+        let trackLabel = "⚪ مراقبة (خارج الشروط حالياً)";
+        let trackBadge = "b-neu";
+        let verdict = "السهم حالياً في منطقة محايدة؛ انتظر وصوله لمنطقة ارتكاز (RSI ≤ 38 تحت MA20) أو انفجار زخم بفوليوم عالٍ.";
 
-        const intraVol = intraCandles.reduce((a, c) => a + (c.volume || 0), 0);
-        const currVol = Math.max(meta.regularMarketVolume || 0, intraVol, lastDaily.volume || 0);
-        const vol10 = candles.slice(-10).map(c => c.volume || 0);
-        const avgVol10 = vol10.reduce((a, b) => a + b, 0) / Math.max(vol10.length, 1);
-        const rvol = avgVol10 > 0 ? currVol / avgVol10 : 1.0;
-
-        const liveCloses = closes.slice();
-        liveCloses[liveCloses.length - 1] = price;
-
-        const rsi = dCalcRsi(liveCloses, 14);
-        const macdBull = dCalcMacdBullish(liveCloses);
-        const ma20Slice = liveCloses.slice(-20);
-        const ma20 = dRound(ma20Slice.reduce((a, b) => a + b, 0) / ma20Slice.length, 3);
-        const vwap = dCalcVwap(intraCandles) || dCalcVwap(candles.slice(-5));
-        const { hasConfirm, signals: candleSignals } = dAnalyzeCandle(candles);
-        const { r1, breakdown_head } = dFindResAndBreak(candles, price);
-        const { isRunner, bestSpike } = dCheckRunner(candles);
-
-        // استخدام الفلوت والشورت من الرادار إن كان السهم مرصوداً فيه مسبقاً
-        const floatStr = existingRadar ? existingRadar.float : '—';
-        const floatNum = parseFloatShares(floatStr);
-        const floatRot = floatNum && floatNum > 0 ? dRound(currVol / floatNum, 2) : 0;
-
-        let track = null;
-        let status = '';
-        const reasons = [];
-
-        const priceInRange = price >= DIRECT_MIN_PRICE && price <= DIRECT_MAX_PRICE;
-        if (price < DIRECT_MIN_PRICE) reasons.push(`السعر ($${price}) أقل من الحد الأدنى ($${DIRECT_MIN_PRICE})`);
-        if (price > DIRECT_MAX_PRICE) reasons.push(`السعر ($${price}) أعلى من سقف الاستراتيجية ($${DIRECT_MAX_PRICE})`);
-
-        if (dayChangePct >= session.min_spike_pct && currVol >= session.min_spike_vol) {
-          track = 'momentum';
-          status = dayChangePct >= 50
-            ? `انفجار زخم (+${Math.round(dayChangePct)}%) ⚠️ ممتد - انتظر تراجع`
-            : `انفجار زخم (+${Math.round(dayChangePct)}%)`;
-        } else if (rsi !== null && rsi >= 52 && price >= ma20 && rvol >= session.min_rvol && currVol >= session.min_reg_vol) {
-          track = 'momentum';
-          status = 'زخم نشط';
+        if (changePct >= 8 && currVol >= 50000) {
+          trackLabel = changePct >= 50 ? "🟠 زخم ممتد (انتظر تراجع)" : "🟠 مسار زخم نشط";
+          trackBadge = "b-mom";
+          verdict = price >= vwap
+            ? "زخم إيجابي أعلى الـ VWAP؛ الدخول الآمن عند أول تراجع للـ VWAP أو دعم قريب."
+            : "السهم تحت الـ VWAP حالياً؛ يُفضّل انتظار استرجاع الـ VWAP بثبات قبل الدخول.";
+        } else if (price < ma20 && rsi != null && rsi <= 38) {
+          trackLabel = rsi < 23 ? "🟢 ارتكاز (تطرف بيعي حاد)" : (rsi <= 30 ? "🟢 ارتكاز كلاسيكي" : "🟢 إعادة اختبار دعم");
+          trackBadge = "b-pivot";
+          verdict = "السهم في منطقة ارتكاز وتشبّع بيعي؛ راقب شمعة توقف نزيف وجفاف سيولة مع التزام صارم بالوقف.";
         }
 
-        if (!track && price < ma20 && rsi !== null) {
-          const sigs = [...candleSignals];
-          if (macdBull) sigs.push('تباطؤ MACD');
-          const tag = sigs.length ? ` (${sigs.join(' + ')})` : '';
-          if (rsi >= 14 && rsi < 23) { track = 'pivot'; status = `تطرف بيعي حاد${tag}`; }
-          else if (rsi >= 23 && rsi <= 30) { track = 'pivot'; status = `ارتكاز كلاسيكي${tag}`; }
-          else if (rsi > 30 && rsi <= 38 && (hasConfirm || macdBull)) { track = 'pivot'; status = `إعادة اختبار دعم${tag}`; }
-        }
+        const recentLow = Math.min(...lows.slice(-2));
+        const entry = trackBadge === "b-pivot"
+          ? Math.max(recentLow * 0.995, price * 0.96)
+          : (changePct >= 50 && vwap < price ? Math.max(vwap, price * 0.92) : price * 0.98);
+        const stop = entry * 0.92;
+        const t10 = entry * 1.10;
+        const t20 = entry * 1.20;
+        const t30 = entry * 1.30;
 
-        if (track === 'momentum' && floatNum && floatNum > DIRECT_MAX_FLOAT_MOMENTUM) {
-          reasons.push(`الفلوت (${floatStr}) أعلى من سقف الزخم (25M)`);
-        }
-        if (track === 'pivot' && floatNum && floatNum > DIRECT_MAX_FLOAT_PIVOT) {
-          reasons.push(`الفلوت (${floatStr}) أعلى من سقف الارتكاز (45M)`);
-        }
+        body.innerHTML = `
+          <div class="card-top" style="margin-bottom:10px;">
+            <div>
+              <div class="sym-row">
+                <span class="sym">${esc(sym)}</span>
+                <span class="badge ${trackBadge}">${trackLabel}</span>
+                ${localMatch ? `<span class="badge b-conf">موجود في الرادار</span>` : ""}${histMatch ? `<span class="badge b-active">مستوانا: ${esc(histMatch.status)}</span>` : ""}
+              </div>
+              <div style="font-size:0.78rem;color:var(--muted);margin-top:3px;">${esc(meta.shortName || meta.exchangeName || "")}</div>
+            </div>
+            <div style="text-align:left;">
+              <div class="price">${fmtPrice(price)}</div>
+              <div style="font-size:0.8rem;font-weight:700;direction:ltr;color:${changePct >= 0 ? "#34d399" : "#f87171"};">
+                ${changePct >= 0 ? "+" : ""}${changePct.toFixed(2)}%
+              </div>
+            </div>
+          </div>
 
-        if (!track) {
-          track = 'outside';
-          status = `خارج الشروط (${dayChangePct >= 0 ? '+' : ''}${dRound(dayChangePct, 1)}%)`;
-          if (rsi !== null && rsi > 38 && rsi < 52) reasons.push(`RSI (${rsi}) في المنطقة الرمادية (بين 38 و 52)`);
-          else if (rsi !== null && rsi > 30 && rsi <= 38 && !hasConfirm && !macdBull) reasons.push(`RSI (${rsi}) يحتاج تأكيد شمعة انعكاسية أو تباطؤ MACD`);
-          else if (price >= ma20 && rvol < session.min_rvol) reasons.push(`السيولة النسبية RVOL (${dRound(rvol, 2)}x) أقل من شرط الجلسة (${session.min_rvol}x)`);
-          else if (currVol < session.min_reg_vol) reasons.push(`الفوليوم (${dFmtShares(currVol)}) أقل من حد الزخم للجلسة (${dFmtShares(session.min_reg_vol)})`);
-          else if (price < ma20 && rsi !== null && rsi > 38) reasons.push(`السعر تحت MA20 والـ RSI (${rsi}) لم يصل لقاع ارتكاز (≤ 38)`);
-          else if (rsi !== null && rsi < 14) reasons.push(`RSI (${rsi}) في انهيار متطرف جداً (< 14)`);
-        } else if (!priceInRange || reasons.length > 0) {
-          status = `${status} • خارج نطاق السمول-كاب`;
-          track = 'outside';
-        }
+          <div class="metrics-grid" style="margin-bottom:10px;">
+            <div class="metric"><span class="lbl">RSI 14</span><span class="val">${rsi ?? "—"}</span></div>
+            <div class="metric"><span class="lbl">VWAP</span><span class="val">${fmtPrice(vwap)}</span></div>
+            <div class="metric"><span class="lbl">MA 20</span><span class="val">${fmtPrice(ma20)}</span></div>
+            <div class="metric"><span class="lbl">الفوليوم</span><span class="val">${formatShares(currVol)}</span></div>
+            <div class="metric"><span class="lbl">RVOL</span><span class="val">${rvol.toFixed(1)}x</span></div>
+            <div class="metric"><span class="lbl">مقابل VWAP</span><span class="val" style="color:${price >= vwap ? "#34d399" : "#f87171"};">${price >= vwap ? "أعلى ✓" : "أدنى ✕"}</span></div>
+          </div>
 
-        const redFlag = dHasRedFlag(rawNews);
-        if (redFlag) status = `${status} 🚨 خطر تخفيف/إفلاس`;
+          <div class="levels-grid" style="margin-bottom:10px;">
+            <div class="lvl-box"><span class="lbl">الدخول</span><span class="val" style="color:#38bdf8;">${fmtPrice(entry)}</span></div>
+            <div class="lvl-box"><span class="lbl">الوقف</span><span class="val" style="color:#f87171;">${fmtPrice(stop)}</span></div>
+            <div class="lvl-box"><span class="lbl">+10%</span><span class="val" style="color:#2dd4bf;">${fmtPrice(t10)}</span></div>
+            <div class="lvl-box"><span class="lbl">+20%</span><span class="val" style="color:#34d399;">${fmtPrice(t20)}</span></div>
+            <div class="lvl-box"><span class="lbl">+30%</span><span class="val" style="color:#d8b4fe;">${fmtPrice(t30)}</span></div>
+          </div>
 
-        const newsTranslated = await Promise.all(
-          rawNews.slice(0, 2).map(async n => ({
-            title: await dTranslateAr(n.title_en),
-            title_en: n.title_en,
-            sentiment: dSentiment(n.title_en),
-            publisher: n.publisher,
-            published_at: n.published_at,
-            link: n.link
-          }))
-        );
+          <div class="forecast-box" style="margin-bottom:10px;">${verdict}</div>
 
-        const recentLow = Math.min(...candles.slice(-2).map(c => c.low));
-        let entry;
-        if (track === 'pivot') entry = dRound(Math.max(recentLow * 0.995, price * 0.96), 3);
-        else if (dayChangePct >= 50 && vwap && vwap < price) entry = dRound(Math.max(vwap, price * 0.92), 3);
-        else entry = dRound(price * 0.98, 3);
-
-        const stop = dRound(entry * 0.92, 3);
-        const target20 = dRound(entry * 1.20, 3);
-        const target30 = dRound(entry * 1.30, 3);
-
-        // حساب التقييم من 100
-        let score = 0;
-        if (isRunner) score += 18;
-        if (floatNum) {
-          if (floatNum <= 5_000_000) score += 20;
-          else if (floatNum <= 15_000_000) score += 13;
-          else if (floatNum <= 25_000_000) score += 6;
-        }
-        if (vwap && price >= vwap) score += 8;
-        if (track === 'pivot') {
-          if (rsi >= 14 && rsi < 23) score += 22;
-          else if (rsi >= 23 && rsi <= 30) score += 16;
-          else if (rsi > 30 && rsi <= 38) score += 10;
-          if (status.includes('شمعة دوجي') || status.includes('ذيل سفلي')) score += 11;
-          else if (status.includes('ارتداد أخضر')) score += 9;
-          if (status.includes('جفاف سيولة')) score += 7;
-          if (macdBull) score += 10;
-        } else if (track === 'momentum') {
-          const m = status.match(/\+(\d+)%/);
-          if (m) { const sp = parseFloat(m[1]); score += sp >= 50 ? 18 : Math.min(sp * 0.8, 28); }
-          if (currVol >= 2_000_000) score += 14;
-          else if (currVol >= 500_000) score += 9;
-          if (floatRot >= 0.5) score += 8;
-        } else {
-          if (macdBull) score += 6;
-          score = Math.min(score, 52);
-        }
-        if (redFlag) score -= 25;
-        score = dRound(Math.max(0, Math.min(score, 100)), 1);
-
-        const confPct = Math.round(45 + score * 0.43);
-        let grade = '', forecast = '';
-        if (redFlag) {
-          grade = 'C (حذر - خطر تخفيف/إفلاس)';
-          forecast = `توقع تذبذب حاد ومخاطرة مرتفعة لوجود خبر تخفيف أو إفلاس؛ يُفضّل التجنب أو الاكتفاء بمضاربة لحظية بوقف صارم عند $${stop}.`;
-        } else if (track === 'outside') {
-          grade = '⚪ خارج شروط الاستراتيجية حالياً';
-          const mainR = reasons.length ? reasons.slice(0, 2).join(' • ') : 'لا يحقق شروط الارتكاز أو الزخم';
-          forecast = `السهم غير مؤهل للدخول حالياً وفق شروط الرادار (${mainR}). راقب اقترابه من دعم $${entry} أو اختراقه مع سيولة واضحة قبل التفكير بالدخول.`;
-        } else if (track === 'pivot') {
-          grade = score >= 88 ? 'A+ (ارتكاز مكتمل)' : (score >= 75 ? 'A (ارتكاز قوي)' : (score >= 60 ? 'B (ارتكاز جيد)' : 'C (مراقبة القاع)'));
-          const resNote = r1 ? ` ومقاومة $${r1}` : '';
-          const dryNote = currVol < 15_000 ? ' (⚠️ سيولة جافة جداً - استخدم أمر محدد Limit وتجنب الشراء بأمر سوق)' : '';
-          forecast = `توقع ارتداد فني نحو $${target20} (+20%)${resNote}، بشرط تماسك السعر في منطقة الطلب ($${entry}) وعدم كسر وقف $${stop}.${dryNote}`;
-        } else if (status.includes('ممتد')) {
-          grade = 'B (ممتد - انتظر تراجع)';
-          forecast = `السهم ممتد؛ يُرجّح تراجعه لاختبار منطقة $${entry} (قرب VWAP) قبل استئناف الصعود نحو $${target20}، ويلغى السيناريو بكسر $${stop}.`;
-        } else {
-          grade = score >= 88 ? 'A+ (زخم قيادي)' : (score >= 75 ? 'A (زخم قوي)' : (score >= 60 ? 'B (زخم جيد)' : 'C (زخم للمراقبة)'));
-          const supRef = vwap ? `VWAP ($${vwap})` : `دعم $${entry}`;
-          forecast = `توقع استمرار الموجة نحو هدف $${target20} (+20%)، بشرط الثبات أعلى ${supRef} وعدم كسر وقف $${stop}.`;
-        }
-
-        const exRaw = String(meta.exchangeName || 'nasdaq').toLowerCase();
-        const ceExch = exRaw.includes('amex') || exRaw.includes('ase') ? 'nyseamerican' : (exRaw.includes('nyse') ? 'nyse' : 'nasdaq');
-
-        const stockObj = {
-          symbol: raw,
-          name: meta.longName || meta.shortName || (existingRadar && existingRadar.name) || raw,
-          price,
-          track,
-          status,
-          reasons,
-          session: session.code,
-          rsi,
-          ma20,
-          vwap,
-          macd_bullish: macdBull,
-          red_flag: redFlag,
-          float: floatStr,
-          volume: dFmtShares(currVol),
-          float_rotation: floatRot,
-          r1,
-          breakdown_head,
-          former_runner: isRunner,
-          max_spike: bestSpike,
-          ce_exchange: ceExch,
-          entry,
-          stop,
-          target20,
-          target30,
-          scanned_at: `فحص مباشر ${dKsaTime()}`,
-          news: newsTranslated,
-          short_avail: existingRadar ? existingRadar.short_avail : '—',
-          short_avail_num: existingRadar ? existingRadar.short_avail_num : null,
-          borrow_fee: existingRadar ? existingRadar.borrow_fee : '—',
-          borrow_fee_num: existingRadar ? existingRadar.borrow_fee_num : null,
-          score,
-          confidence_pct: confPct,
-          confidence_grade: grade,
-          forecast
-        };
-
-        title.textContent = `⚡ نتيجة الفحص المباشر لـ $${raw} • ${session.label} (عرض فقط - لا يُحفظ)`;
-        slot.innerHTML = renderStockCardHtml(stockObj, 0, { isInstant: true });
+          <div class="links-row">
+            <a class="ext-link" href="https://www.tradingview.com/chart/?symbol=${encodeURIComponent(sym)}" target="_blank" rel="noopener">📈 TradingView</a>
+            <a class="ext-link" href="https://finance.yahoo.com/quote/${encodeURIComponent(sym)}" target="_blank" rel="noopener">🔎 Yahoo Finance</a>
+          </div>
+        `;
       } catch (err) {
-        title.textContent = `⚠️ تعذر فحص $${raw}`;
-        slot.innerHTML = `<div class="empty-state" style="padding:20px;"><strong>${esc(err.message || 'حدث خطأ أثناء الاتصال')}</strong>تأكد من صحة رمز السهم وجرّب الضغط على «⚡ فحص فوري» مرة أخرى.</div>`;
+        if (localMatch) {
+          body.innerHTML = `
+            <div style="color:#fbbf24;font-size:0.84rem;margin-bottom:8px;">تعذر السحب اللحظي المباشر من المتصفح، لكن السهم موجود في آخر مسح للرادار:</div>
+            <div class="forecast-box">
+              <strong>${esc(localMatch.symbol)}</strong> — السعر: ${fmtPrice(localMatch.price)} | RSI: ${esc(localMatch.rsi)} | الدخول: ${fmtPrice(localMatch.entry)} | الوقف: ${fmtPrice(localMatch.stop)} | +20%: ${fmtPrice(localMatch.target20)}
+            </div>
+          `;
+        } else {
+          body.innerHTML = `
+            <div style="color:#f87171;font-size:0.86rem;margin-bottom:10px;">
+              تعذر سحب بيانات <strong>${esc(sym)}</strong> حالياً (${esc(err.message || "خطأ اتصال")}). تأكد من صحة الرمز أو أعد المحاولة.
+            </div>
+            <div class="links-row">
+              <button type="button" class="btn btn-cyan" style="padding:6px 12px;font-size:0.8rem;" onclick="runQuickSearch('${esc(sym)}')">🔄 إعادة المحاولة</button>
+              <a class="ext-link" href="https://www.tradingview.com/chart/?symbol=${encodeURIComponent(sym)}" target="_blank" rel="noopener">📈 افتح في TradingView</a>
+              <a class="ext-link" href="https://finance.yahoo.com/quote/${encodeURIComponent(sym)}" target="_blank" rel="noopener">🔎 افتح في Yahoo</a>
+            </div>
+          `;
+        }
       } finally {
         btn.disabled = false;
       }
     }
 
-    /* ==================== TAB 1: RADAR ==================== */
-    function renderStocks() {
-      const grid = document.getElementById('stocksGrid');
-      const all = GLOBAL_DATA.stocks || [];
-      const pivotCnt = all.filter(s => s.track === 'pivot').length;
-      const momCnt = all.filter(s => s.track === 'momentum').length;
+    /* ---------- GITHUB ACTIONS MANUAL SCAN ---------- */
+    function showBanner(msg) {
+      const b = document.getElementById("scanBanner");
+      document.getElementById("scanBannerText").textContent = msg;
+      b.classList.add("show");
+    }
 
-      document.getElementById('fAll').textContent = all.length;
-      document.getElementById('fPivot').textContent = pivotCnt;
-      document.getElementById('fMom').textContent = momCnt;
-      document.getElementById('cntRadar').textContent = all.length;
-
-      const filtered = all.filter(s => {
-        if (currentRadarFilter !== 'all' && s.track !== currentRadarFilter) return false;
-        if (currentSearch) {
-          const q = currentSearch.toLowerCase();
-          return (s.symbol || '').toLowerCase().includes(q) || (s.name || '').toLowerCase().includes(q);
-        }
-        return true;
-      });
-
-      if (!filtered.length) {
-        const searchHint = currentSearch
-          ? `السهم <strong>${esc(currentSearch.toUpperCase())}</strong> غير موجود في قائمة الرادار الحالية — اضغط <strong>⚡ فحص فوري</strong> لتطبيق الاستراتيجية عليه لحظياً.`
-          : 'جرّب تغيير الفلتر أو انتظار السحبة القادمة للرادار.';
-        grid.innerHTML = `<div class="empty-state"><strong>لا توجد أسهم مطابقة في قائمة الرادار</strong>${searchHint}</div>`;
+    async function triggerGitHubScan() {
+      const pat = getSavedPat();
+      if (!pat) {
+        openPatModal();
         return;
       }
 
-      grid.innerHTML = filtered.map((s, idx) => renderStockCardHtml(s, idx)).join('');
-    }
-
-    /* ==================== TAB 2: NASDAQ ADDITIONS / IPOS (RADAR STYLE) ==================== */
-    function classifyIpo(i) {
-      const comp = String(i.company || '').toLowerCase();
-      const exch = String(i.exchange || '');
-      const fNum = parseFloatShares(i.float);
-      const isN100 = exch.toLowerCase().includes('nasdaq-100');
-      const isEtf = comp.includes('etf') || comp.includes('trust') || comp.includes('fund');
-      const isWarrant = comp.includes('warrant') || String(i.symbol || '').endsWith('W');
-      const isSpac = comp.includes('spac') || comp.includes('acquisition');
-      const isLowFloat = fNum !== null && fNum <= 10_000_000 && !isEtf && !isWarrant;
-
-      let assetType = 'سهم عادي (Common)';
-      if (isEtf) assetType = 'صندوق مؤشر (ETF)';
-      else if (isWarrant) assetType = 'ضمانات (Warrants)';
-      else if (isSpac) assetType = 'شركة استحواذ (SPAC)';
-
-      let score = 55;
-      let grade = 'B (متابعة الافتتاح)';
-      let gradeClass = 'grade-blue';
-      let cardClass = 'track-blue';
-      let forecast = 'راقب تفاعل السيولة عند الافتتاح؛ لا تدخل بأمر سوق وانتظر أول تراجع مستقر فوق VWAP على فريم 5 دقائق.';
-
-      if (isN100) {
-        score = 86;
-        grade = 'A+ (إضافة لمؤشر Nasdaq-100)';
-        gradeClass = 'grade-high';
-        cardClass = 'track-purple';
-        forecast = 'إضافة لمؤشر Nasdaq-100 تجذب سيولة صناديق مؤسسية (Index Rebalancing)؛ يُفضّل متابعة الارتدادات فوق الدعم اليومي.';
-      } else if (isWarrant || isEtf) {
-        score = 48;
-        grade = isEtf ? 'C (صندوق ETF - تذبذب محدود)' : 'C (Warrants - مخاطر عالية)';
-        gradeClass = 'grade-danger';
-        cardClass = 'has-redflag';
-        forecast = isEtf
-          ? 'صناديق ETF لا تعطي انفجارات مضاربية سريعة مثل أسهم الفلوت الخفيف؛ للمراقبة السعرية فقط.'
-          : 'عقود Warrants ذات سبريد واسع وتذبذب حاد جداً؛ يُفضّل تجنبها والتركيز على السهم العادي.';
-      } else if (fNum !== null && fNum <= 10_000_000) {
-        score = fNum <= 5_000_000 ? 88 : 80;
-        grade = fNum <= 5_000_000 ? 'A+ (فلوت خفيف جداً - مرشح انفجار)' : 'A (فلوت خفيف - زخم أول يوم)';
-        gradeClass = 'grade-high';
-        cardClass = 'track-pivot';
-        forecast = `فلوت خفيف (${i.float}) يعطي قابلية عالية لحركة قوية يوم الإضافة؛ انتظر تشكل أول موجة ثم ادخل على تراجع VWAP بوقف صارم 2%.`;
-      } else if (isSpac) {
-        score = 62;
-        grade = 'B (SPAC - راقب السيولة)';
-        gradeClass = 'grade-mid';
-        cardClass = 'track-momentum';
-        forecast = 'سهم SPAC جديد؛ غالباً يتحرك بنطاق ضيق ما لم تدخله سيولة مضاربية مفاجئة تتجاوز دوران الفلوت.';
-      }
-
-      return { fNum, isN100, isEtf, isWarrant, isSpac, isLowFloat, assetType, score, grade, gradeClass, cardClass, forecast };
-    }
-
-    function renderIpos() {
-      const rawList = GLOBAL_DATA.ipos || [];
-      document.getElementById('cntIpos').textContent = rawList.length;
-
-      const enriched = rawList.map(i => ({ item: i, meta: classifyIpo(i) }));
-      // ترتيب بحيث تظهر الأفضل (الفلوت الخفيف وإضافات Nasdaq-100) في الأعلى
-      enriched.sort((a, b) => b.meta.score - a.meta.score);
-
-      const lowCnt = enriched.filter(x => x.meta.isLowFloat).length;
-      const newCnt = enriched.filter(x => !x.meta.isN100).length;
-      const n100Cnt = enriched.filter(x => x.meta.isN100).length;
-
-      document.getElementById('iAll').textContent = enriched.length;
-      document.getElementById('iLow').textContent = lowCnt;
-      document.getElementById('iNew').textContent = newCnt;
-      document.getElementById('iN100').textContent = n100Cnt;
-
-      const filtered = enriched.filter(({ item, meta }) => {
-        if (currentIpoFilter === 'lowfloat' && !meta.isLowFloat) return false;
-        if (currentIpoFilter === 'new' && meta.isN100) return false;
-        if (currentIpoFilter === 'n100' && !meta.isN100) return false;
-        if (currentIpoSearch) {
-          const q = currentIpoSearch.toLowerCase();
-          return (item.symbol || '').toLowerCase().includes(q) || (item.company || '').toLowerCase().includes(q);
-        }
-        return true;
-      });
-
-      const el = document.getElementById('iposGrid');
-      if (!filtered.length) {
-        el.innerHTML = `<div class="empty-state"><strong>لا توجد إضافات ناسداك مطابقة حالياً</strong>جرّب تغيير الفلتر أو البحث برمز آخر.</div>`;
-        return;
-      }
-
-      const todayStr = GLOBAL_DATA.date || '';
-
-      el.innerHTML = filtered.map(({ item: i, meta }, idx) => {
-        const isToday = todayStr && i.date === todayStr;
-        const priceClean = cleanPriceRange(i.priceRange);
-        const sym = i.symbol || 'N/A';
-        const tvUrl = `https://www.tradingview.com/chart/?symbol=${encodeURIComponent(sym)}`;
-        const ceUrl = `https://chartexchange.com/symbol/nasdaq-${encodeURIComponent(sym.toLowerCase())}/`;
-        const secUrl = `https://www.sec.gov/edgar/browse/?CIK=${encodeURIComponent(sym)}`;
-
-        return `
-          <article class="stock-card ${meta.cardClass}">
-            <div class="card-top">
-              <div class="sym-block">
-                <div class="sym-row">
-                  <span class="rank-num">#${idx + 1}</span>
-                  <span class="ticker">${esc(sym)}</span>
-                  <span class="track-badge ${meta.isN100 ? 'purple' : 'momentum'}">${meta.isN100 ? '⭐ Nasdaq-100' : '🚀 إدراج جديد'}</span>
-                </div>
-                <div class="company-name" title="${esc(i.company)}">${esc(i.company)}</div>
-              </div>
-              <div class="price-block">
-                <div class="live-date">${esc(i.date || '—')}</div>
-                <div class="scan-time">${isToday ? '⚡ إدراج اليوم' : 'جدول ناسداك'}</div>
-              </div>
-            </div>
-
-            <div class="status-bar">
-              <span class="status-chip ${meta.isLowFloat ? 'good' : (meta.isEtf || meta.isWarrant ? 'danger' : 'cyan')}">${esc(meta.assetType)}</span>
-              ${meta.isLowFloat ? `<span class="status-chip runner">🔥 فلوت خفيف (${esc(i.float)})</span>` : ''}
-              ${isToday ? `<span class="status-chip warn">⚡ اليوم</span>` : ''}
-            </div>
-
-            <div class="forecast-box ${meta.gradeClass}">
-              <div class="conf-header">
-                <span class="conf-grade">🎯 ${esc(meta.grade)}</span>
-                <span class="conf-pct">${meta.score}% أولوية المتابعة</span>
-              </div>
-              <div class="conf-bar-track">
-                <div class="conf-bar-fill" style="width:${meta.score}%"></div>
-              </div>
-              <div class="forecast-text">${esc(meta.forecast)}</div>
-            </div>
-
-            <div class="levels-grid cols-3">
-              <div class="level-box t20">
-                <span class="level-label">الفلوت (Float)</span>
-                <span class="level-val">${esc(i.float || '—')}</span>
-              </div>
-              <div class="level-box entry">
-                <span class="level-label">تاريخ الإضافة</span>
-                <span class="level-val">${esc(i.date || '—')}</span>
-              </div>
-              <div class="level-box purple">
-                <span class="level-label">السعر / النطاق</span>
-                <span class="level-val" style="font-size:0.74rem;">${esc(priceClean)}</span>
-              </div>
-            </div>
-
-            <div class="links-row">
-              <a class="ext-link" href="${tvUrl}" target="_blank" rel="noopener">📈 TradingView</a>
-              <a class="ext-link" href="${ceUrl}" target="_blank" rel="noopener">📊 ChartExchange</a>
-              <a class="ext-link" href="${secUrl}" target="_blank" rel="noopener">📑 ملفات SEC</a>
-            </div>
-          </article>
-        `;
-      }).join('');
-    }
-
-    /* ==================== TAB 3: EARNINGS (RADAR STYLE) ==================== */
-    function analyzeEarning(e) {
-      const sent = e.sentiment || 'neutral';
-      const fc = parseEpsNum(e.eps);
-      const ly = parseEpsNum(e.lastYearEps);
-      const timeStr = String(e.time || 'غير محدد');
-      const isPre = timeStr.includes('قبل');
-      const isAfter = timeStr.includes('بعد');
-
-      let deltaText = '—';
-      let deltaClass = '';
-      let pctBar = 55;
-      let grade = 'B (توقع محايد - راقب المفاجأة)';
-      let gradeClass = 'grade-blue';
-      let cardClass = 'track-blue';
-      let badgeText = '⚪ محايد';
-      let badgeClass = 'neutral';
-      let forecast = 'لا توجد تقديرات مقارنة مكتملة؛ يُفضّل مراقبة رد فعل الفجوة السعرية بعد صدور الإعلان بدل الدخول المسبق.';
-
-      if (fc !== null && ly !== null) {
-        const diff = fc - ly;
-        if (Math.abs(ly) > 0.001) {
-          const pctChg = (diff / Math.abs(ly)) * 100;
-          deltaText = (pctChg >= 0 ? '+' : '') + Math.round(pctChg) + '%';
-        } else {
-          deltaText = (diff >= 0 ? '+' : '') + '$' + diff.toFixed(2);
-        }
-        deltaClass = diff > 0 ? 't20' : (diff < 0 ? 'stop' : '');
-      }
-
-      if (sent === 'positive') {
-        pctBar = 82;
-        grade = 'A (نمو متوقع في الربحية EPS)';
-        gradeClass = 'grade-high';
-        cardClass = 'track-pivot';
-        badgeText = '🟢 توقع إيجابي';
-        badgeClass = 'pivot';
-        forecast = `تقديرات EPS (${e.eps}) أعلى من العام الماضي (${e.lastYearEps})؛ راقب فجوة الافتتاح وتماسك السعر أعلى VWAP لتأكيد استمرار الزخم.`;
-      } else if (sent === 'negative') {
-        pctBar = 42;
-        grade = 'C (تراجع متوقع في الربحية EPS)';
-        gradeClass = 'grade-danger';
-        cardClass = 'has-redflag';
-        badgeText = '🔴 توقع سلبي';
-        badgeClass = 'danger';
-        forecast = `تقديرات EPS (${e.eps}) أقل من العام الماضي (${e.lastYearEps})؛ مخاطرة فجوة هابطة مرتفعة — لا يُنصح بالاحتفاظ قبل الإعلان.`;
-      }
-
-      return { isPre, isAfter, deltaText, deltaClass, pctBar, grade, gradeClass, cardClass, badgeText, badgeClass, forecast };
-    }
-
-    function renderEarnings() {
-      const list = GLOBAL_DATA.earnings || [];
-      document.getElementById('cntEarnings').textContent = list.length;
-
-      const enriched = list.map(e => ({ item: e, meta: analyzeEarning(e) }));
-
-      document.getElementById('eAll').textContent = enriched.length;
-      document.getElementById('ePos').textContent = enriched.filter(x => x.item.sentiment === 'positive').length;
-      document.getElementById('eNeg').textContent = enriched.filter(x => x.item.sentiment === 'negative').length;
-      document.getElementById('ePre').textContent = enriched.filter(x => x.meta.isPre).length;
-      document.getElementById('eAfter').textContent = enriched.filter(x => x.meta.isAfter).length;
-
-      const filtered = enriched.filter(({ item, meta }) => {
-        if (currentEarningsFilter === 'positive' && item.sentiment !== 'positive') return false;
-        if (currentEarningsFilter === 'negative' && item.sentiment !== 'negative') return false;
-        if (currentEarningsFilter === 'pre' && !meta.isPre) return false;
-        if (currentEarningsFilter === 'after' && !meta.isAfter) return false;
-        if (currentEarningsSearch) {
-          const q = currentEarningsSearch.toLowerCase();
-          return (item.symbol || '').toLowerCase().includes(q) || (item.date || '').includes(q);
-        }
-        return true;
-      });
-
-      const el = document.getElementById('earningsGrid');
-      if (!filtered.length) {
-        el.innerHTML = `<div class="empty-state"><strong>لا توجد إعلانات أرباح مطابقة حالياً</strong>جرّب تغيير الفلتر أو البحث برمز آخر.</div>`;
-        return;
-      }
-
-      const todayStr = GLOBAL_DATA.date || '';
-
-      el.innerHTML = filtered.map(({ item: e, meta }, idx) => {
-        const isToday = todayStr && e.date === todayStr;
-        const sym = e.symbol || 'N/A';
-        const mcapCompact = fmtCompactMoney(e.revenue);
-        const timeIcon = meta.isPre ? '🌅 ' : (meta.isAfter ? '🌙 ' : '🕒 ');
-        const tvUrl = `https://www.tradingview.com/chart/?symbol=${encodeURIComponent(sym)}`;
-        const ceUrl = `https://chartexchange.com/symbol/nasdaq-${encodeURIComponent(sym.toLowerCase())}/`;
-        const nasdaqUrl = `https://www.nasdaq.com/market-activity/stocks/${encodeURIComponent(sym.toLowerCase())}/earnings`;
-
-        return `
-          <article class="stock-card ${meta.cardClass}">
-            <div class="card-top">
-              <div class="sym-block">
-                <div class="sym-row">
-                  <span class="rank-num">#${idx + 1}</span>
-                  <span class="ticker">${esc(sym)}</span>
-                  <span class="track-badge ${meta.badgeClass}">${meta.badgeText}</span>
-                </div>
-                <div class="company-name">إعلان نتائج ربع سنوية • ${esc(e.time || 'غير محدد')}</div>
-              </div>
-              <div class="price-block">
-                <div class="live-date">${esc(e.date || '—')}</div>
-                <div class="scan-time">${isToday ? '⚡ إعلان اليوم' : 'الأسبوع الحالي'}</div>
-              </div>
-            </div>
-
-            <div class="status-bar">
-              <span class="status-chip ${meta.isPre ? 'warn' : (meta.isAfter ? 'runner' : '')}">${timeIcon}${esc(e.time || 'غير محدد')}</span>
-              ${isToday ? `<span class="status-chip cyan">⚡ اليوم</span>` : ''}
-            </div>
-
-            <div class="forecast-box ${meta.gradeClass}">
-              <div class="conf-header">
-                <span class="conf-grade">🎯 ${esc(meta.grade)}</span>
-                <span class="conf-pct">${meta.deltaText !== '—' ? 'تغير EPS: ' + meta.deltaText : 'تقييم الأرباح'}</span>
-              </div>
-              <div class="conf-bar-track">
-                <div class="conf-bar-fill" style="width:${meta.pctBar}%"></div>
-              </div>
-              <div class="forecast-text">${esc(meta.forecast)}</div>
-            </div>
-
-            <div class="levels-grid">
-              <div class="level-box entry">
-                <span class="level-label">توقع EPS</span>
-                <span class="level-val">${esc(e.eps || '—')}</span>
-              </div>
-              <div class="level-box">
-                <span class="level-label">العام الماضي</span>
-                <span class="level-val" style="color:var(--text-dim);">${esc(e.lastYearEps || '—')}</span>
-              </div>
-              <div class="level-box ${meta.deltaClass || 'orange'}">
-                <span class="level-label">التغير %</span>
-                <span class="level-val">${esc(meta.deltaText)}</span>
-              </div>
-              <div class="level-box t30">
-                <span class="level-label">القيمة السوقية</span>
-                <span class="level-val">${esc(mcapCompact)}</span>
-              </div>
-            </div>
-
-            <div class="links-row">
-              <a class="ext-link" href="${tvUrl}" target="_blank" rel="noopener">📈 TradingView</a>
-              <a class="ext-link" href="${ceUrl}" target="_blank" rel="noopener">📊 ChartExchange</a>
-              <a class="ext-link" href="${nasdaqUrl}" target="_blank" rel="noopener">💰 تفاصيل الأرباح</a>
-            </div>
-          </article>
-        `;
-      }).join('');
-    }
-
-    /* ==================== TAB 4: MARKET NEWS ==================== */
-    function renderNews() {
-      const list = GLOBAL_DATA.news || [];
-      document.getElementById('cntNews').textContent = list.length;
-      const el = document.getElementById('newsGrid');
-      const filtered = list.filter(n => {
-        if (currentNewsFilter !== 'all' && n.sentiment !== currentNewsFilter) return false;
-        if (currentNewsSearch) {
-          const q = currentNewsSearch.toLowerCase();
-          return (n.symbol || '').toLowerCase().includes(q) || (n.title || '').toLowerCase().includes(q);
-        }
-        return true;
-      });
-      if (!filtered.length) {
-        el.innerHTML = `<div class="empty-state"><strong>لا توجد أخبار ضمن هذا التصنيف</strong></div>`;
-        return;
-      }
-      el.innerHTML = filtered.map(n => {
-        const accent = n.sentiment === 'positive' ? 'var(--neon-green)' : (n.sentiment === 'negative' ? 'var(--neon-red)' : 'var(--neon-cyan)');
-        return `
-          <a class="info-card" href="${esc(n.link)}" target="_blank" rel="noopener" style="text-decoration:none;--card-accent:${accent};">
-            <div class="info-head">
-              <div style="display:flex;align-items:center;gap:8px;">
-                <span class="sent-dot ${esc(n.sentiment || 'neutral')}" style="margin-top:0;"></span>
-                <span class="info-sym">${esc(n.symbol || 'السوق العام')}</span>
-              </div>
-              <span style="font-size:0.72rem;color:var(--text-muted);">${esc(n.publisher || '')}</span>
-            </div>
-            <div style="font-size:0.86rem;color:var(--text-main);font-weight:600;line-height:1.5;">${esc(n.title)}</div>
-            <div class="info-footer">
-              <span>🕒 ${esc(n.published_at || '')}</span>
-            </div>
-          </a>
-        `;
-      }).join('');
-    }
-
-    /* ==================== TAB 5: HISTORY / PERFORMANCE ==================== */
-    function classifyHistoryStatus(h) {
-      const st = String(h.status || '');
-      const mx = Number(h.max_pct || 0);
-      const t30 = h.target30 || (h.entry ? Number((h.entry * 1.30).toFixed(3)) : null);
-      if (st === 'حقق هدف 30%' || (st.includes('حقق') && mx >= 30)) {
-        return { key: 'win30', label: '🚀 حقق هدف +30%', badge: 'win30', cardClass: 'track-purple' };
-      }
-      if (st === 'حقق هدف 20%' || st === 'حقق الهدف' || st.includes('حقق')) {
-        return { key: 'win20', label: '🎯 حقق هدف +20%', badge: 'win', cardClass: 'track-pivot' };
-      }
-      if (st === 'ضرب الوقف') {
-        return { key: 'stop', label: '🛑 ضرب الوقف', badge: 'loss', cardClass: 'has-redflag' };
-      }
-      if (st.includes('فشل') || st.includes('انتهى')) {
-        return { key: 'expired', label: '⏱️ انتهى اليوم', badge: 'expired', cardClass: 'track-momentum' };
-      }
-      return { key: 'active', label: '🔵 نشط (باقي)', badge: 'active', cardClass: 'track-blue' };
-    }
-
-    function renderHistory() {
-      const allList = GLOBAL_DATA.history || [];
-      document.getElementById('cntHistory').textContent = allList.length;
-
-      const classified = allList.map(h => ({ item: h, meta: classifyHistoryStatus(h) }));
-
-      const win30List = classified.filter(x => x.meta.key === 'win30');
-      const win20List = classified.filter(x => x.meta.key === 'win20');
-      const activeList = classified.filter(x => x.meta.key === 'active');
-      const stopList = classified.filter(x => x.meta.key === 'stop');
-      const expiredList = classified.filter(x => x.meta.key === 'expired');
-
-      // تحديث عدادات أزرار الحالة
-      document.getElementById('hAll').textContent = classified.length;
-      document.getElementById('hWin30').textContent = win30List.length;
-      document.getElementById('hWin20').textContent = win20List.length;
-      document.getElementById('hActive').textContent = activeList.length;
-      document.getElementById('hStop').textContent = stopList.length;
-      document.getElementById('hExpired').textContent = expiredList.length;
-
-      // تحديث بطاقات الـ KPI
-      const totalWins = win30List.length + win20List.length;
-      const totalLosses = stopList.length + expiredList.length;
-      const resolved = totalWins + totalLosses;
-
-      document.getElementById('kpiTotal').textContent = classified.length;
-      document.getElementById('kpiScopeSub').textContent = 'كل المسارات';
-
-      document.getElementById('kpiWin30').textContent = win30List.length;
-      document.getElementById('kpiWin20').textContent = win20List.length;
-      document.getElementById('kpiTotalWinsSub').textContent = `إجمالي الناجح (+20% فأكثر): ${totalWins}`;
-      document.getElementById('kpiActive').textContent = activeList.length;
-      document.getElementById('kpiStopped').textContent = stopList.length;
-      document.getElementById('kpiExpiredSub').textContent = `انتهى اليوم بلا هدف: ${expiredList.length}`;
-
-      document.getElementById('kpiWinRate').textContent = resolved ? Math.round((totalWins / resolved) * 100) + '%' : '—';
-      const avgMax = classified.length
-        ? (classified.reduce((acc, x) => acc + Number(x.item.max_pct || 0), 0) / classified.length).toFixed(1) + '%'
-        : '—';
-      document.getElementById('kpiAvgMaxSub').textContent = `متوسط أعلى صعود: ${avgMax}`;
-
-      // تطبيق فلتر الحالة
-      const filtered = classified.filter(({ item, meta }) => {
-        if (currentHistoryFilter !== 'all' && meta.key !== currentHistoryFilter) return false;
-        return true;
-      });
-
-      const el = document.getElementById('historyGrid');
-      if (!filtered.length) {
-        const msg = allList.length === 0
-          ? '<strong>سجل «مستوانا» جاهز للانطلاقة الجديدة 🚀</strong>تم تصفير نتائج التجارب السابقة ليبدأ القياس الرسمي النظيف بالنسخة المطوّرة ابتداءً من جلسة اليوم.'
-          : '<strong>لا توجد صفقات مطابقة لهذا الفلتر</strong>جرّب اختيار مسار أو حالة أخرى من الأعلى.';
-        el.innerHTML = `<div class="empty-state">${msg}</div>`;
-        return;
-      }
-
-      el.innerHTML = filtered.map(({ item: h, meta }, idx) => {
-        const isPivot = h.track === 'pivot';
-        const chg = Number(h.change_pct || 0);
-        const mx = Number(h.max_pct || 0);
-        const t30 = h.target30 || (h.entry ? Number((h.entry * 1.30).toFixed(3)) : null);
-        const tvUrl = `https://www.tradingview.com/chart/?symbol=${encodeURIComponent(h.symbol)}`;
-
-        return `
-          <article class="stock-card ${meta.cardClass}">
-            <div class="card-top">
-              <div class="sym-block">
-                <div class="sym-row">
-                  <span class="rank-num">#${idx + 1}</span>
-                  <span class="ticker">${esc(h.symbol)}</span>
-                  <span class="track-badge ${isPivot ? 'pivot' : 'momentum'}">${isPivot ? '🟢 ارتكاز' : '🟠 زخم'}</span>
-                </div>
-                <div class="company-name">📅 ${esc(h.date || '—')} • 🕒 ${esc(h.scanned_at || '—')}</div>
-              </div>
-              <div class="price-block">
-                <span class="badge-pill ${meta.badge}">${meta.label}</span>
-              </div>
-            </div>
-
-            <div class="levels-grid">
-              <div class="level-box entry">
-                <span class="level-label">سعر الإشارة</span>
-                <span class="level-val">${fmtPrice(h.signal_price)}</span>
-              </div>
-              <div class="level-box">
-                <span class="level-label">السعر الحالي</span>
-                <span class="level-val" style="color:#fff;">${fmtPrice(h.current_price)}</span>
-              </div>
-              <div class="level-box ${chg >= 0 ? 't20' : 'stop'}">
-                <span class="level-label">التغير الحالي</span>
-                <span class="level-val">${chg >= 0 ? '+' : ''}${chg}%</span>
-              </div>
-              <div class="level-box ${mx >= 30 ? 'purple' : (mx >= 20 ? 't20' : 't30')}">
-                <span class="level-label">أعلى صعود</span>
-                <span class="level-val">${mx >= 0 ? '+' : ''}${mx}%</span>
-              </div>
-            </div>
-
-            <div class="levels-grid cols-3">
-              <div class="level-box stop">
-                <span class="level-label">🛑 الوقف</span>
-                <span class="level-val">${fmtPrice(h.stop)}</span>
-              </div>
-              <div class="level-box t20">
-                <span class="level-label">🎯 هدف 20%</span>
-                <span class="level-val">${fmtPrice(h.target20)}</span>
-              </div>
-              <div class="level-box purple">
-                <span class="level-label">🚀 هدف 30%</span>
-                <span class="level-val">${fmtPrice(t30)}</span>
-              </div>
-            </div>
-
-            <div class="links-row">
-              <a class="ext-link" href="${tvUrl}" target="_blank" rel="noopener">📈 فتح الشارت في TradingView</a>
-            </div>
-          </article>
-        `;
-      }).join('');
-    }
-
-    async function loadData(force = false) {
-      const btn = document.querySelector('.refresh-btn');
-      if (force && btn) btn.textContent = '⏳ جاري التحديث...';
-      try {
-        const res = await fetch('data.json?t=' + Date.now(), { cache: 'no-store' });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        GLOBAL_DATA = await res.json();
-
-        document.getElementById('sessionBadge').textContent = GLOBAL_DATA.session || 'رادار حي';
-        document.getElementById('updatedAt').textContent = GLOBAL_DATA.updated_at || '';
-
-        renderStocks();
-        renderIpos();
-        renderEarnings();
-        renderNews();
-        renderHistory();
-      } catch (err) {
-        document.getElementById('stocksGrid').innerHTML = `
-          <div class="empty-state"><strong>تعذر تحميل ملف data.json</strong>تأكد من وجود data.json في نفس المجلد ثم أعد التحديث.</div>
-        `;
-      } finally {
-        if (force && btn) btn.textContent = '🔄 تحديث';
-      }
-    }
-
-    /* Event Listeners */
-    document.getElementById('mainTabs').addEventListener('click', e => {
-      const btn = e.target.closest('.tab-btn');
-      if (!btn) return;
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-      btn.classList.add('active');
-      document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
-    });
-
-    document.getElementById('radarFilters').addEventListener('click', e => {
-      const btn = e.target.closest('.filter-pill');
-      if (!btn) return;
-      document.querySelectorAll('#radarFilters .filter-pill').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      currentRadarFilter = btn.dataset.filter;
-      renderStocks();
-    });
-
-    document.getElementById('stockSearch').addEventListener('input', e => {
-      currentSearch = e.target.value.trim();
-      renderStocks();
-    });
-
-    document.getElementById('stockSearch').addEventListener('keydown', e => {
-      if (e.key === 'Enter') {
-        e.preventDefault();
-        analyzeAnyStock();
-      }
-    });
-
-    document.getElementById('ipoFilters').addEventListener('click', e => {
-      const btn = e.target.closest('.filter-pill');
-      if (!btn) return;
-      document.querySelectorAll('#ipoFilters .filter-pill').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      currentIpoFilter = btn.dataset.ifilter;
-      renderIpos();
-    });
-
-    document.getElementById('ipoSearch').addEventListener('input', e => {
-      currentIpoSearch = e.target.value.trim();
-      renderIpos();
-    });
-
-    document.getElementById('earningsFilters').addEventListener('click', e => {
-      const btn = e.target.closest('.filter-pill');
-      if (!btn) return;
-      document.querySelectorAll('#earningsFilters .filter-pill').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      currentEarningsFilter = btn.dataset.efilter;
-      renderEarnings();
-    });
-
-    document.getElementById('earningsSearch').addEventListener('input', e => {
-      currentEarningsSearch = e.target.value.trim();
-      renderEarnings();
-    });
-
-    document.getElementById('newsFilters').addEventListener('click', e => {
-      const btn = e.target.closest('.filter-pill');
-      if (!btn) return;
-      document.querySelectorAll('#newsFilters .filter-pill').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      currentNewsFilter = btn.dataset.nfilter;
-      renderNews();
-    });
-
-    document.getElementById('newsSearch').addEventListener('input', e => {
-      currentNewsSearch = e.target.value.trim();
-      renderNews();
-    });
-
-    document.getElementById('historyFilters').addEventListener('click', e => {
-      const btn = e.target.closest('.filter-pill');
-      if (!btn) return;
-      document.querySelectorAll('#historyFilters .filter-pill').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      currentHistoryFilter = btn.dataset.hfilter;
-      renderHistory();
-    });
-
-
-    /* ==================== MANUAL MARKET SCAN (GITHUB ACTIONS) ==================== */
-    const GH_OWNER = 'ndahash-rgb';
-    const GH_REPO = 'stock-radar';
-    const GH_TOKEN_KEY = 'stock_radar_gh_token';
-    let isManualScanning = false;
-    let runScanAfterTokenSave = false;
-
-    function getGhToken() {
-      try { return localStorage.getItem(GH_TOKEN_KEY) || ''; } catch { return ''; }
-    }
-
-    function openTokenModal(autoRunAfter = false) {
-      runScanAfterTokenSave = autoRunAfter;
-      const existing = getGhToken();
-      const input = document.getElementById('ghTokenInput');
-      const clearBtn = document.getElementById('clearTokenBtn');
-      input.value = existing;
-      clearBtn.style.display = existing ? 'inline-block' : 'none';
-      document.getElementById('tokenModalBackdrop').classList.add('show');
-      setTimeout(() => input.focus(), 50);
-    }
-
-    function closeTokenModal() {
-      document.getElementById('tokenModalBackdrop').classList.remove('show');
-      runScanAfterTokenSave = false;
-    }
-
-    function saveTokenAndMaybeScan() {
-      const val = document.getElementById('ghTokenInput').value.trim();
-      if (!val) {
-        alert('الرجاء لصق مفتاح GitHub أولاً.');
-        return;
-      }
-      try { localStorage.setItem(GH_TOKEN_KEY, val); } catch {}
-      const shouldRun = runScanAfterTokenSave;
-      closeTokenModal();
-      if (shouldRun) {
-        triggerManualScan();
-      } else {
-        showScanBanner('✅ تم حفظ مفتاح GitHub بنجاح في متصفحك. يمكنك الآن الضغط على «⚡ مسح السوق الآن».', 'success');
-      }
-    }
-
-    function clearGhToken() {
-      try { localStorage.removeItem(GH_TOKEN_KEY); } catch {}
-      closeTokenModal();
-      showScanBanner('🗑️ تم حذف مفتاح GitHub من المتصفح.', '');
-    }
-
-    function showScanBanner(htmlText, state = '', extraActionHtml = '') {
-      const banner = document.getElementById('scanBanner');
-      const textEl = document.getElementById('scanBannerText');
-      const actionsEl = document.getElementById('scanBannerActions');
-      banner.className = 'scan-banner show' + (state ? ' ' + state : '');
-      textEl.innerHTML = htmlText;
-      actionsEl.innerHTML = `${extraActionHtml}<button type="button" class="close-instant-btn" onclick="hideScanBanner()">✕ إغلاق</button>`;
-    }
-
-    function hideScanBanner() {
-      document.getElementById('scanBanner').classList.remove('show');
-    }
-
-    function sleep(ms) {
-      return new Promise(resolve => setTimeout(resolve, ms));
-    }
-
-    async function ghApiFetch(path, token, options = {}) {
-      const res = await fetch(`https://api.github.com/repos/${GH_OWNER}/${GH_REPO}${path}`, {
-        ...options,
-        headers: {
-          'Accept': 'application/vnd.github+json',
-          'Authorization': `Bearer ${token}`,
-          'X-GitHub-Api-Version': '2022-11-28',
-          ...(options.headers || {})
-        }
-      });
-      return res;
-    }
-
-    async function resolveWorkflowId(token) {
-      const res = await ghApiFetch('/actions/workflows', token);
-      if (res.status === 401 || res.status === 403) {
-        throw new Error('TOKEN_ERROR');
-      }
-      if (!res.ok) {
-        throw new Error(`فشل الاتصال بـ GitHub (HTTP ${res.status})`);
-      }
-      const data = await res.json();
-      const workflows = (data.workflows || []).filter(w => w.state === 'active');
-      if (!workflows.length) {
-        throw new Error('لم يتم العثور على ملف Workflow فعّال في المستودع.');
-      }
-      const preferred =
-        workflows.find(w => /stock\s*radar/i.test(w.name || '')) ||
-        workflows.find(w => /update/i.test(w.path || '')) ||
-        workflows[0];
-      return preferred.id;
-    }
-
-    async function triggerManualScan() {
-      if (isManualScanning) return;
-
-      const token = getGhToken();
-      if (!token) {
-        openTokenModal(true);
-        return;
-      }
-
-      isManualScanning = true;
-      const btn = document.getElementById('manualScanBtn');
-      const prevUpdatedAt = GLOBAL_DATA.updated_at || '';
-      const prevSymbols = new Set((GLOBAL_DATA.stocks || []).map(s => s.symbol));
-      const dispatchStartMs = Date.now();
-
-      if (btn) {
-        btn.disabled = true;
-        btn.textContent = '⏳ جاري المسح...';
-      }
+      const btn = document.getElementById("scanNowBtn");
+      btn.disabled = true;
+      showBanner("⏳ جاري إرسال أمر المسح إلى GitHub Actions...");
+
+      const headers = {
+        "Authorization": `Bearer ${pat}`,
+        "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28"
+      };
 
       try {
-        showScanBanner('⏳ جاري الاتصال بـ GitHub وإرسال أمر مسح السوق...');
+        const wfRes = await fetchWithTimeout(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/actions/workflows`, { headers }, 10000);
+        if (!wfRes.ok) throw new Error("فشل التحقق من المفتاح (كود " + wfRes.status + ")");
+        const wfData = await wfRes.json();
+        const workflows = (wfData.workflows || []).filter(w => w.state === "active");
+        const targetWf = workflows.find(w => /scan|radar|main/i.test(w.path || w.name)) || workflows[0];
+        if (!targetWf) throw new Error("لم يتم العثور على Workflow فعّال في المستودع");
 
-        const wfId = await resolveWorkflowId(token);
+        const dispRes = await fetchWithTimeout(
+          `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/actions/workflows/${targetWf.id}/dispatches`,
+          { method: "POST", headers: { ...headers, "Content-Type": "application/json" }, body: JSON.stringify({ ref: "main" }) },
+          10000
+        );
+        if (dispRes.status !== 204 && !dispRes.ok) throw new Error("تعذر تشغيل المسح (كود " + dispRes.status + ")");
 
-        // محاولة الإطلاق على فرع main ثم master كاحتياط
-        let dispRes = await ghApiFetch(`/actions/workflows/${wfId}/dispatches`, token, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ ref: 'main' })
-        });
-        if (dispRes.status === 422) {
-          dispRes = await ghApiFetch(`/actions/workflows/${wfId}/dispatches`, token, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ ref: 'master' })
-          });
-        }
-        if (dispRes.status === 401 || dispRes.status === 403) {
-          throw new Error('TOKEN_ERROR');
-        }
-        if (!dispRes.ok) {
-          throw new Error(`تعذر إطلاق السكانر (HTTP ${dispRes.status})`);
-        }
+        showBanner("🚀 بدأ المسح فعلياً على GitHub Actions... سيتم تحديث الشاشة تلقائياً عند الانتهاء.");
+        pollWorkflowStatus(targetWf.id, headers);
+      } catch (e) {
+        showBanner("❌ " + (e.message || "حدث خطأ أثناء تشغيل المسح"));
+        btn.disabled = false;
+      }
+    }
 
-        showScanBanner('📡 تم إطلاق السكانر! في انتظار بدء قراءة السوق...');
-        await sleep(4000);
-
-        let targetRun = null;
-        const maxWaitMs = 210000; // 3.5 دقائق كحد أقصى
-
-        while (Date.now() - dispatchStartMs < maxWaitMs) {
-          const elapsedSec = Math.round((Date.now() - dispatchStartMs) / 1000);
-          const runsRes = await ghApiFetch(`/actions/workflows/${wfId}/runs?per_page=5`, token);
-          if (runsRes.ok) {
-            const runsData = await runsRes.json();
-            const runs = runsData.workflow_runs || [];
-            if (!targetRun) {
-              targetRun = runs.find(r => new Date(r.created_at).getTime() >= dispatchStartMs - 15000);
-            } else {
-              const updatedRun = runs.find(r => r.id === targetRun.id);
-              if (updatedRun) targetRun = updatedRun;
-            }
-          }
-
-          if (targetRun) {
-            const runLink = `<a class="ext-link" style="flex:none;padding:4px 10px;" href="${esc(targetRun.html_url)}" target="_blank" rel="noopener">عرض السجل ↗</a>`;
-            if (targetRun.status === 'completed') {
-              if (targetRun.conclusion !== 'success') {
-                showScanBanner(`⚠️ انتهى التشغيل بحالة (${esc(targetRun.conclusion || 'فشل')}). راجع سجل التنفيذ في GitHub.`, 'error', runLink);
+    async function pollWorkflowStatus(workflowId, headers) {
+      const btn = document.getElementById("scanNowBtn");
+      let attempts = 0;
+      const poll = async () => {
+        attempts++;
+        try {
+          const r = await fetchWithTimeout(
+            `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/actions/workflows/${workflowId}/runs?per_page=1`,
+            { headers },
+            10000
+          );
+          if (r.ok) {
+            const d = await r.json();
+            const run = d.workflow_runs && d.workflow_runs[0];
+            if (run) {
+              if (run.status === "completed") {
+                if (run.conclusion === "success") {
+                  showBanner("✅ اكتمل المسح بنجاح! جاري تحديث الأسهم و«مستوانا»...");
+                  setTimeout(() => { loadData(); btn.disabled = false; }, 3000);
+                } else {
+                  showBanner(`⚠️ انتهى التشغيل بحالة: ${run.conclusion}`);
+                  btn.disabled = false;
+                }
                 return;
+              } else {
+                showBanner(`⏳ السكانر يعمل الآن (${run.status === "in_progress" ? "قيد التنفيذ" : "في الانتظار"})...`);
               }
-              break;
             }
-            const phaseLabel = targetRun.status === 'in_progress'
-              ? '📡 السكانر يقرأ السوق الآن ويحلل الأسهم...'
-              : '⏳ السكانر في قائمة الانتظار للبدء...';
-            showScanBanner(`${phaseLabel} <span class="mono" style="color:var(--neon-cyan)">(${elapsedSec}s)</span>`, '', runLink);
-          } else {
-            showScanBanner(`⏳ جاري تجهيز السكانر على GitHub... <span class="mono" style="color:var(--neon-cyan)">(${elapsedSec}s)</span>`);
           }
-
-          await sleep(5000);
-        }
-
-        // انتظار نشر data.json المحدث على GitHub Pages (عادة 10-25 ثانية بعد اكتمال الـ Action)
-        showScanBanner('🔄 اكتمل المسح! جاري سحب النتائج الجديدة إلى الشاشة...');
-        let dataUpdated = false;
-        for (let attempt = 0; attempt < 7; attempt++) {
-          await sleep(attempt === 0 ? 4000 : 5000);
-          await loadData(false);
-          if ((GLOBAL_DATA.updated_at || '') !== prevUpdatedAt) {
-            dataUpdated = true;
-            break;
-          }
-        }
-
-        const currentStocks = GLOBAL_DATA.stocks || [];
-        const newSyms = currentStocks.map(s => s.symbol).filter(sym => !prevSymbols.has(sym));
-
-        if (newSyms.length > 0) {
-          showScanBanner(
-            `✅ تم المسح بنجاح! تم رصد <strong>${newSyms.length}</strong> أسهم جديدة: <span class="mono" style="color:var(--neon-green)">${newSyms.map(esc).join(' • ')}</span>`,
-            'success'
-          );
-        } else if (dataUpdated) {
-          showScanBanner(
-            `✅ تم المسح وتحديث الأسعار (${currentStocks.length} أسهم في الرادار) — لا توجد فرص جديدة إضافية مطابقة للشروط حالياً.`,
-            'success'
-          );
-        } else {
-          showScanBanner(
-            '✅ اكتمل المسح على GitHub. إذا لم يتغير وقت التحديث بعد، اضغط «🔄 تحديث» بعد 15 ثانية لتجاوز كاش GitHub Pages.',
-            'success'
-          );
-        }
-      } catch (err) {
-        if (err.message === 'TOKEN_ERROR') {
-          showScanBanner(
-            '🔑 مفتاح GitHub غير صالح أو لا يملك صلاحية <span class="mono">Actions: Read and write</span>.',
-            'error',
-            '<button type="button" class="scan-now-btn" onclick="openTokenModal(true)">تحديث المفتاح</button>'
-          );
-        } else {
-          showScanBanner(`⚠️ ${esc(err.message || 'تعذر تشغيل المسح اليدوي')}`, 'error');
-        }
-      } finally {
-        isManualScanning = false;
-        if (btn) {
-          btn.disabled = false;
-          btn.textContent = '⚡ مسح السوق الآن';
-        }
-      }
+        } catch (_) {}
+        if (attempts < 30) setTimeout(poll, 6000);
+        else { showBanner("⌛ استغرق المسح وقتاً أطول من المعتاد — اضغط 🔄 تحديث بعد لحظة."); btn.disabled = false; }
+      };
+      setTimeout(poll, 4000);
     }
+
+    /* ---------- MODAL & EVENTS ---------- */
+    function openPatModal() {
+      document.getElementById("patInput").value = getSavedPat();
+      document.getElementById("patModal").classList.add("show");
+    }
+
+    function closePatModal() {
+      document.getElementById("patModal").classList.remove("show");
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    function bindFilters(containerId, key, renderFn) {
+      const wrap = document.getElementById(containerId);
+      if (!wrap) return;
+      wrap.addEventListener("click", (e) => {
+        const b = e.target.closest(".filter-btn");
+        if (!b) return;
+        wrap.querySelectorAll(".filter-btn").forEach(x => x.classList.remove("active"));
+        b.classList.add("active");
+        activeFilters[key] = b.dataset.filter;
+        renderFn();
+      });
+    }
+
+    bindFilters("radarFilters", "radar", renderRadar);
+    bindFilters("perfFilters", "perf", renderPerf);
+    bindFilters("ipoFilters", "ipo", renderIpos);
+    bindFilters("earnFilters", "earn", renderEarnings);
+    bindFilters("newsFilters", "news", renderNews);
+
+    document.getElementById("quickSearchForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const inp = document.getElementById("quickSearchInput");
+      inp.blur(); // Dismiss mobile keyboard
+      runQuickSearch(inp.value);
+    });
+
+    document.getElementById("closeQuickBtn").addEventListener("click", () => {
+      document.getElementById("quickResultBox").classList.remove("show");
+    });
+
+    document.getElementById("scanNowBtn").addEventListener("click", triggerGitHubScan);
+    document.getElementById("refreshBtn").addEventListener("click", loadData);
+    document.getElementById("settingsBtn").addEventListener("click", openPatModal);
+    document.getElementById("closeBannerBtn").addEventListener("click", () => {
+      document.getElementById("scanBanner").classList.remove("show");
+    });
+
+    document.getElementById("cancelPatBtn").addEventListener("click", closePatModal);
+    document.getElementById("deletePatBtn").addEventListener("click", () => {
+      clearPat();
+      document.getElementById("patInput").value = "";
+      closePatModal();
+      showBanner("🗑️ تم حذف المفتاح من هذا المتصفح.");
+    });
+    document.getElementById("savePatBtn").addEventListener("click", () => {
+      const val = document.getElementById("patInput").value.trim();
+      if (!val) return;
+      savePat(val);
+      closePatModal();
+      triggerGitHubScan();
+    });
 
     loadData();
-    setInterval(() => loadData(false), 120000);
   </script>
 </body>
 </html>
