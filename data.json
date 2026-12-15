@@ -1,7 +1,7 @@
 {
   "date": "2026-12-15",
-  "ny_date": "2026-12-14",
-  "updated_at": "2026-12-15 | 07:00 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "ny_date": "2026-12-15",
+  "updated_at": "2026-12-15 | 11:35 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "stocks": [
     {
@@ -13,7 +13,7 @@
       "session": "closed",
       "rsi": 21.0,
       "ma20": 0.991,
-      "vwap": 0.306,
+      "vwap": 0.5,
       "macd_bullish": true,
       "red_flag": false,
       "float": "13K",
@@ -29,7 +29,7 @@
       "target20": 0.356,
       "target30": 0.386,
       "sector": "Real Estate Investment Trusts",
-      "scanned_at": "07:01 AM",
+      "scanned_at": "11:36 AM",
       "news": [
         {
           "title": "أعلى الخاسرين في منتصف النهار",
@@ -56,14 +56,59 @@
           "link": "https://finance.yahoo.com/news/wheeler-real-estate-q4-earnings-220427243.html"
         }
       ],
-      "short_avail": "300K",
-      "short_avail_num": 300000,
+      "short_avail": "350K",
+      "short_avail_num": 350000,
       "borrow_fee": "769.6%",
       "borrow_fee_num": 769.6,
-      "score": 96.0,
-      "confidence_pct": 86,
+      "score": 88.0,
+      "confidence_pct": 83,
       "confidence_grade": "A+ (ارتكاز مكتمل)",
       "forecast": "توقع ارتداد فني نحو $0.356 (+20%) ومقاومة $0.34، بشرط تماسك السعر في منطقة الطلب ($0.297) وعدم كسر وقف $0.273."
+    },
+    {
+      "symbol": "YAAS",
+      "name": "Youxin Technology Ltd Class A Ordinary shares",
+      "price": 2.35,
+      "track": "momentum",
+      "status": "انفجار زخم (+42%)",
+      "session": "closed",
+      "rsi": 37.6,
+      "ma20": 3.893,
+      "vwap": 3.1,
+      "macd_bullish": true,
+      "red_flag": false,
+      "float": "2.53M",
+      "volume": "44.77M",
+      "float_rotation": 17.67,
+      "r1": 2.702,
+      "breakdown_head": 5.019,
+      "former_runner": true,
+      "max_spike": 292.0,
+      "ce_exchange": "nasdaq",
+      "entry": 2.303,
+      "stop": 2.119,
+      "target20": 2.764,
+      "target30": 2.994,
+      "sector": "Computer Software: Prepackaged Software",
+      "scanned_at": "11:36 AM",
+      "news": [
+        {
+          "title": "إيرادات Youxin Technology تقفز بنسبة 444% حيث أدى الاستحواذ على Celnet إلى دفع النمو في النصف الأول",
+          "title_en": "Youxin Technology Revenue Jumps 444% as Celnet Acquisition Drives First-Half Growth",
+          "sentiment": "positive",
+          "publisher": "InvestorsHub",
+          "published_at": "2026-08-27 | 05:22 PM",
+          "link": "https://investorshub.advfn.com/market-news/article/35229/youxin-technology-revenue-jumps-444-as-celnet-acquisition-drives-first-half-growth"
+        }
+      ],
+      "short_avail": "5K",
+      "short_avail_num": 5000,
+      "borrow_fee": "20.0%",
+      "borrow_fee_num": 20.0,
+      "score": 84.0,
+      "confidence_pct": 81,
+      "confidence_grade": "A (زخم قوي)",
+      "forecast": "توقع استمرار الموجة نحو هدف $2.764 (+20%)، بشرط الثبات أعلى VWAP ($3.1) وعدم كسر وقف $2.119."
     },
     {
       "symbol": "UK",
@@ -74,7 +119,7 @@
       "session": "closed",
       "rsi": 14.8,
       "ma20": 0.834,
-      "vwap": 0.295,
+      "vwap": 1.026,
       "macd_bullish": true,
       "red_flag": false,
       "float": "197K",
@@ -90,7 +135,7 @@
       "target20": 0.374,
       "target30": 0.406,
       "sector": "Business Services",
-      "scanned_at": "07:01 AM",
+      "scanned_at": "11:36 AM",
       "news": [
         {
           "title": "Ucommune تكمل عملية اندماج Aero Velocity بقيمة 135 مليون دولار وتخرج من أعمال المساحات المكتبية الصينية",
@@ -101,75 +146,128 @@
           "link": "https://investorshub.advfn.com/market-news/article/41128/ucommune-completes-135-million-aero-velocity-merger-and-exits-chinese-office-space-business"
         }
       ],
-      "short_avail": "40K",
-      "short_avail_num": 40000,
+      "short_avail": "45K",
+      "short_avail_num": 45000,
       "borrow_fee": "63.1%",
       "borrow_fee_num": 63.1,
-      "score": 92.0,
-      "confidence_pct": 85,
-      "confidence_grade": "A+ (ارتكاز مكتمل)",
+      "score": 84.0,
+      "confidence_pct": 81,
+      "confidence_grade": "A (ارتكاز قوي)",
       "forecast": "توقع ارتداد فني نحو $0.374 (+20%) ومقاومة $0.385، بشرط تماسك السعر في منطقة الطلب ($0.312) وعدم كسر وقف $0.287."
     },
     {
-      "symbol": "DAIC",
-      "name": "CID HoldCo Inc. Common Stock",
-      "price": 0.479,
+      "symbol": "CNEY",
+      "name": "CN Energy Group Inc. Class A Ordinary Shares",
+      "price": 2.71,
       "track": "momentum",
-      "status": "انفجار زخم (+31%)",
+      "status": "انفجار زخم (+22%)",
       "session": "closed",
-      "rsi": 39.4,
-      "ma20": 0.589,
-      "vwap": 0.444,
+      "rsi": 91.7,
+      "ma20": 0.715,
+      "vwap": 2.069,
       "macd_bullish": true,
       "red_flag": false,
-      "float": "810K",
-      "volume": "2.11M",
-      "float_rotation": 2.6,
-      "r1": 0.51,
-      "breakdown_head": 0.545,
+      "float": "3.01M",
+      "volume": "11.47M",
+      "float_rotation": 3.81,
+      "r1": 3.33,
+      "breakdown_head": null,
       "former_runner": true,
-      "max_spike": 635.0,
+      "max_spike": 701.0,
       "ce_exchange": "nasdaq",
-      "entry": 0.469,
-      "stop": 0.431,
-      "target20": 0.563,
-      "target30": 0.61,
-      "sector": "EDP Services",
-      "scanned_at": "07:01 AM",
+      "entry": 2.656,
+      "stop": 2.444,
+      "target20": 3.187,
+      "target30": 3.453,
+      "sector": "Major Chemicals",
+      "scanned_at": "11:36 AM",
       "news": [
         {
-          "title": "Dot Ai تكمل عملية استحواذ بقيمة 65 مليون دولار على Envoy Technologies، وتستهدف الامتثال للإدراج في بورصة ناسداك",
-          "title_en": "Dot Ai Completes $65 Million Envoy Technologies Acquisition, Targets Nasdaq Listing Compliance",
-          "sentiment": "positive",
-          "publisher": "InvestorsHub",
-          "published_at": "2026-10-12 | 05:50 PM",
-          "link": "https://investorshub.advfn.com/market-news/article/37910/dot-ai-completes-65-million-envoy-technologies-acquisition-targets-nasdaq-listing-compliance"
-        },
-        {
-          "title": "ترتفع أسهم CID HoldCo مع استمرار زخم المضاربة",
-          "title_en": "CID HoldCo shares soar as speculative momentum continues",
-          "sentiment": "positive",
-          "publisher": "InvestorsHub",
-          "published_at": "2026-08-26 | 01:29 PM",
-          "link": "https://investorshub.advfn.com/market-news/article/35075/cid-holdco-shares-soar-as-speculative-momentum-continues"
-        },
-        {
-          "title": "تقسيمات الأسهم القادمة هذا الأسبوع (من 1 يونيو إلى 5 يونيو) – ابقَ مستثمرًا",
-          "title_en": "Upcoming Stock Splits This Week (June 1 to June 5) – Stay Invested",
+          "title": "BC-الأسهم الأكثر نشاطًا",
+          "title_en": "BC-Most Active Stocks",
           "sentiment": "neutral",
-          "publisher": "TipRanks",
-          "published_at": "2026-06-01 | 09:14 AM",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/upcoming-stock-splits-week-june-061400116.html"
+          "publisher": "Associated Press",
+          "published_at": "2026-12-10 | 06:33 PM",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/bc-most-active-stocks-153314671.html"
+        },
+        {
+          "title": "تبدأ شركة CN Energy إنتاج النفط في مشروع Cold Lake في ألبرتا",
+          "title_en": "CN Energy begins oil production at Cold Lake project, Alberta",
+          "sentiment": "neutral",
+          "publisher": "Offshore Technology",
+          "published_at": "2026-08-20 | 02:04 PM",
+          "link": "https://www.offshore-technology.com/news/cn-energy-oil-production-cold-lake-project/"
         }
       ],
-      "short_avail": "150K",
-      "short_avail_num": 150000,
-      "borrow_fee": "185.7%",
-      "borrow_fee_num": 185.7,
-      "score": 88.2,
-      "confidence_pct": 83,
-      "confidence_grade": "A+ (زخم قيادي)",
-      "forecast": "توقع استمرار الموجة نحو هدف $0.563 (+20%)، بشرط الثبات أعلى VWAP ($0.444) وعدم كسر وقف $0.431."
+      "short_avail": "85K",
+      "short_avail_num": 85000,
+      "borrow_fee": "592.4%",
+      "borrow_fee_num": 592.4,
+      "score": 82.3,
+      "confidence_pct": 80,
+      "confidence_grade": "A (زخم قوي)",
+      "forecast": "توقع استمرار الموجة نحو هدف $3.187 (+20%)، بشرط الثبات أعلى VWAP ($2.069) وعدم كسر وقف $2.444."
+    },
+    {
+      "symbol": "SDOT",
+      "name": "Sadot Group Inc. Common Stock",
+      "price": 1.105,
+      "track": "pivot",
+      "status": "تطرف بيعي حاد (جفاف سيولة + تباطؤ MACD)",
+      "session": "closed",
+      "rsi": 21.9,
+      "ma20": 2.794,
+      "vwap": 2.282,
+      "macd_bullish": true,
+      "red_flag": false,
+      "float": "928K",
+      "volume": "391K",
+      "float_rotation": 0.42,
+      "r1": 1.309,
+      "breakdown_head": 1.51,
+      "former_runner": true,
+      "max_spike": 268.0,
+      "ce_exchange": "nasdaq",
+      "entry": 1.061,
+      "stop": 0.976,
+      "target20": 1.273,
+      "target30": 1.379,
+      "sector": "Restaurants",
+      "scanned_at": "11:36 AM",
+      "news": [
+        {
+          "title": "توفر مجموعة Sadot تحديثًا للتكامل التكنولوجي مع بقاء منصات التداول قيد الاختبار الخاضع للرقابة",
+          "title_en": "Sadot Group Provides Technology Integration Update as Trading Platforms Remain in Controlled Testing",
+          "sentiment": "neutral",
+          "publisher": "InvestorsHub",
+          "published_at": "2026-12-02 | 02:44 PM",
+          "link": "https://investorshub.advfn.com/market-news/article/41081/sadot-group-provides-technology-integration-update-as-trading-platforms-remain-in-controlled-testing"
+        },
+        {
+          "title": "3 أسهم لارتفاع تعريفات السكر الأمريكية بما في ذلك Bunge Global",
+          "title_en": "3 Stocks for Higher U.S. Sugar Tariffs Including Bunge Global",
+          "sentiment": "positive",
+          "publisher": "Simply Wall St.",
+          "published_at": "2026-12-01 | 07:22 AM",
+          "link": "https://finance.yahoo.com/markets/commodities/articles/3-stocks-higher-u-sugar-042205276.html"
+        },
+        {
+          "title": "ارتفاع أسهم مجموعة سادوت بعد تسجيل الطرح الثانوي",
+          "title_en": "Sadot Group shares surge after secondary offering registration",
+          "sentiment": "neutral",
+          "publisher": "InvestorsHub",
+          "published_at": "2026-08-26 | 01:28 PM",
+          "link": "https://investorshub.advfn.com/market-news/article/35073/sadot-group-shares-surge-after-secondary-offering-registration"
+        }
+      ],
+      "short_avail": "15K",
+      "short_avail_num": 15000,
+      "borrow_fee": "92.7%",
+      "borrow_fee_num": 92.7,
+      "score": 82.0,
+      "confidence_pct": 80,
+      "confidence_grade": "A (ارتكاز قوي)",
+      "forecast": "توقع ارتداد فني نحو $1.273 (+20%) ومقاومة $1.309، بشرط تماسك السعر في منطقة الطلب ($1.061) وعدم كسر وقف $0.976."
     },
     {
       "symbol": "AKAN",
@@ -180,7 +278,7 @@
       "session": "closed",
       "rsi": 45.1,
       "ma20": 3.149,
-      "vwap": 1.838,
+      "vwap": 2.4,
       "macd_bullish": true,
       "red_flag": false,
       "float": "2.39M",
@@ -196,7 +294,7 @@
       "target20": 2.176,
       "target30": 2.357,
       "sector": " Medicinal Chemicals and Botanical Products ",
-      "scanned_at": "07:01 AM",
+      "scanned_at": "11:36 AM",
       "news": [
         {
           "title": "BC-الأسهم الأكثر نشاطًا",
@@ -223,347 +321,241 @@
           "link": "https://finance.yahoo.com/markets/stocks/articles/bc-most-active-stocks-153019012.html"
         }
       ],
-      "short_avail": "65K",
-      "short_avail_num": 65000,
+      "short_avail": "150K",
+      "short_avail_num": 150000,
       "borrow_fee": "654.4%",
       "borrow_fee_num": 654.4,
-      "score": 86.2,
-      "confidence_pct": 82,
+      "score": 78.2,
+      "confidence_pct": 79,
       "confidence_grade": "A (زخم قوي)",
-      "forecast": "توقع استمرار الموجة نحو هدف $2.176 (+20%)، بشرط الثبات أعلى VWAP ($1.838) وعدم كسر وقف $1.668."
-    },
-    {
-      "symbol": "YAAS",
-      "name": "Youxin Technology Ltd Class A Ordinary shares",
-      "price": 2.35,
-      "track": "momentum",
-      "status": "انفجار زخم (+42%)",
-      "session": "closed",
-      "rsi": 37.6,
-      "ma20": 3.893,
-      "vwap": 3.112,
-      "macd_bullish": true,
-      "red_flag": false,
-      "float": "2.53M",
-      "volume": "44.77M",
-      "float_rotation": 17.67,
-      "r1": 2.702,
-      "breakdown_head": 5.019,
-      "former_runner": true,
-      "max_spike": 292.0,
-      "ce_exchange": "nasdaq",
-      "entry": 2.303,
-      "stop": 2.119,
-      "target20": 2.764,
-      "target30": 2.994,
-      "sector": "Computer Software: Prepackaged Software",
-      "scanned_at": "07:01 AM",
-      "news": [
-        {
-          "title": "إيرادات Youxin Technology تقفز بنسبة 444% حيث أدى الاستحواذ على Celnet إلى دفع النمو في النصف الأول",
-          "title_en": "Youxin Technology Revenue Jumps 444% as Celnet Acquisition Drives First-Half Growth",
-          "sentiment": "positive",
-          "publisher": "InvestorsHub",
-          "published_at": "2026-08-27 | 05:22 PM",
-          "link": "https://investorshub.advfn.com/market-news/article/35229/youxin-technology-revenue-jumps-444-as-celnet-acquisition-drives-first-half-growth"
-        }
-      ],
-      "short_avail": "3K",
-      "short_avail_num": 3000,
-      "borrow_fee": "20.0%",
-      "borrow_fee_num": 20.0,
-      "score": 84.0,
-      "confidence_pct": 81,
-      "confidence_grade": "A (زخم قوي)",
-      "forecast": "توقع استمرار الموجة نحو هدف $2.764 (+20%)، بشرط الثبات أعلى VWAP ($3.112) وعدم كسر وقف $2.119."
-    },
-    {
-      "symbol": "SPRC",
-      "name": "SciSparc Ltd. Ordinary Shares",
-      "price": 0.538,
-      "track": "pivot",
-      "status": "إعادة اختبار دعم (شمعة دوجي + تباطؤ MACD)",
-      "session": "closed",
-      "rsi": 37.0,
-      "ma20": 1.05,
-      "vwap": 0.524,
-      "macd_bullish": true,
-      "red_flag": false,
-      "float": "112K",
-      "volume": "44.42M",
-      "float_rotation": 395.85,
-      "r1": 0.57,
-      "breakdown_head": 0.741,
-      "former_runner": true,
-      "max_spike": 91.0,
-      "ce_exchange": "nasdaq",
-      "entry": 0.516,
-      "stop": 0.475,
-      "target20": 0.619,
-      "target30": 0.671,
-      "sector": "Biotechnology: Pharmaceutical Preparations",
-      "scanned_at": "07:01 AM",
-      "news": [
-        {
-          "title": "SciSparc توقع اتفاقية غير ملزمة للاستحواذ على حوالي 52% من أسهم شركة تكنولوجيا الطائرات بدون طيار التي تعمل بالذكاء الاصطناعي",
-          "title_en": "SciSparc Signs Non-Binding Agreement to Acquire Approximately 52% Stake in AI-Powered Drone Technology Company",
-          "sentiment": "positive",
-          "publisher": "InvestorsHub",
-          "published_at": "2026-12-14 | 07:09 PM",
-          "link": "https://investorshub.advfn.com/market-news/article/41804/scisparc-signs-non-binding-agreement-to-acquire-approximately-52-stake-in-ai-powered-drone-technology-company"
-        },
-        {
-          "title": "BC-الأسهم الأكثر نشاطًا",
-          "title_en": "BC-Most Active Stocks",
-          "sentiment": "neutral",
-          "publisher": "Associated Press",
-          "published_at": "2026-11-19 | 06:30 PM",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/bc-most-active-stocks-153021724.html"
-        },
-        {
-          "title": "تقرير إخباري أسبوعي عن قطاع القنب وقطاع المخدر",
-          "title_en": "Weekly Roundup on the Cannabis Sector & Psychedelic Sector",
-          "sentiment": "neutral",
-          "publisher": "Market Exclusive",
-          "published_at": "2026-08-31 | 05:12 PM",
-          "link": "https://finance.yahoo.com/healthcare/articles/weekly-roundup-cannabis-sector-psychedelic-141211556.html"
-        }
-      ],
-      "short_avail": "25K",
-      "short_avail_num": 25000,
-      "borrow_fee": "292.5%",
-      "borrow_fee_num": 292.5,
-      "score": 81.0,
-      "confidence_pct": 80,
-      "confidence_grade": "A (ارتكاز قوي)",
-      "forecast": "توقع ارتداد فني نحو $0.619 (+20%) ومقاومة $0.57، بشرط تماسك السعر في منطقة الطلب ($0.516) وعدم كسر وقف $0.475."
+      "forecast": "توقع استمرار الموجة نحو هدف $2.176 (+20%)، بشرط الثبات أعلى VWAP ($2.4) وعدم كسر وقف $1.668."
     }
   ],
   "news": [
     {
-      "symbol": "APA",
-      "title": "حصلت مجموعة APA الأسترالية على زيادة في الأسهم بقيمة 774 مليون دولار لتمويل جهود توليد الطاقة",
-      "title_en": "Australia's APA Group slides on $774 million equity raise to fund power generation push",
+      "symbol": "CSTM",
+      "title": "كونستيليوم: تحويل هوامش الخردة إلى أسعار الفضاء الجوي؛ يشتري",
+      "title_en": "Constellium: Turning Scrap Margins Into Aerospace Prices; Buy",
+      "sentiment": "positive",
+      "publisher": "Seeking Alpha",
+      "published_at": "2026-12-15 | 06:20 AM",
+      "link": "https://seekingalpha.com/article/4977858-constellium-turning-scrap-margins-into-aerospace-prices-buy"
+    },
+    {
+      "symbol": "NVS",
+      "title": "حصل عقار \"Kondaya\" الذي تنتجه شركة Novartis على موافقة إدارة الغذاء والدواء (FDA) لعلاج داء سجوجرن لدى البالغين",
+      "title_en": "Novartis' Khondaya drug gets FDA approval to treat Sjögren's in adults",
+      "sentiment": "positive",
+      "publisher": "Reuters",
+      "published_at": "2026-12-15 | 06:20 AM",
+      "link": "https://www.reuters.com/business/healthcare-pharmaceuticals/novartis-khondaya-drug-gets-fda-approval-treat-sjgrens-adults-2026-12-15/"
+    },
+    {
+      "symbol": "RYAAY",
+      "title": "رايان إير تغادر مجموعة الضغط التابعة لشركات الطيران A4E بسبب خلافات مع الأعضاء",
+      "title_en": "Ryanair leaves airline lobby group A4E over disagreements with members",
       "sentiment": "neutral",
       "publisher": "Reuters",
-      "published_at": "2026-12-15 | 01:46 AM",
-      "link": "https://www.reuters.com/business/energy/australias-apa-group-slides-774-million-equity-raise-fund-power-generation-push-2026-12-15/"
+      "published_at": "2026-12-15 | 06:19 AM",
+      "link": "https://www.reuters.com/business/ryanair-leaves-airline-lobby-group-a4e-over-disagreements-with-members-2026-12-15/"
     },
     {
-      "symbol": "GDRZF",
-      "title": "Gold Reserve Ltd. (GDRZF) نص استدعاء المساهم/المحلل",
-      "title_en": "Gold Reserve Ltd. (GDRZF) Shareholder/Analyst Call Transcript",
-      "sentiment": "neutral",
-      "publisher": "Seeking Alpha",
-      "published_at": "2026-12-15 | 01:44 AM",
-      "link": "https://seekingalpha.com/article/4977805-gold-reserve-ltd-gdrzf-shareholder-analyst-call-transcript"
-    },
-    {
-      "symbol": "السوق العام",
-      "title": "التحقيق في خرق بيانات الأمراض غير المعدية: تقوم شركة Edelson Lechtzin LLP بالتحقيق في المطالبات الجماعية بعد الكشف عن بيانات العميل",
-      "title_en": "NCD Data Breach Investigation: Edelson Lechtzin LLP Probes Class Action Claims After Customer Data Is Exposed",
-      "sentiment": "negative",
-      "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-15 | 01:40 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/15/3421286/0/en/ncd-data-breach-investigation-edelson-lechtzin-llp-probes-class-action-claims-after-customer-data-is-exposed.html"
-    },
-    {
-      "symbol": "ERAS",
-      "title": "تعلن شركة Erasca عن تسعير الطرح العام الكبير للأسهم العادية",
-      "title_en": "Erasca Announces Pricing of Upsized Public Offering of Common Stock",
-      "sentiment": "negative",
-      "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-15 | 01:32 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/15/3421285/0/en/erasca-announces-pricing-of-upsized-public-offering-of-common-stock.html"
-    },
-    {
-      "symbol": "HSTM",
-      "title": "HealthStream: 3 الوجبات السريعة الرئيسية للمستثمرين على المدى الطويل",
-      "title_en": "HealthStream: 3 Key Takeaways for Long-Term Investors",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-15 | 01:25 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/14/healthstream-3-key-takeaways-for-long-term-investors/"
-    },
-    {
-      "symbol": "SMR",
-      "title": "روزن، مستشار المستثمرين الموثوقين، يشجع مستثمري شركة NuScale Power Corporation على الحصول على المشورة قبل الموعد النهائي المهم في الدعوى الجماعية للأوراق المالية - SMR",
-      "title_en": "ROSEN, TRUSTED INVESTOR COUNSEL, Encourages NuScale Power Corporation Investors to Secure Counsel Before Important Deadline in Securities Class Action - SMR",
+      "symbol": "SPHRY",
+      "title": "شركة Defense Therapeutics وStarpharma تتعاونان لتقييم تقنيات التوصيل",
+      "title_en": "Defence Therapeutics and Starpharma Partner to Evaluate Delivery Technologies",
       "sentiment": "neutral",
       "publisher": "Newsfile Corp",
-      "published_at": "2026-12-15 | 01:22 AM",
-      "link": "https://www.newsfilecorp.com/release/328659/ROSEN-TRUSTED-INVESTOR-COUNSEL-Encourages-NuScale-Power-Corporation-Investors-to-Secure-Counsel-Before-Important-Deadline-in-Securities-Class-Action-SMR"
+      "published_at": "2026-12-15 | 06:15 AM",
+      "link": "https://www.newsfilecorp.com/release/328711/Defence-Therapeutics-and-Starpharma-Partner-to-Evaluate-Delivery-Technologies"
     },
     {
-      "symbol": "GIL",
-      "title": "الموعد النهائي لـ GILDAN اليوم: ROSEN، مستشار المستثمرين الذي يحظى بتقدير كبير، يشجع مستثمري شركة Gildan Activewear Inc. على تأمين المشورة قبل الموعد النهائي المهم في 14 ديسمبر في دعوى فئة الأوراق المالية التي رفعتها الشركة لأول مرة - GIL",
-      "title_en": "GILDAN DEADLINE TODAY: ROSEN, HIGHLY REGARDED INVESTOR COUNSEL, Encourages Gildan Activewear Inc. Investors to Secure Counsel Before Important December 14 Deadline in Securities Class Action First Filed by the Firm - GIL",
-      "sentiment": "neutral",
-      "publisher": "Newsfile Corp",
-      "published_at": "2026-12-15 | 01:19 AM",
-      "link": "https://www.newsfilecorp.com/release/328639/GILDAN-DEADLINE-TODAY-ROSEN-HIGHLY-REGARDED-INVESTOR-COUNSEL-Encourages-Gildan-Activewear-Inc.-Investors-to-Secure-Counsel-Before-Important-December-14-Deadline-in-Securities-Class-Action-First-Filed-by-the-Firm-GIL"
-    },
-    {
-      "symbol": "NEE",
-      "title": "NextEra Energy: تم بيع الأسهم مع Neoclouds، لكن الأرباح تم توقيعها بالفعل",
-      "title_en": "NextEra Energy: The Stock Sold Off With The Neoclouds, But The Earnings Are Already Signed",
-      "sentiment": "neutral",
-      "publisher": "Seeking Alpha",
-      "published_at": "2026-12-15 | 01:18 AM",
-      "link": "https://seekingalpha.com/article/4977826-nextera-energy-stock-sold-off-with-neoclouds-earnings-already-signed"
-    },
-    {
-      "symbol": "MDLN",
-      "title": "روزن، مستشار المستثمرين الموثوقين، يشجع مستثمري شركة Medline Inc. على الحصول على المشورة قبل الموعد النهائي المهم في الدعوى الجماعية للأوراق المالية - MDLN",
-      "title_en": "ROSEN, TRUSTED INVESTOR COUNSEL, Encourages Medline Inc. Investors to Secure Counsel Before Important Deadline in Securities Class Action - MDLN",
-      "sentiment": "neutral",
-      "publisher": "Newsfile Corp",
-      "published_at": "2026-12-15 | 01:18 AM",
-      "link": "https://www.newsfilecorp.com/release/328636/ROSEN-TRUSTED-INVESTOR-COUNSEL-Encourages-Medline-Inc.-Investors-to-Secure-Counsel-Before-Important-Deadline-in-Securities-Class-Action-MDLN"
-    },
-    {
-      "symbol": "FMS",
-      "title": "3 نصائح أساسية للأرباح للمستثمرين في شركة Fresenius Medical Care",
-      "title_en": "3 Key Earnings Takeaways for Investors in Fresenius Medical Care",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-15 | 01:15 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/14/fresenius-medical-care-3-key-takeaways-for-long-term-investors/"
-    },
-    {
-      "symbol": "KO",
-      "title": "شركة كوكا كولا ترفع أرباحها لمدة 64 عامًا على التوالي. هذا هو المكان الذي أعتقد أن العائد سيكون فيه خلال 5 سنوات.",
-      "title_en": "Coca-Cola Has Raised Its Dividend 64 Years in a Row. Here's Where I Think the Payout Will Be in 5 Years.",
+      "symbol": "VSAT",
+      "title": "حصلت شركة Rocket Lab للتو على عقد قمر صناعي بقيمة 591 مليون دولار من شركة Viasat. إليك ما أفكر به في السهم الآن.",
+      "title_en": "Rocket Lab Just Landed a $591 Million Satellite Contract From Viasat. Here's What I Think of the Stock Now.",
       "sentiment": "positive",
       "publisher": "The Motley Fool",
-      "published_at": "2026-12-15 | 01:13 AM",
-      "link": "https://www.fool.com/investing/2026/12/14/coca-cola-has-raised-its-dividend-64-years-in-a-row-here-s-where-i-think-the-payout-will-be-in-5-years/"
+      "published_at": "2026-12-15 | 06:14 AM",
+      "link": "https://www.fool.com/investing/2026/12/15/rocket-lab-just-landed-a-usd591-million-satellite-contract-from-viasat-here-s-what-i-think-of-the-stock-now/"
     },
     {
-      "symbol": "OTLK",
-      "title": "تستهدف شركة Outlook Therapeutics إيرادات LYTENAVA بقيمة 500 مليون دولار بحلول عام 2030 مع بدء الإطلاق في الولايات المتحدة",
-      "title_en": "Outlook Therapeutics Targets $500 Million in LYTENAVA Revenue by 2030 as U.S. Launch Begins",
+      "symbol": "MCD",
+      "title": "إليك مقدار 5000 دولار أمريكي من أسهم ماكدونالدز التي يمكن أن تدفع لك أرباحًا على مدار السنوات العشر القادمة",
+      "title_en": "Here's How Much $5,000 in McDonald's Stock Could Pay You in Dividends Over the Next 10 Years",
       "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-15 | 06:14 AM",
+      "link": "https://www.fool.com/investing/2026/12/15/heres-how-much-5000-in-mcdonalds-stock-could-pay-you-in-dividends-over-the-next-10-years/"
+    },
+    {
+      "symbol": "IVV",
+      "title": "لماذا لم يعد جيفريز يرى أن مؤشر S&P 500 يصل إلى 9000 نقطة في عام 2027",
+      "title_en": "Why Jefferies no longer sees the S&P 500 hitting 9,000 in 2027",
+      "sentiment": "neutral",
+      "publisher": "Invezz",
+      "published_at": "2026-12-15 | 06:12 AM",
+      "link": "https://invezz.com/news/2026/12/15/sp-500-forecast-2027-jefferies-cuts-target-ai-investment-risks/"
+    },
+    {
+      "symbol": "BEN",
+      "title": "فرانكلين ريسورسز تتوقع تدفقات واردة بقيمة 4 مليارات دولار، وتظل قائمة بحلول عام 2027",
+      "title_en": "Franklin Resources Sees $4 Billion in Inflows, Stands by 2027 Outlook",
+      "sentiment": "neutral",
       "publisher": "MarketBeat",
-      "published_at": "2026-12-15 | 01:12 AM",
-      "link": "https://www.marketbeat.com/instant-alerts/event-outlook-therapeutics-targets-500-million-in-lytenava-revenue-by-2030-as-us-launch-begins-2026-12-14/"
+      "published_at": "2026-12-15 | 06:12 AM",
+      "link": "https://www.marketbeat.com/instant-alerts/event-franklin-resources-sees-4-billion-in-inflows-stands-by-2027-outlook-2026-12-15/"
     },
     {
-      "symbol": "HYFT",
-      "title": "MindWalk Holdings Corp. (HYFT) نص مكالمة أرباح الربع الثاني من عام 2027",
-      "title_en": "MindWalk Holdings Corp. (HYFT) Q2 2027 Earnings Call Transcript",
+      "symbol": "EDV",
+      "title": "تعمل شركة Endeavour Mining على تعزيز موارد ذهب Houndé بنسبة 50% في بوركينا فاسو",
+      "title_en": "Endeavour Mining boosts Houndé gold resources by 50% at Burkina Faso",
+      "sentiment": "positive",
+      "publisher": "Proactive Investors",
+      "published_at": "2026-12-15 | 06:11 AM",
+      "link": "https://www.proactiveinvestors.com/companies/news/1103556"
+    },
+    {
+      "symbol": "MSFT",
+      "title": "عملاء Nvidia الأسرع نموًا ليسوا Microsoft أو Meta. لكنهم ينمون بنسبة 195٪.",
+      "title_en": "Nvidia's Fastest-Growing Customers Aren't Microsoft or Meta. But They're Growing by 195%.",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-15 | 06:02 AM",
+      "link": "https://www.fool.com/investing/2026/12/15/nvidia-s-fastest-growing-customers-aren-t-microsoft-or-meta-but-they-re-growing-by-195/"
+    },
+    {
+      "symbol": "EH",
+      "title": "EHang تعلن عن النتائج المالية غير المدققة للربع الثالث من عام 2026",
+      "title_en": "EHang Reports Third Quarter 2026 Unaudited Financial Results",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-15 | 06:00 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/15/3421323/0/en/ehang-reports-third-quarter-2026-unaudited-financial-results.html"
+    },
+    {
+      "symbol": "NDAQ",
+      "title": "تدمج Nasdaq AxiomSL قدرات الذكاء الاصطناعي الفعالة لتحويل التقارير التنظيمية",
+      "title_en": "Nasdaq AxiomSL Integrates Agentic AI Capabilities to Transform Regulatory Reporting",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-15 | 06:00 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/15/3421324/6948/en/nasdaq-axiomsl-integrates-agentic-ai-capabilities-to-transform-regulatory-reporting.html"
+    },
+    {
+      "symbol": "IQM",
+      "title": "تم اختيار شركة IQM لقيادة اتحاد الحوسبة الكمية بقيمة 14 مليون جنيه إسترليني كجزء من برنامج ProQure التابع لحكومة المملكة المتحدة، وتعلن عن خطط لفتح مركز جديد للبحث والتطوير في إدنبرة لدعم المشروع",
+      "title_en": "IQM Selected to Lead GBP 14 Million Quantum Computing Consortium as Part of UK Government's ProQure Program, Announces Plans to Open a New R&D Hub in Edinburgh to Support the Project",
+      "sentiment": "neutral",
+      "publisher": "Business Wire",
+      "published_at": "2026-12-15 | 06:00 AM",
+      "link": "https://www.businesswire.com/news/home/20261215936689/en/IQM-Selected-to-Lead-GBP-14-Million-Quantum-Computing-Consortium-as-Part-of-UK-Government%E2%80%99s-ProQure-Program-Announces-Plans-to-Open-a-New-RD-Hub-in-Edinburgh-to-Support-the-Project/"
+    },
+    {
+      "symbol": "BAK",
+      "title": "تتبنى شركة Sansu Beverage مادة البولي إيثيلين ذات الأساس الحيوي I'm Green™ من شركة Braskem لإغلاق المشروبات",
+      "title_en": "Sansu Beverage Adopts Braskem's I'm green™ bio-based Polyethylene for Beverage Closures",
+      "sentiment": "neutral",
+      "publisher": "Business Wire",
+      "published_at": "2026-12-15 | 06:00 AM",
+      "link": "https://www.businesswire.com/news/home/20261215073064/en/Sansu-Beverage-Adopts-Braskems-Im-green%E2%84%A2-bio-based-Polyethylene-for-Beverage-Closures/"
+    },
+    {
+      "symbol": "TISI",
+      "title": "قامت شركة Team Internet ببيع أعمال النطاقات بقيمة 200 مليون دولار لتسوية الديون وتمويل دفعات المساهمين",
+      "title_en": "Team Internet's $200m sale of domains business to clear debt and fund shareholder payout",
+      "sentiment": "neutral",
+      "publisher": "Proactive Investors",
+      "published_at": "2026-12-15 | 05:52 AM",
+      "link": "https://www.proactiveinvestors.com/companies/news/1103550"
+    },
+    {
+      "symbol": "AZN",
+      "title": "AstraZeneca تبرم صفقة بقيمة 11.2 مليار دولار مع شركة Rhythm Pharmaceuticals للتوسع في علاجات السمنة النادرة",
+      "title_en": "AstraZeneca strikes $11.2bn deal for Rhythm Pharmaceuticals to expand into rare obesity treatments",
+      "sentiment": "positive",
+      "publisher": "Proactive Investors",
+      "published_at": "2026-12-15 | 05:51 AM",
+      "link": "https://www.proactiveinvestors.com/companies/news/1103549"
+    },
+    {
+      "symbol": "RCFX",
+      "title": "فازت RC Fornax بعقد حكومي بقيمة 500000 جنيه إسترليني وتم اختيارها لمشروع فضائي بقيمة 200000 جنيه إسترليني",
+      "title_en": "RC Fornax wins £500,000 government contract and is picked for £200,000 space project",
+      "sentiment": "positive",
+      "publisher": "Proactive Investors",
+      "published_at": "2026-12-15 | 05:51 AM",
+      "link": "https://www.proactiveinvestors.com/companies/news/1103554"
+    },
+    {
+      "symbol": "BIDU",
+      "title": "تحليل سهم بايدو: لماذا ينهار على الرغم من وجود أموال نقدية أكبر من قيمته السوقية",
+      "title_en": "Baidu stock analysis: why its crashing despite having more cash than its market cap",
+      "sentiment": "neutral",
+      "publisher": "Invezz",
+      "published_at": "2026-12-15 | 05:50 AM",
+      "link": "https://invezz.com/news/2026/12/15/baidu-stock-analysis-why-its-crashing-despite-having-more-cash-than-its-market-cap/"
+    },
+    {
+      "symbol": "FAX",
+      "title": "الفاكس: البيع مبالغ فيه، نقطة دخول جيدة (ترقية التصنيف)",
+      "title_en": "FAX: Sell Off Overdone, Nice Entry Point (Rating Upgrade)",
       "sentiment": "neutral",
       "publisher": "Seeking Alpha",
-      "published_at": "2026-12-15 | 01:04 AM",
-      "link": "https://seekingalpha.com/article/4977798-mindwalk-holdings-corp-hyft-q2-2027-earnings-call-transcript"
+      "published_at": "2026-12-15 | 05:32 AM",
+      "link": "https://seekingalpha.com/article/4977854-fax-sell-off-overdonenice-entry-point"
     },
     {
-      "symbol": "DNOW",
-      "title": "الآن لدى المستثمرين فرصة لقيادة دعوى الاحتيال في الأوراق المالية الخاصة بشركة ServiceNow, Inc",
-      "title_en": "NOW Investors Have Opportunity to Lead ServiceNow, Inc. Securities Fraud Lawsuit",
-      "sentiment": "negative",
-      "publisher": "PRNewsWire",
-      "published_at": "2026-12-15 | 01:03 AM",
-      "link": "https://www.prnewswire.com/news-releases/now-investors-have-opportunity-to-lead-servicenow-inc-securities-fraud-lawsuit-302967047.html"
+      "symbol": "ORCL",
+      "title": "هل تغير أوراكل بهدوء الجهة التي تدفع تكاليف طفرة الذكاء الاصطناعي؟",
+      "title_en": "Is Oracle quietly changing who pays for the AI boom?",
+      "sentiment": "neutral",
+      "publisher": "Invezz",
+      "published_at": "2026-12-15 | 05:32 AM",
+      "link": "https://invezz.com/news/2026/12/15/oracle-110-billion-ai-boom-financing-strategy/"
     },
     {
-      "symbol": "ETOLF",
-      "title": "AMBR تطلق خدمات الوكيل للمؤسسات، وتوسع وكيل الذكاء الاصطناعي MIA الخاص بها إلى ما هو أبعد من التسويق ليشمل الإدارة والأمن",
-      "title_en": "AMBR Launches Agentic Services for Enterprise, Expanding Its AI Agent MIA Beyond Marketing into Management and Security",
+      "symbol": "JD",
+      "title": "جي دي فانس: نحن نكافح من أجل نمو اقتصادي حقيقي",
+      "title_en": "JD Vance: We're fighting for REAL economic growth",
       "sentiment": "positive",
-      "publisher": "PRNewsWire",
-      "published_at": "2026-12-15 | 01:03 AM",
-      "link": "https://www.prnewswire.com/news-releases/ambr-launches-agentic-services-for-enterprise-expanding-its-ai-agent-mia-beyond-marketing-into-management-and-security-302967215.html"
+      "publisher": "Fox Business",
+      "published_at": "2026-12-15 | 05:30 AM",
+      "link": "https://www.youtube.com/watch?v=VSmzCsXbW9U"
     },
     {
-      "symbol": "FTS",
-      "title": "ما يجب أن يعرفه المستثمرون عن تقرير أرباح الربع الثالث لشركة Fortis",
-      "title_en": "What Investors Should Know About Fortis' Q3 Earnings Report",
+      "symbol": "ABM",
+      "title": "ABM تستعد لطباعة الربع الرابع؛ فيما يلي التغييرات المتوقعة الأخيرة من المحللين الأكثر دقة في وول ستريت",
+      "title_en": "ABM Gears Up For Q4 Print; Here Are The Recent Forecast Changes From Wall Street's Most Accurate Analysts",
+      "sentiment": "neutral",
+      "publisher": "Benzinga",
+      "published_at": "2026-12-15 | 05:30 AM",
+      "link": "https://www.benzinga.com/analyst-stock-ratings/price-target/26/12/64149727/abm-gears-up-for-q4-print-here-are-the-recent-forecast-changes-from-wall-streets-most-accurate-analysts"
+    },
+    {
+      "symbol": "SPCX",
+      "title": "لقد اقترضت شركة SpaceX للتو 32 مليار دولار، وهذا ليس مخصصًا للصواريخ",
+      "title_en": "SpaceX Just Borrowed $32 Billion, and It's Not for Rockets",
       "sentiment": "neutral",
       "publisher": "The Motley Fool",
-      "published_at": "2026-12-15 | 12:56 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/14/fortis-3-key-takeaways-for-long-term-investors/"
+      "published_at": "2026-12-15 | 05:30 AM",
+      "link": "https://www.fool.com/investing/2026/12/15/spacex-just-borrowed-usd32-billion-and-it-s-not-for-rockets/"
     },
     {
-      "symbol": "MO",
-      "title": "دفعت شركة Altria ما يقرب من 13 مليار دولار لشراء شركة Juul وخسرت كل ذلك تقريبًا. المتقاعد الذي اشترى 1000 سهم في ذلك اليوم ضاعف أمواله، وأمام شركة Altria حتى ليلة عيد الميلاد لتقديم عرض لشراء منافس بقيمة 34 مليار دولار",
-      "title_en": "Altria Paid Nearly $13 Billion for Juul and Lost Almost All of It. A Retiree Who Bought 1,000 Shares That Day Has Doubled His Money, and Altria Has Until Christmas Eve to Bid for a $34 Billion Rival",
+      "symbol": "EH",
+      "title": "تعلن شركة EHang عن تمويل بقيمة 1.17 مليار يوان صيني لشركة EHang Intelligent",
+      "title_en": "EHang Announces RMB1.17 Billion Equity Financing for EHang Intelligent",
       "sentiment": "neutral",
-      "publisher": "24/7 Wall Street",
-      "published_at": "2026-12-15 | 12:47 AM",
-      "link": "https://247wallst.com/investing/2026/12/14/altria-paid-nearly-13-billion-for-juul-and-lost-almost-all-of-it-a-retiree-who-bought-1000-shares-that-day-has-doubled-his-money-and-altria-has-until-christmas-eve-to-bid-for-a-34-billion-rival/"
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-15 | 05:30 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/15/3421318/0/en/ehang-announces-rmb1-17-billion-equity-financing-for-ehang-intelligent.html"
     },
     {
-      "symbol": "CRDO",
-      "title": "العقيدة: الرهان البصري الذي كنت أخشاه أصبح الآن بمثابة التحوط",
-      "title_en": "Credo: The Optics Bet I Feared Is Now Its Hedge",
+      "symbol": "ORCL",
+      "title": "Oracle وHeico و3 أسهم يجب مراقبتها قبل يوم الثلاثاء",
+      "title_en": "Oracle, Heico And 3 Stocks To Watch Heading Into Tuesday",
       "sentiment": "neutral",
-      "publisher": "Seeking Alpha",
-      "published_at": "2026-12-15 | 12:45 AM",
-      "link": "https://seekingalpha.com/article/4977821-credo-the-optics-bet-i-feared-is-now-its-hedge"
-    },
-    {
-      "symbol": "FRVO",
-      "title": "ما الذي يجب أن يعرفه مستثمرو شركة Fervo Energy بعد انخفاض أسهمها بنسبة 71%؟ مكاتب المحاماة لفرانك ر.",
-      "title_en": "What Should Fervo Energy Company Investors Know After 71% Stock Drop? The Law Offices of Frank R.",
-      "sentiment": "negative",
-      "publisher": "PRNewsWire",
-      "published_at": "2026-12-15 | 12:26 AM",
-      "link": "https://www.prnewswire.com/news-releases/what-should-fervo-energy-company-investors-know-after-71-stock-drop-the-law-offices-of-frank-r-cruz-outlines-securities-fraud-class-action-lead-plaintiff-deadline-302967108.html"
-    },
-    {
-      "symbol": "ABR",
-      "title": "ما الذي يجب أن يعرفه المستثمرون في Arbor Realty Trust, Inc. بعد انخفاض الأسهم بنسبة 29.14%؟ مكاتب المحاماة لفرانك ر.",
-      "title_en": "What Should Arbor Realty Trust, Inc. Investors Know After 29.14% Stock Drop? The Law Offices of Frank R.",
-      "sentiment": "negative",
-      "publisher": "PRNewsWire",
-      "published_at": "2026-12-15 | 12:25 AM",
-      "link": "https://www.prnewswire.com/news-releases/what-should-arbor-realty-trust-inc-investors-know-after-29-14-stock-drop-the-law-offices-of-frank-r-cruz-outlines-securities-fraud-class-action-lead-plaintiff-deadline-302967101.html"
-    },
-    {
-      "symbol": "NVDA",
-      "title": "ما الذي يجب أن يعرفه مستثمرو شركة NVIDIA بعد انخفاض أسهمها بنسبة 4.34%؟ مكاتب المحاماة لفرانك ر.",
-      "title_en": "What Should NVIDIA Corporation Investors Know After 4.34% Stock Drop? The Law Offices of Frank R.",
-      "sentiment": "negative",
-      "publisher": "PRNewsWire",
-      "published_at": "2026-12-15 | 12:24 AM",
-      "link": "https://www.prnewswire.com/news-releases/what-should-nvidia-corporation-investors-know-after-4-34-stock-drop-the-law-offices-of-frank-r-cruz-outlines-securities-fraud-class-action-lead-plaintiff-deadline-302967099.html"
-    },
-    {
-      "symbol": "LULU",
-      "title": "ما الذي يجب أن يعرفه المستثمرون في شركة Lululemon Athletica, Inc بعد انخفاض أسهمهم بنسبة 17.38%؟ مكاتب المحاماة لفرانك ر.",
-      "title_en": "What Should Lululemon Athletica, Inc Investors Know After 17.38% Stock Drop? The Law Offices of Frank R.",
-      "sentiment": "negative",
-      "publisher": "PRNewsWire",
-      "published_at": "2026-12-15 | 12:23 AM",
-      "link": "https://www.prnewswire.com/news-releases/what-should-lululemon-athletica-inc-investors-know-after-17-38-stock-drop-the-law-offices-of-frank-r-cruz-outlines-securities-fraud-class-action-lead-plaintiff-deadline-302967111.html"
-    },
-    {
-      "symbol": "IEP",
-      "title": "كانت قيمة كارل إيكان ذات يوم 26.1 مليار دولار. الآن، وهو في التسعين من عمره، انخفض صافي ثروته إلى أقل من مليار دولار، وتدين شركته بمبلغ 1.4 مليار دولار في مايو",
-      "title_en": "Carl Icahn Was Once Worth $26.1 Billion. Now, At 90, His Net Worth Has Fallen Below $1 Billion, And His Company Owes $1.4 Billion In May",
-      "sentiment": "negative",
-      "publisher": "24/7 Wall Street",
-      "published_at": "2026-12-15 | 12:22 AM",
-      "link": "https://247wallst.com/investing/2026/12/14/carl-icahn-was-once-worth-26-1-billion-now-at-90-his-net-worth-has-fallen-below-1-billion-and-his-company-owes-1-4-billion-in-may/"
-    },
-    {
-      "symbol": "QMCO",
-      "title": "ما الذي يجب أن يعرفه المستثمرون في شركة D-Wave Quantum, Inc. بعد انخفاض الأسهم بنسبة 9.51%؟ مكاتب المحاماة لفرانك ر.",
-      "title_en": "What Should D-Wave Quantum, Inc. Investors Know After 9.51% Stock Drop? The Law Offices of Frank R.",
-      "sentiment": "negative",
-      "publisher": "PRNewsWire",
-      "published_at": "2026-12-15 | 12:21 AM",
-      "link": "https://www.prnewswire.com/news-releases/what-should-d-wave-quantum-inc-investors-know-after-9-51-stock-drop-the-law-offices-of-frank-r-cruz-outlines-securities-fraud-class-action-lead-plaintiff-deadline-302967100.html"
-    },
-    {
-      "symbol": "SMR",
-      "title": "ما التالي بالنسبة لمساهمي شركة Nuscale Power Corporation بعد انخفاض أسهمهم بنسبة 15.67%؟ توضح شركة Glancy Prongay Wolke & Rotter LLP الموعد النهائي للمدعي الرئيسي في قضية الاحتيال في الأوراق المالية",
-      "title_en": "What's Next for Nuscale Power Corporation Shareholders After 15.67% Stock Drop? Glancy Prongay Wolke & Rotter LLP Explains Securities Fraud Class Action Lead Plaintiff Deadline",
-      "sentiment": "negative",
-      "publisher": "PRNewsWire",
-      "published_at": "2026-12-15 | 12:20 AM",
-      "link": "https://www.prnewswire.com/news-releases/whats-next-for-nuscale-power-corporation-shareholders-after-15-67-stock-drop-glancy-prongay-wolke--rotter-llp-explains-securities-fraud-class-action-lead-plaintiff-deadline-302967095.html"
+      "publisher": "Benzinga",
+      "published_at": "2026-12-15 | 05:19 AM",
+      "link": "https://www.benzinga.com/trading-ideas/long-ideas/26/12/64149587/oracle-heico-and-3-stocks-to-watch-heading-into-tuesday"
     }
   ],
   "history": [],
@@ -577,14 +569,6 @@
       "float": "6.96M"
     },
     {
-      "symbol": "CNTM",
-      "company": "ConnectM Technology Solutions, Inc.",
-      "date": "2026-12-17",
-      "priceRange": "سعر الإدراج: None",
-      "exchange": "إدراج جديد",
-      "float": "3.03M"
-    },
-    {
       "symbol": "KATX",
       "company": "KAT Exploration Inc.",
       "date": "2026-12-17",
@@ -593,10 +577,26 @@
       "float": "1.83B"
     },
     {
+      "symbol": "CNTM",
+      "company": "ConnectM Technology Solutions, Inc.",
+      "date": "2026-12-17",
+      "priceRange": "سعر الإدراج: None",
+      "exchange": "إدراج جديد",
+      "float": "3.03M"
+    },
+    {
       "symbol": "KACQU",
       "company": "Kartoon Studios Acquisition Corp",
       "date": "2026-12-16",
       "priceRange": "سعر الإدراج: 10.00",
+      "exchange": "إدراج جديد",
+      "float": "—"
+    },
+    {
+      "symbol": "WNTN",
+      "company": "Winton Managed Futures ETF",
+      "date": "2026-12-15",
+      "priceRange": "سعر الإدراج: None",
       "exchange": "إدراج جديد",
       "float": "—"
     }
