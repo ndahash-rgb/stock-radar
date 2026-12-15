@@ -1396,18 +1396,27 @@ def merge_daily_stocks(old_stocks, new_stocks, session):
     return select_and_rank_stocks(list(merged.values()), session)
 
 
-def update_history(history, new_stocks, today_str):
+def update_history(history, new_stocks, today_str, session_code="regular"):
     # تصفير السجل إذا كان التاريخ قبل PERF_START_DATE (حذف نتائج التجارب بالكامل)
     if today_str < PERF_START_DATE:
         return []
     history = [h for h in history if h.get("date", "") >= PERF_START_DATE]
-    existing_keys = {(h["symbol"], h["date"]) for h in history}
 
+    ny_now = datetime.now(NY_TZ)
+    ny_today = ny_now.strftime("%Y-%m-%d")
+    ny_mins = ny_now.hour * 60 + ny_now.minute
+
+    existing_keys = {(h["symbol"], h.get("ny_date") or h["date"]) for h in history}
+
+    # لا نضيف صفقات زخم جديدة عندما يكون السوق الأمريكي مغلقاً (4:00 ص - 12:00 م بتوقيت السعودية)
     for s in new_stocks:
-        key = (s["symbol"], today_str)
+        if s.get("track") == "momentum" and session_code == "closed":
+            continue
+        key = (s["symbol"], ny_today)
         if key not in existing_keys:
             history.insert(0, {
-                "symbol": s["symbol"], "track": s["track"], "date": today_str,
+                "symbol": s["symbol"], "track": s["track"],
+                "date": today_str, "ny_date": ny_today,
                 "scanned_at": s["scanned_at"], "signal_price": s["price"],
                 "entry": s["entry"], "stop": s["stop"],
                 "target20": s["target20"], "target30": s["target30"],
@@ -1420,12 +1429,10 @@ def update_history(history, new_stocks, today_str):
     history = [h for h in history if h.get("date", "") >= cutoff][:50]
 
     for h in history:
-        # ضمان وجود حقل target30 حتى للسجلات السابقة
         if not h.get("target30"):
             entry_ref = h.get("entry") or h.get("signal_price") or 0
             h["target30"] = round(entry_ref * 1.30, 3)
 
-        # توحيد المسمى القديم "حقق الهدف" مع النظام الجديد (+20% / +30%)
         if h.get("status") == "حقق الهدف":
             h["status"] = "حقق هدف 30%" if (h.get("max_pct") or 0) >= 30.0 else "حقق هدف 20%"
 
@@ -1433,15 +1440,31 @@ def update_history(history, new_stocks, today_str):
             continue
 
         sig_date = h.get("date", today_str)
+        sig_ny_date = h.get("ny_date")
+        # إذا كان السجل قديماً بدون ny_date، نستنتج تاريخ نيويورك من وقت المسح (بين 12:00 ص و 4:00 ص بتوقيت السعودية يتبع يوم أمس في نيويورك)
+        if not sig_ny_date:
+            sc_at = str(h.get("scanned_at") or "").upper()
+            if "AM" in sc_at:
+                try:
+                    hr_part = int(sc_at.split(":")[0])
+                    if hr_part == 12 or hr_part < 4:
+                        sig_ny_date = (datetime.strptime(sig_date, "%Y-%m-%d") - timedelta(days=1)).strftime("%Y-%m-%d")
+                except Exception:
+                    pass
+            if not sig_ny_date:
+                sig_ny_date = sig_date
+            h["ny_date"] = sig_ny_date
+
         is_momentum = h.get("track") == "momentum"
-        is_past_day = sig_date < today_str
+        # جلسة نيويورك تنتهي الساعة 20:00 (1200 دقيقة) أو إذا انتقلنا ليوم تداول جديد في نيويورك
+        session_ended = (sig_ny_date < ny_today) or (sig_ny_date == ny_today and ny_mins >= 1200)
         prev_status = h.get("status", "نشط")
         already_hit_20 = prev_status in ("حقق هدف 20%", "حقق هدف 30%")
 
         try:
             df = yf.download(h["symbol"], period="7d", interval="1d", prepost=True, progress=False)
             if df.empty:
-                if is_momentum and is_past_day:
+                if is_momentum and session_ended:
                     if not already_hit_20:
                         h["status"] = "فشل (انتهى اليوم)"
                     h["closed"] = True
@@ -1452,63 +1475,36 @@ def update_history(history, new_stocks, today_str):
             t30 = h["target30"]
             stop = h["stop"]
 
-            if is_momentum and is_past_day:
-                df_day = df[df.index.strftime("%Y-%m-%d") == sig_date]
-                if not df_day.empty:
-                    curr = round(float(df_day["Close"].squeeze().iloc[-1]), 3)
-                    high_day = round(float(df_day["High"].squeeze().max()), 3)
-                    h["current_price"] = curr
-                    h["change_pct"] = round(((curr - base) / base) * 100, 1)
-                    day_max_pct = round(((high_day - base) / base) * 100, 1)
-                    h["max_pct"] = max(float(h.get("max_pct") or 0.0), day_max_pct)
+            # فلترة الشموع حسب تاريخ نيويورك الصحيح للإشارة
+            sub_df = df[df.index.strftime("%Y-%m-%d") == sig_ny_date] if is_momentum else df[df.index.strftime("%Y-%m-%d") >= sig_ny_date]
+            if sub_df.empty:
+                sub_df = df.tail(1)
 
-                    if high_day >= t30 or h["max_pct"] >= 30.0 or h["change_pct"] >= 30.0:
-                        h["status"] = "حقق هدف 30%"
-                    elif already_hit_20 or high_day >= t20 or h["max_pct"] >= 20.0 or h["change_pct"] >= 20.0:
-                        h["status"] = "حقق هدف 20%"
-                    elif curr <= stop or h["change_pct"] <= -8.0:
-                        h["status"] = "ضرب الوقف"
-                    else:
-                        h["status"] = "فشل (انتهى اليوم)"
-                else:
-                    if not already_hit_20:
-                        h["status"] = "فشل (انتهى اليوم)"
-                h["closed"] = True
+            curr = round(float(sub_df["Close"].squeeze().iloc[-1]), 3)
+            high_win = round(float(sub_df["High"].squeeze().max()), 3)
+            h["current_price"] = curr
+            h["change_pct"] = round(((curr - base) / base) * 100, 1)
+            win_max_pct = round(((high_win - base) / base) * 100, 1)
+            h["max_pct"] = max(float(h.get("max_pct") or 0.0), win_max_pct)
+
+            if high_win >= t30 or h["max_pct"] >= 30.0 or h["change_pct"] >= 30.0:
+                h["status"] = "حقق هدف 30%"
+                if is_momentum or session_ended:
+                    h["closed"] = True
+            elif already_hit_20 or high_win >= t20 or h["max_pct"] >= 20.0 or h["change_pct"] >= 20.0:
+                h["status"] = "حقق هدف 20%"
+                if is_momentum and session_ended:
+                    h["closed"] = True
+            elif curr <= stop or h["change_pct"] <= -8.0:
+                h["status"] = "ضرب الوقف"
+                if is_momentum or session_ended:
+                    h["closed"] = True
             else:
-                # للزخم نقرأ يوم الإشارة فقط؛ وللارتكاز نقرأ من يوم الإشارة حتى اليوم
-                sub_df = df[df.index.strftime("%Y-%m-%d") == sig_date] if is_momentum else df[df.index.strftime("%Y-%m-%d") >= sig_date]
-                if sub_df.empty:
-                    sub_df = df.tail(1)
-                curr = round(float(sub_df["Close"].squeeze().iloc[-1]), 3)
-                high_win = round(float(sub_df["High"].squeeze().max()), 3)
-                h["current_price"] = curr
-                h["change_pct"] = round(((curr - base) / base) * 100, 1)
-                win_max_pct = round(((high_win - base) / base) * 100, 1)
-                h["max_pct"] = max(float(h.get("max_pct") or 0.0), win_max_pct)
-
-                # التحقق هل انتهت جلسة يوم الإشارة فعلياً (بعد 20:00 نيويورك أو في يوم لاحق)
-                ny_now = datetime.now(NY_TZ)
-                ny_today = ny_now.strftime("%Y-%m-%d")
-                session_ended = (sig_date < ny_today) or (sig_date == ny_today and (ny_now.hour * 60 + ny_now.minute) >= 1200)
-
-                if high_win >= t30 or h["max_pct"] >= 30.0 or h["change_pct"] >= 30.0:
-                    h["status"] = "حقق هدف 30%"
-                    if is_momentum or session_ended:
-                        h["closed"] = True
-                elif already_hit_20 or high_win >= t20 or h["max_pct"] >= 20.0 or h["change_pct"] >= 20.0:
-                    h["status"] = "حقق هدف 20%"
-                    if is_momentum and session_ended:
-                        h["closed"] = True
-                elif curr <= stop or h["change_pct"] <= -8.0:
-                    h["status"] = "ضرب الوقف"
-                    if is_momentum or session_ended:
-                        h["closed"] = True
+                if is_momentum and session_ended:
+                    h["status"] = "فشل (انتهى اليوم)"
+                    h["closed"] = True
                 else:
-                    if is_momentum and session_ended:
-                        h["status"] = "فشل (انتهى اليوم)"
-                        h["closed"] = True
-                    else:
-                        h["status"] = "نشط"
+                    h["status"] = "نشط"
         except Exception:
             continue
     return history
@@ -1701,19 +1697,22 @@ if __name__ == "__main__":
     old_data = load_existing_data()
     new_stocks = fetch_candidates(session)
 
-    if old_data.get("date") == today_str:
+    ny_today_str = datetime.now(NY_TZ).strftime("%Y-%m-%d")
+    old_ny_date = old_data.get("ny_date") or old_data.get("date")
+
+    if old_ny_date == ny_today_str and session["code"] != "closed":
         prev_stocks = [x for x in old_data.get("stocks", []) if x.get("track") != "momentum"]
         stocks = merge_daily_stocks(prev_stocks, new_stocks, session)
     else:
         stocks = new_stocks
 
     news = fetch_market_news()
-    history = update_history(old_data.get("history", []), new_stocks, today_str)
+    history = update_history(old_data.get("history", []), new_stocks, today_str, session["code"])
     ipos = fetch_nasdaq_ipos()
     earnings = fetch_earnings_calendar()
 
     output = {
-        "date": today_str, "updated_at": updated_str, "session": session["label"],
+        "date": today_str, "ny_date": ny_today_str, "updated_at": updated_str, "session": session["label"],
         "stocks": stocks, "news": news, "history": history, "ipos": ipos, "earnings": earnings
     }
     with open("data.json", "w", encoding="utf-8") as f:
