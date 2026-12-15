@@ -1,18 +1,18 @@
 {
   "date": "2026-12-16",
   "ny_date": "2026-12-15",
-  "updated_at": "2026-12-16 | 12:54 AM بتوقيت السعودية (أفتر-آورز (After-Hours))",
+  "updated_at": "2026-12-16 | 02:14 AM بتوقيت السعودية (أفتر-آورز (After-Hours))",
   "session": "أفتر-آورز (After-Hours)",
   "stocks": [
     {
       "symbol": "SDOT",
       "name": "Sadot Group Inc. Common Stock",
-      "price": 1.189,
+      "price": 1.15,
       "track": "pivot",
       "status": "تطرف بيعي حاد (ارتداد أخضر + جفاف سيولة + تباطؤ MACD)",
       "session": "after",
-      "rsi": 22.8,
-      "ma20": 2.631,
+      "rsi": 22.0,
+      "ma20": 2.63,
       "vwap": 1.14,
       "macd_bullish": true,
       "red_flag": false,
@@ -24,13 +24,13 @@
       "former_runner": true,
       "max_spike": 268.0,
       "ce_exchange": "nasdaq",
-      "entry": 1.141,
-      "stop": 1.05,
-      "target10": 1.255,
-      "target20": 1.369,
-      "target30": 1.483,
+      "entry": 1.104,
+      "stop": 1.016,
+      "target10": 1.214,
+      "target20": 1.325,
+      "target30": 1.435,
       "sector": "Restaurants",
-      "scanned_at": "12:54 AM",
+      "scanned_at": "02:15 AM",
       "news": [
         {
           "title": "توفر مجموعة Sadot تحديثًا للتكامل التكنولوجي مع بقاء منصات التداول قيد الاختبار الخاضع للرقابة",
@@ -49,7 +49,7 @@
           "link": "https://finance.yahoo.com/markets/commodities/articles/3-stocks-higher-u-sugar-042205276.html"
         },
         {
-          "title": "ارتفاع أسهم مجموعة سادوت بعد تسجيل الطرح الثانوي",
+          "title": "أسهم مجموعة سادوت ترتفع بعد تسجيل الطرح الثانوي",
           "title_en": "Sadot Group shares surge after secondary offering registration",
           "sentiment": "neutral",
           "publisher": "InvestorsHub",
@@ -57,14 +57,14 @@
           "link": "https://investorshub.advfn.com/market-news/article/35073/sadot-group-shares-surge-after-secondary-offering-registration"
         }
       ],
-      "short_avail": "800",
-      "short_avail_num": 800,
+      "short_avail": "1K",
+      "short_avail_num": 1000,
       "borrow_fee": "95.9%",
       "borrow_fee_num": 95.9,
       "score": 98.0,
       "confidence_pct": 87,
       "confidence_grade": "A+ (ارتكاز مكتمل)",
-      "forecast": "توقع ارتداد فني نحو $1.369 (+20%) ومقاومة $1.25، بشرط تماسك السعر في منطقة الطلب ($1.141) وعدم كسر وقف $1.05. (⚠️ سيولة جافة جداً - استخدم أمر محدد Limit وتجنب الشراء بأمر سوق)"
+      "forecast": "توقع ارتداد فني نحو $1.325 (+20%) ومقاومة $1.25، بشرط تماسك السعر في منطقة الطلب ($1.104) وعدم كسر وقف $1.016. (⚠️ سيولة جافة جداً - استخدم أمر محدد Limit وتجنب الشراء بأمر سوق)"
     },
     {
       "symbol": "AIMD",
@@ -92,10 +92,10 @@
       "target20": 0.838,
       "target30": 0.907,
       "sector": "Computer peripheral equipment",
-      "scanned_at": "12:54 AM",
+      "scanned_at": "02:15 AM",
       "news": [
         {
-          "title": "تعلن Ainos عن زيادة في الإيرادات بنسبة 29,567% لتصل إلى 642,889 دولارًا أمريكيًا في الربع الثالث مع تقلص صافي الخسارة بنسبة 36%",
+          "title": "Ainos تعلن عن زيادة في الإيرادات بنسبة 29,567% إلى 642,889 دولارًا أمريكيًا في الربع الثالث مع تقلص صافي الخسارة بنسبة 36%",
           "title_en": "Ainos Reports 29,567% Revenue Increase to $642,889 in Q3 as Net Loss Narrows 36%",
           "sentiment": "negative",
           "publisher": "InvestorsHub",
@@ -193,229 +193,229 @@
   ],
   "news": [
     {
-      "symbol": "UNH",
-      "title": "ترى UnitedHealth أن ربحية السهم المعدلة لعام 2027 أعلى من 23.50 دولارًا أمريكيًا، متجاوزة التقديرات، مع استمرار توقعات الإيرادات",
-      "title_en": "UnitedHealth sees 2027 adjusted EPS above $23.50, edging estimates, as revenue outlook trails",
-      "sentiment": "neutral",
-      "publisher": "StockAnalysis",
-      "published_at": "2026-12-15 | 07:47 PM",
-      "link": "https://stockanalysis.com/news/unitedhealth-2027-outlook-profit-beats-revenue-trails/"
-    },
-    {
-      "symbol": "BDX",
-      "title": "كريم منصور ينضم إلى BD في منصب نائب الرئيس التنفيذي والرئيس في أوروبا",
-      "title_en": "Karim Mansour to Join BD as EVP & President, Europe",
-      "sentiment": "neutral",
-      "publisher": "PRNewsWire",
-      "published_at": "2026-12-15 | 07:45 PM",
-      "link": "https://www.prnewswire.com/news-releases/karim-mansour-to-join-bd-as-evp--president-europe-302968132.html"
-    },
-    {
-      "symbol": "NVDA",
-      "title": "تنبيه للمستثمرين: شركة Pomerantz للمحاماة تذكر المستثمرين بالخسائر التي تكبدتها استثماراتهم في شركة NVIDIA بدعوى قضائية جماعية ومواعيد نهائية قادمة – NVDA",
-      "title_en": "INVESTOR ALERT: Pomerantz Law Firm Reminds Investors with Losses on their Investment in NVIDIA Corporation of Class Action Lawsuit and Upcoming Deadlines – NVDA",
+      "symbol": "KEX",
+      "title": "استمرار تحقيقات مؤسسة الموارد الأمريكية: يمكن للمستثمرين الاتصال بشركة Kirby McInerney LLP، وهي شركة محاماة للاحتيال في الأوراق المالية، إذا خسرت أموالًا في استثمارات AREC الخاصة بك",
+      "title_en": "American Resources Corporation Investigation Continues: Investors May Contact Kirby McInerney LLP, a Securities Fraud Law Firm, If You Lost Money On Your AREC Investments",
       "sentiment": "negative",
+      "publisher": "Newsfile Corp",
+      "published_at": "2026-12-15 | 09:07 PM",
+      "link": "https://www.newsfilecorp.com/release/328894/American-Resources-Corporation-Investigation-Continues-Investors-May-Contact-Kirby-McInerney-LLP-a-Securities-Fraud-Law-Firm-If-You-Lost-Money-On-Your-AREC-Investments"
+    },
+    {
+      "symbol": "STLA",
+      "title": "Stellantis ستوقف الإنتاج مؤقتًا في مصانع أمريكا الشمالية في أوائل عام 2027",
+      "title_en": "Stellantis to pause production at North American plants in early 2027",
+      "sentiment": "neutral",
+      "publisher": "Fox Business",
+      "published_at": "2026-12-15 | 09:06 PM",
+      "link": "https://www.foxbusiness.com/markets/stellantis-pause-production-north-american-plants-early-2027"
+    },
+    {
+      "symbol": "AGLDF",
+      "title": "يقوم Austral Gold بتوسيع منطقة Los Nanos ويبدأ الحفر في Juncal",
+      "title_en": "Austral Gold Extends Los Nanos and Starts Drilling at Juncal",
+      "sentiment": "neutral",
+      "publisher": "Newsfile Corp",
+      "published_at": "2026-12-15 | 09:05 PM",
+      "link": "https://www.newsfilecorp.com/release/328885/Austral-Gold-Extends-Los-Nanos-and-Starts-Drilling-at-Juncal"
+    },
+    {
+      "symbol": "XGN",
+      "title": "(XGN) شركة Exagen Forward: حل التهاب العضل ونص تطوير خط أنابيب المناعة الذاتية",
+      "title_en": "Exagen Inc. (XGN) Exagen Forward: Myositis Solution and Autoimmune Pipeline Development Transcript",
+      "sentiment": "neutral",
+      "publisher": "Seeking Alpha",
+      "published_at": "2026-12-15 | 09:04 PM",
+      "link": "https://seekingalpha.com/article/4978062-exagen-inc-xgn-exagen-forward-myositis-solution-and-autoimmune-pipeline-development"
+    },
+    {
+      "symbol": "AUR",
+      "title": "تنبيه للمستثمر: شركة Pomerantz للمحاماة تحقق في المطالبات نيابة عن مستثمري شركة Aurora Innovation, Inc. - AUR",
+      "title_en": "INVESTOR ALERT: Pomerantz Law Firm Investigates Claims On Behalf of Investors of Aurora Innovation, Inc. - AUR",
+      "sentiment": "neutral",
       "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-15 | 07:44 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/15/3422189/1087/en/investor-alert-pomerantz-law-firm-reminds-investors-with-losses-on-their-investment-in-nvidia-corporation-of-class-action-lawsuit-and-upcoming-deadlines-nvda.html"
+      "published_at": "2026-12-15 | 09:04 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/15/3422238/1087/en/investor-alert-pomerantz-law-firm-investigates-claims-on-behalf-of-investors-of-aurora-innovation-inc-aur.html"
     },
     {
-      "symbol": "SMR",
-      "title": "تعلن شركة Pomerantz للمحاماة عن رفع دعوى جماعية ضد شركة NuScale Power Corporation وبعض المسؤولين – SMR",
-      "title_en": "Pomerantz Law Firm Announces the Filing of a Class Action Against NuScale Power Corporation and Certain Officers – SMR",
-      "sentiment": "positive",
-      "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-15 | 07:43 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/15/3422188/1087/en/pomerantz-law-firm-announces-the-filing-of-a-class-action-against-nuscale-power-corporation-and-certain-officers-smr.html"
-    },
-    {
-      "symbol": "RBA",
-      "title": "يبيع بنك الاحتياطي الأسترالي ما يقرب من نصف احتياطياته من الذهب، ويحافظ على مركزه بنسبة 10%",
-      "title_en": "RBA sells nearly half of its gold reserves, maintains 10% position",
-      "sentiment": "negative",
-      "publisher": "Kitco",
-      "published_at": "2026-12-15 | 07:42 PM",
-      "link": "https://www.kitco.com/news/article/2026-12-15/rba-sells-nearly-half-its-gold-reserves-maintains-10-position"
-    },
-    {
-      "symbol": "السوق العام",
-      "title": "يشير تحليل UBS إلى أن Block يمكن أن يتفوق على أهداف نمو الحجم الجديدة لـ Square",
-      "title_en": "Block could beat Square's new volume growth targets, UBS analysis suggests",
-      "sentiment": "positive",
-      "publisher": "Proactive Investors",
-      "published_at": "2026-12-15 | 07:42 PM",
-      "link": "https://www.proactiveinvestors.com/companies/news/1103619"
-    },
-    {
-      "symbol": "PEP",
-      "title": "تقوم شركة PepsiCo بتحويل الإنفاق في أمريكا الشمالية نحو التسويق لإنعاش أحجام المبيعات",
-      "title_en": "PepsiCo shifts North American spending toward marketing to revive sales volumes",
+      "symbol": "PGL",
+      "title": "بيلبارا جولد تناقش طرح 40 مليون دولار أمريكي في ندوة عبر الإنترنت للمستثمرين",
+      "title_en": "Pilbara Gold to discuss $40 million placement in investor webinar",
       "sentiment": "neutral",
       "publisher": "Proactive Investors",
-      "published_at": "2026-12-15 | 07:42 PM",
-      "link": "https://www.proactiveinvestors.com/companies/news/1103621"
+      "published_at": "2026-12-15 | 09:03 PM",
+      "link": "https://www.proactiveinvestors.com/companies/news/1103624"
     },
     {
-      "symbol": "CRCW",
-      "title": "أسعار العملات المشفرة اليوم، 15 ديسمبر: انخفاض عملة البيتكوين نحو 45,000 دولار أمريكي حيث يؤدي التضخم الثابت إلى زيادة المخاوف من ارتفاع أسعار الفائدة وقوة الدولار",
-      "title_en": "Crypto Prices Today, Dec. 15: Bitcoin Slides Toward $45,000 as Sticky Inflation Fuels Rate Hike Fears and a Stronger Dollar",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-15 | 07:42 PM",
-      "link": "https://www.fool.com/coverage/stock-market-today/2026/12/15/crypto-prices-today-dec-15-bitcoin-slides-toward-usd45-000-as-sticky-inflation-fuels-rate-hike-fears-and-a-stronger-dollar/"
-    },
-    {
-      "symbol": "YRD",
-      "title": "تنبيه للمستثمر: شركة Pomerantz للمحاماة تذكر المستثمرين بالخسائر التي تكبدوها من استثماراتهم في شركة Yiren Digital Ltd. بالدعوى الجماعية والمواعيد النهائية القادمة - YRD",
-      "title_en": "INVESTOR ALERT: Pomerantz Law Firm Reminds Investors with Losses on their Investment in Yiren Digital Ltd. of Class Action Lawsuit and Upcoming Deadlines – YRD",
+      "symbol": "NOW",
+      "title": "تنبيه للمستثمر: شركة Pomerantz للمحاماة تذكّر المستثمرين بالخسائر التي تكبدتها استثماراتهم في ServiceNow, Inc. بالدعوى القضائية الجماعية والمواعيد النهائية القادمة - الآن",
+      "title_en": "INVESTOR ALERT: Pomerantz Law Firm Reminds Investors with Losses on their Investment in ServiceNow, Inc. of Class Action Lawsuit and Upcoming Deadlines – NOW",
       "sentiment": "negative",
       "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-15 | 07:41 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/15/3422187/1087/en/investor-alert-pomerantz-law-firm-reminds-investors-with-losses-on-their-investment-in-yiren-digital-ltd-of-class-action-lawsuit-and-upcoming-deadlines-yrd.html"
+      "published_at": "2026-12-15 | 09:02 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/15/3422236/1087/en/investor-alert-pomerantz-law-firm-reminds-investors-with-losses-on-their-investment-in-servicenow-inc-of-class-action-lawsuit-and-upcoming-deadlines-now.html"
     },
     {
-      "symbol": "OI",
-      "title": "تنبيه للمستثمر: شركة Pomerantz للمحاماة تذكّر المستثمرين بالخسائر الناجمة عن استثماراتهم في شركة O-I Glass, Inc. بالدعوى القضائية الجماعية والمواعيد النهائية القادمة - OI",
-      "title_en": "INVESTOR ALERT: Pomerantz Law Firm Reminds Investors with Losses on their Investment in O-I Glass, Inc. of Class Action Lawsuit and Upcoming Deadlines – OI",
-      "sentiment": "negative",
-      "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-15 | 07:40 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/15/3422186/1087/en/investor-alert-pomerantz-law-firm-reminds-investors-with-losses-on-their-investment-in-o-i-glass-inc-of-class-action-lawsuit-and-upcoming-deadlines-oi.html"
-    },
-    {
-      "symbol": "NNUP",
-      "title": "تغلق شركة Nocopi Technologies عام 2026 بتعيينات تنفيذية في نهاية العام",
-      "title_en": "Nocopi Technologies Closes 2026 with Year-End Executive Appointments",
-      "sentiment": "negative",
-      "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-15 | 07:40 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/15/3422184/0/en/nocopi-technologies-closes-2026-with-year-end-executive-appointments.html"
-    },
-    {
-      "symbol": "LULU",
-      "title": "تنبيه بشأن الموعد النهائي: أمام مستثمري شركة Lululemon Athletica, Inc مهلة حتى 4 يناير 2027 للبحث عن دور المدعي الرئيسي في دعوى جماعية تتعلق بالاحتيال في الأوراق المالية، تذكر شركة Glancy Prongay Wolke & Rotter LLP المستثمرين",
-      "title_en": "Deadline Alert: Lululemon Athletica, Inc Investors Have Until January 4, 2027 to Seek Lead Plaintiff Role in Securities Fraud Class Action, Glancy Prongay Wolke & Rotter LLP Reminds Investors",
+      "symbol": "COGT",
+      "title": "تنبيه للمستثمر: شركة Pomerantz للمحاماة تحقق في المطالبات نيابة عن مستثمري شركة Cogent Biosciences, Inc. - COGT",
+      "title_en": "INVESTOR ALERT: Pomerantz Law Firm Investigates Claims On Behalf of Investors of Cogent Biosciences, Inc. - COGT",
       "sentiment": "neutral",
       "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-15 | 07:40 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/15/3422185/34548/en/deadline-alert-lululemon-athletica-inc-investors-have-until-january-4-2027-to-seek-lead-plaintiff-role-in-securities-fraud-class-action-glancy-prongay-wolke-rotter-llp-reminds-inve.html"
+      "published_at": "2026-12-15 | 09:01 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/15/3422235/1087/en/investor-alert-pomerantz-law-firm-investigates-claims-on-behalf-of-investors-of-cogent-biosciences-inc-cogt.html"
     },
     {
-      "symbol": "SFES",
-      "title": "تعلن شركة Safeguard Scientifics عن إعادة تشكيل مجلس الإدارة وتعيين مسؤولين تنفيذيين",
-      "title_en": "Safeguard Scientifics Announces Reconstituted Board of Directors and Appointment of Executive Officers",
+      "symbol": "HII",
+      "title": "شركة Ingalls لبناء السفن التابعة لشركة HII تثبت صحة عارضة المدمرة John F. Lehman (DDG 137)",
+      "title_en": "HII's Ingalls Shipbuilding Authenticates Keel of Destroyer John F. Lehman (DDG 137)",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-15 | 09:00 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/15/3422230/14858/en/hii-s-ingalls-shipbuilding-authenticates-keel-of-destroyer-john-f-lehman-ddg-137.html"
+    },
+    {
+      "symbol": "MXMGF",
+      "title": "تعلن شركة Maxus Mining عن التمويل المتدفق وتعيين رئيس تنفيذي مؤقت",
+      "title_en": "Maxus Mining Announces Flow-Through Financing and Appointment of Interim Chief Executive Officer",
       "sentiment": "negative",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-15 | 09:00 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/15/3422231/0/en/maxus-mining-announces-flow-through-financing-and-appointment-of-interim-chief-executive-officer.html"
+    },
+    {
+      "symbol": "BHLL",
+      "title": "تعلن شركة Bunker Hill عن طرح عام للوحدات يتم تسويقه بين عشية وضحاها",
+      "title_en": "Bunker Hill Announces Overnight Marketed Public Offering of Units",
+      "sentiment": "negative",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-15 | 09:00 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/15/3422229/0/en/bunker-hill-announces-overnight-marketed-public-offering-of-units.html"
+    },
+    {
+      "symbol": "RDWCF",
+      "title": "ريدوود تعلن عن تأخير الإيداعات",
+      "title_en": "Redwood Announces Delay Of Filings",
+      "sentiment": "negative",
+      "publisher": "TheNewswire",
+      "published_at": "2026-12-15 | 09:00 PM",
+      "link": "https://www.thenewswire.com/press-releases/1AwGFQM5J"
+    },
+    {
+      "symbol": "ALKT",
+      "title": "تقوم شركة Alkami بإعادة التنظيم فيما يتعلق بنتائج العملاء لجلب الذكاء الاصطناعي الموثوق به إلى البنوك المجتمعية والاتحادات الائتمانية",
+      "title_en": "Alkami Reorganizes Around Customer Outcomes to Bring Trusted Agentic AI to Community Banks and Credit Unions",
+      "sentiment": "neutral",
       "publisher": "PRNewsWire",
-      "published_at": "2026-12-15 | 07:39 PM",
-      "link": "https://www.prnewswire.com/news-releases/safeguard-scientifics-announces-reconstituted-board-of-directors-and-appointment-of-executive-officers-302968418.html"
+      "published_at": "2026-12-15 | 09:00 PM",
+      "link": "https://www.prnewswire.com/news-releases/alkami-reorganizes-around-customer-outcomes-to-bring-trusted-agentic-ai-to-community-banks-and-credit-unions-302968318.html"
+    },
+    {
+      "symbol": "PRAX",
+      "title": "توفر شركة Praxis Precision Medicines تحديثًا تنظيميًا وسريريًا",
+      "title_en": "Praxis Precision Medicines Provides Regulatory and Clinical Update",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-15 | 09:00 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/15/3422233/0/en/praxis-precision-medicines-provides-regulatory-and-clinical-update.html"
+    },
+    {
+      "symbol": "RFL",
+      "title": "Borr Drilling Limited - تعين رافائيل أندرادي مديرًا ماليًا",
+      "title_en": "Borr Drilling Limited - Appoints Rafael Andrade Chief Financial Officer",
+      "sentiment": "neutral",
+      "publisher": "PRNewsWire",
+      "published_at": "2026-12-15 | 08:59 PM",
+      "link": "https://www.prnewswire.com/news-releases/borr-drilling-limited---appoints-rafael-andrade-chief-financial-officer-302968473.html"
+    },
+    {
+      "symbol": "SKHY",
+      "title": "تنبيه للمستثمر: شركة Pomerantz للمحاماة تذكر المستثمرين بالخسائر الناجمة عن استثماراتهم في شركة SK Hynix Inc. بدعوى جماعية - SKHY",
+      "title_en": "INVESTOR ALERT: Pomerantz Law Firm Reminds Investors with Losses on their Investment in SK Hynix Inc. of Class Action Lawsuit – SKHY",
+      "sentiment": "negative",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-15 | 08:59 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/15/3422234/1087/en/investor-alert-pomerantz-law-firm-reminds-investors-with-losses-on-their-investment-in-sk-hynix-inc-of-class-action-lawsuit-skhy.html"
+    },
+    {
+      "symbol": "INOD",
+      "title": "تنبيه للمستثمر: شركة Pomerantz للمحاماة تذكر المستثمرين الذين تكبدوا خسائر في استثماراتهم في شركة Innodata Inc. بالدعوى القضائية الجماعية والمواعيد النهائية القادمة - INOD",
+      "title_en": "INVESTOR ALERT: Pomerantz Law Firm Reminds Investors with Losses on their Investment in Innodata Inc. of Class Action Lawsuit and Upcoming Deadlines – INOD",
+      "sentiment": "negative",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-15 | 08:57 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/15/3422228/1087/en/investor-alert-pomerantz-law-firm-reminds-investors-with-losses-on-their-investment-in-innodata-inc-of-class-action-lawsuit-and-upcoming-deadlines-inod.html"
+    },
+    {
+      "symbol": "MAGH",
+      "title": "تنبيه للمستثمر: شركة Pomerantz للمحاماة تذكّر المستثمرين بالخسائر التي تكبدتها استثماراتهم في شركة Magnitude International Ltd. بالدعوى الجماعية والمواعيد النهائية القادمة - MAGH",
+      "title_en": "INVESTOR ALERT: Pomerantz Law Firm Reminds Investors with Losses on their Investment in Magnitude International Ltd. of Class Action Lawsuit and Upcoming Deadlines - MAGH",
+      "sentiment": "negative",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-15 | 08:56 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/15/3422227/1087/en/investor-alert-pomerantz-law-firm-reminds-investors-with-losses-on-their-investment-in-magnitude-international-ltd-of-class-action-lawsuit-and-upcoming-deadlines-magh.html"
     },
     {
       "symbol": "FRVO",
-      "title": "روزن، مستشار المستثمرين العالميين، يشجع مستثمري شركة Fervo Energy على الحصول على المشورة قبل الموعد النهائي المهم في الدعوى الجماعية للأوراق المالية - FRVO",
-      "title_en": "ROSEN, GLOBAL INVESTOR COUNSEL, Encourages Fervo Energy Company Investors to Secure Counsel Before Important Deadline in Securities Class Action - FRVO",
+      "title": "تحث Robbins LLP المساهمين في FRVO الذين خسروا أموالهم في الاستثمار في شركة Fervo Energy على الاتصال بالشركة للحصول على معلومات حول قيادة الدعوى الجماعية",
+      "title_en": "Robbins LLP Urges FRVO Stockholders Who Lost Money Investing in Fervo Energy Company to Contact the Firm for Information About Leading the Class Action",
       "sentiment": "neutral",
-      "publisher": "Newsfile Corp",
-      "published_at": "2026-12-15 | 07:38 PM",
-      "link": "https://www.newsfilecorp.com/release/328812/ROSEN-GLOBAL-INVESTOR-COUNSEL-Encourages-Fervo-Energy-Company-Investors-to-Secure-Counsel-Before-Important-Deadline-in-Securities-Class-Action-FRVO"
+      "publisher": "PRNewsWire",
+      "published_at": "2026-12-15 | 08:55 PM",
+      "link": "https://www.prnewswire.com/news-releases/robbins-llp-urges-frvo-stockholders-who-lost-money-investing-in-fervo-energy-company-to-contact-the-firm-for-information-about-leading-the-class-action-302968399.html"
     },
     {
-      "symbol": "KGC",
-      "title": "تنبيه للمستثمر: شركة بومرانتز للمحاماة تذكر المستثمرين بالخسائر التي تكبدتها استثماراتهم في شركة كينروس جولد بدعوى قضائية جماعية ومواعيد نهائية قادمة - KGC",
-      "title_en": "INVESTOR ALERT: Pomerantz Law Firm Reminds Investors with Losses on their Investment in Kinross Gold Corporation of Class Action Lawsuit and Upcoming Deadlines – KGC",
+      "symbol": "TMC",
+      "title": "الصناعة أولاً: الإدارة الوطنية للمحيطات والغلاف الجوي (NOAA) تصدق على الطلب الموحد لشركة TMC USA للحصول على تصريح تجاري لاستعادة العقيدات في أعماق البحار ورخصة استكشاف",
+      "title_en": "Industry First: NOAA Certifies TMC USA's Consolidated Application for a Commercial Deep-Sea Nodule Recovery Permit and an Exploration License",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-15 | 08:54 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/15/3422226/0/en/industry-first-noaa-certifies-tmc-usa-s-consolidated-application-for-a-commercial-deep-sea-nodule-recovery-permit-and-an-exploration-license.html"
+    },
+    {
+      "symbol": "RCAT",
+      "title": "تنبيه للمستثمر: شركة Pomerantz للمحاماة تذكر المستثمرين بالخسائر التي تكبدوها من استثماراتهم في شركة Red Cat Holdings, Inc. بدعوى قضائية جماعية ومواعيد نهائية قادمة - RCAT",
+      "title_en": "INVESTOR ALERT: Pomerantz Law Firm Reminds Investors with Losses on their Investment in Red Cat Holdings, Inc. of Class Action Lawsuit and Upcoming Deadlines – RCAT",
       "sentiment": "negative",
       "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-15 | 07:38 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/15/3422183/1087/en/investor-alert-pomerantz-law-firm-reminds-investors-with-losses-on-their-investment-in-kinross-gold-corporation-of-class-action-lawsuit-and-upcoming-deadlines-kgc.html"
+      "published_at": "2026-12-15 | 08:54 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/15/3422224/1087/en/investor-alert-pomerantz-law-firm-reminds-investors-with-losses-on-their-investment-in-red-cat-holdings-inc-of-class-action-lawsuit-and-upcoming-deadlines-rcat.html"
     },
     {
-      "symbol": "ORCL",
-      "title": "قدمت شركة Nvidia تمويلًا بقيمة 15.7 مليار دولار أمريكي للمعدات لشركة Oracle، وفقًا لتقارير Semafor",
-      "title_en": "Nvidia provided Oracle's $15.7 billion equipment financing, Semafor reports",
-      "sentiment": "neutral",
-      "publisher": "Reuters",
-      "published_at": "2026-12-15 | 07:36 PM",
-      "link": "https://www.reuters.com/business/retail-consumer/nvidia-provided-oracles-157-billion-equipment-financing-semafor-reports-2026-12-15/"
-    },
-    {
-      "symbol": "UNH",
-      "title": "UnitedHealth تعزز توقعات الأرباح لعام 2027. هذه الاختبارات التنظيمية الرئيسية قادمة.",
-      "title_en": "UnitedHealth Boosts Earnings Expectations for 2027. These Key Regulatory Tests Are Coming.",
-      "sentiment": "positive",
-      "publisher": "Barrons",
-      "published_at": "2026-12-15 | 07:35 PM",
-      "link": "https://www.barrons.com/articles/unitedhealth-boosts-earnings-expectations-2027-regulatory-washington-e4798f12"
-    },
-    {
-      "symbol": "NVDA",
-      "title": "Nvidia هي الأحدث التي تتحدى Jev بأول نموذج قرار للوزن المفتوح",
-      "title_en": "Nvidia is latest to challenge Jev with its first open weight decision model",
-      "sentiment": "neutral",
-      "publisher": "TechCrunch",
-      "published_at": "2026-12-15 | 07:34 PM",
-      "link": "https://techcrunch.com/2026/12/15/nvidia-is-latest-to-challenge-jev-with-its-first-open-weight-decision-model/"
-    },
-    {
-      "symbol": "EG",
-      "title": "تنبيه للمستثمرين: شركة بومرانتز للمحاماة تذكر المستثمرين بالخسائر التي تكبدوها من استثماراتهم في شركة Everest Group, Ltd. بدعوى قضائية جماعية ومواعيد نهائية قادمة – مصر",
-      "title_en": "INVESTOR ALERT: Pomerantz Law Firm Reminds Investors with Losses on their Investment in Everest Group, Ltd. of Class Action Lawsuit and Upcoming Deadlines – EG",
+      "symbol": "BA",
+      "title": "تنبيه للمستثمر: شركة بومرانتز للمحاماة تذكّر المستثمرين بالخسائر التي تكبدتها استثماراتهم في شركة Boeing بشأن الدعوى الجماعية والمواعيد النهائية القادمة - BA",
+      "title_en": "INVESTOR ALERT: Pomerantz Law Firm Reminds Investors with Losses on their Investment in The Boeing Company of Class Action Lawsuit and Upcoming Deadlines - BA",
       "sentiment": "negative",
       "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-15 | 07:34 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/15/3422182/1087/en/investor-alert-pomerantz-law-firm-reminds-investors-with-losses-on-their-investment-in-everest-group-ltd-of-class-action-lawsuit-and-upcoming-deadlines-eg.html"
+      "published_at": "2026-12-15 | 08:52 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/15/3422222/1087/en/investor-alert-pomerantz-law-firm-reminds-investors-with-losses-on-their-investment-in-the-boeing-company-of-class-action-lawsuit-and-upcoming-deadlines-ba.html"
     },
     {
-      "symbol": "ORCL",
-      "title": "Oracle Post Q2: لا داعي لشراء الضجيج لشراء السهم",
-      "title_en": "Oracle Post Q2: No Need To Buy The Hype To Buy The Stock",
-      "sentiment": "positive",
-      "publisher": "Seeking Alpha",
-      "published_at": "2026-12-15 | 07:33 PM",
-      "link": "https://seekingalpha.com/article/4978088-oracle-post-q2-no-need-to-buy-the-hype-to-buy-the-stock"
-    },
-    {
-      "symbol": "QUAL",
-      "title": "تتقاضى مؤسسة Fidelity's Quality ETF نفس رسوم 0.15٪ مثل QUAL. الجودة لديها أكثر من 20 مرة من الأصول",
-      "title_en": "Fidelity's Quality ETF Charges the Same 0.15% as QUAL. QUAL Has More Than 20 Times the Assets",
+      "symbol": "TCOM",
+      "title": "روزن، محامون قضائيون ماهرون، يشجعون مستثمري مجموعة Trip.com المحدودة على الحصول على استشارة قبل الموعد النهائي المهم في الدعوى الجماعية للأوراق المالية - TCOM",
+      "title_en": "ROSEN, SKILLED TRIAL ATTORNEYS, Encourages Trip.com Group Limited Investors to Secure Counsel Before Important Deadline in Securities Class Action - TCOM",
       "sentiment": "neutral",
-      "publisher": "24/7 Wall Street",
-      "published_at": "2026-12-15 | 07:33 PM",
-      "link": "https://247wallst.com/investing/etf/2026/12/15/fidelitys-quality-etf-charges-the-same-0-15-as-qual-qual-has-more-than-20-times-the-assets/"
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-15 | 08:51 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/15/3422221/673/en/rosen-skilled-trial-attorneys-encourages-trip-com-group-limited-investors-to-secure-counsel-before-important-deadline-in-securities-class-action-tcom.html"
     },
     {
-      "symbol": "RKLB",
-      "title": "3 تواريخ في عام 2027 من شأنها أن تقرر أين ستتجه أسهم Rocket Lab بعد ذلك",
-      "title_en": "3 Dates in 2027 That Will Decide Where Rocket Lab Stock Goes Next",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-15 | 07:32 PM",
-      "link": "https://www.fool.com/investing/2026/12/15/3-dates-in-2027-that-will-decide-where-rocket-lab-stock-goes-next/"
-    },
-    {
-      "symbol": "AMD",
-      "title": "أفضل 3 أسهم للذكاء الاصطناعي (AI) يمكنك امتلاكها إلى جانب الأنثروبولوجية",
-      "title_en": "The 3 Best Artificial Intelligence (AI) Stocks to Own Alongside Anthropic",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-15 | 07:32 PM",
-      "link": "https://www.fool.com/investing/2026/12/15/the-3-best-artificial-intelligence-ai-stocks-to-own-alongside-anthropic/"
-    },
-    {
-      "symbol": "TIGR",
-      "title": "تنبيه المستثمر: شركة Pomerantz للمحاماة تذكر المستثمرين بالخسائر الناجمة عن استثماراتهم في UP Fintech Holding Limited بالدعوى الجماعية والمواعيد النهائية القادمة - TIGR",
-      "title_en": "INVESTOR ALERT: Pomerantz Law Firm Reminds Investors with Losses on their Investment in UP Fintech Holding Limited of Class Action Lawsuit and Upcoming Deadlines – TIGR",
+      "symbol": "MDLN",
+      "title": "تنبيه المستثمر: شركة Pomerantz للمحاماة تذكر المستثمرين الذين تكبدوا خسائر في استثماراتهم في شركة Medline Inc. بالدعوى القضائية الجماعية والمواعيد النهائية القادمة - MDLN",
+      "title_en": "INVESTOR ALERT: Pomerantz Law Firm Reminds Investors with Losses on their Investment in Medline Inc. of Class Action Lawsuit and Upcoming Deadlines – MDLN",
       "sentiment": "negative",
       "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-15 | 07:32 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/15/3422179/1087/en/investor-alert-pomerantz-law-firm-reminds-investors-with-losses-on-their-investment-in-up-fintech-holding-limited-of-class-action-lawsuit-and-upcoming-deadlines-tigr.html"
+      "published_at": "2026-12-15 | 08:50 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/15/3422220/1087/en/investor-alert-pomerantz-law-firm-reminds-investors-with-losses-on-their-investment-in-medline-inc-of-class-action-lawsuit-and-upcoming-deadlines-mdln.html"
     },
     {
-      "symbol": "SKX",
-      "title": "تنبيه للمستثمر: شركة Pomerantz للمحاماة تذكّر المستثمرين بالخسائر التي تكبدتها استثماراتهم في شركة Skechers USA, Inc. بدعوى قضائية جماعية ومواعيد نهائية قادمة - SKX",
-      "title_en": "INVESTOR ALERT: Pomerantz Law Firm Reminds Investors with Losses on their Investment in Skechers U.S.A., Inc. of Class Action Lawsuit and Upcoming Deadlines – SKX",
+      "symbol": "KOD",
+      "title": "تعلن شركة Kodiak Sciences عن طرح عام مقترح للأسهم العادية",
+      "title_en": "Kodiak Sciences Announces Proposed Public Offering of Common Stock",
       "sentiment": "negative",
-      "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-15 | 07:32 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/15/3422181/1087/en/investor-alert-pomerantz-law-firm-reminds-investors-with-losses-on-their-investment-in-skechers-u-s-a-inc-of-class-action-lawsuit-and-upcoming-deadlines-skx.html"
+      "publisher": "PRNewsWire",
+      "published_at": "2026-12-15 | 08:50 PM",
+      "link": "https://www.prnewswire.com/news-releases/kodiak-sciences-announces-proposed-public-offering-of-common-stock-302968468.html"
     }
   ],
   "history": [
@@ -797,14 +797,6 @@
       "float": "6.96M"
     },
     {
-      "symbol": "CNTM",
-      "company": "ConnectM Technology Solutions, Inc.",
-      "date": "2026-12-17",
-      "priceRange": "سعر الإدراج: None",
-      "exchange": "إدراج جديد",
-      "float": "3.03M"
-    },
-    {
       "symbol": "KATX",
       "company": "KAT Exploration Inc.",
       "date": "2026-12-17",
@@ -813,10 +805,26 @@
       "float": "1.83B"
     },
     {
+      "symbol": "CNTM",
+      "company": "ConnectM Technology Solutions, Inc.",
+      "date": "2026-12-17",
+      "priceRange": "سعر الإدراج: None",
+      "exchange": "إدراج جديد",
+      "float": "3.03M"
+    },
+    {
       "symbol": "KACQU",
       "company": "Kartoon Studios Acquisition Corp",
       "date": "2026-12-16",
       "priceRange": "سعر الإدراج: 10.00",
+      "exchange": "إدراج جديد",
+      "float": "—"
+    },
+    {
+      "symbol": "LIS",
+      "company": "LIS Technologies Inc. Common Stock",
+      "date": "2026-12-16",
+      "priceRange": "سعر الإدراج: None",
       "exchange": "إدراج جديد",
       "float": "—"
     }
