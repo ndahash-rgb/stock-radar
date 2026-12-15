@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- NEON TERMINAL v2.5 (Clean Performance Tab) -->
+<!-- NEON TERMINAL v2.6 (Manual Market Scan Button via GitHub Actions) -->
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
@@ -152,6 +152,148 @@
       background: rgba(0, 187, 249, 0.24);
       box-shadow: 0 0 14px rgba(0, 187, 249, 0.4);
       transform: translateY(-1px);
+    }
+
+    .scan-now-btn {
+      background: linear-gradient(135deg, rgba(0, 255, 136, 0.18), rgba(0, 245, 212, 0.18));
+      border: 1px solid var(--neon-green);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 5px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 0 12px rgba(0, 255, 136, 0.22);
+      transition: all 0.2s ease;
+    }
+
+    .scan-now-btn:hover:not(:disabled) {
+      background: linear-gradient(135deg, rgba(0, 255, 136, 0.30), rgba(0, 245, 212, 0.28));
+      box-shadow: 0 0 18px rgba(0, 255, 136, 0.45);
+      transform: translateY(-1px);
+    }
+
+    .scan-now-btn:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
+    .token-cfg-btn {
+      background: rgba(142, 164, 200, 0.10);
+      border: 1px solid rgba(142, 164, 200, 0.28);
+      color: var(--text-dim);
+      font-family: inherit;
+      font-size: 0.76rem;
+      padding: 5px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .token-cfg-btn:hover {
+      border-color: var(--neon-cyan);
+      color: var(--neon-cyan);
+    }
+
+    /* Live Manual Scan Status Banner */
+    .scan-banner {
+      display: none;
+      margin-bottom: 16px;
+      padding: 12px 15px;
+      border-radius: var(--radius-md);
+      background: rgba(11, 17, 32, 0.92);
+      border: 1px solid rgba(0, 245, 212, 0.42);
+      box-shadow: 0 0 22px rgba(0, 245, 212, 0.14);
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .scan-banner.show { display: flex; animation: fadeIn 0.25s ease; }
+    .scan-banner.success { border-color: rgba(0, 255, 136, 0.55); box-shadow: 0 0 22px rgba(0, 255, 136, 0.16); }
+    .scan-banner.error { border-color: rgba(255, 42, 109, 0.58); box-shadow: 0 0 22px rgba(255, 42, 109, 0.16); }
+
+    .scan-banner-text {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .scan-banner-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Token Modal */
+    .token-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(3, 6, 14, 0.82);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .token-modal-backdrop.show { display: flex; animation: fadeIn 0.2s ease; }
+
+    .token-modal {
+      width: 100%;
+      max-width: 470px;
+      background: #0b1224;
+      border: 1px solid rgba(0, 245, 212, 0.45);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.7), 0 0 28px rgba(0, 245, 212, 0.16);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .token-modal h3 {
+      font-size: 1.05rem;
+      color: var(--neon-cyan);
+    }
+
+    .token-modal p {
+      font-size: 0.82rem;
+      color: var(--text-dim);
+      line-height: 1.65;
+    }
+
+    .token-input {
+      width: 100%;
+      background: rgba(5, 8, 17, 0.9);
+      border: 1px solid rgba(0, 245, 212, 0.35);
+      color: #ffffff;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      outline: none;
+      direction: ltr;
+    }
+
+    .token-input:focus {
+      border-color: var(--neon-cyan);
+      box-shadow: 0 0 12px rgba(0, 245, 212, 0.25);
+    }
+
+    .token-modal-btns {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      margin-top: 4px;
     }
 
     /* Navigation Tabs */
@@ -1011,7 +1153,9 @@
         <div class="meta-controls">
           <span id="sessionBadge" class="session-pill">جاري التحميل...</span>
           <span id="updatedAt" class="updated-text"></span>
+          <button id="manualScanBtn" class="scan-now-btn" onclick="triggerManualScan()">⚡ مسح السوق الآن</button>
           <button class="refresh-btn" onclick="loadData(true)">🔄 تحديث</button>
+          <button class="token-cfg-btn" title="إعداد مفتاح GitHub للمسح اليدوي" onclick="openTokenModal(false)">⚙️</button>
         </div>
       </div>
 
@@ -1026,6 +1170,13 @@
   </header>
 
   <main class="container">
+    <div id="scanBanner" class="scan-banner">
+      <div id="scanBannerText" class="scan-banner-text"></div>
+      <div id="scanBannerActions" class="scan-banner-actions">
+        <button type="button" class="close-instant-btn" onclick="hideScanBanner()">✕ إغلاق</button>
+      </div>
+    </div>
+
     <!-- TAB 1: RADAR -->
     <section id="tab-radar" class="tab-panel active">
       <div class="toolbar">
@@ -1146,6 +1297,24 @@
       <div id="historyGrid" class="cards-grid"></div>
     </section>
   </main>
+
+  <!-- GitHub Token Modal for Manual Market Scan -->
+  <div id="tokenModalBackdrop" class="token-modal-backdrop" onclick="if(event.target===this) closeTokenModal()">
+    <div class="token-modal">
+      <h3>🔑 ربط زر «مسح السوق الآن» بـ GitHub</h3>
+      <p>
+        لتشغيل السكانر يدوياً من هذه الشاشة، الصق <strong>Fine-grained Personal Access Token</strong> من GitHub بصلاحية
+        <span class="mono" style="color:var(--neon-cyan)">Actions: Read and write</span> على مستودع <span class="mono">stock-radar</span> فقط.
+        <br>يُحفظ المفتاح في متصفحك فقط (<span class="mono">localStorage</span>) ولا يُرفع أبداً على الإنترنت.
+      </p>
+      <input type="password" id="ghTokenInput" class="token-input" placeholder="github_pat_..." autocomplete="off" />
+      <div class="token-modal-btns">
+        <button type="button" id="clearTokenBtn" class="close-instant-btn" style="margin-left:auto;display:none;" onclick="clearGhToken()">🗑️ حذف المفتاح</button>
+        <button type="button" class="token-cfg-btn" onclick="closeTokenModal()">إلغاء</button>
+        <button type="button" class="scan-now-btn" onclick="saveTokenAndMaybeScan()">💾 حفظ وتشغيل</button>
+      </div>
+    </div>
+  </div>
 
   <script>
     let GLOBAL_DATA = { date: '', stocks: [], ipos: [], earnings: [], news: [], history: [] };
@@ -2549,6 +2718,241 @@
       currentHistoryFilter = btn.dataset.hfilter;
       renderHistory();
     });
+
+
+    /* ==================== MANUAL MARKET SCAN (GITHUB ACTIONS) ==================== */
+    const GH_OWNER = 'ndahash-rgb';
+    const GH_REPO = 'stock-radar';
+    const GH_TOKEN_KEY = 'stock_radar_gh_token';
+    let isManualScanning = false;
+    let runScanAfterTokenSave = false;
+
+    function getGhToken() {
+      try { return localStorage.getItem(GH_TOKEN_KEY) || ''; } catch { return ''; }
+    }
+
+    function openTokenModal(autoRunAfter = false) {
+      runScanAfterTokenSave = autoRunAfter;
+      const existing = getGhToken();
+      const input = document.getElementById('ghTokenInput');
+      const clearBtn = document.getElementById('clearTokenBtn');
+      input.value = existing;
+      clearBtn.style.display = existing ? 'inline-block' : 'none';
+      document.getElementById('tokenModalBackdrop').classList.add('show');
+      setTimeout(() => input.focus(), 50);
+    }
+
+    function closeTokenModal() {
+      document.getElementById('tokenModalBackdrop').classList.remove('show');
+      runScanAfterTokenSave = false;
+    }
+
+    function saveTokenAndMaybeScan() {
+      const val = document.getElementById('ghTokenInput').value.trim();
+      if (!val) {
+        alert('الرجاء لصق مفتاح GitHub أولاً.');
+        return;
+      }
+      try { localStorage.setItem(GH_TOKEN_KEY, val); } catch {}
+      const shouldRun = runScanAfterTokenSave;
+      closeTokenModal();
+      if (shouldRun) {
+        triggerManualScan();
+      } else {
+        showScanBanner('✅ تم حفظ مفتاح GitHub بنجاح في متصفحك. يمكنك الآن الضغط على «⚡ مسح السوق الآن».', 'success');
+      }
+    }
+
+    function clearGhToken() {
+      try { localStorage.removeItem(GH_TOKEN_KEY); } catch {}
+      closeTokenModal();
+      showScanBanner('🗑️ تم حذف مفتاح GitHub من المتصفح.', '');
+    }
+
+    function showScanBanner(htmlText, state = '', extraActionHtml = '') {
+      const banner = document.getElementById('scanBanner');
+      const textEl = document.getElementById('scanBannerText');
+      const actionsEl = document.getElementById('scanBannerActions');
+      banner.className = 'scan-banner show' + (state ? ' ' + state : '');
+      textEl.innerHTML = htmlText;
+      actionsEl.innerHTML = `${extraActionHtml}<button type="button" class="close-instant-btn" onclick="hideScanBanner()">✕ إغلاق</button>`;
+    }
+
+    function hideScanBanner() {
+      document.getElementById('scanBanner').classList.remove('show');
+    }
+
+    function sleep(ms) {
+      return new Promise(resolve => setTimeout(resolve, ms));
+    }
+
+    async function ghApiFetch(path, token, options = {}) {
+      const res = await fetch(`https://api.github.com/repos/${GH_OWNER}/${GH_REPO}${path}`, {
+        ...options,
+        headers: {
+          'Accept': 'application/vnd.github+json',
+          'Authorization': `Bearer ${token}`,
+          'X-GitHub-Api-Version': '2022-11-28',
+          ...(options.headers || {})
+        }
+      });
+      return res;
+    }
+
+    async function resolveWorkflowId(token) {
+      const res = await ghApiFetch('/actions/workflows', token);
+      if (res.status === 401 || res.status === 403) {
+        throw new Error('TOKEN_ERROR');
+      }
+      if (!res.ok) {
+        throw new Error(`فشل الاتصال بـ GitHub (HTTP ${res.status})`);
+      }
+      const data = await res.json();
+      const workflows = (data.workflows || []).filter(w => w.state === 'active');
+      if (!workflows.length) {
+        throw new Error('لم يتم العثور على ملف Workflow فعّال في المستودع.');
+      }
+      const preferred =
+        workflows.find(w => /stock\s*radar/i.test(w.name || '')) ||
+        workflows.find(w => /update/i.test(w.path || '')) ||
+        workflows[0];
+      return preferred.id;
+    }
+
+    async function triggerManualScan() {
+      if (isManualScanning) return;
+
+      const token = getGhToken();
+      if (!token) {
+        openTokenModal(true);
+        return;
+      }
+
+      isManualScanning = true;
+      const btn = document.getElementById('manualScanBtn');
+      const prevUpdatedAt = GLOBAL_DATA.updated_at || '';
+      const prevSymbols = new Set((GLOBAL_DATA.stocks || []).map(s => s.symbol));
+      const dispatchStartMs = Date.now();
+
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = '⏳ جاري المسح...';
+      }
+
+      try {
+        showScanBanner('⏳ جاري الاتصال بـ GitHub وإرسال أمر مسح السوق...');
+
+        const wfId = await resolveWorkflowId(token);
+
+        // محاولة الإطلاق على فرع main ثم master كاحتياط
+        let dispRes = await ghApiFetch(`/actions/workflows/${wfId}/dispatches`, token, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ref: 'main' })
+        });
+        if (dispRes.status === 422) {
+          dispRes = await ghApiFetch(`/actions/workflows/${wfId}/dispatches`, token, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ ref: 'master' })
+          });
+        }
+        if (dispRes.status === 401 || dispRes.status === 403) {
+          throw new Error('TOKEN_ERROR');
+        }
+        if (!dispRes.ok) {
+          throw new Error(`تعذر إطلاق السكانر (HTTP ${dispRes.status})`);
+        }
+
+        showScanBanner('📡 تم إطلاق السكانر! في انتظار بدء قراءة السوق...');
+        await sleep(4000);
+
+        let targetRun = null;
+        const maxWaitMs = 210000; // 3.5 دقائق كحد أقصى
+
+        while (Date.now() - dispatchStartMs < maxWaitMs) {
+          const elapsedSec = Math.round((Date.now() - dispatchStartMs) / 1000);
+          const runsRes = await ghApiFetch(`/actions/workflows/${wfId}/runs?per_page=5`, token);
+          if (runsRes.ok) {
+            const runsData = await runsRes.json();
+            const runs = runsData.workflow_runs || [];
+            if (!targetRun) {
+              targetRun = runs.find(r => new Date(r.created_at).getTime() >= dispatchStartMs - 15000);
+            } else {
+              const updatedRun = runs.find(r => r.id === targetRun.id);
+              if (updatedRun) targetRun = updatedRun;
+            }
+          }
+
+          if (targetRun) {
+            const runLink = `<a class="ext-link" style="flex:none;padding:4px 10px;" href="${esc(targetRun.html_url)}" target="_blank" rel="noopener">عرض السجل ↗</a>`;
+            if (targetRun.status === 'completed') {
+              if (targetRun.conclusion !== 'success') {
+                showScanBanner(`⚠️ انتهى التشغيل بحالة (${esc(targetRun.conclusion || 'فشل')}). راجع سجل التنفيذ في GitHub.`, 'error', runLink);
+                return;
+              }
+              break;
+            }
+            const phaseLabel = targetRun.status === 'in_progress'
+              ? '📡 السكانر يقرأ السوق الآن ويحلل الأسهم...'
+              : '⏳ السكانر في قائمة الانتظار للبدء...';
+            showScanBanner(`${phaseLabel} <span class="mono" style="color:var(--neon-cyan)">(${elapsedSec}s)</span>`, '', runLink);
+          } else {
+            showScanBanner(`⏳ جاري تجهيز السكانر على GitHub... <span class="mono" style="color:var(--neon-cyan)">(${elapsedSec}s)</span>`);
+          }
+
+          await sleep(5000);
+        }
+
+        // انتظار نشر data.json المحدث على GitHub Pages (عادة 10-25 ثانية بعد اكتمال الـ Action)
+        showScanBanner('🔄 اكتمل المسح! جاري سحب النتائج الجديدة إلى الشاشة...');
+        let dataUpdated = false;
+        for (let attempt = 0; attempt < 7; attempt++) {
+          await sleep(attempt === 0 ? 4000 : 5000);
+          await loadData(false);
+          if ((GLOBAL_DATA.updated_at || '') !== prevUpdatedAt) {
+            dataUpdated = true;
+            break;
+          }
+        }
+
+        const currentStocks = GLOBAL_DATA.stocks || [];
+        const newSyms = currentStocks.map(s => s.symbol).filter(sym => !prevSymbols.has(sym));
+
+        if (newSyms.length > 0) {
+          showScanBanner(
+            `✅ تم المسح بنجاح! تم رصد <strong>${newSyms.length}</strong> أسهم جديدة: <span class="mono" style="color:var(--neon-green)">${newSyms.map(esc).join(' • ')}</span>`,
+            'success'
+          );
+        } else if (dataUpdated) {
+          showScanBanner(
+            `✅ تم المسح وتحديث الأسعار (${currentStocks.length} أسهم في الرادار) — لا توجد فرص جديدة إضافية مطابقة للشروط حالياً.`,
+            'success'
+          );
+        } else {
+          showScanBanner(
+            '✅ اكتمل المسح على GitHub. إذا لم يتغير وقت التحديث بعد، اضغط «🔄 تحديث» بعد 15 ثانية لتجاوز كاش GitHub Pages.',
+            'success'
+          );
+        }
+      } catch (err) {
+        if (err.message === 'TOKEN_ERROR') {
+          showScanBanner(
+            '🔑 مفتاح GitHub غير صالح أو لا يملك صلاحية <span class="mono">Actions: Read and write</span>.',
+            'error',
+            '<button type="button" class="scan-now-btn" onclick="openTokenModal(true)">تحديث المفتاح</button>'
+          );
+        } else {
+          showScanBanner(`⚠️ ${esc(err.message || 'تعذر تشغيل المسح اليدوي')}`, 'error');
+        }
+      } finally {
+        isManualScanning = false;
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = '⚡ مسح السوق الآن';
+        }
+      }
+    }
 
     loadData();
     setInterval(() => loadData(false), 120000);
