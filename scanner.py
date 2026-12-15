@@ -1150,74 +1150,75 @@ def is_float_allowed(track, float_num):
 
 
 def compute_quality_score(s):
-    """نظام تقييم عادل من 100 نقطة مع خصم تلقائي لمخاطر التخفيف والإفلاس ومكافأة تأكيد MACD"""
+    """نظام تقييم متدرج من 100 نقطة بدون تكدّس عند السقف إلا للحالات المكتملة فعلاً"""
     score = 0.0
     track = s.get("track", "")
     status = str(s.get("status", ""))
     price = s.get("price") or 0
     vwap = s.get("vwap") or 0
-    rsi = s.get("rsi") or 50
+    rsi = s.get("rsi") if s.get("rsi") is not None else 50
 
+    # 1. Former Runner (حد أقصى 14 نقطة)
     if s.get("former_runner"):
-        score += 18.0
+        score += 14.0
 
+    # 2. الفلوت (حد أقصى 16 نقطة)
     f_num = parse_shares_str(s.get("float"))
     if f_num:
         if f_num <= 5_000_000:
-            score += 20.0
+            score += 16.0
         elif f_num <= 15_000_000:
-            score += 13.0
+            score += 10.0
         elif f_num <= 25_000_000:
-            score += 6.0
+            score += 5.0
 
+    # 3. الشورت وتكلفة الاقتراض (حد أقصى 14 نقطة)
     fee = s.get("borrow_fee_num")
     short_avail = s.get("short_avail_num")
-    if fee and fee >= 50.0:
-        score += 15.0
-    elif fee and fee >= 20.0:
+    if fee is not None and fee >= 50.0:
         score += 10.0
+    elif fee is not None and fee >= 20.0:
+        score += 6.0
     if short_avail is not None and short_avail <= 50_000:
-        score += 7.0
+        score += 4.0
 
+    # 4. التمركز حول VWAP (حد أقصى 8 نقاط)
     if vwap > 0 and price >= vwap:
         score += 8.0
 
-    # مسار الارتكاز (Pivot)
+    # 5. المسار الفني (حد أقصى 48 نقطة)
     if track == "pivot":
         if 14 <= rsi < 23:
-            score += 22.0
+            score += 20.0
         elif 23 <= rsi <= 30:
-            score += 16.0
+            score += 15.0
         elif 30 < rsi <= 38:
-            score += 10.0
+            score += 9.0
 
         if "شمعة دوجي" in status or "ذيل سفلي" in status:
-            score += 11.0
+            score += 10.0
         elif "ارتداد أخضر" in status:
-            score += 9.0
+            score += 8.0
         if "جفاف سيولة" in status:
-            score += 7.0
+            score += 8.0
         if s.get("macd_bullish") or "MACD" in status:
             score += 10.0
-
-    # مسار الزخم (Momentum)
     else:
         m = re.search(r"\+(\d+)%", status)
         if m:
             spike = float(m.group(1))
             if spike >= 50.0:
-                score += 18.0
+                score += 16.0
             else:
-                score += min(spike * 0.8, 28.0)
+                score += min(spike * 0.65, 24.0)
         vol_num = parse_shares_str(s.get("volume")) or 0
         if vol_num >= 2_000_000:
-            score += 14.0
+            score += 12.0
         elif vol_num >= 500_000:
-            score += 9.0
+            score += 7.0
         if (s.get("float_rotation") or 0) >= 0.5:
             score += 8.0
 
-    # خصم قوي إذا وُجد خبر تخفيف (Offering) أو إفلاس (Chapter 11) حديث
     if s.get("red_flag") or "خطر تخفيف" in status:
         score -= 25.0
 
