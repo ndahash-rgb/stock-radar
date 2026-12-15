@@ -1,7 +1,7 @@
 {
   "date": "2026-12-15",
   "ny_date": "2026-12-14",
-  "updated_at": "2026-12-15 | 06:23 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "updated_at": "2026-12-15 | 06:33 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "stocks": [
     {
@@ -29,7 +29,7 @@
       "target20": 2.764,
       "target30": 2.994,
       "sector": "Computer Software: Prepackaged Software",
-      "scanned_at": "06:23 AM",
+      "scanned_at": "06:33 AM",
       "news": [
         {
           "title": "إيرادات Youxin Technology تقفز بنسبة 444% حيث أدى الاستحواذ على Celnet إلى دفع النمو في النصف الأول",
@@ -74,7 +74,7 @@
       "target20": 2.176,
       "target30": 2.357,
       "sector": " Medicinal Chemicals and Botanical Products ",
-      "scanned_at": "06:23 AM",
+      "scanned_at": "06:33 AM",
       "news": [
         {
           "title": "BC-الأسهم الأكثر نشاطًا",
@@ -135,7 +135,7 @@
       "target20": 0.563,
       "target30": 0.61,
       "sector": "EDP Services",
-      "scanned_at": "06:23 AM",
+      "scanned_at": "06:33 AM",
       "news": [
         {
           "title": "Dot Ai تكمل عملية استحواذ بقيمة 65 مليون دولار على Envoy Technologies، وتستهدف الامتثال للإدراج في بورصة ناسداك",
@@ -196,7 +196,7 @@
       "target20": 0.374,
       "target30": 0.406,
       "sector": "Business Services",
-      "scanned_at": "06:23 AM",
+      "scanned_at": "06:33 AM",
       "news": [
         {
           "title": "Ucommune تكمل عملية اندماج Aero Velocity بقيمة 135 مليون دولار وتخرج من أعمال المساحات المكتبية الصينية",
@@ -241,7 +241,7 @@
       "target20": 0.356,
       "target30": 0.386,
       "sector": "Real Estate Investment Trusts",
-      "scanned_at": "06:23 AM",
+      "scanned_at": "06:33 AM",
       "news": [
         {
           "title": "أعلى الخاسرين في منتصف النهار",
@@ -302,7 +302,7 @@
       "target20": 0.619,
       "target30": 0.671,
       "sector": "Biotechnology: Pharmaceutical Preparations",
-      "scanned_at": "06:23 AM",
+      "scanned_at": "06:33 AM",
       "news": [
         {
           "title": "SciSparc توقع اتفاقية غير ملزمة للاستحواذ على حوالي 52% من أسهم شركة تكنولوجيا الطائرات بدون طيار التي تعمل بالذكاء الاصطناعي",
@@ -340,6 +340,24 @@
     }
   ],
   "news": [
+    {
+      "symbol": "HSTM",
+      "title": "HealthStream: 3 الوجبات السريعة الرئيسية للمستثمرين على المدى الطويل",
+      "title_en": "HealthStream: 3 Key Takeaways for Long-Term Investors",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-15 | 01:25 AM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/14/healthstream-3-key-takeaways-for-long-term-investors/"
+    },
+    {
+      "symbol": "SMR",
+      "title": "روزن، مستشار المستثمرين الموثوقين، يشجع مستثمري شركة NuScale Power Corporation على الحصول على المشورة قبل الموعد النهائي المهم في الدعوى الجماعية للأوراق المالية - SMR",
+      "title_en": "ROSEN, TRUSTED INVESTOR COUNSEL, Encourages NuScale Power Corporation Investors to Secure Counsel Before Important Deadline in Securities Class Action - SMR",
+      "sentiment": "neutral",
+      "publisher": "Newsfile Corp",
+      "published_at": "2026-12-15 | 01:22 AM",
+      "link": "https://www.newsfilecorp.com/release/328659/ROSEN-TRUSTED-INVESTOR-COUNSEL-Encourages-NuScale-Power-Corporation-Investors-to-Secure-Counsel-Before-Important-Deadline-in-Securities-Class-Action-SMR"
+    },
     {
       "symbol": "GIL",
       "title": "الموعد النهائي لـ GILDAN اليوم: ROSEN، مستشار المستثمرين الذي يحظى بتقدير كبير، يشجع مستثمري شركة Gildan Activewear Inc. على تأمين المشورة قبل الموعد النهائي المهم في 14 ديسمبر في دعوى فئة الأوراق المالية التي رفعتها الشركة لأول مرة - GIL",
@@ -485,6 +503,15 @@
       "link": "https://www.prnewswire.com/news-releases/what-should-lululemon-athletica-inc-investors-know-after-17-38-stock-drop-the-law-offices-of-frank-r-cruz-outlines-securities-fraud-class-action-lead-plaintiff-deadline-302967111.html"
     },
     {
+      "symbol": "IEP",
+      "title": "كانت قيمة كارل إيكان ذات يوم 26.1 مليار دولار. الآن، وهو في التسعين من عمره، انخفض صافي ثروته إلى أقل من مليار دولار، وتدين شركته بمبلغ 1.4 مليار دولار في مايو",
+      "title_en": "Carl Icahn Was Once Worth $26.1 Billion. Now, At 90, His Net Worth Has Fallen Below $1 Billion, And His Company Owes $1.4 Billion In May",
+      "sentiment": "negative",
+      "publisher": "24/7 Wall Street",
+      "published_at": "2026-12-15 | 12:22 AM",
+      "link": "https://247wallst.com/investing/2026/12/14/carl-icahn-was-once-worth-26-1-billion-now-at-90-his-net-worth-has-fallen-below-1-billion-and-his-company-owes-1-4-billion-in-may/"
+    },
+    {
       "symbol": "QMCO",
       "title": "ما الذي يجب أن يعرفه المستثمرون في شركة D-Wave Quantum, Inc. بعد انخفاض الأسهم بنسبة 9.51%؟ مكاتب المحاماة لفرانك ر.",
       "title_en": "What Should D-Wave Quantum, Inc. Investors Know After 9.51% Stock Drop? The Law Offices of Frank R.",
@@ -537,33 +564,6 @@
       "publisher": "Seeking Alpha",
       "published_at": "2026-12-15 | 12:14 AM",
       "link": "https://seekingalpha.com/article/4977800-dave-and-busters-entertainment-inc-play-q3-2026-earnings-call-transcript"
-    },
-    {
-      "symbol": "DFSC",
-      "title": "تعلن شركة DEFSEC Technologies Inc. عن نمو الإيرادات للعام المالي 2026",
-      "title_en": "DEFSEC Technologies Inc. Reports Revenue Growth for Fiscal 2026",
-      "sentiment": "positive",
-      "publisher": "PRNewsWire",
-      "published_at": "2026-12-15 | 12:14 AM",
-      "link": "https://www.prnewswire.com/news-releases/defsec-technologies-inc-reports-revenue-growth-for-fiscal-2026-302967177.html"
-    },
-    {
-      "symbol": "ULS",
-      "title": "ما يجب أن يعرفه المستثمرون على المدى الطويل حول تقرير الربع الثالث من UL Solutions",
-      "title_en": "What Long-Term Investors Should Know About UL Solutions' Q3 Report",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-15 | 12:13 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/14/ul-solutions-3-key-takeaways-for-long-term-investors/"
-    },
-    {
-      "symbol": "TRCK",
-      "title": "يبدأ Ocular Therapeutix في تقديم AXPAXLI FDA بعد تعيين المسار السريع",
-      "title_en": "Ocular Therapeutix Starts AXPAXLI FDA Submission After Fast Track Designation",
-      "sentiment": "neutral",
-      "publisher": "MarketBeat",
-      "published_at": "2026-12-15 | 12:12 AM",
-      "link": "https://www.marketbeat.com/instant-alerts/event-ocular-therapeutix-starts-axpaxli-fda-submission-after-fast-track-designation-2026-12-14/"
     }
   ],
   "history": [],
