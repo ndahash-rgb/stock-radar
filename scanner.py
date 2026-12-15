@@ -22,7 +22,7 @@ KSA_TZ = timezone(timedelta(hours=3))
 NY_TZ = ZoneInfo("America/New_York")
 
 # تصفير سجل "مستوانا" من نتائج التجارب اليوم، والبدء بسجل نظيف من الغد 2026-12-15
-PERF_START_DATE = "2026-12-15"
+PERF_START_DATE = "2026-12-15"  # يبدأ من اليوم 2026-12-15 مع فتح البري-ماركت ويمسح ما قبله
 
 FLOAT_CACHE = {}
 IBKR_SHORT_MAP = {}
@@ -1292,19 +1292,31 @@ def build_stock_forecast(s):
 
 
 def select_and_rank_stocks(stock_list, session):
+    """انتقاء النخبة فقط: حد أقصى 6 صفقات (3 زخم + 3 ارتكاز)، تقييم >= 70، واستبعاد أي سهم عليه خطر تخفيف/إفلاس"""
+    qualified = []
     for s in stock_list:
         s["score"] = compute_quality_score(s)
         build_stock_forecast(s)
+        status_str = str(s.get("status", ""))
+        has_red = bool(s.get("red_flag") or "خطر تخفيف" in status_str)
+        if has_red:
+            continue
+        if float(s.get("score") or 0.0) < 70.0:
+            continue
+        qualified.append(s)
 
-    mom_list = [s for s in stock_list if s.get("track") == "momentum"]
-    piv_list = [s for s in stock_list if s.get("track") == "pivot"]
+    mom_list = [s for s in qualified if s.get("track") == "momentum"]
+    piv_list = [s for s in qualified if s.get("track") == "pivot"]
 
     mom_list.sort(key=lambda x: x["score"], reverse=True)
     piv_list.sort(key=lambda x: x["score"], reverse=True)
 
-    selected = mom_list[:session["max_momentum"]] + piv_list[:session["max_pivot"]]
+    max_m = min(int(session.get("max_momentum", 3)), 3)
+    max_p = min(int(session.get("max_pivot", 3)), 3)
+
+    selected = mom_list[:max_m] + piv_list[:max_p]
     selected.sort(key=lambda x: x["score"], reverse=True)
-    return selected
+    return selected[:6]
 
 
 def filter_dead_old_stocks(old_stocks, new_syms):
@@ -1396,20 +1408,23 @@ def merge_daily_stocks(old_stocks, new_stocks, session):
     return select_and_rank_stocks(list(merged.values()), session)
 
 
-def update_history(history, new_stocks, today_str, session_code="regular"):
-    # تصفير السجل إذا كان التاريخ قبل PERF_START_DATE (حذف نتائج التجارب بالكامل)
+def update_history(history, qualified_stocks, today_str, session_code="regular"):
     if today_str < PERF_START_DATE:
         return []
-    history = [h for h in history if h.get("date", "") >= PERF_START_DATE]
 
     ny_now = datetime.now(NY_TZ)
     ny_today = ny_now.strftime("%Y-%m-%d")
     ny_mins = ny_now.hour * 60 + ny_now.minute
 
+    # مسح أي نتائج سابقة من أيام/جلسات ماضية والبدء من تاريخ اليوم مع فتح البري-ماركت
+    history = [
+        h for h in history
+        if h.get("date", "") >= PERF_START_DATE and (h.get("ny_date") or h.get("date", "")) >= ny_today
+    ]
+
     existing_keys = {(h["symbol"], h.get("ny_date") or h["date"]) for h in history}
 
-    # لا نضيف صفقات زخم جديدة عندما يكون السوق الأمريكي مغلقاً (4:00 ص - 12:00 م بتوقيت السعودية)
-    for s in new_stocks:
+    for s in qualified_stocks:
         if s.get("track") == "momentum" and session_code == "closed":
             continue
         key = (s["symbol"], ny_today)
@@ -1425,8 +1440,8 @@ def update_history(history, new_stocks, today_str, session_code="regular"):
             })
             existing_keys.add(key)
 
-    cutoff = max(PERF_START_DATE, (now_ksa() - timedelta(days=7)).strftime("%Y-%m-%d"))
-    history = [h for h in history if h.get("date", "") >= cutoff][:50]
+    cutoff = max(PERF_START_DATE, (now_ksa() - timedelta(days=5)).strftime("%Y-%m-%d"))
+    history = [h for h in history if h.get("date", "") >= cutoff][:25]
 
     for h in history:
         if not h.get("target30"):
@@ -1436,12 +1451,8 @@ def update_history(history, new_stocks, today_str, session_code="regular"):
         if h.get("status") == "حقق الهدف":
             h["status"] = "حقق هدف 30%" if (h.get("max_pct") or 0) >= 30.0 else "حقق هدف 20%"
 
-        if h.get("closed"):
-            continue
-
         sig_date = h.get("date", today_str)
         sig_ny_date = h.get("ny_date")
-        # إذا كان السجل قديماً بدون ny_date، نستنتج تاريخ نيويورك من وقت المسح (بين 12:00 ص و 4:00 ص بتوقيت السعودية يتبع يوم أمس في نيويورك)
         if not sig_ny_date:
             sc_at = str(h.get("scanned_at") or "").upper()
             if "AM" in sc_at:
@@ -1456,8 +1467,14 @@ def update_history(history, new_stocks, today_str, session_code="regular"):
             h["ny_date"] = sig_ny_date
 
         is_momentum = h.get("track") == "momentum"
-        # جلسة نيويورك تنتهي الساعة 20:00 (1200 دقيقة) أو إذا انتقلنا ليوم تداول جديد في نيويورك
+        # إغلاق حتمي لأسهم الزخم بنهاية يوم التداول الأمريكي (بعد 20:00 نيويورك أو في يوم لاحق)
         session_ended = (sig_ny_date < ny_today) or (sig_ny_date == ny_today and ny_mins >= 1200)
+
+        if h.get("closed"):
+            if is_momentum and h.get("status") == "نشط":
+                h["status"] = "فشل (انتهى اليوم)"
+            continue
+
         prev_status = h.get("status", "نشط")
         already_hit_20 = prev_status in ("حقق هدف 20%", "حقق هدف 30%")
 
@@ -1475,7 +1492,6 @@ def update_history(history, new_stocks, today_str, session_code="regular"):
             t30 = h["target30"]
             stop = h["stop"]
 
-            # فلترة الشموع حسب تاريخ نيويورك الصحيح للإشارة
             sub_df = df[df.index.strftime("%Y-%m-%d") == sig_ny_date] if is_momentum else df[df.index.strftime("%Y-%m-%d") >= sig_ny_date]
             if sub_df.empty:
                 sub_df = df.tail(1)
@@ -1506,6 +1522,9 @@ def update_history(history, new_stocks, today_str, session_code="regular"):
                 else:
                     h["status"] = "نشط"
         except Exception:
+            if is_momentum and session_ended and not already_hit_20:
+                h["status"] = "فشل (انتهى اليوم)"
+                h["closed"] = True
             continue
     return history
 
@@ -1707,7 +1726,8 @@ if __name__ == "__main__":
         stocks = new_stocks
 
     news = fetch_market_news()
-    history = update_history(old_data.get("history", []), new_stocks, today_str, session["code"])
+    stocks = stocks[:6]
+    history = update_history(old_data.get("history", []), stocks, today_str, session["code"])
     ipos = fetch_nasdaq_ipos()
     earnings = fetch_earnings_calendar()
 
