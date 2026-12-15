@@ -1366,11 +1366,15 @@ def filter_dead_old_stocks(old_stocks, new_syms):
 
 
 def merge_daily_stocks(old_stocks, new_stocks, session):
+    """دمج الأسهم: أسهم الزخم تتجدد في كل جلسة ولا تُرحّل من جلسة أو يوم سابق، بينما أسهم الارتكاز تبقى ما دامت حية"""
     new_syms = {s["symbol"] for s in new_stocks}
     alive_old = filter_dead_old_stocks(old_stocks, new_syms)
 
     merged = {}
     for s in alive_old:
+        # أسهم الزخم يومية/لحظية وتُقفل بنهاية اليوم ولا تُرحّل كسهم قديم
+        if s.get("track") == "momentum":
+            continue
         sym = s["symbol"]
         f_num = parse_shares_str(s.get("float"))
         if f_num is None:
@@ -1471,26 +1475,40 @@ def update_history(history, new_stocks, today_str):
                         h["status"] = "فشل (انتهى اليوم)"
                 h["closed"] = True
             else:
-                curr = round(float(df["Close"].squeeze().iloc[-1]), 3)
+                # للزخم نقرأ يوم الإشارة فقط؛ وللارتكاز نقرأ من يوم الإشارة حتى اليوم
+                sub_df = df[df.index.strftime("%Y-%m-%d") == sig_date] if is_momentum else df[df.index.strftime("%Y-%m-%d") >= sig_date]
+                if sub_df.empty:
+                    sub_df = df.tail(1)
+                curr = round(float(sub_df["Close"].squeeze().iloc[-1]), 3)
+                high_win = round(float(sub_df["High"].squeeze().max()), 3)
                 h["current_price"] = curr
                 h["change_pct"] = round(((curr - base) / base) * 100, 1)
-                df_since = df[df.index.strftime("%Y-%m-%d") >= sig_date]
-                high_since = round(float(df_since["High"].squeeze().max()), 3) if not df_since.empty else curr
-                since_max_pct = round(((high_since - base) / base) * 100, 1)
-                h["max_pct"] = max(float(h.get("max_pct") or 0.0), since_max_pct)
+                win_max_pct = round(((high_win - base) / base) * 100, 1)
+                h["max_pct"] = max(float(h.get("max_pct") or 0.0), win_max_pct)
 
-                # ترتيب التقييم: +30% أولاً، ثم +20% (بدون تراجع إلى ضرب وقف بعد تحقق الهدف)، ثم الوقف، ثم نشط
-                if high_since >= t30 or h["max_pct"] >= 30.0 or h["change_pct"] >= 30.0:
+                # التحقق هل انتهت جلسة يوم الإشارة فعلياً (بعد 20:00 نيويورك أو في يوم لاحق)
+                ny_now = datetime.now(NY_TZ)
+                ny_today = ny_now.strftime("%Y-%m-%d")
+                session_ended = (sig_date < ny_today) or (sig_date == ny_today and (ny_now.hour * 60 + ny_now.minute) >= 1200)
+
+                if high_win >= t30 or h["max_pct"] >= 30.0 or h["change_pct"] >= 30.0:
                     h["status"] = "حقق هدف 30%"
-                    h["closed"] = True
-                elif already_hit_20 or high_since >= t20 or h["max_pct"] >= 20.0 or h["change_pct"] >= 20.0:
+                    if is_momentum or session_ended:
+                        h["closed"] = True
+                elif already_hit_20 or high_win >= t20 or h["max_pct"] >= 20.0 or h["change_pct"] >= 20.0:
                     h["status"] = "حقق هدف 20%"
-                    # نتركه مفتوحاً خلال نفس اليوم (أو الأسبوع للارتكاز) ليرصد لو واصل وحقق هدف 30%
+                    if is_momentum and session_ended:
+                        h["closed"] = True
                 elif curr <= stop or h["change_pct"] <= -8.0:
                     h["status"] = "ضرب الوقف"
-                    h["closed"] = True
+                    if is_momentum or session_ended:
+                        h["closed"] = True
                 else:
-                    h["status"] = "نشط"
+                    if is_momentum and session_ended:
+                        h["status"] = "فشل (انتهى اليوم)"
+                        h["closed"] = True
+                    else:
+                        h["status"] = "نشط"
         except Exception:
             continue
     return history
@@ -1684,7 +1702,8 @@ if __name__ == "__main__":
     new_stocks = fetch_candidates(session)
 
     if old_data.get("date") == today_str:
-        stocks = merge_daily_stocks(old_data.get("stocks", []), new_stocks, session)
+        prev_stocks = [x for x in old_data.get("stocks", []) if x.get("track") != "momentum"]
+        stocks = merge_daily_stocks(prev_stocks, new_stocks, session)
     else:
         stocks = new_stocks
 
