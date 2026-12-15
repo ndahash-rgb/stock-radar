@@ -1,7 +1,7 @@
 {
   "date": "2026-12-15",
   "ny_date": "2026-12-15",
-  "updated_at": "2026-12-15 | 08:04 PM بتوقيت السعودية (السوق الرسمي (Regular))",
+  "updated_at": "2026-12-15 | 09:27 PM بتوقيت السعودية (السوق الرسمي (Regular))",
   "session": "السوق الرسمي (Regular)",
   "stocks": [
     {
@@ -13,7 +13,7 @@
       "session": "regular",
       "rsi": 14.8,
       "ma20": 0.78,
-      "vwap": 0.258,
+      "vwap": 0.257,
       "macd_bullish": true,
       "red_flag": false,
       "float": "197K",
@@ -29,7 +29,7 @@
       "target20": 0.374,
       "target30": 0.406,
       "sector": "Business Services",
-      "scanned_at": "08:04 PM",
+      "scanned_at": "09:27 PM",
       "news": [
         {
           "title": "Ucommune تكمل عملية اندماج Aero Velocity بقيمة 135 مليون دولار وتخرج من أعمال المساحات المكتبية الصينية",
@@ -42,8 +42,8 @@
       ],
       "short_avail": "150K",
       "short_avail_num": 150000,
-      "borrow_fee": "56.5%",
-      "borrow_fee_num": 56.5,
+      "borrow_fee": "56.8%",
+      "borrow_fee_num": 56.8,
       "score": 96.0,
       "confidence_pct": 86,
       "confidence_grade": "A+ (ارتكاز مكتمل)",
@@ -54,11 +54,11 @@
       "name": "Sadot Group Inc. Common Stock",
       "price": 1.105,
       "track": "pivot",
-      "status": "تطرف بيعي حاد (ارتداد أخضر + جفاف سيولة + تباطؤ MACD)",
+      "status": "تطرف بيعي حاد (شمعة دوجي + جفاف سيولة + تباطؤ MACD)",
       "session": "regular",
       "rsi": 21.0,
       "ma20": 2.627,
-      "vwap": 1.138,
+      "vwap": 1.133,
       "macd_bullish": true,
       "red_flag": false,
       "float": "928K",
@@ -74,7 +74,7 @@
       "target20": 1.273,
       "target30": 1.379,
       "sector": "Restaurants",
-      "scanned_at": "08:04 PM",
+      "scanned_at": "09:27 PM",
       "news": [
         {
           "title": "توفر مجموعة Sadot تحديثًا للتكامل التكنولوجي مع بقاء منصات التداول قيد الاختبار الخاضع للرقابة",
@@ -103,10 +103,10 @@
       ],
       "short_avail": "1K",
       "short_avail_num": 1000,
-      "borrow_fee": "94.9%",
-      "borrow_fee_num": 94.9,
-      "score": 90.0,
-      "confidence_pct": 84,
+      "borrow_fee": "95.5%",
+      "borrow_fee_num": 95.5,
+      "score": 92.0,
+      "confidence_pct": 85,
       "confidence_grade": "A+ (ارتكاز مكتمل)",
       "forecast": "توقع ارتداد فني نحو $1.273 (+20%) ومقاومة $1.18، بشرط تماسك السعر في منطقة الطلب ($1.061) وعدم كسر وقف $0.976."
     },
@@ -119,7 +119,7 @@
       "session": "regular",
       "rsi": 39.6,
       "ma20": 0.572,
-      "vwap": 0.378,
+      "vwap": 0.373,
       "macd_bullish": true,
       "red_flag": false,
       "float": "810K",
@@ -135,7 +135,7 @@
       "target20": 0.563,
       "target30": 0.61,
       "sector": "EDP Services",
-      "scanned_at": "08:04 PM",
+      "scanned_at": "09:27 PM",
       "news": [
         {
           "title": "Dot Ai تكمل عملية استحواذ بقيمة 65 مليون دولار على Envoy Technologies، وتستهدف الامتثال للإدراج في بورصة ناسداك",
@@ -162,14 +162,59 @@
           "link": "https://finance.yahoo.com/markets/stocks/articles/upcoming-stock-splits-week-june-061400116.html"
         }
       ],
-      "short_avail": "300K",
-      "short_avail_num": 300000,
+      "short_avail": "250K",
+      "short_avail_num": 250000,
       "borrow_fee": "183.5%",
       "borrow_fee_num": 183.5,
       "score": 88.2,
       "confidence_pct": 83,
       "confidence_grade": "A+ (زخم قيادي)",
-      "forecast": "توقع استمرار الموجة نحو هدف $0.563 (+20%)، بشرط الثبات أعلى VWAP ($0.378) وعدم كسر وقف $0.431."
+      "forecast": "توقع استمرار الموجة نحو هدف $0.563 (+20%)، بشرط الثبات أعلى VWAP ($0.373) وعدم كسر وقف $0.431."
+    },
+    {
+      "symbol": "FRTT",
+      "name": "Fort Technology Inc.",
+      "price": 0.38,
+      "track": "momentum",
+      "status": "انفجار زخم (+41%)",
+      "session": "regular",
+      "rsi": 44.4,
+      "ma20": 0.396,
+      "vwap": 0.342,
+      "macd_bullish": true,
+      "red_flag": false,
+      "float": "738K",
+      "volume": "794K",
+      "float_rotation": 1.08,
+      "r1": 0.42,
+      "breakdown_head": 0.44,
+      "former_runner": true,
+      "max_spike": 121.0,
+      "ce_exchange": "nasdaq",
+      "entry": 0.372,
+      "stop": 0.342,
+      "target20": 0.446,
+      "target30": 0.484,
+      "sector": "غير محدد",
+      "scanned_at": "09:27 PM",
+      "news": [
+        {
+          "title": "BC-الأسهم الأكثر نشاطًا",
+          "title_en": "BC-Most Active Stocks",
+          "sentiment": "neutral",
+          "publisher": "Associated Press",
+          "published_at": "2026-11-17 | 06:30 PM",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/bc-most-active-stocks-153021431.html"
+        }
+      ],
+      "short_avail": "550K",
+      "short_avail_num": 550000,
+      "borrow_fee": "53.4%",
+      "borrow_fee_num": 53.4,
+      "score": 87.0,
+      "confidence_pct": 82,
+      "confidence_grade": "A (زخم قوي)",
+      "forecast": "توقع استمرار الموجة نحو هدف $0.446 (+20%)، بشرط الثبات أعلى VWAP ($0.342) وعدم كسر وقف $0.342."
     },
     {
       "symbol": "AKAN",
@@ -180,7 +225,7 @@
       "session": "regular",
       "rsi": 15.9,
       "ma20": 3.131,
-      "vwap": 1.598,
+      "vwap": 1.625,
       "macd_bullish": true,
       "red_flag": false,
       "float": "2.39M",
@@ -196,7 +241,7 @@
       "target20": 2.176,
       "target30": 2.357,
       "sector": " Medicinal Chemicals and Botanical Products ",
-      "scanned_at": "08:04 PM",
+      "scanned_at": "09:27 PM",
       "news": [
         {
           "title": "BC-الأسهم الأكثر نشاطًا",
@@ -225,12 +270,12 @@
       ],
       "short_avail": "100K",
       "short_avail_num": 100000,
-      "borrow_fee": "738.7%",
-      "borrow_fee_num": 738.7,
+      "borrow_fee": "748.6%",
+      "borrow_fee_num": 748.6,
       "score": 86.2,
       "confidence_pct": 82,
       "confidence_grade": "A (زخم قوي)",
-      "forecast": "توقع استمرار الموجة نحو هدف $2.176 (+20%)، بشرط الثبات أعلى VWAP ($1.598) وعدم كسر وقف $1.668."
+      "forecast": "توقع استمرار الموجة نحو هدف $2.176 (+20%)، بشرط الثبات أعلى VWAP ($1.625) وعدم كسر وقف $1.668."
     },
     {
       "symbol": "WHLR",
@@ -241,13 +286,13 @@
       "session": "regular",
       "rsi": 20.8,
       "ma20": 0.926,
-      "vwap": 0.313,
+      "vwap": 0.341,
       "macd_bullish": true,
       "red_flag": false,
       "float": "13K",
       "volume": "2.55M",
       "float_rotation": 190.17,
-      "r1": 0.325,
+      "r1": 0.34,
       "breakdown_head": 0.422,
       "former_runner": true,
       "max_spike": 366.0,
@@ -257,7 +302,7 @@
       "target20": 0.356,
       "target30": 0.386,
       "sector": "Real Estate Investment Trusts",
-      "scanned_at": "08:04 PM",
+      "scanned_at": "09:27 PM",
       "news": [
         {
           "title": "أعلى الخاسرين في منتصف النهار",
@@ -286,278 +331,259 @@
       ],
       "short_avail": "300K",
       "short_avail_num": 300000,
-      "borrow_fee": "739.9%",
-      "borrow_fee_num": 739.9,
+      "borrow_fee": "737.0%",
+      "borrow_fee_num": 737.0,
       "score": 86.0,
       "confidence_pct": 82,
       "confidence_grade": "A (ارتكاز قوي)",
-      "forecast": "توقع ارتداد فني نحو $0.356 (+20%) ومقاومة $0.325، بشرط تماسك السعر في منطقة الطلب ($0.297) وعدم كسر وقف $0.273."
-    },
-    {
-      "symbol": "POAS",
-      "name": "Phaos Technology Holdings (Caym",
-      "price": 1.93,
-      "track": "momentum",
-      "status": "انفجار زخم (+19%)",
-      "session": "regular",
-      "rsi": 47.3,
-      "ma20": 2.18,
-      "vwap": 1.766,
-      "macd_bullish": true,
-      "red_flag": false,
-      "float": "827K",
-      "volume": "4.42M",
-      "float_rotation": 5.35,
-      "r1": 2.08,
-      "breakdown_head": 2.86,
-      "former_runner": true,
-      "max_spike": 522.0,
-      "ce_exchange": "nyseamerican",
-      "entry": 1.891,
-      "stop": 1.74,
-      "target20": 2.269,
-      "target30": 2.458,
-      "sector": "غير محدد",
-      "scanned_at": "08:04 PM",
-      "news": [],
-      "short_avail": "9K",
-      "short_avail_num": 9000,
-      "borrow_fee": "577.8%",
-      "borrow_fee_num": 577.8,
-      "score": 84.3,
-      "confidence_pct": 81,
-      "confidence_grade": "A (زخم قوي)",
-      "forecast": "توقع استمرار الموجة نحو هدف $2.269 (+20%)، بشرط الثبات أعلى VWAP ($1.766) وعدم كسر وقف $1.74."
+      "forecast": "توقع ارتداد فني نحو $0.356 (+20%) ومقاومة $0.34، بشرط تماسك السعر في منطقة الطلب ($0.297) وعدم كسر وقف $0.273."
     }
   ],
   "news": [
     {
-      "symbol": "ACHR",
-      "title": "هل يمكن لصفقة الخطوط الجوية الكورية لشركة آرتشر توسيع نطاق أعمال الطائرات المستقلة؟",
-      "title_en": "Can Archer's Korean Air Deal Expand Its Autonomous Aircraft Business?",
-      "sentiment": "positive",
-      "publisher": "Zacks Investment Research",
-      "published_at": "2026-12-15 | 02:56 PM",
-      "link": "https://www.zacks.com/stock/news/3045699/can-archer-s-korean-air-deal-expand-its-autonomous-aircraft-business?cid=CS-STOCKNEWSAPI-FT-analyst_blog|quick_take-3045699"
+      "symbol": "GM",
+      "title": "جنرال موتورز تعين ستيرلنج أندرسون رئيسًا في تغيير القيادة",
+      "title_en": "GM names Sterling Anderson president in leadership shakeup",
+      "sentiment": "neutral",
+      "publisher": "Proactive Investors",
+      "published_at": "2026-12-15 | 04:19 PM",
+      "link": "https://www.proactiveinvestors.com/companies/news/1103609"
     },
     {
-      "symbol": "MEOH",
-      "title": "ارتفاع أسهم ميثانيكس بنسبة 44% منذ بداية العام: ما الذي يدفع إلى الارتفاع؟",
-      "title_en": "Methanex Shares Rally 44% YTD: What's Driving the Upside?",
+      "symbol": "ABVX",
+      "title": "ارتفعت أسهم Abivax بنسبة 14٪ مع اقتراب موعد تسجيل التهاب القولون التقرحي",
+      "title_en": "Abivax shares rally 14% as ulcerative colitis filing nears",
       "sentiment": "positive",
-      "publisher": "Zacks Investment Research",
-      "published_at": "2026-12-15 | 02:55 PM",
-      "link": "https://www.zacks.com/stock/news/3045702/methanex-shares-rally-44-ytd-what-s-driving-the-upside?cid=CS-STOCKNEWSAPI-FT-analyst_blog|price_surge_/_plunge-3045702"
+      "publisher": "Proactive Investors",
+      "published_at": "2026-12-15 | 04:19 PM",
+      "link": "https://www.proactiveinvestors.com/companies/news/1103611"
     },
     {
-      "symbol": "PWR",
-      "title": "هل سيصل قطاع كوانتا تحت الأرض إلى هوامش مكونة من رقمين في عام 2027؟",
-      "title_en": "Will Quanta's Underground Segment Reach Double-Digit Margins in 2027?",
+      "symbol": "CRDO",
+      "title": "التنبؤ بسعر سهم Credo: وول ستريت ترى المزيد من الاتجاه الصعودي في عام 2027",
+      "title_en": "Credo Stock Price Prediction: Wall Street Sees More Upside Ahead in 2027",
+      "sentiment": "positive",
+      "publisher": "24/7 Wall Street",
+      "published_at": "2026-12-15 | 04:17 PM",
+      "link": "https://247wallst.com/investing/2026/12/15/credo-stock-price-prediction-wall-street-sees-more-upside-ahead-in-2027/"
+    },
+    {
+      "symbol": "BCTK",
+      "title": "ذكرى سنوية أولى سعيدة لمجموعة صناديق الاستثمار المتداولة النشطة التابعة لشركة Baron Capital",
+      "title_en": "Happy First Anniversary to Baron Capital's Active ETF Lineup",
+      "sentiment": "neutral",
+      "publisher": "ETF Trends",
+      "published_at": "2026-12-15 | 04:16 PM",
+      "link": "https://www.etftrends.com/equity-etf-content-hub/happy-first-anniversary-baron-capital-active-etf-lineup/"
+    },
+    {
+      "symbol": "SPCX",
+      "title": "ستنتهي شركة SpaceX في عام 2026 أعلى بقليل من سعر الاكتتاب العام البالغ 135 دولارًا. هذا هو السعر الذي سأشتريه لعام 2027.",
+      "title_en": "SpaceX Is Ending 2026 Just Above Its $135 IPO Price. Here's the Price Where I'd Buy for 2027.",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-15 | 04:15 PM",
+      "link": "https://www.fool.com/investing/2026/12/15/spacex-is-ending-2026-just-above-its-usd135-ipo-price-here-s-the-price-where-i-d-buy-for-2027/"
+    },
+    {
+      "symbol": "UNIXY",
+      "title": "UNIQA Insurance Group AG (UNIXY) نسخة من مكالمات الاندماج والاستحواذ",
+      "title_en": "UNIQA Insurance Group AG (UNIXY) M&A Call Transcript",
+      "sentiment": "neutral",
+      "publisher": "Seeking Alpha",
+      "published_at": "2026-12-15 | 04:14 PM",
+      "link": "https://seekingalpha.com/article/4977876-uniqa-insurance-group-ag-unixy-m-and-a-call-transcript"
+    },
+    {
+      "symbol": "AZN",
+      "title": "AstraZeneca توافق على الاستحواذ على شركة Rhythm Pharma في صفقة بقيمة 10.1 مليار دولار",
+      "title_en": "AstraZeneca Agrees to Acquire Rhythm Pharma in $10.1B Deal",
+      "sentiment": "positive",
+      "publisher": "Zacks Investment Research",
+      "published_at": "2026-12-15 | 04:11 PM",
+      "link": "https://www.zacks.com/stock/news/3045837/astrazeneca-agrees-to-acquire-rhythm-pharma-in-10-1b-deal?cid=CS-STOCKNEWSAPI-FT-analyst_blog|company_news_medical_sector-3045837"
+    },
+    {
+      "symbol": "ETOLF",
+      "title": "شركة Group 1 Automotive تعين مايك باندهير في منصب نائب الرئيس للذكاء الاصطناعي وتكنولوجيا المؤسسات",
+      "title_en": "Group 1 Automotive Appoints Mike Pandher as Vice President, AI and Enterprise Technology",
+      "sentiment": "neutral",
+      "publisher": "PRNewsWire",
+      "published_at": "2026-12-15 | 04:11 PM",
+      "link": "https://www.prnewswire.com/news-releases/group-1-automotive-appoints-mike-pandher-as-vice-president-ai-and-enterprise-technology-302968208.html"
+    },
+    {
+      "symbol": "MU",
+      "title": "لماذا يستمر سهم ميكرون في الارتفاع",
+      "title_en": "Why Micron Stock Keeps Going Up",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-15 | 04:07 PM",
+      "link": "https://www.fool.com/investing/2026/12/15/why-micron-is-gaining-again/"
+    },
+    {
+      "symbol": "AWK",
+      "title": "استباق الطقس الشتوي: نصائح شركة American Water Shares لتجهيز منزلك لفصل الشتاء والاشتراك للحصول على إشعارات الطوارئ",
+      "title_en": "Get Ahead of Winter Weather: American Water Shares Tips to Winterize Your Home and Sign Up for Emergency Notifications",
+      "sentiment": "positive",
+      "publisher": "PRNewsWire",
+      "published_at": "2026-12-15 | 04:07 PM",
+      "link": "https://www.prnewswire.com/news-releases/get-ahead-of-winter-weather-american-water-shares-tips-to-winterize-your-home-and-sign-up-for-emergency-notifications-302968204.html"
+    },
+    {
+      "symbol": "DXCM",
+      "title": "تقوم Dexcom بتوسيع نطاق الوصول إلى مراقبة الجلوكوز في جميع أنحاء منطقة آسيا والمحيط الهادئ",
+      "title_en": "Dexcom Expands Glucose Monitoring Access Across Asia Pacific",
+      "sentiment": "positive",
+      "publisher": "Zacks Investment Research",
+      "published_at": "2026-12-15 | 04:06 PM",
+      "link": "https://www.zacks.com/stock/news/3045813/dexcom-expands-glucose-monitoring-access-across-asia-pacific?cid=CS-STOCKNEWSAPI-FT-analyst_blog|company_news_medical_sector-3045813"
+    },
+    {
+      "symbol": "BTQ",
+      "title": "تعلن شركة BTQ Technologies عن إغلاق الطرح المباشر المسجل بقيمة 30 مليون دولار أمريكي",
+      "title_en": "BTQ Technologies Announces Closing of US$30 Million Registered Direct Offering",
+      "sentiment": "negative",
+      "publisher": "PRNewsWire",
+      "published_at": "2026-12-15 | 04:06 PM",
+      "link": "https://www.prnewswire.com/news-releases/btq-technologies-announces-closing-of-us30-million-registered-direct-offering-302968202.html"
+    },
+    {
+      "symbol": "HNGE",
+      "title": "تقوم شركة Hinge Health ببناء رعاية الجهاز الهضمي المدعومة بالذكاء الاصطناعي لتوسيع منصتها الرقمية",
+      "title_en": "Hinge Health Builds AI-Powered GI Care to Broaden Its Digital Platform",
       "sentiment": "neutral",
       "publisher": "Zacks Investment Research",
-      "published_at": "2026-12-15 | 02:55 PM",
-      "link": "https://www.zacks.com/stock/news/3045701/will-quanta-s-underground-segment-reach-double-digit-margins-in-2027?cid=CS-STOCKNEWSAPI-FT-analyst_blog|quick_take-3045701"
+      "published_at": "2026-12-15 | 04:06 PM",
+      "link": "https://www.zacks.com/stock/news/3045840/hinge-health-builds-ai-powered-gi-care-to-broaden-its-digital-platform?cid=CS-STOCKNEWSAPI-FT-analyst_blog|quick_take-3045840"
+    },
+    {
+      "symbol": "ORCL",
+      "title": "Oracle EPS: ارتفاع إيرادات السحابة والطريق إلى FCF إيجابي",
+      "title_en": "Oracle EPS: Soaring Cloud Revenue & a Path to Positive FCF",
+      "sentiment": "positive",
+      "publisher": "Zacks Investment Research",
+      "published_at": "2026-12-15 | 04:05 PM",
+      "link": "https://www.zacks.com/commentary/3045797/oracle-eps-soaring-cloud-revenue-a-path-to-positive-fcf?cid=CS-STOCKNEWSAPI-FT-investment_ideas-3045797"
+    },
+    {
+      "symbol": "UMBF",
+      "title": "UMBF تنضم إلى Russell 1000: هل ستعزز هذه الخطوة اهتمام المستثمرين؟",
+      "title_en": "UMBF Joins Russell 1000: Will the Move Boost Investor Interest?",
+      "sentiment": "neutral",
+      "publisher": "Zacks Investment Research",
+      "published_at": "2026-12-15 | 04:05 PM",
+      "link": "https://www.zacks.com/stock/news/3045839/umbf-joins-russell-1000-will-the-move-boost-investor-interest?cid=CS-STOCKNEWSAPI-FT-analyst_blog|company_news_finance_sector-3045839"
+    },
+    {
+      "symbol": "AMLP",
+      "title": "مجموعتي المفضلة لاستثمار الأرباح: المزارع والمتدفق",
+      "title_en": "My Favorite Dividend Investing Combo: A Grower And A Gusher",
+      "sentiment": "positive",
+      "publisher": "Seeking Alpha",
+      "published_at": "2026-12-15 | 04:05 PM",
+      "link": "https://seekingalpha.com/article/4978018-my-favorite-dividend-investing-combo-a-grower-and-a-gusher"
     },
     {
       "symbol": "SNDK",
-      "title": "سانديسك: تجارة اللقطات والمعاول التي تعتمد على الذكاء الاصطناعي لم تنته بعد",
-      "title_en": "Sandisk: The AI Picks-And-Shovels Trade Is Far From Over",
+      "title": "سانديسك مقابل ويسترن ديجيتال: ما هو مخزون الذاكرة الأفضل للشراء لعام 2027؟",
+      "title_en": "Sandisk vs. Western Digital: Which Memory Stock Is a Better Buy for 2027?",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-15 | 04:04 PM",
+      "link": "https://www.fool.com/coverage/better-buy/2026/12/15/sandisk-vs-western-digital-which-memory-stock-is-a-better-buy-for-2027/"
+    },
+    {
+      "symbol": "AMZN",
+      "title": "أسهم الذكاء الاصطناعي المفضلة في وول ستريت لعام 2027، والأسهم الأولى التي سأتخطىها",
+      "title_en": "Wall Street's Favorite AI Stocks for 2027, and the 1 I'd Skip",
       "sentiment": "neutral",
-      "publisher": "Seeking Alpha",
-      "published_at": "2026-12-15 | 02:54 PM",
-      "link": "https://seekingalpha.com/article/4978008-sandisk-the-ai-picks-and-shovels-trade-is-far-from-over"
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-15 | 04:04 PM",
+      "link": "https://www.fool.com/investing/2026/12/15/wall-streets-favorite-ai-stocks-2027-1-skip-amzn-googl-orcl/"
     },
     {
-      "symbol": "VSTS",
-      "title": "شركة Vestis (VSTS) تصل إلى مستوى عالٍ جديد: هل لا يزال هناك مجال للتشغيل؟",
-      "title_en": "Vestis Corporation (VSTS) Hits Fresh High: Is There Still Room to Run?",
+      "symbol": "GRAL",
+      "title": "إرشادات الكأس تقطع المخزون، تلقي بظلالها على موافقة إدارة الغذاء والدواء الأمريكية على اختبار سرطان الدم",
+      "title_en": "Grail Guidance Cut Sinks Stock, Overshadows FDA Blood Cancer Test Approval",
       "sentiment": "neutral",
-      "publisher": "Zacks Investment Research",
-      "published_at": "2026-12-15 | 02:51 PM",
-      "link": "https://www.zacks.com/stock/news/3045682/vestis-corporation-vsts-hits-fresh-high-is-there-still-room-to-run?cid=CS-STOCKNEWSAPI-FT-52_week_high-3045682"
+      "publisher": "Barrons",
+      "published_at": "2026-12-15 | 04:04 PM",
+      "link": "https://www.barrons.com/articles/grail-stock-cancer-blood-test-guidance-215abdfd"
     },
     {
-      "symbol": "AFLYY",
-      "title": "شركة Air France-KLM SA (AFLYY) ترتفع إلى أعلى مستوى لها منذ 52 أسبوعًا، هل حان الوقت للصرف؟",
-      "title_en": "Air France-KLM SA (AFLYY) Soars to 52-Week High, Time to Cash Out?",
-      "sentiment": "positive",
-      "publisher": "Zacks Investment Research",
-      "published_at": "2026-12-15 | 02:51 PM",
-      "link": "https://www.zacks.com/stock/news/3045681/air-france-klm-sa-aflyy-soars-to-52-week-high-time-to-cash-out?cid=CS-STOCKNEWSAPI-FT-52_week_high-3045681"
-    },
-    {
-      "symbol": "HII",
-      "title": "نمو الأرباح وقوة الأسعار يجعل من هنتنغتون إينغلس (HII) سهمًا جديرًا بالمراقبة",
-      "title_en": "Earnings Growth & Price Strength Make Huntington Ingalls (HII) a Stock to Watch",
-      "sentiment": "positive",
-      "publisher": "Zacks Investment Research",
-      "published_at": "2026-12-15 | 02:51 PM",
-      "link": "https://www.zacks.com/stock/news/3045687/earnings-growth-price-strength-make-huntington-ingalls-hii-a-stock-to-watch?cid=CS-STOCKNEWSAPI-FT-fundamental_analysis|zacks_education_focus_list-3045687"
-    },
-    {
-      "symbol": "PWR",
-      "title": "تتمتع Quanta Services (PWR) بأرباحها وزخم الأسعار: هل يجب عليك الشراء؟",
-      "title_en": "Quanta Services (PWR) Boasts Earnings & Price Momentum: Should You Buy?",
-      "sentiment": "positive",
-      "publisher": "Zacks Investment Research",
-      "published_at": "2026-12-15 | 02:51 PM",
-      "link": "https://www.zacks.com/stock/news/3045688/quanta-services-pwr-boasts-earnings-price-momentum-should-you-buy?cid=CS-STOCKNEWSAPI-FT-fundamental_analysis|zacks_education_focus_list-3045688"
-    },
-    {
-      "symbol": "SHOP",
-      "title": "لماذا يعد Shopify (SHOP) من أفضل الأسهم على المدى الطويل",
-      "title_en": "Why Shopify (SHOP) is a Top Stock for the Long-Term",
-      "sentiment": "positive",
-      "publisher": "Zacks Investment Research",
-      "published_at": "2026-12-15 | 02:51 PM",
-      "link": "https://www.zacks.com/stock/news/3045689/why-shopify-shop-is-a-top-stock-for-the-long-term?cid=CS-STOCKNEWSAPI-FT-fundamental_analysis|zacks_education_focus_list-3045689"
-    },
-    {
-      "symbol": "HCA",
-      "title": "لماذا تعتبر شركة HCA Healthcare (HCA) من أفضل الأسهم على المدى الطويل",
-      "title_en": "Why HCA Healthcare (HCA) is a Top Stock for the Long-Term",
-      "sentiment": "positive",
-      "publisher": "Zacks Investment Research",
-      "published_at": "2026-12-15 | 02:51 PM",
-      "link": "https://www.zacks.com/stock/news/3045686/why-hca-healthcare-hca-is-a-top-stock-for-the-long-term?cid=CS-STOCKNEWSAPI-FT-fundamental_analysis|zacks_education_focus_list-3045686"
-    },
-    {
-      "symbol": "V",
-      "title": "نمو الأرباح وقوة الأسعار يجعلان من Visa (V) سهمًا جديرًا بالمراقبة",
-      "title_en": "Earnings Growth & Price Strength Make Visa (V) a Stock to Watch",
-      "sentiment": "positive",
-      "publisher": "Zacks Investment Research",
-      "published_at": "2026-12-15 | 02:51 PM",
-      "link": "https://www.zacks.com/stock/news/3045685/earnings-growth-price-strength-make-visa-v-a-stock-to-watch?cid=CS-STOCKNEWSAPI-FT-fundamental_analysis|zacks_education_focus_list-3045685"
-    },
-    {
-      "symbol": "TGT",
-      "title": "نمو الأرباح وقوة السعر يجعلان الهدف (TGT) سهمًا يجب مراقبته",
-      "title_en": "Earnings Growth & Price Strength Make Target (TGT) a Stock to Watch",
-      "sentiment": "positive",
-      "publisher": "Zacks Investment Research",
-      "published_at": "2026-12-15 | 02:51 PM",
-      "link": "https://www.zacks.com/stock/news/3045684/earnings-growth-price-strength-make-target-tgt-a-stock-to-watch?cid=CS-STOCKNEWSAPI-FT-fundamental_analysis|zacks_education_focus_list-3045684"
-    },
-    {
-      "symbol": "SEZL",
-      "title": "Sezzle vs. Klarna: أي الأسهم التي تشتري الآن وتدفع لاحقًا تتمتع بارتفاع أكبر؟",
-      "title_en": "Sezzle vs. Klarna: Which Buy Now, Pay Later Stock Has More Upside?",
-      "sentiment": "positive",
-      "publisher": "Zacks Investment Research",
-      "published_at": "2026-12-15 | 02:51 PM",
-      "link": "https://www.zacks.com/stock/news/3045683/sezzle-vs-klarna-which-buy-now-pay-later-stock-has-more-upside?cid=CS-STOCKNEWSAPI-FT-analyst_blog|most_popular_stocks-3045683"
-    },
-    {
-      "symbol": "GM",
-      "title": "يتم تشكيل خطط خلافة الرئيس التنفيذي لشركة جنرال موتورز من خلال الذكاء الاصطناعي والاستقلالية والروبوتات",
-      "title_en": "GM's CEO succession plans are being shaped by AI, autonomy, and robotics",
+      "symbol": "BE",
+      "title": "ارتفعت أسهم شركة Bloom Energy بنسبة 107% هذا العام، لكنها تراجعت بنسبة 8% في الأسبوع الماضي. ما الذي يتطلبه الأمر لإعادة المخزون إلى 190 دولارًا؟",
+      "title_en": "Bloom Energy Is Up 107% This Year but Has Tumbled 8% in the Past Week. What Will It Take to Get BE Stock Back to $190?",
       "sentiment": "neutral",
-      "publisher": "TechCrunch",
-      "published_at": "2026-12-15 | 02:50 PM",
-      "link": "https://techcrunch.com/2026/12/15/gms-ceo-succession-plans-are-being-shaped-by-ai-autonomy-and-robotics/"
+      "publisher": "24/7 Wall Street",
+      "published_at": "2026-12-15 | 04:03 PM",
+      "link": "https://247wallst.com/investing/2026/12/15/bloom-energy-is-up-107-this-year-but-has-tumbled-8-in-the-past-week-what-will-it-take-to-get-be-stock-back-to-190/"
     },
     {
-      "symbol": "FLG",
-      "title": "قد يؤدي رفع سعر الفائدة التالي من بنك الاحتياطي الفيدرالي إلى ضرب هذه الأسهم المالية الثلاثة بشكل خاص",
-      "title_en": "The Fed's Next Rate Hikes Could Hit These 3 Financial Stocks Especially Hard",
-      "sentiment": "neutral",
+      "symbol": "LMT",
+      "title": "أسهم لوكهيد مارتن: صفقة سعودية بقيمة 24 مليار دولار لطائرات F-35 قد تكون قادمة",
+      "title_en": "Lockheed Martin Stock: A $24 Billion Saudi F-35 Deal Could Be Coming",
+      "sentiment": "positive",
+      "publisher": "24/7 Wall Street",
+      "published_at": "2026-12-15 | 04:02 PM",
+      "link": "https://247wallst.com/investing/2026/12/15/lockheed-martin-stock-a-24-billion-saudi-f-35-deal-could-be-coming/"
+    },
+    {
+      "symbol": "ORCL",
+      "title": "يستعد محرك الربح القائم على الذكاء الاصطناعي من Oracle مع حدوث تحول في التدفق النقدي في الأفق",
+      "title_en": "Oracle's AI Profit Engine Is Warming Up With a Cash Flow Turnaround in Sight",
+      "sentiment": "positive",
       "publisher": "MarketBeat",
-      "published_at": "2026-12-15 | 02:47 PM",
-      "link": "https://www.marketbeat.com/articles/the-feds-next-rate-hikes-could-hit-these-3-financial-stocks-especially-hard/"
+      "published_at": "2026-12-15 | 04:02 PM",
+      "link": "https://www.marketbeat.com/articles/oracles-ai-profit-engine-is-warming-up-with-a-cash-flow-turnaround-in-sight/"
     },
     {
-      "symbol": "ALMS",
-      "title": "ألوميس: عملية بيع وحشية تركت فرصة الإصابة بالصدفية أقل من قيمتها الحقيقية",
-      "title_en": "Alumis: A Brutal Selloff Has Left Its Psoriasis Opportunity Undervalued",
-      "sentiment": "negative",
-      "publisher": "Seeking Alpha",
-      "published_at": "2026-12-15 | 02:46 PM",
-      "link": "https://seekingalpha.com/article/4978005-alumis-a-brutal-selloff-has-left-its-psoriasis-opportunity-undervalued"
+      "symbol": "AZN",
+      "title": "كيف تشتري AstraZeneca طريقها إلى فقدان الوزن",
+      "title_en": "How AstraZeneca Is Buying Its Way Into Weight Loss",
+      "sentiment": "neutral",
+      "publisher": "Barrons",
+      "published_at": "2026-12-15 | 04:02 PM",
+      "link": "https://www.barrons.com/articles/astrazeneca-rhythm-acquisition-weight-loss-7603f832"
     },
     {
-      "symbol": "AFLYY",
-      "title": "هل تتخلف أسهم النقل عن شركة Air France-KLM (AFLYY) هذا العام؟",
-      "title_en": "Are Transportation Stocks Lagging Air France-KLM (AFLYY) This Year?",
+      "symbol": "UNP",
+      "title": "UNP تحصل على العديد من جوائز العملاء لتميز الخدمة",
+      "title_en": "UNP Earns Multiple Customer Awards for Service Excellence",
       "sentiment": "neutral",
       "publisher": "Zacks Investment Research",
-      "published_at": "2026-12-15 | 02:46 PM",
-      "link": "https://www.zacks.com/stock/news/3045678/are-transportation-stocks-lagging-air-france-klm-aflyy-this-year?cid=CS-STOCKNEWSAPI-FT-fundamental_analysis|yseop_template_1-3045678"
+      "published_at": "2026-12-15 | 04:01 PM",
+      "link": "https://www.zacks.com/stock/news/3045792/unp-earns-multiple-customer-awards-for-service-excellence?cid=CS-STOCKNEWSAPI-FT-analyst_blog|company_news_corporate_actions-3045792"
     },
     {
-      "symbol": "ELF",
-      "title": "هل تتخلف مخزونات السلع الأساسية الاستهلاكية؟ الجمال (قزم) هذا العام؟",
-      "title_en": "Are Consumer Staples Stocks Lagging e.l.f. Beauty (ELF) This Year?",
+      "symbol": "DD",
+      "title": "3 مخزونات كيميائية يجب مراقبتها لتعافي الهامش بحلول عام 2027",
+      "title_en": "3 Chemical Stocks to Watch for a Margin Recovery Heading Into 2027",
       "sentiment": "neutral",
       "publisher": "Zacks Investment Research",
-      "published_at": "2026-12-15 | 02:46 PM",
-      "link": "https://www.zacks.com/stock/news/3045677/are-consumer-staples-stocks-lagging-e-l-f-beauty-elf-this-year?cid=CS-STOCKNEWSAPI-FT-fundamental_analysis|yseop_template_1-3045677"
-    },
-    {
-      "symbol": "EVTC",
-      "title": "هل تتخلف أسهم خدمات الأعمال عن Evertec (EVTC) هذا العام؟",
-      "title_en": "Are Business Services Stocks Lagging Evertec (EVTC) This Year?",
-      "sentiment": "neutral",
-      "publisher": "Zacks Investment Research",
-      "published_at": "2026-12-15 | 02:46 PM",
-      "link": "https://www.zacks.com/stock/news/3045676/are-business-services-stocks-lagging-evertec-evtc-this-year?cid=CS-STOCKNEWSAPI-FT-fundamental_analysis|yseop_template_1-3045676"
-    },
-    {
-      "symbol": "HUM",
-      "title": "هل تتفوق شركة Humana (HUM) على الأسهم الطبية الأخرى هذا العام؟",
-      "title_en": "Is Humana (HUM) Outperforming Other Medical Stocks This Year?",
-      "sentiment": "positive",
-      "publisher": "Zacks Investment Research",
-      "published_at": "2026-12-15 | 02:46 PM",
-      "link": "https://www.zacks.com/stock/news/3045675/is-humana-hum-outperforming-other-medical-stocks-this-year?cid=CS-STOCKNEWSAPI-FT-fundamental_analysis|yseop_template_1-3045675"
-    },
-    {
-      "symbol": "CTAS",
-      "title": "هل تتخلف الأسهم الاستهلاكية التقديرية عن سينتاس (CTAS) هذا العام؟",
-      "title_en": "Are Consumer Discretionary Stocks Lagging Cintas (CTAS) This Year?",
-      "sentiment": "neutral",
-      "publisher": "Zacks Investment Research",
-      "published_at": "2026-12-15 | 02:46 PM",
-      "link": "https://www.zacks.com/stock/news/3045674/are-consumer-discretionary-stocks-lagging-cintas-ctas-this-year?cid=CS-STOCKNEWSAPI-FT-fundamental_analysis|yseop_template_1-3045674"
-    },
-    {
-      "symbol": "ALNT",
-      "title": "هل تتخلف أسهم الكمبيوتر والتكنولوجيا عن ALLIENT INC (ALNT) هذا العام؟",
-      "title_en": "Are Computer and Technology Stocks Lagging ALLIENT INC (ALNT) This Year?",
-      "sentiment": "neutral",
-      "publisher": "Zacks Investment Research",
-      "published_at": "2026-12-15 | 02:46 PM",
-      "link": "https://www.zacks.com/stock/news/3045673/are-computer-and-technology-stocks-lagging-allient-inc-alnt-this-year?cid=CS-STOCKNEWSAPI-FT-fundamental_analysis|yseop_template_1-3045673"
-    },
-    {
-      "symbol": "CMCO",
-      "title": "هل تتفوق شركة كولومبوس ماكينون (CMCO) على أسهم المنتجات الصناعية الأخرى هذا العام؟",
-      "title_en": "Is Columbus McKinnon (CMCO) Outperforming Other Industrial Products Stocks This Year?",
-      "sentiment": "positive",
-      "publisher": "Zacks Investment Research",
-      "published_at": "2026-12-15 | 02:46 PM",
-      "link": "https://www.zacks.com/stock/news/3045672/is-columbus-mckinnon-cmco-outperforming-other-industrial-products-stocks-this-year?cid=CS-STOCKNEWSAPI-FT-fundamental_analysis|yseop_template_1-3045672"
-    },
-    {
-      "symbol": "FTI",
-      "title": "هل يتفوق مخزون TechnipFMC (FTI) على نظيراته في مجال النفط والطاقة هذا العام؟",
-      "title_en": "Is TechnipFMC (FTI) Stock Outpacing Its Oils-Energy Peers This Year?",
-      "sentiment": "neutral",
-      "publisher": "Zacks Investment Research",
-      "published_at": "2026-12-15 | 02:46 PM",
-      "link": "https://www.zacks.com/stock/news/3045671/is-technipfmc-fti-stock-outpacing-its-oils-energy-peers-this-year?cid=CS-STOCKNEWSAPI-FT-fundamental_analysis|yseop_template_1-3045671"
-    },
-    {
-      "symbol": "ATI",
-      "title": "هل يتفوق مخزون ATI INC (ATI) على نظيراتها في مجال الطيران هذا العام؟",
-      "title_en": "Is ATI INC (ATI) Stock Outpacing Its Aerospace Peers This Year?",
-      "sentiment": "neutral",
-      "publisher": "Zacks Investment Research",
-      "published_at": "2026-12-15 | 02:46 PM",
-      "link": "https://www.zacks.com/stock/news/3045670/is-ati-inc-ati-stock-outpacing-its-aerospace-peers-this-year?cid=CS-STOCKNEWSAPI-FT-fundamental_analysis|yseop_template_1-3045670"
+      "published_at": "2026-12-15 | 04:01 PM",
+      "link": "https://www.zacks.com/stock/news/3045790/3-chemical-stocks-to-watch-for-a-margin-recovery-heading-into-2027?cid=CS-STOCKNEWSAPI-FT-analyst_blog|investment_ideas-3045790"
     }
   ],
   "history": [
+    {
+      "symbol": "FRTT",
+      "track": "momentum",
+      "date": "2026-12-15",
+      "ny_date": "2026-12-15",
+      "scanned_at": "09:27 PM",
+      "signal_price": 0.38,
+      "entry": 0.372,
+      "stop": 0.342,
+      "target20": 0.446,
+      "target30": 0.484,
+      "current_price": 0.38,
+      "change_pct": 0.0,
+      "max_pct": 0.0,
+      "status": "نشط",
+      "closed": false
+    },
     {
       "symbol": "POAS",
       "track": "momentum",
@@ -1047,7 +1073,7 @@
       "time": "قبل افتتاح السوق",
       "eps": "$0.23",
       "lastYearEps": "$0.34",
-      "revenue": "$39,612,215,000",
+      "revenue": "$38,213,820,000",
       "sentiment": "negative"
     },
     {
@@ -1056,7 +1082,7 @@
       "time": "قبل افتتاح السوق",
       "eps": "$2.26",
       "lastYearEps": "$2.08",
-      "revenue": "$26,240,176,100",
+      "revenue": "$26,313,719,800",
       "sentiment": "positive"
     },
     {
@@ -1065,7 +1091,7 @@
       "time": "قبل افتتاح السوق",
       "eps": "$0.30",
       "lastYearEps": "$0.38",
-      "revenue": "$793,633,410",
+      "revenue": "$730,416,130",
       "sentiment": "negative"
     },
     {
@@ -1074,17 +1100,8 @@
       "time": "غير محدد",
       "eps": "($0.10)",
       "lastYearEps": "($0.07)",
-      "revenue": "$126,260,512",
+      "revenue": "$112,350,456",
       "sentiment": "negative"
-    },
-    {
-      "symbol": "OTLK",
-      "date": "2026-12-18",
-      "time": "غير محدد",
-      "eps": "($0.08)",
-      "lastYearEps": "($0.22)",
-      "revenue": "$92,388,344",
-      "sentiment": "positive"
     },
     {
       "symbol": "SIDU",
@@ -1092,8 +1109,17 @@
       "time": "غير محدد",
       "eps": "—",
       "lastYearEps": "($0.24)",
-      "revenue": "$87,610,520",
+      "revenue": "$92,540,192",
       "sentiment": "neutral"
+    },
+    {
+      "symbol": "OTLK",
+      "date": "2026-12-18",
+      "time": "غير محدد",
+      "eps": "($0.08)",
+      "lastYearEps": "($0.22)",
+      "revenue": "$92,510,072",
+      "sentiment": "positive"
     },
     {
       "symbol": "BDL",
@@ -1101,7 +1127,7 @@
       "time": "غير محدد",
       "eps": "—",
       "lastYearEps": "$0.48",
-      "revenue": "$75,200,856",
+      "revenue": "$71,892,464",
       "sentiment": "neutral"
     }
   ]
