@@ -22,7 +22,7 @@ KSA_TZ = timezone(timedelta(hours=3))
 NY_TZ = ZoneInfo("America/New_York")
 
 # تصفير سجل "مستوانا" من نتائج التجارب اليوم، والبدء بسجل نظيف من الغد 2026-12-15
-PERF_START_DATE = "2026-12-15"  # يبدأ من اليوم 2026-12-15 مع فتح البري-ماركت ويمسح ما قبله
+PERF_START_DATE = "2026-12-15"  # يبدأ من جلسة نيويورك 2026-12-15 مع فتح البري-ماركت (12:00 ظهراً بتوقيت السعودية) ويمسح كل ما قبله
 
 FLOAT_CACHE = {}
 IBKR_SHORT_MAP = {}
@@ -1409,23 +1409,25 @@ def merge_daily_stocks(old_stocks, new_stocks, session):
 
 
 def update_history(history, qualified_stocks, today_str, session_code="regular"):
-    if today_str < PERF_START_DATE:
-        return []
-
     ny_now = datetime.now(NY_TZ)
     ny_today = ny_now.strftime("%Y-%m-%d")
     ny_mins = ny_now.hour * 60 + ny_now.minute
 
-    # مسح أي نتائج سابقة من أيام/جلسات ماضية والبدء من تاريخ اليوم مع فتح البري-ماركت
+    # مسح كل النتائج السابقة بالكامل قبل فتح بري-ماركت يوم 2026-12-15 (04:00 ص نيويورك = 12:00 ظهراً السعودية)
+    if ny_today < PERF_START_DATE or (ny_today == PERF_START_DATE and ny_mins < 240):
+        return []
+
+    # الاحتفاظ فقط بالصفقات الجديدة التي سُجّلت فعلياً ابتداءً من جلسة نيويورك 2026-12-15
     history = [
         h for h in history
-        if h.get("date", "") >= PERF_START_DATE and (h.get("ny_date") or h.get("date", "")) >= ny_today
+        if (h.get("ny_date") or "") >= PERF_START_DATE
     ]
 
     existing_keys = {(h["symbol"], h.get("ny_date") or h["date"]) for h in history}
 
+    # لا نضيف أي صفقات جديدة إلى سجل «مستوانا» أثناء إغلاق السوق؛ التسجيل يبدأ مع فتح البري-ماركت
     for s in qualified_stocks:
-        if s.get("track") == "momentum" and session_code == "closed":
+        if session_code == "closed":
             continue
         key = (s["symbol"], ny_today)
         if key not in existing_keys:
