@@ -31,7 +31,7 @@ IBKR_LOADED = False
 MAX_FLOAT_PIVOT = 45_000_000
 MAX_FLOAT_MOMENTUM = 25_000_000
 MAX_STOCK_PRICE = 10.0
-MIN_STOCK_PRICE = 0.30  # استبعاد الأسهم الأقل من 30 سنت لتقليل التذبذب وضرب الوقف
+MIN_STOCK_PRICE = 0.50  # استبعاد الأسهم الأقل من 50 سنت لتقليل التذبذب وضرب الوقف
 
 BROWSER_HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
@@ -728,7 +728,7 @@ def fetch_fmp_batch_quotes(symbols):
 
 def fetch_extended_hours_snapshot(symbols, session_code):
     """سحب بيانات البري-ماركت والأفتر-آورز عبر FMP أولاً (5min + batch quote) مع احتياطي yfinance"""
-    if session_code not in ("pre", "after") or not symbols:
+    if session_code == "closed" or not symbols:
         return {}
     snap = {}
     ny_now = datetime.now(NY_TZ)
@@ -749,8 +749,13 @@ def fetch_extended_hours_snapshot(symbols, session_code):
                 "vol": float(q.get("vol") or 0.0)
             }
 
-        # تدقيق شموع 5 دقائق من FMP لأول 80 سهماً لحساب فوليوم الجلسة الممتدة بدقة
-        for sym in symbols[:80]:
+        # في الجلسة الرسمية نكتفي بـ batch-quote اللحظي لتوفير استهلاك FMP API
+        if session_code == "regular" and snap:
+            print(f"[FMP-REGULAR] Loaded live batch quotes for {len(snap)} tickers")
+            return snap
+
+        # تدقيق شموع 5 دقائق من FMP لأهم 20 سهماً فقط في البري/الأفتر لحفظ حصة FMP
+        for sym in symbols[:20]:
             try:
                 c5 = fetch_fmp_intraday_5m(sym, today_ny_str)
                 if not c5:
@@ -788,6 +793,9 @@ def fetch_extended_hours_snapshot(symbols, session_code):
         if len(snap) >= 20:
             print(f"[FMP-EXTENDED-{session_code.upper()}] Loaded {len(snap)} tickers via FMP")
             return snap
+
+    if session_code not in ("pre", "after"):
+        return snap
 
     # 2. احتياطي yfinance إذا لم يرجع FMP كفاية
     try:
@@ -1427,6 +1435,37 @@ def _safe_series(df, col_name):
     return col.dropna()
 
 
+def _parse_history_start_ny(h):
+    """تحديد وقت الرصد الدقيق بتوقيت نيويورك لمنع احتساب قمم أو قيعان قبل دخول الإشارة"""
+    ts = h.get("scanned_ts")
+    if ts:
+        try:
+            return datetime.fromtimestamp(int(ts), tz=timezone.utc).astimezone(NY_TZ)
+        except Exception:
+            pass
+    d_str = str(h.get("date") or "").strip()
+    t_str = str(h.get("scanned_at") or "").strip().upper()
+    if d_str and t_str:
+        try:
+            dt_ksa = datetime.strptime(f"{d_str} {t_str}", "%Y-%m-%d %I:%M %p").replace(tzinfo=KSA_TZ)
+            return dt_ksa.astimezone(NY_TZ)
+        except Exception:
+            pass
+    return None
+
+
+def _parse_fmp_dt_ny(dt_str):
+    if not dt_str:
+        return None
+    s = str(dt_str).strip()[:19]
+    for fmt in ("%Y-%m-%d %H:%M:%S", "%Y-%m-%d %H:%M"):
+        try:
+            return datetime.strptime(s, fmt).replace(tzinfo=NY_TZ)
+        except Exception:
+            continue
+    return None
+
+
 def update_history(history, qualified_stocks, today_str, session_code="regular"):
     ny_now = datetime.now(NY_TZ)
     ny_today = ny_now.strftime("%Y-%m-%d")
@@ -1445,6 +1484,7 @@ def update_history(history, qualified_stocks, today_str, session_code="regular")
     existing_keys = {(h["symbol"], h.get("ny_date") or h["date"]) for h in history}
 
     # لا نضيف أي صفقات جديدة إلى سجل «مستوانا» أثناء إغلاق السوق؛ التسجيل يبدأ مع فتح البري-ماركت
+    now_ts = int(datetime.now(timezone.utc).timestamp())
     for s in qualified_stocks:
         if session_code == "closed":
             continue
@@ -1453,7 +1493,9 @@ def update_history(history, qualified_stocks, today_str, session_code="regular")
             history.insert(0, {
                 "symbol": s["symbol"], "track": s["track"],
                 "date": today_str, "ny_date": ny_today,
-                "scanned_at": s["scanned_at"], "signal_price": s["price"],
+                "scanned_at": s["scanned_at"],
+                "scanned_ts": now_ts,
+                "signal_price": s["price"],
                 "entry": s["entry"], "stop": s["stop"],
                 "target10": s.get("target10") or round(s["entry"] * 1.10, 3),
                 "target20": s["target20"], "target30": s["target30"],
@@ -1464,6 +1506,10 @@ def update_history(history, qualified_stocks, today_str, session_code="regular")
 
     cutoff = max(PERF_START_DATE, (now_ksa() - timedelta(days=5)).strftime("%Y-%m-%d"))
     history = [h for h in history if h.get("date", "") >= cutoff][:25]
+
+    # سحب الأسعار اللحظية لكل الصفقات المفتوحة دفعة واحدة عبر FMP (طلب واحد فقط)
+    open_syms = list({h["symbol"] for h in history if not h.get("closed")})
+    fmp_live = fetch_fmp_batch_quotes(open_syms) if (FMP_KEY and open_syms) else {}
 
     for h in history:
         entry_ref = h.get("entry") or h.get("signal_price") or 0
@@ -1502,8 +1548,9 @@ def update_history(history, qualified_stocks, today_str, session_code="regular")
         already_hit_20 = prev_status in ("حقق هدف 20%", "حقق هدف 30%")
         already_hit_10 = prev_status in ("حقق هدف 10%", "حقق هدف 20%", "حقق هدف 30%")
 
+        start_ny = _parse_history_start_ny(h)
+
         try:
-            df = yf.download(h["symbol"], period="7d", interval="1d", prepost=True, progress=False)
             base = float(h.get("signal_price") or 0)
             if base <= 0:
                 base = 1.0
@@ -1513,32 +1560,35 @@ def update_history(history, qualified_stocks, today_str, session_code="regular")
             stop = float(h.get("stop") or round(base * 0.92, 3))
 
             curr = float(h.get("current_price") or base)
+            if h["symbol"] in fmp_live and fmp_live[h["symbol"]].get("price"):
+                curr = round(float(fmp_live[h["symbol"]]["price"]), 3)
+
             high_win = curr
             low_win = curr
+            got_post_signal_bars = False
 
-            if df is not None and not df.empty:
-                sub_df = df[df.index.strftime("%Y-%m-%d") == sig_ny_date] if is_momentum else df[df.index.strftime("%Y-%m-%d") >= sig_ny_date]
-                if sub_df.empty:
-                    sub_df = df.tail(1)
-                c_s = _safe_series(sub_df, "Close")
-                h_s = _safe_series(sub_df, "High")
-                l_s = _safe_series(sub_df, "Low")
-                if not c_s.empty:
-                    curr = round(float(c_s.iloc[-1]), 3)
-                if not h_s.empty:
-                    high_win = max(high_win, round(float(h_s.max()), 3))
-                if not l_s.empty:
-                    low_win = min(low_win, round(float(l_s.min()), 3))
-
-            # تدقيق الشموع اللحظية (5m) من FMP ثم yfinance لالتقاط ملامسة الهدف أو الوقف فوراً
-            c5 = fetch_fmp_intraday_5m(h["symbol"], sig_ny_date) or fetch_fmp_intraday_5m(h["symbol"], None)
+            # 1. فحص الشموع اللحظية (5m) من بعد وقت الرصد فقط (لمنع الوقف الوهمي مثل POAS)
+            c5 = fetch_fmp_intraday_5m(h["symbol"], sig_ny_date if is_momentum else None)
             if c5:
-                curr = round(float(c5[-1]["close"]), 3)
-                high_win = max(high_win, round(max(r["high"] for r in c5), 3))
-                low_win = min(low_win, round(min(r["low"] for r in c5), 3))
-            else:
+                post_c5 = []
+                for r in c5:
+                    r_dt = _parse_fmp_dt_ny(r.get("date"))
+                    if r_dt is None:
+                        continue
+                    if is_momentum and r_dt.strftime("%Y-%m-%d") != sig_ny_date:
+                        continue
+                    if start_ny is not None and r_dt < start_ny:
+                        continue
+                    post_c5.append(r)
+                if post_c5:
+                    got_post_signal_bars = True
+                    curr = round(float(post_c5[-1]["close"]), 3)
+                    high_win = max(high_win, round(max(r["high"] for r in post_c5), 3))
+                    low_win = min(low_win, round(min(r["low"] for r in post_c5), 3))
+
+            if not got_post_signal_bars:
                 try:
-                    idf = yf.download(h["symbol"], period="2d", interval="5m", prepost=True, progress=False)
+                    idf = yf.download(h["symbol"], period="5d", interval="5m", prepost=True, progress=False)
                     if idf is not None and not idf.empty:
                         idx_ny = idf.index
                         if idx_ny.tz is None:
@@ -1547,8 +1597,14 @@ def update_history(history, qualified_stocks, today_str, session_code="regular")
                             idx_ny = idx_ny.tz_convert(NY_TZ)
                         idf = idf.copy()
                         idf.index = idx_ny
-                        sub_i = idf[idf.index.strftime("%Y-%m-%d") == sig_ny_date] if is_momentum else idf[idf.index.strftime("%Y-%m-%d") >= sig_ny_date]
+                        if is_momentum:
+                            sub_i = idf[idf.index.strftime("%Y-%m-%d") == sig_ny_date]
+                        else:
+                            sub_i = idf[idf.index.strftime("%Y-%m-%d") >= sig_ny_date]
+                        if start_ny is not None:
+                            sub_i = sub_i[sub_i.index >= start_ny]
                         if not sub_i.empty:
+                            got_post_signal_bars = True
                             ic_s = _safe_series(sub_i, "Close")
                             ih_s = _safe_series(sub_i, "High")
                             il_s = _safe_series(sub_i, "Low")
@@ -1561,12 +1617,28 @@ def update_history(history, qualified_stocks, today_str, session_code="regular")
                 except Exception:
                     pass
 
+            # 2. لأسهم الارتكاز متعددة الأيام فقط: فحص الأيام اللاحقة بعد يوم الرصد بالشموع اليومية
+            if not is_momentum and ny_today > sig_ny_date:
+                df = yf.download(h["symbol"], period="7d", interval="1d", prepost=True, progress=False)
+                if df is not None and not df.empty:
+                    sub_after = df[df.index.strftime("%Y-%m-%d") > sig_ny_date]
+                    if not sub_after.empty:
+                        c_s = _safe_series(sub_after, "Close")
+                        h_s = _safe_series(sub_after, "High")
+                        l_s = _safe_series(sub_after, "Low")
+                        if not c_s.empty and not got_post_signal_bars:
+                            curr = round(float(c_s.iloc[-1]), 3)
+                        if not h_s.empty:
+                            high_win = max(high_win, round(float(h_s.max()), 3))
+                        if not l_s.empty:
+                            low_win = min(low_win, round(float(l_s.min()), 3))
+
             h["current_price"] = curr
             h["change_pct"] = round(((curr - base) / base) * 100, 1)
             win_max_pct = round(((high_win - base) / base) * 100, 1)
             h["max_pct"] = max(float(h.get("max_pct") or 0.0), win_max_pct)
 
-            # إغلاق فوري عند +20% / +30% أو الوقف، مع تثبيت +10% كهدف أول ومواصلة المتابعة لـ +20%
+            # إغلاق فوري عند +20% / +30% أو الوقف (من بعد وقت الرصد فقط)، مع تثبيت +10% كهدف أول
             if high_win >= t30 or h["max_pct"] >= 30.0 or h["change_pct"] >= 30.0:
                 h["status"] = "حقق هدف 30%"
                 h["closed"] = True
@@ -1683,19 +1755,17 @@ def fetch_candidates(session):
 
             track, status = None, ""
 
-            # 1. مسار الزخم المضبوط حسب توقيت الجلسة
-            if day_change_pct >= session["min_spike_pct"] and curr_vol >= session["min_spike_vol"]:
+            # 1. مسار الزخم المضبوط (منع مطاردة القمم: سقف +35% + ثبات أعلى VWAP وبُعد <= 15% عنه)
+            vwap_ok = (vwap is None) or (price >= vwap and ((price - vwap) / max(vwap, 1e-6) * 100.0) <= 15.0)
+            if day_change_pct >= session["min_spike_pct"] and day_change_pct <= 35.0 and curr_vol >= session["min_spike_vol"] and vwap_ok:
                 track = "momentum"
-                if day_change_pct >= 50.0:
-                    status = f"انفجار زخم (+{day_change_pct:.0f}%) ⚠️ ممتد - انتظر تراجع"
-                else:
-                    status = f"انفجار زخم (+{day_change_pct:.0f}%)"
-            elif rsi >= 52 and price >= ma20 and rvol >= session["min_rvol"] and curr_vol >= session["min_reg_vol"]:
+                status = f"انفجار زخم (+{day_change_pct:.0f}%)"
+            elif rsi >= 52 and price >= ma20 and rvol >= session["min_rvol"] and curr_vol >= session["min_reg_vol"] and day_change_pct <= 35.0 and vwap_ok:
                 track = "momentum"
                 status = "زخم نشط"
 
-            # 2. مسار الارتكاز مع تأكيد MACD
-            if track is None and price < ma20:
+            # 2. مسار الارتكاز (يشترط شمعة توقف نزيف أو تباطؤ MACD لكل مناطق RSI لمنع السكاكين الساقطة)
+            if track is None and price < ma20 and (has_candle_confirm or macd_bull):
                 sigs = list(candle_signals)
                 if macd_bull:
                     sigs.append("تباطؤ MACD")
@@ -1707,7 +1777,7 @@ def fetch_candidates(session):
                 elif 23 <= rsi <= 30:
                     track = "pivot"
                     status = f"ارتكاز كلاسيكي{tag}"
-                elif 30 < rsi <= 38 and (has_candle_confirm or macd_bull):
+                elif 30 < rsi <= 38:
                     track = "pivot"
                     status = f"إعادة اختبار دعم{tag}"
 
@@ -1763,9 +1833,17 @@ def fetch_candidates(session):
             continue
 
     selected = select_and_rank_stocks(stocks, session)
-    # حساب الـ VWAP اللحظي الحقيقي لأفضل الأسهم المختارة ثم إعادة الترتيب النهائي
+    # حساب الـ VWAP اللحظي الحقيقي لأفضل الأسهم المختارة، ثم استبعاد أي زخم تحت VWAP أو ممتد > 15% فوقه
     selected = enrich_with_intraday_vwap(selected)
-    selected = select_and_rank_stocks(selected, session)
+    filtered_selected = []
+    for s in selected:
+        if s.get("track") == "momentum" and s.get("vwap") and s["vwap"] > 0:
+            dist_pct = ((s["price"] - s["vwap"]) / s["vwap"]) * 100.0
+            if s["price"] < s["vwap"] or dist_pct > 15.0:
+                print(f"[VWAP FILTER] Dropped extended/weak momentum {s['symbol']} (price={s['price']}, vwap={s['vwap']}, dist={dist_pct:.1f}%)")
+                continue
+        filtered_selected.append(s)
+    selected = select_and_rank_stocks(filtered_selected, session)
 
     mom_c = sum(1 for s in selected if s["track"] == "momentum")
     piv_c = sum(1 for s in selected if s["track"] == "pivot")
