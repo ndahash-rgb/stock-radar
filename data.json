@@ -1,36 +1,36 @@
 {
-  "date": "2026-12-15",
+  "date": "2026-12-16",
   "ny_date": "2026-12-15",
-  "updated_at": "2026-12-15 | 11:54 PM بتوقيت السعودية (السوق الرسمي (Regular))",
-  "session": "السوق الرسمي (Regular)",
+  "updated_at": "2026-12-16 | 12:54 AM بتوقيت السعودية (أفتر-آورز (After-Hours))",
+  "session": "أفتر-آورز (After-Hours)",
   "stocks": [
     {
       "symbol": "SDOT",
       "name": "Sadot Group Inc. Common Stock",
-      "price": 1.105,
+      "price": 1.189,
       "track": "pivot",
       "status": "تطرف بيعي حاد (ارتداد أخضر + جفاف سيولة + تباطؤ MACD)",
-      "session": "regular",
-      "rsi": 21.0,
-      "ma20": 2.627,
-      "vwap": 1.16,
+      "session": "after",
+      "rsi": 22.8,
+      "ma20": 2.631,
+      "vwap": 1.14,
       "macd_bullish": true,
       "red_flag": false,
       "float": "928K",
-      "volume": "391K",
-      "float_rotation": 0.42,
+      "volume": "0",
+      "float_rotation": 0.0,
       "r1": 1.25,
       "breakdown_head": 1.309,
       "former_runner": true,
       "max_spike": 268.0,
       "ce_exchange": "nasdaq",
-      "entry": 1.061,
-      "stop": 0.976,
-      "target10": 1.167,
-      "target20": 1.273,
-      "target30": 1.379,
+      "entry": 1.141,
+      "stop": 1.05,
+      "target10": 1.255,
+      "target20": 1.369,
+      "target30": 1.483,
       "sector": "Restaurants",
-      "scanned_at": "11:54 PM",
+      "scanned_at": "12:54 AM",
       "news": [
         {
           "title": "توفر مجموعة Sadot تحديثًا للتكامل التكنولوجي مع بقاء منصات التداول قيد الاختبار الخاضع للرقابة",
@@ -49,7 +49,7 @@
           "link": "https://finance.yahoo.com/markets/commodities/articles/3-stocks-higher-u-sugar-042205276.html"
         },
         {
-          "title": "أسهم مجموعة سادوت ترتفع بعد تسجيل الطرح الثانوي",
+          "title": "ارتفاع أسهم مجموعة سادوت بعد تسجيل الطرح الثانوي",
           "title_en": "Sadot Group shares surge after secondary offering registration",
           "sentiment": "neutral",
           "publisher": "InvestorsHub",
@@ -57,51 +57,76 @@
           "link": "https://investorshub.advfn.com/market-news/article/35073/sadot-group-shares-surge-after-secondary-offering-registration"
         }
       ],
-      "short_avail": "1K",
-      "short_avail_num": 1000,
+      "short_avail": "800",
+      "short_avail_num": 800,
       "borrow_fee": "95.9%",
       "borrow_fee_num": 95.9,
-      "score": 90.0,
-      "confidence_pct": 84,
+      "score": 98.0,
+      "confidence_pct": 87,
       "confidence_grade": "A+ (ارتكاز مكتمل)",
-      "forecast": "توقع ارتداد فني نحو $1.273 (+20%) ومقاومة $1.25، بشرط تماسك السعر في منطقة الطلب ($1.061) وعدم كسر وقف $0.976."
+      "forecast": "توقع ارتداد فني نحو $1.369 (+20%) ومقاومة $1.25، بشرط تماسك السعر في منطقة الطلب ($1.141) وعدم كسر وقف $1.05. (⚠️ سيولة جافة جداً - استخدم أمر محدد Limit وتجنب الشراء بأمر سوق)"
     },
     {
-      "symbol": "AIOK",
-      "name": "AI OKTO CORP. Common Stock",
-      "price": 7.55,
-      "track": "momentum",
-      "status": "انفجار زخم (+36%)",
-      "session": "regular",
-      "rsi": 61.6,
-      "ma20": 5.364,
-      "vwap": 7.483,
+      "symbol": "AIMD",
+      "name": "Ainos Inc. Common Stock",
+      "price": 0.727,
+      "track": "pivot",
+      "status": "ارتكاز كلاسيكي (جفاف سيولة + تباطؤ MACD)",
+      "session": "after",
+      "rsi": 29.7,
+      "ma20": 0.892,
+      "vwap": 0.706,
       "macd_bullish": true,
       "red_flag": false,
-      "float": "4.32M",
-      "volume": "941K",
-      "float_rotation": 0.22,
-      "r1": 7.99,
-      "breakdown_head": null,
+      "float": "3.53M",
+      "volume": "0",
+      "float_rotation": 0.0,
+      "r1": 0.777,
+      "breakdown_head": 0.866,
       "former_runner": true,
-      "max_spike": 267.0,
+      "max_spike": 312.0,
       "ce_exchange": "nasdaq",
-      "entry": 7.399,
-      "stop": 6.807,
-      "target10": 8.139,
-      "target20": 8.879,
-      "target30": 9.619,
-      "sector": "Marine Transportation",
-      "scanned_at": "11:54 PM",
-      "news": [],
-      "short_avail": "100K",
-      "short_avail_num": 100000,
-      "borrow_fee": "287.3%",
-      "borrow_fee_num": 287.3,
-      "score": 78.4,
-      "confidence_pct": 79,
-      "confidence_grade": "A (زخم قوي)",
-      "forecast": "توقع استمرار الموجة نحو هدف $8.879 (+20%)، بشرط الثبات أعلى VWAP ($7.483) وعدم كسر وقف $6.807."
+      "entry": 0.698,
+      "stop": 0.642,
+      "target10": 0.768,
+      "target20": 0.838,
+      "target30": 0.907,
+      "sector": "Computer peripheral equipment",
+      "scanned_at": "12:54 AM",
+      "news": [
+        {
+          "title": "تعلن Ainos عن زيادة في الإيرادات بنسبة 29,567% لتصل إلى 642,889 دولارًا أمريكيًا في الربع الثالث مع تقلص صافي الخسارة بنسبة 36%",
+          "title_en": "Ainos Reports 29,567% Revenue Increase to $642,889 in Q3 as Net Loss Narrows 36%",
+          "sentiment": "negative",
+          "publisher": "InvestorsHub",
+          "published_at": "2026-11-16 | 06:39 PM",
+          "link": "https://investorshub.advfn.com/market-news/article/40130/ainos-reports-29567-revenue-increase-to-642889-in-q3-as-net-loss-narrows-36"
+        },
+        {
+          "title": "BC-الأسهم الأكثر نشاطًا",
+          "title_en": "BC-Most Active Stocks",
+          "sentiment": "neutral",
+          "publisher": "Associated Press",
+          "published_at": "2026-11-12 | 06:30 PM",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/bc-most-active-stocks-153019739.html"
+        },
+        {
+          "title": "ارتفعت أسهم Ainos بنسبة 6.9٪ بعد تلقي الطلبات الأولية لأشباه الموصلات ذات الذكاء الاصطناعي",
+          "title_en": "Ainos Shares Rise 6.9% After Receiving Initial AI Nose Semiconductor Orders",
+          "sentiment": "neutral",
+          "publisher": "InvestorsHub",
+          "published_at": "2026-09-14 | 05:08 PM",
+          "link": "https://investorshub.advfn.com/market-news/article/36233/ainos-shares-rise-6-9-after-receiving-initial-ai-nose-semiconductor-orders"
+        }
+      ],
+      "short_avail": "250K",
+      "short_avail_num": 250000,
+      "borrow_fee": "212.7%",
+      "borrow_fee_num": 212.7,
+      "score": 81.0,
+      "confidence_pct": 80,
+      "confidence_grade": "A (ارتكاز قوي)",
+      "forecast": "توقع ارتداد فني نحو $0.838 (+20%) ومقاومة $0.777، بشرط تماسك السعر في منطقة الطلب ($0.698) وعدم كسر وقف $0.642. (⚠️ سيولة جافة جداً - استخدم أمر محدد Limit وتجنب الشراء بأمر سوق)"
     },
     {
       "symbol": "GOSS",
@@ -164,295 +189,233 @@
       "confidence_pct": 76,
       "confidence_grade": "B (ارتكاز جيد)",
       "forecast": "توقع ارتداد فني نحو $10.034 (+20%) ومقاومة $9.35، بشرط تماسك السعر في منطقة الطلب ($8.362) وعدم كسر وقف $7.693."
-    },
-    {
-      "symbol": "AIMD",
-      "name": "Ainos Inc. Common Stock",
-      "price": 0.765,
-      "track": "momentum",
-      "status": "انفجار زخم (+19%)",
-      "session": "regular",
-      "rsi": 32.0,
-      "ma20": 0.894,
-      "vwap": 0.705,
-      "macd_bullish": true,
-      "red_flag": false,
-      "float": "3.53M",
-      "volume": "754K",
-      "float_rotation": 0.21,
-      "r1": 0.866,
-      "breakdown_head": 0.866,
-      "former_runner": true,
-      "max_spike": 312.0,
-      "ce_exchange": "nasdaq",
-      "entry": 0.75,
-      "stop": 0.69,
-      "target10": 0.825,
-      "target20": 0.9,
-      "target30": 0.975,
-      "sector": "Computer peripheral equipment",
-      "scanned_at": "11:54 PM",
-      "news": [
-        {
-          "title": "Ainos تعلن عن زيادة في الإيرادات بنسبة 29,567% إلى 642,889 دولارًا أمريكيًا في الربع الثالث مع تقلص صافي الخسارة بنسبة 36%",
-          "title_en": "Ainos Reports 29,567% Revenue Increase to $642,889 in Q3 as Net Loss Narrows 36%",
-          "sentiment": "negative",
-          "publisher": "InvestorsHub",
-          "published_at": "2026-11-16 | 06:39 PM",
-          "link": "https://investorshub.advfn.com/market-news/article/40130/ainos-reports-29567-revenue-increase-to-642889-in-q3-as-net-loss-narrows-36"
-        },
-        {
-          "title": "BC-الأسهم الأكثر نشاطًا",
-          "title_en": "BC-Most Active Stocks",
-          "sentiment": "neutral",
-          "publisher": "Associated Press",
-          "published_at": "2026-11-12 | 06:30 PM",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/bc-most-active-stocks-153019739.html"
-        },
-        {
-          "title": "ارتفعت أسهم Ainos بنسبة 6.9٪ بعد تلقي الطلبات الأولية لأشباه الموصلات ذات الذكاء الاصطناعي",
-          "title_en": "Ainos Shares Rise 6.9% After Receiving Initial AI Nose Semiconductor Orders",
-          "sentiment": "neutral",
-          "publisher": "InvestorsHub",
-          "published_at": "2026-09-14 | 05:08 PM",
-          "link": "https://investorshub.advfn.com/market-news/article/36233/ainos-shares-rise-6-9-after-receiving-initial-ai-nose-semiconductor-orders"
-        }
-      ],
-      "short_avail": "250K",
-      "short_avail_num": 250000,
-      "borrow_fee": "212.7%",
-      "borrow_fee_num": 212.7,
-      "score": 67.3,
-      "confidence_pct": 74,
-      "confidence_grade": "B (زخم جيد)",
-      "forecast": "توقع استمرار الموجة نحو هدف $0.9 (+20%)، بشرط الثبات أعلى VWAP ($0.705) وعدم كسر وقف $0.69."
     }
   ],
   "news": [
     {
-      "symbol": "TMF",
-      "title": "محاربة الاتجاه في السندات مع صندوق TMF ETF ذو الرافعة المالية في عام 2027",
-      "title_en": "Battling The Trend In Bonds With The Leveraged TMF ETF In 2027",
+      "symbol": "UNH",
+      "title": "ترى UnitedHealth أن ربحية السهم المعدلة لعام 2027 أعلى من 23.50 دولارًا أمريكيًا، متجاوزة التقديرات، مع استمرار توقعات الإيرادات",
+      "title_en": "UnitedHealth sees 2027 adjusted EPS above $23.50, edging estimates, as revenue outlook trails",
       "sentiment": "neutral",
-      "publisher": "Seeking Alpha",
-      "published_at": "2026-12-15 | 06:43 PM",
-      "link": "https://seekingalpha.com/article/4978079-battling-the-trend-in-bonds-with-the-leveraged-tmf-etf-in-2027"
+      "publisher": "StockAnalysis",
+      "published_at": "2026-12-15 | 07:47 PM",
+      "link": "https://stockanalysis.com/news/unitedhealth-2027-outlook-profit-beats-revenue-trails/"
     },
     {
-      "symbol": "ORCL",
-      "title": "Oracle Stock: 3 نصائح أساسية يجب على المستثمرين معرفتها",
-      "title_en": "Oracle Stock: 3 Key Takeaways Investors Should Know",
+      "symbol": "BDX",
+      "title": "كريم منصور ينضم إلى BD في منصب نائب الرئيس التنفيذي والرئيس في أوروبا",
+      "title_en": "Karim Mansour to Join BD as EVP & President, Europe",
       "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-15 | 06:41 PM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/15/oracle-stock-3-key-takeaways-investors-should-know/"
-    },
-    {
-      "symbol": "INOD",
-      "title": "ما التالي بالنسبة لمساهمي Innodata Inc. بعد انخفاض الأسهم بنسبة 25.32%؟ توضح شركة Glancy Prongay Wolke & Rotter LLP الموعد النهائي للمدعي الرئيسي في قضية الاحتيال في الأوراق المالية",
-      "title_en": "What's Next for Innodata Inc. Shareholders After 25.32% Stock Drop? Glancy Prongay Wolke & Rotter LLP Explains Securities Fraud Class Action Lead Plaintiff Deadline",
-      "sentiment": "negative",
       "publisher": "PRNewsWire",
-      "published_at": "2026-12-15 | 06:40 PM",
-      "link": "https://www.prnewswire.com/news-releases/whats-next-for-innodata-inc-shareholders-after-25-32-stock-drop-glancy-prongay-wolke--rotter-llp-explains-securities-fraud-class-action-lead-plaintiff-deadline-302967612.html"
-    },
-    {
-      "symbol": "MU",
-      "title": "سوف تعرض أرباح ميكرون نقاشًا جديدًا حول شرائح الذاكرة مع تزايد المخاوف من الانكماش",
-      "title_en": "Micron's earnings will put a new memory-chip debate on display as downturn fears creep in",
-      "sentiment": "neutral",
-      "publisher": "Market Watch",
-      "published_at": "2026-12-15 | 06:37 PM",
-      "link": "https://www.marketwatch.com/story/microns-earnings-will-put-a-new-memory-chip-debate-on-display-as-downturn-fears-creep-in-eae747ff"
-    },
-    {
-      "symbol": "AMZN",
-      "title": "الخوف من الذكاء الاصطناعي يصل إلى ذروته مع استمرار ارتفاع النفقات الرأسمالية",
-      "title_en": "AI Fear Peaks as CAPEX Continues to Surge",
-      "sentiment": "positive",
-      "publisher": "Zacks Investment Research",
-      "published_at": "2026-12-15 | 06:36 PM",
-      "link": "https://www.zacks.com/commentary/3045916/ai-fear-peaks-as-capex-continues-to-surge?cid=CS-STOCKNEWSAPI-FT-investment_ideas-3045916"
-    },
-    {
-      "symbol": "DELL",
-      "title": "Dell Technologies مقابل Marvell Technology: ما هي أسهم التكنولوجيا الأفضل للشراء لعام 2027؟",
-      "title_en": "Dell Technologies vs. Marvell Technology: Which Tech Stock Is a Better Buy for 2027?",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-15 | 06:33 PM",
-      "link": "https://www.fool.com/coverage/better-buy/2026/12/15/dell-technologies-vs-marvell-technology-which-tech-stock-is-a-better-buy-for-2027/"
+      "published_at": "2026-12-15 | 07:45 PM",
+      "link": "https://www.prnewswire.com/news-releases/karim-mansour-to-join-bd-as-evp--president-europe-302968132.html"
     },
     {
       "symbol": "NVDA",
-      "title": "يشير التاريخ إلى أن هذا هو ما يحدث لسهم Nvidia بعد انخفاضه بنسبة 47٪",
-      "title_en": "History Suggests This Is What Happens to Nvidia Stock After a 47% Plunge",
+      "title": "تنبيه للمستثمرين: شركة Pomerantz للمحاماة تذكر المستثمرين بالخسائر التي تكبدتها استثماراتهم في شركة NVIDIA بدعوى قضائية جماعية ومواعيد نهائية قادمة – NVDA",
+      "title_en": "INVESTOR ALERT: Pomerantz Law Firm Reminds Investors with Losses on their Investment in NVIDIA Corporation of Class Action Lawsuit and Upcoming Deadlines – NVDA",
       "sentiment": "negative",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-15 | 06:33 PM",
-      "link": "https://www.fool.com/investing/2026/12/15/history-suggests-what-happens-nvidia-stock-after-47-plunge/"
-    },
-    {
-      "symbol": "GTLL",
-      "title": "المساهمين المعنيين في SRX Global يرفضون توصيف مجلس الإدارة لمبادرة المساهمين ويجددون الدعوة للمساءلة",
-      "title_en": "Concerned Stockholders of SRX Global Reject Board's Characterization of Stockholder Initiative and Renew Call for Accountability",
-      "sentiment": "neutral",
       "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-15 | 06:33 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/15/3422125/0/en/concerned-stockholders-of-srx-global-reject-board-s-characterization-of-stockholder-initiative-and-renew-call-for-accountability.html"
+      "published_at": "2026-12-15 | 07:44 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/15/3422189/1087/en/investor-alert-pomerantz-law-firm-reminds-investors-with-losses-on-their-investment-in-nvidia-corporation-of-class-action-lawsuit-and-upcoming-deadlines-nvda.html"
     },
     {
-      "symbol": "CNM",
-      "title": "تعلن مجموعة جلف ستار عن استحواذ شركة Core & Main على شركة Gajeske",
-      "title_en": "GulfStar Group Announces the Acquisition of Gajeske by Core & Main",
+      "symbol": "SMR",
+      "title": "تعلن شركة Pomerantz للمحاماة عن رفع دعوى جماعية ضد شركة NuScale Power Corporation وبعض المسؤولين – SMR",
+      "title_en": "Pomerantz Law Firm Announces the Filing of a Class Action Against NuScale Power Corporation and Certain Officers – SMR",
       "sentiment": "positive",
       "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-15 | 06:32 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/15/3422123/0/en/gulfstar-group-announces-the-acquisition-of-gajeske-by-core-main.html"
+      "published_at": "2026-12-15 | 07:43 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/15/3422188/1087/en/pomerantz-law-firm-announces-the-filing-of-a-class-action-against-nuscale-power-corporation-and-certain-officers-smr.html"
     },
     {
-      "symbol": "RBLX",
-      "title": "يمكن لسهم Roblox أن يحمل زخمًا في العام الجديد",
-      "title_en": "Roblox Stock Could Carry Momentum into the New Year",
-      "sentiment": "neutral",
-      "publisher": "Schaeffers Research",
-      "published_at": "2026-12-15 | 06:30 PM",
-      "link": "https://www.schaeffersresearch.com/content/analysis/2026/12/15/roblox-stock-could-carry-momentum-into-the-new-year"
-    },
-    {
-      "symbol": "CBRS",
-      "title": "Cerebras: القيمة السوقية البالغة 25.6 مليار دولار، و26.1 مليار دولار من الأعمال المتراكمة وصفقة Nvidia (ترقية التصنيف)",
-      "title_en": "Cerebras: $25.6B Market Cap, $26.1B Backlog And Nvidia Deal (Rating Upgrade)",
-      "sentiment": "positive",
-      "publisher": "Seeking Alpha",
-      "published_at": "2026-12-15 | 06:28 PM",
-      "link": "https://seekingalpha.com/article/4978074-cerebras-25_6b-market-cap-26_1b-backlog-and-nvidia-deal"
-    },
-    {
-      "symbol": "QQQ",
-      "title": "تطلق Coinbase العقود الآجلة للأسهم الدائمة لعملاء الولايات المتحدة في اتجاه التداول على مدار الساعة",
-      "title_en": "Coinbase launches stock perpetual futures for U.S. customers in push toward round-the-clock trading",
-      "sentiment": "positive",
-      "publisher": "CNBC",
-      "published_at": "2026-12-15 | 06:25 PM",
-      "link": "https://www.cnbc.com/2026/12/15/coinbase-us-stock-perpetual-futures.html"
-    },
-    {
-      "symbol": "HEI",
-      "title": "Heico، مورد طائرات F-16، يتداول في منطقة الشراء قبل الأرباح، ويرفع توزيعات الأرباح",
-      "title_en": "Heico, F-16 Supplier, Trades In Buy Zone Ahead Of Earnings, Hikes Dividend",
-      "sentiment": "positive",
-      "publisher": "Investors Business Daily",
-      "published_at": "2026-12-15 | 06:23 PM",
-      "link": "https://www.investors.com/news/heico-earnings-q4-2026-defense-aerospace-supplier-hei-stock-buy-point-f-16/"
-    },
-    {
-      "symbol": "DAVE",
-      "title": "سهم Dave & Buster: 3 نصائح رئيسية يجب على المستثمرين معرفتها",
-      "title_en": "Dave & Buster's Stock: 3 Key Takeaways Investors Should Know",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-15 | 06:22 PM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/15/dave-and-buster-s-stock-3-key-takeaways-investors-should-know/"
-    },
-    {
-      "symbol": "DVN",
-      "title": "شركة ديفون للطاقة: أفضل صفقة قد تكون تلك التي ترفض إبرامها",
-      "title_en": "Devon Energy: The Best Deal May Be The One It Refuses To Make",
-      "sentiment": "positive",
-      "publisher": "Seeking Alpha",
-      "published_at": "2026-12-15 | 06:20 PM",
-      "link": "https://seekingalpha.com/article/4978071-devon-energy-the-best-deal-may-be-the-one-it-refuses-to-make"
-    },
-    {
-      "symbol": "GMAB",
-      "title": "المعاملات مع الأسهم والأوراق المالية المرتبطة بها في Genmab A/S التي تتم من قبل الموظفين الإداريين والأشخاص المرتبطين بهم بشكل وثيق",
-      "title_en": "Transactions with shares and linked securities in Genmab A/S made by managerial employees and their closely associated persons",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-15 | 06:20 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/15/3422109/0/en/transactions-with-shares-and-linked-securities-in-genmab-a-s-made-by-managerial-employees-and-their-closely-associated-persons.html"
-    },
-    {
-      "symbol": "CMG",
-      "title": "يريد Chipotle تجاوز الجدل الدائر حول الشواية. العملاء ليسوا جاهزين.",
-      "title_en": "Chipotle Wants to Move Past Its Grill Controversy. Customers Aren't Ready.",
-      "sentiment": "neutral",
-      "publisher": "Barrons",
-      "published_at": "2026-12-15 | 06:18 PM",
-      "link": "https://www.barrons.com/articles/chipotle-stock-grills-pfas-forever-chemicals-e0772748"
-    },
-    {
-      "symbol": "WAFD",
-      "title": "برنت بيردال من بنك الوفد: يجب أن نفكر في الهجوم السيبراني باعتباره \"متى\" وليس \"إذا\"",
-      "title_en": "WaFd Bank's Brent Beardall: Have to think about a cyber attack as a 'when' and not an 'if'",
-      "sentiment": "neutral",
-      "publisher": "CNBC Television",
-      "published_at": "2026-12-15 | 06:17 PM",
-      "link": "https://www.youtube.com/watch?v=YwBOKRG1J-k"
-    },
-    {
-      "symbol": "GEV",
-      "title": "يقول سيتي إن أسهم GE Vernova ترتفع بنسبة 40٪",
-      "title_en": "GE Vernova Stock Has 40% Upside, Citi Says",
-      "sentiment": "positive",
-      "publisher": "24/7 Wall Street",
-      "published_at": "2026-12-15 | 06:17 PM",
-      "link": "https://247wallst.com/investing/2026/12/15/ge-vernova-stock-has-40-upside-citi-says/"
-    },
-    {
-      "symbol": "IVV",
-      "title": "هل يمكن للأسهم أن ترتد مرة أخرى في عام 2027؟ هذا هو المكان الذي ترى فيه وول ستريت مؤشر S&P 500 خلال عام.",
-      "title_en": "Can Stocks Bounce Back in 2027? Here's Where Wall Street Sees the S&P 500 in a Year.",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-15 | 06:16 PM",
-      "link": "https://www.fool.com/investing/2026/12/15/can-stocks-bounce-back-in-2027-here-s-where-wall-street-sees-the-s-and-p-500-in-a-year/"
-    },
-    {
-      "symbol": "STLA",
-      "title": "إن تخفيضات مصنع Stellantis تضع جهود التحول الأمريكية في التركيز",
-      "title_en": "Stellantis factory cuts put US turnaround efforts in focus",
+      "symbol": "RBA",
+      "title": "يبيع بنك الاحتياطي الأسترالي ما يقرب من نصف احتياطياته من الذهب، ويحافظ على مركزه بنسبة 10%",
+      "title_en": "RBA sells nearly half of its gold reserves, maintains 10% position",
       "sentiment": "negative",
-      "publisher": "Reuters",
-      "published_at": "2026-12-15 | 06:15 PM",
-      "link": "https://www.reuters.com/business/autos-transportation/stellantis-factory-cuts-put-us-turnaround-efforts-focus-2026-12-15/"
+      "publisher": "Kitco",
+      "published_at": "2026-12-15 | 07:42 PM",
+      "link": "https://www.kitco.com/news/article/2026-12-15/rba-sells-nearly-half-its-gold-reserves-maintains-10-position"
     },
     {
-      "symbol": "GMAB",
-      "title": "زيادة رأس مال شركة Genmab نتيجة لممارسة ضمان الموظف",
-      "title_en": "Capital Increase in Genmab as a Result of Employee Warrant Exercise",
+      "symbol": "السوق العام",
+      "title": "يشير تحليل UBS إلى أن Block يمكن أن يتفوق على أهداف نمو الحجم الجديدة لـ Square",
+      "title_en": "Block could beat Square's new volume growth targets, UBS analysis suggests",
+      "sentiment": "positive",
+      "publisher": "Proactive Investors",
+      "published_at": "2026-12-15 | 07:42 PM",
+      "link": "https://www.proactiveinvestors.com/companies/news/1103619"
+    },
+    {
+      "symbol": "PEP",
+      "title": "تقوم شركة PepsiCo بتحويل الإنفاق في أمريكا الشمالية نحو التسويق لإنعاش أحجام المبيعات",
+      "title_en": "PepsiCo shifts North American spending toward marketing to revive sales volumes",
+      "sentiment": "neutral",
+      "publisher": "Proactive Investors",
+      "published_at": "2026-12-15 | 07:42 PM",
+      "link": "https://www.proactiveinvestors.com/companies/news/1103621"
+    },
+    {
+      "symbol": "CRCW",
+      "title": "أسعار العملات المشفرة اليوم، 15 ديسمبر: انخفاض عملة البيتكوين نحو 45,000 دولار أمريكي حيث يؤدي التضخم الثابت إلى زيادة المخاوف من ارتفاع أسعار الفائدة وقوة الدولار",
+      "title_en": "Crypto Prices Today, Dec. 15: Bitcoin Slides Toward $45,000 as Sticky Inflation Fuels Rate Hike Fears and a Stronger Dollar",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-15 | 07:42 PM",
+      "link": "https://www.fool.com/coverage/stock-market-today/2026/12/15/crypto-prices-today-dec-15-bitcoin-slides-toward-usd45-000-as-sticky-inflation-fuels-rate-hike-fears-and-a-stronger-dollar/"
+    },
+    {
+      "symbol": "YRD",
+      "title": "تنبيه للمستثمر: شركة Pomerantz للمحاماة تذكر المستثمرين بالخسائر التي تكبدوها من استثماراتهم في شركة Yiren Digital Ltd. بالدعوى الجماعية والمواعيد النهائية القادمة - YRD",
+      "title_en": "INVESTOR ALERT: Pomerantz Law Firm Reminds Investors with Losses on their Investment in Yiren Digital Ltd. of Class Action Lawsuit and Upcoming Deadlines – YRD",
+      "sentiment": "negative",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-15 | 07:41 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/15/3422187/1087/en/investor-alert-pomerantz-law-firm-reminds-investors-with-losses-on-their-investment-in-yiren-digital-ltd-of-class-action-lawsuit-and-upcoming-deadlines-yrd.html"
+    },
+    {
+      "symbol": "OI",
+      "title": "تنبيه للمستثمر: شركة Pomerantz للمحاماة تذكّر المستثمرين بالخسائر الناجمة عن استثماراتهم في شركة O-I Glass, Inc. بالدعوى القضائية الجماعية والمواعيد النهائية القادمة - OI",
+      "title_en": "INVESTOR ALERT: Pomerantz Law Firm Reminds Investors with Losses on their Investment in O-I Glass, Inc. of Class Action Lawsuit and Upcoming Deadlines – OI",
+      "sentiment": "negative",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-15 | 07:40 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/15/3422186/1087/en/investor-alert-pomerantz-law-firm-reminds-investors-with-losses-on-their-investment-in-o-i-glass-inc-of-class-action-lawsuit-and-upcoming-deadlines-oi.html"
+    },
+    {
+      "symbol": "NNUP",
+      "title": "تغلق شركة Nocopi Technologies عام 2026 بتعيينات تنفيذية في نهاية العام",
+      "title_en": "Nocopi Technologies Closes 2026 with Year-End Executive Appointments",
+      "sentiment": "negative",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-15 | 07:40 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/15/3422184/0/en/nocopi-technologies-closes-2026-with-year-end-executive-appointments.html"
+    },
+    {
+      "symbol": "LULU",
+      "title": "تنبيه بشأن الموعد النهائي: أمام مستثمري شركة Lululemon Athletica, Inc مهلة حتى 4 يناير 2027 للبحث عن دور المدعي الرئيسي في دعوى جماعية تتعلق بالاحتيال في الأوراق المالية، تذكر شركة Glancy Prongay Wolke & Rotter LLP المستثمرين",
+      "title_en": "Deadline Alert: Lululemon Athletica, Inc Investors Have Until January 4, 2027 to Seek Lead Plaintiff Role in Securities Fraud Class Action, Glancy Prongay Wolke & Rotter LLP Reminds Investors",
       "sentiment": "neutral",
       "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-15 | 06:11 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/15/3422099/0/en/capital-increase-in-genmab-as-a-result-of-employee-warrant-exercise.html"
+      "published_at": "2026-12-15 | 07:40 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/15/3422185/34548/en/deadline-alert-lululemon-athletica-inc-investors-have-until-january-4-2027-to-seek-lead-plaintiff-role-in-securities-fraud-class-action-glancy-prongay-wolke-rotter-llp-reminds-inve.html"
     },
     {
-      "symbol": "BP",
-      "title": "الرئيس التنفيذي لشركة بريتيش بتروليوم: من الصعب تصور عالم أقل تقلبًا",
-      "title_en": "BP CEO: Hard To Envision a World With Less Volatility",
-      "sentiment": "neutral",
-      "publisher": "Bloomberg Markets and Finance",
-      "published_at": "2026-12-15 | 06:10 PM",
-      "link": "https://www.youtube.com/watch?v=mO85a4zYcNY"
+      "symbol": "SFES",
+      "title": "تعلن شركة Safeguard Scientifics عن إعادة تشكيل مجلس الإدارة وتعيين مسؤولين تنفيذيين",
+      "title_en": "Safeguard Scientifics Announces Reconstituted Board of Directors and Appointment of Executive Officers",
+      "sentiment": "negative",
+      "publisher": "PRNewsWire",
+      "published_at": "2026-12-15 | 07:39 PM",
+      "link": "https://www.prnewswire.com/news-releases/safeguard-scientifics-announces-reconstituted-board-of-directors-and-appointment-of-executive-officers-302968418.html"
     },
     {
-      "symbol": "AAPL",
-      "title": "مع تصدع تجارة الذكاء الاصطناعي، فإن خيارات أبل تفعل شيئا غير عادي. إليك طريقة واحدة للعبها",
-      "title_en": "As the AI trade cracks, Apple's options are doing something unusual. Here's one way to play it",
-      "sentiment": "neutral",
-      "publisher": "CNBC",
-      "published_at": "2026-12-15 | 06:10 PM",
-      "link": "https://www.cnbc.com/2026/12/15/as-the-ai-trade-cracks-apples-options-are-doing-something-unusual-heres-one-way-to-play-it.html"
-    },
-    {
-      "symbol": "ELWT",
-      "title": "Elauwit Connection, Inc. (ELWT) ستقدم عرضًا في المؤتمر الافتراضي الخامس الافتتاحي في 16 ديسمبر 2026",
-      "title_en": "Elauwit Connection, Inc. (ELWT) to Present at the Starting Five Virtual Conference December 16, 2026",
+      "symbol": "FRVO",
+      "title": "روزن، مستشار المستثمرين العالميين، يشجع مستثمري شركة Fervo Energy على الحصول على المشورة قبل الموعد النهائي المهم في الدعوى الجماعية للأوراق المالية - FRVO",
+      "title_en": "ROSEN, GLOBAL INVESTOR COUNSEL, Encourages Fervo Energy Company Investors to Secure Counsel Before Important Deadline in Securities Class Action - FRVO",
       "sentiment": "neutral",
       "publisher": "Newsfile Corp",
-      "published_at": "2026-12-15 | 06:10 PM",
-      "link": "https://www.newsfilecorp.com/release/328826/Elauwit-Connection-Inc.-ELWT-to-Present-at-the-Starting-Five-Virtual-Conference-December-16-2026"
+      "published_at": "2026-12-15 | 07:38 PM",
+      "link": "https://www.newsfilecorp.com/release/328812/ROSEN-GLOBAL-INVESTOR-COUNSEL-Encourages-Fervo-Energy-Company-Investors-to-Secure-Counsel-Before-Important-Deadline-in-Securities-Class-Action-FRVO"
+    },
+    {
+      "symbol": "KGC",
+      "title": "تنبيه للمستثمر: شركة بومرانتز للمحاماة تذكر المستثمرين بالخسائر التي تكبدتها استثماراتهم في شركة كينروس جولد بدعوى قضائية جماعية ومواعيد نهائية قادمة - KGC",
+      "title_en": "INVESTOR ALERT: Pomerantz Law Firm Reminds Investors with Losses on their Investment in Kinross Gold Corporation of Class Action Lawsuit and Upcoming Deadlines – KGC",
+      "sentiment": "negative",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-15 | 07:38 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/15/3422183/1087/en/investor-alert-pomerantz-law-firm-reminds-investors-with-losses-on-their-investment-in-kinross-gold-corporation-of-class-action-lawsuit-and-upcoming-deadlines-kgc.html"
+    },
+    {
+      "symbol": "ORCL",
+      "title": "قدمت شركة Nvidia تمويلًا بقيمة 15.7 مليار دولار أمريكي للمعدات لشركة Oracle، وفقًا لتقارير Semafor",
+      "title_en": "Nvidia provided Oracle's $15.7 billion equipment financing, Semafor reports",
+      "sentiment": "neutral",
+      "publisher": "Reuters",
+      "published_at": "2026-12-15 | 07:36 PM",
+      "link": "https://www.reuters.com/business/retail-consumer/nvidia-provided-oracles-157-billion-equipment-financing-semafor-reports-2026-12-15/"
+    },
+    {
+      "symbol": "UNH",
+      "title": "UnitedHealth تعزز توقعات الأرباح لعام 2027. هذه الاختبارات التنظيمية الرئيسية قادمة.",
+      "title_en": "UnitedHealth Boosts Earnings Expectations for 2027. These Key Regulatory Tests Are Coming.",
+      "sentiment": "positive",
+      "publisher": "Barrons",
+      "published_at": "2026-12-15 | 07:35 PM",
+      "link": "https://www.barrons.com/articles/unitedhealth-boosts-earnings-expectations-2027-regulatory-washington-e4798f12"
+    },
+    {
+      "symbol": "NVDA",
+      "title": "Nvidia هي الأحدث التي تتحدى Jev بأول نموذج قرار للوزن المفتوح",
+      "title_en": "Nvidia is latest to challenge Jev with its first open weight decision model",
+      "sentiment": "neutral",
+      "publisher": "TechCrunch",
+      "published_at": "2026-12-15 | 07:34 PM",
+      "link": "https://techcrunch.com/2026/12/15/nvidia-is-latest-to-challenge-jev-with-its-first-open-weight-decision-model/"
+    },
+    {
+      "symbol": "EG",
+      "title": "تنبيه للمستثمرين: شركة بومرانتز للمحاماة تذكر المستثمرين بالخسائر التي تكبدوها من استثماراتهم في شركة Everest Group, Ltd. بدعوى قضائية جماعية ومواعيد نهائية قادمة – مصر",
+      "title_en": "INVESTOR ALERT: Pomerantz Law Firm Reminds Investors with Losses on their Investment in Everest Group, Ltd. of Class Action Lawsuit and Upcoming Deadlines – EG",
+      "sentiment": "negative",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-15 | 07:34 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/15/3422182/1087/en/investor-alert-pomerantz-law-firm-reminds-investors-with-losses-on-their-investment-in-everest-group-ltd-of-class-action-lawsuit-and-upcoming-deadlines-eg.html"
+    },
+    {
+      "symbol": "ORCL",
+      "title": "Oracle Post Q2: لا داعي لشراء الضجيج لشراء السهم",
+      "title_en": "Oracle Post Q2: No Need To Buy The Hype To Buy The Stock",
+      "sentiment": "positive",
+      "publisher": "Seeking Alpha",
+      "published_at": "2026-12-15 | 07:33 PM",
+      "link": "https://seekingalpha.com/article/4978088-oracle-post-q2-no-need-to-buy-the-hype-to-buy-the-stock"
+    },
+    {
+      "symbol": "QUAL",
+      "title": "تتقاضى مؤسسة Fidelity's Quality ETF نفس رسوم 0.15٪ مثل QUAL. الجودة لديها أكثر من 20 مرة من الأصول",
+      "title_en": "Fidelity's Quality ETF Charges the Same 0.15% as QUAL. QUAL Has More Than 20 Times the Assets",
+      "sentiment": "neutral",
+      "publisher": "24/7 Wall Street",
+      "published_at": "2026-12-15 | 07:33 PM",
+      "link": "https://247wallst.com/investing/etf/2026/12/15/fidelitys-quality-etf-charges-the-same-0-15-as-qual-qual-has-more-than-20-times-the-assets/"
+    },
+    {
+      "symbol": "RKLB",
+      "title": "3 تواريخ في عام 2027 من شأنها أن تقرر أين ستتجه أسهم Rocket Lab بعد ذلك",
+      "title_en": "3 Dates in 2027 That Will Decide Where Rocket Lab Stock Goes Next",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-15 | 07:32 PM",
+      "link": "https://www.fool.com/investing/2026/12/15/3-dates-in-2027-that-will-decide-where-rocket-lab-stock-goes-next/"
+    },
+    {
+      "symbol": "AMD",
+      "title": "أفضل 3 أسهم للذكاء الاصطناعي (AI) يمكنك امتلاكها إلى جانب الأنثروبولوجية",
+      "title_en": "The 3 Best Artificial Intelligence (AI) Stocks to Own Alongside Anthropic",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-15 | 07:32 PM",
+      "link": "https://www.fool.com/investing/2026/12/15/the-3-best-artificial-intelligence-ai-stocks-to-own-alongside-anthropic/"
+    },
+    {
+      "symbol": "TIGR",
+      "title": "تنبيه المستثمر: شركة Pomerantz للمحاماة تذكر المستثمرين بالخسائر الناجمة عن استثماراتهم في UP Fintech Holding Limited بالدعوى الجماعية والمواعيد النهائية القادمة - TIGR",
+      "title_en": "INVESTOR ALERT: Pomerantz Law Firm Reminds Investors with Losses on their Investment in UP Fintech Holding Limited of Class Action Lawsuit and Upcoming Deadlines – TIGR",
+      "sentiment": "negative",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-15 | 07:32 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/15/3422179/1087/en/investor-alert-pomerantz-law-firm-reminds-investors-with-losses-on-their-investment-in-up-fintech-holding-limited-of-class-action-lawsuit-and-upcoming-deadlines-tigr.html"
+    },
+    {
+      "symbol": "SKX",
+      "title": "تنبيه للمستثمر: شركة Pomerantz للمحاماة تذكّر المستثمرين بالخسائر التي تكبدتها استثماراتهم في شركة Skechers USA, Inc. بدعوى قضائية جماعية ومواعيد نهائية قادمة - SKX",
+      "title_en": "INVESTOR ALERT: Pomerantz Law Firm Reminds Investors with Losses on their Investment in Skechers U.S.A., Inc. of Class Action Lawsuit and Upcoming Deadlines – SKX",
+      "sentiment": "negative",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-15 | 07:32 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/15/3422181/1087/en/investor-alert-pomerantz-law-firm-reminds-investors-with-losses-on-their-investment-in-skechers-u-s-a-inc-of-class-action-lawsuit-and-upcoming-deadlines-skx.html"
     }
   ],
   "history": [
@@ -469,9 +432,9 @@
       "target10": 9.214,
       "target20": 10.051,
       "target30": 10.889,
-      "current_price": 8.71,
-      "change_pct": -0.2,
-      "max_pct": 0.0,
+      "current_price": 8.65,
+      "change_pct": -0.9,
+      "max_pct": 0.6,
       "status": "نشط",
       "closed": false
     },
@@ -488,8 +451,8 @@
       "target10": 0.825,
       "target20": 0.9,
       "target30": 0.975,
-      "current_price": 0.739,
-      "change_pct": -3.4,
+      "current_price": 0.738,
+      "change_pct": -3.5,
       "max_pct": 0.0,
       "status": "نشط",
       "closed": false
@@ -507,11 +470,11 @@
       "target10": 3.929,
       "target20": 4.286,
       "target30": 4.644,
-      "current_price": 3.39,
-      "change_pct": -7.0,
+      "current_price": 3.05,
+      "change_pct": -16.3,
       "max_pct": 0.1,
-      "status": "نشط",
-      "closed": false
+      "status": "ضرب الوقف",
+      "closed": true
     },
     {
       "symbol": "TRUG",
@@ -583,8 +546,8 @@
       "target10": 0.961,
       "target20": 1.049,
       "target30": 1.136,
-      "current_price": 0.885,
-      "change_pct": -0.8,
+      "current_price": 0.9,
+      "change_pct": 0.9,
       "max_pct": 0.9,
       "status": "نشط",
       "closed": false
@@ -618,8 +581,8 @@
       "stop": 0.342,
       "target20": 0.446,
       "target30": 0.484,
-      "current_price": 0.416,
-      "change_pct": 9.5,
+      "current_price": 0.413,
+      "change_pct": 8.7,
       "max_pct": 10.5,
       "status": "حقق هدف 10%",
       "closed": false,
@@ -708,8 +671,8 @@
       "stop": 0.817,
       "target20": 1.066,
       "target30": 1.154,
-      "current_price": 0.85,
-      "change_pct": -8.1,
+      "current_price": 0.889,
+      "change_pct": -3.9,
       "max_pct": 9.2,
       "status": "حقق هدف 10%",
       "closed": false,
@@ -744,8 +707,8 @@
       "stop": 6.807,
       "target20": 8.879,
       "target30": 9.619,
-      "current_price": 7.31,
-      "change_pct": -3.2,
+      "current_price": 7.28,
+      "change_pct": -3.6,
       "max_pct": 5.8,
       "status": "نشط",
       "closed": false,
@@ -780,8 +743,8 @@
       "stop": 0.991,
       "target20": 1.292,
       "target30": 1.4,
-      "current_price": 1.172,
-      "change_pct": 4.5,
+      "current_price": 1.19,
+      "change_pct": 6.1,
       "max_pct": 11.4,
       "status": "حقق هدف 10%",
       "closed": false,
@@ -856,98 +819,9 @@
       "priceRange": "سعر الإدراج: 10.00",
       "exchange": "إدراج جديد",
       "float": "—"
-    },
-    {
-      "symbol": "WNTN",
-      "company": "Winton Managed Futures ETF",
-      "date": "2026-12-15",
-      "priceRange": "سعر الإدراج: None",
-      "exchange": "إدراج جديد",
-      "float": "—"
     }
   ],
   "earnings": [
-    {
-      "symbol": "BHP",
-      "date": "2026-12-15",
-      "time": "غير محدد",
-      "eps": "—",
-      "lastYearEps": "N/A",
-      "revenue": "$181,143,077,000",
-      "sentiment": "neutral"
-    },
-    {
-      "symbol": "HEI",
-      "date": "2026-12-15",
-      "time": "بعد إغلاق السوق",
-      "eps": "$1.62",
-      "lastYearEps": "$1.33",
-      "revenue": "$51,010,056,000",
-      "sentiment": "positive"
-    },
-    {
-      "symbol": "NDSN",
-      "date": "2026-12-15",
-      "time": "بعد إغلاق السوق",
-      "eps": "$3.46",
-      "lastYearEps": "$3.03",
-      "revenue": "$18,075,557,900",
-      "sentiment": "positive"
-    },
-    {
-      "symbol": "WOR",
-      "date": "2026-12-15",
-      "time": "بعد إغلاق السوق",
-      "eps": "$0.70",
-      "lastYearEps": "$0.65",
-      "revenue": "$2,720,121,090",
-      "sentiment": "positive"
-    },
-    {
-      "symbol": "DRVN",
-      "date": "2026-12-15",
-      "time": "غير محدد",
-      "eps": "$0.26",
-      "lastYearEps": "$0.32",
-      "revenue": "$1,735,587,710",
-      "sentiment": "negative"
-    },
-    {
-      "symbol": "EH",
-      "date": "2026-12-15",
-      "time": "قبل افتتاح السوق",
-      "eps": "—",
-      "lastYearEps": "($0.16)",
-      "revenue": "$191,130,304",
-      "sentiment": "neutral"
-    },
-    {
-      "symbol": "VNCE",
-      "date": "2026-12-15",
-      "time": "قبل افتتاح السوق",
-      "eps": "$0.36",
-      "lastYearEps": "$0.21",
-      "revenue": "$103,299,096",
-      "sentiment": "positive"
-    },
-    {
-      "symbol": "HERE",
-      "date": "2026-12-15",
-      "time": "غير محدد",
-      "eps": "—",
-      "lastYearEps": "($0.06)",
-      "revenue": "$88,214,784",
-      "sentiment": "neutral"
-    },
-    {
-      "symbol": "OGI",
-      "date": "2026-12-15",
-      "time": "قبل افتتاح السوق",
-      "eps": "$0.05",
-      "lastYearEps": "($0.20)",
-      "revenue": "$81,181,280",
-      "sentiment": "positive"
-    },
     {
       "symbol": "JBL",
       "date": "2026-12-16",
@@ -1180,6 +1054,87 @@
       "eps": "—",
       "lastYearEps": "$0.48",
       "revenue": "$71,892,464",
+      "sentiment": "neutral"
+    },
+    {
+      "symbol": "PVL",
+      "date": "2026-12-18",
+      "time": "غير محدد",
+      "eps": "—",
+      "lastYearEps": "$0.02",
+      "revenue": "$63,030,000",
+      "sentiment": "neutral"
+    },
+    {
+      "symbol": "TOUR",
+      "date": "2026-12-18",
+      "time": "غير محدد",
+      "eps": "—",
+      "lastYearEps": "$0.30",
+      "revenue": "$41,499,552",
+      "sentiment": "neutral"
+    },
+    {
+      "symbol": "EDSA",
+      "date": "2026-12-18",
+      "time": "غير محدد",
+      "eps": "($0.58)",
+      "lastYearEps": "($0.32)",
+      "revenue": "$29,303,080",
+      "sentiment": "negative"
+    },
+    {
+      "symbol": "VALU",
+      "date": "2026-12-21",
+      "time": "غير محدد",
+      "eps": "—",
+      "lastYearEps": "$0.60",
+      "revenue": "$353,236,000",
+      "sentiment": "neutral"
+    },
+    {
+      "symbol": "HTT",
+      "date": "2026-12-21",
+      "time": "غير محدد",
+      "eps": "—",
+      "lastYearEps": "$0.35",
+      "revenue": "$220,502,576",
+      "sentiment": "neutral"
+    },
+    {
+      "symbol": "AIV",
+      "date": "2026-12-21",
+      "time": "غير محدد",
+      "eps": "—",
+      "lastYearEps": "N/A",
+      "revenue": "$179,421,616",
+      "sentiment": "neutral"
+    },
+    {
+      "symbol": "LOT",
+      "date": "2026-12-21",
+      "time": "غير محدد",
+      "eps": "—",
+      "lastYearEps": "($0.10)",
+      "revenue": "$147,680,672",
+      "sentiment": "neutral"
+    },
+    {
+      "symbol": "GDEV",
+      "date": "2026-12-21",
+      "time": "غير محدد",
+      "eps": "$1.33",
+      "lastYearEps": "$1.32",
+      "revenue": "$119,793,224",
+      "sentiment": "positive"
+    },
+    {
+      "symbol": "CBAT",
+      "date": "2026-12-21",
+      "time": "غير محدد",
+      "eps": "—",
+      "lastYearEps": "$0.03",
+      "revenue": "$77,565,104",
       "sentiment": "neutral"
     }
   ]
