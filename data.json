@@ -1,17 +1,17 @@
 {
   "date": "2026-12-15",
   "ny_date": "2026-12-15",
-  "updated_at": "2026-12-15 | 01:53 PM بتوقيت السعودية (بري-ماركت (Pre-Market))",
+  "updated_at": "2026-12-15 | 03:40 PM بتوقيت السعودية (بري-ماركت (Pre-Market))",
   "session": "بري-ماركت (Pre-Market)",
   "stocks": [
     {
       "symbol": "WHLR",
       "name": "Wheeler Real Estate Investment Trust Inc. Common Stock",
-      "price": 0.3,
+      "price": 0.302,
       "track": "pivot",
       "status": "تطرف بيعي حاد (شمعة دوجي + جفاف سيولة + تباطؤ MACD)",
       "session": "pre",
-      "rsi": 20.8,
+      "rsi": 20.9,
       "ma20": 0.99,
       "vwap": 0.5,
       "macd_bullish": true,
@@ -24,12 +24,12 @@
       "former_runner": true,
       "max_spike": 366.0,
       "ce_exchange": "nasdaq",
-      "entry": 0.288,
-      "stop": 0.265,
-      "target20": 0.346,
-      "target30": 0.374,
+      "entry": 0.29,
+      "stop": 0.267,
+      "target20": 0.348,
+      "target30": 0.377,
       "sector": "Real Estate Investment Trusts",
-      "scanned_at": "01:55 PM",
+      "scanned_at": "03:40 PM",
       "news": [
         {
           "title": "أعلى الخاسرين في منتصف النهار",
@@ -56,14 +56,14 @@
           "link": "https://finance.yahoo.com/news/wheeler-real-estate-q4-earnings-220427243.html"
         }
       ],
-      "short_avail": "200K",
-      "short_avail_num": 200000,
+      "short_avail": "350K",
+      "short_avail_num": 350000,
       "borrow_fee": "769.6%",
       "borrow_fee_num": 769.6,
       "score": 88.0,
       "confidence_pct": 83,
       "confidence_grade": "A+ (ارتكاز مكتمل)",
-      "forecast": "توقع ارتداد فني نحو $0.346 (+20%) ومقاومة $0.34، بشرط تماسك السعر في منطقة الطلب ($0.288) وعدم كسر وقف $0.265. (⚠️ سيولة جافة جداً - استخدم أمر محدد Limit وتجنب الشراء بأمر سوق)"
+      "forecast": "توقع ارتداد فني نحو $0.348 (+20%) ومقاومة $0.34، بشرط تماسك السعر في منطقة الطلب ($0.29) وعدم كسر وقف $0.267. (⚠️ سيولة جافة جداً - استخدم أمر محدد Limit وتجنب الشراء بأمر سوق)"
     },
     {
       "symbol": "UK",
@@ -101,8 +101,8 @@
           "link": "https://investorshub.advfn.com/market-news/article/41128/ucommune-completes-135-million-aero-velocity-merger-and-exits-chinese-office-space-business"
         }
       ],
-      "short_avail": "40K",
-      "short_avail_num": 40000,
+      "short_avail": "2K",
+      "short_avail_num": 2000,
       "borrow_fee": "63.1%",
       "borrow_fee_num": 63.1,
       "score": 84.0,
@@ -113,12 +113,12 @@
     {
       "symbol": "SDOT",
       "name": "Sadot Group Inc. Common Stock",
-      "price": 1.101,
+      "price": 1.082,
       "track": "pivot",
       "status": "تطرف بيعي حاد (جفاف سيولة + تباطؤ MACD)",
       "session": "pre",
-      "rsi": 21.9,
-      "ma20": 2.794,
+      "rsi": 21.8,
+      "ma20": 2.793,
       "vwap": 2.282,
       "macd_bullish": true,
       "red_flag": false,
@@ -130,12 +130,12 @@
       "former_runner": true,
       "max_spike": 268.0,
       "ce_exchange": "nasdaq",
-      "entry": 1.057,
-      "stop": 0.972,
-      "target20": 1.268,
-      "target30": 1.374,
+      "entry": 1.039,
+      "stop": 0.956,
+      "target20": 1.247,
+      "target30": 1.351,
       "sector": "Restaurants",
-      "scanned_at": "01:55 PM",
+      "scanned_at": "03:40 PM",
       "news": [
         {
           "title": "توفر مجموعة Sadot تحديثًا للتكامل التكنولوجي مع بقاء منصات التداول قيد الاختبار الخاضع للرقابة",
@@ -162,241 +162,241 @@
           "link": "https://investorshub.advfn.com/market-news/article/35073/sadot-group-shares-surge-after-secondary-offering-registration"
         }
       ],
-      "short_avail": "15K",
-      "short_avail_num": 15000,
+      "short_avail": "1K",
+      "short_avail_num": 1000,
       "borrow_fee": "92.7%",
       "borrow_fee_num": 92.7,
       "score": 82.0,
       "confidence_pct": 80,
       "confidence_grade": "A (ارتكاز قوي)",
-      "forecast": "توقع ارتداد فني نحو $1.268 (+20%) ومقاومة $1.309، بشرط تماسك السعر في منطقة الطلب ($1.057) وعدم كسر وقف $0.972. (⚠️ سيولة جافة جداً - استخدم أمر محدد Limit وتجنب الشراء بأمر سوق)"
+      "forecast": "توقع ارتداد فني نحو $1.247 (+20%) ومقاومة $1.309، بشرط تماسك السعر في منطقة الطلب ($1.039) وعدم كسر وقف $0.956. (⚠️ سيولة جافة جداً - استخدم أمر محدد Limit وتجنب الشراء بأمر سوق)"
     }
   ],
   "news": [
     {
-      "symbol": "ORCL",
-      "title": "أوراكل تحرق 24 مليار دولار في ربع واحد رجل يبلغ من العمر 61 عامًا اشترى 1000 سهم في السجل لديه 12 يوم تداول ليقرر ما يجب فعله بخسارة قدرها 230 ألف دولار",
-      "title_en": "Oracle Just Burned $24 Billion in One Quarter. A 61-Year-Old Who Bought 1,000 Shares at the Record Has 12 Trading Days to Decide What to Do With a $230,000 Loss",
-      "sentiment": "neutral",
-      "publisher": "24/7 Wall Street",
-      "published_at": "2026-12-15 | 08:43 AM",
-      "link": "https://247wallst.com/investing/2026/12/15/oracle-just-burned-24-billion-in-one-quarter-a-61-year-old-who-bought-1000-shares-at-the-record-has-12-trading-days-to-decide-what-to-do-with-a-230000-loss/"
-    },
-    {
-      "symbol": "BNO",
-      "title": "خام برنت يهبط إلى 85 دولارًا مع تلاشي مخاطر الحرب وعودة الإمدادات",
-      "title_en": "Brent Crude Oil Falls to $85 as War Risk Fades and Supply Returns",
-      "sentiment": "negative",
-      "publisher": "FXEmpire",
-      "published_at": "2026-12-15 | 08:36 AM",
-      "link": "https://www.fxempire.com/forecasts/article/brent-crude-oil-falls-to-85-as-war-risk-fades-and-supply-returns-1652431"
-    },
-    {
-      "symbol": "LULU",
-      "title": "Lululemon يترك الأحذية. مشكلتها الأكبر هي انخفاض المبيعات بنسبة 19٪ في الأمريكتين.",
-      "title_en": "Lululemon Is Quitting Footwear. Its Bigger Problem Is a 19% Comparable-Sales Drop in the Americas.",
-      "sentiment": "negative",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-15 | 08:35 AM",
-      "link": "https://www.fool.com/investing/2026/12/15/lululemon-is-quitting-footwear-its-bigger-problem-is-a-19-comparable-sales-drop-in-the-americas/"
-    },
-    {
-      "symbol": "EDV",
-      "title": "يحافظ Stifel على تصنيف \"الشراء\" على Endeavour مع ارتفاع موارد الذهب في Houndé",
-      "title_en": "Stifel keeps 'buy' rating on Endeavour as Houndé gold resource jumps",
+      "symbol": "AZN",
+      "title": "يقول جيفريز إن صفقة إيقاع AstraZeneca تضيف امتيازًا للسمنة بمليارات الدولارات",
+      "title_en": "AstraZeneca's Rhythm deal adds multibillion-dollar obesity franchise, Jefferies says",
       "sentiment": "positive",
       "publisher": "Proactive Investors",
-      "published_at": "2026-12-15 | 08:33 AM",
-      "link": "https://www.proactiveinvestors.com/companies/news/1103566"
-    },
-    {
-      "symbol": "NKTR",
-      "title": "نكتار: حرق الأموال النقدية والمنافسة أمران حقيقيان، لكن التقييم رخيص (ترقية التصنيف)",
-      "title_en": "Nektar: Cash Burn And Competition Are Real, But Valuation Cheap (Rating Upgrade)",
-      "sentiment": "positive",
-      "publisher": "Seeking Alpha",
-      "published_at": "2026-12-15 | 08:32 AM",
-      "link": "https://seekingalpha.com/article/4977875-nektar-cash-burn-competition-real-valuation-too-cheap-rating-upgrade"
-    },
-    {
-      "symbol": "MU",
-      "title": "هل سيتم شراء سهم ميكرون بسعر 740 دولارًا؟ إليك ما أشاهده عندما تعلن عن الأرباح في 17 ديسمبر",
-      "title_en": "Is Micron Stock a Buy at $740? Here's What I'm Watching When It Reports Earnings on Dec. 17",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-15 | 08:32 AM",
-      "link": "https://www.fool.com/investing/2026/12/15/is-micron-stock-a-buy-at-740-here-s-what-im-watching-when-it-reports-earnings-on-dec-17/"
-    },
-    {
-      "symbol": "ONYX",
-      "title": "حملة Onyx Gold Caps الاختراقية في Munro-Croesus باستخدام نظام Argus Gold الموسع وأهداف جديدة متعددة",
-      "title_en": "Onyx Gold Caps Breakthrough Campaign at Munro-Croesus with Expanded Argus Gold System and Multiple New Targets",
-      "sentiment": "positive",
-      "publisher": "Newsfile Corp",
-      "published_at": "2026-12-15 | 08:30 AM",
-      "link": "https://www.newsfilecorp.com/release/328726/Onyx-Gold-Caps-Breakthrough-Campaign-at-MunroCroesus-with-Expanded-Argus-Gold-System-and-Multiple-New-Targets"
+      "published_at": "2026-12-15 | 10:34 AM",
+      "link": "https://www.proactiveinvestors.com/companies/news/1103569"
     },
     {
       "symbol": "ORCL",
-      "title": "أوراكل تقف على حافة سكين الذكاء الاصطناعي",
-      "title_en": "Oracle Sits on an AI Knife-Edge",
+      "title": "أخبار الإفطار: لماذا لا يزال عمالقة الذكاء الاصطناعي بحاجة إلى Oracle",
+      "title_en": "Breakfast News: Why AI Giants Still Need Oracle",
       "sentiment": "neutral",
-      "publisher": "WSJ",
-      "published_at": "2026-12-15 | 08:30 AM",
-      "link": "https://www.wsj.com/finance/oracle-sits-on-an-ai-knife-edge-26cf1fbc"
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-15 | 10:30 AM",
+      "link": "https://www.fool.com/investing/breakfast-news/2026/12/15/breakfast-news/"
     },
     {
-      "symbol": "SPAZF",
-      "title": "الذهب الإسباني الجبلي يعترض 19.8 متر تصنيف 5.6 جرام/طن ذهب ضمن الوديعة الرئيسية",
-      "title_en": "Spanish Mountain Gold Intercepts 19.8 metres Grading 5.6 g/t Gold Within the Main Deposit",
-      "sentiment": "neutral",
-      "publisher": "Business Wire",
-      "published_at": "2026-12-15 | 08:30 AM",
-      "link": "https://www.businesswire.com/news/home/20261215488757/en/Spanish-Mountain-Gold-Intercepts-19.8-metres-Grading-5.6-gt-Gold-Within-the-Main-Deposit/"
+      "symbol": "MDWD",
+      "title": "يُظهر المنشور الذي تمت مراجعته من قبل النظراء إغلاقًا سريعًا للجرح بعد الطعم الذاتي أو CTP عندما يتم إعداد سرير الجرح بشكل مناسب",
+      "title_en": "Peer-Reviewed Publication Shows Rapid Wound Closure Following Autograft or CTP When the Wound Bed Is Adequately Prepared",
+      "sentiment": "positive",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-15 | 10:30 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/15/3421459/30505/en/peer-reviewed-publication-shows-rapid-wound-closure-following-autograft-or-ctp-when-the-wound-bed-is-adequately-prepared.html"
     },
     {
-      "symbol": "ELMD",
-      "title": "Electromed: قضية تسميتها بمجمع الرعاية الصحية",
-      "title_en": "Electromed: The Case For Calling It A Health Care Compounder",
+      "symbol": "FUSE",
+      "title": "تقدم شركة Fusemachines عناصر تحكم بشرية دقيقة لبطاقات أداء المقابلة القابلة للتكوين في HireFoundry.ai",
+      "title_en": "Fusemachines Introduces Fine-Grained Human Controls for Configurable Interview Scorecards in HireFoundry.ai",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-15 | 10:30 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/15/3421461/0/en/fusemachines-introduces-fine-grained-human-controls-for-configurable-interview-scorecards-in-hirefoundry-ai.html"
+    },
+    {
+      "symbol": "RIO",
+      "title": "تستعد شركة Rio Tinto للحياة فيما بعد خام الحديد (ترقية)",
+      "title_en": "Rio Tinto Is Preparing For Life Beyond Iron Ore (Upgrade)",
+      "sentiment": "positive",
+      "publisher": "Seeking Alpha",
+      "published_at": "2026-12-15 | 10:30 AM",
+      "link": "https://seekingalpha.com/article/4977897-rio-tinto-is-preparing-for-life-beyond-iron-ore-upgrade"
+    },
+    {
+      "symbol": "CWD",
+      "title": "كاليبر تبيع أرض سادلباك رانش مقابل 3.47 مليون دولار، محققة ربحًا قدره 1.5 مليون دولار",
+      "title_en": "Caliber Sells Saddleback Ranch Land for $3.47 Million, a $1.5 Million Gain",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-15 | 10:30 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/15/3421453/0/en/caliber-sells-saddleback-ranch-land-for-3-47-million-a-1-5-million-gain.html"
+    },
+    {
+      "symbol": "GRVY",
+      "title": "تحدد بريكستون مورد المخلفات المشار إليه في لانجيس بـ 492000 أونصة من الفضة عند 59.6 جم/طن وتحصل على ما يصل إلى 86% من الاسترداد عن طريق الجاذبية والتعويم",
+      "title_en": "Brixton Defines Indicated Tailings Resource at Langis of 492,000 Ounces of Silver at 59.6 g/t and Obtains Up to 86% Recovery by Gravity and Flotation",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-15 | 10:30 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/15/3421450/0/en/brixton-defines-indicated-tailings-resource-at-langis-of-492-000-ounces-of-silver-at-59-6-g-t-and-obtains-up-to-86-recovery-by-gravity-and-flotation.html"
+    },
+    {
+      "symbol": "PVLA",
+      "title": "شركة Palvella Therapeutics تعلن عن حصول أول مريض على جرعات في المرحلة الثالثة من تجربة VIRTA لعقار QTORIN™ Rapamycin في التشوهات الوريدية الجلدية",
+      "title_en": "Palvella Therapeutics Announces First Patient Dosed in Phase 3 VIRTA Trial of QTORIN™ Rapamycin in Cutaneous Venous Malformations",
+      "sentiment": "negative",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-15 | 10:30 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/15/3421454/0/en/palvella-therapeutics-announces-first-patient-dosed-in-phase-3-virta-trial-of-qtorin-rapamycin-in-cutaneous-venous-malformations.html"
+    },
+    {
+      "symbol": "PYXS",
+      "title": "تعلن شركة Pyxis Oncology عن البيانات الأولية لـ MICVO بالاشتراك مع KEYTRUDA (بيمبروليزوماب) في 1 لتر R/M HNSCC",
+      "title_en": "Pyxis Oncology Announces Preliminary Data for MICVO in Combination with KEYTRUDA (pembrolizumab) in 1L R/M HNSCC",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-15 | 10:30 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/15/3421458/0/en/pyxis-oncology-announces-preliminary-data-for-micvo-in-combination-with-keytruda-pembrolizumab-in-1l-r-m-hnscc.html"
+    },
+    {
+      "symbol": "IYK",
+      "title": "IYK: لوحة معلومات السلع الاستهلاكية لشهر ديسمبر",
+      "title_en": "IYK: Consumer Staples Dashboard For December",
       "sentiment": "neutral",
       "publisher": "Seeking Alpha",
-      "published_at": "2026-12-15 | 08:26 AM",
-      "link": "https://seekingalpha.com/article/4977874-electromed-the-case-for-calling-it-a-health-care-compounder"
+      "published_at": "2026-12-15 | 10:30 AM",
+      "link": "https://seekingalpha.com/article/4977745-iyk-consumer-staples-dashboard-for-december"
     },
     {
-      "symbol": "TSLA",
-      "title": "يقول جيم كريمر إن المساهمين في SpaceX تجنبوا رصاصة مع انهيار اندماج Tesla: \"لقد حصلت بالفعل على Elon Musk\"",
-      "title_en": "Jim Cramer Says SpaceX Shareholders Dodged a Bullet With Tesla Merger Collapse: ‘You Already Got Elon Musk'",
+      "symbol": "AMZN",
+      "title": "إذا كان بإمكاني امتلاك 5 أسهم فقط، فسوف أشتريها",
+      "title_en": "If I Could Only Own 5 Stocks, I'd Buy These",
+      "sentiment": "positive",
+      "publisher": "Seeking Alpha",
+      "published_at": "2026-12-15 | 10:30 AM",
+      "link": "https://seekingalpha.com/article/4977525-if-i-could-only-own-5-stocks-id-buy-these"
+    },
+    {
+      "symbol": "SAFE",
+      "title": "تعلن شركة Safehold عن توزيع أرباح الأسهم العادية للربع الرابع من عام 2026",
+      "title_en": "Safehold Declares Fourth Quarter 2026 Common Stock Dividend",
+      "sentiment": "positive",
+      "publisher": "PRNewsWire",
+      "published_at": "2026-12-15 | 10:30 AM",
+      "link": "https://www.prnewswire.com/news-releases/safehold-declares-fourth-quarter-2026-common-stock-dividend-302963865.html"
+    },
+    {
+      "symbol": "DUVNF",
+      "title": "تقوم شركة بيرو للمعادن بتحديث إنتاجها لعام 2026 وتعلن عن استراتيجية مزج المخلفات المركزة مع شركة Palta Dorada Au-Ag Property",
+      "title_en": "Peruvian Metals Updates 2026 Production and Announces Tailings Concentrate Blending Strategy with Palta Dorada Au-Ag Property",
       "sentiment": "neutral",
-      "publisher": "Benzinga",
-      "published_at": "2026-12-15 | 08:26 AM",
-      "link": "https://www.benzinga.com/markets/equities/26/12/64151207/jim-cramer-says-spacex-shareholders-dodged-a-bullet-with-tesla-merger-collapse-you-already-got-elon-musk"
+      "publisher": "Newsfile Corp",
+      "published_at": "2026-12-15 | 10:30 AM",
+      "link": "https://www.newsfilecorp.com/release/328698/Peruvian-Metals-Updates-2026-Production-and-Announces-Tailings-Concentrate-Blending-Strategy-with-Palta-Dorada-AuAg-Property"
     },
     {
-      "symbol": "AAPL",
-      "title": "30.8% من محفظة بيركشاير هاثاواي البالغة 342 مليار دولار متوقفة في سهمين من أسهم الذكاء الاصطناعي",
-      "title_en": "30.8% of Berkshire Hathaway's $342 Billion Portfolio Is Parked in 2 Artificial Intelligence (AI) Stocks",
+      "symbol": "SWCH",
+      "title": "تقدم TuHURA Biosciences بيانات تشير إلى أن مستقبل دلتا للمواد الأفيونية (DOR) قد يكون بمثابة مفتاح تحكم رئيسي للخلايا المثبطة للمناعة المرتبطة بمقاومة العلاجات المناعية للسرطان وأمراض المناعة الذاتية في الاجتماع السنوي الثامن والستين للجمعية الأمريكية للأدوية ASH",
+      "title_en": "TuHURA Biosciences Presents Data Suggesting that Delta Opioid Receptor (DOR) May Act as a Master Control Switch of Immune Suppressing Cells Associated with Resistance to Cancer Immunotherapies and Autoimmune Disease at the 68th ASH Annual Meeting",
       "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-15 | 08:19 AM",
-      "link": "https://www.fool.com/investing/2026/12/15/30-8-berkshire-hathaway-s-usd342-billion-portfolio-parked-2-artificial-intelligence-ai-stocks/"
+      "publisher": "PRNewsWire",
+      "published_at": "2026-12-15 | 10:30 AM",
+      "link": "https://www.prnewswire.com/news-releases/tuhura-biosciences-presents-data-suggesting-that-delta-opioid-receptor-dor-may-act-as-a-master-control-switch-of-immune-suppressing-cells-associated-with-resistance-to-cancer-immunotherapies-and-autoimmune-disease-at-the-68th-as-302967372.html"
     },
     {
-      "symbol": "TEN",
-      "title": "3 أشياء يجب أن يعرفها المستثمرون عن أرباح Tsakos Energy Navigation للربع الثالث",
-      "title_en": "3 Things Investors Should Know About Tsakos Energy Navigation's Q3 Earnings",
+      "symbol": "GHVNF",
+      "title": "تحدد GoldHaven إمكانات توسيع Magno Tungsten مع فحوصات معلقة من 19 ثقب حفر",
+      "title_en": "GoldHaven Outlines Magno Tungsten Expansion Potential with Assays Pending from 19 Drill Holes",
       "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-15 | 08:16 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/15/3-things-investors-should-know-about-tsakos-energy-navigation-s-q3-earnings/"
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-15 | 10:30 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/15/3421457/0/en/goldhaven-outlines-magno-tungsten-expansion-potential-with-assays-pending-from-19-drill-holes.html"
     },
     {
-      "symbol": "IVV",
-      "title": "جي بي مورجان وجيفريز يخفضان أهداف مؤشر ستاندرد آند بورز 500 لعام 2027 مع غموض بنك الاحتياطي الفيدرالي بقيادة كيفن وارش في التوقعات",
-      "title_en": "JPMorgan and Jefferies slash 2027 S&P 500 targets as Kevin Warsh's Fed clouds the outlook",
+      "symbol": "REKR",
+      "title": "تعلن شركة Rekor Systems عن اتفاقها مع أغلبية حاملي السندات لتأجيل سداد أصل القرض لمدة ستة أشهر",
+      "title_en": "Rekor Systems Announces Agreement with Majority of Noteholders to Defer Principal Repayment for Six Months",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-15 | 10:30 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/15/3421456/0/en/rekor-systems-announces-agreement-with-majority-of-noteholders-to-defer-principal-repayment-for-six-months.html"
+    },
+    {
+      "symbol": "TGT",
+      "title": "يونيون باور ميتالز تحصل على تصريح حفر وتحدد هدف القناة القديمة في مشروع اليورانيوم UA92، بوتسوانا",
+      "title_en": "Union Power Metals Receives Drill Permit and Identifies Paleochannel Target at UA92 Uranium Project, Botswana",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-15 | 10:30 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/15/3421451/0/en/union-power-metals-receives-drill-permit-and-identifies-paleochannel-target-at-ua92-uranium-project-botswana.html"
+    },
+    {
+      "symbol": "TGOL",
+      "title": "يتقاطع Thunder Gold مع 223.5 مترًا بمتوسط ​​0.687 جم/طن Au، بما في ذلك 18.0 مترًا بمتوسط ​​3.224 جم/طن Au في تاور ماونتن، أونتاريو",
+      "title_en": "Thunder Gold Intersects 223.5 Metres Averaging 0.687 g/t Au, Including 18.0 Metres Averaging 3.224 g/t Au at Tower Mountain, Ontario",
+      "sentiment": "neutral",
+      "publisher": "Newsfile Corp",
+      "published_at": "2026-12-15 | 10:30 AM",
+      "link": "https://www.newsfilecorp.com/release/328704/Thunder-Gold-Intersects-223.5-Metres-Averaging-0.687-gt-Au-Including-18.0-Metres-Averaging-3.224-gt-Au-at-Tower-Mountain-Ontario"
+    },
+    {
+      "symbol": "AAAU",
+      "title": "انهار الذهب والبيتكوين في عام 2026 مع ارتفاع عوائد السندات. إليكم كيفية تحول النقاش حول \"مخزن القيمة\".",
+      "title_en": "Gold and bitcoin buckled in 2026 as bond yields rose. Here is how the ‘store of value' debate is shifting.",
       "sentiment": "neutral",
       "publisher": "Market Watch",
-      "published_at": "2026-12-15 | 08:16 AM",
-      "link": "https://www.marketwatch.com/story/jpmorgan-and-jefferies-slash-2027-s-p-500-targets-as-kevin-warshs-fed-clouds-the-outlook-1c541160"
+      "published_at": "2026-12-15 | 10:30 AM",
+      "link": "https://www.marketwatch.com/story/gold-and-bitcoin-buckled-in-2026-as-bond-yields-rose-here-is-how-the-store-of-value-debate-is-shifting-291c9e52"
     },
     {
-      "symbol": "XXII",
-      "title": "3 أشياء يجب أن يعرفها المستثمرون عن أرباح الربع الثالث من القرن الثاني والعشرين",
-      "title_en": "3 Things Investors Should Know About 22nd Century's Q3 Earnings",
+      "symbol": "FIGP",
+      "title": "شركة Forge Resources تصل إلى أول خط فحم مستهدف في لا إستريلا، مما يمثل إنجازًا كبيرًا نحو الإيرادات",
+      "title_en": "Forge Resources Reaches First Targeted Coal Seam at La Estrella, Marking Major Milestone Towards Revenue",
       "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-15 | 08:16 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/15/3-things-investors-should-know-about-22nd-century-s-q3-earnings/"
-    },
-    {
-      "symbol": "MU",
-      "title": "يواجه سهم Micron تحذيرًا جديدًا لعام 2028 قبل يومين فقط من الأرباح",
-      "title_en": "Micron stock faces a fresh 2028 warning just two days before earnings",
-      "sentiment": "negative",
-      "publisher": "Invezz",
-      "published_at": "2026-12-15 | 08:15 AM",
-      "link": "https://invezz.com/news/2026/12/15/micron-stock-memory-price-warning-2028-earnings/"
-    },
-    {
-      "symbol": "BIRK",
-      "title": "تعلن كابلان فوكس عن إجراء تحقيق في الأوراق المالية بشأن شركة بيركنستوك هولدينج بي إل سي (BIRK) - تشجيع المستثمرين على الاتصال بالشركة",
-      "title_en": "Kaplan Fox Announces a Securities Investigation into Birkenstock Holding plc (BIRK) - Investors Encouraged to Contact the Firm",
-      "sentiment": "negative",
       "publisher": "Newsfile Corp",
-      "published_at": "2026-12-15 | 08:15 AM",
-      "link": "https://www.newsfilecorp.com/release/328743/Kaplan-Fox-Announces-a-Securities-Investigation-into-Birkenstock-Holding-plc-BIRK-Investors-Encouraged-to-Contact-the-Firm"
+      "published_at": "2026-12-15 | 10:30 AM",
+      "link": "https://www.newsfilecorp.com/release/328714/Forge-Resources-Reaches-First-Targeted-Coal-Seam-at-La-Estrella-Marking-Major-Milestone-Towards-Revenue"
     },
     {
-      "symbol": "IUS",
-      "title": "تغلبت IUS على مؤشر S&P 500 في عام 2026، لكن رهاناتها الثلاثة الفائزة بدأت تنفد",
-      "title_en": "IUS Beat The S&P 500 In 2026, But Its 3 Winning Bets Are Running Out Of Fuel",
-      "sentiment": "positive",
-      "publisher": "Seeking Alpha",
-      "published_at": "2026-12-15 | 08:13 AM",
-      "link": "https://seekingalpha.com/article/4977872-ius-beat-the-s-and-p-500-in-2026-but-its-3-winning-bets-are-running-out-of-fuel"
-    },
-    {
-      "symbol": "IBKR",
-      "title": "يرى مؤسس Interactive Brokers مجالًا لزيادة الإنفاق الإعلاني، لكنه لن يعد بمعدل نمو الحساب",
-      "title_en": "Interactive Brokers Founder Sees Room to Boost Ad Spending, but Won't Promise Account Growth Pace",
-      "sentiment": "positive",
-      "publisher": "MarketBeat",
-      "published_at": "2026-12-15 | 08:12 AM",
-      "link": "https://www.marketbeat.com/instant-alerts/event-interactive-brokers-founder-sees-room-to-boost-ad-spending-but-wont-promise-account-growth-pace-2026-12-15/"
-    },
-    {
-      "symbol": "BOX",
-      "title": "5 طرق يتوقع بها الرئيس التنفيذي لشركة Box أن الصناعات الإبداعية ستخضع لـ \"تحول هائل\" بسبب الذكاء الاصطناعي",
-      "title_en": "5 ways Box CEO predicts creative industries will undergo ‘massive transformation' due to AI",
+      "symbol": "GTLL",
+      "title": "تسلط شركة Global Energy Metals الضوء على عينات من رقائق الصخور السطحية التي تعيد ما يصل إلى 0.49٪ من U₃O₈ في مشروع بحيرة Charlot-Neely في ساسكاتشوان",
+      "title_en": "Global Energy Metals Highlights Surface Rock Chip Samples Returning Up To 0.49% U₃O₈ At Charlot-Neely Lake Project In Saskatchewan",
       "sentiment": "neutral",
-      "publisher": "Business Insider",
-      "published_at": "2026-12-15 | 08:11 AM",
-      "link": "https://www.businessinsider.com/box-ceo-aaron-levie-how-ai-disrupts-creative-industries-2026-12"
+      "publisher": "TheNewswire",
+      "published_at": "2026-12-15 | 10:30 AM",
+      "link": "https://www.thenewswire.com/press-releases/1AJ6FDmgV"
     },
     {
-      "symbol": "CRWV",
-      "title": "CoreWeave: ارتفاع معدلات استئجار وحدة معالجة الرسومات يفوق عبء الديون المتراكمة",
-      "title_en": "CoreWeave: Rising GPU Rental Rates Outweigh The Debt Overhang",
+      "symbol": "OCEN",
+      "title": "تعلن شركة Transoceanic Investments عن نتائج اجتماع المساهمين",
+      "title_en": "Transoceanic Investments Announces Shareholder Meeting Results",
       "sentiment": "neutral",
-      "publisher": "Seeking Alpha",
-      "published_at": "2026-12-15 | 08:06 AM",
-      "link": "https://seekingalpha.com/article/4977871-coreweave-rising-gpu-rental-rates-outweigh-the-debt-overhang"
+      "publisher": "Newsfile Corp",
+      "published_at": "2026-12-15 | 10:30 AM",
+      "link": "https://www.newsfilecorp.com/release/328729/Transoceanic-Investments-Announces-Shareholder-Meeting-Results"
     },
     {
-      "symbol": "QMCO",
-      "title": "أسهم الحوسبة الكمومية IonQ، وRigetti Computing، وD-Wave Quantum ترسل موجات صادمة عبر وول ستريت مع هذا التحذير بقيمة 900 مليون دولار",
-      "title_en": "Quantum Computing Stocks IonQ, Rigetti Computing, and D-Wave Quantum Are Sending Shockwaves Through Wall Street With This $900 Million Warning",
-      "sentiment": "negative",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-15 | 08:06 AM",
-      "link": "https://www.fool.com/investing/2026/12/15/quantum-computing-stocks-ionq-rigetti-and-dwave-send-shockwaves-through-wall-street-with-900-million-warning/"
-    },
-    {
-      "symbol": "ORCL",
-      "title": "تشير أرباح Oracle إلى أن رهانها الضخم على الذكاء الاصطناعي يؤتي ثماره",
-      "title_en": "Oracle Earnings Suggest Its Massive AI Bet Is Paying Off",
+      "symbol": "PFE",
+      "title": "تتوقع شركة فايزر انخفاض الإيرادات والأرباح لعام 2027",
+      "title_en": "Pfizer Projects Lower 2027 Revenue, Profit",
       "sentiment": "neutral",
-      "publisher": "Barrons",
-      "published_at": "2026-12-15 | 08:02 AM",
-      "link": "https://www.barrons.com/articles/oracle-earnings-stock-price-36439423"
+      "publisher": "WSJ",
+      "published_at": "2026-12-15 | 10:30 AM",
+      "link": "https://www.wsj.com/business/earnings/pfizer-projects-lower-2027-revenue-profit-70cbd4e7"
     },
     {
-      "symbol": "SQSP",
-      "title": "لقد تحول الرئيس التنفيذي لشركة Squarespace إلى \"وضع المؤسس\" مع وكلاء البرمجة لمحور الذكاء الاصطناعي الكبير الخاص به",
-      "title_en": "Squarespace's CEO has gone ‘founder mode' with coding agents for its big AI pivot",
+      "symbol": "DJT",
+      "title": "سهم Trump Media: ماذا بعد الاندماج مع TAE Technology؟",
+      "title_en": "Trump Media stock: what next after the merger with TAE Technology?",
       "sentiment": "neutral",
-      "publisher": "Business Insider",
-      "published_at": "2026-12-15 | 08:01 AM",
-      "link": "https://www.businessinsider.com/squarespace-ceo-anthony-casalena-founder-mode-ai-coding-agents-forma-2026-12"
+      "publisher": "Invezz",
+      "published_at": "2026-12-15 | 10:29 AM",
+      "link": "https://invezz.com/news/2026/12/15/trump-media-stock-what-next-after-the-merger-with-tae-technology/"
     },
     {
-      "symbol": "AAPL",
-      "title": "Apple مقابل Intel: في الوقت الذي تواجه فيه أسهم الذكاء الاصطناعي تدقيقًا متزايدًا، ما هي شركة التكنولوجيا العملاقة التي تقدم قيمة أفضل لعام 2027؟",
-      "title_en": "Apple vs. Intel: As AI Stocks Face Growing Scrutiny, Which Tech Giant Offers Better Value for 2027?",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-15 | 08:00 AM",
-      "link": "https://www.fool.com/coverage/better-buy/2026/12/15/apple-vs-intel-as-ai-stocks-face-growing-scrutiny-which-tech-giant-offers-better-value-for-2027/"
+      "symbol": "BP",
+      "title": "BP تعمل على خفض التكاليف وتعزيز عوائد المساهمين بموجب الإستراتيجية المحدثة",
+      "title_en": "BP to Cut Costs, Boost Shareholder Returns Under Updated Strategy",
+      "sentiment": "neutral",
+      "publisher": "WSJ",
+      "published_at": "2026-12-15 | 10:27 AM",
+      "link": "https://www.wsj.com/business/energy-oil/bp-to-cut-costs-boost-shareholder-returns-under-updated-strategy-07cce471"
     }
   ],
   "history": [
@@ -575,15 +575,6 @@
       "sentiment": "negative"
     },
     {
-      "symbol": "GENC",
-      "date": "2026-12-15",
-      "time": "غير محدد",
-      "eps": "—",
-      "lastYearEps": "$0.13",
-      "revenue": "$272,046,944",
-      "sentiment": "neutral"
-    },
-    {
       "symbol": "EH",
       "date": "2026-12-15",
       "time": "قبل افتتاح السوق",
@@ -591,15 +582,6 @@
       "lastYearEps": "($0.16)",
       "revenue": "$205,540,928",
       "sentiment": "neutral"
-    },
-    {
-      "symbol": "ESOA",
-      "date": "2026-12-15",
-      "time": "غير محدد",
-      "eps": "$0.21",
-      "lastYearEps": "$0.25",
-      "revenue": "$152,258,912",
-      "sentiment": "negative"
     },
     {
       "symbol": "VNCE",
@@ -611,12 +593,30 @@
       "sentiment": "positive"
     },
     {
+      "symbol": "HERE",
+      "date": "2026-12-15",
+      "time": "غير محدد",
+      "eps": "—",
+      "lastYearEps": "($0.06)",
+      "revenue": "$84,560,920",
+      "sentiment": "neutral"
+    },
+    {
+      "symbol": "OGI",
+      "date": "2026-12-15",
+      "time": "قبل افتتاح السوق",
+      "eps": "$0.05",
+      "lastYearEps": "($0.20)",
+      "revenue": "$81,347,888",
+      "sentiment": "positive"
+    },
+    {
       "symbol": "JBL",
       "date": "2026-12-16",
       "time": "قبل افتتاح السوق",
       "eps": "$3.54",
       "lastYearEps": "$2.30",
-      "revenue": "$23,916,556,300",
+      "revenue": "$23,963,770,900",
       "sentiment": "positive"
     },
     {
@@ -625,7 +625,7 @@
       "time": "بعد إغلاق السوق",
       "eps": "$1.44",
       "lastYearEps": "$2.03",
-      "revenue": "$18,059,008,000",
+      "revenue": "$17,338,169,300",
       "sentiment": "negative"
     },
     {
@@ -634,7 +634,7 @@
       "time": "قبل افتتاح السوق",
       "eps": "$0.97",
       "lastYearEps": "$0.91",
-      "revenue": "$9,649,984,500",
+      "revenue": "$9,482,430,500",
       "sentiment": "positive"
     },
     {
@@ -643,17 +643,8 @@
       "time": "قبل افتتاح السوق",
       "eps": "$1.24",
       "lastYearEps": "$0.88",
-      "revenue": "$3,135,880,700",
+      "revenue": "$3,111,848,700",
       "sentiment": "positive"
-    },
-    {
-      "symbol": "EPAC",
-      "date": "2026-12-16",
-      "time": "غير محدد",
-      "eps": "$0.34",
-      "lastYearEps": "$0.36",
-      "revenue": "$1,842,900,220",
-      "sentiment": "negative"
     },
     {
       "symbol": "MLKN",
@@ -661,7 +652,7 @@
       "time": "بعد إغلاق السوق",
       "eps": "$0.45",
       "lastYearEps": "$0.43",
-      "revenue": "$1,282,428,160",
+      "revenue": "$1,158,588,540",
       "sentiment": "positive"
     },
     {
@@ -670,7 +661,7 @@
       "time": "غير محدد",
       "eps": "—",
       "lastYearEps": "N/A",
-      "revenue": "$588,408,060",
+      "revenue": "$636,268,990",
       "sentiment": "neutral"
     },
     {
@@ -688,14 +679,23 @@
       "time": "غير محدد",
       "eps": "—",
       "lastYearEps": "$0.32",
-      "revenue": "$130,337,432",
+      "revenue": "$128,828,896",
       "sentiment": "neutral"
+    },
+    {
+      "symbol": "OPXS",
+      "date": "2026-12-16",
+      "time": "غير محدد",
+      "eps": "$0.25",
+      "lastYearEps": "$0.24",
+      "revenue": "$50,493,880",
+      "sentiment": "positive"
     },
     {
       "symbol": "MU",
       "date": "2026-12-17",
       "time": "بعد إغلاق السوق",
-      "eps": "$38.01",
+      "eps": "$38.22",
       "lastYearEps": "$4.61",
       "revenue": "$857,207,800,000",
       "sentiment": "positive"
