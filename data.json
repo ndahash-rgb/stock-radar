@@ -1,7 +1,7 @@
 {
   "date": "2026-12-15",
   "ny_date": "2026-12-15",
-  "updated_at": "2026-12-15 | 11:12 PM بتوقيت السعودية (السوق الرسمي (Regular))",
+  "updated_at": "2026-12-15 | 11:26 PM بتوقيت السعودية (السوق الرسمي (Regular))",
   "session": "السوق الرسمي (Regular)",
   "stocks": [
     {
@@ -13,13 +13,13 @@
       "session": "regular",
       "rsi": 21.0,
       "ma20": 2.627,
-      "vwap": 1.134,
+      "vwap": 1.141,
       "macd_bullish": true,
       "red_flag": false,
       "float": "928K",
       "volume": "391K",
       "float_rotation": 0.42,
-      "r1": 1.18,
+      "r1": 1.22,
       "breakdown_head": 1.309,
       "former_runner": true,
       "max_spike": 268.0,
@@ -30,7 +30,7 @@
       "target20": 1.273,
       "target30": 1.379,
       "sector": "Restaurants",
-      "scanned_at": "11:13 PM",
+      "scanned_at": "11:26 PM",
       "news": [
         {
           "title": "توفر مجموعة Sadot تحديثًا للتكامل التكنولوجي مع بقاء منصات التداول قيد الاختبار الخاضع للرقابة",
@@ -49,7 +49,7 @@
           "link": "https://finance.yahoo.com/markets/commodities/articles/3-stocks-higher-u-sugar-042205276.html"
         },
         {
-          "title": "ارتفاع أسهم مجموعة سادوت بعد تسجيل الطرح الثانوي",
+          "title": "أسهم مجموعة سادوت ترتفع بعد تسجيل الطرح الثانوي",
           "title_en": "Sadot Group shares surge after secondary offering registration",
           "sentiment": "neutral",
           "publisher": "InvestorsHub",
@@ -64,7 +64,7 @@
       "score": 90.0,
       "confidence_pct": 84,
       "confidence_grade": "A+ (ارتكاز مكتمل)",
-      "forecast": "توقع ارتداد فني نحو $1.273 (+20%) ومقاومة $1.18، بشرط تماسك السعر في منطقة الطلب ($1.061) وعدم كسر وقف $0.976."
+      "forecast": "توقع ارتداد فني نحو $1.273 (+20%) ومقاومة $1.22، بشرط تماسك السعر في منطقة الطلب ($1.061) وعدم كسر وقف $0.976."
     },
     {
       "symbol": "JUNS",
@@ -92,7 +92,7 @@
       "target20": 0.896,
       "target30": 0.971,
       "sector": "Biotechnology: Pharmaceutical Preparations",
-      "scanned_at": "11:13 PM",
+      "scanned_at": "11:26 PM",
       "news": [
         {
           "title": "تحديث القطاع: تباينت أسهم الرعاية الصحية في وقت متأخر بعد الظهر",
@@ -103,7 +103,7 @@
           "link": "https://finance.yahoo.com/healthcare/articles/sector-healthcare-stocks-mixed-afternoon-195138823.html"
         },
         {
-          "title": "تحديث القطاع: أسهم الرعاية الصحية متباينة بعد ظهر الثلاثاء",
+          "title": "تحديث القطاع: أسهم الرعاية الصحية متباينة بعد ظهر يوم الثلاثاء",
           "title_en": "Sector Update: Healthcare Stocks Mixed Tuesday Afternoon",
           "sentiment": "neutral",
           "publisher": "MT Newswires",
@@ -137,7 +137,7 @@
       "session": "regular",
       "rsi": 61.6,
       "ma20": 5.364,
-      "vwap": 6.653,
+      "vwap": 7.483,
       "macd_bullish": true,
       "red_flag": false,
       "float": "4.32M",
@@ -154,7 +154,7 @@
       "target20": 8.879,
       "target30": 9.619,
       "sector": "Marine Transportation",
-      "scanned_at": "11:13 PM",
+      "scanned_at": "11:26 PM",
       "news": [],
       "short_avail": "100K",
       "short_avail_num": 100000,
@@ -163,7 +163,7 @@
       "score": 78.4,
       "confidence_pct": 79,
       "confidence_grade": "A (زخم قوي)",
-      "forecast": "توقع استمرار الموجة نحو هدف $8.879 (+20%)، بشرط الثبات أعلى VWAP ($6.653) وعدم كسر وقف $6.807."
+      "forecast": "توقع استمرار الموجة نحو هدف $8.879 (+20%)، بشرط الثبات أعلى VWAP ($7.483) وعدم كسر وقف $6.807."
     },
     {
       "symbol": "AIMD",
@@ -191,10 +191,10 @@
       "target20": 0.9,
       "target30": 0.975,
       "sector": "Computer peripheral equipment",
-      "scanned_at": "11:13 PM",
+      "scanned_at": "11:26 PM",
       "news": [
         {
-          "title": "تعلن Ainos عن زيادة في الإيرادات بنسبة 29,567% لتصل إلى 642,889 دولارًا أمريكيًا في الربع الثالث مع تقلص صافي الخسارة بنسبة 36%",
+          "title": "Ainos تعلن عن زيادة في الإيرادات بنسبة 29,567% إلى 642,889 دولارًا أمريكيًا في الربع الثالث مع تقلص صافي الخسارة بنسبة 36%",
           "title_en": "Ainos Reports 29,567% Revenue Increase to $642,889 in Q3 as Net Loss Narrows 36%",
           "sentiment": "negative",
           "publisher": "InvestorsHub",
@@ -230,13 +230,130 @@
   ],
   "news": [
     {
+      "symbol": "DVN",
+      "title": "شركة ديفون للطاقة: أفضل صفقة قد تكون تلك التي ترفض إبرامها",
+      "title_en": "Devon Energy: The Best Deal May Be The One It Refuses To Make",
+      "sentiment": "positive",
+      "publisher": "Seeking Alpha",
+      "published_at": "2026-12-15 | 06:20 PM",
+      "link": "https://seekingalpha.com/article/4978071-devon-energy-the-best-deal-may-be-the-one-it-refuses-to-make"
+    },
+    {
+      "symbol": "GMAB",
+      "title": "المعاملات مع الأسهم والأوراق المالية المرتبطة بها في Genmab A/S التي تتم من قبل الموظفين الإداريين والأشخاص المرتبطين بهم بشكل وثيق",
+      "title_en": "Transactions with shares and linked securities in Genmab A/S made by managerial employees and their closely associated persons",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-15 | 06:20 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/15/3422109/0/en/transactions-with-shares-and-linked-securities-in-genmab-a-s-made-by-managerial-employees-and-their-closely-associated-persons.html"
+    },
+    {
+      "symbol": "GEV",
+      "title": "يقول سيتي إن أسهم GE Vernova ترتفع بنسبة 40٪",
+      "title_en": "GE Vernova Stock Has 40% Upside, Citi Says",
+      "sentiment": "positive",
+      "publisher": "24/7 Wall Street",
+      "published_at": "2026-12-15 | 06:17 PM",
+      "link": "https://247wallst.com/investing/2026/12/15/ge-vernova-stock-has-40-upside-citi-says/"
+    },
+    {
+      "symbol": "IVV",
+      "title": "هل يمكن للأسهم أن ترتد مرة أخرى في عام 2027؟ هذا هو المكان الذي ترى فيه وول ستريت مؤشر S&P 500 خلال عام.",
+      "title_en": "Can Stocks Bounce Back in 2027? Here's Where Wall Street Sees the S&P 500 in a Year.",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-15 | 06:16 PM",
+      "link": "https://www.fool.com/investing/2026/12/15/can-stocks-bounce-back-in-2027-here-s-where-wall-street-sees-the-s-and-p-500-in-a-year/"
+    },
+    {
+      "symbol": "GMAB",
+      "title": "زيادة رأس مال شركة Genmab نتيجة لممارسة ضمان الموظف",
+      "title_en": "Capital Increase in Genmab as a Result of Employee Warrant Exercise",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-15 | 06:11 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/15/3422099/0/en/capital-increase-in-genmab-as-a-result-of-employee-warrant-exercise.html"
+    },
+    {
+      "symbol": "BP",
+      "title": "الرئيس التنفيذي لشركة بريتيش بتروليوم: من الصعب تصور عالم أقل تقلبًا",
+      "title_en": "BP CEO: Hard To Envision a World With Less Volatility",
+      "sentiment": "neutral",
+      "publisher": "Bloomberg Markets and Finance",
+      "published_at": "2026-12-15 | 06:10 PM",
+      "link": "https://www.youtube.com/watch?v=mO85a4zYcNY"
+    },
+    {
+      "symbol": "AAPL",
+      "title": "مع تصدع تجارة الذكاء الاصطناعي، فإن خيارات أبل تفعل شيئا غير عادي. إليك طريقة واحدة للعبها",
+      "title_en": "As the AI trade cracks, Apple's options are doing something unusual. Here's one way to play it",
+      "sentiment": "neutral",
+      "publisher": "CNBC",
+      "published_at": "2026-12-15 | 06:10 PM",
+      "link": "https://www.cnbc.com/2026/12/15/as-the-ai-trade-cracks-apples-options-are-doing-something-unusual-heres-one-way-to-play-it.html"
+    },
+    {
+      "symbol": "ELWT",
+      "title": "Elauwit Connection, Inc. (ELWT) ستقدم عرضًا في المؤتمر الافتراضي الخامس الافتتاحي في 16 ديسمبر 2026",
+      "title_en": "Elauwit Connection, Inc. (ELWT) to Present at the Starting Five Virtual Conference December 16, 2026",
+      "sentiment": "neutral",
+      "publisher": "Newsfile Corp",
+      "published_at": "2026-12-15 | 06:10 PM",
+      "link": "https://www.newsfilecorp.com/release/328826/Elauwit-Connection-Inc.-ELWT-to-Present-at-the-Starting-Five-Virtual-Conference-December-16-2026"
+    },
+    {
+      "symbol": "AVGOP",
+      "title": "يرتفع سهم Broadcom حيث عينت شركة Bernstein شركة صناعة الرقائق على أنها أفضل اختيار لأشباه الموصلات",
+      "title_en": "Broadcom stock rises as Bernstein names chipmaker its top semiconductor pick",
+      "sentiment": "positive",
+      "publisher": "Invezz",
+      "published_at": "2026-12-15 | 06:09 PM",
+      "link": "https://invezz.com/news/2026/12/15/broadcom-stock-rises-as-bernstein-names-chipmaker-its-top-semiconductor-pick/"
+    },
+    {
+      "symbol": "USAR",
+      "title": "لماذا يستمر مخزون الأرض النادرة في الولايات المتحدة في الانخفاض؟",
+      "title_en": "Why USA Rare Earth Stock Continues to Plummet",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-15 | 06:06 PM",
+      "link": "https://www.fool.com/investing/2026/12/15/why-usa-rare-earth-stock-continues-to-plummet/"
+    },
+    {
       "symbol": "ADM",
-      "title": "يساعد ابتكار آرتشر دانيلز وانضباط التكلفة على آفاق النمو",
+      "title": "يساعد ابتكار آرتشر دانييلز وانضباط التكلفة على آفاق النمو",
       "title_en": "Archer Daniels' Innovation and Cost Discipline Aid Growth Prospects",
       "sentiment": "positive",
       "publisher": "Zacks Investment Research",
       "published_at": "2026-12-15 | 06:06 PM",
       "link": "https://www.zacks.com/stock/news/3045911/archer-daniels-innovation-and-cost-discipline-aid-growth-prospects?cid=CS-STOCKNEWSAPI-FT-analyst_blog|rank_focused-3045911"
+    },
+    {
+      "symbol": "AZTA",
+      "title": "أخبار المستثمرين: Azenta, Inc.: إذا تعرضت لخسائر في شركة Azenta, Inc.، فنحن نشجعك على الاتصال بمكتب Rosen للمحاماة بشأن حقوقك",
+      "title_en": "Azenta, Inc. Investor News: If You Have Suffered Losses in Azenta, Inc., You Are Encouraged to Contact The Rosen Law Firm About Your Rights",
+      "sentiment": "negative",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-15 | 06:06 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/15/3422094/673/en/azenta-inc-investor-news-if-you-have-suffered-losses-in-azenta-inc-you-are-encouraged-to-contact-the-rosen-law-firm-about-your-rights.html"
+    },
+    {
+      "symbol": "ABNB",
+      "title": "Airbnb مقابل Dick's Sporting Goods: ما هو السهم الأفضل للشراء لعام 2027؟",
+      "title_en": "Airbnb vs. Dick's Sporting Goods: Which Stock Is a Better Buy for 2027?",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-15 | 06:05 PM",
+      "link": "https://www.fool.com/coverage/better-buy/2026/12/15/airbnb-vs-dick-s-sporting-goods-which-stock-is-a-better-buy-for-2027/"
+    },
+    {
+      "symbol": "AVGOP",
+      "title": "التنبؤ: سيكون هذا هو سعر سهم Broadcom في نهاية عام 2027",
+      "title_en": "Prediction: This Will Be Broadcom's Stock Price at the End of 2027",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-15 | 06:05 PM",
+      "link": "https://www.fool.com/investing/2026/12/15/prediction-this-will-be-broadcoms-stock-price-at-the-end-of-2027/"
     },
     {
       "symbol": "BHM",
@@ -257,6 +374,15 @@
       "link": "https://stockanalysis.com/news/fda-approves-grail-galleri-cancer-blood-test/"
     },
     {
+      "symbol": "MSTR",
+      "title": "اشترت استراتيجية مايكل سايلور 500 بيتكوين فقط الأسبوع الماضي. ومع ذلك، انخفض سهم MSTR بنسبة 49٪ خلال شهر واحد إلى أدنى مستوى له منذ عدة سنوات",
+      "title_en": "Michael Saylor's Strategy Bought Just 500 Bitcoin Last Week. Yet, MSTR Stock Has Plunged 49% in a Month to a Multi-Year Low",
+      "sentiment": "negative",
+      "publisher": "24/7 Wall Street",
+      "published_at": "2026-12-15 | 06:02 PM",
+      "link": "https://247wallst.com/investing/2026/12/15/michael-saylors-strategy-bought-just-500-bitcoin-last-week-yet-mstr-stock-has-plunged-49-in-a-month-to-a-multi-year-low/"
+    },
+    {
       "symbol": "META",
       "title": "وكيل Meta's Muse AI يكتسب زخمًا - لماذا يمكن أن تكون أوروبا حيث تؤتي ثمارها",
       "title_en": "Meta's Muse AI Agent Is Gaining Traction—Why Europe Could Be Where It Pays Off",
@@ -264,6 +390,24 @@
       "publisher": "MarketBeat",
       "published_at": "2026-12-15 | 06:01 PM",
       "link": "https://www.marketbeat.com/articles/metas-muse-ai-agent-is-gaining-tractionwhy-europe-could-be-where-it-pays-off/"
+    },
+    {
+      "symbol": "QMCO",
+      "title": "ارتفاع أسهم Xanadu Quantum بعد دعوة وول ستريت الصعودية: ما الذي يحدث؟",
+      "title_en": "Xanadu Quantum Stock Soars After Bullish Wall Street Call: What's Going On?",
+      "sentiment": "positive",
+      "publisher": "Benzinga",
+      "published_at": "2026-12-15 | 06:01 PM",
+      "link": "https://www.benzinga.com/trading-ideas/movers/26/12/64183710/xanadu-quantum-stock-soars-after-bullish-wall-street-call-whats-going-on"
+    },
+    {
+      "symbol": "MSFT",
+      "title": "Bull v. Bear: MSFT في قائمة \"Focus\" لعام 2027 بعد انخفاض السهم من مستوى قياسي",
+      "title_en": "Bull v. Bear: MSFT on \"Focus\" List for 2027 After Stock's Plunge from Record High",
+      "sentiment": "neutral",
+      "publisher": "Schwab Network",
+      "published_at": "2026-12-15 | 06:00 PM",
+      "link": "https://www.youtube.com/watch?v=jxl_noBP1Ds"
     },
     {
       "symbol": "NCDL",
@@ -309,150 +453,6 @@
       "publisher": "Seeking Alpha",
       "published_at": "2026-12-15 | 05:52 PM",
       "link": "https://seekingalpha.com/article/4978065-sportradar-q3-im-more-bullish-now-rating-upgrade"
-    },
-    {
-      "symbol": "RGTI",
-      "title": "انخفضت حوسبة Rigetti بنسبة 53٪ هذا العام على الرغم من مكاسب اليوم بنسبة 5٪. ما الذي يتطلبه الأمر لإعادة أسهم RGTI إلى 22 دولارًا؟",
-      "title_en": "Rigetti Computing Is Down 53% This Year Despite Today's 5% Gain. What Will It Take to Get RGTI Stock Back to $22?",
-      "sentiment": "positive",
-      "publisher": "24/7 Wall Street",
-      "published_at": "2026-12-15 | 05:50 PM",
-      "link": "https://247wallst.com/investing/2026/12/15/rigetti-computing-is-down-53-this-year-despite-todays-5-gain-what-will-it-take-to-get-rgti-stock-back-to-22/"
-    },
-    {
-      "symbol": "CRCW",
-      "title": "عملة البيتكوين تنخفض إلى أقل من 45 ألف دولار، وأمن التشفير، والكونغرس الجديد",
-      "title_en": "Bitcoin Falls Below $45K, Crypto Security, New Congress",
-      "sentiment": "negative",
-      "publisher": "Bloomberg Markets and Finance",
-      "published_at": "2026-12-15 | 05:50 PM",
-      "link": "https://www.youtube.com/watch?v=MHlU37Wz51M"
-    },
-    {
-      "symbol": "ABR",
-      "title": "ما الخطوة التالية لمساهمي Arbor Realty Trust, Inc. بعد انخفاض الأسهم بنسبة 29.14%؟ توضح شركة Glancy Prongay Wolke & Rotter LLP الموعد النهائي للمدعي الرئيسي في قضية الاحتيال في الأوراق المالية",
-      "title_en": "What's Next for Arbor Realty Trust, Inc. Shareholders After 29.14% Stock Drop? Glancy Prongay Wolke & Rotter LLP Explains Securities Fraud Class Action Lead Plaintiff Deadline",
-      "sentiment": "negative",
-      "publisher": "PRNewsWire",
-      "published_at": "2026-12-15 | 05:50 PM",
-      "link": "https://www.prnewswire.com/news-releases/whats-next-for-arbor-realty-trust-inc-shareholders-after-29-14-stock-drop-glancy-prongay-wolke--rotter-llp-explains-securities-fraud-class-action-lead-plaintiff-deadline-302967611.html"
-    },
-    {
-      "symbol": "LYB",
-      "title": "ليونديل باسيل: عائد كبير 6%، تقييم مجنون",
-      "title_en": "LyondellBasell: Juicy 6% Yield, Crazy Valuation",
-      "sentiment": "negative",
-      "publisher": "Seeking Alpha",
-      "published_at": "2026-12-15 | 05:49 PM",
-      "link": "https://seekingalpha.com/article/4978064-lyondellbasell-juicy-6-percent-yield-crazy-valuation"
-    },
-    {
-      "symbol": "ACHR",
-      "title": "تراجع سهم آرتشر للطيران بنسبة 7% على الرغم من توسيع شراكتها الجوية الكورية الحصرية لتشمل الطائرات بدون طيار والطائرات الدفاعية",
-      "title_en": "Archer Aviation Slides 7% Despite Expanding Its Exclusive Korean Air Partnership to Unmanned and Defense Aircraft",
-      "sentiment": "positive",
-      "publisher": "24/7 Wall Street",
-      "published_at": "2026-12-15 | 05:48 PM",
-      "link": "https://247wallst.com/investing/2026/12/15/archer-aviation-slides-7-despite-expanding-its-exclusive-korean-air-partnership-to-unmanned-and-defense-aircraft/"
-    },
-    {
-      "symbol": "SOFI",
-      "title": "خسر سهم SoFi أكثر من نصف قيمته في عام 2026: ما الذي يحدث؟",
-      "title_en": "SoFi Stock Has Lost More Than Half Its Value In 2026: What's Going On?",
-      "sentiment": "neutral",
-      "publisher": "Benzinga",
-      "published_at": "2026-12-15 | 05:48 PM",
-      "link": "https://www.benzinga.com/trading-ideas/movers/26/12/64182989/sofi-stock-has-lost-more-than-half-its-value-in-2026-whats-going-on"
-    },
-    {
-      "symbol": "VNCE",
-      "title": "شركة فينس القابضة (VNCE) تتفوق على أرباح الربع الثالث وتقديرات الإيرادات",
-      "title_en": "Vince Holding Corp. (VNCE) Beats Q3 Earnings and Revenue Estimates",
-      "sentiment": "positive",
-      "publisher": "Zacks Investment Research",
-      "published_at": "2026-12-15 | 05:46 PM",
-      "link": "https://www.zacks.com/stock/news/3045908/vince-holding-corp-vnce-beats-q3-earnings-and-revenue-estimates?cid=CS-STOCKNEWSAPI-FT-fundamental_analysis|yseop_template_4-3045908"
-    },
-    {
-      "symbol": "ORCL",
-      "title": "يلتقي Boom Cloud من Oracle مع توترات الذكاء الاصطناعي من Nvidia",
-      "title_en": "Oracle's Cloud Boom Meets Nvidia's AI Jitters",
-      "sentiment": "neutral",
-      "publisher": "Bloomberg Markets and Finance",
-      "published_at": "2026-12-15 | 05:45 PM",
-      "link": "https://www.youtube.com/watch?v=1cZD9PQh38c"
-    },
-    {
-      "symbol": "OKLO",
-      "title": "التنبؤ: مخزونان نوويان ستبلغ قيمتهما أكثر من أوكلو بعد 5 سنوات من الآن",
-      "title_en": "Prediction: 2 Nuclear Stocks That Will Be Worth More Than Oklo 5 Years From Now",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-15 | 05:45 PM",
-      "link": "https://www.fool.com/investing/2026/12/15/prediction-2-nuclear-stocks-that-will-be-worth-more-than-oklo-5-years-from-now/"
-    },
-    {
-      "symbol": "BCS",
-      "title": "باركليز يخفض السعر المستهدف لسهم Hims & Hers بنسبة 60%",
-      "title_en": "Barclays Just Cut Its Hims & Hers Stock Price Target by 60%",
-      "sentiment": "negative",
-      "publisher": "24/7 Wall Street",
-      "published_at": "2026-12-15 | 05:43 PM",
-      "link": "https://247wallst.com/investing/2026/12/15/barclays-just-cut-its-hims-hers-stock-price-target-by-60/"
-    },
-    {
-      "symbol": "MU",
-      "title": "لا تزال توقعات أرباح ميكرون ثابتة على الرغم من ضعف توقعات أسعار الذاكرة",
-      "title_en": "Micron earnings outlook holds despite weaker memory price forecasts",
-      "sentiment": "negative",
-      "publisher": "Proactive Investors",
-      "published_at": "2026-12-15 | 05:42 PM",
-      "link": "https://www.proactiveinvestors.com/companies/news/1103617"
-    },
-    {
-      "symbol": "PHOS",
-      "title": "أول شراء من الداخل للفوسفات يعزز ثقة نوبل في آفاق التنمية",
-      "title_en": "First Phosphate insider buying reinforces Noble's confidence in development outlook",
-      "sentiment": "positive",
-      "publisher": "Proactive Investors",
-      "published_at": "2026-12-15 | 05:42 PM",
-      "link": "https://www.proactiveinvestors.com/companies/news/1103618"
-    },
-    {
-      "symbol": "INTU",
-      "title": "تعمل شركة Intuit على توسيع نطاق الوصول إلى TurboTax من خلال Chime: هل ستفتح الباب أمام النمو؟",
-      "title_en": "Intuit Expands TurboTax Access Through Chime: Will It Unlock Growth?",
-      "sentiment": "positive",
-      "publisher": "Zacks Investment Research",
-      "published_at": "2026-12-15 | 05:41 PM",
-      "link": "https://www.zacks.com/stock/news/3045905/intuit-expands-turbotax-access-through-chime-will-it-unlock-growth?cid=CS-STOCKNEWSAPI-FT-analyst_blog|quick_take-3045905"
-    },
-    {
-      "symbol": "FVD",
-      "title": "FVD: استقرار توزيعات الأرباح وقيمة تعويض المخاوف المتعلقة بكفاءة رأس المال",
-      "title_en": "FVD: Dividend Stability And Value Offset Capital Efficiency Concerns",
-      "sentiment": "positive",
-      "publisher": "Seeking Alpha",
-      "published_at": "2026-12-15 | 05:41 PM",
-      "link": "https://seekingalpha.com/article/4978061-fvd-dividend-stability-and-value-offset-capital-efficiency-concerns"
-    },
-    {
-      "symbol": " SRXH",
-      "title": "(NYSE: SRXH) تنبيه للمساهمين: قد يسعى المستثمرون الذين يعانون من خسائر إلى قيادة الدعوى الجماعية في دعوى الأوراق المالية الخاصة بشركة SRX Global, Inc. - اتصل بشركة Portnoy Law Firm",
-      "title_en": "SRX Global, Inc. (NYSE: SRXH) SHAREHOLDER ALERT: Investors With Losses May Seek to Lead the Class Action in SRX Global, Inc. Securities Lawsuit - Contact Portnoy Law Firm",
-      "sentiment": "negative",
-      "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-15 | 05:41 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/15/3422083/0/en/srx-global-inc-nyse-srxh-shareholder-alert-investors-with-losses-may-seek-to-lead-the-class-action-in-srx-global-inc-securities-lawsuit-contact-portnoy-law-firm.html"
-    },
-    {
-      "symbol": "NKE",
-      "title": "شقي أم لطيف: حان الوقت للحديث عن أسهم Nike",
-      "title_en": "Naughty or Nice: It's Time to Talk About Nike Stock",
-      "sentiment": "neutral",
-      "publisher": "Schaeffers Research",
-      "published_at": "2026-12-15 | 05:40 PM",
-      "link": "https://www.schaeffersresearch.com/content/bgs/2026/12/15/naughty-or-nice-its-time-to-talk-about-nike-stock"
     }
   ],
   "history": [
@@ -469,8 +469,8 @@
       "target10": 0.825,
       "target20": 0.9,
       "target30": 0.975,
-      "current_price": 0.765,
-      "change_pct": 0.0,
+      "current_price": 0.711,
+      "change_pct": -7.1,
       "max_pct": 0.0,
       "status": "نشط",
       "closed": false
@@ -488,9 +488,9 @@
       "target10": 3.929,
       "target20": 4.286,
       "target30": 4.644,
-      "current_price": 3.62,
-      "change_pct": -0.7,
-      "max_pct": 0.0,
+      "current_price": 3.6,
+      "change_pct": -1.2,
+      "max_pct": 0.1,
       "status": "نشط",
       "closed": false
     },
@@ -526,8 +526,8 @@
       "target10": 0.822,
       "target20": 0.896,
       "target30": 0.971,
-      "current_price": 0.79,
-      "change_pct": 1.5,
+      "current_price": 0.752,
+      "change_pct": -3.3,
       "max_pct": 1.5,
       "status": "نشط",
       "closed": false
@@ -564,8 +564,8 @@
       "target10": 0.961,
       "target20": 1.049,
       "target30": 1.136,
-      "current_price": 0.879,
-      "change_pct": -1.5,
+      "current_price": 0.865,
+      "change_pct": -3.0,
       "max_pct": 0.9,
       "status": "نشط",
       "closed": false
@@ -599,8 +599,8 @@
       "stop": 0.342,
       "target20": 0.446,
       "target30": 0.484,
-      "current_price": 0.393,
-      "change_pct": 3.4,
+      "current_price": 0.395,
+      "change_pct": 3.9,
       "max_pct": 7.9,
       "status": "حقق هدف 10%",
       "closed": false,
@@ -689,8 +689,8 @@
       "stop": 0.817,
       "target20": 1.066,
       "target30": 1.154,
-      "current_price": 0.85,
-      "change_pct": -8.1,
+      "current_price": 0.866,
+      "change_pct": -6.4,
       "max_pct": 9.2,
       "status": "حقق هدف 10%",
       "closed": false,
@@ -725,8 +725,8 @@
       "stop": 6.807,
       "target20": 8.879,
       "target30": 9.619,
-      "current_price": 7.48,
-      "change_pct": -0.9,
+      "current_price": 7.5,
+      "change_pct": -0.7,
       "max_pct": 5.8,
       "status": "نشط",
       "closed": false,
@@ -761,10 +761,10 @@
       "stop": 0.991,
       "target20": 1.292,
       "target30": 1.4,
-      "current_price": 1.17,
-      "change_pct": 4.3,
-      "max_pct": 5.2,
-      "status": "نشط",
+      "current_price": 1.236,
+      "change_pct": 10.2,
+      "max_pct": 10.2,
+      "status": "حقق هدف 10%",
       "closed": false,
       "target10": 1.185
     },
