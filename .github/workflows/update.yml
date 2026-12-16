@@ -21,17 +21,23 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          fetch-depth: 1
 
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
 
+      - name: Cache pip packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: ${{ runner.os }}-pip-stock-radar-v1
+          restore-keys: |
+            ${{ runner.os }}-pip-
+
       - name: Install dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install requests yfinance pandas
+        run: pip install requests yfinance pandas
 
       - name: Run scanner
         env:
@@ -42,11 +48,21 @@ jobs:
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
+          cp data.json /tmp/data.json.new
+          git fetch origin main
+          git reset --hard origin/main
+          cp /tmp/data.json.new data.json
           git add data.json
           if git diff --staged --quiet; then
             echo "No changes to commit."
             exit 0
           fi
           git commit -m "Auto-update radar data [skip ci]"
-          git pull --rebase --autostash origin main || true
-          git push origin HEAD:main
+          git push origin HEAD:main || (
+            git fetch origin main &&
+            git reset --hard origin/main &&
+            cp /tmp/data.json.new data.json &&
+            git add data.json &&
+            git commit -m "Auto-update radar data [skip ci]" &&
+            git push origin HEAD:main
+          )
