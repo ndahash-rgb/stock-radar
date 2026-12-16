@@ -5,6 +5,7 @@ import io
 import csv
 import time
 import json
+import html
 import ftplib
 import requests
 import pandas as pd
@@ -55,7 +56,7 @@ WARRANT_EQUITY_CONTEXT = [
 KSA_TZ = timezone(timedelta(hours=3))
 NY_TZ = ZoneInfo("America/New_York")
 
-PERF_START_DATE = "2026-12-16"
+PERF_START_DATE = "2026-12-17"  # تصفير مستوانا وبدء الرصد النظيف من بري-ماركت الخميس 2026-12-17 (12:00 ظهراً بتوقيت السعودية)
 HISTORY_RETENTION_DAYS = 90
 MAX_HISTORY_ITEMS = 500
 PIVOT_MAX_HOLD_DAYS = 7
@@ -932,28 +933,185 @@ def has_recent_red_flag(news_items, days=3):
     return False
 
 
+_TRANSLATE_CACHE = {}
+
+
+def _has_arabic(text):
+    return bool(re.search(r"[\u0600-\u06FF]", str(text or "")))
+
+
 def translate_to_arabic(text):
+    """ترجمة موثوقة للعربية عبر 4 مسارات احتياطية مع ترويسة متصفح كاملة والتحقق من وجود حروف عربية"""
+    if not text:
+        return ""
+    src = str(text).strip()
+    if not src or _has_arabic(src):
+        return src
+    if src in _TRANSLATE_CACHE:
+        return _TRANSLATE_CACHE[src]
+
+    headers = {
+        "User-Agent": BROWSER_HEADERS["User-Agent"],
+        "Accept": "application/json, text/html, */*",
+        "Accept-Language": "ar,en-US;q=0.9,en;q=0.8"
+    }
+
+    # المسار 1: Google GTX API مع ترويسة متصفح كاملة
     try:
-        url = f"https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=ar&dt=t&q={quote(text)}"
-        r = requests.get(url, timeout=8)
+        r = requests.get(
+            "https://translate.googleapis.com/translate_a/single",
+            params={"client": "gtx", "sl": "en", "tl": "ar", "dt": "t", "q": src},
+            headers=headers,
+            timeout=8
+        )
         if r.status_code == 200:
-            parts = r.json()[0]
-            translated = "".join(p[0] for p in parts if p and p[0])
-            if translated:
-                return translated
+            payload = r.json()
+            if isinstance(payload, list) and payload and isinstance(payload[0], list):
+                translated = "".join(str(p[0]) for p in payload[0] if isinstance(p, list) and p and p[0]).strip()
+                if translated and _has_arabic(translated):
+                    _TRANSLATE_CACHE[src] = translated
+                    return translated
     except Exception:
         pass
-    return text
+
+    # المسار 2: Google Chrome Extension Translate Endpoint (clients5)
+    try:
+        r = requests.get(
+            "https://clients5.google.com/translate_a/t",
+            params={"client": "dict-chrome-ex", "sl": "en", "tl": "ar", "q": src},
+            headers=headers,
+            timeout=8
+        )
+        if r.status_code == 200:
+            data = r.json()
+            cand = ""
+            if isinstance(data, list) and data:
+                if isinstance(data[0], str):
+                    cand = data[0].strip()
+                elif isinstance(data[0], list) and data[0]:
+                    cand = str(data[0][0]).strip()
+            elif isinstance(data, dict) and data.get("sentences"):
+                cand = "".join(str(x.get("trans") or "") for x in data["sentences"]).strip()
+            if cand and _has_arabic(cand):
+                _TRANSLATE_CACHE[src] = cand
+                return cand
+    except Exception:
+        pass
+
+    # المسار 3: صفحة Google Translate Mobile الخفيفة (نادراً جداً ما تُحظر من السيرفرات السحابية)
+    try:
+        r = requests.get(
+            "https://translate.google.com/m",
+            params={"sl": "en", "tl": "ar", "q": src},
+            headers=headers,
+            timeout=8
+        )
+        if r.status_code == 200 and r.text:
+            m = re.search(r'<div[^>]*class="result-container"[^>]*>(.*?)</div>', r.text, re.S)
+            if m:
+                cand = html.unescape(re.sub(r"<[^>]+>", "", m.group(1))).strip()
+                if cand and _has_arabic(cand):
+                    _TRANSLATE_CACHE[src] = cand
+                    return cand
+    except Exception:
+        pass
+
+    # المسار 4: MyMemory Translation API كخط دفاع رابع
+    try:
+        r = requests.get(
+            "https://api.mymemory.translated.net/get",
+            params={"q": src[:480], "langpair": "en|ar"},
+            headers=headers,
+            timeout=8
+        )
+        if r.status_code == 200:
+            cand = str(((r.json() or {}).get("responseData") or {}).get("translatedText") or "").strip()
+            if cand and _has_arabic(cand):
+                _TRANSLATE_CACHE[src] = html.unescape(cand)
+                return _TRANSLATE_CACHE[src]
+    except Exception:
+        pass
+
+    return src
+
+
+def translate_batch_to_arabic(texts):
+    """ترجمة دفعة من العناوين بسرعة لتجنب حظر كثرة الطلبات (Rate Limiting) مع تدقيق فردي لأي عنوان متبقٍ"""
+    if not texts:
+        return []
+    results = list(texts)
+    pending_indices = []
+    for idx, t in enumerate(texts):
+        s = str(t or "").strip()
+        if not s or _has_arabic(s):
+            results[idx] = s
+        elif s in _TRANSLATE_CACHE:
+            results[idx] = _TRANSLATE_CACHE[s]
+        else:
+            pending_indices.append(idx)
+
+    headers = {
+        "User-Agent": BROWSER_HEADERS["User-Agent"],
+        "Accept": "application/json, */*",
+        "Accept-Language": "ar,en-US;q=0.9,en;q=0.8"
+    }
+
+    for start in range(0, len(pending_indices), 10):
+        chunk_idx = pending_indices[start:start + 10]
+        clean_lines = [re.sub(r"[\r\n]+", " ", str(texts[i]).strip()) for i in chunk_idx]
+        joined = "\n".join(clean_lines)
+        batch_ok = False
+        try:
+            r = requests.get(
+                "https://translate.googleapis.com/translate_a/single",
+                params={"client": "gtx", "sl": "en", "tl": "ar", "dt": "t", "q": joined},
+                headers=headers,
+                timeout=10
+            )
+            if r.status_code == 200:
+                payload = r.json()
+                if isinstance(payload, list) and payload and isinstance(payload[0], list):
+                    full_tr = "".join(str(p[0]) for p in payload[0] if isinstance(p, list) and p and p[0])
+                    split_tr = [line.strip() for line in full_tr.split("\n")]
+                    if len(split_tr) == len(chunk_idx):
+                        batch_ok = True
+                        for pos, orig_i in enumerate(chunk_idx):
+                            cand = split_tr[pos]
+                            if cand and _has_arabic(cand):
+                                _TRANSLATE_CACHE[str(texts[orig_i]).strip()] = cand
+                                results[orig_i] = cand
+                            else:
+                                results[orig_i] = translate_to_arabic(texts[orig_i])
+        except Exception:
+            batch_ok = False
+
+        if not batch_ok:
+            for orig_i in chunk_idx:
+                results[orig_i] = translate_to_arabic(texts[orig_i])
+
+    return results
 
 
 def translate_stock_news(stocks):
+    """ضمان ترجمة جميع أخبار الأسهم المختارة إلى العربية (حتى للأسهم المرحّلة من مسحة سابقة)"""
+    targets = []
+    src_titles = []
     for s in (stocks or []):
         for n in (s.get("news") or []):
-            if not n.get("_translated") and n.get("title_en"):
-                n["title"] = translate_to_arabic(n["title_en"])
-                n["_translated"] = True
-        for n in (s.get("news") or []):
             n.pop("_translated", None)
+            curr_title = str(n.get("title") or "").strip()
+            en_title = str(n.get("title_en") or curr_title).strip()
+            if en_title and not n.get("title_en"):
+                n["title_en"] = en_title
+            if en_title and not _has_arabic(curr_title):
+                targets.append(n)
+                src_titles.append(en_title)
+
+    if targets:
+        translated_list = translate_batch_to_arabic(src_titles)
+        for n, tr in zip(targets, translated_list):
+            if tr:
+                n["title"] = tr
     return stocks
 
 
@@ -1818,7 +1976,7 @@ def fetch_market_news():
             pub_obj = art.get("publisher") or {}
             market_news.append({
                 "symbol": sym,
-                "title": translate_to_arabic(title),
+                "title": title,
                 "title_en": title,
                 "sentiment": _extract_polygon_sentiment(art),
                 "publisher": pub_obj.get("name") or "Market News",
@@ -1838,7 +1996,7 @@ def fetch_market_news():
             sym = _fv_pick(row, "Ticker", "Tickers", "Symbol").split(",")[0].strip() or "السوق العام"
             market_news.append({
                 "symbol": sym,
-                "title": translate_to_arabic(title),
+                "title": title,
                 "title_en": title,
                 "sentiment": analyze_sentiment(title),
                 "publisher": _fv_pick(row, "Source", "Publisher") or "Finviz News",
@@ -1862,7 +2020,7 @@ def fetch_market_news():
                     published_at = format_news_time(n, content)
                     market_news.append({
                         "symbol": idx_sym,
-                        "title": translate_to_arabic(title),
+                        "title": title,
                         "title_en": title,
                         "sentiment": analyze_sentiment(title),
                         "publisher": publisher,
@@ -1872,7 +2030,13 @@ def fetch_market_news():
             except Exception:
                 continue
 
-    return market_news[:25]
+    trimmed = market_news[:25]
+    if trimmed:
+        ar_titles = translate_batch_to_arabic([item["title_en"] for item in trimmed])
+        for item, ar_t in zip(trimmed, ar_titles):
+            if ar_t:
+                item["title"] = ar_t
+    return trimmed
 
 
 def load_existing_data():
@@ -2884,6 +3048,7 @@ if __name__ == "__main__":
     final_mom = [s for s in valid_final if s.get("track") == "momentum"][:MAX_RADAR_MOMENTUM]
     final_piv = [s for s in valid_final if s.get("track") == "pivot"][:MAX_RADAR_PIVOT]
     stocks = sorted(final_mom + final_piv, key=lambda x: float(x.get("score") or 0), reverse=True)[:MAX_RADAR_TOTAL]
+    stocks = translate_stock_news(stocks)
     history = register_new_signals(history, stocks, today_str, session["code"])
 
     news = fetch_market_news()

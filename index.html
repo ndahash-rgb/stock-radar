@@ -139,6 +139,13 @@
       gap: 10px;
     }
     .scan-banner.show { display: flex; }
+    .scan-banner.success {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(5, 150, 105, 0.14));
+      border-color: #10b981;
+      color: #d1fae5;
+      box-shadow: 0 0 18px rgba(16, 185, 129, 0.25);
+      font-weight: 700;
+    }
 
     /* Tabs */
     .tabs {
@@ -784,7 +791,6 @@
         </div>
         <div class="header-actions">
           <button id="scanNowBtn" type="button" class="btn btn-primary">⚡ مسح السوق الآن</button>
-          <button id="refreshBtn" type="button" class="btn btn-ghost">🔄 تحديث</button>
           <button id="settingsBtn" type="button" class="btn btn-ghost" title="إعدادات GitHub">⚙️</button>
         </div>
       </div>
@@ -1008,9 +1014,12 @@
     const REPO_OWNER = "ndahash-rgb";
     const REPO_NAME = "stock-radar";
     const PAT_KEYS = ["gh_radar_pat", "github_pat", "radar_gh_token", "stock_radar_pat"];
+    const PERF_START_DATE = "2026-12-17";
+    const JUST_UPDATED_FLAG = "radar_just_updated_v1";
 
     let appData = { stocks: [], history: [], ipos: [], earnings: [], news: [] };
     let activeFilters = { radar: "all", perf: "all", winTier: "all", ipo: "all", earn: "all", news: "all" };
+    let bannerHideTimer = null;
 
     function esc(s) {
       return String(s == null ? "" : s)
@@ -1023,7 +1032,12 @@
     function fmtPrice(v) {
       if (v == null || isNaN(Number(v))) return "—";
       const n = Number(v);
+      if (n > 0 && n < 0.1) return "$" + n.toFixed(4);
       return "$" + (n < 1 ? n.toFixed(3) : n.toFixed(2));
+    }
+
+    function hasArabicChars(str) {
+      return /[\u0600-\u06FF]/.test(String(str || ""));
     }
 
     function parseShares(s) {
@@ -1080,43 +1094,136 @@
       }
     }
 
-    /* ---------- LOAD DATA.JSON (تحديث البيانات من GitHub Raw أو المسار المحلي) ---------- */
+    /* ---------- LOAD DATA.JSON (قراءة فورية بدون كاش من GitHub API ثم المسار المحلي) ---------- */
+    async function fetchFreshGitHubApiData() {
+      const pat = getSavedPat();
+      const headers = {
+        "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28"
+      };
+      if (pat) headers["Authorization"] = `Bearer ${pat}`;
+      const res = await fetchWithTimeout(
+        `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/data.json?ref=main&_=${Date.now()}`,
+        { headers, cache: "no-store" },
+        10000
+      );
+      if (!res.ok) throw new Error("gh-contents " + res.status);
+      const payload = await res.json();
+      if (!payload || !payload.content) throw new Error("empty content");
+      const bin = atob(String(payload.content).replace(/\s/g, ""));
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return JSON.parse(new TextDecoder("utf-8").decode(bytes));
+    }
+
+    function normalizeAppData(parsed) {
+      const clean = parsed || {};
+      clean.stocks = Array.isArray(clean.stocks) ? clean.stocks : [];
+      // تصفير مستوانا لكل ما سبق بري-ماركت الخميس 2026-12-17
+      clean.history = (Array.isArray(clean.history) ? clean.history : []).filter(h => {
+        const d = String((h && (h.ny_date || h.date)) || "");
+        return d >= PERF_START_DATE;
+      });
+      clean.ipos = Array.isArray(clean.ipos) ? clean.ipos : [];
+      clean.earnings = Array.isArray(clean.earnings) ? clean.earnings : [];
+      clean.news = Array.isArray(clean.news) ? clean.news : [];
+      return clean;
+    }
+
+    async function translateRemainingNewsInBrowser() {
+      const itemsToTranslate = [];
+      (appData.stocks || []).forEach(s => {
+        (s.news || []).forEach(n => {
+          if (n && n.title && !hasArabicChars(n.title)) itemsToTranslate.push(n);
+        });
+      });
+      (appData.news || []).forEach(n => {
+        if (n && n.title && !hasArabicChars(n.title)) itemsToTranslate.push(n);
+      });
+      if (!itemsToTranslate.length) return;
+
+      let changed = false;
+      const chunkSize = 10;
+      for (let i = 0; i < itemsToTranslate.length; i += chunkSize) {
+        const slice = itemsToTranslate.slice(i, i + chunkSize);
+        const joined = slice.map(x => String(x.title_en || x.title || "").replace(/[\r\n]+/g, " ").trim()).join("\n");
+        try {
+          const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=ar&dt=t&q=${encodeURIComponent(joined)}`;
+          const r = await fetchWithTimeout(url, {}, 7000);
+          if (!r.ok) continue;
+          const d = await r.json();
+          if (Array.isArray(d) && Array.isArray(d[0])) {
+            const fullTr = d[0].map(p => (Array.isArray(p) && p[0]) ? String(p[0]) : "").join("");
+            const lines = fullTr.split("\n");
+            if (lines.length === slice.length) {
+              slice.forEach((item, idx) => {
+                const cand = (lines[idx] || "").trim();
+                if (cand && hasArabicChars(cand)) {
+                  item.title = cand;
+                  changed = true;
+                }
+              });
+            }
+          }
+        } catch (_) {}
+      }
+      if (changed) {
+        renderRadar();
+        renderNews();
+      }
+    }
+
     async function loadData() {
-      const refreshBtn = document.getElementById("refreshBtn");
       const updatedEl = document.getElementById("updatedAt");
-      if (refreshBtn) {
-        refreshBtn.disabled = true;
-        refreshBtn.textContent = "⏳ جاري التحديث...";
+      const justUpdated = (() => {
+        try { return sessionStorage.getItem(JUST_UPDATED_FLAG) === "1"; } catch (_) { return false; }
+      })();
+      if (justUpdated) {
+        try { sessionStorage.removeItem(JUST_UPDATED_FLAG); } catch (_) {}
       }
 
-      const sources = [
-        `data.json?t=${Date.now()}&r=${Math.random().toString(36).slice(2)}`,
-        `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/main/data.json?t=${Date.now()}`
-      ];
-
       let loaded = false;
-      for (const src of sources) {
+
+      if (justUpdated || getSavedPat()) {
         try {
-          const res = await fetchWithTimeout(src, { cache: "no-store" }, 10000);
-          if (!res.ok) continue;
-          const parsed = await res.json();
-          if (parsed && (Array.isArray(parsed.stocks) || Array.isArray(parsed.history))) {
-            appData = parsed;
+          const fresh = await fetchFreshGitHubApiData();
+          if (fresh && (Array.isArray(fresh.stocks) || Array.isArray(fresh.history))) {
+            appData = normalizeAppData(fresh);
             updatedEl.textContent = appData.updated_at || ("تم التحديث • " + new Date().toLocaleTimeString("ar-SA"));
             renderAll();
             loaded = true;
-            break;
           }
         } catch (_) {}
       }
 
       if (!loaded) {
-        updatedEl.textContent = "⚠️ تعذر جلب أحدث نسخة الآن — أعد المحاولة";
+        const sources = [
+          `data.json?t=${Date.now()}&r=${Math.random().toString(36).slice(2)}`,
+          `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/main/data.json?t=${Date.now()}`
+        ];
+        for (const src of sources) {
+          try {
+            const res = await fetchWithTimeout(src, { cache: "no-store" }, 10000);
+            if (!res.ok) continue;
+            const parsed = await res.json();
+            if (parsed && (Array.isArray(parsed.stocks) || Array.isArray(parsed.history))) {
+              appData = normalizeAppData(parsed);
+              updatedEl.textContent = appData.updated_at || ("تم التحديث • " + new Date().toLocaleTimeString("ar-SA"));
+              renderAll();
+              loaded = true;
+              break;
+            }
+          } catch (_) {}
+        }
       }
 
-      if (refreshBtn) {
-        refreshBtn.disabled = false;
-        refreshBtn.textContent = "🔄 تحديث";
+      if (!loaded) {
+        updatedEl.textContent = "⚠️ تعذر جلب أحدث نسخة الآن — أعد المحاولة";
+      } else {
+        translateRemainingNewsInBrowser();
+        if (justUpdated) {
+          showBanner("✅ تم تحديث الأسهم", "success", 9500);
+        }
       }
     }
 
@@ -1534,7 +1641,7 @@
 
       const container = document.getElementById("perfList");
       if (!list.length) {
-        container.innerHTML = `<div class="empty-state">لا توجد صفقات مسجلة في سجل «مستوانا» حتى الآن.</div>`;
+        container.innerHTML = `<div class="empty-state"><strong>تم تصفير سجل «مستوانا» بنجاح ✨</strong><br/>يبدأ الرصد والمتابعة الجديدة تلقائياً مع افتتاح البري-ماركت (12:00 ظهراً بتوقيت السعودية).</div>`;
         return;
       }
 
@@ -1833,7 +1940,7 @@
       }).join("");
     }
 
-    /* ---------- MOBILE-PROOF INSTANT MANUAL SEARCH (فحص فوري) ---------- */
+    /* ---------- MULTI-SOURCE INSTANT MANUAL SEARCH (فحص فوري متعدد المصادر) ---------- */
     function resolveFirstSuccess(promises) {
       return new Promise((resolve, reject) => {
         let rejected = 0;
@@ -1851,55 +1958,169 @@
       });
     }
 
-    function validateYahooPayload(data) {
-      if (data && data.chart && Array.isArray(data.chart.result) && data.chart.result.length > 0) {
-        return data.chart.result[0];
-      }
-      if (data && data.chart && data.chart.error) {
-        throw new Error(data.chart.error.description || "رمز السهم غير موجود");
-      }
-      throw new Error("استجابة غير مكتملة");
+    function cleanNumeric(val) {
+      if (val == null) return null;
+      const s = String(val).replace(/[$,%\s,]/g, "").trim();
+      if (!s || s === "-" || s === "—" || s.toUpperCase() === "N/A") return null;
+      const n = Number(s);
+      return isFinite(n) ? n : null;
     }
 
-    async function fetchYahooChartMobileSafe(symbol) {
-      const targetUrl = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?range=3mo&interval=1d&includePrePost=true`;
+    async function fetchCnbcRealtimeQuote(symbol) {
+      const cnbcUrl = `https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?symbols=${encodeURIComponent(symbol)}&requestMethod=itv&noform=1&partnerId=2&fund=1&exthrs=1&output=json`;
 
-      // استخدام مسارات سريعة متوافقة مع الجوال بدون إلغاء طلبات متوازية
-      const runners = [
-        async () => {
-          const r = await fetchWithTimeout(`https://api.allorigins.win/get?url=${encodeURIComponent(targetUrl)}`, {}, 9500);
-          if (!r.ok) throw new Error("allorigins-get " + r.status);
-          const wrapper = await r.json();
-          if (!wrapper || !wrapper.contents) throw new Error("empty contents");
-          return validateYahooPayload(JSON.parse(wrapper.contents));
-        },
-        async () => {
-          const r = await fetchWithTimeout(`https://api.allorigins.win/raw?url=${encodeURIComponent(targetUrl)}`, {}, 9500);
-          if (!r.ok) throw new Error("allorigins-raw " + r.status);
-          return validateYahooPayload(await r.json());
-        },
-        async () => {
-          const r = await fetchWithTimeout(`https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(targetUrl)}`, {}, 9500);
-          if (!r.ok) throw new Error("codetabs " + r.status);
-          return validateYahooPayload(await r.json());
-        },
-        async () => {
-          const r = await fetchWithTimeout(`https://corsproxy.io/?url=${encodeURIComponent(targetUrl)}`, {}, 9500);
-          if (!r.ok) throw new Error("corsproxy " + r.status);
-          return validateYahooPayload(await r.json());
+      const parseCnbcJson = (data) => {
+        const fq = data && data.FormattedQuoteResult && data.FormattedQuoteResult.FormattedQuote;
+        const item = Array.isArray(fq) ? fq[0] : fq;
+        if (!item || !item.symbol) throw new Error("لم يتم العثور على الرمز");
+        const regPrice = cleanNumeric(item.last);
+        if (!regPrice || regPrice <= 0) throw new Error("لا يوجد سعر متاح للرمز");
+        const prevClose = cleanNumeric(item.previous_day_closing || item.prev_day_closing) || regPrice;
+        let price = regPrice;
+        let changePct = cleanNumeric(item.change_pct);
+        let volume = cleanNumeric(item.volume) || 0;
+
+        // دمج سعر البري-ماركت أو الأفتر-آورز اللحظي إن كان نشطاً
+        const ext = item.ExtendedMktQuote;
+        if (ext && cleanNumeric(ext.last) > 0 && String(item.curmktstatus || "").toUpperCase() !== "REG_MKT") {
+          const extP = cleanNumeric(ext.last);
+          const extChg = cleanNumeric(ext.change_pct);
+          const extVol = cleanNumeric(ext.volume);
+          if (extP > 0) {
+            price = extP;
+            if (extChg != null) {
+              changePct = extChg;
+            } else if (regPrice > 0) {
+              changePct = ((extP - regPrice) / regPrice) * 100;
+            }
+            if (extVol && extVol > 0) volume = extVol;
+          }
         }
+
+        if (changePct == null) {
+          changePct = prevClose > 0 ? ((price - prevClose) / prevClose) * 100 : 0;
+        }
+
+        return {
+          shortName: item.shortName || item.name || symbol,
+          exchangeName: item.exchange || "",
+          price,
+          prevClose,
+          changePct,
+          currVol: volume,
+          dayHigh: cleanNumeric(item.high) || price,
+          dayLow: cleanNumeric(item.low) || price
+        };
+      };
+
+      // CNBC يدعم الاتصال المباشر من المتصفح (CORS *) مع مسارات احتياطية
+      return await resolveFirstSuccess([
+        (async () => {
+          const r = await fetchWithTimeout(cnbcUrl, { cache: "no-store" }, 7500);
+          if (!r.ok) throw new Error("cnbc-direct " + r.status);
+          return parseCnbcJson(await r.json());
+        })(),
+        (async () => {
+          const r = await fetchWithTimeout(`https://api.allorigins.win/raw?url=${encodeURIComponent(cnbcUrl)}`, {}, 9000);
+          if (!r.ok) throw new Error("cnbc-ao " + r.status);
+          return parseCnbcJson(await r.json());
+        })()
+      ]);
+    }
+
+    function parseYahooHistory(data) {
+      if (!data || !data.chart || !Array.isArray(data.chart.result) || !data.chart.result.length) {
+        const desc = data && data.chart && data.chart.error && data.chart.error.description;
+        throw new Error(desc || "رمز السهم غير موجود");
+      }
+      const res = data.chart.result[0];
+      const meta = res.meta || {};
+      const q = (res.indicators && res.indicators.quote && res.indicators.quote[0]) || {};
+      const rawC = q.close || [], rawH = q.high || [], rawL = q.low || [], rawV = q.volume || [];
+      const closes = [], highs = [], lows = [], vols = [];
+      for (let i = 0; i < rawC.length; i++) {
+        if (rawC[i] != null && !isNaN(rawC[i]) && Number(rawC[i]) > 0) {
+          closes.push(Number(rawC[i]));
+          highs.push(Number(rawH[i] ?? rawC[i]));
+          lows.push(Number(rawL[i] ?? rawC[i]));
+          vols.push(Number(rawV[i] ?? 0));
+        }
+      }
+      if (!closes.length) throw new Error("لا توجد شموع تاريخية");
+      return {
+        shortName: meta.shortName || meta.exchangeName || "",
+        exchangeName: meta.exchangeName || "",
+        price: cleanNumeric(meta.regularMarketPrice) || closes[closes.length - 1],
+        prevClose: cleanNumeric(meta.chartPreviousClose || meta.previousClose) || (closes.length >= 2 ? closes[closes.length - 2] : closes[0]),
+        currVol: cleanNumeric(meta.regularMarketVolume) || vols[vols.length - 1] || 0,
+        closes, highs, lows, vols
+      };
+    }
+
+    function parseStooqCsv(csvText) {
+      const lines = String(csvText || "").trim().split(/\r?\n/);
+      if (lines.length < 3 || /^no data/i.test(lines[0]) || /^<!doctype/i.test(lines[0])) {
+        throw new Error("لا توجد بيانات في Stooq");
+      }
+      const rows = [];
+      for (let i = 1; i < lines.length; i++) {
+        const p = lines[i].split(",");
+        if (p.length < 5) continue;
+        const h = Number(p[2]), l = Number(p[3]), c = Number(p[4]), v = Number(p[5] || 0);
+        if (isFinite(c) && c > 0) {
+          rows.push({ h: isFinite(h) ? h : c, l: isFinite(l) ? l : c, c, v: isFinite(v) ? v : 0 });
+        }
+      }
+      if (!rows.length) throw new Error("بيانات Stooq فارغة");
+      const recent = rows.slice(-65);
+      return {
+        shortName: "",
+        exchangeName: "US",
+        price: recent[recent.length - 1].c,
+        prevClose: recent.length >= 2 ? recent[recent.length - 2].c : recent[0].c,
+        currVol: recent[recent.length - 1].v,
+        closes: recent.map(r => r.c),
+        highs: recent.map(r => r.h),
+        lows: recent.map(r => r.l),
+        vols: recent.map(r => r.v)
+      };
+    }
+
+    async function fetchHistoricalCandlesSafe(symbol) {
+      // روابط أحادية المعامل بدون علامة & لتجنب قص الرابط في وسطاء البروكسي
+      const y2Url = `https://query2.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?range=3mo`;
+      const stooqUrl = `https://stooq.com/q/d/l/?s=${encodeURIComponent(symbol.toLowerCase())}.us`;
+
+      const fastBatch = [
+        (async () => {
+          const r = await fetchWithTimeout(`https://api.codetabs.com/v1/proxy/?quest=${encodeURIComponent(stooqUrl)}`, {}, 8500);
+          if (!r.ok) throw new Error("stooq-ct " + r.status);
+          return parseStooqCsv(await r.text());
+        })(),
+        (async () => {
+          const r = await fetchWithTimeout(`https://api.codetabs.com/v1/proxy/?quest=${encodeURIComponent(y2Url)}`, {}, 8500);
+          if (!r.ok) throw new Error("y2-ct " + r.status);
+          return parseYahooHistory(await r.json());
+        })(),
+        (async () => {
+          const r = await fetchWithTimeout(`https://api.allorigins.win/raw?url=${encodeURIComponent(stooqUrl)}`, {}, 9000);
+          if (!r.ok) throw new Error("stooq-ao " + r.status);
+          return parseStooqCsv(await r.text());
+        })(),
+        (async () => {
+          const r = await fetchWithTimeout(`https://api.allorigins.win/get?url=${encodeURIComponent(y2Url)}`, {}, 9500);
+          if (!r.ok) throw new Error("y2-aoget " + r.status);
+          const w = await r.json();
+          if (!w || !w.contents) throw new Error("empty contents");
+          return parseYahooHistory(JSON.parse(w.contents));
+        })()
       ];
 
-      // تجربة أول اثنين بسرعة ثم باقي المسارات إذا تعذرا
-      try {
-        return await resolveFirstSuccess([runners[0](), runners[1]()]);
-      } catch (_) {
-        return await resolveFirstSuccess([runners[2](), runners[3]()]);
-      }
+      return await resolveFirstSuccess(fastBatch);
     }
 
     function calcRsiArray(closes, period = 14) {
-      if (closes.length <= period) return null;
+      if (!closes || closes.length <= period) return null;
       let gains = 0, losses = 0;
       for (let i = closes.length - period; i < closes.length; i++) {
         const diff = closes[i] - closes[i - 1];
@@ -1921,7 +2142,7 @@
 
       if (!sym) {
         box.classList.add("show");
-        body.innerHTML = `<div style="color:#fbbf24;font-size:0.86rem;">اكتب رمز سهم صحيح أولاً (مثلاً: TWG أو AAPL).</div>`;
+        body.innerHTML = `<div style="color:#fbbf24;font-size:0.86rem;">اكتب رمز سهم صحيح أولاً (مثلاً: FBLG أو AAPL).</div>`;
         return;
       }
 
@@ -1931,73 +2152,94 @@
       body.innerHTML = `<div style="color:var(--cyan);font-size:0.88rem;">⏳ جاري فحص <strong>${esc(sym)}</strong> وسحب البيانات اللحظية...</div>`;
       btn.disabled = true;
 
-      // 1. Check if ticker already exists in radar or history (مستوانا)
       const localMatch = (appData.stocks || []).find(s => String(s.symbol || "").toUpperCase() === sym);
       const histMatch = (appData.history || []).find(h => String(h.symbol || "").toUpperCase() === sym);
 
       try {
-        const res = await fetchYahooChartMobileSafe(sym);
-        const meta = res.meta || {};
-        const q = (res.indicators && res.indicators.quote && res.indicators.quote[0]) || {};
-        const rawCloses = q.close || [];
-        const rawHighs = q.high || [];
-        const rawLows = q.low || [];
-        const rawVols = q.volume || [];
+        const [quoteSettled, histSettled] = await Promise.allSettled([
+          fetchCnbcRealtimeQuote(sym),
+          fetchHistoricalCandlesSafe(sym)
+        ]);
 
-        const closes = [], highs = [], lows = [], vols = [];
-        for (let i = 0; i < rawCloses.length; i++) {
-          if (rawCloses[i] != null && !isNaN(rawCloses[i])) {
-            closes.push(Number(rawCloses[i]));
-            highs.push(Number(rawHighs[i] ?? rawCloses[i]));
-            lows.push(Number(rawLows[i] ?? rawCloses[i]));
-            vols.push(Number(rawVols[i] ?? 0));
-          }
+        const liveQ = quoteSettled.status === "fulfilled" ? quoteSettled.value : null;
+        const histD = histSettled.status === "fulfilled" ? histSettled.value : null;
+
+        if (!liveQ && !histD) {
+          throw new Error("تأكد من كتابة رمز السهم الأمريكي بشكل صحيح");
         }
 
-        if (closes.length < 5) throw new Error("بيانات السهم غير كافية للتحليل");
+        const price = Number(liveQ ? liveQ.price : histD.price);
+        const prevClose = Number(liveQ && liveQ.prevClose ? liveQ.prevClose : (histD ? histD.prevClose : price));
+        const changePct = (liveQ && liveQ.changePct != null)
+          ? Number(liveQ.changePct)
+          : (prevClose > 0 ? ((price - prevClose) / prevClose) * 100 : 0);
+        const currVol = Number((liveQ && liveQ.currVol) ? liveQ.currVol : (histD ? histD.currVol : 0));
+        const shortName = (liveQ && liveQ.shortName) || (histD && histD.shortName) || (localMatch && localMatch.name) || "";
+        const exchangeName = (liveQ && liveQ.exchangeName) || (histD && histD.exchangeName) || "";
 
-        const price = Number(meta.regularMarketPrice || closes[closes.length - 1]);
-        const prevClose = Number(meta.chartPreviousClose || meta.previousClose || closes[closes.length - 2] || price);
-        const changePct = prevClose > 0 ? ((price - prevClose) / prevClose) * 100 : 0;
+        const closes = histD ? [...histD.closes] : [prevClose, price];
+        const highs = histD ? [...histD.highs] : [liveQ ? liveQ.dayHigh : price, liveQ ? Math.max(liveQ.dayHigh, price) : price];
+        const lows = histD ? [...histD.lows] : [liveQ ? liveQ.dayLow : price, liveQ ? Math.min(liveQ.dayLow, price) : price];
+        const vols = histD ? [...histD.vols] : [currVol, currVol];
 
         closes[closes.length - 1] = price;
-        const rsi = calcRsiArray(closes, 14);
-        const ma20Slice = closes.slice(-20);
-        const ma20 = ma20Slice.reduce((a, b) => a + b, 0) / ma20Slice.length;
+        if (liveQ) {
+          highs[highs.length - 1] = Math.max(highs[highs.length - 1] || price, liveQ.dayHigh || price, price);
+          lows[lows.length - 1] = Math.min(lows[lows.length - 1] || price, liveQ.dayLow || price, price);
+          if (currVol > 0) vols[vols.length - 1] = Math.max(vols[vols.length - 1] || 0, currVol);
+        }
 
-        // 5-day VWAP approximation
+        const rsi = closes.length > 14 ? calcRsiArray(closes, 14) : (localMatch && localMatch.rsi !== "—" ? Number(localMatch.rsi) : null);
+        const ma20Slice = closes.slice(-20);
+        const ma20 = closes.length >= 5
+          ? (ma20Slice.reduce((a, b) => a + b, 0) / ma20Slice.length)
+          : (localMatch && localMatch.ma20 ? Number(localMatch.ma20) : price);
+
         let tpVol = 0, totVol = 0;
         const startIdx = Math.max(0, closes.length - 5);
         for (let i = startIdx; i < closes.length; i++) {
           const tp = (highs[i] + lows[i] + closes[i]) / 3;
-          tpVol += tp * vols[i];
-          totVol += vols[i];
+          tpVol += tp * (vols[i] || 0);
+          totVol += (vols[i] || 0);
         }
-        const vwap = totVol > 0 ? tpVol / totVol : price;
-        const currVol = Number(meta.regularMarketVolume || vols[vols.length - 1] || 0);
-        const avgVol10 = vols.slice(-10).reduce((a, b) => a + b, 0) / Math.min(10, vols.length);
+        const vwap = (localMatch && localMatch.vwap)
+          ? Number(localMatch.vwap)
+          : (totVol > 0 ? tpVol / totVol : ((highs[highs.length - 1] + lows[lows.length - 1] + price) / 3));
+
+        const avgVol10 = vols.length >= 3
+          ? (vols.slice(-10).reduce((a, b) => a + b, 0) / Math.min(10, vols.length))
+          : currVol;
         const rvol = avgVol10 > 0 ? (currVol / avgVol10) : 1;
+        const vwapDistPct = vwap > 0 ? ((price - vwap) / vwap) * 100 : 0;
 
-        let trackLabel = "⚪ مراقبة (خارج الشروط حالياً)";
+        let trackLabel = "⚪ خارج الشروط حالياً";
         let trackBadge = "b-neu";
-        let verdict = "السهم حالياً في منطقة محايدة؛ انتظر وصوله لمنطقة ارتكاز (RSI ≤ 38 تحت MA20) أو انفجار زخم بفوليوم عالٍ.";
+        let verdict = "السهم حالياً في منطقة محايدة؛ ليس في منطقة ارتكاز (RSI ≤ 42) ولا في بداية موجة زخم آمنة.";
 
-        if (changePct >= 8 && currVol >= 50000) {
-          trackLabel = changePct >= 50 ? "🟠 زخم ممتد (انتظر تراجع)" : "🟠 مسار زخم نشط";
+        if (changePct > 32 || (changePct >= 8 && vwapDistPct > 13) || (changePct >= 8 && rsi != null && rsi > 70)) {
+          trackLabel = "🚫 طار السهم / متضخم (تجنب المطاردة)";
+          trackBadge = "b-stop";
+          verdict = "السهم متضخم ومخاطرة التصريف عالية؛ درع الحماية في الاستراتيجية يستبعد الأسهم الطائرة لتجنب التعليقة.";
+        } else if (changePct >= 5.5 && changePct <= 32 && currVol >= 20000) {
+          trackLabel = "🟠 بداية انطلاقة زخم";
           trackBadge = "b-mom";
-          verdict = price >= vwap
-            ? "زخم إيجابي أعلى الـ VWAP؛ الدخول الآمن عند أول تراجع للـ VWAP أو دعم قريب."
-            : "السهم تحت الـ VWAP حالياً؛ يُفضّل انتظار استرجاع الـ VWAP بثبات قبل الدخول.";
-        } else if (price < ma20 && rsi != null && rsi <= 38) {
-          trackLabel = rsi < 23 ? "🟢 ارتكاز (تطرف بيعي حاد)" : (rsi <= 30 ? "🟢 ارتكاز كلاسيكي" : "🟢 إعادة اختبار دعم");
+          verdict = price >= vwap * 0.98
+            ? "زخم صاعد في منطقة آمنة قرب الـ VWAP؛ مناسب للمضاربة السريعة مع التزام صارم بالوقف (-10%)."
+            : "السهم يتحرك بفوليوم لكنه تحت الـ VWAP حالياً؛ انتظر استرجاع الـ VWAP بثبات قبل الدخول.";
+        } else if (price <= ma20 * 1.04 && rsi != null && rsi <= 42 && changePct > -12) {
+          trackLabel = rsi < 24 ? "🟢 ارتكاز (تطرف بيعي حاد)" : (rsi <= 31 ? "🟢 ارتكاز كلاسيكي" : "🟢 ارتكاز مرن / إعادة اختبار");
           trackBadge = "b-pivot";
-          verdict = "السهم في منطقة ارتكاز وتشبّع بيعي؛ راقب شمعة توقف نزيف وجفاف سيولة مع التزام صارم بالوقف.";
+          verdict = "السهم في منطقة ارتكاز وتشبّع بيعي؛ راقب تماسك الدعم وجفاف السيولة مع التزام بالوقف (-8%).";
+        }
+
+        if (price < 0.40) {
+          verdict += " (⚠️ تنبيه: السعر أقل من $0.40 — مخاطرة تذبذب/شطب عالية ومستبعد من المسح التلقائي للرادار).";
         }
 
         const recentLow = Math.min(...lows.slice(-2));
         const entry = trackBadge === "b-pivot"
           ? Math.max(recentLow * 0.995, price * 0.96)
-          : (changePct >= 50 && vwap < price ? Math.max(vwap, price * 0.92) : price * 0.98);
+          : price * 0.985;
         const stop = entry * (trackBadge === "b-mom" ? 0.90 : 0.92);
         const t10 = entry * 1.10;
         const t20 = entry * 1.20;
@@ -2011,7 +2253,7 @@
                 <span class="badge ${trackBadge}">${trackLabel}</span>
                 ${localMatch ? `<span class="badge b-conf">موجود في الرادار</span>` : ""}${histMatch ? `<span class="badge b-active">مستوانا: ${esc(histMatch.status)}</span>` : ""}
               </div>
-              <div style="font-size:0.78rem;color:var(--muted);margin-top:3px;">${esc(meta.shortName || meta.exchangeName || "")}</div>
+              <div style="font-size:0.78rem;color:var(--muted);margin-top:3px;">${esc(shortName || exchangeName)}</div>
             </div>
             <div style="text-align:left;">
               <div class="price">${fmtPrice(price)}</div>
@@ -2038,7 +2280,7 @@
             <div class="lvl-box"><span class="lbl">+30%</span><span class="val" style="color:#d8b4fe;">${fmtPrice(t30)}</span></div>
           </div>
 
-          <div class="forecast-box" style="margin-bottom:10px;">${verdict}</div>
+          <div class="forecast-box" style="margin-bottom:10px;">${esc(verdict)}</div>
 
           <div class="links-row">
             <a class="ext-link" href="https://www.tradingview.com/chart/?symbol=${encodeURIComponent(sym)}" target="_blank" rel="noopener">📈 TradingView</a>
@@ -2048,7 +2290,7 @@
       } catch (err) {
         if (localMatch) {
           body.innerHTML = `
-            <div style="color:#fbbf24;font-size:0.84rem;margin-bottom:8px;">تعذر السحب اللحظي المباشر من المتصفح، لكن السهم موجود في آخر مسح للرادار:</div>
+            <div style="color:#fbbf24;font-size:0.84rem;margin-bottom:8px;">السهم موجود في آخر مسح للرادار:</div>
             <div class="forecast-box">
               <strong>${esc(localMatch.symbol)}</strong> — السعر: ${fmtPrice(localMatch.price)} | RSI: ${esc(localMatch.rsi)} | الدخول: ${fmtPrice(localMatch.entry)} | الوقف: ${fmtPrice(localMatch.stop)} | +20%: ${fmtPrice(localMatch.target20)}
             </div>
@@ -2056,7 +2298,7 @@
         } else {
           body.innerHTML = `
             <div style="color:#f87171;font-size:0.86rem;margin-bottom:10px;">
-              تعذر سحب بيانات <strong>${esc(sym)}</strong> حالياً (${esc(err.message || "خطأ اتصال")}). تأكد من صحة الرمز أو أعد المحاولة.
+              تعذر سحب بيانات <strong>${esc(sym)}</strong> حالياً (${esc(err.message || "خطأ اتصال")}).
             </div>
             <div class="links-row">
               <button type="button" class="btn btn-cyan" style="padding:6px 12px;font-size:0.8rem;" onclick="runQuickSearch('${esc(sym)}')">🔄 إعادة المحاولة</button>
@@ -2070,11 +2312,22 @@
       }
     }
 
-    /* ---------- GITHUB ACTIONS MANUAL SCAN ---------- */
-    function showBanner(msg) {
+    /* ---------- GITHUB ACTIONS MANUAL SCAN (مع تحديث تلقائي للصفحة ورسالة خضراء) ---------- */
+    function showBanner(msg, variant = "info", autoHideMs = 0) {
       const b = document.getElementById("scanBanner");
+      if (!b) return;
+      if (bannerHideTimer) {
+        clearTimeout(bannerHideTimer);
+        bannerHideTimer = null;
+      }
       document.getElementById("scanBannerText").textContent = msg;
+      b.classList.toggle("success", variant === "success");
       b.classList.add("show");
+      if (autoHideMs > 0) {
+        bannerHideTimer = setTimeout(() => {
+          b.classList.remove("show");
+        }, autoHideMs);
+      }
     }
 
     async function triggerGitHubScan() {
@@ -2164,8 +2417,11 @@
               showBanner("⏳ بانتظار تسجيل تشغيلة المسح الجديدة في GitHub Actions...");
             } else if (run.status === "completed") {
               if (run.conclusion === "success") {
-                showBanner("✅ اكتمل المسح بنجاح! جاري تحديث الأسهم و«مستوانا»...");
-                setTimeout(() => { loadData(); btn.disabled = false; }, 3000);
+                showBanner("✅ اكتمل المسح بنجاح! جاري تحديث الصفحة لعرض الأسهم الجديدة...", "success");
+                try { sessionStorage.setItem(JUST_UPDATED_FLAG, "1"); } catch (_) {}
+                setTimeout(() => {
+                  window.location.reload();
+                }, 1600);
               } else {
                 showBanner(`⚠️ انتهى التشغيل بحالة: ${run.conclusion}`);
                 btn.disabled = false;
@@ -2176,8 +2432,12 @@
             }
           }
         } catch (_) {}
-        if (attempts < 32) setTimeout(poll, 6000);
-        else { showBanner("⌛ استغرق المسح وقتاً أطول من المعتاد — اضغط 🔄 تحديث بعد لحظة."); btn.disabled = false; }
+        if (attempts < 35) setTimeout(poll, 6000);
+        else {
+          showBanner("⌛ استغرق المسح وقتاً أطول من المعتاد — سيتم تحديث الصفحة الآن.");
+          try { sessionStorage.setItem(JUST_UPDATED_FLAG, "1"); } catch (_) {}
+          setTimeout(() => { window.location.reload(); }, 2000);
+        }
       };
       setTimeout(poll, 4500);
     }
@@ -2285,7 +2545,6 @@
     });
 
     document.getElementById("scanNowBtn").addEventListener("click", triggerGitHubScan);
-    document.getElementById("refreshBtn").addEventListener("click", loadData);
     document.getElementById("settingsBtn").addEventListener("click", openPatModal);
     document.getElementById("closeBannerBtn").addEventListener("click", () => {
       document.getElementById("scanBanner").classList.remove("show");
