@@ -32,7 +32,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.cache/pip
-          key: ${{ runner.os }}-pip-stock-radar-v1
+          key: ${{ runner.os }}-pip-stock-radar-v2
           restore-keys: |
             ${{ runner.os }}-pip-
 
@@ -41,7 +41,8 @@ jobs:
 
       - name: Run scanner
         env:
-          FMP_API_KEY: ${{ secrets.FMP_API_KEY }}
+          POLYGON_API_KEY: ${{ secrets.POLYGON_API_KEY }}
+          FINVIZ_API_KEY: ${{ secrets.FINVIZ_API_KEY }}
         run: python scanner.py
 
       - name: Commit updated data
