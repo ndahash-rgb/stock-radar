@@ -927,6 +927,21 @@
         </div>
       </div>
 
+      <!-- فلاتر تشخيص الفترات والمسار (لمعرفة أداء كل فترة ومسار بدقة) -->
+      <div class="controls-row" style="margin-bottom:10px;">
+        <div class="filters" id="perfSessionFilters">
+          <button type="button" class="filter-btn active" data-filter="all">🕒 كل الفترات (<span id="psf-all">0</span>)</button>
+          <button type="button" class="filter-btn" data-filter="pre">🌅 بري-ماركت (<span id="psf-pre">0</span>)</button>
+          <button type="button" class="filter-btn" data-filter="regular">☀️ السوق الرسمي (<span id="psf-reg">0</span>)</button>
+          <button type="button" class="filter-btn" data-filter="after">🌙 أفتر-آورز (<span id="psf-after">0</span>)</button>
+        </div>
+        <div class="filters" id="perfTrackFilters">
+          <button type="button" class="filter-btn active" data-filter="all">كل المسارات</button>
+          <button type="button" class="filter-btn" data-filter="pivot">🟢 ارتكاز</button>
+          <button type="button" class="filter-btn" data-filter="momentum">🟠 زخم</button>
+        </div>
+      </div>
+
       <!-- فلاتر مستوانا + زر تصدير إكسل -->
       <div class="controls-row">
         <div class="filters" id="perfFilters">
@@ -1018,7 +1033,7 @@
     const JUST_UPDATED_FLAG = "radar_just_updated_v1";
 
     let appData = { stocks: [], history: [], ipos: [], earnings: [], news: [] };
-    let activeFilters = { radar: "all", perf: "all", winTier: "all", ipo: "all", earn: "all", news: "all" };
+    let activeFilters = { radar: "all", perf: "all", perfSession: "all", perfTrack: "all", winTier: "all", ipo: "all", earn: "all", news: "all" };
     let bannerHideTimer = null;
 
     function esc(s) {
@@ -1423,6 +1438,37 @@
       return Number(h.change_pct || 0);
     }
 
+    function getTradeSessionCode(h) {
+      if (h && (h.session === "pre" || h.session === "regular" || h.session === "after")) {
+        return h.session;
+      }
+      const s = String((h && h.scanned_at) || "").trim().toUpperCase();
+      const m = s.match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/);
+      if (m) {
+        let hr = Number(m[1]) % 12;
+        if (m[3] === "PM") hr += 12;
+        const mins = hr * 60 + Number(m[2]);
+        if (mins >= 705 && mins < 1050) return "pre";
+        if (mins >= 1050) return "regular";
+        if (mins <= 255) return "after";
+      }
+      return "regular";
+    }
+
+    function getTradeSessionLabel(h) {
+      const code = getTradeSessionCode(h);
+      if (code === "pre") return "🌅 بري-ماركت";
+      if (code === "after") return "🌙 أفتر-آورز";
+      return "☀️ السوق الرسمي";
+    }
+
+    function getTradeSessionPlain(h) {
+      const code = getTradeSessionCode(h);
+      if (code === "pre") return "بري-ماركت";
+      if (code === "after") return "أفتر-آورز";
+      return "السوق الرسمي";
+    }
+
     function formatArabicDayLabel(dateStr) {
       if (!dateStr || dateStr === "غير محدد") return "تاريخ غير محدد";
       try {
@@ -1439,16 +1485,12 @@
     function buildPerfCardHtml(h, tradeAmt) {
       const cls = classifyHistoryStatus(h);
       const isOpenT10 = (cls === "t10" && !h.closed);
-      const stRaw = String(h.status || "");
-      const neutralTxt = stRaw.includes("تأمين")
-        ? "🛡️ محايد (تأمين الدخول 0%)"
-        : (stRaw.includes("المدة") ? "⚪ محايد (انتهت المدة)" : "⚪ محايد (انتهى اليوم)");
-      const activeTxt = (h.be_armed || stRaw.includes("مؤمّن")) ? "🛡️ نشط (مؤمّن عند الدخول)" : "🔵 نشط";
+      const neutralTxt = String(h.status || "").includes("المدة") ? "⚪ محايد (انتهت المدة)" : "⚪ محايد (انتهى اليوم)";
       const badgeMap = {
         t30: ["b-t30", "🚀 حقق هدف 30%"],
         t20: ["b-t20", "🎯 حقق هدف 20%"],
         t10: ["b-t10", isOpenT10 ? "✅ حقق +10% (يلاحق +20%)" : "✅ حقق هدف 10%"],
-        active: ["b-active", activeTxt],
+        active: ["b-active", "🔵 نشط"],
         stop: ["b-stop", `🛑 ضرب الوقف (${getStopLossPct(h)}%)`],
         neutral: ["b-neutral", neutralTxt]
       };
@@ -1468,6 +1510,7 @@
               <div class="sym-row">
                 <span class="sym">${esc(h.symbol)}</span>
                 <span class="badge ${isPivot ? "b-pivot" : "b-mom"}">${isPivot ? "ارتكاز" : "زخم"}</span>
+                <span class="badge b-neu">${esc(getTradeSessionLabel(h))}</span>
                 <span class="badge ${bCls}">${bTxt}</span>
               </div>
               <div style="font-size:0.75rem;color:var(--muted);margin-top:4px;">${esc(h.date || "")} | ${esc(h.scanned_at || "")} ${h.closed ? "• مغلقة" : "• مفتوحة"}</div>
@@ -1549,7 +1592,20 @@
     }
 
     function renderPerf() {
-      const list = appData.history || [];
+      const fullHistory = appData.history || [];
+      // تحديث عدادات الفترات الإجمالية دائماً
+      const trackFilteredForCounts = activeFilters.perfTrack === "all"
+        ? fullHistory
+        : fullHistory.filter(h => h.track === activeFilters.perfTrack);
+      document.getElementById("psf-all").textContent = trackFilteredForCounts.length;
+      document.getElementById("psf-pre").textContent = trackFilteredForCounts.filter(h => getTradeSessionCode(h) === "pre").length;
+      document.getElementById("psf-reg").textContent = trackFilteredForCounts.filter(h => getTradeSessionCode(h) === "regular").length;
+      document.getElementById("psf-after").textContent = trackFilteredForCounts.filter(h => getTradeSessionCode(h) === "after").length;
+
+      // تصفية السجل حسب الفترة والمسار المختارين لإعادة حساب الـ KPIs والربح والخسارة بدقة تشخيصية
+      const list = trackFilteredForCounts.filter(h =>
+        activeFilters.perfSession === "all" ? true : getTradeSessionCode(h) === activeFilters.perfSession
+      );
       const tradeAmt = getSimTradeAmount();
       let c30 = 0, c20 = 0, c10 = 0, cAct = 0, cStop = 0, cNeu = 0;
       let sumMax = 0;
@@ -1615,7 +1671,7 @@
       }
 
       // تحديث KPIs
-      document.getElementById("cnt-perf").textContent = list.length;
+      document.getElementById("cnt-perf").textContent = fullHistory.length;
       document.getElementById("kpi-total").textContent = list.length;
       document.getElementById("kpi-wins").textContent = wins;
       document.getElementById("kpi-wins-sub").textContent = `+30%: ${c30} | +20%: ${c20} | +10%: ${c10}`;
@@ -1644,8 +1700,12 @@
       }
 
       const container = document.getElementById("perfList");
+      if (!fullHistory.length) {
+        container.innerHTML = `<div class="empty-state"><strong>تم تصفير سجل «مستوانا» بنجاح ✨</strong><br/>يبدأ تسجيل جميع الأسهم المختارة في كل الفترات (بري-ماركت، السوق الرسمي، أفتر-آورز) مع افتتاح البري-ماركت (12:00 ظهراً بتوقيت السعودية).</div>`;
+        return;
+      }
       if (!list.length) {
-        container.innerHTML = `<div class="empty-state"><strong>تم تصفير سجل «مستوانا» بنجاح ✨</strong><br/>يبدأ الرصد والمتابعة الجديدة تلقائياً مع افتتاح البري-ماركت (12:00 ظهراً بتوقيت السعودية).</div>`;
+        container.innerHTML = `<div class="empty-state">لا توجد صفقات مسجلة في هذه الفترة / المسار حتى الآن.</div>`;
         return;
       }
 
@@ -1710,10 +1770,11 @@
         return {
           "التاريخ": h.date || "",
           "وقت الرصد": h.scanned_at || "",
+          "فترة السوق": h.session_label || getTradeSessionPlain(h),
           "الرمز": h.symbol || "",
           "المسار": h.track === "pivot" ? "ارتكاز" : "زخم",
           "التصنيف": cls === "stop" ? `ضرب الوقف (${getStopLossPct(h)}%)` : (cls === "t10" && !h.closed ? "نجاح +10% (مفتوحة تلاحق +20%)" : (categoryLabel[cls] || "محايد")),
-          "الحالة": h.status || (cls === "neutral" ? "محايد (انتهى اليوم)" : ""),
+          "الحالة": cls === "neutral" ? "محايد (انتهى اليوم)" : (h.status || ""),
           "سعر الإشارة": h.signal_price ?? "",
           "سعر الدخول": h.entry ?? "",
           "الوقف": h.stop ?? "",
@@ -1787,12 +1848,53 @@
       }));
 
       // تصدير ملف Excel حقيقي (.xlsx) عبر SheetJS إذا كان متاحاً
+      // جدول تشخيص الفترات والمسارات (بري-ماركت / رسمي / أفتر × ارتكاز / زخم)
+      const bySessTrack = {};
+      sortedHist.forEach(h => {
+        const sPlain = h.session_label || getTradeSessionPlain(h);
+        const tPlain = h.track === "pivot" ? "ارتكاز" : "زخم";
+        const key = `${sPlain} | ${tPlain}`;
+        if (!bySessTrack[key]) {
+          bySessTrack[key] = { sess: sPlain, track: tPlain, total: 0, t30: 0, t20: 0, t10: 0, stop: 0, neu: 0, act: 0, pnl: 0 };
+        }
+        const g = bySessTrack[key];
+        const cls = classifyHistoryStatus(h);
+        g.total++;
+        if (cls === "t30") g.t30++;
+        else if (cls === "t20") g.t20++;
+        else if (cls === "t10") g.t10++;
+        else if (cls === "stop") g.stop++;
+        else if (cls === "neutral") g.neu++;
+        else g.act++;
+        g.pnl += tradeAmt * (calcTradeSimPct(h) / 100);
+      });
+      const sessDiagRows = Object.values(bySessTrack).map(g => {
+        const wins = g.t30 + g.t20 + g.t10;
+        const dec = wins + g.stop;
+        return {
+          "فترة السوق": g.sess,
+          "المسار": g.track,
+          "إجمالي الصفقات": g.total,
+          "إجمالي النجاح": wins,
+          "هدف +30%": g.t30,
+          "هدف +20%": g.t20,
+          "هدف +10%": g.t10,
+          "ضرب الوقف": g.stop,
+          "محايد": g.neu,
+          "نشط": g.act,
+          "نسبة النجاح الصافية %": dec > 0 ? Math.round((wins / dec) * 100) + "%" : "—",
+          [`الصافي ($) على ${tradeAmt}$`]: Number(g.pnl.toFixed(2))
+        };
+      });
+
       if (window.XLSX) {
         const wb = XLSX.utils.book_new();
         const wsHist = XLSX.utils.json_to_sheet(histRows.length ? histRows : [{ "ملاحظة": "لا توجد صفقات في مستوانا حالياً" }]);
+        const wsDiag = XLSX.utils.json_to_sheet(sessDiagRows.length ? sessDiagRows : [{ "ملاحظة": "لا توجد بيانات فترات بعد" }]);
         const wsDaily = XLSX.utils.json_to_sheet(dailyRows.length ? dailyRows : [{ "ملاحظة": "لا توجد بيانات يومية" }]);
         const wsRadar = XLSX.utils.json_to_sheet(radarRows.length ? radarRows : [{ "ملاحظة": "لا توجد أسهم نشطة في الرادار حالياً" }]);
         XLSX.utils.book_append_sheet(wb, wsHist, "سجل مستوانا");
+        XLSX.utils.book_append_sheet(wb, wsDiag, "تحليل الفترات والمسارات");
         XLSX.utils.book_append_sheet(wb, wsDaily, "ملخص الأيام والربح");
         XLSX.utils.book_append_sheet(wb, wsRadar, "الرادار الحالي");
         XLSX.writeFile(wb, `stock_radar_${todayTag}.xlsx`);
@@ -2479,6 +2581,8 @@
     }
 
     bindFilters("radarFilters", "radar", renderRadar);
+    bindFilters("perfSessionFilters", "perfSession", renderPerf);
+    bindFilters("perfTrackFilters", "perfTrack", renderPerf);
     bindFilters("perfFilters", "perf", () => {
       if (activeFilters.perf === "wins") {
         activeFilters.winTier = "all";

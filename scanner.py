@@ -1,4 +1,4 @@
-# Stock Radar Scanner — Loss-Protection, Smart Timing, +6% Breakeven & 8/Day Cap Edition (v7)
+# Stock Radar Scanner — Authentic Faisal Strategy (All-Session Logging + Pre-Market Pivot + 3x3 Stability)
 import os
 import re
 import io
@@ -57,6 +57,12 @@ KSA_TZ = timezone(timedelta(hours=3))
 NY_TZ = ZoneInfo("America/New_York")
 
 PERF_START_DATE = "2026-12-17"  # تصفير مستوانا وبدء الرصد النظيف من بري-ماركت الخميس 2026-12-17 (12:00 ظهراً بتوقيت السعودية)
+SESSION_LABELS_AR = {
+    "pre": "بري-ماركت",
+    "regular": "السوق الرسمي",
+    "after": "أفتر-آورز",
+    "closed": "مغلق"
+}
 HISTORY_RETENTION_DAYS = 90
 MAX_HISTORY_ITEMS = 500
 PIVOT_MAX_HOLD_DAYS = 7
@@ -74,26 +80,13 @@ MAX_RADAR_MOMENTUM = 3
 MAX_RADAR_PIVOT = 3
 STABILITY_MARGIN = 5.0               # هامش الاستقرار: لا يُستبدل سهم الرادار السليم إلا ببديل يتفوق عليه بـ 5 نقاط فأكثر
 
-# حدود الضبط اليومي وجودة الإشارات وتأمين الربح المبكر (حماية المحفظة من الإفراط والانعكاس)
-MAX_DAILY_HISTORY_TRADES = 8         # سقف صفقات «مستوانا» في اليوم الواحد (لأعلى الإشارات تقييماً فقط)
-MAX_DAILY_MOMENTUM_TRADES = 5        # حد أقصى لصفقات الزخم المسجلة يومياً في مستوانا
-MAX_DAILY_PIVOT_TRADES = 4           # حد أقصى لصفقات الارتكاز المسجلة يومياً في مستوانا
-MIN_RADAR_SCORE = 56.0               # الحد الأدنى لظهور السهم في تبويب الرادار
-MIN_HISTORY_SCORE = 60.0             # الحد الأدنى لاعتماد الصفقة في سجل مستوانا
-BREAKEVEN_TRIGGER_PCT = 6.0          # نقل الوقف تلقائياً إلى نقطة الدخول (0% خسارة) بمجرد وصول السهم +6%
-
-# فصل نظيف لنطاقات RSI (14) بين المسارين لمنع ارتدادات الترند الهابط في الزخم وانهيارات التخفيف في الارتكاز
-MIN_MOMENTUM_RSI = 48.0              # منع أسهم الاتجاه الهابط المكسور (مثل RSI 38) من دخول مسار الزخم
-MAX_MOMENTUM_RSI = 70.0              # استبعاد الأسهم المتشبعة شرائياً (RSI > 70)
-MIN_PIVOT_RSI = 12.0                 # أرضية صلبة للارتكاز لمنع انهيارات الشطب/التخفيف الشاذة (مثل RSI < 12)
-MAX_PIVOT_RSI = 42.0                 # سقف منطقة الارتكاز وإعادة الاختبار
-
-# دروع الحماية من الأسهم التي طارت ومصائد التصريف (Anti-FOMO / Anti-Backside Dump Shields)
+# دروع الحماية من الأسهم التي طارت (Anti-FOMO / Anti-Backside Dump Shields)
 MAX_MOMENTUM_GAIN_PCT = 32.0         # استبعاد أي سهم طار فوق +32% اليوم نهائياً
-MAX_INTRADAY_HIGH_SPIKE_PCT = 38.0   # استبعاد أي سهم سبق له الطيران فوق +38% خلال الجلسة ثم تراجع
-MAX_DRAWDOWN_FROM_HIGH_PCT = 8.5     # استبعاد أي سهم هبط أكثر من 8.5% من قمة اليوم (بداية موجة خلفية هابطة)
+MAX_INTRADAY_HIGH_SPIKE_PCT = 38.0   # استبعاد أي سهم سبق له الطيران فوق +38% خلال الجلسة ثم تراجع (موجة تصريف خلفية)
+MAX_DRAWDOWN_FROM_HIGH_PCT = 12.0    # استبعاد أي سهم هبط أكثر من 12% من قمة اليوم
 MAX_VWAP_EXTENSION_PCT = 13.0        # استبعاد أي سهم مبتعد أكثر من 13% فوق الـ VWAP اللحظي
 MAX_3DAY_RUNUP_PCT = 42.0            # استبعاد الأسهم المتضخمة بأكثر من +42% خلال آخر 3 أيام
+MAX_MOMENTUM_RSI = 70.0              # استبعاد الأسهم المتشبعة شرائياً (RSI > 70)
 
 FLOAT_CACHE = {}
 REAL_FLOAT_CONFIRMED = set()  # يميز الفلوت الحر الحقيقي عن إجمالي الأسهم القائمة (Outstanding)
@@ -689,20 +682,19 @@ def fetch_merged_intraday_5m(symbol, from_date, to_date, yf_period="2d"):
 
 
 def _recalc_momentum_levels_after_vwap(s, true_vwap):
-    """ضبط الدخول الآمن فوق الـ VWAP مباشرةً واستبعاد أي سهم طار أو كسر الـ VWAP"""
+    """ضبط الدخول الآمن قرب الـ VWAP واستبعاد أي سهم طار وابتعد عن الـ VWAP نهائياً"""
     if s.get("track") != "momentum" or not true_vwap or true_vwap <= 0:
         return
     price = float(s.get("price") or 0)
     if price <= 0:
         return
     dist_pct = ((price - true_vwap) / true_vwap) * 100.0
-    # في الزخم نشترط الثبات الفعلي أعلى الـ VWAP (بهامش تلامس لا يتجاوز -0.4% فقط) وعدم التمدد فوق +13%
-    if dist_pct > MAX_VWAP_EXTENSION_PCT or dist_pct < -0.4:
+    if dist_pct > MAX_VWAP_EXTENSION_PCT or dist_pct < -2.0:
         s["overextended_or_broken"] = True
         return
 
     s["overextended_or_broken"] = False
-    new_entry = round(min(price, max(true_vwap, price * 0.985)), 3) if dist_pct <= 4.0 else round(price * 0.98, 3)
+    new_entry = round(max(true_vwap, price * 0.985), 3) if dist_pct <= 4.0 else round(price * 0.98, 3)
     s["entry"] = new_entry
     s["stop"] = round(new_entry * 0.90, 3)
     s["target10"] = round(new_entry * 1.10, 3)
@@ -711,7 +703,7 @@ def _recalc_momentum_levels_after_vwap(s, true_vwap):
 
 
 def enrich_with_intraday_vwap(stocks):
-    """حساب الـ VWAP اللحظي وفحص التماسك على فريم 5 دقائق لكلا المسارين (منع الدخول أثناء الشموع البيعية النشطة)"""
+    """حساب الـ VWAP اللحظي وفحص قمة اليوم لاكتشاف الأسهم التي طارت وبدأت التصريف الخلفي (Backside Dump)"""
     if not stocks:
         return stocks
 
@@ -721,7 +713,6 @@ def enrich_with_intraday_vwap(stocks):
 
     for s in stocks:
         sym = s["symbol"]
-        is_closed_sess = (s.get("session") == "closed")
         try:
             bars = fetch_merged_intraday_5m(sym, from_str, today_ny_str, yf_period="2d")
             if not bars:
@@ -747,9 +738,9 @@ def enrich_with_intraday_vwap(stocks):
 
                 live_prc = float(s.get("price") or today_bars[-1]["close"])
                 today_high = max(max(float(b["high"]) for b in today_bars), live_prc)
-                today_low = min(min(float(b["low"]) for b in today_bars), live_prc)
                 prev_c = float(s.get("prev_close_ref") or 0)
 
+                # كشف السهم الذي طار خلال الجلسة (+38%+) أو نزل من قمته اليومية (>12%) لتجنب طيحته العالية
                 intraday_peak_pct = (((today_high - prev_c) / prev_c) * 100.0) if prev_c > 0 else 0.0
                 drawdown_from_high = (((today_high - live_prc) / today_high) * 100.0) if today_high > 0 else 0.0
 
@@ -761,44 +752,19 @@ def enrich_with_intraday_vwap(stocks):
                 bar_rng = max(bar_high - bar_low, 1e-6)
                 upper_wick_ratio = (bar_high - max(bar_open, bar_close)) / bar_rng
 
-                prev_bar = today_bars[-2] if len(today_bars) >= 2 else last_bar
-                prev_b_open = float(prev_bar["open"] or prev_bar["close"])
-                prev_b_close = float(prev_bar["close"])
-                two_red_5m = (len(today_bars) >= 2 and bar_close < bar_open and prev_b_close < prev_b_open)
-
                 bar_drop_pct = ((bar_close - bar_open) / max(bar_open, 1e-6)) * 100.0
                 live_drop_pct = ((live_prc - bar_open) / max(bar_open, 1e-6)) * 100.0
-                is_shooting_star_dump = (upper_wick_ratio >= 0.58 and bar_close <= bar_open and ((bar_high - bar_low) / max(bar_low, 1e-6) * 100.0) >= 3.5)
+                is_shooting_star_dump = (upper_wick_ratio >= 0.60 and bar_close <= bar_open and ((bar_high - bar_low) / max(bar_low, 1e-6) * 100.0) >= 4.0)
 
-                if s.get("track") == "momentum":
-                    # الزخم: منع الدخول على شمعة 5 دقائق بيعية أو كسر للـ VWAP أو تراجع خلفي > 8.5% من القمة
-                    active_5m_selling = (not is_closed_sess) and (
-                        bar_drop_pct <= -0.7
-                        or live_drop_pct <= -0.9
-                        or live_prc < bar_close * 0.993
-                        or (two_red_5m and live_prc <= bar_open)
-                    )
-                    s["last_5m_dump"] = (
-                        active_5m_selling
-                        or is_shooting_star_dump
-                        or (intraday_peak_pct > MAX_INTRADAY_HIGH_SPIKE_PCT)
-                        or (drawdown_from_high > MAX_DRAWDOWN_FROM_HIGH_PCT)
-                    )
-                    _recalc_momentum_levels_after_vwap(s, true_vwap)
-                else:
-                    # الارتكاز: اشتراط توقف النزيف لحظياً على فريم 5 دقائق (شمعة خضراء/دوجي أو تماسك قرب VWAP وارتداد عن قاع اليوم)
-                    if not is_closed_sess:
-                        at_dead_low = (today_high > today_low * 1.01) and (live_prc <= today_low * 1.004)
-                        green_or_doji_5m = (bar_close >= bar_open * 0.998) and (live_prc >= bar_open * 0.997)
-                        holding_near_vwap = (true_vwap > 0) and (live_prc >= true_vwap * 0.990) and (bar_drop_pct > -0.8)
-                        bleeding_5m = (
-                            bar_drop_pct <= -1.2
-                            or live_drop_pct <= -1.4
-                            or (two_red_5m and live_prc <= bar_close)
-                            or (true_vwap > 0 and live_prc < true_vwap * 0.968 and bar_close <= bar_open)
-                            or at_dead_low
-                        )
-                        s["pivot_intraday_bleeding"] = bool(bleeding_5m or not (green_or_doji_5m or holding_near_vwap))
+                s["last_5m_dump"] = (
+                    (bar_drop_pct <= -2.8)
+                    or (live_drop_pct <= -3.2)
+                    or is_shooting_star_dump
+                    or (intraday_peak_pct > MAX_INTRADAY_HIGH_SPIKE_PCT)
+                    or (drawdown_from_high > MAX_DRAWDOWN_FROM_HIGH_PCT)
+                )
+
+                _recalc_momentum_levels_after_vwap(s, true_vwap)
         except Exception as e:
             print(f"[INTRADAY VWAP] Error ({sym}): {e}")
             continue
@@ -1208,6 +1174,7 @@ def fetch_tradingview_live_movers(session):
     queries = []
     scode = session["code"]
     if scode == "pre":
+        # 1) زخم البري-ماركت
         queries.append((
             base_filters + [
                 {"left": "premarket_close", "operation": "in_range", "right": [MIN_PRICE_MOMENTUM, MAX_PRICE_MOMENTUM]},
@@ -1216,7 +1183,18 @@ def fetch_tradingview_live_movers(session):
             ],
             "premarket_volume", "desc", 90
         ))
+        # 2) ارتكاز البري-ماركت النشط (أسهم القاع المتشبعة بيعياً التي بدأت تتحرك في البري-ماركت)
+        queries.append((
+            base_filters + [
+                {"left": "premarket_close", "operation": "in_range", "right": [MIN_PRICE_PIVOT, MAX_PRICE_PIVOT]},
+                {"left": "RSI", "operation": "in_range", "right": [10, 42.5]},
+                {"left": "premarket_change", "operation": "in_range", "right": [-10.0, 7.5]},
+                {"left": "premarket_volume", "operation": "greater", "right": 1000}
+            ],
+            "premarket_volume", "desc", 70
+        ))
     elif scode == "after":
+        # 1) زخم الأفتر-آورز
         queries.append((
             base_filters + [
                 {"left": "postmarket_close", "operation": "in_range", "right": [MIN_PRICE_MOMENTUM, MAX_PRICE_MOMENTUM]},
@@ -1224,6 +1202,16 @@ def fetch_tradingview_live_movers(session):
                 {"left": "postmarket_volume", "operation": "greater", "right": 12000}
             ],
             "postmarket_volume", "desc", 90
+        ))
+        # 2) ارتكاز الأفتر-آورز النشط
+        queries.append((
+            base_filters + [
+                {"left": "postmarket_close", "operation": "in_range", "right": [MIN_PRICE_PIVOT, MAX_PRICE_PIVOT]},
+                {"left": "RSI", "operation": "in_range", "right": [10, 42.5]},
+                {"left": "postmarket_change", "operation": "in_range", "right": [-10.0, 7.5]},
+                {"left": "postmarket_volume", "operation": "greater", "right": 1000}
+            ],
+            "postmarket_volume", "desc", 70
         ))
     else:
         queries.append((
@@ -1244,16 +1232,15 @@ def fetch_tradingview_live_movers(session):
             "relative_volume_10d_calc", "desc", 70
         ))
 
-    # استعلام مخصص لمرشحي الارتكاز (RSI بين 12 و 42) يعمل في السوق الرسمي أو الإغلاق فقط لتجنب ذيول البري-ماركت
-    if scode in ("regular", "closed"):
-        queries.append((
-            base_filters + [
-                {"left": "close", "operation": "in_range", "right": [MIN_PRICE_PIVOT, MAX_PRICE_PIVOT]},
-                {"left": "RSI", "operation": "in_range", "right": [MIN_PIVOT_RSI, MAX_PIVOT_RSI]},
-                {"left": "volume", "operation": "greater", "right": 10000}
-            ],
-            "RSI", "asc", 80
-        ))
+    # استعلام شامل لمرشحي الارتكاز في كل الجلسات (البري-ماركت، السوق الرسمي، الأفتر-آورز)
+    queries.append((
+        base_filters + [
+            {"left": "close", "operation": "in_range", "right": [MIN_PRICE_PIVOT, MAX_PRICE_PIVOT]},
+            {"left": "RSI", "operation": "in_range", "right": [10, 42.5]},
+            {"left": "volume", "operation": "greater", "right": 5000}
+        ],
+        "RSI", "asc", 80
+    ))
 
     discovered = {}
     tv_headers = dict(BROWSER_HEADERS)
@@ -1303,14 +1290,27 @@ def fetch_tradingview_live_movers(session):
                 ah_c, ah_chg, ah_vol = parse_num(d[15]), parse_num(d[16]), parse_num(d[17])
                 sector_tv = str(d[18] or "غير محدد")
 
-                if scode == "pre" and pm_c and pm_c > 0:
-                    live_p = pm_c
-                    live_pct = pm_chg if pm_chg is not None else reg_chg
-                    live_v = pm_vol if (pm_vol and pm_vol > 0) else reg_vol
-                elif scode == "after" and ah_c and ah_c > 0:
-                    live_p = ah_c
-                    live_pct = ah_chg if ah_chg is not None else reg_chg
-                    live_v = ah_vol if (ah_vol and ah_vol > 0) else reg_vol
+                rt_ok = True
+                if scode == "pre":
+                    if pm_c and pm_c > 0 and pm_vol and pm_vol > 0:
+                        live_p = pm_c
+                        live_pct = pm_chg if pm_chg is not None else (((pm_c - reg_c) / reg_c * 100.0) if reg_c else 0.0)
+                        live_v = pm_vol
+                    else:
+                        live_p = reg_c
+                        live_pct = 0.0
+                        live_v = reg_vol
+                        rt_ok = False
+                elif scode == "after":
+                    if ah_c and ah_c > 0 and ah_vol and ah_vol > 0:
+                        live_p = ah_c
+                        live_pct = ah_chg if ah_chg is not None else (((ah_c - reg_c) / reg_c * 100.0) if reg_c else 0.0)
+                        live_v = ah_vol
+                    else:
+                        live_p = reg_c
+                        live_pct = 0.0
+                        live_v = reg_vol
+                        rt_ok = False
                 else:
                     live_p = reg_c
                     live_pct = reg_chg
@@ -1319,7 +1319,7 @@ def fetch_tradingview_live_movers(session):
                 if not live_p or live_p < MIN_PRICE_MOMENTUM or live_p > MAX_PRICE_MOMENTUM:
                     continue
 
-                if sym not in discovered or abs(live_pct or 0) > abs(discovered[sym].get("live_pct") or 0):
+                if sym not in discovered or (rt_ok and not discovered[sym].get("rt_confirmed")) or abs(live_pct or 0) > abs(discovered[sym].get("live_pct") or 0):
                     discovered[sym] = {
                         "symbol": sym,
                         "companyName": str(d[1] or sym),
@@ -1335,7 +1335,7 @@ def fetch_tradingview_live_movers(session):
                         "rsi_fv": rsi_tv,
                         "vwap_hint": vwap_tv,
                         "sma20_hint": sma20_tv,
-                        "rt_confirmed": True
+                        "rt_confirmed": rt_ok
                     }
         except Exception as e:
             print(f"[TV-SCAN] Error ({sort_col}): {e}")
@@ -1449,15 +1449,15 @@ def fetch_finviz_elite_candidates(session):
         }
 
         if 3.0 <= pct <= MAX_MOMENTUM_GAIN_PCT and (pct >= 5.0 or vol >= min_vol_mom or rvol >= 1.4):
-            if (rsi_hint is None or MIN_MOMENTUM_RSI <= rsi_hint <= MAX_MOMENTUM_RSI) and is_float_allowed("momentum", flt, sym):
+            if is_float_allowed("momentum", flt, sym):
                 obj_m = dict(item)
                 # مكافأة الموجة المبكرة الآمنة (+5% إلى +22%) بدل الأسهم المتضخمة
                 sweet_gain = 22.0 if (6.0 <= pct <= 22.0) else (14.0 if pct < 6.0 else max(6.0, 32.0 - pct))
                 obj_m["_rank"] = sweet_gain + min(vol / 250_000, 20.0) + min(rvol * 3.0, 18.0)
                 momentum_pool[sym] = obj_m
 
-        if session["code"] in ("regular", "closed") and MIN_PRICE_PIVOT <= prc <= MAX_PRICE_PIVOT and -12.0 <= pct <= 3.5 and vol >= 10_000:
-            if (rsi_hint is None or MIN_PIVOT_RSI <= rsi_hint <= MAX_PIVOT_RSI) and is_float_allowed("pivot", flt, sym):
+        if MIN_PRICE_PIVOT <= prc <= MAX_PRICE_PIVOT and -22.0 <= pct <= 3.5 and vol >= 5_000:
+            if (rsi_hint is None or rsi_hint <= 43.0) and is_float_allowed("pivot", flt, sym):
                 obj_p = dict(item)
                 micro_bonus = 6.0 if (flt and flt <= 12_000_000) else 0.0
                 rsi_bonus = max(0.0, (40.0 - rsi_hint) * 0.6) if rsi_hint is not None else 0.0
@@ -2140,7 +2140,7 @@ def compute_quality_score(s):
         else:
             score += 7.0
 
-        if MIN_PIVOT_RSI <= rsi < 24:
+        if rsi < 24:
             score += 26.0
         elif rsi <= 31:
             score += 22.0
@@ -2356,7 +2356,7 @@ def select_and_rank_stocks(stock_list, session, incumbent_syms=None):
         sym = s.get("symbol")
         if not sym or sym in seen_syms or sym in HARD_DISQUALIFIED_SYMS:
             continue
-        if s.get("overextended_or_broken") or s.get("last_5m_dump") or s.get("pivot_intraday_bleeding") or s.get("watchlist_only"):
+        if s.get("overextended_or_broken") or s.get("last_5m_dump") or s.get("watchlist_only"):
             HARD_DISQUALIFIED_SYMS.add(sym)
             continue
         status_str = str(s.get("status", ""))
@@ -2366,27 +2366,19 @@ def select_and_rank_stocks(stock_list, session, incumbent_syms=None):
         if s.get("red_flag"):
             HARD_DISQUALIFIED_SYMS.add(sym)
             continue
-        rsi_num = parse_num(s.get("rsi"))
         if s.get("track") == "momentum":
-            if rsi_num is not None and (rsi_num < MIN_MOMENTUM_RSI or rsi_num > MAX_MOMENTUM_RSI):
-                HARD_DISQUALIFIED_SYMS.add(sym)
-                continue
             m_sp = re.search(r"\+(\d+)%", status_str)
             if m_sp and float(m_sp.group(1)) > MAX_MOMENTUM_GAIN_PCT:
                 HARD_DISQUALIFIED_SYMS.add(sym)
                 continue
             if s.get("vwap") and float(s["vwap"]) > 0:
                 dist_v = ((float(s["price"]) - float(s["vwap"])) / float(s["vwap"])) * 100.0
-                if dist_v > MAX_VWAP_EXTENSION_PCT or dist_v < -0.4:
+                if dist_v > MAX_VWAP_EXTENSION_PCT or dist_v < -2.0:
                     HARD_DISQUALIFIED_SYMS.add(sym)
                     continue
-        elif s.get("track") == "pivot":
-            if rsi_num is None or rsi_num < MIN_PIVOT_RSI or rsi_num > MAX_PIVOT_RSI:
-                HARD_DISQUALIFIED_SYMS.add(sym)
-                continue
         s["score"] = compute_quality_score(s)
         build_stock_forecast(s)
-        if float(s.get("score") or 0.0) < MIN_RADAR_SCORE:
+        if float(s.get("score") or 0.0) < 50.0:
             continue
         seen_syms.add(sym)
         qualified.append(s)
@@ -2506,14 +2498,11 @@ def merge_daily_stocks(old_stocks, new_stocks, session, incumbent_syms=None):
         if s.get("track") == "momentum" and s.get("session") != session["code"]:
             continue
         sym = s["symbol"]
-        if s.get("track") == "pivot" and session["code"] in ("pre", "after"):
-            continue
-        if sym in HARD_DISQUALIFIED_SYMS or s.get("last_5m_dump") or s.get("overextended_or_broken") or s.get("pivot_intraday_bleeding"):
+        if sym in HARD_DISQUALIFIED_SYMS or s.get("last_5m_dump") or s.get("overextended_or_broken"):
             HARD_DISQUALIFIED_SYMS.add(sym)
             continue
         s.pop("overextended_or_broken", None)
         s.pop("last_5m_dump", None)
-        s.pop("pivot_intraday_bleeding", None)
         f_num = parse_shares_str(s.get("float"))
         if f_num is None:
             f_num = get_float_num(sym)
@@ -2563,64 +2552,55 @@ def _parse_history_start_ny(h):
     return None
 
 
+def _infer_session_from_ksa_time(scanned_at_str):
+    """استنتاج فترة السوق (pre / regular / after) من وقت الرصد بتوقيت السعودية عند غياب الحقل"""
+    s = str(scanned_at_str or "").strip().upper()
+    if not s:
+        return "regular"
+    try:
+        dt_t = datetime.strptime(s, "%I:%M %p")
+        mins_ksa = dt_t.hour * 60 + dt_t.minute
+        # بتوقيت السعودية: البري-ماركت 12:00 ظهراً (720) -> 05:29 م (1049) | الرسمي 05:30 م (1050) -> 11:59 م (1439) | الأفتر 12:00 ص (0) -> 04:15 ص (255)
+        if 705 <= mins_ksa < 1050:
+            return "pre"
+        if mins_ksa >= 1050:
+            return "regular"
+        if mins_ksa <= 255:
+            return "after"
+    except Exception:
+        pass
+    return "regular"
+
+
 def register_new_signals(history, qualified_stocks, today_str, session_code="regular"):
-    """تسجيل انتقائي محمي في «مستوانا»: حد أقصى 8 صفقات يومياً، حظر الأفتر-آورز وفوضى أول 15 دقيقة من الجرس، وقصر الارتكاز على بعد 09:55 NY"""
+    """تسجيل كل الأسهم المختارة في الرادار عبر جميع فترات السوق (بري-ماركت، السوق الرسمي، أفتر-آورز) مع حفظ الفترة التشخيصية"""
     ny_now = datetime.now(NY_TZ)
     ny_today = ny_now.strftime("%Y-%m-%d")
     ny_mins = ny_now.hour * 60 + ny_now.minute
 
     if ny_today < PERF_START_DATE or (ny_today == PERF_START_DATE and ny_mins < 240):
         return []
-    # إيقاف تسجيل صفقات جديدة في مستوانا وقت الإغلاق أو الأفتر-آورز (بعد 12:00 ص بتوقيت السعودية)
-    if session_code in ("closed", "after"):
-        return history
-    # تهدئة فوضى جرس الافتتاح: عدم تسجيل صفقات جديدة في أول 15 دقيقة من افتتاح السوق الرسمي (05:30 - 05:45 م السعودية)
-    if session_code == "regular" and 570 <= ny_mins < 585:
-        print("[TIME SHIELD] Skipping new مستوانا entries during opening bell chaos (09:30-09:45 NY)")
+    if session_code == "closed":
         return history
 
     existing_keys = {(h["symbol"], h.get("ny_date") or h.get("date")) for h in history}
-    today_entries = [h for h in history if (h.get("ny_date") or h.get("date")) == ny_today]
-    today_total = len(today_entries)
-    today_mom = sum(1 for h in today_entries if h.get("track") == "momentum")
-    today_piv = sum(1 for h in today_entries if h.get("track") == "pivot")
-
-    if today_total >= MAX_DAILY_HISTORY_TRADES:
-        print(f"[DAILY CAP] Reached {MAX_DAILY_HISTORY_TRADES} daily trades in مستوانا for {ny_today}")
-        return history
-
     now_ts = int(datetime.now(timezone.utc).timestamp())
-    # ترتيب المرشحين تنازلياً حسب التقييم لضمان حصول أقوى الإشارات فقط على المقاعد اليومية الـ 8
-    ranked_candidates = sorted(
-        qualified_stocks or [],
-        key=lambda x: float(x.get("score") or 0.0),
-        reverse=True
-    )
 
-    for s in ranked_candidates:
-        if today_total >= MAX_DAILY_HISTORY_TRADES:
-            break
+    for s in (qualified_stocks or []):
         if s.get("watchlist_only") or "راقب التراجع" in str(s.get("status", "")):
             continue
-        if float(s.get("score") or 0.0) < MIN_HISTORY_SCORE:
-            continue
-
-        is_mom = s.get("track") == "momentum"
-        # الارتكاز يُسجّل في السوق الرسمي فقط وبعد مرور أول 25 دقيقة من الجرس (05:55 م بتوقيت السعودية)
-        if not is_mom and (session_code != "regular" or ny_mins < 595):
-            continue
-        if is_mom and today_mom >= MAX_DAILY_MOMENTUM_TRADES:
-            continue
-        if (not is_mom) and today_piv >= MAX_DAILY_PIVOT_TRADES:
-            continue
-
         key = (s["symbol"], ny_today)
         if key not in existing_keys:
             base = round(float(s["price"]), 3)
+            is_mom = s.get("track") == "momentum"
             stop_mult = 0.90 if is_mom else 0.92
+            sess_c = s.get("session") if s.get("session") in ("pre", "regular", "after") else session_code
+            sess_lbl = SESSION_LABELS_AR.get(sess_c, "السوق الرسمي")
             history.insert(0, {
                 "symbol": s["symbol"],
                 "track": s["track"],
+                "session": sess_c,
+                "session_label": sess_lbl,
                 "date": today_str,
                 "ny_date": ny_today,
                 "scanned_at": s.get("scanned_at") or now_ksa().strftime("%I:%M %p"),
@@ -2628,7 +2608,6 @@ def register_new_signals(history, qualified_stocks, today_str, session_code="reg
                 "signal_price": base,
                 "entry": min(float(s.get("entry") or base), base),
                 "stop": round(base * stop_mult, 3),
-                "be_armed": False,
                 "target10": round(base * 1.10, 3),
                 "target20": round(base * 1.20, 3),
                 "target30": round(base * 1.30, 3),
@@ -2639,11 +2618,6 @@ def register_new_signals(history, qualified_stocks, today_str, session_code="reg
                 "closed": False
             })
             existing_keys.add(key)
-            today_total += 1
-            if is_mom:
-                today_mom += 1
-            else:
-                today_piv += 1
 
     cutoff = max(PERF_START_DATE, (now_ksa() - timedelta(days=HISTORY_RETENTION_DAYS)).strftime("%Y-%m-%d"))
     return [h for h in history if (h.get("ny_date") or h.get("date") or "") >= cutoff][:MAX_HISTORY_ITEMS]
@@ -2677,6 +2651,10 @@ def update_history(history, qualified_stocks, today_str, session_code="regular")
             live_quotes.update(fetch_finviz_batch_quotes(open_syms))
 
     for h in history:
+        if not h.get("session") or h.get("session") not in ("pre", "regular", "after"):
+            h["session"] = _infer_session_from_ksa_time(h.get("scanned_at"))
+        if not h.get("session_label"):
+            h["session_label"] = SESSION_LABELS_AR.get(h["session"], "السوق الرسمي")
         is_momentum = h.get("track") == "momentum"
         stop_mult = 0.90 if is_momentum else 0.92
         stop_pct_limit = -10.0 if is_momentum else -8.0
@@ -2685,13 +2663,10 @@ def update_history(history, qualified_stocks, today_str, session_code="regular")
         if base <= 0:
             base = 1.0
 
-        be_trigger = round(base * (1.0 + BREAKEVEN_TRIGGER_PCT / 100.0), 3)
         t10 = round(base * 1.10, 3)
         t20 = round(base * 1.20, 3)
         t30 = round(base * 1.30, 3)
-        orig_stop = round(base * stop_mult, 3)
-        be_armed = bool(h.get("be_armed") or (float(h.get("max_pct") or 0.0) >= BREAKEVEN_TRIGGER_PCT))
-        stop = base if be_armed else orig_stop
+        stop = round(base * stop_mult, 3)
         h["target10"] = t10
         h["target20"] = t20
         h["target30"] = t30
@@ -2720,11 +2695,8 @@ def update_history(history, qualified_stocks, today_str, session_code="regular")
         hit_30 = prev_status == "حقق هدف 30%"
         hit_20 = prev_status in ("حقق هدف 20%", "حقق هدف 30%")
         hit_10 = prev_status in ("حقق هدف 10%", "حقق هدف 20%", "حقق هدف 30%")
-        if hit_10:
-            be_armed = True
         hit_stop = False
         locked_10_breakeven = False
-        locked_early_breakeven = False
 
         start_ny = _parse_history_start_ny(h)
 
@@ -2763,23 +2735,12 @@ def update_history(history, qualified_stocks, today_str, session_code="regular")
                 for b in post_bars:
                     bh = round(float(b["high"]), 3)
                     bl = round(float(b["low"]), 3)
-                    bc = round(float(b["close"]), 3)
                     high_win = max(high_win, bh)
 
-                    if hit_10:
-                        if bh >= t30:
-                            hit_30 = hit_20 = True
-                            break
-                        if bh >= t20:
-                            hit_20 = True
-                        if not hit_20 and bl <= base:
-                            locked_10_breakeven = True
-                            break
-                    elif be_armed:
-                        # الصفقة مؤمّنة عند نقطة الدخول بعد وصولها +6% في شمعة سابقة
-                        if bl <= base:
-                            locked_early_breakeven = True
-                            curr = base
+                    if not hit_10:
+                        if bl <= stop:
+                            hit_stop = True
+                            curr = round(min(float(b["close"]), stop), 3)
                             break
                         if bh >= t30:
                             hit_30 = hit_20 = hit_10 = True
@@ -2789,28 +2750,15 @@ def update_history(history, qualified_stocks, today_str, session_code="regular")
                         elif bh >= t10:
                             hit_10 = True
                     else:
-                        # قبل الوصول إلى +6%: الوقف الأساسي فعّال (-8% ارتكاز / -10% زخم)
-                        if bl <= orig_stop:
-                            hit_stop = True
-                            curr = round(min(bc, orig_stop), 3)
-                            break
                         if bh >= t30:
-                            hit_30 = hit_20 = hit_10 = be_armed = True
+                            hit_30 = hit_20 = True
                             break
                         if bh >= t20:
-                            hit_20 = hit_10 = be_armed = True
-                        elif bh >= t10:
-                            hit_10 = be_armed = True
-                        elif bh >= be_trigger:
-                            be_armed = True
-                            # إذا قفز +6% وعاد في نفس الشمعة ليغلق تحت الدخول نؤمّنه فوراً على 0%
-                            if bc <= base:
-                                locked_early_breakeven = True
-                                curr = base
-                                break
+                            hit_20 = True
+                        if not hit_20 and bl <= base:
+                            locked_10_breakeven = True
+                            break
 
-            h["be_armed"] = bool(be_armed)
-            h["stop"] = base if be_armed else orig_stop
             h["current_price"] = curr
             h["change_pct"] = round(((curr - base) / base) * 100, 1)
             win_max_pct = round(((high_win - base) / base) * 100, 1)
@@ -2832,12 +2780,7 @@ def update_history(history, qualified_stocks, today_str, session_code="regular")
                 h["status"] = "حقق هدف 10%"
                 if locked_10_breakeven or (is_momentum and session_ended) or pivot_expired:
                     h["closed"] = True
-            elif locked_early_breakeven or (be_armed and curr <= base):
-                h["current_price"] = base
-                h["change_pct"] = 0.0
-                h["status"] = "محايد (تأمين الدخول)"
-                h["closed"] = True
-            elif (not be_armed) and (curr <= orig_stop or h["change_pct"] <= stop_pct_limit):
+            elif curr <= stop or h["change_pct"] <= stop_pct_limit:
                 h["status"] = "ضرب الوقف"
                 h["closed"] = True
             else:
@@ -2848,7 +2791,7 @@ def update_history(history, qualified_stocks, today_str, session_code="regular")
                     h["status"] = "محايد (انتهت المدة)"
                     h["closed"] = True
                 else:
-                    h["status"] = "نشط (مؤمّن)" if be_armed else "نشط"
+                    h["status"] = "نشط"
         except Exception:
             if is_momentum and session_ended and not hit_10:
                 h["status"] = "محايد (انتهى اليوم)"
@@ -2908,14 +2851,6 @@ def fetch_candidates(session, incumbent_syms=None):
     ny_now_scan = datetime.now(NY_TZ)
     ny_mins_scan = ny_now_scan.hour * 60 + ny_now_scan.minute
     is_power_hour = (session["code"] == "regular" and ny_mins_scan >= 900)  # آخر ساعة (بعد 3:00 PM NY = 11:00 PM KSA)
-
-    # فلاتر التوقيت الذكي:
-    # 1) تهدئة أول 15 دقيقة بعد جرس الافتتاح (09:30 - 09:45 NY = 05:30 - 05:45 م السعودية) لتجنب تصفية الفجوات
-    if session["code"] == "regular" and 570 <= ny_mins_scan < 585:
-        print("[TIME SHIELD] Opening bell 15m cooldown (09:30-09:45 NY) — holding off new entries until dust settles")
-        return []
-    # 2) قصر مسار الارتكاز على السوق الرسمي بعد مرور أول 25 دقيقة من الجرس (09:55+ NY = 05:55+ م السعودية) أو الإعداد وقت الإغلاق
-    allow_pivot_session = (session["code"] == "regular" and ny_mins_scan >= 595) or (session["code"] == "closed")
 
     for sym, item in valid_items.items():
         try:
@@ -2993,10 +2928,9 @@ def fetch_candidates(session, incumbent_syms=None):
 
             track, status = None, ""
 
-            # 1. مسار الزخم المحمي (يشترط RSI >= 48 لمنع ارتدادات الأسهم الهابطة المكسورة مثل RSI 38)
+            # 1. مسار الزخم المحمي (يلتقط بداية الانطلاقة فقط ويحظر تماماً الأسهم التي طارت أو دخلت مرحلة التصريف)
             ipo_tag = " - إدراج حديث" if is_recent_ipo else ""
-            mom_rsi_ok = (rsi is None and is_recent_ipo) or (rsi is not None and MIN_MOMENTUM_RSI <= float(rsi) <= MAX_MOMENTUM_RSI)
-            if (not already_flew) and mom_rsi_ok:
+            if not already_flew:
                 if session["min_spike_pct"] <= day_change_pct <= MAX_MOMENTUM_GAIN_PCT and curr_vol >= session["min_spike_vol"]:
                     track = "momentum"
                     lbl_s = "بداية انطلاقة زخم" if day_change_pct <= 20.0 else "زخم صاعد"
@@ -3005,41 +2939,38 @@ def fetch_candidates(session, incumbent_syms=None):
                     rvol >= session["min_rvol"]
                     and curr_vol >= session["min_reg_vol"]
                     and 3.0 <= day_change_pct < session["min_spike_pct"]
-                    and (price >= ma20 * 0.98 or (rvol >= 1.6 and price >= vwap))
+                    and (price >= ma20 * 0.98 or (rvol >= 1.6 and price >= vwap * 0.985))
                 ):
                     track = "momentum"
-                    lbl_m = "بداية زخم مبكر" if price < ma20 else "زخم نشط"
+                    lbl_m = "بداية زخم من القاع" if price < ma20 else "زخم نشط"
                     status = f"{lbl_m}{ipo_tag} (+{day_change_pct:.0f}%)"
 
-            # 2. مسار الارتكاز المحمي (يعمل في السوق الرسمي بعد 09:55 NY، أرضية RSI >= 12، ومنع فجوات كسر قاع اليومين السابقين)
-            prev_2d_low = float(low_s.iloc[-3:-1].min()) if len(low_s) >= 3 else (float(low_s.min()) if not low_s.empty else price)
-            broke_2d_support = (prev_2d_low > 0) and (price < prev_2d_low * 0.985)
-            is_waterfall_knife = (day_change_pct <= -10.0 and "ارتداد أخضر" not in candle_signals and "ذيل سفلي / مطرقة" not in candle_signals)
+            # 2. مسار الارتكاز المرن والمحمي (RSI مرن حتى 42، مع حماية من السكاكين الساقطة الحادة في نفس الجلسة)
+            is_waterfall_knife = (day_change_pct <= -12.0 and "ارتداد أخضر" not in candle_signals and "ذيل سفلي / مطرقة" not in candle_signals)
             if (
                 track is None
-                and allow_pivot_session
                 and not is_recent_ipo
-                and not broke_2d_support
                 and not is_waterfall_knife
-                and day_change_pct <= 7.0
+                and day_change_pct <= 8.0
                 and MIN_PRICE_PIVOT <= price <= MAX_PRICE_PIVOT
                 and rsi is not None
-                and MIN_PIVOT_RSI <= float(rsi) <= MAX_PIVOT_RSI
                 and price <= ma20 * 1.04
-                and (has_candle_confirm or macd_bull)
+                and (has_candle_confirm or macd_bull or rsi <= 26.0)
             ):
                 sigs = list(candle_signals)
                 if macd_bull:
                     sigs.append("تباطؤ MACD")
+                if not sigs and rsi <= 26.0:
+                    sigs.append("تشبع بيعي")
                 tag = f" ({' + '.join(sigs)})" if sigs else ""
 
-                if float(rsi) < 24:
+                if rsi < 24:
                     track = "pivot"
                     status = f"تطرف بيعي حاد{tag}"
-                elif 24 <= float(rsi) <= 31:
+                elif 24 <= rsi <= 31:
                     track = "pivot"
                     status = f"ارتكاز كلاسيكي{tag}"
-                else:
+                elif 31 < rsi <= 42.0:
                     track = "pivot"
                     status = f"ارتكاز مرن / إعادة اختبار{tag}"
 
@@ -3058,7 +2989,6 @@ def fetch_candidates(session, incumbent_syms=None):
             vol_str = format_shares(curr_vol)
             recent_low = float(low_s.tail(2).min()) if not low_s.empty else price * 0.96
             if track == "pivot":
-                # ضمان عدم تجاوز سعر الدخول لسعر الإشارة الحالي نهائياً
                 entry = round(min(price, max(recent_low * 0.995, price * 0.96)), 3)
             else:
                 entry = round(price * 0.985, 3)
@@ -3123,26 +3053,15 @@ def fetch_candidates(session, incumbent_syms=None):
                 HARD_DISQUALIFIED_SYMS.add(s["symbol"])
                 print(f"[ANTI-CHASING SHIELD] Dropped extended/broken VWAP momentum {s['symbol']} (price={s['price']}, vwap={s['vwap']})")
                 continue
-            intra_rsi = parse_num(s.get("rsi"))
-            if intra_rsi is not None and (intra_rsi < MIN_MOMENTUM_RSI or intra_rsi > MAX_MOMENTUM_RSI):
-                HARD_DISQUALIFIED_SYMS.add(s["symbol"])
-                print(f"[RSI SHIELD] Dropped out-of-range momentum RSI {s['symbol']} (RSI={intra_rsi})")
-                continue
             if s.get("vwap") and float(s["vwap"]) > 0:
                 dist_v = ((float(s["price"]) - float(s["vwap"])) / float(s["vwap"])) * 100.0
-                if dist_v > MAX_VWAP_EXTENSION_PCT or dist_v < -0.4:
+                if dist_v > MAX_VWAP_EXTENSION_PCT or dist_v < -2.0:
                     HARD_DISQUALIFIED_SYMS.add(s["symbol"])
                     print(f"[VWAP SHIELD] Dropped out-of-zone momentum {s['symbol']} (dist={dist_v:.1f}%)")
                     continue
-        elif s.get("track") == "pivot":
-            if s.get("pivot_intraday_bleeding") is True:
-                HARD_DISQUALIFIED_SYMS.add(s["symbol"])
-                print(f"[PIVOT 5M SHIELD] Dropped actively bleeding pivot {s['symbol']} (waiting for 5m stabilization)")
-                continue
         s.pop("prev_close_ref", None)
         s.pop("overextended_or_broken", None)
         s.pop("last_5m_dump", None)
-        s.pop("pivot_intraday_bleeding", None)
         if s.get("rsi") is None:
             s["rsi"] = "—"
         filtered_pool.append(s)
@@ -3180,8 +3099,6 @@ if __name__ == "__main__":
             if not sym or sym in closed_today_syms:
                 continue
             if x.get("track") == "momentum" and x.get("session") != session["code"]:
-                continue
-            if x.get("track") == "pivot" and session["code"] in ("pre", "after"):
                 continue
             prev_stocks.append(x)
             incumbent_syms.add(sym)
