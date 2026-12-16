@@ -1,4 +1,4 @@
-# Stock Radar Scanner — Finviz Elite + Polygon.io (Massive.com) Starter Edition
+# Stock Radar Scanner — Finviz Elite + Polygon.io (Massive) Starter + Real-Time Extended-Hours Engine (v3)
 import os
 import re
 import io
@@ -19,8 +19,7 @@ FINVIZ_KEY = (os.getenv("FINVIZ_API_KEY") or "").strip()
 POLYGON_BASES = ("https://api.polygon.io", "https://api.massive.com")
 FINVIZ_EXPORT_URL = "https://elite.finviz.com/export.ashx"
 FINVIZ_NEWS_EXPORT_URL = "https://elite.finviz.com/news_export.ashx"
-# أعمدة Finviz Elite المخصصة: Ticker, Company, Sector, Industry, Market Cap, Outstanding, Float, Float Short, SMA20, RSI14, Gap, AvgVol, RelVol, Price, Change, Volume, Earnings, Exchange/IPO, AH Close, AH Change, Prev Close, Open, High, Low
-FINVIZ_COLS = "1,2,3,4,6,24,25,30,52,59,61,63,64,65,66,67,68,70,71,72,81,86,87,88"
+TV_SCAN_URL = "https://scanner.tradingview.com/america/scan"
 
 EXCLUDED_KEYWORDS = ["alcohol", "brewery", "winery", "casino", "gambling", "pork", "tobacco"]
 
@@ -61,18 +60,26 @@ HISTORY_RETENTION_DAYS = 90
 MAX_HISTORY_ITEMS = 500
 PIVOT_MAX_HOLD_DAYS = 7
 
+# حدود مرنة تفصل بين الزخم السريع (بما فيه البري-ماركت وأسهم تحت 0.50$ وحتى 20$) والارتكاز
+MAX_FLOAT_PIVOT = 50_000_000
+MAX_FLOAT_MOMENTUM = 35_000_000
+MIN_PRICE_MOMENTUM = 0.20
+MAX_PRICE_MOMENTUM = 20.0
+MIN_PRICE_PIVOT = 0.40
+MAX_PRICE_PIVOT = 10.0
+
+MAX_RADAR_TOTAL = 12
+MAX_RADAR_MOMENTUM = 8
+MAX_RADAR_PIVOT = 4
+
 FLOAT_CACHE = {}
+REAL_FLOAT_CONFIRMED = set()  # يميز الفلوت الحر الحقيقي عن إجمالي الأسهم القائمة (Outstanding)
 IBKR_SHORT_MAP = {}
 IBKR_LOADED = False
 _LAST_FINVIZ_TS = 0.0
 
-MAX_FLOAT_PIVOT = 45_000_000
-MAX_FLOAT_MOMENTUM = 25_000_000
-MAX_STOCK_PRICE = 10.0
-MIN_STOCK_PRICE = 0.50
-
 BROWSER_HEADERS = {
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36",
     "Accept": "application/json, text/plain, */*",
     "Accept-Language": "en-US,en;q=0.9"
 }
@@ -105,50 +112,66 @@ def get_market_session():
     mins = ny_now.hour * 60 + ny_now.minute
     is_weekend = ny_now.weekday() >= 5
 
+    # Pre-market: 04:00 (240) -> 09:30 (570)
+    # Regular:    09:30 (570) -> 16:00 (960)
+    # After-hours:16:00 (960) -> 20:00 (1200)
     if not is_weekend and 240 <= mins < 570:
         return {
             "code": "pre",
             "label": "بري-ماركت (Pre-Market)",
-            "min_spike_pct": 8.0,
-            "min_spike_vol": 25_000,
-            "min_reg_vol": 35_000,
+            "min_spike_pct": 6.5,
+            "min_spike_vol": 15_000,
+            "min_reg_vol": 25_000,
             "min_rvol": 1.1,
-            "max_momentum": 9,
-            "max_pivot": 7
+            "max_momentum": MAX_RADAR_MOMENTUM,
+            "max_pivot": MAX_RADAR_PIVOT
         }
     elif not is_weekend and 570 <= mins < 960:
         return {
             "code": "regular",
             "label": "السوق الرسمي (Regular)",
-            "min_spike_pct": 12.0,
-            "min_spike_vol": 150_000,
-            "min_reg_vol": 180_000,
-            "min_rvol": 1.5,
-            "max_momentum": 10,
-            "max_pivot": 8
+            "min_spike_pct": 9.0,
+            "min_spike_vol": 80_000,
+            "min_reg_vol": 120_000,
+            "min_rvol": 1.35,
+            "max_momentum": MAX_RADAR_MOMENTUM,
+            "max_pivot": MAX_RADAR_PIVOT
         }
     elif not is_weekend and 960 <= mins < 1200:
         return {
             "code": "after",
             "label": "أفتر-آورز (After-Hours)",
-            "min_spike_pct": 7.0,
-            "min_spike_vol": 20_000,
-            "min_reg_vol": 30_000,
+            "min_spike_pct": 5.5,
+            "min_spike_vol": 15_000,
+            "min_reg_vol": 25_000,
             "min_rvol": 1.1,
-            "max_momentum": 7,
-            "max_pivot": 6
+            "max_momentum": MAX_RADAR_MOMENTUM,
+            "max_pivot": MAX_RADAR_PIVOT
         }
     else:
         return {
             "code": "closed",
             "label": "السوق مغلق (إعداد للجلسة القادمة)",
-            "min_spike_pct": 10.0,
-            "min_spike_vol": 100_000,
-            "min_reg_vol": 120_000,
-            "min_rvol": 1.3,
-            "max_momentum": 8,
-            "max_pivot": 8
+            "min_spike_pct": 9.0,
+            "min_spike_vol": 80_000,
+            "min_reg_vol": 100_000,
+            "min_rvol": 1.25,
+            "max_momentum": 6,
+            "max_pivot": 6
         }
+
+
+def is_clean_common_ticker(sym):
+    """التحقق من أن الرمز سهم عادي وليس Warrant أو Rights أو Preferred"""
+    if not sym:
+        return False
+    s = str(sym).strip().upper()
+    if not s or len(s) > 5 or "." in s or "^" in s or "/" in s or "-" in s:
+        return False
+    # استبعاد رموز الوارنت والحقوق التي تنتهي عادةً بـ W أو R أو U وتكون من 5 حروف (مع استثناء الأسهم المعروفة مثل SKILL)
+    if len(s) == 5 and s.endswith(("W", "R", "U")) and s not in ("SKILL", "GOOGL", "INTEL"):
+        return False
+    return True
 
 
 def format_shares(num):
@@ -212,7 +235,6 @@ def parse_finviz_large_num(val, default_mult=1e6):
         num = float(s)
         if num <= 0:
             return None
-        # في CSV الخاص بـ Finviz تكون القيمة السوقية والفلوت غالباً بالملايين إذا كانت أقل من 100,000 بدون لاحقة
         if num < 100_000 and default_mult > 1:
             return num * default_mult
         return num
@@ -234,7 +256,6 @@ def polygon_get(path, params=None, timeout=14):
                 if isinstance(data, dict):
                     return data
             elif r.status_code in (401, 403, 404):
-                # لا نعيد المحاولة على النطاق الثاني إذا كان المسار غير متاح للباقة
                 return {}
         except Exception as e:
             print(f"[POLYGON] Error ({base}{path}): {e}")
@@ -243,7 +264,7 @@ def polygon_get(path, params=None, timeout=14):
 
 
 def finviz_fetch_csv(params, url=FINVIZ_EXPORT_URL, timeout=20):
-    """سحب ملف CSV فوري من Finviz Elite مع احترام معدل الطلبات ومتابعة التحويل 301"""
+    """سحب ملف CSV فوري من Finviz Elite باستخدام العروض القياسية المستقرة (v=111/131/141/171)"""
     global _LAST_FINVIZ_TS
     if not FINVIZ_KEY:
         return []
@@ -275,7 +296,6 @@ def finviz_fetch_csv(params, url=FINVIZ_EXPORT_URL, timeout=20):
 
 
 def _fv_pick(row, *candidates):
-    """استخراج قيمة عمود من صف Finviz بمرونة في أسماء الأعمدة"""
     for c in candidates:
         if c in row and row[c] != "":
             return row[c]
@@ -287,71 +307,14 @@ def _fv_pick(row, *candidates):
     return ""
 
 
-def _extract_finviz_row_metrics(row, session_code="regular"):
-    """تحويل صف Finviz Elite إلى كائن موحد مع تحديث كاش الفلوت تلقائياً"""
-    sym = _fv_pick(row, "Ticker", "Symbol").upper().strip()
-    if not sym or "." in sym or "^" in sym or "/" in sym or "-" in sym or len(sym) > 5:
-        return None
-
-    reg_price = parse_num(_fv_pick(row, "Price", "Last"))
-    reg_chg = parse_num(_fv_pick(row, "Change", "Change %"))
-    gap_pct = parse_num(_fv_pick(row, "Gap", "Gap %"))
-    prev_close = parse_num(_fv_pick(row, "Prev Close", "Previous Close"))
-    ah_price = parse_num(_fv_pick(row, "After-Hours Close", "After Hours Close"))
-    ah_chg = parse_num(_fv_pick(row, "After-Hours Change", "After Hours Change"))
-    pm_price = parse_num(_fv_pick(row, "Pre-Market Close", "Pre-Market Price", "Premarket Price"))
-    pm_chg = parse_num(_fv_pick(row, "Pre-Market Change", "Premarket Change"))
-
-    vol = parse_finviz_large_num(_fv_pick(row, "Volume"), default_mult=1) or 0.0
-    mcap = parse_finviz_large_num(_fv_pick(row, "Market Cap"), default_mult=1e6)
-    flt = parse_finviz_large_num(_fv_pick(row, "Shares Float", "Float"), default_mult=1e6)
-    out_sh = parse_finviz_large_num(_fv_pick(row, "Shares Outstanding", "Outstanding"), default_mult=1e6)
-    rvol = parse_num(_fv_pick(row, "Relative Volume", "Rel Volume"))
-    rsi_fv = parse_num(_fv_pick(row, "Relative Strength Index (14)", "RSI (14)", "RSI"))
-    exch = _fv_pick(row, "Exchange") or "NASDAQ"
-
-    eff_float = flt or out_sh
-    if eff_float and eff_float > 0:
-        FLOAT_CACHE[sym] = float(eff_float)
-
-    # اختيار السعر والنسبة اللحظية الأنسب حسب الجلسة
-    price = reg_price
-    pct = reg_chg if reg_chg is not None else 0.0
-
-    if session_code == "after" and ah_price and ah_price > 0:
-        price = ah_price
-        if ah_chg is not None:
-            pct = ah_chg
-        elif reg_price and reg_price > 0:
-            pct = ((ah_price - reg_price) / reg_price) * 100.0
-    elif session_code == "pre":
-        if pm_price and pm_price > 0:
-            price = pm_price
-            if pm_chg is not None:
-                pct = pm_chg
-            elif prev_close and prev_close > 0:
-                pct = ((pm_price - prev_close) / prev_close) * 100.0
-        elif gap_pct is not None and abs(gap_pct) > abs(pct):
-            pct = gap_pct
-
-    if price is None or price <= 0:
-        return None
-
-    return {
-        "symbol": sym,
-        "companyName": _fv_pick(row, "Company", "Name") or sym,
-        "sector": _fv_pick(row, "Sector"),
-        "industry": _fv_pick(row, "Industry") or _fv_pick(row, "Sector") or "غير محدد",
-        "exchangeShortName": exch,
-        "marketCap": mcap,
-        "float_num": eff_float,
-        "live_price": round(float(price), 3),
-        "live_pct": round(float(pct or 0.0), 2),
-        "live_vol": float(vol),
-        "prev_close": prev_close,
-        "rvol_fv": rvol,
-        "rsi_fv": rsi_fv
-    }
+def cache_real_float(sym, float_val, is_confirmed_free_float=True):
+    if not sym or not float_val or float_val <= 0:
+        return
+    s = sym.strip().upper()
+    if is_confirmed_free_float or s not in REAL_FLOAT_CONFIRMED:
+        FLOAT_CACHE[s] = float(float_val)
+    if is_confirmed_free_float:
+        REAL_FLOAT_CONFIRMED.add(s)
 
 
 def parse_ibkr_usa_text(text):
@@ -435,67 +398,73 @@ def get_short_info(symbol, ce_exch="nasdaq"):
 
 
 def get_float_num(symbol, fallback_mcap=None, fallback_price=None):
-    """جلب الفلوت الحقيقي من كاش Finviz Elite أولاً، ثم Polygon Free Float API، ثم Ticker Overview"""
+    """جلب الفلوت الحر الحقيقي من كاش Finviz/TradingView، ثم Polygon Free Float API، دون خلطه مع Outstanding"""
     if not symbol or symbol == "N/A":
         return None
     sym = symbol.strip().upper()
-    if sym in FLOAT_CACHE and FLOAT_CACHE[sym] is not None:
+    if sym in REAL_FLOAT_CONFIRMED and FLOAT_CACHE.get(sym):
         return FLOAT_CACHE[sym]
-
-    raw_val = None
 
     # 1. Polygon / Massive Free Float endpoint (/stocks/vX/float)
     if POLYGON_KEY:
-        data = polygon_get("/stocks/vX/float", {"ticker": sym, "limit": 1}, timeout=8)
+        data = polygon_get("/stocks/vX/float", {"ticker": sym, "limit": 1}, timeout=7)
         results = data.get("results")
         if isinstance(results, list) and results:
             ff = parse_num(results[0].get("free_float"))
             if ff and ff > 0:
-                raw_val = float(ff)
+                cache_real_float(sym, float(ff), is_confirmed_free_float=True)
+                return float(ff)
 
-    # 2. Finviz Elite single ticker lookup if not cached yet
-    if raw_val is None and FINVIZ_KEY:
-        rows = finviz_fetch_csv({"v": "152", "t": sym, "c": "1,6,24,25,65"}, timeout=10)
+    # 2. Finviz Elite Ownership view (v=131) single ticker lookup
+    if FINVIZ_KEY and sym not in FLOAT_CACHE:
+        rows = finviz_fetch_csv({"v": "131", "t": sym}, timeout=9)
         if rows:
-            parsed = _extract_finviz_row_metrics(rows[0])
-            if parsed and parsed.get("float_num"):
-                raw_val = float(parsed["float_num"])
+            flt = parse_finviz_large_num(_fv_pick(rows[0], "Float", "Shares Float"), default_mult=1e6)
+            out_sh = parse_finviz_large_num(_fv_pick(rows[0], "Outstanding", "Shares Outstanding"), default_mult=1e6)
+            if flt and flt > 0:
+                cache_real_float(sym, flt, is_confirmed_free_float=True)
+                return float(flt)
+            elif out_sh and out_sh > 0:
+                cache_real_float(sym, out_sh, is_confirmed_free_float=False)
 
-    # 3. Polygon / Massive Ticker Overview shares outstanding fallback
-    if raw_val is None and POLYGON_KEY:
-        ov = polygon_get(f"/v3/reference/tickers/{sym}", timeout=8).get("results") or {}
+    if sym in FLOAT_CACHE and FLOAT_CACHE[sym] is not None:
+        return FLOAT_CACHE[sym]
+
+    # 3. تقدير احتياطي للعرض فقط (لا يُستخدم لإقصاء السهم كفلوت ضخم لأنه يمثل Outstanding)
+    est_val = None
+    if POLYGON_KEY:
+        ov = polygon_get(f"/v3/reference/tickers/{sym}", timeout=7).get("results") or {}
         sh_out = parse_num(ov.get("share_class_shares_outstanding") or ov.get("weighted_shares_outstanding"))
         if sh_out and sh_out > 0:
-            raw_val = float(sh_out)
+            est_val = float(sh_out)
 
-    # 4. Market Cap / Price fallback
-    if raw_val is None and fallback_mcap and fallback_price:
+    if est_val is None and fallback_mcap and fallback_price:
         try:
             mcap = float(fallback_mcap)
             prc = float(fallback_price)
             if mcap > 0 and prc > 0:
-                raw_val = mcap / prc
+                est_val = mcap / prc
         except Exception:
             pass
 
-    # 5. yfinance fast_info fallback
-    if raw_val is None:
-        try:
-            t = yf.Ticker(sym)
-            fi = getattr(t, "fast_info", None)
-            if fi:
-                sh = fi.get("shares") if hasattr(fi, "get") else getattr(fi, "shares", None)
-                if sh and float(sh) > 0:
-                    raw_val = float(sh)
-        except Exception:
-            pass
-
-    FLOAT_CACHE[sym] = raw_val
-    return raw_val
+    if est_val:
+        cache_real_float(sym, est_val, is_confirmed_free_float=False)
+    return est_val
 
 
 def get_float_shares(symbol, fallback_mcap=None, fallback_price=None):
     return format_shares(get_float_num(symbol, fallback_mcap, fallback_price))
+
+
+def is_float_allowed(track, float_num, symbol=None):
+    """فحص سقف الفلوت: لا نقصي إدراجاً حديثاً مثل MB أو HCAI إذا كان الرقم المتاح هو Outstanding وليس Free Float المؤكد"""
+    if float_num is None:
+        return True
+    if symbol and symbol.upper() not in REAL_FLOAT_CONFIRMED:
+        # إذا لم يتوفر رقم الفلوت الحر المؤكد وكان الرقم مجرد إجمالي الأسهم القائمة، نسمح بمروره حتى 120M
+        return float_num <= 120_000_000
+    limit = MAX_FLOAT_PIVOT if track == "pivot" else MAX_FLOAT_MOMENTUM
+    return float_num <= limit
 
 
 def parse_eps(val):
@@ -548,7 +517,6 @@ def calc_rsi(series, period=14):
 
 
 def calc_macd_bullish(series):
-    """فحص تباطؤ الزخم البيعي أو التقاطع الإيجابي لمؤشر MACD لتأكيد ارتكاز القاع"""
     s = series.dropna()
     if len(s) < 28:
         return False
@@ -566,6 +534,8 @@ def calc_macd_bullish(series):
 
 
 def calc_vwap(df):
+    if df is None or df.empty:
+        return None
     try:
         sub = df.tail(5).dropna(subset=["High", "Low", "Close", "Volume"])
         if sub.empty:
@@ -614,16 +584,16 @@ def fetch_polygon_intraday_5m(symbol, from_date, to_date):
 
 
 def fetch_polygon_daily_df(symbol, days_back=195):
-    """سحب الشموع اليومية لـ 6 أشهر من Polygon كمسار مساند إذا تعثر yfinance لأي سهم"""
+    """سحب الشموع اليومية من Polygon حتى للإدراجات الحديثة جداً (ولو يوم واحد)"""
     if not POLYGON_KEY or not symbol:
         return None
     ny_today = datetime.now(NY_TZ)
     from_str = (ny_today - timedelta(days=days_back)).strftime("%Y-%m-%d")
     to_str = ny_today.strftime("%Y-%m-%d")
     path = f"/v2/aggs/ticker/{symbol}/range/1/day/{from_str}/{to_str}"
-    data = polygon_get(path, {"adjusted": "true", "sort": "asc", "limit": 250}, timeout=12)
+    data = polygon_get(path, {"adjusted": "true", "sort": "asc", "limit": 250}, timeout=11)
     results = data.get("results") or []
-    if len(results) < 15:
+    if not results:
         return None
     rows = []
     idx = []
@@ -639,7 +609,7 @@ def fetch_polygon_daily_df(symbol, days_back=195):
             "Close": float(r.get("c") or 0),
             "Volume": float(r.get("v") or 0)
         })
-    if len(rows) < 15:
+    if not rows:
         return None
     df = pd.DataFrame(rows, index=idx)
     return df[~df.index.duplicated(keep="last")]
@@ -674,7 +644,6 @@ def fetch_merged_intraday_5m(symbol, from_date, to_date, yf_period="2d"):
                 if day_str < from_date or day_str > to_date:
                     continue
                 bucket = ts.strftime("%Y-%m-%d %H:%M")
-                # نحتفظ بشمعة Polygon للتاريخ الأقدم، ونضيف شموع آخر 20 دقيقة غير الموجودة بعد في باقة Starter
                 if bucket not in by_bucket:
                     c_val = float(ic_s.loc[ts])
                     by_bucket[bucket] = {
@@ -696,29 +665,33 @@ def fetch_merged_intraday_5m(symbol, from_date, to_date, yf_period="2d"):
 
 
 def _recalc_momentum_levels_after_vwap(s, true_vwap):
-    """تحديث مستويات الدخول والأهداف لأسهم الزخم بعد حساب الـ VWAP اللحظي الحقيقي"""
+    """ضبط الدخول الذكي لأسهم الزخم بناءً على موقعها من الـ VWAP اللحظي بدلاً من حذف الأسهم القوية"""
     if s.get("track") != "momentum" or not true_vwap or true_vwap <= 0:
         return
     price = float(s.get("price") or 0)
     if price <= 0:
         return
     dist_pct = ((price - true_vwap) / true_vwap) * 100.0
-    if "ممتد" in str(s.get("status", "")):
-        if 0 <= dist_pct <= 15.0:
-            new_entry = round(price * 0.98, 3)
-        elif true_vwap < price:
-            new_entry = round(max(true_vwap, price * 0.92), 3)
-        else:
-            return
-        s["entry"] = new_entry
-        s["stop"] = round(new_entry * 0.90, 3)
-        s["target10"] = round(new_entry * 1.10, 3)
-        s["target20"] = round(new_entry * 1.20, 3)
-        s["target30"] = round(new_entry * 1.30, 3)
+    base_status = re.sub(r"\s*\(فوق VWAP.*?\)", "", str(s.get("status", ""))).strip()
+
+    if dist_pct > 18.0:
+        # السهم منفجر بقوة فوق الـ VWAP (مثل LIDR أو NXL): نبقيه في الرادار ونحدد منطقة دخول آمنة عند التراجع
+        pullback_entry = round(max(true_vwap * 1.03, price * 0.93), 3)
+        s["status"] = f"{base_status} (فوق VWAP بـ +{dist_pct:.0f}% — انتظر تراجع)"
+        new_entry = pullback_entry
+    else:
+        s["status"] = base_status
+        new_entry = round(price * 0.985, 3)
+
+    s["entry"] = new_entry
+    s["stop"] = round(new_entry * 0.90, 3)
+    s["target10"] = round(new_entry * 1.10, 3)
+    s["target20"] = round(new_entry * 1.20, 3)
+    s["target30"] = round(new_entry * 1.30, 3)
 
 
 def enrich_with_intraday_vwap(stocks):
-    """حساب الـ VWAP اللحظي الحقيقي لليوم الحالي بدمج Polygon 5m + ذيل اللحظة الحالية دون المساس بالسعر الفوري"""
+    """حساب الـ VWAP اللحظي الحقيقي وفحص شموع التصريف الحادة فقط (وليس شموع التهدئة الطبيعية)"""
     if not stocks:
         return stocks
 
@@ -737,6 +710,11 @@ def enrich_with_intraday_vwap(stocks):
                 last_day = bars[-1]["dt_ny"].strftime("%Y-%m-%d")
                 today_bars = [b for b in bars if b["dt_ny"].strftime("%Y-%m-%d") == last_day]
 
+            # حساب RSI اللحظي للأسهم الحديثة (IPOs) التي ليس لها 14 شمعة يومية بعد
+            if s.get("rsi") is None and len(bars) > 15:
+                intra_closes = pd.Series([float(b["close"]) for b in bars])
+                s["rsi"] = calc_rsi(intra_closes, 14)
+
             tot_vol = sum(b["volume"] for b in today_bars if b["volume"] > 0)
             if tot_vol > 0:
                 tp_vol = 0.0
@@ -746,10 +724,17 @@ def enrich_with_intraday_vwap(stocks):
                         tp_vol += bar_tp * b["volume"]
                 true_vwap = round(tp_vol / tot_vol, 3)
                 s["vwap"] = true_vwap
+
                 last_bar = today_bars[-1]
-                # فحص آخر شمعة 5 دقائق مع مراعاة السعر اللحظي الفوري من Finviz Elite
-                live_prc = float(s.get("price") or last_bar["close"])
-                s["last_5m_green"] = (last_bar["close"] >= last_bar["open"]) and (live_prc >= last_bar["open"] * 0.985)
+                bar_open = float(last_bar["open"] or last_bar["close"])
+                bar_close = float(last_bar["close"])
+                live_prc = float(s.get("price") or bar_close)
+
+                # شمعة تصريف حادة = هبوط أكثر من 4.5% في آخر شمعة 5 دقائق أو كسر السعر اللحظي لافتتاح الشمعة بـ 5%
+                bar_drop_pct = ((bar_close - bar_open) / max(bar_open, 1e-6)) * 100.0
+                live_drop_pct = ((live_prc - bar_open) / max(bar_open, 1e-6)) * 100.0
+                s["last_5m_dump"] = (bar_drop_pct <= -4.5) or (live_drop_pct <= -5.0)
+
                 _recalc_momentum_levels_after_vwap(s, true_vwap)
         except Exception as e:
             print(f"[INTRADAY VWAP] Error ({sym}): {e}")
@@ -758,10 +743,12 @@ def enrich_with_intraday_vwap(stocks):
 
 
 def find_resistances_and_breakdown(df, current_price):
+    if df is None or df.empty:
+        return round(current_price * 1.15, 3), None
     try:
         sub = df.tail(30).dropna(subset=["Open", "High", "Low", "Close"])
-        if len(sub) < 5:
-            return None, None
+        if len(sub) < 3:
+            return round(current_price * 1.15, 3), None
 
         highs_above = [float(h) for h in sub["High"] if current_price * 1.05 <= float(h) <= current_price * 1.50]
         r1 = round(min(highs_above), 3) if highs_above else round(current_price * 1.15, 3)
@@ -778,14 +765,16 @@ def find_resistances_and_breakdown(df, current_price):
 
         return r1, breakdown_head
     except Exception:
-        return None, None
+        return round(current_price * 1.15, 3), None
 
 
 def check_former_runner(df):
+    if df is None or df.empty:
+        return False, 0.0
     try:
         close = df["Close"].dropna()
         high = df["High"].dropna()
-        if len(close) < 15:
+        if len(close) < 5:
             return False, 0.0
         prev_close = close.shift(1)
         close_pct = ((close - prev_close) / prev_close.replace(0, 1e-9)) * 100
@@ -800,6 +789,8 @@ def check_former_runner(df):
 
 
 def analyze_candle_behavior(df):
+    if df is None or df.empty or len(df) < 2:
+        return False, []
     try:
         o = float(df["Open"].dropna().iloc[-1])
         h = float(df["High"].dropna().iloc[-1])
@@ -843,7 +834,8 @@ def sym_in_level(df, symbol, level):
         return False
 
 
-def extract_symbol_df(batch_df, symbol, single_mode=False):
+def extract_symbol_df(batch_df, symbol, single_mode=False, min_bars=1):
+    """استخراج الشموع اليومية مع السماح للإدراجات الحديثة (IPOs مثل MB و HCAI) بالمرور لمسار الزخم"""
     if batch_df is not None and not batch_df.empty:
         try:
             if single_mode:
@@ -856,12 +848,14 @@ def extract_symbol_df(batch_df, symbol, single_mode=False):
                 sub = None
             if sub is not None and not sub.empty:
                 sub = sub.dropna(how="all")
-                if len(sub) >= 15:
+                if len(sub) >= min_bars:
                     return sub
         except Exception:
             pass
-    # مسار مساند تلقائي عبر Polygon Daily Aggregates إذا لم يرجع السهم من الدفعة
-    return fetch_polygon_daily_df(symbol)
+    poly_df = fetch_polygon_daily_df(symbol)
+    if poly_df is not None and len(poly_df) >= min_bars:
+        return poly_df
+    return None
 
 
 def analyze_sentiment(title):
@@ -876,7 +870,6 @@ def analyze_sentiment(title):
 
 
 def is_financial_red_flag(title_en):
-    """فحص سياقي ذكي لأخبار التخفيف (Offering) والوارنت والإفلاس بدون استبعاد خاطئ لإطلاقات المنتجات"""
     t = str(title_en or "").lower().strip()
     if not t:
         return False
@@ -972,233 +965,371 @@ def format_news_time(n, content):
     return format_iso_or_ts_ksa(ts)
 
 
-def fetch_finviz_batch_quotes(symbols, session_code="regular"):
-    """سحب أسعار فورية (0-Delay Real-Time) لمجموعة رموز دفعة واحدة عبر Finviz Elite"""
-    quotes_map = {}
-    if not FINVIZ_KEY or not symbols:
-        return quotes_map
-    clean_syms = [str(s).strip().upper() for s in symbols if s]
-    for i in range(0, len(clean_syms), 80):
-        chunk = ",".join(clean_syms[i:i + 80])
-        rows = finviz_fetch_csv({
-            "v": "152",
-            "t": chunk,
-            "c": "1,2,3,4,6,24,25,61,64,65,66,67,71,72,81"
-        }, timeout=16)
-        for row in rows:
-            m = _extract_finviz_row_metrics(row, session_code=session_code)
-            if m and m["live_price"] > 0:
-                quotes_map[m["symbol"]] = {
-                    "price": m["live_price"],
-                    "pct": m["live_pct"],
-                    "vol": m["live_vol"],
-                    "prev_close": m.get("prev_close")
-                }
-    return quotes_map
+# ==================== REAL-TIME DISCOVERY ENGINES ====================
 
+def fetch_tradingview_live_movers(session):
+    """رصد لحظي بدون تأخير لمتصدري البري-ماركت (premarket_change) والأفتر-آورز (postmarket_change) والسوق الرسمي"""
+    columns = [
+        "name", "description", "exchange", "close", "change", "volume",
+        "relative_volume_10d_calc", "market_cap_basic", "float_shares_outstanding",
+        "RSI", "VWAP", "SMA20",
+        "premarket_close", "premarket_change", "premarket_volume",
+        "postmarket_close", "postmarket_change", "postmarket_volume",
+        "sector", "gap"
+    ]
+    base_filters = [
+        {"left": "exchange", "operation": "in_range", "right": ["NASDAQ", "NYSE", "AMEX"]},
+        {"left": "is_primary", "operation": "equal", "right": True}
+    ]
 
-def fetch_extended_hours_snapshot(symbols, session_code):
-    """سحب الأسعار والنسب اللحظية الحقيقية عبر Finviz Elite مع دعم شموع البري-ماركت والأفتر-آورز"""
-    if session_code == "closed" or not symbols:
-        return {}
-    snap = {}
-    ny_now = datetime.now(NY_TZ)
-    today_ny_str = ny_now.strftime("%Y-%m-%d")
+    queries = []
+    scode = session["code"]
+    if scode == "pre":
+        queries.append((
+            base_filters + [
+                {"left": "premarket_close", "operation": "in_range", "right": [MIN_PRICE_MOMENTUM, MAX_PRICE_MOMENTUM]},
+                {"left": "premarket_change", "operation": "greater", "right": 5.0},
+                {"left": "premarket_volume", "operation": "greater", "right": 10000}
+            ],
+            "premarket_change", "desc", 100
+        ))
+        queries.append((
+            base_filters + [
+                {"left": "premarket_close", "operation": "in_range", "right": [MIN_PRICE_MOMENTUM, MAX_PRICE_MOMENTUM]},
+                {"left": "premarket_volume", "operation": "greater", "right": 40000}
+            ],
+            "premarket_volume", "desc", 60
+        ))
+    elif scode == "after":
+        queries.append((
+            base_filters + [
+                {"left": "postmarket_close", "operation": "in_range", "right": [MIN_PRICE_MOMENTUM, MAX_PRICE_MOMENTUM]},
+                {"left": "postmarket_change", "operation": "greater", "right": 4.5},
+                {"left": "postmarket_volume", "operation": "greater", "right": 10000}
+            ],
+            "postmarket_change", "desc", 100
+        ))
+        queries.append((
+            base_filters + [
+                {"left": "postmarket_close", "operation": "in_range", "right": [MIN_PRICE_MOMENTUM, MAX_PRICE_MOMENTUM]},
+                {"left": "postmarket_volume", "operation": "greater", "right": 40000}
+            ],
+            "postmarket_volume", "desc", 60
+        ))
+    else:
+        queries.append((
+            base_filters + [
+                {"left": "close", "operation": "in_range", "right": [MIN_PRICE_MOMENTUM, MAX_PRICE_MOMENTUM]},
+                {"left": "change", "operation": "greater", "right": 6.0},
+                {"left": "volume", "operation": "greater", "right": 60000}
+            ],
+            "change", "desc", 110
+        ))
+        queries.append((
+            base_filters + [
+                {"left": "close", "operation": "in_range", "right": [MIN_PRICE_MOMENTUM, MAX_PRICE_MOMENTUM]},
+                {"left": "change", "operation": "greater", "right": 2.5},
+                {"left": "relative_volume_10d_calc", "operation": "greater", "right": 1.6},
+                {"left": "volume", "operation": "greater", "right": 100000}
+            ],
+            "relative_volume_10d_calc", "desc", 70
+        ))
 
-    # 1. Finviz Elite Real-Time Batch Quotes (فورية بدون تأخير 15 دقيقة)
-    if FINVIZ_KEY:
-        fv_quotes = fetch_finviz_batch_quotes(symbols, session_code=session_code)
-        for sym, q in fv_quotes.items():
-            snap[sym] = {
-                "price": round(float(q["price"]), 3),
-                "pct": round(float(q["pct"] or 0.0), 2),
-                "vol": float(q["vol"] or 0.0)
+    # استعلام مخصص لمرشحي الارتكاز (Oversold RSI <= 38) في كل الجلسات
+    queries.append((
+        base_filters + [
+            {"left": "close", "operation": "in_range", "right": [MIN_PRICE_PIVOT, MAX_PRICE_PIVOT]},
+            {"left": "RSI", "operation": "in_range", "right": [12, 38.5]},
+            {"left": "volume", "operation": "greater", "right": 5000}
+        ],
+        "RSI", "asc", 80
+    ))
+
+    discovered = {}
+    tv_headers = dict(BROWSER_HEADERS)
+    tv_headers["Content-Type"] = "application/json"
+    tv_headers["Origin"] = "https://www.tradingview.com"
+    tv_headers["Referer"] = "https://www.tradingview.com/"
+
+    for flt, sort_col, sort_dir, lim in queries:
+        try:
+            payload = {
+                "filter": flt,
+                "options": {"lang": "en"},
+                "markets": ["america"],
+                "symbols": {"query": {"types": ["stock", "dr"]}, "tickers": []},
+                "columns": columns,
+                "sort": {"sortBy": sort_col, "sortOrder": sort_dir},
+                "range": [0, lim]
             }
-        if session_code == "regular" and snap:
-            print(f"[FINVIZ-REGULAR] Real-time batch quotes loaded for {len(snap)} tickers")
-            return snap
-
-    # 2. في البري-ماركت والأفتر-آورز (أو احتياطي عند غياب Finviz): حساب السعر وفوليوم الجلسة الممتدة الفعلي من شموع 5 دقائق اللحظية
-    try:
-        single_mode = len(symbols) == 1
-        df = yf.download(
-            tickers=symbols if not single_mode else symbols[0],
-            period="2d",
-            interval="5m",
-            group_by="ticker",
-            prepost=True,
-            threads=True,
-            progress=False
-        )
-        if df is not None and not df.empty:
-            for sym in symbols:
-                try:
-                    if single_mode:
-                        sub = df
-                    elif hasattr(df.columns, "levels") and sym in df.columns.get_level_values(0):
-                        sub = df[sym]
-                    elif hasattr(df.columns, "levels") and sym_in_level(df, sym, 1):
-                        sub = df.xs(sym, axis=1, level=1)
-                    else:
-                        continue
-                    sub = sub.dropna(subset=["Close"])
-                    if sub.empty:
-                        continue
-                    idx_ny = sub.index
-                    if idx_ny.tz is None:
-                        idx_ny = idx_ny.tz_localize("UTC").tz_convert(NY_TZ)
-                    else:
-                        idx_ny = idx_ny.tz_convert(NY_TZ)
-                    sub = sub.copy()
-                    sub.index = idx_ny
-                    today_mask = sub.index.strftime("%Y-%m-%d") == today_ny_str
-                    mins_arr = sub.index.hour * 60 + sub.index.minute
-
-                    if session_code == "pre":
-                        pre_df = sub[today_mask & (mins_arr < 570)]
-                        prev_reg = sub[(~today_mask) & (mins_arr >= 570) & (mins_arr <= 960)]
-                        prev_any = sub[~today_mask]
-                        ref_df = prev_reg if not prev_reg.empty else prev_any
-                        if pre_df.empty or ref_df.empty:
-                            continue
-                        last_price = float(pre_df["Close"].iloc[-1])
-                        ref_close = float(ref_df["Close"].iloc[-1])
-                        ext_vol = float(pre_df["Volume"].fillna(0).sum())
-                    elif session_code == "after":
-                        after_df = sub[today_mask & (mins_arr >= 960)]
-                        reg_df = sub[today_mask & (mins_arr >= 570) & (mins_arr < 960)]
-                        prev_any = sub[~today_mask]
-                        ref_df = reg_df if not reg_df.empty else prev_any
-                        if after_df.empty or ref_df.empty:
-                            continue
-                        last_price = float(after_df["Close"].iloc[-1])
-                        ref_close = float(ref_df["Close"].iloc[-1])
-                        ext_vol = float(after_df["Volume"].fillna(0).sum())
-                    else:
-                        if sym in snap:
-                            continue
-                        reg_df = sub[today_mask & (mins_arr >= 570) & (mins_arr < 960)]
-                        prev_reg = sub[(~today_mask) & (mins_arr >= 570) & (mins_arr <= 960)]
-                        if reg_df.empty:
-                            continue
-                        last_price = float(reg_df["Close"].iloc[-1])
-                        ref_close = float(prev_reg["Close"].iloc[-1]) if not prev_reg.empty else last_price
-                        ext_vol = float(reg_df["Volume"].fillna(0).sum())
-
-                    if last_price <= 0:
-                        continue
-                    pct = ((last_price - ref_close) / ref_close * 100.0) if ref_close > 0 else 0.0
-                    prev_vol = snap.get(sym, {}).get("vol") or 0.0
-                    snap[sym] = {
-                        "price": round(last_price, 3),
-                        "pct": round(pct, 2),
-                        "vol": max(ext_vol, prev_vol) if session_code != "pre" else (ext_vol if ext_vol > 0 else prev_vol)
-                    }
-                except Exception:
+            r = requests.post(TV_SCAN_URL, json=payload, headers=tv_headers, timeout=12)
+            if r.status_code != 200:
+                continue
+            rows = (r.json() or {}).get("data") or []
+            for item in rows:
+                d = item.get("d") or []
+                if len(d) < len(columns):
                     continue
-    except Exception as e:
-        print(f"[EXTENDED-5M] Error: {e}")
+                sym = str(d[0] or "").strip().upper()
+                if not is_clean_common_ticker(sym):
+                    continue
 
-    print(f"[EXTENDED-{session_code.upper()}] Total live extended tickers: {len(snap)}")
-    return snap
+                mcap = parse_num(d[7])
+                if mcap is not None and mcap > 650_000_000:
+                    continue
+
+                flt_sh = parse_num(d[8])
+                if flt_sh and flt_sh > 0:
+                    cache_real_float(sym, flt_sh, is_confirmed_free_float=True)
+
+                reg_c = parse_num(d[3])
+                reg_chg = parse_num(d[4]) or 0.0
+                reg_vol = parse_num(d[5]) or 0.0
+                rvol = parse_num(d[6])
+                rsi_tv = parse_num(d[9])
+                vwap_tv = parse_num(d[10])
+                sma20_tv = parse_num(d[11])
+                pm_c, pm_chg, pm_vol = parse_num(d[12]), parse_num(d[13]), parse_num(d[14])
+                ah_c, ah_chg, ah_vol = parse_num(d[15]), parse_num(d[16]), parse_num(d[17])
+                sector_tv = str(d[18] or "غير محدد")
+
+                if scode == "pre" and pm_c and pm_c > 0:
+                    live_p = pm_c
+                    live_pct = pm_chg if pm_chg is not None else reg_chg
+                    live_v = pm_vol if (pm_vol and pm_vol > 0) else reg_vol
+                elif scode == "after" and ah_c and ah_c > 0:
+                    live_p = ah_c
+                    live_pct = ah_chg if ah_chg is not None else reg_chg
+                    live_v = ah_vol if (ah_vol and ah_vol > 0) else reg_vol
+                else:
+                    live_p = reg_c
+                    live_pct = reg_chg
+                    live_v = reg_vol
+
+                if not live_p or live_p < MIN_PRICE_MOMENTUM or live_p > MAX_PRICE_MOMENTUM:
+                    continue
+
+                if sym not in discovered or abs(live_pct or 0) > abs(discovered[sym].get("live_pct") or 0):
+                    discovered[sym] = {
+                        "symbol": sym,
+                        "companyName": str(d[1] or sym),
+                        "exchangeShortName": str(d[2] or "NASDAQ"),
+                        "industry": sector_tv,
+                        "sector": sector_tv,
+                        "marketCap": mcap,
+                        "float_num": flt_sh,
+                        "live_price": round(float(live_p), 3),
+                        "live_pct": round(float(live_pct or 0.0), 2),
+                        "live_vol": float(live_v or 0.0),
+                        "rvol_fv": rvol,
+                        "rsi_fv": rsi_tv,
+                        "vwap_hint": vwap_tv,
+                        "sma20_hint": sma20_tv,
+                        "rt_confirmed": True
+                    }
+        except Exception as e:
+            print(f"[TV-SCAN] Error ({sort_col}): {e}")
+            continue
+
+    if discovered:
+        print(f"[TV-SCAN-{scode.upper()}] Discovered {len(discovered)} real-time movers/pivots")
+    return list(discovered.values())
 
 
 def fetch_finviz_elite_candidates(session):
-    """المحرك الأساسي الجديد: سحب أسهم Small/Micro-Cap تحت 10$ فوراً من Finviz Elite مع الفلوت والمؤشرات"""
+    """سحب مرشحي الزخم والارتكاز والفلوت الفوري من Finviz Elite عبر العروض القياسية الثابتة (v=111/131/141/171)"""
     if not FINVIZ_KEY:
         return []
 
-    rows = finviz_fetch_csv({
-        "v": "152",
-        "f": "cap_smallunder,sh_price_u10",
-        "ft": "4",
-        "o": "-change",
-        "c": FINVIZ_COLS
-    }, timeout=22)
+    # سحب كل أسهم Small/Micro/Nano تحت 20$ باستخدام العروض القياسية لضمان ثبات أسماء الأعمدة 100%
+    base_filter = "cap_smallunder,sh_price_u20"
+    ov_rows = finviz_fetch_csv({"v": "111", "f": base_filter, "ft": "4", "o": "-change"}, timeout=22)
+    own_rows = finviz_fetch_csv({"v": "131", "f": base_filter, "ft": "4", "o": "-change"}, timeout=22)
+    tech_rows = finviz_fetch_csv({"v": "171", "f": base_filter, "ft": "4", "o": "-change"}, timeout=22)
+    perf_rows = finviz_fetch_csv({"v": "141", "f": "cap_smallunder,sh_price_u20,sh_relvol_o1.3", "ft": "4", "o": "-relvol"}, timeout=18)
 
-    if not rows:
+    if not ov_rows and not own_rows:
         return []
+
+    by_sym = {}
+
+    for row in ov_rows:
+        sym = _fv_pick(row, "Ticker", "Symbol").upper().strip()
+        if not is_clean_common_ticker(sym):
+            continue
+        by_sym[sym] = {
+            "symbol": sym,
+            "companyName": _fv_pick(row, "Company") or sym,
+            "sector": _fv_pick(row, "Sector"),
+            "industry": _fv_pick(row, "Industry") or _fv_pick(row, "Sector") or "غير محدد",
+            "marketCap": parse_finviz_large_num(_fv_pick(row, "Market Cap"), default_mult=1e6),
+            "price": parse_num(_fv_pick(row, "Price")),
+            "chg": parse_num(_fv_pick(row, "Change")),
+            "vol": parse_finviz_large_num(_fv_pick(row, "Volume"), default_mult=1) or 0.0
+        }
+
+    for row in own_rows:
+        sym = _fv_pick(row, "Ticker", "Symbol").upper().strip()
+        if not is_clean_common_ticker(sym):
+            continue
+        obj = by_sym.setdefault(sym, {"symbol": sym, "companyName": sym, "industry": "غير محدد"})
+        flt = parse_finviz_large_num(_fv_pick(row, "Float", "Shares Float"), default_mult=1e6)
+        out_sh = parse_finviz_large_num(_fv_pick(row, "Outstanding", "Shares Outstanding"), default_mult=1e6)
+        if flt and flt > 0:
+            cache_real_float(sym, flt, is_confirmed_free_float=True)
+            obj["float_num"] = flt
+        elif out_sh and out_sh > 0:
+            cache_real_float(sym, out_sh, is_confirmed_free_float=False)
+            obj["float_num"] = out_sh
+        if not obj.get("marketCap"):
+            obj["marketCap"] = parse_finviz_large_num(_fv_pick(row, "Market Cap"), default_mult=1e6)
+        if not obj.get("price"):
+            obj["price"] = parse_num(_fv_pick(row, "Price"))
+        if obj.get("chg") is None:
+            obj["chg"] = parse_num(_fv_pick(row, "Change"))
+        if not obj.get("vol"):
+            obj["vol"] = parse_finviz_large_num(_fv_pick(row, "Volume"), default_mult=1) or 0.0
+
+    for row in tech_rows:
+        sym = _fv_pick(row, "Ticker", "Symbol").upper().strip()
+        if sym in by_sym:
+            by_sym[sym]["rsi_fv"] = parse_num(_fv_pick(row, "RSI", "RSI (14)"))
+            by_sym[sym]["gap_fv"] = parse_num(_fv_pick(row, "Gap"))
+
+    for row in perf_rows:
+        sym = _fv_pick(row, "Ticker", "Symbol").upper().strip()
+        if sym in by_sym:
+            by_sym[sym]["rvol_fv"] = parse_num(_fv_pick(row, "Rel Volume", "Relative Volume"))
 
     momentum_pool = {}
     pivot_pool = {}
-    min_vol_mom = 20_000 if session["code"] in ("pre", "after") else 120_000
+    min_vol_mom = 15_000 if session["code"] in ("pre", "after") else 80_000
 
-    for row in rows:
-        m = _extract_finviz_row_metrics(row, session_code=session["code"])
-        if not m:
+    for sym, d in by_sym.items():
+        prc = d.get("price")
+        if prc is None or prc < MIN_PRICE_MOMENTUM or prc > MAX_PRICE_MOMENTUM:
             continue
-        prc = m["live_price"]
-        pct = m["live_pct"]
-        vol = m["live_vol"]
-        mcap = m["marketCap"]
-        flt = m["float_num"]
-
-        if prc < MIN_STOCK_PRICE or prc > MAX_STOCK_PRICE:
-            continue
-        if mcap is not None and mcap > 450_000_000:
+        mcap = d.get("marketCap")
+        if mcap is not None and mcap > 650_000_000:
             continue
 
-        # 1. حوض مرشحي الزخم (فوري من Finviz Elite)
-        if (pct >= 5.5 or vol >= min_vol_mom or (m.get("rvol_fv") or 0) >= 1.5):
-            if flt is None or flt <= MAX_FLOAT_MOMENTUM:
-                obj_m = dict(m)
-                rvol_bonus = min((m.get("rvol_fv") or 0) * 2.0, 15.0)
-                obj_m["_rank"] = (max(pct, 0) * 3.5) + (vol / 250_000) + rvol_bonus
-                momentum_pool[m["symbol"]] = obj_m
+        pct = d.get("chg") if d.get("chg") is not None else 0.0
+        gap = d.get("gap_fv")
+        if session["code"] == "pre" and gap is not None and abs(gap) > abs(pct):
+            pct = gap
+        vol = float(d.get("vol") or 0.0)
+        flt = d.get("float_num")
+        rvol = d.get("rvol_fv") or 0.0
+        rsi_hint = d.get("rsi_fv")
 
-        # 2. حوض مرشحي الارتكاز والقيعان
-        rsi_hint = m.get("rsi_fv")
-        is_valid_pivot_vol = (vol >= 5_000 and prc >= 0.50) or (vol >= 15_000)
-        rsi_ok = (rsi_hint is None) or (rsi_hint <= 42.0)
-        if -22.0 <= pct <= 3.5 and is_valid_pivot_vol and prc <= 6.5 and rsi_ok:
-            if flt is None or flt <= MAX_FLOAT_PIVOT:
-                obj_p = dict(m)
-                micro_bonus = 6.0 if (flt is not None and flt <= 10_000_000) else (4.0 if (mcap is not None and mcap <= 25_000_000) else 0.0)
-                rsi_bonus = max(0.0, (40.0 - rsi_hint) * 0.5) if rsi_hint is not None else 0.0
+        item = {
+            "symbol": sym,
+            "companyName": d.get("companyName") or sym,
+            "sector": d.get("sector") or "",
+            "industry": d.get("industry") or "غير محدد",
+            "exchangeShortName": "NASDAQ",
+            "marketCap": mcap,
+            "float_num": flt,
+            "live_price": round(float(prc), 3),
+            "live_pct": round(float(pct), 2),
+            "live_vol": vol,
+            "rvol_fv": rvol if rvol > 0 else None,
+            "rsi_fv": rsi_hint,
+            "rt_confirmed": session["code"] == "regular"
+        }
+
+        if pct >= 5.5 or vol >= min_vol_mom or rvol >= 1.5:
+            if is_float_allowed("momentum", flt, sym):
+                obj_m = dict(item)
+                obj_m["_rank"] = (max(pct, 0) * 3.5) + (vol / 250_000) + min(rvol * 2.5, 15.0)
+                momentum_pool[sym] = obj_m
+
+        if MIN_PRICE_PIVOT <= prc <= MAX_PRICE_PIVOT and -22.0 <= pct <= 3.5 and vol >= 5_000:
+            if (rsi_hint is None or rsi_hint <= 41.0) and is_float_allowed("pivot", flt, sym):
+                obj_p = dict(item)
+                micro_bonus = 6.0 if (flt and flt <= 12_000_000) else 0.0
+                rsi_bonus = max(0.0, (40.0 - rsi_hint) * 0.6) if rsi_hint is not None else 0.0
                 obj_p["_rank"] = abs(min(pct, 0)) * 1.8 + min(vol / 100_000, 8.0) + micro_bonus + rsi_bonus
-                pivot_pool[m["symbol"]] = obj_p
+                pivot_pool[sym] = obj_p
 
     top_mom = sorted(momentum_pool.values(), key=lambda x: x.get("_rank", 0), reverse=True)[:110]
-    top_piv = sorted(pivot_pool.values(), key=lambda x: x.get("_rank", 0), reverse=True)[:110]
-
-    combined = {}
-    for item in top_mom + top_piv:
-        combined[item["symbol"]] = item
-
-    print(f"[FINVIZ ELITE] Scanned {len(rows)} rows -> Momentum: {len(top_mom)} | Pivot: {len(top_piv)} | Unique: {len(combined)}")
+    top_piv = sorted(pivot_pool.values(), key=lambda x: x.get("_rank", 0), reverse=True)[:90]
+    combined = {x["symbol"]: x for x in (top_mom + top_piv)}
+    print(f"[FINVIZ ELITE] Parsed {len(by_sym)} tickers -> Momentum: {len(top_mom)} | Pivot: {len(top_piv)}")
     return list(combined.values())
 
 
+def fetch_polygon_snapshot_gainers(session):
+    """اكتشاف إضافي عبر Polygon / Massive Gainers Snapshot (يشمل البري-ماركت والسوق الرسمي والأفتر-آورز)"""
+    if not POLYGON_KEY:
+        return []
+    data = polygon_get("/v2/snapshot/locale/us/markets/stocks/gainers", {"include_otc": "false"}, timeout=10)
+    tickers = data.get("tickers") or []
+    found = []
+    for t in tickers:
+        if not isinstance(t, dict):
+            continue
+        sym = str(t.get("ticker") or "").strip().upper()
+        if not is_clean_common_ticker(sym):
+            continue
+        day_obj = t.get("day") or {}
+        min_obj = t.get("min") or {}
+        prev_obj = t.get("prevDay") or {}
+        prc = parse_num(min_obj.get("c")) or parse_num(day_obj.get("c")) or parse_num((t.get("lastTrade") or {}).get("p"))
+        pct = parse_num(t.get("todaysChangePerc")) or 0.0
+        vol = parse_num(day_obj.get("v")) or parse_num(min_obj.get("av")) or 0.0
+        prev_c = parse_num(prev_obj.get("c"))
+        if not prc or prc < MIN_PRICE_MOMENTUM or prc > MAX_PRICE_MOMENTUM:
+            continue
+        found.append({
+            "symbol": sym,
+            "companyName": sym,
+            "exchangeShortName": "NASDAQ",
+            "industry": "غير محدد",
+            "marketCap": None,
+            "live_price": round(float(prc), 3),
+            "live_pct": round(float(pct), 2),
+            "live_vol": float(vol),
+            "prev_close": prev_c,
+            "rt_confirmed": False  # باقة Starter متأخرة 15 دقيقة لذا يتم تحديث السعر لاحقاً من Finviz/TV/5m
+        })
+    if found:
+        print(f"[POLYGON SNAPSHOT] Discovered {len(found)} top gainers")
+    return found
+
+
 def fetch_yahoo_live_movers(session):
-    """مسار مساند لاقتناص قفزات البري-ماركت والمتحركين اللحظيين"""
     movers = {}
     scr_ids = ["day_gainers", "most_actives", "small_cap_gainers"]
     for scr_id in scr_ids:
         try:
             url = f"https://query1.finance.yahoo.com/v1/finance/screener/predefined/saved?formatted=false&scrIds={scr_id}&count=60"
-            r = requests.get(url, headers=BROWSER_HEADERS, timeout=12)
+            r = requests.get(url, headers=BROWSER_HEADERS, timeout=11)
             if r.status_code != 200:
                 continue
             quotes = (((r.json().get("finance") or {}).get("result") or [{}])[0]).get("quotes") or []
             for q in quotes:
                 sym = str(q.get("symbol") or "").strip().upper()
-                if not sym or "." in sym or "^" in sym or "-" in sym or len(sym) > 5:
+                if not is_clean_common_ticker(sym):
                     continue
                 if session["code"] == "pre" and q.get("preMarketPrice"):
                     prc = parse_num(q.get("preMarketPrice"))
                     pct = parse_num(q.get("preMarketChangePercent")) or 0.0
+                    rt_ok = True
                 elif session["code"] == "after" and q.get("postMarketPrice"):
                     prc = parse_num(q.get("postMarketPrice"))
                     pct = parse_num(q.get("postMarketChangePercent")) or 0.0
+                    rt_ok = True
                 else:
                     prc = parse_num(q.get("regularMarketPrice"))
                     pct = parse_num(q.get("regularMarketChangePercent")) or 0.0
+                    rt_ok = session["code"] == "regular"
 
                 vol = parse_num(q.get("regularMarketVolume")) or 0.0
                 mcap = parse_num(q.get("marketCap"))
-                if prc is None or prc < MIN_STOCK_PRICE or prc > MAX_STOCK_PRICE:
+                if prc is None or prc < MIN_PRICE_MOMENTUM or prc > MAX_PRICE_MOMENTUM:
                     continue
-                if mcap is not None and mcap > 500_000_000:
+                if mcap is not None and mcap > 650_000_000:
                     continue
                 if sym not in movers:
                     movers[sym] = {
@@ -1207,104 +1338,244 @@ def fetch_yahoo_live_movers(session):
                         "marketCap": mcap,
                         "exchangeShortName": q.get("exchange") or "NASDAQ",
                         "industry": "غير محدد",
-                        "live_price": prc,
-                        "live_pct": pct,
-                        "live_vol": vol
+                        "live_price": round(float(prc), 3),
+                        "live_pct": round(float(pct), 2),
+                        "live_vol": float(vol),
+                        "rt_confirmed": rt_ok
                     }
-        except Exception as e:
-            print(f"[YAHOO MOVERS] Error ({scr_id}): {e}")
+        except Exception:
+            continue
     return list(movers.values())
 
 
-def fetch_nasdaq_screener_candidates(session):
-    """احتياطي مجاني في حال عدم ضبط مفتاح Finviz Elite مؤقتاً"""
-    headers = {
-        "User-Agent": BROWSER_HEADERS["User-Agent"],
-        "Accept": "application/json, text/plain, */*",
-        "Origin": "https://www.nasdaq.com",
-        "Referer": "https://www.nasdaq.com/"
-    }
-    momentum_pool = {}
-    pivot_pool = {}
-    min_vol_mom = 20_000 if session["code"] in ("pre", "after") else 150_000
-
-    for exch in ("NASDAQ", "AMEX", "NYSE"):
-        try:
-            url = f"https://api.nasdaq.com/api/screener/stocks?tableonly=true&limit=2500&exchange={exch}&download=true"
-            r = requests.get(url, headers=headers, timeout=20)
-            if r.status_code != 200:
-                continue
-            rows = ((r.json().get("data") or {}).get("rows")) or []
-            for row in rows:
-                sym = str(row.get("symbol") or "").strip().upper()
-                if not sym or "." in sym or "^" in sym or "/" in sym or len(sym) > 5:
-                    continue
-                prc = parse_num(row.get("lastsale"))
-                pct = parse_num(row.get("pctchange")) or 0.0
-                vol = parse_num(row.get("volume")) or 0.0
-                mcap = parse_num(row.get("marketCap"))
-                if prc is None or prc < MIN_STOCK_PRICE or prc > MAX_STOCK_PRICE:
-                    continue
-                if mcap is not None and mcap > 450_000_000:
-                    continue
-                base_obj = {
-                    "symbol": sym,
-                    "companyName": row.get("name") or sym,
-                    "marketCap": mcap,
-                    "exchangeShortName": exch,
-                    "industry": row.get("industry") or row.get("sector") or "غير محدد",
-                    "live_price": prc,
-                    "live_pct": pct,
-                    "live_vol": vol
-                }
-                if pct >= 6.0 or vol >= min_vol_mom:
-                    obj_m = dict(base_obj)
-                    obj_m["_rank"] = (max(pct, 0) * 3.5) + (vol / 250_000)
-                    momentum_pool[sym] = obj_m
-                if -20.0 <= pct <= 3.0 and vol >= 5_000 and prc <= 6.0:
-                    obj_p = dict(base_obj)
-                    obj_p["_rank"] = abs(min(pct, 0)) * 2.0 + min(vol / 100_000, 8.0)
-                    pivot_pool[sym] = obj_p
-        except Exception:
-            continue
-
-    top_mom = sorted(momentum_pool.values(), key=lambda x: x.get("_rank", 0), reverse=True)[:90]
-    top_piv = sorted(pivot_pool.values(), key=lambda x: x.get("_rank", 0), reverse=True)[:90]
-    combined = {item["symbol"]: item for item in (top_mom + top_piv)}
-    return list(combined.values())
-
-
 def get_candidate_list(session):
-    """تجميع قائمة المرشحين: Finviz Elite أساسياً + متحركي البري-ماركت + احتياطي Nasdaq"""
+    """دمج الطبقات الأربع: TradingView اللحظي (بري/أفتر/رسمي) + Finviz Elite + Polygon Snapshot + Yahoo"""
     combined = {}
 
-    for item in fetch_finviz_elite_candidates(session):
+    # 1. TradingView Real-Time Pre-Market / After-Hours / Regular Scanner
+    for item in fetch_tradingview_live_movers(session):
         combined[item["symbol"]] = item
 
+    # 2. Finviz Elite Real-Time Screener (يكمل الفلوت والقطاع والشركات الإضافية)
+    for item in fetch_finviz_elite_candidates(session):
+        sym = item["symbol"]
+        if sym not in combined:
+            combined[sym] = item
+        else:
+            existing = combined[sym]
+            for k in ("companyName", "sector", "industry", "marketCap", "float_num", "rvol_fv", "rsi_fv"):
+                if item.get(k) and (not existing.get(k) or existing.get(k) == "غير محدد" or existing.get(k) == sym):
+                    existing[k] = item[k]
+            if session["code"] == "regular" and item.get("live_price"):
+                existing["live_price"] = item["live_price"]
+                existing["live_pct"] = item["live_pct"]
+                existing["live_vol"] = max(float(existing.get("live_vol") or 0), float(item.get("live_vol") or 0))
+                existing["rt_confirmed"] = True
+
+    # 3. Polygon Snapshot Gainers
+    for item in fetch_polygon_snapshot_gainers(session):
+        sym = item["symbol"]
+        if sym not in combined:
+            combined[sym] = item
+
+    # 4. Yahoo Movers
     for item in fetch_yahoo_live_movers(session):
-        if item["symbol"] not in combined:
-            combined[item["symbol"]] = item
-        elif session["code"] in ("pre", "after") and abs(item.get("live_pct") or 0) > abs(combined[item["symbol"]].get("live_pct") or 0):
-            # الاحتفاظ بأعلى نسبة تغير لحظية مرصودة في البري-ماركت أو الأفتر-آورز
-            combined[item["symbol"]]["live_price"] = item["live_price"]
-            combined[item["symbol"]]["live_pct"] = item["live_pct"]
+        sym = item["symbol"]
+        if sym not in combined:
+            combined[sym] = item
+        elif item.get("rt_confirmed") and not combined[sym].get("rt_confirmed"):
+            combined[sym]["live_price"] = item["live_price"]
+            combined[sym]["live_pct"] = item["live_pct"]
+            combined[sym]["rt_confirmed"] = True
 
-    if len(combined) < 40:
-        for item in fetch_nasdaq_screener_candidates(session):
-            if item["symbol"] not in combined:
-                combined[item["symbol"]] = item
+    return list(combined.values())[:260]
 
-    return list(combined.values())[:230]
 
+def fetch_finviz_batch_quotes(symbols):
+    """سحب أسعار فورية (0-Delay Real-Time) لمجموعة رموز دفعة واحدة عبر العرض القياسي v=111 في Finviz Elite"""
+    quotes_map = {}
+    if not FINVIZ_KEY or not symbols:
+        return quotes_map
+    clean_syms = [str(s).strip().upper() for s in symbols if s]
+    for i in range(0, len(clean_syms), 80):
+        chunk = ",".join(clean_syms[i:i + 80])
+        rows = finviz_fetch_csv({"v": "111", "t": chunk}, timeout=15)
+        for row in rows:
+            sym = _fv_pick(row, "Ticker", "Symbol").upper().strip()
+            prc = parse_num(_fv_pick(row, "Price"))
+            chg = parse_num(_fv_pick(row, "Change"))
+            vol = parse_finviz_large_num(_fv_pick(row, "Volume"), default_mult=1) or 0.0
+            if sym and prc and prc > 0:
+                quotes_map[sym] = {
+                    "price": round(float(prc), 3),
+                    "pct": round(float(chg or 0.0), 2),
+                    "vol": float(vol)
+                }
+    return quotes_map
+
+
+def fetch_tv_batch_extended_quotes(symbols, session_code):
+    """سحب أسعار البري-ماركت والأفتر-آورز اللحظية لمجموعة رموز محددة (مثل صفقات مستوانا المفتوحة)"""
+    quotes_map = {}
+    if not symbols:
+        return quotes_map
+    tv_headers = dict(BROWSER_HEADERS)
+    tv_headers["Content-Type"] = "application/json"
+    tv_headers["Origin"] = "https://www.tradingview.com"
+    try:
+        clean = [str(s).strip().upper() for s in symbols if s]
+        payload = {
+            "filter": [{"left": "name", "operation": "in_range", "right": clean[:100]}],
+            "options": {"lang": "en"},
+            "markets": ["america"],
+            "symbols": {"query": {"types": ["stock", "dr"]}, "tickers": []},
+            "columns": [
+                "name", "close", "change", "volume",
+                "premarket_close", "premarket_change", "premarket_volume",
+                "postmarket_close", "postmarket_change", "postmarket_volume"
+            ],
+            "range": [0, 120]
+        }
+        r = requests.post(TV_SCAN_URL, json=payload, headers=tv_headers, timeout=10)
+        if r.status_code == 200:
+            for item in (r.json() or {}).get("data") or []:
+                d = item.get("d") or []
+                if len(d) < 10:
+                    continue
+                sym = str(d[0] or "").upper()
+                reg_c, reg_chg, reg_v = parse_num(d[1]), parse_num(d[2]) or 0.0, parse_num(d[3]) or 0.0
+                pm_c, pm_chg, pm_v = parse_num(d[4]), parse_num(d[5]), parse_num(d[6])
+                ah_c, ah_chg, ah_v = parse_num(d[7]), parse_num(d[8]), parse_num(d[9])
+                if session_code == "pre" and pm_c and pm_c > 0:
+                    p, pct, v = pm_c, (pm_chg if pm_chg is not None else reg_chg), (pm_v or reg_v)
+                elif session_code == "after" and ah_c and ah_c > 0:
+                    p, pct, v = ah_c, (ah_chg if ah_chg is not None else reg_chg), (ah_v or reg_v)
+                else:
+                    p, pct, v = reg_c, reg_chg, reg_v
+                if sym and p and p > 0:
+                    quotes_map[sym] = {"price": round(float(p), 3), "pct": round(float(pct), 2), "vol": float(v or 0.0)}
+    except Exception:
+        pass
+    return quotes_map
+
+
+def fetch_extended_hours_snapshot(valid_items, session_code):
+    """تأكيد الأسعار اللحظية لكل المرشحين في البري-ماركت والسوق الرسمي والأفتر-آورز"""
+    if session_code == "closed" or not valid_items:
+        return {}
+    snap = {}
+    symbols = list(valid_items.keys())
+    ny_now = datetime.now(NY_TZ)
+    today_ny_str = ny_now.strftime("%Y-%m-%d")
+
+    # 1. الأسعار المؤكدة لحظياً بالفعل من TradingView / Yahoo Extended
+    for sym, item in valid_items.items():
+        if item.get("rt_confirmed") and item.get("live_price"):
+            snap[sym] = {
+                "price": round(float(item["live_price"]), 3),
+                "pct": round(float(item.get("live_pct") or 0.0), 2),
+                "vol": float(item.get("live_vol") or 0.0)
+            }
+
+    # 2. في الجلسة الرسمية: Finviz Elite v=111 يغطي أي رمز غير مؤكد فوراً
+    missing = [s for s in symbols if s not in snap]
+    if session_code == "regular" and FINVIZ_KEY and missing:
+        fv_q = fetch_finviz_batch_quotes(missing)
+        for sym, q in fv_q.items():
+            snap[sym] = q
+        missing = [s for s in symbols if s not in snap]
+
+    # 3. في البري-ماركت والأفتر-آورز: استكمال أي رموز ناقصة عبر TradingView Batch ثم شموع yfinance 5m prepost=True
+    if session_code in ("pre", "after") and missing:
+        tv_q = fetch_tv_batch_extended_quotes(missing, session_code)
+        for sym, q in tv_q.items():
+            snap[sym] = q
+        missing = [s for s in symbols if s not in snap]
+
+    if missing:
+        try:
+            single_mode = len(missing) == 1
+            df = yf.download(
+                tickers=missing if not single_mode else missing[0],
+                period="2d",
+                interval="5m",
+                group_by="ticker",
+                prepost=True,
+                threads=True,
+                progress=False
+            )
+            if df is not None and not df.empty:
+                for sym in missing:
+                    try:
+                        if single_mode:
+                            sub = df
+                        elif hasattr(df.columns, "levels") and sym in df.columns.get_level_values(0):
+                            sub = df[sym]
+                        elif hasattr(df.columns, "levels") and sym_in_level(df, sym, 1):
+                            sub = df.xs(sym, axis=1, level=1)
+                        else:
+                            continue
+                        sub = sub.dropna(subset=["Close"])
+                        if sub.empty:
+                            continue
+                        idx_ny = sub.index
+                        if idx_ny.tz is None:
+                            idx_ny = idx_ny.tz_localize("UTC").tz_convert(NY_TZ)
+                        else:
+                            idx_ny = idx_ny.tz_convert(NY_TZ)
+                        sub = sub.copy()
+                        sub.index = idx_ny
+                        today_mask = sub.index.strftime("%Y-%m-%d") == today_ny_str
+                        mins_arr = sub.index.hour * 60 + sub.index.minute
+
+                        if session_code == "pre":
+                            pre_df = sub[today_mask & (mins_arr < 570)]
+                            prev_reg = sub[(~today_mask) & (mins_arr >= 570) & (mins_arr <= 960)]
+                            ref_df = prev_reg if not prev_reg.empty else sub[~today_mask]
+                            if pre_df.empty or ref_df.empty:
+                                continue
+                            last_price = float(pre_df["Close"].iloc[-1])
+                            ref_close = float(ref_df["Close"].iloc[-1])
+                            ext_vol = float(pre_df["Volume"].fillna(0).sum())
+                        elif session_code == "after":
+                            after_df = sub[today_mask & (mins_arr >= 960)]
+                            reg_df = sub[today_mask & (mins_arr >= 570) & (mins_arr < 960)]
+                            ref_df = reg_df if not reg_df.empty else sub[~today_mask]
+                            if after_df.empty or ref_df.empty:
+                                continue
+                            last_price = float(after_df["Close"].iloc[-1])
+                            ref_close = float(ref_df["Close"].iloc[-1])
+                            ext_vol = float(after_df["Volume"].fillna(0).sum())
+                        else:
+                            reg_df = sub[today_mask & (mins_arr >= 570) & (mins_arr < 960)]
+                            prev_reg = sub[(~today_mask) & (mins_arr >= 570) & (mins_arr <= 960)]
+                            if reg_df.empty:
+                                continue
+                            last_price = float(reg_df["Close"].iloc[-1])
+                            ref_close = float(prev_reg["Close"].iloc[-1]) if not prev_reg.empty else last_price
+                            ext_vol = float(reg_df["Volume"].fillna(0).sum())
+
+                        if last_price > 0:
+                            pct = ((last_price - ref_close) / ref_close * 100.0) if ref_close > 0 else 0.0
+                            snap[sym] = {"price": round(last_price, 3), "pct": round(pct, 2), "vol": ext_vol}
+                    except Exception:
+                        continue
+        except Exception as e:
+            print(f"[EXTENDED-5M] Error: {e}")
+
+    print(f"[SNAPSHOT-{session_code.upper()}] Confirmed live prices for {len(snap)}/{len(symbols)} candidates")
+    return snap
+
+
+# ==================== IPOS, EARNINGS & NEWS ====================
 
 def fetch_nasdaq_ipos():
     """سحب الاكتتابات والإدراجات الجديدة عبر Polygon / Massive IPOs API + Finviz Elite"""
     additions = []
     seen = set()
 
-    # 1. Polygon / Massive IPOs Endpoint (/vX/reference/ipos أو /v1/reference/ipos)
     if POLYGON_KEY:
-        from_dt = (now_ksa() - timedelta(days=25)).strftime("%Y-%m-%d")
+        from_dt = (now_ksa() - timedelta(days=30)).strftime("%Y-%m-%d")
         for path in ("/vX/reference/ipos", "/v1/reference/ipos"):
             data = polygon_get(path, {"listing_date.gte": from_dt, "order": "desc", "sort": "listing_date", "limit": 30}, timeout=12)
             results = data.get("results") or []
@@ -1347,48 +1618,38 @@ def fetch_nasdaq_ipos():
             if additions:
                 break
 
-    # 2. Finviz Elite: أحدث إدراجات الشهر الحالي والسابق وأعضاء Nasdaq-100 ذوي الزخم
     if FINVIZ_KEY:
-        ipo_rows = finviz_fetch_csv({
-            "v": "152",
-            "f": "ipo_prevmonth,exch_nasd",
-            "ft": "4",
-            "o": "-ipodate",
-            "c": "1,2,6,24,25,65,66,70"
-        }, timeout=15)
-        for row in ipo_rows[:18]:
+        ipo_ov = finviz_fetch_csv({"v": "111", "f": "ipo_prevmonth,exch_nasd", "ft": "4", "o": "-change"}, timeout=15)
+        ipo_own = {
+            _fv_pick(r, "Ticker").upper(): r
+            for r in finviz_fetch_csv({"v": "131", "f": "ipo_prevmonth,exch_nasd", "ft": "4"}, timeout=15)
+        }
+        for row in ipo_ov[:18]:
             sym = _fv_pick(row, "Ticker").upper()
             if not sym or sym in seen:
                 continue
             company = _fv_pick(row, "Company") or sym
             if any(k in company.lower() for k in EXCLUDED_KEYWORDS):
                 continue
-            flt_num = parse_finviz_large_num(_fv_pick(row, "Shares Float", "Float", "Shares Outstanding"), default_mult=1e6)
+            own_r = ipo_own.get(sym, {})
+            flt_num = parse_finviz_large_num(_fv_pick(own_r, "Float", "Outstanding"), default_mult=1e6)
             prc = parse_num(_fv_pick(row, "Price"))
-            ipo_dt = _fv_pick(row, "IPO Date") or ""
             seen.add(sym)
             additions.append({
                 "symbol": sym,
                 "company": company,
-                "date": ipo_dt,
+                "date": now_ksa().strftime("%Y-%m-%d"),
                 "priceRange": f"السعر الحالي: ${prc:.2f}" if prc else "إدراج حديث في ناسداك",
                 "exchange": "إدراج جديد",
                 "float": format_shares(flt_num) if flt_num else get_float_shares(sym)
             })
 
-        n100_rows = finviz_fetch_csv({
-            "v": "152",
-            "f": "idx_ndx",
-            "ft": "4",
-            "o": "-change",
-            "c": "1,2,6,25,65,66"
-        }, timeout=15)
-        for row in n100_rows[:8]:
+        n100_ov = finviz_fetch_csv({"v": "111", "f": "idx_ndx", "ft": "4", "o": "-change"}, timeout=15)
+        for row in n100_ov[:8]:
             sym = _fv_pick(row, "Ticker").upper()
             if not sym or sym in seen:
                 continue
             company = _fv_pick(row, "Company") or sym
-            flt_num = parse_finviz_large_num(_fv_pick(row, "Shares Float", "Float"), default_mult=1e6)
             chg = _fv_pick(row, "Change")
             seen.add(sym)
             additions.append({
@@ -1397,7 +1658,7 @@ def fetch_nasdaq_ipos():
                 "date": now_ksa().strftime("%Y-%m-%d"),
                 "priceRange": f"أبرز تحرك Nasdaq-100 ({chg})" if chg else "مؤشر Nasdaq-100",
                 "exchange": "Nasdaq-100",
-                "float": format_shares(flt_num)
+                "float": get_float_shares(sym)
             })
 
     additions.sort(key=lambda x: x.get("date", ""), reverse=True)
@@ -1446,7 +1707,6 @@ def fetch_earnings_calendar():
 
 
 def _extract_polygon_sentiment(article, symbol=None):
-    """استخراج تصنيف المشاعر المدمج في Polygon News إن وجد، وإلا استخدام المحلل النصي"""
     for ins in (article.get("insights") or []):
         if not isinstance(ins, dict):
             continue
@@ -1459,7 +1719,6 @@ def _extract_polygon_sentiment(article, symbol=None):
 
 
 def fetch_stock_news(symbol, translate=False):
-    """سحب أخبار السهم من Polygon / Massive أولاً ثم yfinance كاحتياطي"""
     news_items = []
     seen = set()
 
@@ -1469,7 +1728,7 @@ def fetch_stock_news(symbol, translate=False):
             "limit": 3,
             "order": "desc",
             "sort": "published_utc"
-        }, timeout=10)
+        }, timeout=9)
         for art in (data.get("results") or [])[:3]:
             if not isinstance(art, dict):
                 continue
@@ -1523,7 +1782,6 @@ def fetch_stock_news(symbol, translate=False):
 
 
 def fetch_market_news():
-    """سحب أخبار السوق العامة عبر Polygon News API ثم Finviz Elite ثم yfinance"""
     market_news = []
     seen = set()
 
@@ -1614,57 +1872,71 @@ def load_existing_data():
         return {}
 
 
-def is_float_allowed(track, float_num):
-    if float_num is None:
-        return True
-    limit = MAX_FLOAT_PIVOT if track == "pivot" else MAX_FLOAT_MOMENTUM
-    return float_num <= limit
-
+# ==================== SCORING, FORECAST & SELECTION ====================
 
 def compute_quality_score(s):
+    """نظام تقييم متوازن يراعي أحجام سيولة البري-ماركت والأفتر-آورز والإدراجات الحديثة دون إقصاء تعجيزي"""
     score = 0.0
     track = s.get("track", "")
     status = str(s.get("status", ""))
-    price = s.get("price") or 0
-    vwap = s.get("vwap") or 0
-    rsi = s.get("rsi") if s.get("rsi") is not None else 50
+    session_code = s.get("session", "regular")
+    price = float(s.get("price") or 0)
+    vwap = float(s.get("vwap") or 0)
+    rsi = s.get("rsi") if s.get("rsi") is not None else 55
+    rvol = float(s.get("rvol") or 1.0)
 
-    if s.get("former_runner"):
-        score += 14.0
-
+    # 1. الفلوت الحر (حد أقصى 16 نقطة — والفلوت غير المعروف للإدراجات الحديثة يأخذ +7 محايد بدل 0)
     f_num = parse_shares_str(s.get("float"))
     if f_num:
         if f_num <= 5_000_000:
             score += 16.0
         elif f_num <= 15_000_000:
-            score += 10.0
-        elif f_num <= 25_000_000:
-            score += 5.0
-
-    fee = s.get("borrow_fee_num")
-    short_avail = s.get("short_avail_num")
-    if fee is not None and fee >= 50.0:
-        score += 10.0
-    elif fee is not None and fee >= 20.0:
-        score += 6.0
-    if short_avail is not None and short_avail <= 50_000:
-        score += 4.0
-
-    if vwap > 0 and price >= vwap:
+            score += 12.0
+        elif f_num <= 35_000_000:
+            score += 9.0
+        else:
+            score += 4.0
+    else:
         score += 8.0
 
+    # 2. التمركز حول VWAP (حد أقصى 10 نقاط)
+    if vwap > 0 and price > 0:
+        dist_pct = ((price - vwap) / vwap) * 100.0
+        if 0 <= dist_pct <= 18.0:
+            score += 10.0
+        elif dist_pct > 18.0:
+            score += 6.0
+        elif -3.0 <= dist_pct < 0:
+            score += 4.0
+
+    # 3. مسرّعات العصر والانفجار (Former Runner + الشورت + دوران الفلوت — حتى 20 نقطة إضافية)
+    if s.get("former_runner"):
+        score += 9.0
+    fee = s.get("borrow_fee_num")
+    short_avail = s.get("short_avail_num")
+    if (fee is not None and fee >= 30.0) or (short_avail is not None and short_avail <= 50_000):
+        score += 5.0
+    elif fee is not None and fee >= 15.0:
+        score += 3.0
+
+    rot = float(s.get("float_rotation") or 0)
+    rot_thresh = 0.12 if session_code in ("pre", "after") else 0.40
+    if rot >= rot_thresh:
+        score += 6.0
+
+    # 4. قوة المسار الفني والسيولة حسب الجلسة (حد أقصى 54 نقطة)
     if track == "pivot":
-        if 14 <= rsi < 23:
-            score += 20.0
+        if 12 <= rsi < 23:
+            score += 24.0
         elif 23 <= rsi <= 30:
-            score += 15.0
-        elif 30 < rsi <= 38:
-            score += 9.0
+            score += 19.0
+        elif 30 < rsi <= 38.5:
+            score += 14.0
 
         if "شمعة دوجي" in status or "ذيل سفلي" in status:
-            score += 10.0
+            score += 12.0
         elif "ارتداد أخضر" in status:
-            score += 8.0
+            score += 10.0
         if "جفاف سيولة" in status:
             score += 8.0
         if s.get("macd_bullish") or "MACD" in status:
@@ -1673,22 +1945,33 @@ def compute_quality_score(s):
         m = re.search(r"\+(\d+)%", status)
         if m:
             spike = float(m.group(1))
-            if spike >= 50.0:
-                score += 18.0
-            else:
-                score += min(spike * 0.65, 24.0)
+            score += 18.0 + min(spike * 0.42, 18.0)
         elif "زخم نشط" in status:
-            score += 14.0
+            score += 20.0
+
         vol_num = parse_shares_str(s.get("volume")) or 0
-        if vol_num >= 2_000_000:
-            score += 12.0
-        elif vol_num >= 500_000:
-            score += 7.0
-        if (s.get("float_rotation") or 0) >= 0.5:
-            score += 8.0
+        if session_code in ("pre", "after"):
+            if vol_num >= 250_000:
+                score += 14.0
+            elif vol_num >= 75_000:
+                score += 10.0
+            elif vol_num >= 20_000:
+                score += 6.0
+        else:
+            if vol_num >= 2_000_000:
+                score += 14.0
+            elif vol_num >= 500_000:
+                score += 10.0
+            elif vol_num >= 120_000:
+                score += 6.0
+
+        if rvol >= 2.5:
+            score += 6.0
+        elif rvol >= 1.5:
+            score += 4.0
 
     if s.get("red_flag") or "خطر تخفيف" in status:
-        score -= 25.0
+        score -= 30.0
 
     return round(max(0.0, min(score, 100.0)), 1)
 
@@ -1704,7 +1987,8 @@ def build_stock_forecast(s):
     r1 = s.get("r1")
     red_flag = bool(s.get("red_flag") or "خطر تخفيف" in status)
 
-    conf_pct = int(round(45 + (min(max(score, 0.0), 100.0) * 0.43)))
+    conf_pct = int(round(48 + (min(max(score, 0.0), 100.0) * 0.40)))
+    power_hour_note = " (⚡ ساعة Power Hour — التزم بجني الربح السريع أو الوقف)" if s.get("power_hour") else ""
 
     if red_flag:
         grade = "C (حذر - خطر تخفيف/إفلاس)"
@@ -1713,35 +1997,35 @@ def build_stock_forecast(s):
             f"يُفضّل التجنب أو الاكتفاء بمضاربة لحظية بوقف صارم عند ${stop}."
         )
     elif track == "pivot":
-        if score >= 88:
+        if score >= 82:
             grade = "A+ (ارتكاز مكتمل)"
-        elif score >= 75:
+        elif score >= 70:
             grade = "A (ارتكاز قوي)"
-        elif score >= 60:
+        elif score >= 55:
             grade = "B (ارتكاز جيد)"
         else:
             grade = "C (مراقبة القاع)"
 
         res_note = f" ومقاومة ${r1}" if r1 else ""
         vol_num = parse_shares_str(s.get("volume")) or 0
-        dry_note = " (⚠️ سيولة جافة جداً - استخدم أمر محدد Limit وتجنب الشراء بأمر سوق)" if vol_num < 15_000 else ""
+        dry_note = " (⚠️ سيولة جافة جداً - استخدم أمر محدد Limit)" if vol_num < 15_000 else ""
         forecast = (
             f"توقع ارتداد فني نحو ${target20} (+20%){res_note}، "
             f"بشرط تماسك السعر في منطقة الطلب (${entry}) وعدم كسر وقف ${stop}.{dry_note}"
         )
     else:
-        if "ممتد" in status:
-            grade = "A (زخم قوي متماسك قرب VWAP)" if (vwap and s.get("price", 0) <= vwap * 1.15) else "B (ممتد - انتظر تراجع)"
+        if "انتظر تراجع" in status or "ممتد" in status:
+            grade = "A (زخم قوي - دخول عند التراجع)" if score >= 72 else "B (ممتد فوق VWAP - لا تطارد القمة)"
             forecast = (
-                f"زخم عالي متماسك أعلى VWAP (${vwap})؛ الدخول الآمن قرب ${entry} "
-                f"لاستهداف ${target20} (+20%)، ويلغى السيناريو بكسر ${stop}."
+                f"زخم قوي متجاوز للـ VWAP (${vwap})؛ تجنب المطاردة وانتظر التهدئة قرب ${entry} "
+                f"لاستهداف ${target20} (+20%)، ويلغى السيناريو بكسر ${stop}.{power_hour_note}"
             )
         else:
-            if score >= 88:
+            if score >= 82:
                 grade = "A+ (زخم قيادي)"
-            elif score >= 75:
+            elif score >= 70:
                 grade = "A (زخم قوي)"
-            elif score >= 60:
+            elif score >= 55:
                 grade = "B (زخم جيد)"
             else:
                 grade = "C (زخم للمراقبة)"
@@ -1749,7 +2033,7 @@ def build_stock_forecast(s):
             support_ref = f"VWAP (${vwap})" if vwap else f"دعم ${entry}"
             forecast = (
                 f"توقع استمرار الموجة نحو هدف ${target20} (+20%)، "
-                f"بشرط الثبات أعلى {support_ref} وعدم كسر وقف ${stop}."
+                f"بشرط الثبات أعلى {support_ref} وعدم كسر وقف ${stop}.{power_hour_note}"
             )
 
     s["confidence_pct"] = conf_pct
@@ -1758,14 +2042,14 @@ def build_stock_forecast(s):
     return s
 
 
-def pre_rank_pool(stock_list, max_mom=12, max_piv=6):
+def pre_rank_pool(stock_list, max_mom=16, max_piv=8):
     pool = []
     for s in stock_list:
         s["score"] = compute_quality_score(s)
         status_str = str(s.get("status", ""))
         if s.get("red_flag") or "خطر تخفيف" in status_str:
             continue
-        if float(s.get("score") or 0.0) < 56.0:
+        if float(s.get("score") or 0.0) < 48.0:
             continue
         pool.append(s)
 
@@ -1775,6 +2059,7 @@ def pre_rank_pool(stock_list, max_mom=12, max_piv=6):
 
 
 def select_and_rank_stocks(stock_list, session):
+    """انتقاء أفضل الفرص (حتى 12 سهماً: 8 زخم + 4 ارتكاز) بحد تقييم متوازن >= 55 لمنع تفويت الأسهم المنطلقة"""
     qualified = []
     for s in stock_list:
         s["score"] = compute_quality_score(s)
@@ -1782,30 +2067,37 @@ def select_and_rank_stocks(stock_list, session):
         status_str = str(s.get("status", ""))
         if s.get("red_flag") or "خطر تخفيف" in status_str:
             continue
-        if float(s.get("score") or 0.0) < 65.0:
+        if float(s.get("score") or 0.0) < 55.0:
             continue
         qualified.append(s)
 
     mom_list = sorted([s for s in qualified if s.get("track") == "momentum"], key=lambda x: x["score"], reverse=True)
     piv_list = sorted([s for s in qualified if s.get("track") == "pivot"], key=lambda x: x["score"], reverse=True)
 
-    max_m = min(int(session.get("max_momentum", 5)), 5)
-    max_p = min(int(session.get("max_pivot", 3)), 3)
+    max_m = min(int(session.get("max_momentum", MAX_RADAR_MOMENTUM)), MAX_RADAR_MOMENTUM)
+    max_p = min(int(session.get("max_pivot", MAX_RADAR_PIVOT)), MAX_RADAR_PIVOT)
 
     selected = mom_list[:max_m] + piv_list[:max_p]
     selected.sort(key=lambda x: x["score"], reverse=True)
-    return selected[:8]
+    return selected[:MAX_RADAR_TOTAL]
 
 
 def filter_dead_old_stocks(old_stocks, new_syms, session_code="regular"):
-    """تنظيف الواجهة تلقائياً بالاعتماد على الأسعار الفورية من Finviz Elite ثم yfinance"""
+    """تحديث أسعار الأسهم النشطة السابقة وإبقاء أسهم الزخم الحية لنفس الجلسة ما دامت فوق الوقف والـ VWAP"""
     kept = []
     check_syms = [s["symbol"] for s in old_stocks if s["symbol"] not in new_syms]
     live_prices = {}
 
     if check_syms:
-        if FINVIZ_KEY:
-            fv_q = fetch_finviz_batch_quotes(check_syms, session_code=session_code)
+        if session_code in ("pre", "after"):
+            tv_q = fetch_tv_batch_extended_quotes(check_syms, session_code)
+            for sym, q in tv_q.items():
+                if q.get("price"):
+                    live_prices[sym] = float(q["price"])
+
+        missing_syms = [sym for sym in check_syms if sym not in live_prices]
+        if FINVIZ_KEY and missing_syms and session_code == "regular":
+            fv_q = fetch_finviz_batch_quotes(missing_syms)
             for sym, q in fv_q.items():
                 if q.get("price"):
                     live_prices[sym] = float(q["price"])
@@ -1847,14 +2139,19 @@ def filter_dead_old_stocks(old_stocks, new_syms, session_code="regular"):
         if sym in new_syms:
             kept.append(s)
             continue
-        if (s.get("price") or 0) < MIN_STOCK_PRICE:
+        min_allowed = MIN_PRICE_MOMENTUM if s.get("track") == "momentum" else MIN_PRICE_PIVOT
+        if (s.get("price") or 0) < min_allowed:
             continue
         curr = live_prices.get(sym)
         if curr is not None:
             stop = s.get("stop") or 0
             orig_prc = s.get("price") or curr
-            if curr <= stop or curr <= orig_prc * 0.90:
+            vwap_ref = s.get("vwap") or 0
+            if curr <= stop or curr <= orig_prc * 0.91:
                 print(f"[CLEANUP] Dropped stopped/weak stock {sym} (curr: {curr:.3f}, stop: {stop})")
+                continue
+            if s.get("track") == "momentum" and vwap_ref > 0 and curr < vwap_ref * 0.97:
+                print(f"[CLEANUP] Dropped momentum stock {sym} below VWAP ({curr:.3f} < {vwap_ref:.3f})")
                 continue
             s["price"] = round(curr, 3)
         kept.append(s)
@@ -1862,19 +2159,21 @@ def filter_dead_old_stocks(old_stocks, new_syms, session_code="regular"):
 
 
 def merge_daily_stocks(old_stocks, new_stocks, session):
+    """دمج الأسهم لنفس يوم التداول مع الحفاظ على أسهم الزخم النشطة في نفس الجلسة حتى لا تختفي أثناء التهدئة"""
     new_syms = {s["symbol"] for s in new_stocks}
     alive_old = filter_dead_old_stocks(old_stocks, new_syms, session_code=session["code"])
 
     merged = {}
     for s in alive_old:
-        if s.get("track") == "momentum":
+        # أسهم الزخم تبقى داخل نفس الجلسة (مثلاً طوال السوق الرسمي) ولكن تتجدد عند الانتقال من البري-ماركت للرسمي أو للأفتر
+        if s.get("track") == "momentum" and s.get("session") != session["code"]:
             continue
         sym = s["symbol"]
         f_num = parse_shares_str(s.get("float"))
         if f_num is None:
             f_num = get_float_num(sym)
             s["float"] = format_shares(f_num)
-        if is_float_allowed(s.get("track"), f_num):
+        if is_float_allowed(s.get("track"), f_num, sym):
             if "news" not in s:
                 s["news"] = fetch_stock_news(sym, translate=False)
             if has_recent_red_flag(s.get("news")) and "خطر تخفيف" not in str(s.get("status", "")):
@@ -1889,6 +2188,8 @@ def merge_daily_stocks(old_stocks, new_stocks, session):
     ranked = select_and_rank_stocks(list(merged.values()), session)
     return translate_stock_news(ranked)
 
+
+# ==================== HISTORY & PERFORMANCE ("مستوانا") ====================
 
 def _safe_series(df, col_name):
     col = df[col_name]
@@ -1960,7 +2261,6 @@ def register_new_signals(history, qualified_stocks, today_str, session_code="reg
 
 
 def update_history(history, qualified_stocks, today_str, session_code="regular"):
-    """تحديث سجل مستوانا بالاعتماد على شموع Polygon 5m المدمجة + السعر الفوري من Finviz Elite"""
     ny_now = datetime.now(NY_TZ)
     ny_today = ny_now.strftime("%Y-%m-%d")
     ny_mins = ny_now.hour * 60 + ny_now.minute
@@ -1980,7 +2280,12 @@ def update_history(history, qualified_stocks, today_str, session_code="regular")
     history = [h for h in history if (h.get("ny_date") or h.get("date") or "") >= cutoff][:MAX_HISTORY_ITEMS]
 
     open_syms = list({h["symbol"] for h in history if not h.get("closed")})
-    fv_live = fetch_finviz_batch_quotes(open_syms, session_code=session_code) if (FINVIZ_KEY and open_syms) else {}
+    live_quotes = {}
+    if open_syms and session_code != "closed":
+        if session_code in ("pre", "after"):
+            live_quotes.update(fetch_tv_batch_extended_quotes(open_syms, session_code))
+        elif FINVIZ_KEY:
+            live_quotes.update(fetch_finviz_batch_quotes(open_syms))
 
     for h in history:
         is_momentum = h.get("track") == "momentum"
@@ -2030,8 +2335,8 @@ def update_history(history, qualified_stocks, today_str, session_code="regular")
 
         try:
             live_tick = None
-            if session_code != "closed" and h["symbol"] in fv_live and fv_live[h["symbol"]].get("price"):
-                live_tick = round(float(fv_live[h["symbol"]]["price"]), 3)
+            if session_code != "closed" and h["symbol"] in live_quotes and live_quotes[h["symbol"]].get("price"):
+                live_tick = round(float(live_quotes[h["symbol"]]["price"]), 3)
 
             curr = live_tick if live_tick else float(h.get("current_price") or base)
             to_day_q = sig_ny_date if is_momentum else ny_today
@@ -2049,7 +2354,6 @@ def update_history(history, qualified_stocks, today_str, session_code="regular")
                     continue
                 post_bars.append(r)
 
-            # إلحاق السعر الفوري اللحظي من Finviz Elite كآخر نقطة فحص لتجاوز تأخير الـ 15 دقيقة في Polygon Starter
             if live_tick and live_tick > 0:
                 post_bars.append({
                     "open": live_tick,
@@ -2132,6 +2436,8 @@ def update_history(history, qualified_stocks, today_str, session_code="regular")
     return history
 
 
+# ==================== MAIN CANDIDATE EVALUATION ====================
+
 def fetch_candidates(session):
     print(f"[SESSION] Active market session: {session['label']}")
     res = get_candidate_list(session)
@@ -2154,7 +2460,7 @@ def fetch_candidates(session):
         return []
 
     load_ibkr_short_data()
-    ext_snap = fetch_extended_hours_snapshot(symbols, session["code"])
+    ext_snap = fetch_extended_hours_snapshot(valid_items, session["code"])
 
     batch_df = None
     single_mode = len(symbols) == 1
@@ -2175,27 +2481,28 @@ def fetch_candidates(session):
     scan_time = now_ksa().strftime("%I:%M %p")
     ny_now_scan = datetime.now(NY_TZ)
     ny_mins_scan = ny_now_scan.hour * 60 + ny_now_scan.minute
-    block_late_momentum = (session["code"] == "regular" and ny_mins_scan >= 870)
-    if block_late_momentum:
-        print("[TIME FILTER] Blocking new momentum signals after 2:30 PM NY (10:30 PM KSA)")
+    is_power_hour = (session["code"] == "regular" and ny_mins_scan >= 900)  # آخر ساعة (بعد 3:00 PM NY = 11:00 PM KSA)
 
     for sym, item in valid_items.items():
         try:
-            df = extract_symbol_df(batch_df, sym, single_mode=single_mode)
-            if df is None or df.empty or len(df) < 15:
-                continue
+            # نسمح بـ min_bars=1 حتى لا تُحجب أسهم الإدراجات الحديثة (IPOs مثل MB و HCAI) عن مسار الزخم
+            df = extract_symbol_df(batch_df, sym, single_mode=single_mode, min_bars=1)
+            bars_count = len(df) if (df is not None and not df.empty) else 0
+            is_recent_ipo = bars_count < 15
 
-            close = df["Close"].dropna()
-            low_s = df["Low"].dropna()
-            vol_s = df["Volume"].dropna()
+            close = df["Close"].dropna() if bars_count > 0 else pd.Series(dtype=float)
+            low_s = df["Low"].dropna() if bars_count > 0 else pd.Series(dtype=float)
+            vol_s = df["Volume"].dropna() if bars_count > 0 else pd.Series(dtype=float)
 
-            hist_last = float(close.iloc[-1])
-            prev_close = float(close.iloc[-2]) if len(close) >= 2 else hist_last
+            hist_last = float(close.iloc[-1]) if not close.empty else float(item.get("live_price") or 0)
+            prev_close = float(close.iloc[-2]) if len(close) >= 2 else (parse_num(item.get("prev_close")) or hist_last)
 
             if sym in ext_snap:
                 price = round(ext_snap[sym]["price"], 3)
                 day_change_pct = ext_snap[sym]["pct"]
-                curr_vol = max(float(ext_snap[sym]["vol"] or 0.0), float(item.get("live_vol") or 0.0)) if session["code"] != "pre" else float(ext_snap[sym]["vol"] or item.get("live_vol") or 0.0)
+                curr_vol = float(ext_snap[sym]["vol"] or item.get("live_vol") or 0.0)
+                if session["code"] == "regular":
+                    curr_vol = max(curr_vol, float(item.get("live_vol") or 0.0))
             else:
                 live_prc = item.get("live_price")
                 price = round(float(live_prc if live_prc else hist_last), 3)
@@ -2208,53 +2515,70 @@ def fetch_candidates(session):
                 hist_vol = float(vol_s.iloc[-1]) if not vol_s.empty else 0.0
                 curr_vol = float(live_vol if (live_vol and live_vol > hist_vol) else hist_vol)
 
-            if price < MIN_STOCK_PRICE or price > MAX_STOCK_PRICE:
+            if price < MIN_PRICE_MOMENTUM or price > MAX_PRICE_MOMENTUM:
                 continue
 
-            avg_vol10 = float(vol_s.tail(10).mean()) if len(vol_s) >= 10 else curr_vol
-            rvol = (curr_vol / avg_vol10) if avg_vol10 > 0 else (item.get("rvol_fv") or 1.0)
+            avg_vol10 = float(vol_s.tail(10).mean()) if len(vol_s) >= 3 else curr_vol
+            rvol = (curr_vol / avg_vol10) if avg_vol10 > 0 else float(item.get("rvol_fv") or 1.5)
+            if item.get("rvol_fv") and float(item["rvol_fv"]) > rvol:
+                rvol = float(item["rvol_fv"])
 
-            close_live = close.copy()
-            close_live.iloc[-1] = price
-            rsi = calc_rsi(close_live)
-            if rsi is None:
-                continue
-            macd_bull = calc_macd_bullish(close_live)
-            ma20 = round(float(close_live.rolling(20).mean().iloc[-1]), 3) if len(close_live) >= 20 else price
-            vwap = calc_vwap(df)
+            if not close.empty:
+                close_live = close.copy()
+                close_live.iloc[-1] = price
+                rsi = calc_rsi(close_live) or item.get("rsi_fv")
+                macd_bull = calc_macd_bullish(close_live)
+                ma20 = round(float(close_live.rolling(20).mean().iloc[-1]), 3) if len(close_live) >= 20 else round(float(close_live.mean()), 3)
+            else:
+                rsi = item.get("rsi_fv")
+                macd_bull = False
+                ma20 = round(float(item.get("sma20_hint") or price), 3)
+
+            vwap = item.get("vwap_hint") or calc_vwap(df) or price
+            vwap = round(float(vwap), 3)
             has_candle_confirm, candle_signals = analyze_candle_behavior(df)
 
             track, status = None, ""
 
-            if not block_late_momentum:
-                if session["min_spike_pct"] <= day_change_pct <= 50.0 and curr_vol >= session["min_spike_vol"]:
-                    track = "momentum"
-                    status = f"انفجار زخم (+{day_change_pct:.0f}%)"
-                elif 50.0 < day_change_pct <= 130.0 and curr_vol >= (session["min_spike_vol"] * 1.5):
-                    track = "momentum"
-                    status = f"زخم ممتد (+{day_change_pct:.0f}%)"
-                elif (
-                    rsi >= 52 and price >= ma20
-                    and rvol >= session["min_rvol"]
-                    and curr_vol >= session["min_reg_vol"]
-                    and 2.0 <= day_change_pct < session["min_spike_pct"]
-                ):
-                    track = "momentum"
-                    status = "زخم نشط"
+            # 1. مسار الزخم (يعمل طوال البري-ماركت والسوق الرسمي شاملة Power Hour والأفتر-آورز + يدعم الـ IPOs الحديثة)
+            ipo_tag = " - إدراج حديث" if is_recent_ipo else ""
+            if session["min_spike_pct"] <= day_change_pct <= 55.0 and curr_vol >= session["min_spike_vol"]:
+                track = "momentum"
+                status = f"انفجار زخم{ipo_tag} (+{day_change_pct:.0f}%)"
+            elif 55.0 < day_change_pct <= 220.0 and curr_vol >= (session["min_spike_vol"] * 1.3):
+                track = "momentum"
+                status = f"انفجار زخم قوي{ipo_tag} (+{day_change_pct:.0f}%)"
+            elif (
+                (rsi is None or rsi >= 50)
+                and price >= ma20
+                and rvol >= session["min_rvol"]
+                and curr_vol >= session["min_reg_vol"]
+                and 3.0 <= day_change_pct < session["min_spike_pct"]
+            ):
+                track = "momentum"
+                status = f"زخم نشط{ipo_tag} (+{day_change_pct:.0f}%)"
 
-            if track is None and price < ma20 and (has_candle_confirm or macd_bull):
+            # 2. مسار الارتكاز (يشترط تاريخ يومي كافٍ >= 15 جلسة، وسعر ضمن 0.40$ - 10.00$، وتأكيد شمعة أو MACD)
+            if (
+                track is None
+                and not is_recent_ipo
+                and MIN_PRICE_PIVOT <= price <= MAX_PRICE_PIVOT
+                and rsi is not None
+                and price < ma20
+                and (has_candle_confirm or macd_bull)
+            ):
                 sigs = list(candle_signals)
                 if macd_bull:
                     sigs.append("تباطؤ MACD")
                 tag = f" ({' + '.join(sigs)})" if sigs else ""
 
-                if 14 <= rsi < 23:
+                if 12 <= rsi < 23:
                     track = "pivot"
                     status = f"تطرف بيعي حاد{tag}"
                 elif 23 <= rsi <= 30:
                     track = "pivot"
                     status = f"ارتكاز كلاسيكي{tag}"
-                elif 30 < rsi <= 38:
+                elif 30 < rsi <= 38.5:
                     track = "pivot"
                     status = f"إعادة اختبار دعم{tag}"
 
@@ -2262,7 +2586,7 @@ def fetch_candidates(session):
                 continue
 
             float_num = get_float_num(sym, item.get("marketCap"), price)
-            if not is_float_allowed(track, float_num):
+            if not is_float_allowed(track, float_num, sym):
                 continue
 
             float_rotation = round(curr_vol / float_num, 2) if (float_num and float_num > 0) else 0.0
@@ -2271,13 +2595,14 @@ def fetch_candidates(session):
 
             float_str = format_shares(float_num)
             vol_str = format_shares(curr_vol)
-            recent_low = float(low_s.tail(2).min())
+            recent_low = float(low_s.tail(2).min()) if not low_s.empty else price * 0.96
             if track == "pivot":
                 entry = round(max(recent_low * 0.995, price * 0.96), 3)
-            elif day_change_pct > 50.0 and vwap and vwap < price:
-                entry = round(max(vwap, price * 0.92), 3)
+            elif day_change_pct > 55.0 and vwap and vwap < price:
+                entry = round(max(vwap * 1.03, price * 0.93), 3)
             else:
-                entry = round(price * 0.98, 3)
+                entry = round(price * 0.985, 3)
+
             stop_mult = 0.90 if track == "momentum" else 0.92
             stop = round(entry * stop_mult, 3)
             t10 = round(entry * 1.10, 3)
@@ -2295,8 +2620,10 @@ def fetch_candidates(session):
             stock_obj = {
                 "symbol": sym, "name": item.get("companyName", ""), "price": price,
                 "track": track, "status": status, "session": session["code"],
-                "rsi": rsi, "ma20": ma20, "vwap": vwap, "macd_bullish": macd_bull,
-                "red_flag": red_flag,
+                "power_hour": bool(is_power_hour and track == "momentum"),
+                "rsi": round(float(rsi), 1) if rsi is not None else "—",
+                "ma20": ma20, "vwap": vwap, "rvol": round(float(rvol), 2),
+                "macd_bullish": macd_bull, "red_flag": red_flag,
                 "float": float_str, "volume": vol_str, "float_rotation": float_rotation,
                 "r1": r1, "breakdown_head": breakdown_head,
                 "former_runner": is_runner, "max_spike": best_spike,
@@ -2310,29 +2637,30 @@ def fetch_candidates(session):
         except Exception:
             continue
 
-    pool = pre_rank_pool(stocks, max_mom=12, max_piv=6)
+    pool = pre_rank_pool(stocks, max_mom=16, max_piv=8)
     pool = enrich_with_intraday_vwap(pool)
 
     filtered_pool = []
     for s in pool:
         if s.get("track") == "momentum":
-            # تدقيق إضافي للفلوت عبر Polygon Free Float API للنخبة المرشحة إن توفر
             if POLYGON_KEY:
                 poly_ff = polygon_get("/stocks/vX/float", {"ticker": s["symbol"], "limit": 1}, timeout=6).get("results")
                 if isinstance(poly_ff, list) and poly_ff and parse_num(poly_ff[0].get("free_float")):
                     exact_ff = float(parse_num(poly_ff[0]["free_float"]))
-                    FLOAT_CACHE[s["symbol"]] = exact_ff
+                    cache_real_float(s["symbol"], exact_ff, is_confirmed_free_float=True)
                     s["float"] = format_shares(exact_ff)
-                    if not is_float_allowed("momentum", exact_ff):
+                    if not is_float_allowed("momentum", exact_ff, s["symbol"]):
                         continue
-            if s.get("last_5m_green") is False:
-                print(f"[CANDLE FILTER] Dropped red 5m dumping candle for momentum {s['symbol']}")
+            # لا نحذف السهم إلا عند وجود شمعة تصريف حادة فعلاً (-4.5%+ في 5 دقائق) أو كسر واضح تحت الـ VWAP بأكثر من 3%
+            if s.get("last_5m_dump") is True:
+                print(f"[CANDLE FILTER] Dropped sharp 5m dumping candle for momentum {s['symbol']}")
                 continue
-            if s.get("vwap") and s["vwap"] > 0:
-                dist_pct = ((s["price"] - s["vwap"]) / s["vwap"]) * 100.0
-                if s["price"] < s["vwap"] or dist_pct > 15.0:
-                    print(f"[VWAP FILTER] Dropped extended/weak momentum {s['symbol']} (price={s['price']}, vwap={s['vwap']}, dist={dist_pct:.1f}%)")
+            if s.get("vwap") and float(s["vwap"]) > 0:
+                if float(s["price"]) < float(s["vwap"]) * 0.97:
+                    print(f"[VWAP FILTER] Dropped broken momentum below VWAP {s['symbol']} (price={s['price']}, vwap={s['vwap']})")
                     continue
+        if s.get("rsi") is None:
+            s["rsi"] = "—"
         filtered_pool.append(s)
 
     selected = select_and_rank_stocks(filtered_pool, session)
@@ -2365,13 +2693,13 @@ if __name__ == "__main__":
     if old_ny_date == ny_today_str and session["code"] != "closed":
         prev_stocks = [
             x for x in old_data.get("stocks", [])
-            if x.get("track") != "momentum" and x["symbol"] not in closed_today_syms
+            if x["symbol"] not in closed_today_syms
         ]
         stocks = merge_daily_stocks(prev_stocks, new_stocks, session)
     else:
         stocks = new_stocks
 
-    stocks = [s for s in stocks if s["symbol"] not in closed_today_syms][:8]
+    stocks = [s for s in stocks if s["symbol"] not in closed_today_syms][:MAX_RADAR_TOTAL]
     history = register_new_signals(history, stocks, today_str, session["code"])
 
     news = fetch_market_news()
