@@ -1,4 +1,4 @@
-# Stock Radar Scanner — Final Version
+# Stock Radar Scanner — Audited & Upgraded Version (v2)
 import os
 import re
 import io
@@ -12,17 +12,44 @@ from zoneinfo import ZoneInfo
 
 FMP_KEY = os.getenv("FMP_API_KEY")
 EXCLUDED_KEYWORDS = ["alcohol", "brewery", "winery", "casino", "gambling", "pork", "tobacco"]
-RED_FLAG_KEYWORDS = [
-    "chapter 11", "bankruptcy", "offering", "dilution", "reverse split",
-    "delist", "delisting", "public offering", "registered direct",
-    "private placement", "atm offering", "s-1", "warrant", "insolvency"
+
+STRICT_RED_FLAGS = [
+    "chapter 11", "chapter 7", "bankruptcy", "insolvency", "going concern",
+    "reverse split", "reverse stock split", "delist", "delisting",
+    "dilution", "public offering", "direct offering", "registered direct",
+    "private placement", "atm offering", "at-the-market offering",
+    "shelf offering", "secondary offering", "underwritten offering",
+    "share offering", "stock offering", "equity offering",
+    "closing of offering", "form s-1", "s-1 filing", "s-3 filing",
+    "nasdaq deficiency", "non-compliance"
+]
+
+PRODUCT_OFFERING_PATTERNS = [
+    "product offering", "service offering", "cloud offering", "software offering",
+    "platform offering", "commercial offering", "ai offering", "solution offering",
+    "digital offering", "data offering", "cybersecurity offering", "saas offering",
+    "therapeutic offering", "menu offering", "course offering"
+]
+
+FINANCIAL_OFFERING_CONTEXT = [
+    "share", "shares", "stock", "unit", "units", "warrant", "warrants",
+    "million", "$", "pricing", "priced", "prices", "underwrit", "convertible",
+    "notes", "capital", "proceeds", "sec", "gross proceeds", "placement"
+]
+
+WARRANT_EQUITY_CONTEXT = [
+    "exercise", "exercised", "offering", "issuance", "placement", "shares",
+    "units", "convertible", "inducement", "purchase", "$", "million", "pre-funded"
 ]
 
 KSA_TZ = timezone(timedelta(hours=3))
 NY_TZ = ZoneInfo("America/New_York")
 
-# تصفير سجل "مستوانا" من نتائج التجارب اليوم، والبدء بسجل نظيف من الغد 2026-12-15
-PERF_START_DATE = "2026-12-16"  # يبدأ من جلسة نيويورك 2026-12-16 مع فتح البري-ماركت (12:00 ظهراً بتوقيت السعودية) ويمسح كل ما قبله
+# بداية سجل "مستوانا" النظيف من جلسة نيويورك 2026-12-16
+PERF_START_DATE = "2026-12-16"
+HISTORY_RETENTION_DAYS = 90
+MAX_HISTORY_ITEMS = 500
+PIVOT_MAX_HOLD_DAYS = 7
 
 FLOAT_CACHE = {}
 IBKR_SHORT_MAP = {}
@@ -354,7 +381,6 @@ def calc_macd_bullish(series):
         macd_line = ema12 - ema26
         signal_line = macd_line.ewm(span=9, adjust=False).mean()
         hist = macd_line - signal_line
-        # تباطؤ الزخم البيعي (الهستوقرام يتحسن للأعلى) أو تقاطع إيجابي
         tick_up = float(hist.iloc[-1]) > float(hist.iloc[-2])
         bull_cross = float(macd_line.iloc[-1]) > float(signal_line.iloc[-1])
         return tick_up or bull_cross
@@ -377,6 +403,28 @@ def calc_vwap(df):
         return None
 
 
+def _recalc_momentum_levels_after_vwap(s, true_vwap):
+    """تحديث مستويات الدخول والأهداف لأسهم الزخم بعد حساب الـ VWAP اللحظي الحقيقي"""
+    if s.get("track") != "momentum" or not true_vwap or true_vwap <= 0:
+        return
+    price = float(s.get("price") or 0)
+    if price <= 0:
+        return
+    dist_pct = ((price - true_vwap) / true_vwap) * 100.0
+    if "ممتد" in str(s.get("status", "")):
+        if 0 <= dist_pct <= 15.0:
+            new_entry = round(price * 0.98, 3)
+        elif true_vwap < price:
+            new_entry = round(max(true_vwap, price * 0.92), 3)
+        else:
+            return
+        s["entry"] = new_entry
+        s["stop"] = round(new_entry * 0.90, 3)
+        s["target10"] = round(new_entry * 1.10, 3)
+        s["target20"] = round(new_entry * 1.20, 3)
+        s["target30"] = round(new_entry * 1.30, 3)
+
+
 def enrich_with_intraday_vwap(stocks):
     """حساب الـ VWAP اللحظي الحقيقي (شموع 5 دقائق لليوم الحالي) عبر FMP أولاً ثم yfinance"""
     if not stocks:
@@ -387,7 +435,12 @@ def enrich_with_intraday_vwap(stocks):
 
     for s in stocks:
         sym = s["symbol"]
-        c5 = fetch_fmp_intraday_5m(sym, today_ny_str) or fetch_fmp_intraday_5m(sym, None)
+        c5 = fetch_fmp_intraday_5m(sym, today_ny_str)
+        if not c5:
+            all_c5 = fetch_fmp_intraday_5m(sym, None)
+            if all_c5:
+                last_day = str(all_c5[-1]["date"])[:10]
+                c5 = [r for r in all_c5 if str(r["date"]).startswith(last_day)]
         if c5:
             tot_vol = sum(r["volume"] for r in c5 if r["volume"] > 0)
             if tot_vol > 0:
@@ -395,15 +448,8 @@ def enrich_with_intraday_vwap(stocks):
                 true_vwap = round(tp_vol / tot_vol, 3)
                 s["vwap"] = true_vwap
                 last_bar = c5[-1]
-                s["last_5m_green"] = float(last_bar["close"]) > float(last_bar["open"])
-                if "ممتد" in str(s.get("status", "")) and true_vwap < s["price"]:
-                    new_entry = round(max(true_vwap, s["price"] * 0.92), 3)
-                    stop_mult = 0.90 if s.get("track") == "momentum" else 0.92
-                    s["entry"] = new_entry
-                    s["stop"] = round(new_entry * stop_mult, 3)
-                    s["target10"] = round(new_entry * 1.10, 3)
-                    s["target20"] = round(new_entry * 1.20, 3)
-                    s["target30"] = round(new_entry * 1.30, 3)
+                s["last_5m_green"] = float(last_bar["close"]) >= float(last_bar["open"])
+                _recalc_momentum_levels_after_vwap(s, true_vwap)
                 continue
         remaining.append(s)
 
@@ -432,7 +478,7 @@ def enrich_with_intraday_vwap(stocks):
                     sub = intra_df
                 elif hasattr(intra_df.columns, "levels") and sym in intra_df.columns.get_level_values(0):
                     sub = intra_df[sym]
-                elif hasattr(intra_df.columns, "levels") and sym in intra_df.columns.get_level_values(1):
+                elif hasattr(intra_df.columns, "levels") and sym_in_level(intra_df, sym, 1):
                     sub = intra_df.xs(sym, axis=1, level=1)
                 else:
                     continue
@@ -449,15 +495,8 @@ def enrich_with_intraday_vwap(stocks):
                     if "Open" in sub.columns:
                         last_o = float(sub["Open"].iloc[-1])
                         last_c = float(sub["Close"].iloc[-1])
-                        s["last_5m_green"] = last_c > last_o
-                    if "ممتد" in str(s.get("status", "")) and true_vwap < s["price"]:
-                        new_entry = round(max(true_vwap, s["price"] * 0.92), 3)
-                        stop_mult = 0.90 if s.get("track") == "momentum" else 0.92
-                        s["entry"] = new_entry
-                        s["stop"] = round(new_entry * stop_mult, 3)
-                        s["target10"] = round(new_entry * 1.10, 3)
-                        s["target20"] = round(new_entry * 1.20, 3)
-                        s["target30"] = round(new_entry * 1.30, 3)
+                        s["last_5m_green"] = last_c >= last_o
+                    _recalc_momentum_levels_after_vwap(s, true_vwap)
             except Exception:
                 continue
     except Exception as e:
@@ -553,7 +592,7 @@ def extract_symbol_df(batch_df, symbol, single_mode=False):
         else:
             if hasattr(batch_df.columns, "levels") and symbol in batch_df.columns.get_level_values(0):
                 sub = batch_df[symbol]
-            elif hasattr(batch_df.columns, "levels") and symbol in batch_df.columns.get_level_values(1):
+            elif hasattr(batch_df.columns, "levels") and sym_in_level(batch_df, symbol, 1):
                 sub = batch_df.xs(symbol, axis=1, level=1)
             else:
                 return None
@@ -567,6 +606,13 @@ def extract_symbol_df(batch_df, symbol, single_mode=False):
         return None
 
 
+def sym_in_level(df, symbol, level):
+    try:
+        return symbol in df.columns.get_level_values(level)
+    except Exception:
+        return False
+
+
 def analyze_sentiment(title):
     t = title.lower()
     pos = sum(1 for w in POSITIVE_WORDS if w in t)
@@ -578,12 +624,33 @@ def analyze_sentiment(title):
     return "neutral"
 
 
-def has_recent_red_flag(news_items, days=2):
-    """فحص أخبار السهم خلال آخر 10 أيام لاكتشاف مخاطر التخفيف (Offering) أو الإفلاس (Chapter 11)"""
+def is_financial_red_flag(title_en):
+    """فحص سياقي ذكي لأخبار التخفيف (Offering) والوارنت والإفلاس بدون استبعاد خاطئ لإطلاقات المنتجات"""
+    t = str(title_en or "").lower().strip()
+    if not t:
+        return False
+
+    if any(phrase in t for phrase in STRICT_RED_FLAGS):
+        return True
+
+    if re.search(r"\bofferings?\b", t):
+        if not any(prod in t for prod in PRODUCT_OFFERING_PATTERNS):
+            if any(ctx in t for ctx in FINANCIAL_OFFERING_CONTEXT):
+                return True
+
+    if re.search(r"\bwarrants?\b", t):
+        if any(ctx in t for ctx in WARRANT_EQUITY_CONTEXT):
+            return True
+
+    return False
+
+
+def has_recent_red_flag(news_items, days=3):
+    """فحص أخبار السهم خلال آخر 72 ساعة لاكتشاف مخاطر التخفيف (Offering) أو الإفلاس (Chapter 11)"""
     cutoff_dt = now_ksa() - timedelta(days=days)
     for item in (news_items or []):
-        title_en = str(item.get("title_en") or item.get("title") or "").lower()
-        if any(k in title_en for k in RED_FLAG_KEYWORDS):
+        title_en = str(item.get("title_en") or item.get("title") or "")
+        if is_financial_red_flag(title_en):
             pub_str = str(item.get("published_at") or "")
             if len(pub_str) >= 10:
                 try:
@@ -609,6 +676,18 @@ def translate_to_arabic(text):
     except Exception:
         pass
     return text
+
+
+def translate_stock_news(stocks):
+    """ترجمة عناوين الأخبار للأسهم النهائية المتأهلة فقط لتوفير الوقت وتجنب حظر الطلبات"""
+    for s in (stocks or []):
+        for n in (s.get("news") or []):
+            if not n.get("_translated") and n.get("title_en"):
+                n["title"] = translate_to_arabic(n["title_en"])
+                n["_translated"] = True
+        for n in (s.get("news") or []):
+            n.pop("_translated", None)
+    return stocks
 
 
 def format_iso_or_ts_ksa(val):
@@ -690,7 +769,6 @@ def fetch_fmp_intraday_5m(symbol, date_str=None):
                             "close": c,
                             "volume": v
                         })
-                # ترتيب زمني تصاعدي من الأقدم للأحدث
                 candles.sort(key=lambda x: x["date"])
                 if candles:
                     return candles
@@ -700,7 +778,7 @@ def fetch_fmp_intraday_5m(symbol, date_str=None):
 
 
 def fetch_fmp_batch_quotes(symbols):
-    """سحب أسعار لحظية وتداول ممتد دفعة واحدة من FMP"""
+    """سحب أسعار الجلسة الرسمية دفعة واحدة من FMP"""
     quotes_map = {}
     if not FMP_KEY or not symbols:
         return quotes_map
@@ -711,6 +789,7 @@ def fetch_fmp_batch_quotes(symbols):
             f"https://financialmodelingprep.com/api/v3/quote/{chunk}?apikey={FMP_KEY}"
         ]
         for url in urls:
+            chunk_loaded = False
             try:
                 r = requests.get(url, timeout=12)
                 data = r.json()
@@ -727,7 +806,8 @@ def fetch_fmp_batch_quotes(symbols):
                                 "vol": parse_num(q.get("volume")) or 0.0,
                                 "prev_close": parse_num(q.get("previousClose"))
                             }
-                    if quotes_map:
+                            chunk_loaded = True
+                    if chunk_loaded:
                         break
             except Exception:
                 continue
@@ -735,15 +815,15 @@ def fetch_fmp_batch_quotes(symbols):
 
 
 def fetch_extended_hours_snapshot(symbols, session_code):
-    """سحب بيانات البري-ماركت والأفتر-آورز عبر FMP أولاً (5min + batch quote) مع احتياطي yfinance"""
+    """سحب الأسعار والنسب الحقيقية حسب الجلسة بدون طمس بيانات البري-ماركت والأفتر-آورز"""
     if session_code == "closed" or not symbols:
         return {}
     snap = {}
     ny_now = datetime.now(NY_TZ)
     today_ny_str = ny_now.strftime("%Y-%m-%d")
 
-    # 1. محاولة السحب السريع عبر FMP batch quote + 5min لأهم المرشحين
-    if FMP_KEY:
+    # 1. في الجلسة الرسمية فقط: batch-quote من FMP يعطي السعر والنسبة اللحظية بدقة وسرعة
+    if session_code == "regular" and FMP_KEY:
         fmp_quotes = fetch_fmp_batch_quotes(symbols)
         for sym, q in fmp_quotes.items():
             prc = q["price"]
@@ -756,56 +836,11 @@ def fetch_extended_hours_snapshot(symbols, session_code):
                 "pct": round(pct, 2),
                 "vol": float(q.get("vol") or 0.0)
             }
-
-        # في الجلسة الرسمية نكتفي بـ batch-quote اللحظي لتوفير استهلاك FMP API
-        if session_code == "regular" and snap:
+        if snap:
             print(f"[FMP-REGULAR] Loaded live batch quotes for {len(snap)} tickers")
             return snap
 
-        # تدقيق شموع 5 دقائق من FMP لأهم 20 سهماً فقط في البري/الأفتر لحفظ حصة FMP
-        for sym in symbols[:20]:
-            try:
-                c5 = fetch_fmp_intraday_5m(sym, today_ny_str)
-                if not c5:
-                    c5 = fetch_fmp_intraday_5m(sym, None)
-                if not c5:
-                    continue
-                last_c = c5[-1]["close"]
-                if last_c <= 0:
-                    continue
-                ext_candles = []
-                for row in c5:
-                    dt_s = row["date"]
-                    try:
-                        hh, mm = map(int, dt_s.split(" ")[1].split(":")[:2])
-                        m_day = hh * 60 + mm
-                    except Exception:
-                        continue
-                    if session_code == "pre" and m_day < 570:
-                        ext_candles.append(row)
-                    elif session_code == "after" and m_day >= 960:
-                        ext_candles.append(row)
-
-                if ext_candles:
-                    ext_vol = sum(r["volume"] for r in ext_candles)
-                    base_p = snap.get(sym, {}).get("price") or last_c
-                    pct_val = snap.get(sym, {}).get("pct") or 0.0
-                    snap[sym] = {
-                        "price": round(last_c, 3),
-                        "pct": round(pct_val, 2),
-                        "vol": max(ext_vol, snap.get(sym, {}).get("vol") or 0.0)
-                    }
-            except Exception:
-                continue
-
-        if len(snap) >= 20:
-            print(f"[FMP-EXTENDED-{session_code.upper()}] Loaded {len(snap)} tickers via FMP")
-            return snap
-
-    if session_code not in ("pre", "after"):
-        return snap
-
-    # 2. احتياطي yfinance إذا لم يرجع FMP كفاية
+    # 2. في البري-ماركت والأفتر-آورز (أو احتياطي الجلسة الرسمية): سحب شموع 5 دقائق شاملة التداول الممتد لكل المرشحين دفعة واحدة
     try:
         single_mode = len(symbols) == 1
         df = yf.download(
@@ -819,14 +854,12 @@ def fetch_extended_hours_snapshot(symbols, session_code):
         )
         if df is not None and not df.empty:
             for sym in symbols:
-                if sym in snap:
-                    continue
                 try:
                     if single_mode:
                         sub = df
                     elif hasattr(df.columns, "levels") and sym in df.columns.get_level_values(0):
                         sub = df[sym]
-                    elif hasattr(df.columns, "levels") and sym in df.columns.get_level_values(1):
+                    elif hasattr(df.columns, "levels") and sym_in_level(df, sym, 1):
                         sub = df.xs(sym, axis=1, level=1)
                     else:
                         continue
@@ -840,36 +873,108 @@ def fetch_extended_hours_snapshot(symbols, session_code):
                         idx_ny = idx_ny.tz_convert(NY_TZ)
                     sub = sub.copy()
                     sub.index = idx_ny
-                    last_price = float(sub["Close"].iloc[-1])
-                    if last_price <= 0:
-                        continue
                     today_mask = sub.index.strftime("%Y-%m-%d") == today_ny_str
                     mins_arr = sub.index.hour * 60 + sub.index.minute
+
                     if session_code == "pre":
                         pre_df = sub[today_mask & (mins_arr < 570)]
-                        prev_df = sub[~today_mask]
-                        if pre_df.empty or prev_df.empty:
+                        prev_reg = sub[(~today_mask) & (mins_arr >= 570) & (mins_arr <= 960)]
+                        prev_any = sub[~today_mask]
+                        ref_df = prev_reg if not prev_reg.empty else prev_any
+                        if pre_df.empty or ref_df.empty:
                             continue
-                        ref_close = float(prev_df["Close"].iloc[-1])
+                        last_price = float(pre_df["Close"].iloc[-1])
+                        ref_close = float(ref_df["Close"].iloc[-1])
                         ext_vol = float(pre_df["Volume"].fillna(0).sum())
-                    else:
+                    elif session_code == "after":
                         after_df = sub[today_mask & (mins_arr >= 960)]
-                        reg_df = sub[today_mask & (mins_arr < 960)]
-                        if after_df.empty:
+                        reg_df = sub[today_mask & (mins_arr >= 570) & (mins_arr < 960)]
+                        prev_any = sub[~today_mask]
+                        ref_df = reg_df if not reg_df.empty else prev_any
+                        if after_df.empty or ref_df.empty:
                             continue
-                        if not reg_df.empty:
-                            ref_close = float(reg_df["Close"].iloc[-1])
-                        else:
-                            prev_df = sub[~today_mask]
-                            ref_close = float(prev_df["Close"].iloc[-1]) if not prev_df.empty else last_price
+                        last_price = float(after_df["Close"].iloc[-1])
+                        ref_close = float(ref_df["Close"].iloc[-1])
                         ext_vol = float(after_df["Volume"].fillna(0).sum())
+                    else:
+                        reg_df = sub[today_mask & (mins_arr >= 570) & (mins_arr < 960)]
+                        prev_reg = sub[(~today_mask) & (mins_arr >= 570) & (mins_arr <= 960)]
+                        if reg_df.empty:
+                            continue
+                        last_price = float(reg_df["Close"].iloc[-1])
+                        ref_close = float(prev_reg["Close"].iloc[-1]) if not prev_reg.empty else last_price
+                        ext_vol = float(reg_df["Volume"].fillna(0).sum())
+
+                    if last_price <= 0:
+                        continue
                     pct = ((last_price - ref_close) / ref_close * 100.0) if ref_close > 0 else 0.0
                     snap[sym] = {"price": round(last_price, 3), "pct": round(pct, 2), "vol": ext_vol}
                 except Exception:
                     continue
-        print(f"[EXTENDED-{session_code.upper()}] Total extended tickers: {len(snap)}")
     except Exception as e:
-        print(f"[EXTENDED] Error: {e}")
+        print(f"[EXTENDED-YF] Error: {e}")
+
+    # 3. تدقيق إضافي عبر FMP 5min لأهم 25 مرشحاً في البري/الأفتر مع إعادة حساب النسبة الحقيقية مقابل إغلاق الجلسة الرسمية
+    if FMP_KEY and session_code in ("pre", "after"):
+        for sym in symbols[:25]:
+            try:
+                c5_all = fetch_fmp_intraday_5m(sym, None)
+                if not c5_all:
+                    continue
+                today_bars = [r for r in c5_all if str(r["date"]).startswith(today_ny_str)]
+                prev_bars = [r for r in c5_all if not str(r["date"]).startswith(today_ny_str)]
+                if not today_bars:
+                    continue
+
+                ext_candles = []
+                today_reg_bars = []
+                for row in today_bars:
+                    try:
+                        hh, mm = map(int, str(row["date"]).split(" ")[1].split(":")[:2])
+                        m_day = hh * 60 + mm
+                    except Exception:
+                        continue
+                    if 570 <= m_day < 960:
+                        today_reg_bars.append(row)
+                    if session_code == "pre" and m_day < 570:
+                        ext_candles.append(row)
+                    elif session_code == "after" and m_day >= 960:
+                        ext_candles.append(row)
+
+                if not ext_candles:
+                    continue
+
+                last_c = float(ext_candles[-1]["close"])
+                if last_c <= 0:
+                    continue
+
+                ref_close = None
+                if session_code == "after" and today_reg_bars:
+                    ref_close = float(today_reg_bars[-1]["close"])
+                elif prev_bars:
+                    prev_reg_bars = []
+                    for row in prev_bars:
+                        try:
+                            hh, mm = map(int, str(row["date"]).split(" ")[1].split(":")[:2])
+                            m_day = hh * 60 + mm
+                            if 570 <= m_day <= 960:
+                                prev_reg_bars.append(row)
+                        except Exception:
+                            continue
+                    ref_close = float((prev_reg_bars[-1] if prev_reg_bars else prev_bars[-1])["close"])
+
+                ext_vol = sum(float(r["volume"] or 0.0) for r in ext_candles)
+                if ref_close and ref_close > 0:
+                    pct_calc = ((last_c - ref_close) / ref_close) * 100.0
+                    snap[sym] = {
+                        "price": round(last_c, 3),
+                        "pct": round(pct_calc, 2),
+                        "vol": max(ext_vol, snap.get(sym, {}).get("vol") or 0.0)
+                    }
+            except Exception:
+                continue
+
+    print(f"[EXTENDED-{session_code.upper()}] Total extended tickers: {len(snap)}")
     return snap
 
 
@@ -929,11 +1034,10 @@ def fetch_nasdaq_screener_candidates(session):
                     obj_m["_rank"] = (max(pct, 0) * 3.5) + (vol / 250_000)
                     momentum_pool[sym] = obj_m
 
-                # 2. حوض مرشحي الارتكاز (يدعم جفاف السيولة الحاد 5K+ للأسهم فوق $0.50 مثل TNMG، و 15K+ لما دونها)
+                # 2. حوض مرشحي الارتكاز
                 is_valid_pivot_vol = (vol >= 5_000 and prc >= 0.50) or (vol >= 15_000)
                 if -20.0 <= pct <= 3.0 and is_valid_pivot_vol and prc <= 6.0:
                     obj_p = dict(base_obj)
-                    # أولوية إضافية لأسهم المايكرو-كاب (قيمة سوقية <= 25M) لصيد قيعان الفلوت الخفيف بجفاف السيولة
                     micro_bonus = 5.0 if (mcap is not None and mcap <= 25_000_000) else 0.0
                     obj_p["_rank"] = abs(min(pct, 0)) * 2.0 + min(vol / 100_000, 8.0) + micro_bonus
                     pivot_pool[sym] = obj_p
@@ -952,7 +1056,7 @@ def fetch_nasdaq_screener_candidates(session):
 
 
 def fetch_yahoo_live_movers(session):
-    """سحب المتحركين اللحظيين (بري-ماركت / الأكثر ارتفاعاً / الأكثر نشاطاً) من Yahoo Finance لاقتناص قفزات البري-ماركت مثل AUUD و BZAI"""
+    """سحب المتحركين اللحظيين (بري-ماركت / الأكثر ارتفاعاً / الأكثر نشاطاً) من Yahoo Finance"""
     movers = {}
     scr_ids = ["day_gainers", "most_actives", "small_cap_gainers"]
     for scr_id in scr_ids:
@@ -966,7 +1070,6 @@ def fetch_yahoo_live_movers(session):
                 sym = str(q.get("symbol") or "").strip().upper()
                 if not sym or "." in sym or "^" in sym or "-" in sym or len(sym) > 5:
                     continue
-                # اختيار السعر الأنسب حسب الجلسة (بري-ماركت أو أفتر-آورز أو رسمي)
                 if session["code"] == "pre" and q.get("preMarketPrice"):
                     prc = parse_num(q.get("preMarketPrice"))
                     pct = parse_num(q.get("preMarketChangePercent")) or 0.0
@@ -1004,7 +1107,6 @@ def fetch_yahoo_live_movers(session):
 def get_fmp_list(session):
     combined = {}
 
-    # 1. أولوية للمتحركين اللحظيين (بري-ماركت + أكثر ارتفاعاً) عشان ما تفوتنا قفزات مثل AUUD و BZAI
     for item in fetch_yahoo_live_movers(session):
         combined[item["symbol"]] = item
 
@@ -1041,46 +1143,47 @@ def get_fmp_list(session):
 
 def fetch_nasdaq_ipos():
     additions = []
-    n100_urls = [
-        f"https://financialmodelingprep.com/stable/historical-nasdaq-constituent?apikey={FMP_KEY}",
-        f"https://financialmodelingprep.com/api/v3/historical/nasdaq_constituent?apikey={FMP_KEY}"
-    ]
-    for item in fetch_fmp_endpoints(n100_urls)[:15]:
-        if isinstance(item, dict) and item.get("symbol"):
-            sym = item.get("symbol")
+    if FMP_KEY:
+        n100_urls = [
+            f"https://financialmodelingprep.com/stable/historical-nasdaq-constituent?apikey={FMP_KEY}",
+            f"https://financialmodelingprep.com/api/v3/historical/nasdaq_constituent?apikey={FMP_KEY}"
+        ]
+        for item in fetch_fmp_endpoints(n100_urls)[:15]:
+            if isinstance(item, dict) and item.get("symbol"):
+                sym = item.get("symbol")
+                additions.append({
+                    "symbol": sym,
+                    "company": item.get("addedSecurity") or item.get("reason") or "إضافة لمؤشر ناسداك 100",
+                    "date": item.get("date", ""),
+                    "priceRange": "إضافة مؤشر Nasdaq-100",
+                    "exchange": "Nasdaq-100",
+                    "float": get_float_shares(sym)
+                })
+
+        start = now_ksa().strftime("%Y-%m-%d")
+        end = (now_ksa() + timedelta(days=30)).strftime("%Y-%m-%d")
+        debut_urls = [
+            f"https://financialmodelingprep.com/stable/ipos-calendar?from={start}&to={end}&apikey={FMP_KEY}",
+            f"https://financialmodelingprep.com/api/v3/ipo_calendar?from={start}&to={end}&apikey={FMP_KEY}"
+        ]
+        for item in fetch_fmp_endpoints(debut_urls):
+            if not isinstance(item, dict):
+                continue
+            exchange = str(item.get("exchange", "")).upper()
+            if exchange and "NASDAQ" not in exchange and "NYSE" not in exchange:
+                continue
+            company = item.get("company", "") or item.get("companyName", "")
+            if any(k in company.lower() for k in EXCLUDED_KEYWORDS):
+                continue
+            sym = item.get("symbol", "N/A")
             additions.append({
                 "symbol": sym,
-                "company": item.get("addedSecurity") or item.get("reason") or "إضافة لمؤشر ناسداك 100",
+                "company": company or "إدراج جديد في ناسداك",
                 "date": item.get("date", ""),
-                "priceRange": "إضافة مؤشر Nasdaq-100",
-                "exchange": "Nasdaq-100",
+                "priceRange": f"سعر الإدراج: {item.get('priceRange', 'غير محدد')}",
+                "exchange": "إدراج جديد",
                 "float": get_float_shares(sym)
             })
-
-    start = now_ksa().strftime("%Y-%m-%d")
-    end = (now_ksa() + timedelta(days=30)).strftime("%Y-%m-%d")
-    debut_urls = [
-        f"https://financialmodelingprep.com/stable/ipos-calendar?from={start}&to={end}&apikey={FMP_KEY}",
-        f"https://financialmodelingprep.com/api/v3/ipo_calendar?from={start}&to={end}&apikey={FMP_KEY}"
-    ]
-    for item in fetch_fmp_endpoints(debut_urls):
-        if not isinstance(item, dict):
-            continue
-        exchange = str(item.get("exchange", "")).upper()
-        if exchange and "NASDAQ" not in exchange and "NYSE" not in exchange:
-            continue
-        company = item.get("company", "") or item.get("companyName", "")
-        if any(k in company.lower() for k in EXCLUDED_KEYWORDS):
-            continue
-        sym = item.get("symbol", "N/A")
-        additions.append({
-            "symbol": sym,
-            "company": company or "إدراج جديد في ناسداك",
-            "date": item.get("date", ""),
-            "priceRange": f"سعر الإدراج: {item.get('priceRange', 'غير محدد')}",
-            "exchange": "إدراج جديد",
-            "float": get_float_shares(sym)
-        })
 
     additions.sort(key=lambda x: x.get("date", ""), reverse=True)
     return additions[:25]
@@ -1127,7 +1230,7 @@ def fetch_earnings_calendar():
     return earnings[:35]
 
 
-def fetch_stock_news(symbol):
+def fetch_stock_news(symbol, translate=False):
     news_items = []
     try:
         for n in (yf.Ticker(symbol).news or [])[:3]:
@@ -1137,14 +1240,18 @@ def fetch_stock_news(symbol):
             publisher = (content.get("provider") or {}).get("displayName") or n.get("publisher") or "Yahoo Finance"
             published_at = format_news_time(n, content)
             if title:
-                news_items.append({
-                    "title": translate_to_arabic(title),
+                item = {
+                    "title": translate_to_arabic(title) if translate else title,
                     "title_en": title,
                     "sentiment": analyze_sentiment(title),
                     "publisher": publisher,
                     "published_at": published_at,
-                    "link": link
-                })
+                    "link": link,
+                    "_translated": bool(translate)
+                }
+                if translate:
+                    item.pop("_translated", None)
+                news_items.append(item)
     except Exception:
         pass
     return news_items
@@ -1289,9 +1396,11 @@ def compute_quality_score(s):
         if m:
             spike = float(m.group(1))
             if spike >= 50.0:
-                score += 16.0
+                score += 18.0
             else:
                 score += min(spike * 0.65, 24.0)
+        elif "زخم نشط" in status:
+            score += 14.0
         vol_num = parse_shares_str(s.get("volume")) or 0
         if vol_num >= 2_000_000:
             score += 12.0
@@ -1318,7 +1427,6 @@ def build_stock_forecast(s):
     r1 = s.get("r1")
     red_flag = bool(s.get("red_flag") or "خطر تخفيف" in status)
 
-    # تحويل النقاط الداخلية إلى نسبة احتمالية واقعية (بحد أقصى 88% لتجنب المبالغة)
     conf_pct = int(round(45 + (min(max(score, 0.0), 100.0) * 0.43)))
 
     if red_flag:
@@ -1346,10 +1454,10 @@ def build_stock_forecast(s):
         )
     else:
         if "ممتد" in status:
-            grade = "B (ممتد - انتظر تراجع)"
+            grade = "A (زخم قوي متماسك قرب VWAP)" if (vwap and s.get("price", 0) <= vwap * 1.15) else "B (ممتد - انتظر تراجع)"
             forecast = (
-                f"السهم ممتد؛ يُرجّح تراجعه لاختبار منطقة ${entry} (قرب VWAP) "
-                f"قبل استئناف الصعود نحو ${target20}، ويلغى السيناريو بكسر ${stop}."
+                f"زخم عالي متماسك أعلى VWAP (${vwap})؛ الدخول الآمن قرب ${entry} "
+                f"لاستهداف ${target20} (+20%)، ويلغى السيناريو بكسر ${stop}."
             )
         else:
             if score >= 88:
@@ -1373,8 +1481,25 @@ def build_stock_forecast(s):
     return s
 
 
+def pre_rank_pool(stock_list, max_mom=12, max_piv=6):
+    """تجهيز حوض موسّع من المرشحين لفحص الـ VWAP اللحظي الحقيقي مع إمكانية التعويض (Backfill)"""
+    pool = []
+    for s in stock_list:
+        s["score"] = compute_quality_score(s)
+        status_str = str(s.get("status", ""))
+        if s.get("red_flag") or "خطر تخفيف" in status_str:
+            continue
+        if float(s.get("score") or 0.0) < 56.0:
+            continue
+        pool.append(s)
+
+    mom_list = sorted([s for s in pool if s.get("track") == "momentum"], key=lambda x: x["score"], reverse=True)
+    piv_list = sorted([s for s in pool if s.get("track") == "pivot"], key=lambda x: x["score"], reverse=True)
+    return mom_list[:max_mom] + piv_list[:max_piv]
+
+
 def select_and_rank_stocks(stock_list, session):
-    """انتقاء النخبة: حد أقصى 8 صفقات (حتى 5 زخم + 3 ارتكاز)، تقييم >= 65، واستبعاد أخبار التخفيف/الإفلاس خلال آخر 48 ساعة"""
+    """انتقاء النخبة: حد أقصى 8 صفقات (حتى 5 زخم + 3 ارتكاز)، تقييم >= 65، واستبعاد أخبار التخفيف/الإفلاس"""
     qualified = []
     for s in stock_list:
         s["score"] = compute_quality_score(s)
@@ -1408,35 +1533,43 @@ def filter_dead_old_stocks(old_stocks, new_syms):
     live_prices = {}
 
     if check_syms:
-        try:
-            single_mode = len(check_syms) == 1
-            df = yf.download(
-                tickers=check_syms if not single_mode else check_syms[0],
-                period="1d",
-                interval="5m",
-                group_by="ticker",
-                prepost=True,
-                threads=True,
-                progress=False
-            )
-            if df is not None and not df.empty:
-                for sym in check_syms:
-                    try:
-                        if single_mode:
-                            sub = df
-                        elif hasattr(df.columns, "levels") and sym in df.columns.get_level_values(0):
-                            sub = df[sym]
-                        elif hasattr(df.columns, "levels") and sym in df.columns.get_level_values(1):
-                            sub = df.xs(sym, axis=1, level=1)
-                        else:
+        if FMP_KEY:
+            fmp_q = fetch_fmp_batch_quotes(check_syms)
+            for sym, q in fmp_q.items():
+                if q.get("price"):
+                    live_prices[sym] = float(q["price"])
+
+        missing_syms = [sym for sym in check_syms if sym not in live_prices]
+        if missing_syms:
+            try:
+                single_mode = len(missing_syms) == 1
+                df = yf.download(
+                    tickers=missing_syms if not single_mode else missing_syms[0],
+                    period="1d",
+                    interval="5m",
+                    group_by="ticker",
+                    prepost=True,
+                    threads=True,
+                    progress=False
+                )
+                if df is not None and not df.empty:
+                    for sym in missing_syms:
+                        try:
+                            if single_mode:
+                                sub = df
+                            elif hasattr(df.columns, "levels") and sym in df.columns.get_level_values(0):
+                                sub = df[sym]
+                            elif hasattr(df.columns, "levels") and sym_in_level(df, sym, 1):
+                                sub = df.xs(sym, axis=1, level=1)
+                            else:
+                                continue
+                            closes = sub["Close"].dropna()
+                            if not closes.empty:
+                                live_prices[sym] = float(closes.iloc[-1])
+                        except Exception:
                             continue
-                        closes = sub["Close"].dropna()
-                        if not closes.empty:
-                            live_prices[sym] = float(closes.iloc[-1])
-                    except Exception:
-                        continue
-        except Exception:
-            pass
+            except Exception:
+                pass
 
     for s in old_stocks:
         sym = s["symbol"]
@@ -1449,24 +1582,21 @@ def filter_dead_old_stocks(old_stocks, new_syms):
         if curr is not None:
             stop = s.get("stop") or 0
             orig_prc = s.get("price") or curr
-            # استبعاد سهم الزخم إذا ضرب الوقف أو هبط بأكثر من 10%
-            if s.get("track") == "momentum" and (curr <= stop or curr <= orig_prc * 0.90):
-                print(f"[CLEANUP] Dropped dead momentum stock {sym} (curr: {curr:.3f}, stop: {stop})")
+            if curr <= stop or curr <= orig_prc * 0.90:
+                print(f"[CLEANUP] Dropped stopped/weak stock {sym} (curr: {curr:.3f}, stop: {stop})")
                 continue
-            # تحديث السعر الحالي للسهم المحتفظ به
             s["price"] = round(curr, 3)
         kept.append(s)
     return kept
 
 
 def merge_daily_stocks(old_stocks, new_stocks, session):
-    """دمج الأسهم: أسهم الزخم تتجدد في كل جلسة ولا تُرحّل من جلسة أو يوم سابق، بينما أسهم الارتكاز تبقى ما دامت حية"""
+    """دمج الأسهم: أسهم الزخم تتجدد في كل جلسة ولا تُرحّل، بينما أسهم الارتكاز تبقى ما دامت حية"""
     new_syms = {s["symbol"] for s in new_stocks}
     alive_old = filter_dead_old_stocks(old_stocks, new_syms)
 
     merged = {}
     for s in alive_old:
-        # أسهم الزخم يومية/لحظية وتُقفل بنهاية اليوم ولا تُرحّل كسهم قديم
         if s.get("track") == "momentum":
             continue
         sym = s["symbol"]
@@ -1476,7 +1606,7 @@ def merge_daily_stocks(old_stocks, new_stocks, session):
             s["float"] = format_shares(f_num)
         if is_float_allowed(s.get("track"), f_num):
             if "news" not in s:
-                s["news"] = fetch_stock_news(sym)
+                s["news"] = fetch_stock_news(sym, translate=False)
             if has_recent_red_flag(s.get("news")) and "خطر تخفيف" not in str(s.get("status", "")):
                 s["red_flag"] = True
                 s["status"] = f"{s.get('status', '')} 🚨 خطر تخفيف/إفلاس".strip()
@@ -1487,7 +1617,8 @@ def merge_daily_stocks(old_stocks, new_stocks, session):
         sym = s["symbol"]
         merged[sym] = s
 
-    return select_and_rank_stocks(list(merged.values()), session)
+    ranked = select_and_rank_stocks(list(merged.values()), session)
+    return translate_stock_news(ranked)
 
 
 def _safe_series(df, col_name):
@@ -1529,57 +1660,90 @@ def _parse_fmp_dt_ny(dt_str):
     return None
 
 
+def register_new_signals(history, qualified_stocks, today_str, session_code="regular"):
+    """تسجيل الإشارات الجديدة المؤهلة في سجل مستوانا بمستويات متطابقة مع سعر الإشارة بدون إعادة استعلام مكرر"""
+    ny_now = datetime.now(NY_TZ)
+    ny_today = ny_now.strftime("%Y-%m-%d")
+    ny_mins = ny_now.hour * 60 + ny_now.minute
+
+    if ny_today < PERF_START_DATE or (ny_today == PERF_START_DATE and ny_mins < 240):
+        return []
+    if session_code == "closed":
+        return history
+
+    existing_keys = {(h["symbol"], h.get("ny_date") or h.get("date")) for h in history}
+    now_ts = int(datetime.now(timezone.utc).timestamp())
+
+    for s in qualified_stocks:
+        key = (s["symbol"], ny_today)
+        if key not in existing_keys:
+            base = round(float(s["price"]), 3)
+            is_mom = s.get("track") == "momentum"
+            stop_mult = 0.90 if is_mom else 0.92
+            history.insert(0, {
+                "symbol": s["symbol"],
+                "track": s["track"],
+                "date": today_str,
+                "ny_date": ny_today,
+                "scanned_at": s["scanned_at"],
+                "scanned_ts": now_ts,
+                "signal_price": base,
+                "entry": s["entry"],
+                "stop": round(base * stop_mult, 3),
+                "target10": round(base * 1.10, 3),
+                "target20": round(base * 1.20, 3),
+                "target30": round(base * 1.30, 3),
+                "current_price": base,
+                "change_pct": 0.0,
+                "max_pct": 0.0,
+                "status": "نشط",
+                "closed": False
+            })
+            existing_keys.add(key)
+
+    cutoff = max(PERF_START_DATE, (now_ksa() - timedelta(days=HISTORY_RETENTION_DAYS)).strftime("%Y-%m-%d"))
+    return [h for h in history if (h.get("ny_date") or h.get("date") or "") >= cutoff][:MAX_HISTORY_ITEMS]
+
+
 def update_history(history, qualified_stocks, today_str, session_code="regular"):
     ny_now = datetime.now(NY_TZ)
     ny_today = ny_now.strftime("%Y-%m-%d")
     ny_mins = ny_now.hour * 60 + ny_now.minute
 
-    # مسح كل النتائج السابقة بالكامل قبل فتح بري-ماركت يوم 2026-12-15 (04:00 ص نيويورك = 12:00 ظهراً السعودية)
     if ny_today < PERF_START_DATE or (ny_today == PERF_START_DATE and ny_mins < 240):
         return []
 
-    # الاحتفاظ فقط بالصفقات الجديدة التي سُجّلت فعلياً ابتداءً من جلسة نيويورك 2026-12-15
     history = [
         h for h in history
-        if (h.get("ny_date") or "") >= PERF_START_DATE
+        if (h.get("ny_date") or h.get("date") or "") >= PERF_START_DATE
     ]
 
-    existing_keys = {(h["symbol"], h.get("ny_date") or h["date"]) for h in history}
+    if qualified_stocks:
+        history = register_new_signals(history, qualified_stocks, today_str, session_code)
 
-    # لا نضيف أي صفقات جديدة إلى سجل «مستوانا» أثناء إغلاق السوق؛ التسجيل يبدأ مع فتح البري-ماركت
-    now_ts = int(datetime.now(timezone.utc).timestamp())
-    for s in qualified_stocks:
-        if session_code == "closed":
-            continue
-        key = (s["symbol"], ny_today)
-        if key not in existing_keys:
-            history.insert(0, {
-                "symbol": s["symbol"], "track": s["track"],
-                "date": today_str, "ny_date": ny_today,
-                "scanned_at": s["scanned_at"],
-                "scanned_ts": now_ts,
-                "signal_price": s["price"],
-                "entry": s["entry"], "stop": s["stop"],
-                "target10": s.get("target10") or round(s["entry"] * 1.10, 3),
-                "target20": s["target20"], "target30": s["target30"],
-                "current_price": s["price"], "change_pct": 0.0, "max_pct": 0.0,
-                "status": "نشط", "closed": False
-            })
-            existing_keys.add(key)
+    cutoff = max(PERF_START_DATE, (now_ksa() - timedelta(days=HISTORY_RETENTION_DAYS)).strftime("%Y-%m-%d"))
+    history = [h for h in history if (h.get("ny_date") or h.get("date") or "") >= cutoff][:MAX_HISTORY_ITEMS]
 
-    cutoff = max(PERF_START_DATE, (now_ksa() - timedelta(days=5)).strftime("%Y-%m-%d"))
-    history = [h for h in history if h.get("date", "") >= cutoff][:25]
-
-    # سحب الأسعار اللحظية لكل الصفقات المفتوحة دفعة واحدة عبر FMP (طلب واحد فقط)
     open_syms = list({h["symbol"] for h in history if not h.get("closed")})
     fmp_live = fetch_fmp_batch_quotes(open_syms) if (FMP_KEY and open_syms) else {}
 
     for h in history:
-        entry_ref = h.get("entry") or h.get("signal_price") or 0
-        if not h.get("target10"):
-            h["target10"] = round(entry_ref * 1.10, 3)
-        if not h.get("target30"):
-            h["target30"] = round(entry_ref * 1.30, 3)
+        is_momentum = h.get("track") == "momentum"
+        stop_mult = 0.90 if is_momentum else 0.92
+        stop_pct_limit = -10.0 if is_momentum else -8.0
+
+        base = float(h.get("signal_price") or h.get("entry") or 0)
+        if base <= 0:
+            base = 1.0
+
+        t10 = round(base * 1.10, 3)
+        t20 = round(base * 1.20, 3)
+        t30 = round(base * 1.30, 3)
+        stop = round(base * stop_mult, 3)
+        h["target10"] = t10
+        h["target20"] = t20
+        h["target30"] = t30
+        h["stop"] = stop
 
         if h.get("status") == "حقق الهدف":
             h["status"] = "حقق هدف 30%" if (h.get("max_pct") or 0) >= 30.0 else "حقق هدف 20%"
@@ -1599,59 +1763,55 @@ def update_history(history, qualified_stocks, today_str, session_code="regular")
                 sig_ny_date = sig_date
             h["ny_date"] = sig_ny_date
 
-        is_momentum = h.get("track") == "momentum"
         session_ended = (sig_ny_date < ny_today) or (sig_ny_date == ny_today and ny_mins >= 1200)
+        try:
+            days_elapsed = (datetime.strptime(ny_today, "%Y-%m-%d") - datetime.strptime(sig_ny_date, "%Y-%m-%d")).days
+        except Exception:
+            days_elapsed = 0
+        pivot_expired = (not is_momentum) and (days_elapsed >= PIVOT_MAX_HOLD_DAYS)
 
         if h.get("closed"):
             if h.get("status") == "نشط":
-                h["status"] = "فشل (انتهى اليوم)" if is_momentum else "نشط"
+                h["status"] = "محايد (انتهى اليوم)" if is_momentum else "محايد (انتهت المدة)"
             continue
 
         prev_status = h.get("status", "نشط")
-        already_hit_20 = prev_status in ("حقق هدف 20%", "حقق هدف 30%")
-        already_hit_10 = prev_status in ("حقق هدف 10%", "حقق هدف 20%", "حقق هدف 30%")
+        hit_30 = prev_status == "حقق هدف 30%"
+        hit_20 = prev_status in ("حقق هدف 20%", "حقق هدف 30%")
+        hit_10 = prev_status in ("حقق هدف 10%", "حقق هدف 20%", "حقق هدف 30%")
+        hit_stop = False
+        locked_10_breakeven = False
 
         start_ny = _parse_history_start_ny(h)
 
         try:
-            base = float(h.get("signal_price") or 0)
-            if base <= 0:
-                base = 1.0
-            t10 = float(h.get("target10") or round(base * 1.10, 3))
-            t20 = float(h.get("target20") or round(base * 1.20, 3))
-            t30 = float(h.get("target30") or round(base * 1.30, 3))
-            stop_mult = 0.90 if is_momentum else 0.92
-            stop_pct_limit = -10.0 if is_momentum else -8.0
-            stop = float(h.get("stop") or round(base * stop_mult, 3))
-
             curr = float(h.get("current_price") or base)
-            if h["symbol"] in fmp_live and fmp_live[h["symbol"]].get("price"):
+            if session_code == "regular" and h["symbol"] in fmp_live and fmp_live[h["symbol"]].get("price"):
                 curr = round(float(fmp_live[h["symbol"]]["price"]), 3)
 
-            high_win = curr
-            low_win = curr
-            got_post_signal_bars = False
+            post_bars = []
 
-            # 1. فحص الشموع اللحظية (5m) من بعد وقت الرصد فقط (لمنع الوقف الوهمي مثل POAS)
             c5 = fetch_fmp_intraday_5m(h["symbol"], sig_ny_date if is_momentum else None)
             if c5:
-                post_c5 = []
                 for r in c5:
                     r_dt = _parse_fmp_dt_ny(r.get("date"))
                     if r_dt is None:
                         continue
-                    if is_momentum and r_dt.strftime("%Y-%m-%d") != sig_ny_date:
+                    r_day = r_dt.strftime("%Y-%m-%d")
+                    if is_momentum and r_day != sig_ny_date:
+                        continue
+                    if not is_momentum and r_day < sig_ny_date:
                         continue
                     if start_ny is not None and r_dt < start_ny:
                         continue
-                    post_c5.append(r)
-                if post_c5:
-                    got_post_signal_bars = True
-                    curr = round(float(post_c5[-1]["close"]), 3)
-                    high_win = max(high_win, round(max(r["high"] for r in post_c5), 3))
-                    low_win = min(low_win, round(min(r["low"] for r in post_c5), 3))
+                    post_bars.append({
+                        "open": float(r.get("open") or r["close"]),
+                        "high": float(r["high"]),
+                        "low": float(r["low"]),
+                        "close": float(r["close"])
+                    })
 
-            if not got_post_signal_bars:
+            if not post_bars:
                 try:
                     idf = yf.download(h["symbol"], period="5d", interval="5m", prepost=True, progress=False)
                     if idf is not None and not idf.empty:
@@ -1669,63 +1829,125 @@ def update_history(history, qualified_stocks, today_str, session_code="regular")
                         if start_ny is not None:
                             sub_i = sub_i[sub_i.index >= start_ny]
                         if not sub_i.empty:
-                            got_post_signal_bars = True
-                            ic_s = _safe_series(sub_i, "Close")
+                            io_s = _safe_series(sub_i, "Open") if "Open" in sub_i else _safe_series(sub_i, "Close")
                             ih_s = _safe_series(sub_i, "High")
                             il_s = _safe_series(sub_i, "Low")
-                            if not ic_s.empty:
-                                curr = round(float(ic_s.iloc[-1]), 3)
-                            if not ih_s.empty:
-                                high_win = max(high_win, round(float(ih_s.max()), 3))
-                            if not il_s.empty:
-                                low_win = min(low_win, round(float(il_s.min()), 3))
+                            ic_s = _safe_series(sub_i, "Close")
+                            bar_len = min(len(ih_s), len(il_s), len(ic_s))
+                            for idx_b in range(bar_len):
+                                post_bars.append({
+                                    "open": float(io_s.iloc[idx_b]) if idx_b < len(io_s) else float(ic_s.iloc[idx_b]),
+                                    "high": float(ih_s.iloc[idx_b]),
+                                    "low": float(il_s.iloc[idx_b]),
+                                    "close": float(ic_s.iloc[idx_b])
+                                })
                 except Exception:
                     pass
 
-            # 2. لأسهم الارتكاز متعددة الأيام فقط: فحص الأيام اللاحقة بعد يوم الرصد بالشموع اليومية
-            if not is_momentum and ny_today > sig_ny_date:
-                df = yf.download(h["symbol"], period="7d", interval="1d", prepost=True, progress=False)
+            high_win = curr
+            if post_bars:
+                curr = round(post_bars[-1]["close"], 3)
+                for b in post_bars:
+                    bh = round(b["high"], 3)
+                    bl = round(b["low"], 3)
+                    high_win = max(high_win, bh)
+
+                    if not hit_10:
+                        if bl <= stop:
+                            hit_stop = True
+                            curr = round(min(b["close"], stop), 3)
+                            break
+                        if bh >= t30:
+                            hit_30 = hit_20 = hit_10 = True
+                            break
+                        if bh >= t20:
+                            hit_20 = hit_10 = True
+                        elif bh >= t10:
+                            hit_10 = True
+                    else:
+                        if bh >= t30:
+                            hit_30 = hit_20 = True
+                            break
+                        if bh >= t20:
+                            hit_20 = True
+                        if not hit_20 and bl <= base:
+                            locked_10_breakeven = True
+                            break
+
+            if not is_momentum and ny_today > sig_ny_date and not post_bars:
+                df = yf.download(h["symbol"], period="10d", interval="1d", prepost=True, progress=False)
                 if df is not None and not df.empty:
                     sub_after = df[df.index.strftime("%Y-%m-%d") > sig_ny_date]
                     if not sub_after.empty:
                         c_s = _safe_series(sub_after, "Close")
                         h_s = _safe_series(sub_after, "High")
                         l_s = _safe_series(sub_after, "Low")
-                        if not c_s.empty and not got_post_signal_bars:
+                        if not c_s.empty:
                             curr = round(float(c_s.iloc[-1]), 3)
-                        if not h_s.empty:
-                            high_win = max(high_win, round(float(h_s.max()), 3))
-                        if not l_s.empty:
-                            low_win = min(low_win, round(float(l_s.min()), 3))
+                        for idx_d in range(min(len(h_s), len(l_s))):
+                            dh = round(float(h_s.iloc[idx_d]), 3)
+                            dl = round(float(l_s.iloc[idx_d]), 3)
+                            high_win = max(high_win, dh)
+                            if not hit_10:
+                                if dl <= stop:
+                                    hit_stop = True
+                                    break
+                                if dh >= t30:
+                                    hit_30 = hit_20 = hit_10 = True
+                                    break
+                                if dh >= t20:
+                                    hit_20 = hit_10 = True
+                                elif dh >= t10:
+                                    hit_10 = True
+                            else:
+                                if dh >= t30:
+                                    hit_30 = hit_20 = True
+                                    break
+                                if dh >= t20:
+                                    hit_20 = True
+                                if not hit_20 and dl <= base:
+                                    locked_10_breakeven = True
+                                    break
 
             h["current_price"] = curr
             h["change_pct"] = round(((curr - base) / base) * 100, 1)
             win_max_pct = round(((high_win - base) / base) * 100, 1)
-            h["max_pct"] = max(float(h.get("max_pct") or 0.0), win_max_pct)
+            if not hit_stop:
+                h["max_pct"] = max(float(h.get("max_pct") or 0.0), win_max_pct)
+            else:
+                h["max_pct"] = max(float(h.get("max_pct") or 0.0), 0.0)
 
-            # إغلاق فوري عند +20% / +30% أو الوقف (من بعد وقت الرصد فقط)، مع تثبيت +10% كهدف أول
-            if high_win >= t30 or h["max_pct"] >= 30.0 or h["change_pct"] >= 30.0:
+            if hit_30 or (not hit_stop and h["max_pct"] >= 30.0):
                 h["status"] = "حقق هدف 30%"
                 h["closed"] = True
-            elif already_hit_20 or high_win >= t20 or h["max_pct"] >= 20.0 or h["change_pct"] >= 20.0:
+            elif hit_20 or (not hit_stop and h["max_pct"] >= 20.0):
                 h["status"] = "حقق هدف 20%"
                 h["closed"] = True
-            elif already_hit_10 or high_win >= t10 or h["max_pct"] >= 10.0 or h["change_pct"] >= 10.0:
+            elif hit_stop:
+                h["status"] = "ضرب الوقف"
+                h["closed"] = True
+            elif hit_10 or h["max_pct"] >= 10.0:
                 h["status"] = "حقق هدف 10%"
-                if is_momentum and session_ended:
+                if locked_10_breakeven or (is_momentum and session_ended) or pivot_expired:
                     h["closed"] = True
-            elif low_win <= stop or curr <= stop or h["change_pct"] <= stop_pct_limit:
+            elif curr <= stop or h["change_pct"] <= stop_pct_limit:
                 h["status"] = "ضرب الوقف"
                 h["closed"] = True
             else:
                 if is_momentum and session_ended:
-                    h["status"] = "فشل (انتهى اليوم)"
+                    h["status"] = "محايد (انتهى اليوم)"
+                    h["closed"] = True
+                elif pivot_expired:
+                    h["status"] = "محايد (انتهت المدة)"
                     h["closed"] = True
                 else:
                     h["status"] = "نشط"
         except Exception:
-            if is_momentum and session_ended and not already_hit_10:
-                h["status"] = "فشل (انتهى اليوم)"
+            if is_momentum and session_ended and not hit_10:
+                h["status"] = "محايد (انتهى اليوم)"
+                h["closed"] = True
+            elif pivot_expired and not hit_10:
+                h["status"] = "محايد (انتهت المدة)"
                 h["closed"] = True
             continue
     return history
@@ -1774,7 +1996,6 @@ def fetch_candidates(session):
     scan_time = now_ksa().strftime("%I:%M %p")
     ny_now_scan = datetime.now(NY_TZ)
     ny_mins_scan = ny_now_scan.hour * 60 + ny_now_scan.minute
-    # حظر إشارات الزخم الجديدة في آخر ساعة ونصف قبل الإغلاق (بعد 2:30 PM نيويورك = 10:30 PM السعودية) لتجنب وقت التصريف
     block_late_momentum = (session["code"] == "regular" and ny_mins_scan >= 870)
     if block_late_momentum:
         print("[TIME FILTER] Blocking new momentum signals after 2:30 PM NY (10:30 PM KSA)")
@@ -1826,17 +2047,22 @@ def fetch_candidates(session):
 
             track, status = None, ""
 
-            # 1. مسار الزخم المضبوط (منع مطاردة القمم + حظر آخر ساعة ونصف + ثبات أعلى VWAP وبُعد <= 15% عنه)
-            vwap_ok = (vwap is None) or (price >= vwap and ((price - vwap) / max(vwap, 1e-6) * 100.0) <= 15.0)
             if not block_late_momentum:
-                if day_change_pct >= session["min_spike_pct"] and day_change_pct <= 45.0 and curr_vol >= session["min_spike_vol"] and vwap_ok:
+                if session["min_spike_pct"] <= day_change_pct <= 50.0 and curr_vol >= session["min_spike_vol"]:
                     track = "momentum"
                     status = f"انفجار زخم (+{day_change_pct:.0f}%)"
-                elif rsi >= 52 and price >= ma20 and rvol >= session["min_rvol"] and curr_vol >= session["min_reg_vol"] and day_change_pct <= 45.0 and vwap_ok:
+                elif 50.0 < day_change_pct <= 130.0 and curr_vol >= (session["min_spike_vol"] * 1.5):
+                    track = "momentum"
+                    status = f"زخم ممتد (+{day_change_pct:.0f}%)"
+                elif (
+                    rsi >= 52 and price >= ma20
+                    and rvol >= session["min_rvol"]
+                    and curr_vol >= session["min_reg_vol"]
+                    and 2.0 <= day_change_pct < session["min_spike_pct"]
+                ):
                     track = "momentum"
                     status = "زخم نشط"
 
-            # 2. مسار الارتكاز (يشترط شمعة توقف نزيف أو تباطؤ MACD لكل مناطق RSI لمنع السكاكين الساقطة)
             if track is None and price < ma20 and (has_candle_confirm or macd_bull):
                 sigs = list(candle_signals)
                 if macd_bull:
@@ -1869,7 +2095,7 @@ def fetch_candidates(session):
             recent_low = float(low_s.tail(2).min())
             if track == "pivot":
                 entry = round(max(recent_low * 0.995, price * 0.96), 3)
-            elif day_change_pct >= 50.0 and vwap and vwap < price:
+            elif day_change_pct > 50.0 and vwap and vwap < price:
                 entry = round(max(vwap, price * 0.92), 3)
             else:
                 entry = round(price * 0.98, 3)
@@ -1882,7 +2108,7 @@ def fetch_candidates(session):
             ce_exch = "nyseamerican" if ("amex" in exchange or "ase" in exchange) else "nasdaq"
             short_info = get_short_info(sym, ce_exch)
 
-            stock_news = fetch_stock_news(sym)
+            stock_news = fetch_stock_news(sym, translate=False)
             red_flag = has_recent_red_flag(stock_news)
             if red_flag:
                 status = f"{status} 🚨 خطر تخفيف/إفلاس"
@@ -1905,11 +2131,11 @@ def fetch_candidates(session):
         except Exception:
             continue
 
-    selected = select_and_rank_stocks(stocks, session)
-    # حساب الـ VWAP اللحظي الحقيقي لأفضل الأسهم المختارة، ثم استبعاد أي زخم تحت VWAP أو ممتد > 15% فوقه
-    selected = enrich_with_intraday_vwap(selected)
-    filtered_selected = []
-    for s in selected:
+    pool = pre_rank_pool(stocks, max_mom=12, max_piv=6)
+    pool = enrich_with_intraday_vwap(pool)
+
+    filtered_pool = []
+    for s in pool:
         if s.get("track") == "momentum":
             if s.get("last_5m_green") is False:
                 print(f"[CANDLE FILTER] Dropped red 5m dumping candle for momentum {s['symbol']}")
@@ -1919,8 +2145,10 @@ def fetch_candidates(session):
                 if s["price"] < s["vwap"] or dist_pct > 15.0:
                     print(f"[VWAP FILTER] Dropped extended/weak momentum {s['symbol']} (price={s['price']}, vwap={s['vwap']}, dist={dist_pct:.1f}%)")
                     continue
-        filtered_selected.append(s)
-    selected = select_and_rank_stocks(filtered_selected, session)
+        filtered_pool.append(s)
+
+    selected = select_and_rank_stocks(filtered_pool, session)
+    selected = translate_stock_news(selected)
 
     mom_c = sum(1 for s in selected if s["track"] == "momentum")
     piv_c = sum(1 for s in selected if s["track"] == "pivot")
@@ -1938,14 +2166,12 @@ if __name__ == "__main__":
     ny_today_str = datetime.now(NY_TZ).strftime("%Y-%m-%d")
     old_ny_date = old_data.get("ny_date") or old_data.get("date")
 
-    # 1. تحديث سجل الصفقات أولاً لاكتشاف أي سهم وصل هدفه أو ضرب وقفه وإغلاقه فوراً
     history = update_history(old_data.get("history", []), [], today_str, session["code"])
     closed_today_syms = {
         h["symbol"] for h in history
         if h.get("closed") and (h.get("ny_date") == ny_today_str or h.get("date") == today_str)
     }
 
-    # 2. سحب المرشحين الجدد واستبعاد أي سهم تم إغلاقه اليوم
     new_stocks = [s for s in fetch_candidates(session) if s["symbol"] not in closed_today_syms]
 
     if old_ny_date == ny_today_str and session["code"] != "closed":
@@ -1959,13 +2185,7 @@ if __name__ == "__main__":
 
     stocks = [s for s in stocks if s["symbol"] not in closed_today_syms][:8]
 
-    # 3. تسجيل الأسهم الجديدة المؤهلة في السجل وفحصها فوراً، ثم إخراج أي سهم يُغلق منها من الرادار
-    history = update_history(history, stocks, today_str, session["code"])
-    closed_today_syms = {
-        h["symbol"] for h in history
-        if h.get("closed") and (h.get("ny_date") == ny_today_str or h.get("date") == today_str)
-    }
-    stocks = [s for s in stocks if s["symbol"] not in closed_today_syms][:8]
+    history = register_new_signals(history, stocks, today_str, session["code"])
 
     news = fetch_market_news()
     ipos = fetch_nasdaq_ipos()
