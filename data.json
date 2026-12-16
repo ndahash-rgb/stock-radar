@@ -1,8 +1,8 @@
 {
   "date": "2026-12-16",
   "ny_date": "2026-12-16",
-  "updated_at": "2026-12-16 | 04:35 PM بتوقيت السعودية (بري-ماركت (Pre-Market))",
-  "session": "بري-ماركت (Pre-Market)",
+  "updated_at": "2026-12-16 | 05:34 PM بتوقيت السعودية (السوق الرسمي (Regular))",
+  "session": "السوق الرسمي (Regular)",
   "stocks": [
     {
       "symbol": "ZCMD",
@@ -43,8 +43,8 @@
       ],
       "short_avail": "4K",
       "short_avail_num": 4000,
-      "borrow_fee": "539.3%",
-      "borrow_fee_num": 539.3,
+      "borrow_fee": "115.5%",
+      "borrow_fee_num": 115.5,
       "score": 92.0,
       "confidence_pct": 85,
       "confidence_grade": "A+ (ارتكاز مكتمل)",
@@ -52,95 +52,95 @@
       "last_5m_green": false
     },
     {
-      "symbol": "SEGG",
-      "name": "Sports Entertainment Gaming Global Corporation Common Stock",
-      "price": 0.51,
-      "track": "pivot",
-      "status": "ارتكاز كلاسيكي (شمعة دوجي + جفاف سيولة + تباطؤ MACD)",
-      "session": "pre",
-      "rsi": 29.2,
-      "ma20": 0.655,
-      "vwap": 0.549,
+      "symbol": "ATPC",
+      "name": "Agape ATP Corporation Common Stock",
+      "price": 1.69,
+      "track": "momentum",
+      "status": "انفجار زخم (+44%)",
+      "session": "regular",
+      "rsi": 71.8,
+      "ma20": 1.238,
+      "vwap": 1.54,
       "macd_bullish": true,
       "red_flag": false,
-      "float": "3.62M",
-      "volume": "0",
-      "float_rotation": 0.0,
-      "r1": 0.549,
-      "breakdown_head": 0.6,
+      "float": "434K",
+      "volume": "39.27M",
+      "float_rotation": 90.54,
+      "r1": 1.943,
+      "breakdown_head": null,
       "former_runner": true,
-      "max_spike": 80.0,
+      "max_spike": 124.0,
       "ce_exchange": "nasdaq",
-      "entry": 0.534,
-      "stop": 0.491,
-      "target10": 0.587,
-      "target20": 0.641,
-      "target30": 0.694,
-      "sector": "Computer Software: Prepackaged Software",
-      "scanned_at": "03:31 PM",
+      "entry": 1.656,
+      "stop": 1.49,
+      "target10": 1.822,
+      "target20": 1.987,
+      "target30": 2.153,
+      "sector": "Medical/Nursing Services",
+      "scanned_at": "05:34 PM",
       "news": [
         {
-          "title": "أسهم SEGG تخسر 15% بسبب العلامات التجارية لشركة White Diamond، وهي عملية احتيال من \"شركة وهمية\".",
-          "title_en": "SEGG Stock Craters 15% As White Diamond Brands It a ‘Fake Company’ Scam",
+          "title": "BC-الأسهم الأكثر نشاطًا",
+          "title_en": "BC-Most Active Stocks",
           "sentiment": "neutral",
-          "publisher": "Stocktwits",
-          "published_at": "2026-06-10 | 08:27 PM",
-          "link": "https://stocktwits.com/news-articles/markets/equity/segg-stock-craters-as-white-diamond-brands-it-a-fake-company-scam/cZ06qGWR7c3"
-        },
-        {
-          "title": "SEGG تؤمن صفقة حصرية مع Polymarket — هل هذا هو الحافز لمحرك مراهنة عالي الهامش؟",
-          "title_en": "SEGG Secures Exclusive Polymarket Deal — Is This the Catalyst for a High-Margin Betting Engine?",
-          "sentiment": "positive",
-          "publisher": "InvestorsHub",
-          "published_at": "2026-04-28 | 05:05 PM",
-          "link": "https://investorshub.advfn.com/market-news/article/27374/segg-secures-exclusive-polymarket-deal-is-this-the-catalyst-for-a-high-margin-betting-engine"
+          "publisher": "Associated Press Finance",
+          "published_at": "2026-03-10 | 05:30 PM",
+          "link": "https://finance.yahoo.com/news/bc-most-active-stocks-143019793.html"
         },
         {
           "title": "BC-الأسهم الأكثر نشاطًا",
           "title_en": "BC-Most Active Stocks",
           "sentiment": "neutral",
           "publisher": "Associated Press Finance",
-          "published_at": "2026-01-20 | 06:30 PM",
-          "link": "https://finance.yahoo.com/news/bc-most-active-stocks-153017333.html"
+          "published_at": "2026-01-15 | 06:30 PM",
+          "link": "https://finance.yahoo.com/news/bc-most-active-stocks-153025915.html"
+        },
+        {
+          "title": "BC-الأسهم الأكثر نشاطًا",
+          "title_en": "BC-Most Active Stocks",
+          "sentiment": "neutral",
+          "publisher": "Associated Press Finance",
+          "published_at": "2025-12-26 | 06:30 PM",
+          "link": "https://finance.yahoo.com/news/bc-most-active-stocks-153016612.html"
         }
       ],
-      "short_avail": "400K",
-      "short_avail_num": 400000,
-      "borrow_fee": "152.9%",
-      "borrow_fee_num": 152.9,
-      "score": 83.0,
-      "confidence_pct": 81,
-      "confidence_grade": "A (ارتكاز قوي)",
-      "forecast": "توقع ارتداد فني نحو $0.641 (+20%) ومقاومة $0.549، بشرط تماسك السعر في منطقة الطلب ($0.534) وعدم كسر وقف $0.491. (⚠️ سيولة جافة جداً - استخدم أمر محدد Limit وتجنب الشراء بأمر سوق)",
-      "last_5m_green": false
+      "short_avail": "0",
+      "short_avail_num": 0,
+      "borrow_fee": "—",
+      "borrow_fee_num": null,
+      "score": 86.0,
+      "confidence_pct": 82,
+      "confidence_grade": "A (زخم قوي)",
+      "forecast": "توقع استمرار الموجة نحو هدف $1.987 (+20%)، بشرط الثبات أعلى VWAP ($1.54) وعدم كسر وقف $1.49.",
+      "last_5m_green": true
     },
     {
       "symbol": "PARA",
       "name": "Parabolic Technologies Inc. Class A Common Stock",
-      "price": 1.66,
+      "price": 1.72,
       "track": "pivot",
-      "status": "ارتكاز كلاسيكي (شمعة دوجي + تباطؤ MACD)",
-      "session": "pre",
-      "rsi": 26.2,
-      "ma20": 3.072,
-      "vwap": 2.347,
+      "status": "إعادة اختبار دعم (ارتداد أخضر + جفاف سيولة + تباطؤ MACD)",
+      "session": "regular",
+      "rsi": 30.4,
+      "ma20": 2.795,
+      "vwap": 1.727,
       "macd_bullish": true,
       "red_flag": false,
       "float": "3K",
-      "volume": "0",
-      "float_rotation": 0.0,
-      "r1": 1.8,
+      "volume": "2.67M",
+      "float_rotation": 1027.18,
+      "r1": 1.99,
       "breakdown_head": 2.5,
       "former_runner": true,
       "max_spike": 428.0,
       "ce_exchange": "nasdaq",
-      "entry": 1.594,
-      "stop": 1.466,
-      "target10": 1.753,
-      "target20": 1.913,
-      "target30": 2.072,
+      "entry": 1.651,
+      "stop": 1.519,
+      "target10": 1.816,
+      "target20": 1.981,
+      "target30": 2.146,
       "sector": "Computer Software: Prepackaged Software",
-      "scanned_at": "04:36 PM",
+      "scanned_at": "05:34 PM",
       "news": [
         {
           "title": "ديزني تتوقف عن الإبلاغ عن أرباح البث. هل يجب أن تقلق؟",
@@ -167,245 +167,427 @@
           "link": "https://www.trefis.com/stock/nflx/articles/626648/why-netflix-s-fall-could-pay-off-at-tax-time/2026-11-19"
         }
       ],
-      "short_avail": "8K",
-      "short_avail_num": 8000,
-      "borrow_fee": "59.6%",
-      "borrow_fee_num": 59.6,
+      "short_avail": "15K",
+      "short_avail_num": 15000,
+      "borrow_fee": "59.5%",
+      "borrow_fee_num": 59.5,
       "score": 79.0,
       "confidence_pct": 79,
       "confidence_grade": "A (ارتكاز قوي)",
-      "forecast": "توقع ارتداد فني نحو $1.913 (+20%) ومقاومة $1.8، بشرط تماسك السعر في منطقة الطلب ($1.594) وعدم كسر وقف $1.466. (⚠️ سيولة جافة جداً - استخدم أمر محدد Limit وتجنب الشراء بأمر سوق)",
+      "forecast": "توقع ارتداد فني نحو $1.981 (+20%) ومقاومة $1.99، بشرط تماسك السعر في منطقة الطلب ($1.651) وعدم كسر وقف $1.519.",
+      "last_5m_green": true
+    },
+    {
+      "symbol": "IPST",
+      "name": "IP Strategy Holdings Inc. Common Stock",
+      "price": 0.954,
+      "track": "pivot",
+      "status": "تطرف بيعي حاد (شمعة دوجي + جفاف سيولة)",
+      "session": "regular",
+      "rsi": 18.8,
+      "ma20": 1.38,
+      "vwap": 1.181,
+      "macd_bullish": false,
+      "red_flag": false,
+      "float": "488K",
+      "volume": "27K",
+      "float_rotation": 0.05,
+      "r1": 1.11,
+      "breakdown_head": 1.11,
+      "former_runner": true,
+      "max_spike": 339.0,
+      "ce_exchange": "nasdaq",
+      "entry": 0.916,
+      "stop": 0.843,
+      "target10": 1.008,
+      "target20": 1.099,
+      "target30": 1.191,
+      "sector": "Beverages (Production/Distribution)",
+      "scanned_at": "05:34 PM",
+      "news": [
+        {
+          "title": "يتوقع بائع الويسكي الحائز على جوائز خسارة تصل إلى 92.5 مليون دولار",
+          "title_en": "Award-winning whiskey seller forecasts up to $92.5M loss",
+          "sentiment": "negative",
+          "publisher": "TheStreet",
+          "published_at": "2026-11-23 | 03:21 AM",
+          "link": "https://www.thestreet.com/crypto/markets/award-winning-whiskey-seller-forecasts-92-5m-loss"
+        },
+        {
+          "title": "يُطلق هذان السهمان أجراس الإنذار الفنية بسعر يزيد عن 1000 دولار. هذه هي الشركة التي أراهن عليها على المدى الطويل.",
+          "title_en": "These 2 Stocks Are Setting Off Technical Alarm Bells with $1,000+ Price Tags. Here’s the Company I’d Bet on for the Long Term.",
+          "sentiment": "neutral",
+          "publisher": "Barchart",
+          "published_at": "2026-08-18 | 11:22 PM",
+          "link": "https://www.barchart.com/story/news/3915069/these-2-stocks-are-setting-off-technical-alarm-bells-with-1-000-price-tags-heres-the-company-id-bet-on-for-the-long-term"
+        },
+        {
+          "title": "تهدف استراتيجية Dogecoin IP إلى جلب حقوق منشئ المحتوى على السلسلة",
+          "title_en": "Dogecoin IP Strategy Push Aims to Bring Creator Rights Onchain",
+          "sentiment": "neutral",
+          "publisher": "CryptoProwl",
+          "published_at": "2026-05-21 | 06:18 PM",
+          "link": "https://www.cryptoprowl.com/releases/dogecoin-ip-strategy-push-aims-to-bring-creator-rights-onchain-5576"
+        }
+      ],
+      "short_avail": "60K",
+      "short_avail_num": 60000,
+      "borrow_fee": "80.5%",
+      "borrow_fee_num": 80.5,
+      "score": 78.0,
+      "confidence_pct": 79,
+      "confidence_grade": "A (ارتكاز قوي)",
+      "forecast": "توقع ارتداد فني نحو $1.099 (+20%) ومقاومة $1.11، بشرط تماسك السعر في منطقة الطلب ($0.916) وعدم كسر وقف $0.843."
+    },
+    {
+      "symbol": "FGL",
+      "name": "Founder Group Limited",
+      "price": 0.67,
+      "track": "momentum",
+      "status": "انفجار زخم (+18%)",
+      "session": "regular",
+      "rsi": 49.5,
+      "ma20": 0.722,
+      "vwap": 0.664,
+      "macd_bullish": true,
+      "red_flag": false,
+      "float": "9K",
+      "volume": "1.76M",
+      "float_rotation": 205.68,
+      "r1": 0.719,
+      "breakdown_head": 0.824,
+      "former_runner": true,
+      "max_spike": 179.0,
+      "ce_exchange": "nasdaq",
+      "entry": 0.657,
+      "stop": 0.591,
+      "target10": 0.723,
+      "target20": 0.788,
+      "target30": 0.854,
+      "sector": "غير محدد",
+      "scanned_at": "05:34 PM",
+      "news": [
+        {
+          "title": "BC-الأسهم الأكثر نشاطًا",
+          "title_en": "BC-Most Active Stocks",
+          "sentiment": "neutral",
+          "publisher": "Associated Press",
+          "published_at": "2026-12-03 | 06:30 PM",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/bc-most-active-stocks-153020572.html"
+        },
+        {
+          "title": "BC-الأسهم الأكثر نشاطًا",
+          "title_en": "BC-Most Active Stocks",
+          "sentiment": "neutral",
+          "publisher": "Associated Press",
+          "published_at": "2026-11-24 | 06:30 PM",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/bc-most-active-stocks-153019321.html"
+        },
+        {
+          "title": "تحديث حول تحول الطاقة - أكبر مبادرة للطاقة الشمسية في ماليزيا تعزز آفاق الطاقة المتجددة",
+          "title_en": "Energy Transition Update - Malaysia's Largest Solar Initiative Boosts Renewable Energy Prospects",
+          "sentiment": "positive",
+          "publisher": "Simply Wall St.",
+          "published_at": "2026-09-03 | 02:37 PM",
+          "link": "https://finance.yahoo.com/energy/articles/energy-transition-malaysias-largest-solar-113714863.html"
+        }
+      ],
+      "short_avail": "100K",
+      "short_avail_num": 100000,
+      "borrow_fee": "779.2%",
+      "borrow_fee_num": 779.2,
+      "score": 74.7,
+      "confidence_pct": 77,
+      "confidence_grade": "B (زخم جيد)",
+      "forecast": "توقع استمرار الموجة نحو هدف $0.788 (+20%)، بشرط الثبات أعلى VWAP ($0.664) وعدم كسر وقف $0.591.",
       "last_5m_green": true
     }
   ],
   "news": [
     {
-      "symbol": "TEM",
-      "title": "Tempus AI: استثمار نمو عالي المخاطر مع إمكانات صعودية مقنعة",
-      "title_en": "Tempus AI: A High-Risk Growth Investment With Compelling Upside Potential",
+      "symbol": "AAPL",
+      "title": "أعلنت شركة Apple عن صفقة بقيمة 8.5 مليار دولار مع شركة Micron للذاكرة",
+      "title_en": "Apple announces $8.5 billion deal with Micron for memory",
       "sentiment": "positive",
-      "publisher": "Seeking Alpha",
-      "published_at": "2026-12-16 | 11:26 AM",
-      "link": "https://seekingalpha.com/article/4978253-tempus-ai-a-high-risk-growth-investment-with-compelling-upside-potential"
-    },
-    {
-      "symbol": "NVDA",
-      "title": "بودكاست إفطار وول ستريت: انخفاض أسهم Nvidia بنسبة 51٪ من الذروة",
-      "title_en": "Wall Street Breakfast Podcast: Nvidia Shares Fall 51% From Peak",
-      "sentiment": "negative",
-      "publisher": "Seeking Alpha",
-      "published_at": "2026-12-16 | 11:25 AM",
-      "link": "https://seekingalpha.com/article/4978268-wall-street-breakfast-podcast-nvidia-shares-fall-51-percent-from-peak"
-    },
-    {
-      "symbol": "FOX",
-      "title": "تشجع كابلان فوكس المستثمرين في شركة ذات مرة على مزرعة PBC (OFRM) على الاتصال بالشركة للتعرف على حقوقهم القانونية",
-      "title_en": "Kaplan Fox Encourages Investors of Once Upon a Farm, PBC (OFRM) to Contact the Firm to Learn About Their Legal Rights",
-      "sentiment": "neutral",
-      "publisher": "Newsfile Corp",
-      "published_at": "2026-12-16 | 11:25 AM",
-      "link": "https://www.newsfilecorp.com/release/328860/Kaplan-Fox-Encourages-Investors-of-Once-Upon-a-Farm-PBC-OFRM-to-Contact-the-Firm-to-Learn-About-Their-Legal-Rights"
-    },
-    {
-      "symbol": "CCL",
-      "title": "ننسى أسهم الذكاء الاصطناعي: يراهن بنك جولدمان ساكس على طفرة مختلفة في عام 2027",
-      "title_en": "Forget AI stocks: Goldman Sachs is betting on a different boom in 2027",
-      "sentiment": "neutral",
-      "publisher": "Invezz",
-      "published_at": "2026-12-16 | 11:20 AM",
-      "link": "https://invezz.com/news/2026/12/16/goldman-sachs-top-cruise-stock-picks-2027/"
-    },
-    {
-      "symbol": "COLD",
-      "title": "أمريكولد: تحسن الزخم التشغيلي بينما يظل التقييم منخفضًا",
-      "title_en": "Americold: Operational Momentum Improving While The Valuation Remains Depressed",
-      "sentiment": "neutral",
-      "publisher": "Seeking Alpha",
-      "published_at": "2026-12-16 | 11:20 AM",
-      "link": "https://seekingalpha.com/article/4978251-americold-operational-momentum-improving-while-the-valuation-remains-depressed"
-    },
-    {
-      "symbol": "BABA",
-      "title": "إشعار المساهمين في BABA: تذكر شركة Faruqi & Faruqi, LLP مستثمري علي بابا (BABA) بدعوى قضائية جماعية في الأوراق المالية بالموعد النهائي في 19 يناير 2027",
-      "title_en": "BABA SHAREHOLDER NOTICE: Faruqi & Faruqi, LLP Reminds Alibaba (BABA) Investors of Securities Class Action Lawsuit Deadline on January 19, 2027",
-      "sentiment": "negative",
-      "publisher": "Newsfile Corp",
-      "published_at": "2026-12-16 | 11:20 AM",
-      "link": "https://www.newsfilecorp.com/release/328790/BABA-SHAREHOLDER-NOTICE-Faruqi-Faruqi-LLP-Reminds-Alibaba-BABA-Investors-of-Securities-Class-Action-Lawsuit-Deadline-on-January-19-2027"
-    },
-    {
-      "symbol": "MNTK",
-      "title": "تُخطر كابلان فوكس مستثمري شركة Montauk Renewables, Inc. (MNTK) بالموعد النهائي للمدعي الرئيسي في 25 يناير 2027",
-      "title_en": "Kaplan Fox Notifies Investors of Montauk Renewables, Inc. (MNTK) of the Lead Plaintiff Deadline on January 25, 2027",
-      "sentiment": "neutral",
-      "publisher": "Newsfile Corp",
-      "published_at": "2026-12-16 | 11:20 AM",
-      "link": "https://www.newsfilecorp.com/release/328859/Kaplan-Fox-Notifies-Investors-of-Montauk-Renewables-Inc.-MNTK-of-the-Lead-Plaintiff-Deadline-on-January-25-2027"
-    },
-    {
-      "symbol": "AAAU",
-      "title": "توقعات أسعار الذهب: الارتفاعات غير موثوقة مع بقاء العائدات الحقيقية مرتفعة",
-      "title_en": "Gold Price Outlook: Rallies Not Trusted as Real Yields Stay High",
-      "sentiment": "positive",
-      "publisher": "FXEmpire",
-      "published_at": "2026-12-16 | 11:19 AM",
-      "link": "https://www.fxempire.com/forecasts/article/gold-price-outlook-rallies-not-trusted-as-real-yields-stay-high-1652880"
-    },
-    {
-      "symbol": "RIO",
-      "title": "تم رفع السعر المستهدف لـ Rio Tinto بواسطة RBC على الرغم من المخاوف المتزايدة بشأن خام الحديد",
-      "title_en": "Rio Tinto price target raised by RBC despite mounting iron ore concerns",
-      "sentiment": "neutral",
-      "publisher": "Proactive Investors",
-      "published_at": "2026-12-16 | 11:17 AM",
-      "link": "https://www.proactiveinvestors.com/companies/news/1103660"
-    },
-    {
-      "symbol": "UPS",
-      "title": "UPS تنتج أكثر من 3 مرات من FedEx ولكن أرباحها لا تترك مجالًا كبيرًا للخطأ",
-      "title_en": "UPS Yields More Than 3 Times FedEx but Its Dividend Leaves Little Room for Error",
-      "sentiment": "positive",
-      "publisher": "24/7 Wall Street",
-      "published_at": "2026-12-16 | 11:17 AM",
-      "link": "https://247wallst.com/investing/2026/12/16/ups-yields-more-than-3-times-fedex-but-its-dividend-leaves-little-room-for-error/"
-    },
-    {
-      "symbol": "MTX",
-      "title": "تستهدف شركة Kodal Minerals توسع Bougouni ونمو غانا - ICYMI",
-      "title_en": "Kodal Minerals targets Bougouni expansion and Ghana growth - ICYMI",
-      "sentiment": "positive",
-      "publisher": "Proactive Investors",
-      "published_at": "2026-12-16 | 11:17 AM",
-      "link": "https://www.proactiveinvestors.com/companies/news/1103668"
-    },
-    {
-      "symbol": "IVV",
-      "title": "انتعاش العقود الآجلة لمؤشر S&P 500 قبل تقرير مبيعات التجزئة",
-      "title_en": "S&P 500 Futures Rebound Ahead of Retail Sales Report",
-      "sentiment": "neutral",
-      "publisher": "FXEmpire",
-      "published_at": "2026-12-16 | 11:17 AM",
-      "link": "https://www.fxempire.com/forecasts/article/sp-500-futures-rebound-ahead-of-retail-sales-report-1652884"
-    },
-    {
-      "symbol": "TGT",
-      "title": "EssilorLuxottica: هدف سعر أقل، ولكن في النهاية شراء (ترقية التصنيف)",
-      "title_en": "EssilorLuxottica: Lower Price Target, But Finally A Buy (Rating Upgrade)",
-      "sentiment": "positive",
-      "publisher": "Seeking Alpha",
-      "published_at": "2026-12-16 | 11:17 AM",
-      "link": "https://seekingalpha.com/article/4978248-essilorluxottica-lower-price-target-but-finally-a-buy-rating-upgrade"
-    },
-    {
-      "symbol": "META",
-      "title": "يمكن لأعمال الإعلانات في Meta أن تقدم مفاجأة أكبر من إنفاقها على الذكاء الاصطناعي",
-      "title_en": "Meta's Advertising Business Could Deliver a Bigger Surprise Than Its AI Spending",
-      "sentiment": "neutral",
-      "publisher": "24/7 Wall Street",
-      "published_at": "2026-12-16 | 11:17 AM",
-      "link": "https://247wallst.com/investing/2026/12/16/metas-advertising-business-could-deliver-a-bigger-surprise-than-its-ai-spending/"
-    },
-    {
-      "symbol": "QMCO",
-      "title": "01 Quantum وqLABS يضعان أمن ما بعد الكم تحت الاختبار اليوم من خلال تحدي Mythos بقيمة 100,000 دولار أمريكي",
-      "title_en": "01 Quantum and qLABS Put Post-Quantum Security to the Test Today with US$100,000 Mythos Challenge",
-      "sentiment": "neutral",
-      "publisher": "Newsfile Corp",
-      "published_at": "2026-12-16 | 11:16 AM",
-      "link": "https://www.newsfilecorp.com/release/328919/01-Quantum-and-qLABS-Put-PostQuantum-Security-to-the-Test-Today-with-US100000-Mythos-Challenge"
-    },
-    {
-      "symbol": "LUV",
-      "title": "الخطوط الجوية الجنوبية الغربية تستعد للاستفادة من الأساسيات المحسنة",
-      "title_en": "Southwest Airlines Set To Benefit From Improved Fundamentals",
-      "sentiment": "neutral",
-      "publisher": "Seeking Alpha",
-      "published_at": "2026-12-16 | 11:15 AM",
-      "link": "https://seekingalpha.com/article/4978207-southwest-airlines-set-to-benefit-from-improved-fundamentals"
-    },
-    {
-      "symbol": "BRK-A",
-      "title": "هل لا يزال شراء بيركشاير هاثاواي أفضل من صندوق مؤشر S&P 500 لعام 2027؟",
-      "title_en": "Is Berkshire Hathaway Still a Better Buy Than an S&P 500 Index Fund for 2027?",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-16 | 11:15 AM",
-      "link": "https://www.fool.com/investing/2026/12/16/is-berkshire-hathaway-still-a-better-buy-than-an-s-and-p-500-index-fund-for-2027/"
-    },
-    {
-      "symbol": "LIFE",
-      "title": "تغلق Mithril عرضًا للحياة بقيمة 2.86 مليون دولار كندي كجزء من تمويل بقيمة 8.05 مليون دولار أمريكي",
-      "title_en": "Mithril Closes C$2.86 Million Life Offering as Part of a $8.05 Million Financing",
-      "sentiment": "negative",
-      "publisher": "TheNewswire",
-      "published_at": "2026-12-16 | 11:15 AM",
-      "link": "https://www.thenewswire.com/press-releases/1BNMFo9GK"
+      "publisher": "CNBC",
+      "published_at": "2026-12-16 | 12:26 PM",
+      "link": "https://www.cnbc.com/2026/12/16/apple-micron-memory-deal.html"
     },
     {
       "symbol": "INTC",
-      "title": "تقوم كابلان فوكس بإخطار مستثمري شركة إنتل (INTC) بالموعد النهائي للمدعي الرئيسي في 12 يناير 2027",
-      "title_en": "Kaplan Fox Notifies Investors of Intel Corporation (INTC) of the Lead Plaintiff Deadline on January 12, 2027",
-      "sentiment": "neutral",
+      "title": "إشعار المساهمين في شركة INTC: تذكر شركة Faruqi & Faruqi, LLP مستثمري Intel (INTC) بالدعوى الجماعية للأوراق المالية بالموعد النهائي في 12 يناير 2027",
+      "title_en": "INTC SHAREHOLDER NOTICE: Faruqi & Faruqi, LLP Reminds Intel (INTC) Investors of Securities Class Action Lawsuit Deadline on January 12, 2027",
+      "sentiment": "negative",
       "publisher": "Newsfile Corp",
-      "published_at": "2026-12-16 | 11:15 AM",
-      "link": "https://www.newsfilecorp.com/release/328858/Kaplan-Fox-Notifies-Investors-of-Intel-Corporation-INTC-of-the-Lead-Plaintiff-Deadline-on-January-12-2027"
+      "published_at": "2026-12-16 | 12:24 PM",
+      "link": "https://www.newsfilecorp.com/release/328796/INTC-SHAREHOLDER-NOTICE-Faruqi-Faruqi-LLP-Reminds-Intel-INTC-Investors-of-Securities-Class-Action-Lawsuit-Deadline-on-January-12-2027"
     },
     {
-      "symbol": "EMP",
-      "title": "وقعت شركة EMP البولندية وشركة Foxconn التايوانية مشروعًا مشتركًا لمركز إنتاج السيارات الكهربائية",
-      "title_en": "Poland's EMP and Taiwan's Foxconn sign EV production hub joint venture",
+      "symbol": "ORCL",
+      "title": "أوراكل: سيتم إثبات خطأ الدببة في عام 2027",
+      "title_en": "Oracle: The Bears Will Be Proven Wrong In 2027",
       "sentiment": "neutral",
-      "publisher": "Reuters",
-      "published_at": "2026-12-16 | 11:14 AM",
-      "link": "https://www.reuters.com/business/polands-emp-taiwans-foxconn-sign-ev-production-hub-joint-venture-2026-12-16/"
+      "publisher": "Seeking Alpha",
+      "published_at": "2026-12-16 | 12:23 PM",
+      "link": "https://seekingalpha.com/article/4978269-oracle-the-bears-will-be-proven-wrong-in-2027"
     },
     {
-      "symbol": "PGR",
-      "title": "التقارير المرحلية نتائج نوفمبر 2026",
-      "title_en": "Progressive Reports November 2026 Results",
+      "symbol": "QMCO",
+      "title": "تُصدر Rhino Bitcoin تحديثًا حول تطورات ما بعد التشفير الكمي، وتؤكد عدم تأثر حسابات العملاء",
+      "title_en": "Rhino Bitcoin Issues Update on Post-Quantum Cryptography Developments, Confirms Customer Accounts Unaffected",
       "sentiment": "neutral",
       "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-16 | 11:14 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422560/0/en/progressive-reports-november-2026-results.html"
+      "published_at": "2026-12-16 | 12:23 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422710/0/en/rhino-bitcoin-issues-update-on-post-quantum-cryptography-developments-confirms-customer-accounts-unaffected.html"
+    },
+    {
+      "symbol": "HOOD",
+      "title": "يقول جيم كريمر إن سهم Robinhood في \"مستوى لائق\" لبدء الشراء",
+      "title_en": "Jim Cramer Says Robinhood Stock Is at “a Decent Level” to Start Buying",
+      "sentiment": "positive",
+      "publisher": "24/7 Wall Street",
+      "published_at": "2026-12-16 | 12:22 PM",
+      "link": "https://247wallst.com/investing/2026/12/16/jim-cramer-says-robinhood-stock-is-at-a-decent-level-to-start-buying/"
+    },
+    {
+      "symbol": "SPYR",
+      "title": "شركة Ledjr AI تؤمن عقدًا مع فندق Blue Monkey Hotel & Beach Club في بربادوس؛ تقدم SPYR تحديثًا للشركة بعد موافقة أسواق OTC",
+      "title_en": "Ledjr AI Secures Contract with Blue Monkey Hotel & Beach Club in Barbados; SPYR Provides Corporate Update Following OTC Markets Approval",
+      "sentiment": "positive",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-16 | 12:22 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422706/0/en/ledjr-ai-secures-contract-with-blue-monkey-hotel-beach-club-in-barbados-spyr-provides-corporate-update-following-otc-markets-approval.html"
+    },
+    {
+      "symbol": "ECRFF",
+      "title": "كارتييه تعلن أن عام 2026 هو عام حافل بالإنجازات الاستراتيجية ويخلق فرص نمو جديدة للمساهمين في عام 2027",
+      "title_en": "Cartier Reports a Landmark 2026, a Year of Strategic Achievements Creating New Growth Opportunities for Shareholders in 2027",
+      "sentiment": "positive",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-16 | 12:22 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422707/0/en/cartier-reports-a-landmark-2026-a-year-of-strategic-achievements-creating-new-growth-opportunities-for-shareholders-in-2027.html"
+    },
+    {
+      "symbol": "SNDK",
+      "title": "تحدد وول ستريت هدف سعر سهم سانديسك للأشهر الـ 12 القادمة",
+      "title_en": "Wall Street sets Sandisk stock price target for next 12 months",
+      "sentiment": "neutral",
+      "publisher": "Finbold",
+      "published_at": "2026-12-16 | 12:21 PM",
+      "link": "https://finbold.com/wall-street-sets-sandisk-stock-price-target-for-next-12-months/"
+    },
+    {
+      "symbol": "INOD",
+      "title": "إشعار المساهمين في شركة INOD: تذكر شركة Faruqi & Faruqi, LLP شركة Innodata (INOD) لمستثمري الأوراق المالية بالموعد النهائي لدعوى الدعوى الجماعية في 1 فبراير 2027",
+      "title_en": "INOD SHAREHOLDER NOTICE: Faruqi & Faruqi, LLP Reminds Innodata (INOD) Investors of Securities Class Action Lawsuit Deadline on February 1, 2027",
+      "sentiment": "negative",
+      "publisher": "Newsfile Corp",
+      "published_at": "2026-12-16 | 12:21 PM",
+      "link": "https://www.newsfilecorp.com/release/328795/INOD-SHAREHOLDER-NOTICE-Faruqi-Faruqi-LLP-Reminds-Innodata-INOD-Investors-of-Securities-Class-Action-Lawsuit-Deadline-on-February-1-2027"
+    },
+    {
+      "symbol": "FRHC",
+      "title": "جهاز كمبيوتر Berger Montague يحقق في المطالبات المحتملة نيابة عن المستثمرين في شركة Freedom Holding Corp. (NASDAQ: FRHC)",
+      "title_en": "Berger Montague PC Investigating Potential Claims on Behalf of Investors in Freedom Holding Corp. (NASDAQ: FRHC)",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-16 | 12:21 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422704/0/en/berger-montague-pc-investigating-potential-claims-on-behalf-of-investors-in-freedom-holding-corp-nasdaq-frhc.html"
+    },
+    {
+      "symbol": "AAPL",
+      "title": "ميكرون وأبل توقعان صفقة بقيمة 8.5 مليار دولار لشراء رقائق ذاكرة أمريكية الصنع",
+      "title_en": "Micron, Apple sign $8.5 billion deal for US-made memory chips",
+      "sentiment": "positive",
+      "publisher": "Reuters",
+      "published_at": "2026-12-16 | 12:20 PM",
+      "link": "https://www.reuters.com/business/retail-consumer/micron-apple-sign-85-billion-deal-us-made-memory-chips-2026-12-16/"
+    },
+    {
+      "symbol": "CTGO",
+      "title": "Contango Silver & Gold Inc. (CTGO) نص المكالمة الإرشادية للربع الرابع من عام 2027",
+      "title_en": "Contango Silver & Gold Inc. (CTGO) Q4 2027 Guidance Call Transcript",
+      "sentiment": "neutral",
+      "publisher": "Seeking Alpha",
+      "published_at": "2026-12-16 | 12:19 PM",
+      "link": "https://seekingalpha.com/article/4978236-contango-silver-and-gold-inc-ctgo-q4-2027-guidance-call-transcript"
+    },
+    {
+      "symbol": "CASY",
+      "title": "هل يمكن لمبيعات كيسي الداخلية القوية أن تحافظ على زخم نموها؟",
+      "title_en": "Can Casey's Strong Inside Sales Keep Its Growth Momentum Alive?",
+      "sentiment": "positive",
+      "publisher": "Zacks Investment Research",
+      "published_at": "2026-12-16 | 12:19 PM",
+      "link": "https://www.zacks.com/stock/news/3046167/can-casey-s-strong-inside-sales-keep-its-growth-momentum-alive?cid=CS-STOCKNEWSAPI-FT-analyst_blog|rank_focused-3046167"
+    },
+    {
+      "symbol": "THO",
+      "title": "الدب اليوم: ثور للصناعات (THO)",
+      "title_en": "Bear of the Day: Thor Industries (THO)",
+      "sentiment": "neutral",
+      "publisher": "Zacks Investment Research",
+      "published_at": "2026-12-16 | 12:19 PM",
+      "link": "https://www.zacks.com/commentary/3046166/bear-of-the-day-thor-industries-tho?cid=CS-STOCKNEWSAPI-FT-bear_of_the_day-3046166"
+    },
+    {
+      "symbol": "ABM",
+      "title": "ABM Industries (ABM) تتجاوز أرباح الربع الرابع وتقديرات الإيرادات",
+      "title_en": "ABM Industries (ABM) Surpasses Q4 Earnings and Revenue Estimates",
+      "sentiment": "neutral",
+      "publisher": "Zacks Investment Research",
+      "published_at": "2026-12-16 | 12:19 PM",
+      "link": "https://www.zacks.com/stock/news/3046179/abm-industries-abm-surpasses-q4-earnings-and-revenue-estimates?cid=CS-STOCKNEWSAPI-FT-fundamental_analysis|yseop_template_4-3046179"
+    },
+    {
+      "symbol": "PWR",
+      "title": "قم بشراء اثنين من أسهم خدمات البحث والتطوير الهندسية الأعلى تصنيفًا لتعزيز العائدات",
+      "title_en": "Buy 2 Top-Ranked Engineering R&D Services Stocks to Enhance Returns",
+      "sentiment": "positive",
+      "publisher": "Zacks Investment Research",
+      "published_at": "2026-12-16 | 12:19 PM",
+      "link": "https://www.zacks.com/stock/news/3046178/buy-2-top-ranked-engineering-r-d-services-stocks-to-enhance-returns?cid=CS-STOCKNEWSAPI-FT-analyst_blog|investment_ideas-3046178"
+    },
+    {
+      "symbol": "DD",
+      "title": "ارتفاع أسهم دوبونت بنسبة 16% خلال 3 أشهر: هل يمكن الحفاظ على الزخم؟",
+      "title_en": "DuPont's Shares Up 16% in 3 Months: Can the Momentum be Sustained?",
+      "sentiment": "neutral",
+      "publisher": "Zacks Investment Research",
+      "published_at": "2026-12-16 | 12:19 PM",
+      "link": "https://www.zacks.com/stock/news/3046184/dupont-s-shares-up-16-in-3-months-can-the-momentum-be-sustained?cid=CS-STOCKNEWSAPI-FT-analyst_blog|price_surge_/_plunge-3046184"
+    },
+    {
+      "symbol": "CRM",
+      "title": "هل سيعزز اعتماد Data 360 المتزايد نمو الذكاء الاصطناعي لدى Salesforce؟",
+      "title_en": "Will Data 360's Rising Adoption Strengthen Salesforce's AI Growth?",
+      "sentiment": "positive",
+      "publisher": "Zacks Investment Research",
+      "published_at": "2026-12-16 | 12:19 PM",
+      "link": "https://www.zacks.com/stock/news/3046187/will-data-360-s-rising-adoption-strengthen-salesforce-s-ai-growth?cid=CS-STOCKNEWSAPI-FT-analyst_blog|quick_take-3046187"
+    },
+    {
+      "symbol": "NEM",
+      "title": "هل ستفتح سيولة \"نيومونت\" القوية النمو وقيمة المساهمين؟",
+      "title_en": "Will Newmont's Strong Liquidity Unlock Growth and Shareholder Value?",
+      "sentiment": "positive",
+      "publisher": "Zacks Investment Research",
+      "published_at": "2026-12-16 | 12:19 PM",
+      "link": "https://www.zacks.com/stock/news/3046186/will-newmont-s-strong-liquidity-unlock-growth-and-shareholder-value?cid=CS-STOCKNEWSAPI-FT-analyst_blog|quick_take-3046186"
+    },
+    {
+      "symbol": "FLEX",
+      "title": "توسع شركة فليكس القائم على الاستحواذ: هل يمكن للنمو أن يفوق ارتفاع الديون؟",
+      "title_en": "Flex's Acquisition-Led Expansion: Can Growth Outpace Rising Debt?",
+      "sentiment": "positive",
+      "publisher": "Zacks Investment Research",
+      "published_at": "2026-12-16 | 12:19 PM",
+      "link": "https://www.zacks.com/stock/news/3046190/flex-s-acquisition-led-expansion-can-growth-outpace-rising-debt?cid=CS-STOCKNEWSAPI-FT-analyst_blog|quick_take-3046190"
+    },
+    {
+      "symbol": "NVDA",
+      "title": "NVIDIA vs. Broadcom: ما هي قوة أشباه الموصلات للذكاء الاصطناعي التي تتمتع بالأفضلية؟",
+      "title_en": "NVIDIA vs. Broadcom: Which AI Semiconductor Powerhouse Has the Edge?",
+      "sentiment": "neutral",
+      "publisher": "Zacks Investment Research",
+      "published_at": "2026-12-16 | 12:19 PM",
+      "link": "https://www.zacks.com/stock/news/3046189/nvidia-vs-broadcom-which-ai-semiconductor-powerhouse-has-the-edge?cid=CS-STOCKNEWSAPI-FT-analyst_blog|most_popular_stocks-3046189"
+    },
+    {
+      "symbol": "JBL",
+      "title": "جابيل ترفع توقعاتها لعام 2027 بعد ارتفاع الإيرادات بسبب تسارع الطلب",
+      "title_en": "Jabil raises 2027 outlook after revenue climbs on accelerating demand",
+      "sentiment": "positive",
+      "publisher": "Proactive Investors",
+      "published_at": "2026-12-16 | 12:19 PM",
+      "link": "https://www.proactiveinvestors.com/companies/news/1103671"
     },
     {
       "symbol": "AZN",
-      "title": "ماذا تعني صفقة AstraZeneca بقيمة 11.2 مليار دولار لصناديق الاستثمار المتداولة في مجال الرعاية الصحية",
-      "title_en": "What AstraZeneca's $11.2 Billion Deal Means for Healthcare ETFs",
+      "title": "\"سيتي\" تختار \"أسترازينيكا\" كأفضل شركة دوائية لعام 2027، وتبقي \"جلاكسو سميث كلاين\" عند \"محايدة\"",
+      "title_en": "Citi names AstraZeneca top pharma pick for 2027, keeps GSK at 'neutral'",
       "sentiment": "positive",
-      "publisher": "ETF Trends",
-      "published_at": "2026-12-16 | 11:11 AM",
-      "link": "https://www.etftrends.com/etfs-in-canada/astrazenecas-11-2-billion-deal-healthcare-etfs/"
+      "publisher": "Proactive Investors",
+      "published_at": "2026-12-16 | 12:18 PM",
+      "link": "https://www.proactiveinvestors.com/companies/news/1103669"
     },
     {
-      "symbol": "JEPQ",
-      "title": "صناديق الاستثمار المتداولة القائمة على الخيارات تدفع تدفقات صناديق الاستثمار المتداولة في جيه بي مورجان، بقيادة JEPQ",
-      "title_en": "Options-Based ETFs Drive JPMorgan's ETF Inflows, Led by JEPQ",
+      "symbol": "KITT",
+      "title": "توسع شركة Ocean Power Technologies المراجعة الإستراتيجية بعد انتهاء حصرية Nauticus",
+      "title_en": "Ocean Power Technologies widens strategic review after Nauticus exclusivity ends",
       "sentiment": "neutral",
-      "publisher": "ETF Trends",
-      "published_at": "2026-12-16 | 11:11 AM",
-      "link": "https://www.etftrends.com/equity-etf-content-hub/options-based-etfs-drive-jpmorgans-etf-inflows-jepq/"
+      "publisher": "Proactive Investors",
+      "published_at": "2026-12-16 | 12:18 PM",
+      "link": "https://www.proactiveinvestors.com/companies/news/1103674"
     },
     {
-      "symbol": "XMHQ",
-      "title": "قبل عام 2027، تذكر صندوق Midcap ETF هذا",
-      "title_en": "Ahead of 2027, Remember This Midcap ETF",
+      "symbol": "GTLL",
+      "title": "TPM من S&P Global ستجتمع مع قادة الشحن وسلسلة التوريد في لونج بيتش، في الفترة من 28 فبراير إلى 3 مارس 2027",
+      "title_en": "TPM by S&P Global to convene shipping and supply chain leaders in Long Beach, February 28-March 3, 2027",
       "sentiment": "neutral",
-      "publisher": "ETF Trends",
-      "published_at": "2026-12-16 | 11:11 AM",
-      "link": "https://www.etftrends.com/innovative-etfs-content-hub/ahead-2027-remember-midcap-etf-xmhq/"
-    },
-    {
-      "symbol": "SGU",
-      "title": "احصل على نجمة قصيرة جدًا مع صندوق الاستثمار المتداول المعزز للنقود هذا",
-      "title_en": "Catch an Ultra-Short Star With This Cash-Enhancing ETF",
-      "sentiment": "neutral",
-      "publisher": "ETF Trends",
-      "published_at": "2026-12-16 | 11:11 AM",
-      "link": "https://www.etftrends.com/monthly-income-content-hub/catch-ultra-short-star-cash-enhancing-etf-cshi/"
+      "publisher": "PRNewsWire",
+      "published_at": "2026-12-16 | 12:18 PM",
+      "link": "https://www.prnewswire.com/news-releases/tpm-by-sp-global-to-convene-shipping-and-supply-chain-leaders-in-long-beach-february-28march-3-2027-302969380.html"
     }
   ],
   "history": [
+    {
+      "symbol": "FGL",
+      "track": "momentum",
+      "date": "2026-12-16",
+      "ny_date": "2026-12-16",
+      "scanned_at": "05:34 PM",
+      "scanned_ts": 1797431783,
+      "signal_price": 0.67,
+      "entry": 0.657,
+      "stop": 0.591,
+      "target10": 0.723,
+      "target20": 0.788,
+      "target30": 0.854,
+      "current_price": 0.67,
+      "change_pct": 0.0,
+      "max_pct": 0.0,
+      "status": "نشط",
+      "closed": false
+    },
+    {
+      "symbol": "IPST",
+      "track": "pivot",
+      "date": "2026-12-16",
+      "ny_date": "2026-12-16",
+      "scanned_at": "05:34 PM",
+      "scanned_ts": 1797431783,
+      "signal_price": 0.954,
+      "entry": 0.916,
+      "stop": 0.843,
+      "target10": 1.008,
+      "target20": 1.099,
+      "target30": 1.191,
+      "current_price": 0.954,
+      "change_pct": 0.0,
+      "max_pct": 0.0,
+      "status": "نشط",
+      "closed": false
+    },
+    {
+      "symbol": "ATPC",
+      "track": "momentum",
+      "date": "2026-12-16",
+      "ny_date": "2026-12-16",
+      "scanned_at": "05:34 PM",
+      "scanned_ts": 1797431783,
+      "signal_price": 1.69,
+      "entry": 1.656,
+      "stop": 1.49,
+      "target10": 1.822,
+      "target20": 1.987,
+      "target30": 2.153,
+      "current_price": 1.69,
+      "change_pct": 0.0,
+      "max_pct": 0.0,
+      "status": "نشط",
+      "closed": false
+    },
     {
       "symbol": "PARA",
       "track": "pivot",
@@ -419,9 +601,9 @@
       "target10": 1.753,
       "target20": 1.913,
       "target30": 2.072,
-      "current_price": 1.66,
-      "change_pct": 0.0,
-      "max_pct": 0.0,
+      "current_price": 1.74,
+      "change_pct": 4.8,
+      "max_pct": 5.4,
       "status": "نشط",
       "closed": false
     },
@@ -457,11 +639,11 @@
       "target10": 0.587,
       "target20": 0.641,
       "target30": 0.694,
-      "current_price": 0.51,
-      "change_pct": 1.8,
+      "current_price": 0.488,
+      "change_pct": -2.6,
       "max_pct": 2.6,
-      "status": "نشط",
-      "closed": false
+      "status": "ضرب الوقف",
+      "closed": true
     },
     {
       "symbol": "ZCMD",
@@ -476,8 +658,8 @@
       "target10": 2.461,
       "target20": 2.684,
       "target30": 2.908,
-      "current_price": 2.302,
-      "change_pct": -1.2,
+      "current_price": 2.27,
+      "change_pct": -2.6,
       "max_pct": 2.3,
       "status": "نشط",
       "closed": false
@@ -514,7 +696,7 @@
       "date": "2026-12-16",
       "priceRange": "سعر الإدراج: None",
       "exchange": "إدراج جديد",
-      "float": "—"
+      "float": "74.81M"
     },
     {
       "symbol": "KACQU",
@@ -703,7 +885,7 @@
       "time": "قبل افتتاح السوق",
       "eps": "$0.23",
       "lastYearEps": "$0.34",
-      "revenue": "$38,213,820,000",
+      "revenue": "$38,065,914,000",
       "sentiment": "negative"
     },
     {
@@ -712,7 +894,7 @@
       "time": "قبل افتتاح السوق",
       "eps": "$2.26",
       "lastYearEps": "$2.08",
-      "revenue": "$26,313,719,800",
+      "revenue": "$25,697,089,500",
       "sentiment": "positive"
     },
     {
@@ -721,7 +903,7 @@
       "time": "قبل افتتاح السوق",
       "eps": "$0.30",
       "lastYearEps": "$0.38",
-      "revenue": "$730,416,130",
+      "revenue": "$670,900,740",
       "sentiment": "negative"
     },
     {
@@ -730,17 +912,8 @@
       "time": "غير محدد",
       "eps": "($0.10)",
       "lastYearEps": "($0.07)",
-      "revenue": "$112,350,456",
+      "revenue": "$125,725,512",
       "sentiment": "negative"
-    },
-    {
-      "symbol": "SIDU",
-      "date": "2026-12-18",
-      "time": "غير محدد",
-      "eps": "—",
-      "lastYearEps": "($0.24)",
-      "revenue": "$92,540,192",
-      "sentiment": "neutral"
     },
     {
       "symbol": "OTLK",
@@ -748,8 +921,17 @@
       "time": "غير محدد",
       "eps": "($0.08)",
       "lastYearEps": "($0.22)",
-      "revenue": "$92,510,072",
+      "revenue": "$94,555,032",
       "sentiment": "positive"
+    },
+    {
+      "symbol": "SIDU",
+      "date": "2026-12-18",
+      "time": "غير محدد",
+      "eps": "—",
+      "lastYearEps": "($0.24)",
+      "revenue": "$93,329,752",
+      "sentiment": "neutral"
     },
     {
       "symbol": "HERE",
@@ -757,7 +939,7 @@
       "time": "قبل افتتاح السوق",
       "eps": "—",
       "lastYearEps": "($0.06)",
-      "revenue": "$88,214,784",
+      "revenue": "$85,343,888",
       "sentiment": "neutral"
     },
     {
@@ -766,7 +948,7 @@
       "time": "غير محدد",
       "eps": "—",
       "lastYearEps": "$0.48",
-      "revenue": "$71,892,464",
+      "revenue": "$67,301,608",
       "sentiment": "neutral"
     },
     {
@@ -784,7 +966,7 @@
       "time": "غير محدد",
       "eps": "—",
       "lastYearEps": "$0.30",
-      "revenue": "$41,499,552",
+      "revenue": "$41,716,828",
       "sentiment": "neutral"
     },
     {
@@ -793,7 +975,7 @@
       "time": "غير محدد",
       "eps": "—",
       "lastYearEps": "$0.35",
-      "revenue": "$220,502,576",
+      "revenue": "$223,608,240",
       "sentiment": "neutral"
     },
     {
@@ -802,7 +984,7 @@
       "time": "غير محدد",
       "eps": "—",
       "lastYearEps": "N/A",
-      "revenue": "$179,421,616",
+      "revenue": "$180,880,320",
       "sentiment": "neutral"
     },
     {
@@ -811,7 +993,7 @@
       "time": "غير محدد",
       "eps": "—",
       "lastYearEps": "($0.10)",
-      "revenue": "$147,680,672",
+      "revenue": "$129,702,152",
       "sentiment": "neutral"
     },
     {
@@ -820,17 +1002,8 @@
       "time": "غير محدد",
       "eps": "$1.33",
       "lastYearEps": "$1.32",
-      "revenue": "$119,793,224",
+      "revenue": "$122,515,800",
       "sentiment": "positive"
-    },
-    {
-      "symbol": "CBAT",
-      "date": "2026-12-21",
-      "time": "غير محدد",
-      "eps": "—",
-      "lastYearEps": "$0.03",
-      "revenue": "$77,565,104",
-      "sentiment": "neutral"
     },
     {
       "symbol": "RFIL",
@@ -838,7 +1011,16 @@
       "time": "بعد إغلاق السوق",
       "eps": "$0.18",
       "lastYearEps": "$0.18",
-      "revenue": "$77,344,536",
+      "revenue": "$76,476,712",
+      "sentiment": "neutral"
+    },
+    {
+      "symbol": "CBAT",
+      "date": "2026-12-21",
+      "time": "غير محدد",
+      "eps": "—",
+      "lastYearEps": "$0.03",
+      "revenue": "$75,801,056",
       "sentiment": "neutral"
     }
   ]
