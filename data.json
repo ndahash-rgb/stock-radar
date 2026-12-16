@@ -1,18 +1,18 @@
 {
   "date": "2026-12-16",
   "ny_date": "2026-12-16",
-  "updated_at": "2026-12-16 | 12:50 PM بتوقيت السعودية (بري-ماركت (Pre-Market))",
+  "updated_at": "2026-12-16 | 01:48 PM بتوقيت السعودية (بري-ماركت (Pre-Market))",
   "session": "بري-ماركت (Pre-Market)",
   "stocks": [
     {
       "symbol": "ZCMD",
       "name": "Zhongchao Inc. Class A Ordinary Shares",
-      "price": 2.33,
+      "price": 2.308,
       "track": "pivot",
       "status": "تطرف بيعي حاد (شمعة دوجي + جفاف سيولة + تباطؤ MACD)",
       "session": "pre",
       "rsi": 16.0,
-      "ma20": 45.335,
+      "ma20": 45.334,
       "vwap": 3.444,
       "macd_bullish": true,
       "red_flag": false,
@@ -24,13 +24,13 @@
       "former_runner": true,
       "max_spike": 714.0,
       "ce_exchange": "nasdaq",
-      "entry": 2.237,
-      "stop": 2.058,
-      "target10": 2.461,
-      "target20": 2.684,
-      "target30": 2.908,
+      "entry": 2.216,
+      "stop": 2.039,
+      "target10": 2.438,
+      "target20": 2.659,
+      "target30": 2.881,
       "sector": "Other Consumer Services",
-      "scanned_at": "12:51 PM",
+      "scanned_at": "01:49 PM",
       "news": [
         {
           "title": "الأسهم الخمسة الأكثر تداولًا في مؤشر S&P 500 خلال ساعات الليل منذ بدء التداول على مدار 23/5",
@@ -48,7 +48,7 @@
       "score": 92.0,
       "confidence_pct": 85,
       "confidence_grade": "A+ (ارتكاز مكتمل)",
-      "forecast": "توقع ارتداد فني نحو $2.684 (+20%) ومقاومة $2.82، بشرط تماسك السعر في منطقة الطلب ($2.237) وعدم كسر وقف $2.058. (⚠️ سيولة جافة جداً - استخدم أمر محدد Limit وتجنب الشراء بأمر سوق)",
+      "forecast": "توقع ارتداد فني نحو $2.659 (+20%) ومقاومة $2.82، بشرط تماسك السعر في منطقة الطلب ($2.216) وعدم كسر وقف $2.039. (⚠️ سيولة جافة جداً - استخدم أمر محدد Limit وتجنب الشراء بأمر سوق)",
       "last_5m_green": false
     },
     {
@@ -77,7 +77,7 @@
       "target20": 0.641,
       "target30": 0.694,
       "sector": "Computer Software: Prepackaged Software",
-      "scanned_at": "12:51 PM",
+      "scanned_at": "01:49 PM",
       "news": [
         {
           "title": "أسهم SEGG تخسر 15% بسبب العلامات التجارية لشركة White Diamond، وهي عملية احتيال من \"شركة وهمية\".",
@@ -117,229 +117,229 @@
   ],
   "news": [
     {
-      "symbol": "PFE",
-      "title": "لماذا يعتبر سهم شركة فايزر رخيصًا جدًا، وهل يمكن أن يصبح أرخص؟",
-      "title_en": "Why is Pfizer stock so cheap, and could it get even cheaper?",
-      "sentiment": "neutral",
-      "publisher": "Invezz",
-      "published_at": "2026-12-16 | 07:44 AM",
-      "link": "https://invezz.com/news/2026/12/16/why-is-pfizer-stock-so-cheap-and-could-it-get-even-cheaper/"
-    },
-    {
-      "symbol": "NVDA",
-      "title": "لماذا تؤذي معركة جنسن هوانغ من أجل البقاء أسهم Nvidia",
-      "title_en": "Why Jensen Huang's Battle for Survival Is Hurting Nvidia Stock",
-      "sentiment": "neutral",
-      "publisher": "Barrons",
-      "published_at": "2026-12-16 | 07:38 AM",
-      "link": "https://www.barrons.com/articles/nvidia-stock-price-huang-affairs-investigation-3ef212d9"
-    },
-    {
-      "symbol": "META",
-      "title": "لماذا ارتفع سهم Meta في التداول المسائي يوم الثلاثاء",
-      "title_en": "Why Meta stock is up in overnight trading on Tuesday",
-      "sentiment": "neutral",
-      "publisher": "Invezz",
-      "published_at": "2026-12-16 | 07:34 AM",
-      "link": "https://invezz.com/news/2026/12/16/why-meta-stock-is-up-in-overnight-trading-on-tuesday/"
-    },
-    {
-      "symbol": "EBF",
-      "title": "إنيس رخيصة الثمن، ولكن قد يكون هناك تخفيض في التصنيف",
-      "title_en": "Ennis Is Cheap, But A Downgrade Could Be On The Cards",
-      "sentiment": "negative",
-      "publisher": "Seeking Alpha",
-      "published_at": "2026-12-16 | 07:30 AM",
-      "link": "https://seekingalpha.com/article/4978204-ennis-is-cheap-but-a-downgrade-could-be-on-the-cards-hold-for-now"
-    },
-    {
-      "symbol": "TSCDY",
-      "title": "شركة تيسكو البريطانية تقوم بتجربة توصيل البقالة بطائرات بدون طيار",
-      "title_en": "Britain's Tesco to trial grocery deliveries by drone",
-      "sentiment": "neutral",
-      "publisher": "Reuters",
-      "published_at": "2026-12-16 | 07:24 AM",
-      "link": "https://www.reuters.com/business/retail-consumer/britains-tesco-trial-grocery-deliveries-by-drone-2026-12-16/"
-    },
-    {
-      "symbol": "SFM",
-      "title": "سوق المزارعين البراعم: صناعة مركب مقوم بأقل من قيمته الحقيقية",
-      "title_en": "Sprouts Farmers Market: The Making Of An Undervalued Compounder",
-      "sentiment": "neutral",
-      "publisher": "Seeking Alpha",
-      "published_at": "2026-12-16 | 07:20 AM",
-      "link": "https://seekingalpha.com/article/4978201-sprouts-farmers-market-the-making-of-an-undervalued-compounder"
-    },
-    {
-      "symbol": "MNTN",
-      "title": "تعلن كابلان فوكس عن الموعد النهائي للمدعي الرئيسي وهو 19 يناير 2027 في الدعوى الجماعية للأوراق المالية ضد شركة MNTN, Inc. (MNTN)",
-      "title_en": "Kaplan Fox Announces the Lead Plaintiff Deadline of January 19, 2027 in the Securities Class Action Against MNTN, Inc. (MNTN)",
+      "symbol": "DJT",
+      "title": "يدعم مساهمو شركة Trump Media اندماج TAE، مع انخفاض الأسهم بنسبة 72٪ منذ الإعلان عن صفقة بقيمة 6 مليار دولار",
+      "title_en": "Trump Media shareholders back TAE fusion merger, with stock down 72% since $6B deal was announced",
       "sentiment": "positive",
-      "publisher": "Newsfile Corp",
-      "published_at": "2026-12-16 | 07:20 AM",
-      "link": "https://www.newsfilecorp.com/release/328830/Kaplan-Fox-Announces-the-Lead-Plaintiff-Deadline-of-January-19-2027-in-the-Securities-Class-Action-Against-MNTN-Inc.-MNTN"
+      "publisher": "StockAnalysis",
+      "published_at": "2026-12-16 | 08:40 AM",
+      "link": "https://stockanalysis.com/news/trump-media-shareholders-approve-tae-fusion-merger/"
     },
     {
-      "symbol": "EG",
-      "title": "كابلان فوكس تنصح مستثمري شركة Everest Group, Ltd. (EG) بشأن الموعد النهائي القادم لإجراءات فئة الأوراق المالية في 28 ديسمبر 2026",
-      "title_en": "Kaplan Fox Advises Investors of Everest Group, Ltd. (EG) of an Upcoming Securities Class Action Deadline on December 28, 2026",
-      "sentiment": "neutral",
-      "publisher": "Newsfile Corp",
-      "published_at": "2026-12-16 | 07:20 AM",
-      "link": "https://www.newsfilecorp.com/release/328829/Kaplan-Fox-Advises-Investors-of-Everest-Group-Ltd.-EG-of-an-Upcoming-Securities-Class-Action-Deadline-on-December-28-2026"
-    },
-    {
-      "symbol": "DVA",
-      "title": "DaVita: تقييم جذاب على الرغم من ارتفاع مستويات الديون",
-      "title_en": "DaVita: Attractive Valuation Despite High Debt Levels",
-      "sentiment": "neutral",
-      "publisher": "Seeking Alpha",
-      "published_at": "2026-12-16 | 07:19 AM",
-      "link": "https://seekingalpha.com/article/4978200-davita-attractive-valuation-despite-high-debt-levels"
-    },
-    {
-      "symbol": "ARKR",
-      "title": "مطاعم آرك: 3 وجبات رئيسية للمستثمرين على المدى الطويل",
-      "title_en": "Ark Restaurants: 3 Key Takeaways for Long-Term Investors",
+      "symbol": "KMTS",
+      "title": "تقوم شركة Kestra Medical بإضافة سرعة إلى جهاز إزالة الرجفان القابل للارتداء: 3 نقاط سريعة من أرباحها",
+      "title_en": "Kestra Medical Is Adding Pacing to Its Wearable Defibrillator: 3 Takeaways From Its Earnings",
       "sentiment": "neutral",
       "publisher": "The Motley Fool",
-      "published_at": "2026-12-16 | 07:19 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/16/ark-restaurants-3-key-takeaways-for-long-term-investors/"
+      "published_at": "2026-12-16 | 08:38 AM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/16/kestra-medical-is-adding-pacing-to-its-wearable-defibrillator-3-takeaways-from-its-earnings/"
+    },
+    {
+      "symbol": "MU",
+      "title": "لماذا ترتفع أسهم Micron وSanDisk قبيل جرس الافتتاح؟",
+      "title_en": "Why are Micron and SanDisk stocks surging ahead of the opening bell?",
+      "sentiment": "neutral",
+      "publisher": "Invezz",
+      "published_at": "2026-12-16 | 08:34 AM",
+      "link": "https://invezz.com/news/2026/12/16/why-micron-sandisk-stocks-surging-premarket/"
+    },
+    {
+      "symbol": "السوق العام",
+      "title": "تطلق OSL خدمة OSL Business Checkout، والتي تربط كل خطوة من خطوات صناديق العملات المستقرة للأعمال",
+      "title_en": "OSL Launches OSL Business Checkout, Linking Every Step of Business Stablecoin Funds",
+      "sentiment": "positive",
+      "publisher": "Globe News Wire",
+      "published_at": "2026-12-16 | 08:34 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422407/0/en/osl-launches-osl-business-checkout-linking-every-step-of-business-stablecoin-funds.html"
+    },
+    {
+      "symbol": "السوق العام",
+      "title": "سوق التحكم في الوصول سيصل إلى 21.26 مليار دولار أمريكي بحلول عام 2034 بمعدل نمو سنوي مركب 6.0% مع اكتساب الأمن الذكي والمصادقة المستندة إلى السحابة إلى الزخم | تقرير حصري من شركة إنسايت بارتنرز",
+      "title_en": "Access Control Market to Reach US$ 21.26 Billion by 2034 at 6.0% CAGR as Intelligent Security and Cloud-Based Authentication Gain Momentum | Exclusive Report by The Insight Partners",
+      "sentiment": "positive",
+      "publisher": "Globe News Wire",
+      "published_at": "2026-12-16 | 08:33 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422406/0/en/access-control-market-to-reach-us-21-26-billion-by-2034-at-6-0-cagr-as-intelligent-security-and-cloud-based-authentication-gain-momentum-exclusive-report-by-the-insight-partners.html"
+    },
+    {
+      "symbol": "SBUX",
+      "title": "شيبوتل مقابل ستاربكس: إيرادات شيبوتل تنمو، لكن الأرباح آخذة في الانخفاض.",
+      "title_en": "Chipotle vs. Starbucks: Chipotle's Revenue Is Growing, but Profits Are Falling.",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-16 | 08:30 AM",
+      "link": "https://www.fool.com/coverage/better-buy/2026/12/16/chipotle-vs-starbucks-chipotle-s-revenue-is-growing-but-profits-are-falling-is-starbucks-the-smarter-buy-for-2027/"
+    },
+    {
+      "symbol": "7JO0",
+      "title": "Rakovina Therapeutics: الرئيس التنفيذي يسلط الضوء على التقدم الكبير في اكتشاف الأدوية المعتمدة على الذكاء الاصطناعي والفرص الاستراتيجية لعام 2027",
+      "title_en": "Rakovina Therapeutics: CEO Highlights Substantial Progress in AI-Driven Drug Discovery and Strategic Opportunities for 2027",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-16 | 08:30 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422403/0/en/rakovina-therapeutics-ceo-highlights-substantial-progress-in-ai-driven-drug-discovery-and-strategic-opportunities-for-2027.html"
+    },
+    {
+      "symbol": "TIGR",
+      "title": "كابلان فوكس تنبه مستثمري شركة Fintech Holding Limited (TIGR) إلى دعوى احتيال في الأوراق المالية - الموعد النهائي للمدعي الرئيسي هو 28 ديسمبر 2026",
+      "title_en": "Kaplan Fox Alerts UP Fintech Holding Limited (TIGR) Investors to a Securities Fraud Lawsuit - Lead Plaintiff Deadline is December 28, 2026",
+      "sentiment": "negative",
+      "publisher": "Newsfile Corp",
+      "published_at": "2026-12-16 | 08:30 AM",
+      "link": "https://www.newsfilecorp.com/release/328837/Kaplan-Fox-Alerts-UP-Fintech-Holding-Limited-TIGR-Investors-to-a-Securities-Fraud-Lawsuit-Lead-Plaintiff-Deadline-is-December-28-2026"
+    },
+    {
+      "symbol": "MT",
+      "title": "تعلن شركة ArcelorMittal عن تقويمها المالي لعام 2027",
+      "title_en": "ArcelorMittal announces its financial calendar for 2027",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-16 | 08:30 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422405/0/en/arcelormittal-announces-its-financial-calendar-for-2027.html"
+    },
+    {
+      "symbol": "SMR",
+      "title": "كابلان فوكس تنبه المستثمرين إلى الموعد النهائي لرفع دعوى جماعية بشأن الاحتيال في الأوراق المالية ضد شركة NuScale Power Corporation (SMR) في 11 يناير 2027",
+      "title_en": "Kaplan Fox Alerts Investors to a Deadline for a Securities Fraud Class Action Lawsuit Against NuScale Power Corporation (SMR) on January 11, 2027",
+      "sentiment": "positive",
+      "publisher": "Newsfile Corp",
+      "published_at": "2026-12-16 | 08:30 AM",
+      "link": "https://www.newsfilecorp.com/release/328839/Kaplan-Fox-Alerts-Investors-to-a-Deadline-for-a-Securities-Fraud-Class-Action-Lawsuit-Against-NuScale-Power-Corporation-SMR-on-January-11-2027"
+    },
+    {
+      "symbol": "SPAZF",
+      "title": "شركة Spanish Mountain Gold تعمل على تطوير كفاءة استخدام الطاقة والكهرباء من خلال برنامج إدارة الطاقة التابع لشركة BC Hydro",
+      "title_en": "Spanish Mountain Gold to Advance Energy Efficiency and Electrification Through BC Hydro's Energy Manager Program",
+      "sentiment": "neutral",
+      "publisher": "Business Wire",
+      "published_at": "2026-12-16 | 08:30 AM",
+      "link": "https://www.businesswire.com/news/home/20261216210257/en/Spanish-Mountain-Gold-to-Advance-Energy-Efficiency-and-Electrification-Through-BC-Hydros-Energy-Manager-Program/"
+    },
+    {
+      "symbol": "السوق العام",
+      "title": "توضيح من AS Tallinna Sadam بخصوص المعلومات المنشورة في وسائل الإعلام حول تسليم صابورة Rail Baltica",
+      "title_en": "AS Tallinna Sadam clarification regarding information published in the media about Rail Baltica ballast deliveries",
+      "sentiment": "neutral",
+      "publisher": "Globe News Wire",
+      "published_at": "2026-12-16 | 08:30 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422404/0/en/as-tallinna-sadam-clarification-regarding-information-published-in-the-media-about-rail-baltica-ballast-deliveries.html"
+    },
+    {
+      "symbol": "السوق العام",
+      "title": "AS-i Tallinna Sadam täpsustus Rail Baltica ballastitarnete وسائل الإعلام التي توفر المعلومات",
+      "title_en": "AS-i Tallinna Sadam täpsustus Rail Baltica ballastitarnete kohta meedias avaldatud infole",
+      "sentiment": "neutral",
+      "publisher": "Globe News Wire",
+      "published_at": "2026-12-16 | 08:30 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422404/0/et/as-i-tallinna-sadam-t%c3%a4psustus-rail-baltica-ballastitarnete-kohta-meedias-avaldatud-infole.html"
+    },
+    {
+      "symbol": "السوق العام",
+      "title": "تختار Warburtons ControlUp ONE لتبسيط عمليات تكنولوجيا المعلومات ودفع أتمتة مساحة العمل الرقمية",
+      "title_en": "Warburtons Selects ControlUp ONE to Simplify IT Operations and Drive Digital Workspace Automation",
+      "sentiment": "neutral",
+      "publisher": "Globe News Wire",
+      "published_at": "2026-12-16 | 08:30 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422402/0/en/warburtons-selects-controlup-one-to-simplify-it-operations-and-drive-digital-workspace-automation.html"
+    },
+    {
+      "symbol": "CUVL",
+      "title": "Clinuvel Pharmaceuticals Limited (CUVL) نص مكالمة المساهم / المحلل",
+      "title_en": "Clinuvel Pharmaceuticals Limited (CUVL) Shareholder/Analyst Call Transcript",
+      "sentiment": "neutral",
+      "publisher": "Seeking Alpha",
+      "published_at": "2026-12-16 | 08:29 AM",
+      "link": "https://seekingalpha.com/article/4978209-clinuvel-pharmaceuticals-limited-cuvl-shareholder-analyst-call-transcript"
+    },
+    {
+      "symbol": "IVV",
+      "title": "لماذا لا يزال هناك وقت لارتفاع سانتا كلوز على الرغم من تراجع مؤشر ستاندرد آند بورز 500 بنسبة 11٪، وفقًا لهذا الاستراتيجي المخضرم",
+      "title_en": "Why there is still time for a Santa Claus rally despite an 11% S&P 500 pullback, according to this veteran strategist",
+      "sentiment": "positive",
+      "publisher": "Market Watch",
+      "published_at": "2026-12-16 | 08:28 AM",
+      "link": "https://www.marketwatch.com/story/why-there-is-still-time-for-a-santa-claus-rally-despite-an-11-s-p-500-pullback-according-to-this-veteran-strategist-a70e86b8"
+    },
+    {
+      "symbol": "السوق العام",
+      "title": "تحتفل Market Vouch بمرور 20 عامًا من التعاون الاحترافي مع TradeWins Publishing",
+      "title_en": "Market Vouch Celebrates 20 Years of Professional Collaboration With TradeWins Publishing",
+      "sentiment": "positive",
+      "publisher": "Globe News Wire",
+      "published_at": "2026-12-16 | 08:27 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422401/0/en/market-vouch-celebrates-20-years-of-professional-collaboration-with-tradewins-publishing.html"
+    },
+    {
+      "symbol": "SOFI",
+      "title": "التنبؤ: يصل سهم SoFi إلى 20 دولارًا للسهم قبل نهاية عام 2028",
+      "title_en": "Prediction: SoFi Stock Tops $20 a Share Before the End of 2028",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-16 | 08:27 AM",
+      "link": "https://www.fool.com/investing/2026/12/16/prediction-sofi-stock-tops-20-a-share-before-the-end-of-2028/"
+    },
+    {
+      "symbol": "CSBR",
+      "title": "أبطال الأورام: 3 وجبات رئيسية للمستثمرين على المدى الطويل",
+      "title_en": "Champions Oncology: 3 Key Takeaways for Long-Term Investors",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-16 | 08:24 AM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/16/champions-oncology-3-key-takeaways-for-long-term-investors/"
+    },
+    {
+      "symbol": "ABSI",
+      "title": "Absci: على الرغم من انخفاض سعر السهم، الحفاظ على \"الشراء\" عند نقطة انعطاف الربع الثاني",
+      "title_en": "Absci: Despite Stock Price Decline, Maintaining 'Buy' On Q2 Inflection Point",
+      "sentiment": "neutral",
+      "publisher": "Seeking Alpha",
+      "published_at": "2026-12-16 | 08:23 AM",
+      "link": "https://seekingalpha.com/article/4978221-absci-despite-stock-price-decline-maintaining-buy-on-q2-inflection-point"
+    },
+    {
+      "symbol": "السوق العام",
+      "title": "مختبرات عمانتل للابتكار تحتفل بخمس سنوات من التأثير، وتعزز نمو الشركات الناشئة وتعزز بيئة الابتكار في السلطنة",
+      "title_en": "Omantel Innovation Labs Marks Five Years of Impact, Advancing Startup Growth and Strengthening Oman’s Innovation Ecosystem",
+      "sentiment": "positive",
+      "publisher": "Globe News Wire",
+      "published_at": "2026-12-16 | 08:21 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422400/0/en/omantel-innovation-labs-marks-five-years-of-impact-advancing-startup-growth-and-strengthening-oman-s-innovation-ecosystem.html"
+    },
+    {
+      "symbol": "السوق العام",
+      "title": "مختبرات عُمانتل للابتكار تحت في بخمسة المتطورة من الإنجازات الناشئة الشركات الناشئة في سلطنة عمان",
+      "title_en": "مختبرات عُمانتل للابتكار تحتفي بخمسة أعوام من الإنجازات وتعزيز منظومة الشركات التقنية الناشئة في سلطنة عُمان",
+      "sentiment": "neutral",
+      "publisher": "Globe News Wire",
+      "published_at": "2026-12-16 | 08:21 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422400/0/ar/%d9%85%d8%ae%d8%aa%d8%a8%d8%b1%d8%a7%d8%aa-%d8%b9%d9%8f%d9%85%d8%a7%d9%86%d8%aa%d9%84-%d9%84%d9%84%d8%a7%d8%a8%d8%aa%d9%83%d8%a7%d8%b1-%d8%aa%d8%ad%d8%aa%d9%81%d9%8a-%d8%a8%d8%ae%d9%85%d8%b3%d8%a9-%d8%a3%d8%b9%d9%88%d8%a7%d9%85-%d9%85%d9%86-%d8%a7%d9%84%d8%a5%d9%86%d8%ac%d8%a7%d8%b2%d8%a7%d8%aa-%d9%88%d8%aa%d8%b9%d8%b2%d9%8a%d8%b2-%d9%85%d9%86%d8%b8%d9%88%d9%85%d8%a9-%d8%a7%d9%84%d8%b4%d8%b1%d9%83%d8%a7%d8%aa-%d8%a7%d9%84%d8%aa%d9%82%d9%86%d9%8a%d8%a9-%d8%a7%d9%84%d9%86%d8%a7%d8%b4%d8%a6%d8%a9-%d9%81%d9%8a-%d8%b3%d9%84%d8%b7%d9%86%d8%a9-%d8%b9%d9%8f%d9%85%d8%a7%d9%86.html"
+    },
+    {
+      "symbol": "BBEU",
+      "title": "الأسهم الأوروبية عند أدنى مستوياتها في ثلاثة أسابيع مع تأثر بيانات النشاط التجاري وتوقعات أسعار الفائدة",
+      "title_en": "European shares at three-week low as business activity data, rate outlook weigh",
+      "sentiment": "neutral",
+      "publisher": "Reuters",
+      "published_at": "2026-12-16 | 08:19 AM",
+      "link": "https://www.reuters.com/business/media-telecom/european-shares-three-week-low-business-activity-data-rate-outlook-weigh-2026-12-16/"
+    },
+    {
+      "symbol": "SPCX",
+      "title": "إذا كانت وول ستريت على حق، فإن أسهم SpaceX ستكون ذات قيمة كبيرة في عام 2027",
+      "title_en": "If Wall Street Is Right, SpaceX Stock Will Be Worth This Much in 2027",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-16 | 08:19 AM",
+      "link": "https://www.fool.com/investing/2026/12/16/if-wall-street-is-right-spacex-stock-will-be-worth-this-much-in-2027/"
     },
     {
       "symbol": "VWAGY",
-      "title": "يقول المصدر إن شركة فولكس فاجن تخطط لتعديل برامج السيارات الصينية الصنع لتناسب السوق الأوروبية",
-      "title_en": "Volkswagen plans to adjust its China-made car software for European market, source says",
+      "title": "فشل محادثات فولكس فاجن بشأن الدفع، مما يزيد من خطر الإضرابات في يناير",
+      "title_en": "Volkswagen Pay Talks Fail, Increasing Risk of Strikes in January",
       "sentiment": "neutral",
-      "publisher": "Reuters",
-      "published_at": "2026-12-16 | 07:19 AM",
-      "link": "https://www.reuters.com/business/autos-transportation/volkswagen-plans-adjust-its-china-made-car-software-european-market-source-says-2026-12-16/"
-    },
-    {
-      "symbol": "GOOG",
-      "title": "Alphabet vs. Amazon: ما هو سهم الذكاء الاصطناعي الأفضل الذي يمكنك امتلاكه خلال السنوات العشر القادمة؟",
-      "title_en": "Alphabet vs. Amazon: Which Is the Better AI Stock to Own for the Next 10 Years?",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-16 | 07:19 AM",
-      "link": "https://www.fool.com/investing/2026/12/16/alphabet-vs-amazon-which-is-the-better-ai-stock-to-own-for-the-next-10-years/"
-    },
-    {
-      "symbol": "CUYTF",
-      "title": "تراجعت أسهم Colruyt بعد تحذير جديد بشأن الأرباح ونتائج ضعيفة",
-      "title_en": "Colruyt shares take a tumble after fresh profit warning, weak results",
-      "sentiment": "negative",
-      "publisher": "Reuters",
-      "published_at": "2026-12-16 | 07:16 AM",
-      "link": "https://www.reuters.com/markets/stocks/colruyt-shares-take-tumble-after-fresh-profit-warning-weak-results-2026-12-16/"
-    },
-    {
-      "symbol": "NNDNF",
-      "title": "تعلن شركة Nidec عن إخلاء المسؤولية عن نتائج المراجعة للنتائج المالية للربع الأول من السنة المالية المنتهية في 31 مارس 2027، وتقرير الأوراق المالية نصف السنوي للسنة المالية المنتهية في 31 مارس 2027",
-      "title_en": "Nidec Announces Disclaimer of Review Conclusion for the Financial Results for the First Quarter of the Fiscal Year Ending March 31, 2027, and the Semi-Annual Securities Report for the Fiscal Year Ending March 31, 2027",
-      "sentiment": "neutral",
-      "publisher": "Business Wire",
-      "published_at": "2026-12-16 | 07:12 AM",
-      "link": "https://www.businesswire.com/news/home/20261216804335/en/Nidec-Announces-Disclaimer-of-Review-Conclusion-for-the-Financial-Results-for-the-First-Quarter-of-the-Fiscal-Year-Ending-March-31-2027-and-the-Semi-Annual-Securities-Report-for-the-Fiscal-Year-Ending-March-31-2027/"
-    },
-    {
-      "symbol": "WTF",
-      "title": "تعلن شركة Waton Financial Limited عن إطلاق MoTA 3.1 مع ترقيات لمنصة المستثمر ومركز المبدعين",
-      "title_en": "Waton Financial Limited Announces Release of MoTA 3.1, with Upgrades to the Investor Platform and Creator Center",
-      "sentiment": "positive",
-      "publisher": "PRNewsWire",
-      "published_at": "2026-12-16 | 07:11 AM",
-      "link": "https://www.prnewswire.com/news-releases/waton-financial-limited-announces-release-of-mota-3-1--with-upgrades-to-the-investor-platform-and-creator-center-302969084.html"
-    },
-    {
-      "symbol": "FOX",
-      "title": "تعلن كابلان فوكس عن الموعد النهائي للمدعي الرئيسي وهو 19 يناير 2027 في الدعوى الجماعية للأوراق المالية ضد شركة Fervo Energy (FRVO)",
-      "title_en": "Kaplan Fox Announces the Lead Plaintiff Deadline of January 19, 2027 in the Securities Class Action Against Fervo Energy Company (FRVO)",
-      "sentiment": "positive",
-      "publisher": "Newsfile Corp",
-      "published_at": "2026-12-16 | 07:10 AM",
-      "link": "https://www.newsfilecorp.com/release/328828/Kaplan-Fox-Announces-the-Lead-Plaintiff-Deadline-of-January-19-2027-in-the-Securities-Class-Action-Against-Fervo-Energy-Company-FRVO"
-    },
-    {
-      "symbol": "BNO",
-      "title": "النفط ينتعش بعد خسائر يوم الثلاثاء وسط تهديدات الشحن في الخليج",
-      "title_en": "Oil Rebounds After Tuesday's Losses Amid Gulf Shipping Threats",
-      "sentiment": "negative",
       "publisher": "WSJ",
-      "published_at": "2026-12-16 | 07:07 AM",
-      "link": "https://www.wsj.com/business/energy-oil/oil-rebounds-after-tuesdays-losses-amid-gulf-shipping-threats-da659859"
-    },
-    {
-      "symbol": "AVGOP",
-      "title": "لماذا تعد Broadcom من أفضل أسهم الذكاء الاصطناعي لعام 2027",
-      "title_en": "Why Broadcom Is a Top AI Stock for 2027",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-16 | 07:06 AM",
-      "link": "https://www.fool.com/investing/2026/12/16/why-broadcom-is-a-top-ai-stock-for-2027/"
-    },
-    {
-      "symbol": "NNDNF",
-      "title": "تعلن شركة Nidec عن تسجيل خسائر انخفاض قيمة الأصول غير المالية وإلغاء مخصصات خسارة العقود والتحقيق الخاص والنفقات ذات الصلة",
-      "title_en": "Nidec Announces the Record of Impairment Losses on Non-financial Assets, Reversal of Provisions for Loss of Contract and Special Investigation and Related Expenses",
-      "sentiment": "negative",
-      "publisher": "Business Wire",
-      "published_at": "2026-12-16 | 07:06 AM",
-      "link": "https://www.businesswire.com/news/home/20261216408498/en/Nidec-Announces-the-Record-of-Impairment-Losses-on-Non-financial-Assets-Reversal-of-Provisions-for-Loss-of-Contract-and-Special-Investigation-and-Related-Expenses/"
-    },
-    {
-      "symbol": "LTUM",
-      "title": "LIFT تعلن عن نتائج الحفر الصيفي في مشروع Adina Lithium، كيبيك",
-      "title_en": "LIFT Announces Results from Summer Drilling at the Adina Lithium Project, Québec",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-16 | 07:05 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422380/0/en/lift-announces-results-from-summer-drilling-at-the-adina-lithium-project-qu%C3%A9bec.html"
-    },
-    {
-      "symbol": "CRDO",
-      "title": "العقيدة: السوق لم يكن أبدا هذا الخطأ",
-      "title_en": "Credo: The Market Has Never Been This Wrong",
-      "sentiment": "neutral",
-      "publisher": "Seeking Alpha",
-      "published_at": "2026-12-16 | 07:04 AM",
-      "link": "https://seekingalpha.com/article/4978193-credo-the-market-has-never-been-this-wrong"
-    },
-    {
-      "symbol": "السوق العام",
-      "title": "تقوم Teleste بشحن مكبر الصوت رقم 50000 بسرعة 1.8 جيجا هرتز لترقية شبكة VodafoneZiggo",
-      "title_en": "Teleste Ships 50,000th 1.8 GHz Amplifier for VodafoneZiggo's Network Upgrade",
-      "sentiment": "positive",
-      "publisher": "PRNewsWire",
-      "published_at": "2026-12-16 | 07:01 AM",
-      "link": "https://www.prnewswire.com/news-releases/teleste-ships-50-000th-1-8-ghz-amplifier-for-vodafoneziggos-network-upgrade-302969071.html"
-    },
-    {
-      "symbol": "YRD",
-      "title": "تشجع كابلان فوكس مستثمري شركة Yiren Digital Ltd. (YRD) على التعرف على الإجراءات الجماعية للأوراق المالية قبل الموعد النهائي في 28 ديسمبر 2026",
-      "title_en": "Kaplan Fox Encourages Yiren Digital Ltd. (YRD) Investors to Learn About the Securities Class Action Ahead of the December 28, 2026 Deadline",
-      "sentiment": "neutral",
-      "publisher": "Newsfile Corp",
-      "published_at": "2026-12-16 | 07:00 AM",
-      "link": "https://www.newsfilecorp.com/release/328827/Kaplan-Fox-Encourages-Yiren-Digital-Ltd.-YRD-Investors-to-Learn-About-the-Securities-Class-Action-Ahead-of-the-December-28-2026-Deadline"
-    },
-    {
-      "symbol": "IQ",
-      "title": "iQIYI تعلن عن خطة لتنفيذ تغيير نسبة ADS",
-      "title_en": "iQIYI Announces Plan to Implement ADS Ratio Change",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-16 | 07:00 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422376/0/en/iqiyi-announces-plan-to-implement-ads-ratio-change.html"
-    },
-    {
-      "symbol": "السوق العام",
-      "title": "Aster تطلق خدمة Smart Money، مما يوفر معلومات تداول متقدمة إلى الأسواق عبر المنصات",
-      "title_en": "Aster Launches Smart Money, Bringing Advanced Trading Intelligence to Cross-Platform Markets",
-      "sentiment": "positive",
-      "publisher": "PRNewsWire",
-      "published_at": "2026-12-16 | 07:00 AM",
-      "link": "https://www.prnewswire.com/news-releases/aster-launches-smart-money-bringing-advanced-trading-intelligence-to-cross-platform-markets-302969036.html"
+      "published_at": "2026-12-16 | 08:18 AM",
+      "link": "https://www.wsj.com/business/volkswagen-pay-talks-fail-increasing-risk-of-strikes-in-january-e3a308a9"
     }
   ],
   "history": [
@@ -394,9 +394,9 @@
       "target10": 2.461,
       "target20": 2.684,
       "target30": 2.908,
-      "current_price": 2.33,
-      "change_pct": 0.0,
-      "max_pct": 0.0,
+      "current_price": 2.308,
+      "change_pct": -0.9,
+      "max_pct": 2.3,
       "status": "نشط",
       "closed": false
     }
