@@ -32,7 +32,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.cache/pip
-          key: ${{ runner.os }}-pip-stock-radar-v2
+          key: ${{ runner.os }}-pip-stock-radar-v3
           restore-keys: |
             ${{ runner.os }}-pip-
 
