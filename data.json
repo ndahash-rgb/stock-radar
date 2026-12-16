@@ -1,19 +1,19 @@
 {
   "date": "2026-12-17",
   "ny_date": "2026-12-16",
-  "updated_at": "2026-12-17 | 01:50 AM بتوقيت السعودية (أفتر-آورز (After-Hours))",
+  "updated_at": "2026-12-17 | 02:30 AM بتوقيت السعودية (أفتر-آورز (After-Hours))",
   "session": "أفتر-آورز (After-Hours)",
   "stocks": [
     {
       "symbol": "VIVK",
       "name": "Vivakor, Inc.",
-      "price": 0.72,
+      "price": 0.702,
       "track": "pivot",
       "status": "تطرف بيعي حاد (شمعة دوجي + جفاف سيولة + تباطؤ MACD)",
       "session": "after",
       "power_hour": false,
-      "rsi": 3.7,
-      "ma20": 1.66,
+      "rsi": 2.5,
+      "ma20": 1.659,
       "vwap": 0.717,
       "rvol": 0.32,
       "macd_bullish": true,
@@ -26,13 +26,13 @@
       "former_runner": true,
       "max_spike": 457.0,
       "ce_exchange": "nasdaq",
-      "entry": 0.691,
-      "stop": 0.636,
-      "target10": 0.76,
-      "target20": 0.829,
-      "target30": 0.898,
+      "entry": 0.674,
+      "stop": 0.62,
+      "target10": 0.741,
+      "target20": 0.809,
+      "target30": 0.876,
       "sector": "Process Industries",
-      "scanned_at": "01:51 AM",
+      "scanned_at": "02:30 AM",
       "news": [
         {
           "title": "تعلن Vivakor عن التقسيم العكسي للأسهم بنسبة 1 مقابل 15",
@@ -66,7 +66,7 @@
       "score": 93.0,
       "confidence_pct": 85,
       "confidence_grade": "A+ (ارتكاز مكتمل)",
-      "forecast": "توقع ارتداد فني نحو $0.829 (+20%) ومقاومة $0.762، بشرط تماسك السعر في منطقة الطلب ($0.691) وعدم كسر وقف $0.636. (⚠️ سيولة جافة جداً - استخدم أمر محدد Limit)"
+      "forecast": "توقع ارتداد فني نحو $0.809 (+20%) ومقاومة $0.762، بشرط تماسك السعر في منطقة الطلب ($0.674) وعدم كسر وقف $0.62. (⚠️ سيولة جافة جداً - استخدم أمر محدد Limit)"
     },
     {
       "symbol": "ISPC",
@@ -96,7 +96,7 @@
       "target20": 1.855,
       "target30": 2.01,
       "sector": "Commercial Services",
-      "scanned_at": "01:51 AM",
+      "scanned_at": "02:30 AM",
       "news": [
         {
           "title": "تعلن شركة iSpecimen عن إغلاق طرح عام بقيمة 5 ملايين دولار أمريكي للأسهم العادية والمذكرات الممولة مسبقًا",
@@ -107,7 +107,7 @@
           "link": "https://www.globenewswire.com/news-release/2026/08/07/3341397/0/en/ispecimen-inc-announces-closing-of-5-million-public-offering-of-common-stock-and-pre-funded-warrants.html"
         },
         {
-          "title": "تعمل شركة إي إف هوتون وشركاه كوكيل طرح حصري لطرح عام بقيمة 5.0 ملايين دولار أمريكي لشركة iSpecimen",
+          "title": "تعمل شركة إي إف هوتون وشركاه كوكيل طرح حصري لطرح عام بقيمة 5.0 مليون دولار أمريكي لشركة iSpecimen",
           "title_en": "E.F. Hutton & Co. Acts as Acts as Exclusive Placement Agent for $5.0 Million Public Offering for iSpecimen",
           "sentiment": "positive",
           "publisher": "GlobeNewswire Inc.",
@@ -135,32 +135,32 @@
     {
       "symbol": "AKAN",
       "name": "Akanda Corp",
-      "price": 1.38,
+      "price": 1.359,
       "track": "pivot",
       "status": "تطرف بيعي حاد (شمعة دوجي + جفاف سيولة + تباطؤ MACD)",
       "session": "after",
       "power_hour": false,
-      "rsi": 15.6,
-      "ma20": 3.08,
+      "rsi": 15.5,
+      "ma20": 3.078,
       "vwap": 1.369,
       "rvol": 0.3,
       "macd_bullish": true,
       "red_flag": false,
       "float": "2.39M",
-      "volume": "471K",
+      "volume": "473K",
       "float_rotation": 0.2,
-      "r1": 1.62,
+      "r1": 1.44,
       "breakdown_head": 1.62,
       "former_runner": true,
       "max_spike": 162.0,
       "ce_exchange": "nasdaq",
-      "entry": 1.325,
-      "stop": 1.219,
-      "target10": 1.458,
-      "target20": 1.59,
-      "target30": 1.722,
+      "entry": 1.305,
+      "stop": 1.201,
+      "target10": 1.435,
+      "target20": 1.566,
+      "target30": 1.696,
       "sector": "Drug Manufacturers - Specialty & Generic",
-      "scanned_at": "01:51 AM",
+      "scanned_at": "02:30 AM",
       "news": [
         {
           "title": "لماذا يتم تداول أسهم Fastenal على انخفاض بنحو 7٪؟ فيما يلي تحركات للأسهم الأخرى في جلسة منتصف يوم الخميس",
@@ -194,7 +194,7 @@
       "score": 93.0,
       "confidence_pct": 85,
       "confidence_grade": "A+ (ارتكاز مكتمل)",
-      "forecast": "توقع ارتداد فني نحو $1.59 (+20%) ومقاومة $1.62، بشرط تماسك السعر في منطقة الطلب ($1.325) وعدم كسر وقف $1.219."
+      "forecast": "توقع ارتداد فني نحو $1.566 (+20%) ومقاومة $1.44، بشرط تماسك السعر في منطقة الطلب ($1.305) وعدم كسر وقف $1.201."
     },
     {
       "symbol": "MOVE",
@@ -288,7 +288,7 @@
       "target20": 6.413,
       "target30": 6.947,
       "sector": "Recreational Vehicles",
-      "scanned_at": "01:51 AM",
+      "scanned_at": "02:30 AM",
       "news": [
         {
           "title": "تعلن شركة Vision Marine Technologies عن التقسيم العكسي للأسهم",
@@ -352,7 +352,7 @@
       "target20": 5.556,
       "target30": 6.019,
       "sector": "Railroads",
-      "scanned_at": "01:51 AM",
+      "scanned_at": "02:30 AM",
       "news": [
         {
           "title": "سويفل تعلن عن جولة استثمارية استراتيجية بقيمة 13 مليون دولار أمريكي مسعرة في السوق بموجب قواعد ناسداك بقيادة عائلة ساويرس وCoefficiency LP لترسيخ المرحلة التالية من النمو والتوسع في الولايات المتحدة",
@@ -391,8 +391,143 @@
   ],
   "news": [
     {
+      "symbol": "FNKO",
+      "title": "الدليل النهائي لهدايا العطلات في اللحظة الأخيرة: ماريسا براهني، مقدمة البرامج التليفزيونية وخبيرة أسلوب الحياة الحائزة على جائزة إيمي، تشاركنا أفضل أفكارها لهدايا العطلات",
+      "title_en": "The Ultimate Last-Minute Holiday Gift Guide: Emmy-Award Winning Television Host and Lifestyle Expert, Marisa Brahney, Shares Her Top Holiday Gift Ideas",
+      "sentiment": "positive",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-17 | 02:00 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/16/3423197/0/en/the-ultimate-last-minute-holiday-gift-guide-emmy-award-winning-television-host-and-lifestyle-expert-marisa-brahney-shares-her-top-holiday-gift-ideas.html"
+    },
+    {
+      "symbol": "MNTK",
+      "title": "براغر إيجل وسكواير، بي.سي. تعلن عن رفع دعوى قضائية جماعية ضد شركة Montauk Renewables, Inc. وتشجع المستثمرين على الاتصال بالشركة",
+      "title_en": "Bragar Eagel & Squire, P.C. Announces that a Class Action Lawsuit Has Been Filed Against Montauk Renewables, Inc. and Encourages Investors to Contact the Firm",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-17 | 01:58 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/16/3423196/0/en/bragar-eagel-squire-p-c-announces-that-a-class-action-lawsuit-has-been-filed-against-montauk-renewables-inc-and-encourages-investors-to-contact-the-firm.html"
+    },
+    {
+      "symbol": "GGB",
+      "title": "الإضراب في Gerdau AmeriSteel Manitoba Metals ينتهي بعد أمر مجلس العمل",
+      "title_en": "Strike at Gerdau AmeriSteel Manitoba Metals ends following Labour Board order",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-17 | 01:54 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/16/3423195/0/en/strike-at-gerdau-ameristeel-manitoba-metals-ends-following-labour-board-order.html"
+    },
+    {
+      "symbol": "MNTN",
+      "title": "تنبيه MNTN: براغر إيجل وسكواير، الكمبيوتر الشخصي. تعلن عن رفع دعوى قضائية جماعية ضد شركة MNTN, Inc. وتشجع المستثمرين على الاتصال بالشركة",
+      "title_en": "MNTN ALERT: Bragar Eagel & Squire, P.C. Announces that a Class Action Lawsuit Has Been Filed Against MNTN, Inc. and Encourages Investors to Contact the Firm",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-17 | 01:54 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/16/3423194/0/en/mntn-alert-bragar-eagel-squire-p-c-announces-that-a-class-action-lawsuit-has-been-filed-against-mntn-inc-and-encourages-investors-to-contact-the-firm.html"
+    },
+    {
+      "symbol": "TOST",
+      "title": "المؤسس المشارك لشركة Uber وصف للتو شركة Toast بأنها \"شركة مسيئة لتكنولوجيا الأغذية\". هل يجب أن يقلق المستثمرون؟",
+      "title_en": "Uber’s Co-Founder Just Called Toast an “Abusive Food Tech Company.” Should Investors Worry?",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-17 | 01:52 AM",
+      "link": "https://www.fool.com/investing/2026/12/16/uber-s-co-founder-just-called-toast-an-abusive-food-tech-company-should-investors-worry/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "CHWY",
+      "title": "هل يتم شراء الأسهم المطاطية قبل عام 2027؟",
+      "title_en": "Is Chewy Stock a Buy Before 2027?",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-17 | 01:43 AM",
+      "link": "https://www.fool.com/investing/2026/12/16/is-chewy-stock-a-buy-before-2027/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "GLW",
+      "title": "هل سيتم شراء أسهم كورنينج بعد التراجع عن كل ارتفاعها في عام 2026 تقريبًا؟",
+      "title_en": "Is Corning Stock a Buy After Giving Back Nearly All of Its 2026 Rally?",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-17 | 01:43 AM",
+      "link": "https://www.fool.com/investing/2026/12/16/is-corning-stock-a-buy-after-giving-back-nearly-all-of-its-2026-rally/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "INOD",
+      "title": "روزن، محامو المحاكمات الوطنية، يشجعون مستثمري شركة Innodata Inc. على تأمين المشورة قبل الموعد النهائي المهم في الدعوى الجماعية للأوراق المالية - INOD",
+      "title_en": "ROSEN, NATIONAL TRIAL LAWYERS, Encourages Innodata Inc. Investors to Secure Counsel Before Important Deadline in Securities Class Action Lawsuit - INOD",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-17 | 01:39 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/16/3423190/673/en/rosen-national-trial-lawyers-encourages-innodata-inc-investors-to-secure-counsel-before-important-deadline-in-securities-class-action-lawsuit-inod.html"
+    },
+    {
+      "symbol": "RKLB",
+      "title": "سوق الأسهم اليوم، 16 ديسمبر: انهيار Rocket Lab بعد موافقة لجنة الاتصالات الفيدرالية (FCC) على الاستحواذ على إيريديوم وسط أسئلة التمويل",
+      "title_en": "Stock Market Today, Dec. 16: Rocket Lab Falls After FCC Clears Iridium Acquisition Amid Financing Questions",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-17 | 01:32 AM",
+      "link": "https://www.fool.com/coverage/stock-market-today/2026/12/16/stock-market-today-dec-16-rocket-lab-falls-after-fcc-clears-iridium-acquisition-amid-financing-questions/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "HCKT",
+      "title": "في الوقت الذي يسعى فيه المديرون الماليون إلى تحقيق عائد استثمار قوي من الذكاء الاصطناعي، يقوم مونك بتوسيع قواعد اللعب الخاصة بالذكاء الاصطناعي لسحب الأموال النقدية إلى الأمام في المجموعات",
+      "title_en": "As CFOs Push for Hard ROI from AI, Monk Expands AI Playbooks to Pull Cash Forward in Collections",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-17 | 01:32 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/16/3423189/0/en/as-cfos-push-for-hard-roi-from-ai-monk-expands-ai-playbooks-to-pull-cash-forward-in-collections.html"
+    },
+    {
+      "symbol": "KO",
+      "title": "بنى وارن بافيت ثروة مدى الحياة باستخدام الأرباح المركبة. وإليك كيف يمكن للمستثمرين أن يفعلوا الشيء نفسه.",
+      "title_en": "Warren Buffett Built a Lifetime of Wealth Using Compound Earnings. Here's How Investors Can Do the Same.",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-17 | 01:30 AM",
+      "link": "https://www.fool.com/investing/2026/12/16/warren-buffett-built-a-lifetime-of-wealth-using-compound-earnings-heres-how-investors-can-do-the-same/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "LEN",
+      "title": "أنفقت شركة بيركشاير هاثاواي 8.5 مليار دولار على أسهم شركات بناء المنازل هذه. ثم تضاعفت على آخر.",
+      "title_en": "Berkshire Hathaway Spent $8.5 Billion on This Homebuilder Stock. Then It Doubled Down on Another.",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-17 | 01:30 AM",
+      "link": "https://www.fool.com/investing/2026/12/16/berkshire-hathaway-spent-usd8-5-billion-on-this-homebuilder-stock-then-it-doubled-down-on-another/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "DETX",
+      "title": "تمنح Liberty Defense وحدات الأسهم المقيدة لمديري الشركة",
+      "title_en": "Liberty Defense Grants Restricted Share Units to Directors of the Company",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-17 | 01:30 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/16/3423186/0/en/liberty-defense-grants-restricted-share-units-to-directors-of-the-company.html"
+    },
+    {
+      "symbol": "ORCL",
+      "title": "سوق الأسهم اليوم، 16 ديسمبر: قفز سهم Oracle بنسبة 4% تقريبًا، موسعًا ارتفاعه مع تسارع الطلب على سحابة الذكاء الاصطناعي",
+      "title_en": "Stock Market Today, Dec. 16: Oracle Stock Jumps Nearly 4%, Extending Its Rally as AI Cloud Demand Accelerates",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-17 | 01:20 AM",
+      "link": "https://www.fool.com/coverage/stock-market-today/2026/12/16/stock-market-today-dec-16-oracle-stock-jumps-nearly-4-extending-its-rally-as-ai-cloud-demand-accelerates/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "MSTR",
+      "title": "سوق الأسهم اليوم، 16 ديسمبر: وصل السهم الاستراتيجي إلى مستويات منخفضة جديدة حيث أثار تحويل بيتكوين بقيمة 1.18 مليار دولار تساؤلات",
+      "title_en": "Stock Market Today, Dec. 16: Strategy Stock Hits Fresh Lows as a $1.18 Billion Bitcoin Transfer Raises Questions",
+      "sentiment": "negative",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-17 | 01:11 AM",
+      "link": "https://www.fool.com/coverage/stock-market-today/2026/12/16/stock-market-today-dec-16-strategy-stock-hits-fresh-lows-as-a-usd1-18-billion-bitcoin-transfer-raises-questions/?source=iedfolrf0000001"
+    },
+    {
       "symbol": "MDLN",
-      "title": "تنبيه بشأن الموعد النهائي: لدى شركة Medline, Inc. لدى المستثمرين مهلة حتى 25 يناير 2027 للبحث عن دور المدعي الرئيسي في دعوى جماعية تتعلق بالاحتيال في الأوراق المالية، تذكر شركة Glancy Prongay Wolke & Rotter LLP المستثمرين",
+      "title": "تنبيه بشأن الموعد النهائي: لدى شركة Medline, Inc. لدى المستثمرين مهلة حتى 25 يناير 2027 للبحث عن دور المدعي الرئيسي في دعوى جماعية بشأن الاحتيال في الأوراق المالية، تذكر شركة Glancy Prongay Wolke & Rotter LLP المستثمرين",
       "title_en": "Deadline Alert: Medline, Inc. Investors Have Until January 25, 2027 to Seek Lead Plaintiff Role in Securities Fraud Class Action, Glancy Prongay Wolke & Rotter LLP Reminds Investors",
       "sentiment": "negative",
       "publisher": "GlobeNewswire Inc.",
@@ -401,7 +536,7 @@
     },
     {
       "symbol": "YMAT",
-      "title": "شركة جي ستار القابضة المحدودة تستعيد التزامها بالحد الأدنى من متطلبات الأسهم العامة في بورصة ناسداك",
+      "title": "شركة جي ستار القابضة المحدودة تستعيد التزامها بالحد الأدنى لمتطلبات الأسهم العامة في بورصة ناسداك",
       "title_en": "J-Star Holding Co., Ltd. Regains Compliance with Nasdaq Minimum Publicly Held Shares Requirement",
       "sentiment": "positive",
       "publisher": "GlobeNewswire Inc.",
@@ -479,141 +614,6 @@
       "publisher": "The Motley Fool",
       "published_at": "2026-12-17 | 12:37 AM",
       "link": "https://www.fool.com/investing/2026/12/16/why-ge-vernova-powered-higher-today-and-why-the-ai-infrastructure-market-remains-in-growth-mode/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "TXRH",
-      "title": "أذكى الأسهم الاستهلاكية للشراء بينما تتعثر أسهم التكنولوجيا",
-      "title_en": "The Smartest Consumer Stocks to Buy While Tech Stocks Stumble",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-17 | 12:19 AM",
-      "link": "https://www.fool.com/investing/2026/12/16/the-smartest-consumer-stocks-to-buy-while-tech-stocks-stumble/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "NVDA",
-      "title": "يمر سهم Nvidia بأحد أسوأ الفصول في تاريخه هذا هو رأيي في السهم الآن.",
-      "title_en": "Nvidia Stock Is Having One of the Worst Quarters in Its History. Here's My Take on the Stock Now.",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-17 | 12:19 AM",
-      "link": "https://www.fool.com/investing/2026/12/16/nvidia-stock-is-having-one-of-the-worst-quarters-in-its-history-here-s-my-take-on-the-stock-now/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "AGPU",
-      "title": "Ax Compute: 3 رؤى أساسية يجب على المستثمرين معرفتها حول سهم الذكاء الاصطناعي هذا",
-      "title_en": "Axe Compute: 3 Key Insights Investors Should Know About This Artificial Intelligence Stock",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-17 | 12:12 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/16/axe-compute-3-key-insights-investors-should-know-about-this-artificial-intelligence-stock/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "ARGX",
-      "title": "شركة argenx تكمل عملية الاستحواذ على شركة Unnatural Products, Inc.",
-      "title_en": "argenx Completes Acquisition of Unnatural Products, Inc.",
-      "sentiment": "positive",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-17 | 12:00 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/16/3423108/0/en/argenx-completes-acquisition-of-unnatural-products-inc.html"
-    },
-    {
-      "symbol": "PPG",
-      "title": "من المتوقع أن ينمو سوق أنابيب الألياف الزجاجية من 5.44 مليار دولار (2025) إلى 7.97 مليار دولار بحلول عام 2034، مع تحديد ملامح صناعات الأنابيب المستقبلية وأميانتيت وأميبلو و5 لاعبين رئيسيين آخرين",
-      "title_en": "Fiberglass Pipes Market Forecast to Grow from $5.44 Billion (2025) to $7.97 Billion by 2034, Profiling Future Pipe Industries, Amiantit, Amiblu & 5 Other Key Players",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-17 | 12:00 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/16/3423117/28124/en/fiberglass-pipes-market-forecast-to-grow-from-5-44-billion-2025-to-7-97-billion-by-2034-profiling-future-pipe-industries-amiantit-amiblu-5-other-key-players.html"
-    },
-    {
-      "symbol": "GSK",
-      "title": "TCG Labs Soleil تدخل في اتفاقية مع GSK للاستحواذ على شركة Clement Therapeutics التي تركز على أمراض الجهاز التنفسي",
-      "title_en": "TCG Labs Soleil Enters Agreement with GSK for Acquisition of Respiratory Disease-Focused Portfolio Company Clement Therapeutics",
-      "sentiment": "positive",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-17 | 12:00 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/16/3423107/0/en/tcg-labs-soleil-enters-agreement-with-gsk-for-acquisition-of-respiratory-disease-focused-portfolio-company-clement-therapeutics.html"
-    },
-    {
-      "symbol": "NWL",
-      "title": "من المتوقع أن ينمو سوق شوايات الشواء من 7.17 مليار دولار (2025) إلى 10.71 مليار دولار بحلول عام 2034، مع تحديد ملامح Newell Brands وSpectrum Brands وMeddleby و7 لاعبين رئيسيين آخرين",
-      "title_en": "Barbeque Grill Market Forecast to Grow from $7.17 Billion (2025) to $10.71 Billion by 2034, Profiling Newell Brands, Spectrum Brands, Middleby & 7 Other Key Players",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-16 | 11:58 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/16/3423105/28124/en/barbeque-grill-market-forecast-to-grow-from-7-17-billion-2025-to-10-71-billion-by-2034-profiling-newell-brands-spectrum-brands-middleby-7-other-key-players.html"
-    },
-    {
-      "symbol": "AZN",
-      "title": "من المتوقع أن ينمو سوق الأدوية الدقيقة لسرطان البنكرياس من 712.47 مليون دولار (2025) إلى 2.88 مليار دولار بحلول عام 2034، مع تحديد ملامح AstraZeneca وPfizer وNovartis و5 لاعبين رئيسيين آخرين",
-      "title_en": "Pancreatic Cancer Precision Medicine Market Forecast to Grow from $712.47 Million (2025) to $2.88 Billion by 2034, Profiling AstraZeneca, Pfizer, Novartis & 5 Other Key Players",
-      "sentiment": "positive",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-16 | 11:57 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/16/3423104/28124/en/pancreatic-cancer-precision-medicine-market-forecast-to-grow-from-712-47-million-2025-to-2-88-billion-by-2034-profiling-astrazeneca-pfizer-novartis-5-other-key-players.html"
-    },
-    {
-      "symbol": "LULU",
-      "title": "الرئيس التنفيذي الجديد لشركة Lululemon وصف عام 2027 بأنه \"عام إعادة الضبط\". هل السهم شراء بأقل من 100 دولار؟",
-      "title_en": "Lululemon's New CEO Just Called 2027 a \"Reset Year.\" Is the Stock a Buy Under $100?",
-      "sentiment": "negative",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-16 | 11:56 PM",
-      "link": "https://www.fool.com/investing/2026/12/16/lululemons-new-ceo-just-called-2027-a-reset-year-is-the-stock-a-buy-under-100/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "TRMB",
-      "title": "توقعات نمو سوق برمجيات الزراعة الدقيقة في الأمريكتين من 2.25 مليار دولار (2025) إلى 7.30 مليار دولار بحلول عام 2035، تقرير تريمبل، ودير آند كومباني، وسي إن إتش إندستريال و6 لاعبين رئيسيين آخرين",
-      "title_en": "Americas Precision Farming Software Market Forecast to Grow from $2.25 Billion (2025) to $7.30 Billion by 2035, Profiling Trimble, Deere & Company, CNH Industrial & 6 Other Key Players",
-      "sentiment": "positive",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-16 | 11:56 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/16/3423102/28124/en/americas-precision-farming-software-market-forecast-to-grow-from-2-25-billion-2025-to-7-30-billion-by-2035-profiling-trimble-deere-company-cnh-industrial-6-other-key-players.html"
-    },
-    {
-      "symbol": "XRAY",
-      "title": "من المتوقع أن ينمو سوق طب الأسنان التجديدي في أمريكا الشمالية من 1.01 مليار دولار (2024) إلى 2.07 مليار دولار بحلول عام 2031، مع تحديد ملامح Evonik وDentsply Sirona وEnvista و7 لاعبين رئيسيين آخرين",
-      "title_en": "North America Regenerative Dentistry Market Forecast to Grow from $1.01 Billion (2024) to $2.07 Billion by 2031, Profiling Evonik, Dentsply Sirona, Envista & 7 Other Key Players",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-16 | 11:55 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/16/3423101/28124/en/north-america-regenerative-dentistry-market-forecast-to-grow-from-1-01-billion-2024-to-2-07-billion-by-2031-profiling-evonik-dentsply-sirona-envista-7-other-key-players.html"
-    },
-    {
-      "symbol": "ZKH",
-      "title": "3 أشياء يجب أن يعرفها المستثمرون عن الربع الثالث من ZKH",
-      "title_en": "3 Things Investors Should Know About ZKH's Q3",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-16 | 11:49 PM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/16/zkh-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "SID",
-      "title": "3 أشياء يجب معرفتها عن الربع الثالث من Siderúrgica Nacional",
-      "title_en": "3 Things to Know About Siderúrgica Nacional's Q3",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-16 | 11:48 PM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/16/siderurgica-nacional-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "GOOG",
-      "title": "حصلت شركة Alphabet للتو على أول عميل للكمبيوتر الكمومي في الموقع. إليك سبب أهمية ذلك بالنسبة للمستثمرين في عمليات البيع المكثفة في السوق.",
-      "title_en": "Alphabet Just Landed Its First On-Site Quantum Computer Customer. Here's Why That Matters for Investors in This Market Sell-Off.",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-16 | 11:45 PM",
-      "link": "https://www.fool.com/investing/2026/12/16/alphabet-just-landed-its-first-on-site-quantum-computer-customer-here-s-why-that-matters-for-investors-in-this-market-sell-off/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "PANW",
-      "title": "Palo Alto Networks vs. Zscaler: شراء أحد أسهم الأمن السيبراني هو الأفضل لعام 2027",
-      "title_en": "Palo Alto Networks vs. Zscaler: One Cybersecurity Stock Is the Better Buy for 2027",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-16 | 11:43 PM",
-      "link": "https://www.fool.com/coverage/better-buy/2026/12/16/palo-alto-networks-vs-zscaler-one-cybersecurity-stock-is-the-better-buy-for-2027/?source=iedfolrf0000001"
     }
   ],
   "history": [],
