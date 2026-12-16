@@ -1,7 +1,7 @@
 {
   "date": "2026-12-16",
-  "ny_date": "2026-12-15",
-  "updated_at": "2026-12-16 | 06:34 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "ny_date": "2026-12-16",
+  "updated_at": "2026-12-16 | 11:54 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "stocks": [
     {
@@ -13,7 +13,7 @@
       "session": "closed",
       "rsi": 16.0,
       "ma20": 45.335,
-      "vwap": 2.353,
+      "vwap": 3.444,
       "macd_bullish": true,
       "red_flag": false,
       "float": "101K",
@@ -30,10 +30,10 @@
       "target20": 2.684,
       "target30": 2.908,
       "sector": "Other Consumer Services",
-      "scanned_at": "06:35 AM",
+      "scanned_at": "11:54 AM",
       "news": [
         {
-          "title": "الأسهم الخمسة الأكثر تداولًا في مؤشر S&P 500 خلال ساعات الليل منذ بدء التداول على مدار 23/5",
+          "title": "The 5 most-traded S&P 500 stocks during overnight hours since 23/5 trading began",
           "title_en": "The 5 most-traded S&P 500 stocks during overnight hours since 23/5 trading began",
           "sentiment": "neutral",
           "publisher": "MarketWatch",
@@ -41,8 +41,8 @@
           "link": "https://www.marketwatch.com/story/the-5-most-traded-s-p-500-stocks-during-overnight-hours-since-23-5-trading-began-8f11cc07"
         }
       ],
-      "short_avail": "2K",
-      "short_avail_num": 2000,
+      "short_avail": "5K",
+      "short_avail_num": 5000,
       "borrow_fee": "539.3%",
       "borrow_fee_num": 539.3,
       "score": 92.0,
@@ -50,6 +50,69 @@
       "confidence_grade": "A+ (ارتكاز مكتمل)",
       "forecast": "توقع ارتداد فني نحو $2.684 (+20%) ومقاومة $2.82، بشرط تماسك السعر في منطقة الطلب ($2.237) وعدم كسر وقف $2.058.",
       "last_5m_green": false
+    },
+    {
+      "symbol": "YFOR",
+      "name": "YYForce Inc. Class A Ordinary Shares",
+      "price": 0.9,
+      "track": "momentum",
+      "status": "انفجار زخم (+27%)",
+      "session": "closed",
+      "rsi": 51.3,
+      "ma20": 1.043,
+      "vwap": 0.851,
+      "macd_bullish": true,
+      "red_flag": false,
+      "float": "2.14M",
+      "volume": "3.88M",
+      "float_rotation": 1.81,
+      "r1": 0.95,
+      "breakdown_head": 1.05,
+      "former_runner": true,
+      "max_spike": 87.0,
+      "ce_exchange": "nasdaq",
+      "entry": 0.882,
+      "stop": 0.794,
+      "target10": 0.97,
+      "target20": 1.058,
+      "target30": 1.147,
+      "sector": "Professional Services",
+      "scanned_at": "11:54 AM",
+      "news": [
+        {
+          "title": "YYForce Launches Humanoid Robot for Hotel Concierge Services Using NVIDIA Technology",
+          "title_en": "YYForce Launches Humanoid Robot for Hotel Concierge Services Using NVIDIA Technology",
+          "sentiment": "positive",
+          "publisher": "InvestorsHub",
+          "published_at": "2026-11-24 | 06:28 PM",
+          "link": "https://investorshub.advfn.com/market-news/article/40662/yyforce-launches-humanoid-robot-for-hotel-concierge-services-using-nvidia-technology"
+        },
+        {
+          "title": "BC-Most Active Stocks",
+          "title_en": "BC-Most Active Stocks",
+          "sentiment": "neutral",
+          "publisher": "Associated Press",
+          "published_at": "2026-11-18 | 06:30 PM",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/bc-most-active-stocks-153023964.html"
+        },
+        {
+          "title": "BC-Most Active Stocks",
+          "title_en": "BC-Most Active Stocks",
+          "sentiment": "neutral",
+          "publisher": "Associated Press",
+          "published_at": "2026-11-17 | 06:30 PM",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/bc-most-active-stocks-153021431.html"
+        }
+      ],
+      "short_avail": "20K",
+      "short_avail_num": 20000,
+      "borrow_fee": "169.2%",
+      "borrow_fee_num": 169.2,
+      "score": 89.5,
+      "confidence_pct": 83,
+      "confidence_grade": "A+ (زخم قيادي)",
+      "forecast": "توقع استمرار الموجة نحو هدف $1.058 (+20%)، بشرط الثبات أعلى VWAP ($0.851) وعدم كسر وقف $0.794.",
+      "last_5m_green": true
     },
     {
       "symbol": "SEGG",
@@ -60,7 +123,7 @@
       "session": "closed",
       "rsi": 28.7,
       "ma20": 0.654,
-      "vwap": 0.542,
+      "vwap": 0.549,
       "macd_bullish": true,
       "red_flag": false,
       "float": "3.62M",
@@ -77,10 +140,10 @@
       "target20": 0.641,
       "target30": 0.694,
       "sector": "Computer Software: Prepackaged Software",
-      "scanned_at": "06:35 AM",
+      "scanned_at": "11:54 AM",
       "news": [
         {
-          "title": "أسهم SEGG تخسر 15% بسبب العلامات التجارية لشركة White Diamond، وهي عملية احتيال من \"شركة وهمية\".",
+          "title": "SEGG Stock Craters 15% As White Diamond Brands It a ‘Fake Company’ Scam",
           "title_en": "SEGG Stock Craters 15% As White Diamond Brands It a ‘Fake Company’ Scam",
           "sentiment": "neutral",
           "publisher": "Stocktwits",
@@ -88,7 +151,7 @@
           "link": "https://stocktwits.com/news-articles/markets/equity/segg-stock-craters-as-white-diamond-brands-it-a-fake-company-scam/cZ06qGWR7c3"
         },
         {
-          "title": "SEGG تؤمن صفقة حصرية مع Polymarket — هل هذا هو الحافز لمحرك الرهان عالي الهامش؟",
+          "title": "SEGG Secures Exclusive Polymarket Deal — Is This the Catalyst for a High-Margin Betting Engine?",
           "title_en": "SEGG Secures Exclusive Polymarket Deal — Is This the Catalyst for a High-Margin Betting Engine?",
           "sentiment": "positive",
           "publisher": "InvestorsHub",
@@ -96,7 +159,7 @@
           "link": "https://investorshub.advfn.com/market-news/article/27374/segg-secures-exclusive-polymarket-deal-is-this-the-catalyst-for-a-high-margin-betting-engine"
         },
         {
-          "title": "BC-الأسهم الأكثر نشاطًا",
+          "title": "BC-Most Active Stocks",
           "title_en": "BC-Most Active Stocks",
           "sentiment": "neutral",
           "publisher": "Associated Press Finance",
@@ -104,8 +167,8 @@
           "link": "https://finance.yahoo.com/news/bc-most-active-stocks-153017333.html"
         }
       ],
-      "short_avail": "450K",
-      "short_avail_num": 450000,
+      "short_avail": "400K",
+      "short_avail_num": 400000,
       "borrow_fee": "152.9%",
       "borrow_fee_num": 152.9,
       "score": 83.0,
@@ -123,7 +186,7 @@
       "session": "closed",
       "rsi": 37.4,
       "ma20": 10.042,
-      "vwap": 3.65,
+      "vwap": 4.374,
       "macd_bullish": true,
       "red_flag": false,
       "float": "387K",
@@ -140,10 +203,10 @@
       "target20": 4.772,
       "target30": 5.17,
       "sector": "Packaged Foods",
-      "scanned_at": "06:35 AM",
+      "scanned_at": "11:54 AM",
       "news": [
         {
-          "title": "BC-الأسهم الأكثر نشاطًا",
+          "title": "BC-Most Active Stocks",
           "title_en": "BC-Most Active Stocks",
           "sentiment": "neutral",
           "publisher": "Associated Press",
@@ -151,7 +214,7 @@
           "link": "https://finance.yahoo.com/markets/stocks/articles/bc-most-active-stocks-153017329.html"
         },
         {
-          "title": "BC-الأسهم الأكثر نشاطًا",
+          "title": "BC-Most Active Stocks",
           "title_en": "BC-Most Active Stocks",
           "sentiment": "neutral",
           "publisher": "Associated Press",
@@ -159,7 +222,7 @@
           "link": "https://finance.yahoo.com/markets/stocks/articles/bc-most-active-stocks-153024974.html"
         },
         {
-          "title": "BC-الأسهم الأكثر نشاطًا",
+          "title": "BC-Most Active Stocks",
           "title_en": "BC-Most Active Stocks",
           "sentiment": "neutral",
           "publisher": "Associated Press",
@@ -180,229 +243,229 @@
   ],
   "news": [
     {
-      "symbol": "FRVO",
-      "title": "مستثمرو الطرح العام الأولي لشركة Fervo Energy (FRVO): Kahn Swick & Foti ينبه المساهمين إلى دعوى جماعية - الموعد النهائي للمدعي الرئيسي هو 19 يناير 2027",
-      "title_en": "Fervo Energy (FRVO) IPO Investors: Kahn Swick & Foti Alerts Shareholders to Class Action — Lead Plaintiff Deadline January 19, 2027",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-16 | 01:21 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422321/6713/en/fervo-energy-frvo-ipo-investors-kahn-swick-foti-alerts-shareholders-to-class-action-lead-plaintiff-deadline-january-19-2027.html"
-    },
-    {
-      "symbol": "TCOM",
-      "title": "مستثمرو Trip.com (TCOM): Kahn Swick & Foti ينبه المساهمين إلى دعوى جماعية - الموعد النهائي للمدعي الرئيسي هو 29 يناير 2027",
-      "title_en": "Trip.com (TCOM) Investors: Kahn Swick & Foti Alerts Shareholders to Class Action — Lead Plaintiff Deadline January 29, 2027",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-16 | 01:21 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422320/6713/en/trip-com-tcom-investors-kahn-swick-foti-alerts-shareholders-to-class-action-lead-plaintiff-deadline-january-29-2027.html"
-    },
-    {
-      "symbol": "BABA",
-      "title": "إشعار محدود لمجموعة Alibaba Group Holding بتاريخ 19 يناير 2027، الموعد النهائي لتقديم الطلبات لرفع دعوى جماعية - اتصل بـ Lewis Kahn, Esq. في Kahn Swick & Foti, LLC، قبل الموعد النهائي لتقديم الطلبات",
-      "title_en": "Alibaba Group Holding Limited Notice of January 19, 2027 Application Deadline for Class Action Lawsuit - Contact Lewis Kahn, Esq. at Kahn Swick & Foti, LLC, Before Application Deadline",
-      "sentiment": "negative",
-      "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-16 | 01:20 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422319/6713/en/alibaba-group-holding-limited-notice-of-january-19-2027-application-deadline-for-class-action-lawsuit-contact-lewis-kahn-esq-at-kahn-swick-foti-llc-before-application-deadline.html"
-    },
-    {
-      "symbol": "MDLN",
-      "title": "مستثمرو Medline (MDLN): Kahn Swick & Foti ينبه المساهمين إلى دعوى جماعية - الموعد النهائي للمدعي الرئيسي هو 25 يناير 2027",
-      "title_en": "Medline (MDLN) Investors: Kahn Swick & Foti Alerts Shareholders to Class Action — Lead Plaintiff Deadline January 25, 2027",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-16 | 01:20 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422318/6713/en/medline-mdln-investors-kahn-swick-foti-alerts-shareholders-to-class-action-lead-plaintiff-deadline-january-25-2027.html"
-    },
-    {
-      "symbol": "SPCX",
-      "title": "أبلغت SpaceX عن حريق صغير في موقع اختبار Starbase في تكساس، دون وقوع إصابات",
-      "title_en": "SpaceX reports small fire at Starbase test site in Texas, none injured",
-      "sentiment": "neutral",
-      "publisher": "Reuters",
-      "published_at": "2026-12-16 | 01:16 AM",
-      "link": "https://www.reuters.com/business/media-telecom/spacex-reports-small-fire-starbase-test-site-texas-none-injured-2026-12-16/"
-    },
-    {
-      "symbol": "EG",
-      "title": "إشعار Everest Group, Ltd. بتاريخ 28 ديسمبر 2026، الموعد النهائي لتقديم الطلبات لرفع دعوى جماعية - اتصل بـ Lewis Kahn, Esq.",
-      "title_en": "Everest Group, Ltd. Notice of December 28, 2026 Application Deadline for Class Action Lawsuit - Contact Lewis Kahn, Esq.",
-      "sentiment": "negative",
-      "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-16 | 01:12 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422316/6713/en/everest-group-ltd-notice-of-december-28-2026-application-deadline-for-class-action-lawsuit-contact-lewis-kahn-esq-at-kahn-swick-foti-llc-before-application-deadline.html"
-    },
-    {
-      "symbol": "TDVI",
-      "title": "TDVI: فرص النمو والدخل لعام 2027",
-      "title_en": "TDVI: Growth And Income Opportunity For 2027",
+      "symbol": "ETN",
+      "title": "The Bull Case For Eaton Got Stronger: Reiterating Buy",
+      "title_en": "The Bull Case For Eaton Got Stronger: Reiterating Buy",
       "sentiment": "positive",
       "publisher": "Seeking Alpha",
-      "published_at": "2026-12-16 | 01:09 AM",
-      "link": "https://seekingalpha.com/article/4978132-tdvi-growth-and-income-opportunity-for-2027"
+      "published_at": "2026-12-16 | 06:43 AM",
+      "link": "https://seekingalpha.com/article/4978188-the-bull-case-for-eaton-got-stronger-reiterating-buy"
     },
     {
-      "symbol": "BA",
-      "title": "مستثمرو Boeing (BA): Kahn Swick & Foti ينبه المساهمين إلى دعوى جماعية - الموعد النهائي للمدعي الرئيسي هو 2 فبراير 2027",
-      "title_en": "Boeing (BA) Investors: Kahn Swick & Foti Alerts Shareholders to Class Action — Lead Plaintiff Deadline February 2, 2027",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-16 | 01:03 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422315/6713/en/boeing-ba-investors-kahn-swick-foti-alerts-shareholders-to-class-action-lead-plaintiff-deadline-february-2-2027.html"
-    },
-    {
-      "symbol": "TIGR",
-      "title": "الموعد النهائي لـ TIGR: ROSEN، مستشار المستثمرين العالمي، يشجع مستثمري UP Fintech Holding Limited على تأمين المشورة قبل الموعد النهائي المهم في 28 ديسمبر في دعوى فئة الأوراق المالية التي رفعتها الشركة لأول مرة - TIGR",
-      "title_en": "TIGR DEADLINE: ROSEN, GLOBAL INVESTOR COUNSEL, Encourages UP Fintech Holding Limited Investors to Secure Counsel Before Important December 28 Deadline in Securities Class Action First Filed by the Firm - TIGR",
-      "sentiment": "neutral",
-      "publisher": "Newsfile Corp",
-      "published_at": "2026-12-16 | 01:02 AM",
-      "link": "https://www.newsfilecorp.com/release/328876/TIGR-DEADLINE-ROSEN-GLOBAL-INVESTOR-COUNSEL-Encourages-UP-Fintech-Holding-Limited-Investors-to-Secure-Counsel-Before-Important-December-28-Deadline-in-Securities-Class-Action-First-Filed-by-the-Firm-TIGR"
-    },
-    {
-      "symbol": "NFLX",
-      "title": "لماذا يمكن لصفقة كأس العالم الضخمة من Netflix أن تغير قواعد اللعبة بالنسبة للمساهمين",
-      "title_en": "Why Netflix's Massive World Cup Deal Could Be a Game-Changer for Shareholders",
+      "symbol": "NDAQ",
+      "title": "XP Adopts Nasdaq Calypso to Support International Growth Strategy",
+      "title_en": "XP Adopts Nasdaq Calypso to Support International Growth Strategy",
       "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-16 | 01:00 AM",
-      "link": "https://www.fool.com/investing/2026/12/15/why-netflix-s-massive-world-cup-deal-could-be-a-game-changer-for-shareholders/"
-    },
-    {
-      "symbol": "LULU",
-      "title": "الموعد النهائي لشركة LULULEMON: روزن، مستشار المستثمر الماهر، يشجع شركة lululemon Athletica Inc. يجب على المستثمرين الحصول على المشورة قبل الموعد النهائي المهم في دعوى فئة الأوراق المالية - LULU",
-      "title_en": "LULULEMON DEADLINE: ROSEN, SKILLED INVESTOR COUNSEL, Encourages lululemon athletica inc. Investors to Secure Counsel Before Important Deadline in Securities Class Action - LULU",
-      "sentiment": "neutral",
       "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-16 | 12:54 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422313/673/en/lululemon-deadline-rosen-skilled-investor-counsel-encourages-lululemon-athletica-inc-investors-to-secure-counsel-before-important-deadline-in-securities-class-action-lulu.html"
+      "published_at": "2026-12-16 | 06:40 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422372/6948/en/xp-adopts-nasdaq-calypso-to-support-international-growth-strategy.html"
     },
     {
-      "symbol": "DXLG",
-      "title": "تعالج شركة FullBeauty Brands مخاوف الميزانية العمومية لمجلس إدارة Destination XL: يوافق المقرضون على تخفيض القرض لأجل إلى ما يقرب من 55 مليون دولار وتحسين شروط الديون، مما يزيد من تعزيز المجموعة لمساهمي DXL",
-      "title_en": "FullBeauty Brands Addresses Destination XL Board's Balance Sheet Concerns: Lenders Agree to Reduce Term Loan to Approximately $55 Million and Improve Debt Terms, Further Strengthening the Combination for DXL Shareholders",
+      "symbol": "CPRT",
+      "title": "Copart: Lower Cost Per Unit And Unit Growth Should Be Visible In Q1",
+      "title_en": "Copart: Lower Cost Per Unit And Unit Growth Should Be Visible In Q1",
+      "sentiment": "neutral",
+      "publisher": "Seeking Alpha",
+      "published_at": "2026-12-16 | 06:39 AM",
+      "link": "https://seekingalpha.com/article/4978187-copart-lower-cost-per-unit-and-unit-growth-should-be-visible-in-q1"
+    },
+    {
+      "symbol": "CHAT",
+      "title": "21shares Launches the 21shares OpenAI Synthetic ETP (CHAT)",
+      "title_en": "21shares Launches the 21shares OpenAI Synthetic ETP (CHAT)",
+      "sentiment": "positive",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-16 | 06:36 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422368/0/en/21shares-launches-the-21shares-openai-synthetic-etp-chat.html"
+    },
+    {
+      "symbol": "NNDNF",
+      "title": "Nidec Announces Differences between Forecast of Consolidated Financial Performance and Actual Results for the Second Quarter of the Fiscal Year Ending March 31, 2027, and Revision to the Forecast of Full-Year Consolidated Financial Performance",
+      "title_en": "Nidec Announces Differences between Forecast of Consolidated Financial Performance and Actual Results for the Second Quarter of the Fiscal Year Ending March 31, 2027, and Revision to the Forecast of Full-Year Consolidated Financial Performance",
       "sentiment": "neutral",
       "publisher": "Business Wire",
-      "published_at": "2026-12-16 | 12:53 AM",
-      "link": "https://www.businesswire.com/news/home/20261215611426/en/FullBeauty-Brands-Addresses-Destination-XL-Board%E2%80%99s-Balance-Sheet-Concerns-Lenders-Agree-to-Reduce-Term-Loan-to-Approximately-55-Million-and-Improve-Debt-Terms-Further-Strengthening-the-Combination-for-DXL-Shareholders/"
+      "published_at": "2026-12-16 | 06:36 AM",
+      "link": "https://www.businesswire.com/news/home/20261216143730/en/Nidec-Announces-Differences-between-Forecast-of-Consolidated-Financial-Performance-and-Actual-Results-for-the-Second-Quarter-of-the-Fiscal-Year-Ending-March-31-2027-and-Revision-to-the-Forecast-of-Full-Year-Consolidated-Financial-Performance/"
     },
     {
-      "symbol": "GHC",
-      "title": "13 فريق Graham Value Dividend All-Stars (GVAS) يضيء في ديسمبر",
-      "title_en": "13 Graham Value Dividend All-Stars (GVAS) Light Up December",
-      "sentiment": "positive",
-      "publisher": "Seeking Alpha",
-      "published_at": "2026-12-16 | 12:42 AM",
-      "link": "https://seekingalpha.com/article/4978129-13-graham-value-dividend-all-stars-gvas-light-up-december"
+      "symbol": "MTX",
+      "title": "Tertiary Minerals \"extremely encouraged\" by Phase 5 drilling at Mushima North",
+      "title_en": "Tertiary Minerals \"extremely encouraged\" by Phase 5 drilling at Mushima North",
+      "sentiment": "neutral",
+      "publisher": "Proactive Investors",
+      "published_at": "2026-12-16 | 06:33 AM",
+      "link": "https://www.proactiveinvestors.com/companies/news/1103648"
     },
     {
-      "symbol": "DOX",
-      "title": "أخبار المستثمر من شركة Amdocs: إذا تعرضت لخسائر في شركة Amdocs Limited (NASDAQ: DOX)، فنحن نشجعك على الاتصال بشركة Rosen Law Firm بشأن حقوقك",
-      "title_en": "Amdocs Investor News: If You Have Suffered Losses in Amdocs Limited (NASDAQ: DOX), You Are Encouraged to Contact The Rosen Law Firm About Your Rights",
-      "sentiment": "negative",
-      "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-16 | 12:32 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422312/673/en/amdocs-investor-news-if-you-have-suffered-losses-in-amdocs-limited-nasdaq-dox-you-are-encouraged-to-contact-the-rosen-law-firm-about-your-rights.html"
+      "symbol": "JCRRF",
+      "title": "LifeArc and JCR Pharmaceuticals Partner to Create Novel Blood-Brain Barrier-Penetrating Monoclonal Antibody for the Treatment of Alzheimer's Disease",
+      "title_en": "LifeArc and JCR Pharmaceuticals Partner to Create Novel Blood-Brain Barrier-Penetrating Monoclonal Antibody for the Treatment of Alzheimer's Disease",
+      "sentiment": "neutral",
+      "publisher": "Business Wire",
+      "published_at": "2026-12-16 | 06:30 AM",
+      "link": "https://www.businesswire.com/news/home/20261215426030/en/LifeArc-and-JCR-Pharmaceuticals-Partner-to-Create-Novel-Blood-Brain-Barrier-Penetrating-Monoclonal-Antibody-for-the-Treatment-of-Alzheimer%E2%80%99s-Disease/"
     },
     {
-      "symbol": "FTC",
-      "title": "تدفع Klarna 16 مليون دولار لتسوية مطالبات حماية المشتري الخاصة بلجنة التجارة الفيدرالية (FTC).",
-      "title_en": "Klarna Pays $16 Million to Settle FTC Buyer Protection Claims",
-      "sentiment": "positive",
-      "publisher": "PYMNTS",
-      "published_at": "2026-12-16 | 12:31 AM",
-      "link": "https://www.pymnts.com/legal/2026/klarna-pays-16-million-to-settle-ftc-buyer-protection-claims/"
-    },
-    {
-      "symbol": "PYPL",
-      "title": "حصل PayPal على العرض، وحصل Fiserv على الخصم - حان الوقت للتبديل إلى Fiserv",
-      "title_en": "PayPal Got The Bid, Fiserv Got The Discount - Time To Switch To Fiserv",
+      "symbol": "DEI",
+      "title": "Douglas Emmett: The 2027 Rate Reset Is Priced In, But Not The Occupancy Turn",
+      "title_en": "Douglas Emmett: The 2027 Rate Reset Is Priced In, But Not The Occupancy Turn",
       "sentiment": "neutral",
       "publisher": "Seeking Alpha",
-      "published_at": "2026-12-16 | 12:30 AM",
-      "link": "https://seekingalpha.com/article/4978128-paypal-got-the-bid-fiserv-got-the-discount-time-to-switch-to-fiserv"
+      "published_at": "2026-12-16 | 06:26 AM",
+      "link": "https://seekingalpha.com/article/4978182-douglas-emmett-2027-rate-reset-is-priced-in-but-not-occupancy-turn"
     },
     {
-      "symbol": "FULT",
-      "title": "إن التصحيح الأخير لشركة Fulton Financial يحركه السوق إلى حد كبير",
-      "title_en": "Fulton Financial's Recent Correction Is Largely Market-Driven",
+      "symbol": "ZTO",
+      "title": "3 Things Investors Should Know About ZTO Express' Q3 Earnings",
+      "title_en": "3 Things Investors Should Know About ZTO Express' Q3 Earnings",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-16 | 06:18 AM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/16/3-things-investors-should-know-about-zto-express-q3-earnings/"
+    },
+    {
+      "symbol": "BTGOF",
+      "title": "BT Group's Rescue Deal for Telecom Rival TalkTalk Cleared by U.K. Government",
+      "title_en": "BT Group's Rescue Deal for Telecom Rival TalkTalk Cleared by U.K. Government",
+      "sentiment": "positive",
+      "publisher": "WSJ",
+      "published_at": "2026-12-16 | 06:16 AM",
+      "link": "https://www.wsj.com/business/telecom/bt-groups-rescue-deal-for-telecom-rival-talktalk-cleared-by-u-k-government-16316ee3"
+    },
+    {
+      "symbol": "CLM",
+      "title": "CLM: I Think A Premium May Eventually Return",
+      "title_en": "CLM: I Think A Premium May Eventually Return",
       "sentiment": "neutral",
       "publisher": "Seeking Alpha",
-      "published_at": "2026-12-16 | 12:16 AM",
-      "link": "https://seekingalpha.com/article/4978127-fulton-financial-recent-correction-is-largely-market-driven"
+      "published_at": "2026-12-16 | 06:12 AM",
+      "link": "https://seekingalpha.com/article/4978177-clm-i-think-a-premium-may-eventually-return"
     },
     {
-      "symbol": "LAES",
-      "title": "تعلن SEALSQ عن طرح مباشر مسجل بقيمة 150.0 مليون دولار",
-      "title_en": "SEALSQ Announces $150.0 Million Registered Direct Offering",
-      "sentiment": "negative",
-      "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-16 | 12:10 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422310/0/en/sealsq-announces-150-0-million-registered-direct-offering.html"
+      "symbol": "IMMPF",
+      "title": "ImmuPharma and Avion seek FDA meeting on $20m P140 trial",
+      "title_en": "ImmuPharma and Avion seek FDA meeting on $20m P140 trial",
+      "sentiment": "positive",
+      "publisher": "Proactive Investors",
+      "published_at": "2026-12-16 | 06:12 AM",
+      "link": "https://www.proactiveinvestors.com/companies/news/1103647"
+    },
+    {
+      "symbol": "NNDNF",
+      "title": "Nidec Announces Financial Results for Fiscal First Quarter Ended June 30, 2026",
+      "title_en": "Nidec Announces Financial Results for Fiscal First Quarter Ended June 30, 2026",
+      "sentiment": "neutral",
+      "publisher": "Business Wire",
+      "published_at": "2026-12-16 | 06:12 AM",
+      "link": "https://www.businesswire.com/news/home/20261216076361/en/Nidec-Announces-Financial-Results-for-Fiscal-First-Quarter-Ended-June-30-2026/"
     },
     {
       "symbol": "NVDA",
-      "title": "يعترف رئيس Nvidia بوجود المزيد من الشؤون – مع انخفاض الأسهم بشكل أكبر",
-      "title_en": "Nvidia boss admits having more affairs - as shares fall further",
-      "sentiment": "negative",
-      "publisher": "Skynews",
-      "published_at": "2026-12-16 | 12:07 AM",
-      "link": "https://news.sky.com/story/nvidia-boss-jensen-huang-admits-having-more-affairs-as-shares-fall-further-13624280"
+      "title": "Where Will Nvidia Stock Be in 3 Years?",
+      "title_en": "Where Will Nvidia Stock Be in 3 Years?",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-16 | 06:10 AM",
+      "link": "https://www.fool.com/investing/2026/12/16/where-will-nvidia-stock-be-in-3-years/"
     },
     {
-      "symbol": "HDV",
-      "title": "تبدو شركة Assembly Biosciences رخيصة الثمن قبل نتائج HDV",
-      "title_en": "Assembly Biosciences Looks Cheap Ahead Of Its HDV Results",
+      "symbol": "NNDNF",
+      "title": "Nidec Announces Financial Results for Fiscal Second Quarter and Six Months Ended September 30, 2026",
+      "title_en": "Nidec Announces Financial Results for Fiscal Second Quarter and Six Months Ended September 30, 2026",
+      "sentiment": "neutral",
+      "publisher": "Business Wire",
+      "published_at": "2026-12-16 | 06:03 AM",
+      "link": "https://www.businesswire.com/news/home/20261216869982/en/Nidec-Announces-Financial-Results-for-Fiscal-Second-Quarter-and-Six-Months-Ended-September-30-2026/"
+    },
+    {
+      "symbol": "APXC",
+      "title": "Apex Announces Successful Completion of 2026 Drilling Operations and Prepares for Mineral Resource Estimation at Rift",
+      "title_en": "Apex Announces Successful Completion of 2026 Drilling Operations and Prepares for Mineral Resource Estimation at Rift",
+      "sentiment": "neutral",
+      "publisher": "ACCESS Newswire",
+      "published_at": "2026-12-16 | 06:01 AM",
+      "link": "https://www.accessnewswire.com/newsroom/en/metals-and-mining/apex-announces-successful-completion-of-2026-drilling-operations-and-prepares-for-1554163"
+    },
+    {
+      "symbol": "BCKIF",
+      "title": "Fairbanks Morse Defense's Truflo Marine Signs MOU with Babcock to Enhance Support for Fleet Availability",
+      "title_en": "Fairbanks Morse Defense's Truflo Marine Signs MOU with Babcock to Enhance Support for Fleet Availability",
+      "sentiment": "neutral",
+      "publisher": "Business Wire",
+      "published_at": "2026-12-16 | 06:01 AM",
+      "link": "https://www.businesswire.com/news/home/20261216965106/en/Fairbanks-Morse-Defenses-Truflo-Marine-Signs-MOU-with-Babcock-to-Enhance-Support-for-Fleet-Availability/"
+    },
+    {
+      "symbol": "GXO",
+      "title": "GXO Deploys Tailored Locus Robotics Solution to Boost Productivity and Support Growth for GB Brands in the Netherlands",
+      "title_en": "GXO Deploys Tailored Locus Robotics Solution to Boost Productivity and Support Growth for GB Brands in the Netherlands",
+      "sentiment": "positive",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-16 | 06:00 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422358/0/en/gxo-deploys-tailored-locus-robotics-solution-to-boost-productivity-and-support-growth-for-gb-brands-in-the-netherlands.html"
+    },
+    {
+      "symbol": "MAN",
+      "title": "ManpowerGroup: An Ambitious Transformation And Innovation Strategy That Showed Results In Q3",
+      "title_en": "ManpowerGroup: An Ambitious Transformation And Innovation Strategy That Showed Results In Q3",
       "sentiment": "neutral",
       "publisher": "Seeking Alpha",
-      "published_at": "2026-12-16 | 12:04 AM",
-      "link": "https://seekingalpha.com/article/4978126-assembly-biosciences-looks-cheap-ahead-of-its-hdv-results"
+      "published_at": "2026-12-16 | 05:53 AM",
+      "link": "https://seekingalpha.com/article/4978174-manpower-stock-ambitious-transformation-and-innovation-strategy-showed-results-in-q3"
     },
     {
-      "symbol": "BNO",
-      "title": "أسعار النفط ترتفع بفعل سحب المخزونات الأمريكية",
-      "title_en": "Oil prices edge higher on US inventory draw",
+      "symbol": "RNSHF",
+      "title": "Renishaw forecasts revenue growth of over 30% as semiconductor and defence demand strengthens",
+      "title_en": "Renishaw forecasts revenue growth of over 30% as semiconductor and defence demand strengthens",
       "sentiment": "positive",
-      "publisher": "Reuters",
-      "published_at": "2026-12-16 | 12:04 AM",
-      "link": "https://www.reuters.com/business/energy/oil-prices-edge-higher-us-inventory-draw-2026-12-16/"
-    },
-    {
-      "symbol": "BLLN",
-      "title": "أخبار المستثمرين: BillionToOne, Inc.: إذا تعرضت لخسائر في شركة BillionToOne, Inc. (NASDAQ: BLLN)، فنحن نشجعك على الاتصال بمكتب Rosen للمحاماة بخصوص حقوقك",
-      "title_en": "BillionToOne, Inc. Investor News: If You Have Suffered Losses in BillionToOne, Inc. (NASDAQ: BLLN), You Are Encouraged to Contact The Rosen Law Firm About Your Rights",
-      "sentiment": "negative",
-      "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-16 | 12:03 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422309/673/en/billiontoone-inc-investor-news-if-you-have-suffered-losses-in-billiontoone-inc-nasdaq-blln-you-are-encouraged-to-contact-the-rosen-law-firm-about-your-rights.html"
-    },
-    {
-      "symbol": "TENX",
-      "title": "الموعد النهائي النهائي لـ TENX: ROSEN، مستشار المستثمرين الموثوق بهم، يشجع مستثمري Tenax Therapeutics, Inc. على الحصول على المشورة قبل الموعد النهائي المهم في 28 ديسمبر في دعوى جماعية للأوراق المالية - TENX",
-      "title_en": "TENX FINAL DEADLINE: ROSEN, TRUSTED INVESTOR COUNSEL, Encourages Tenax Therapeutics, Inc. Investors to Secure Counsel Before Important December 28 Deadline in Securities Class Action - TENX",
-      "sentiment": "neutral",
-      "publisher": "Newsfile Corp",
-      "published_at": "2026-12-16 | 12:02 AM",
-      "link": "https://www.newsfilecorp.com/release/328872/TENX-FINAL-DEADLINE-ROSEN-TRUSTED-INVESTOR-COUNSEL-Encourages-Tenax-Therapeutics-Inc.-Investors-to-Secure-Counsel-Before-Important-December-28-Deadline-in-Securities-Class-Action-TENX"
+      "publisher": "Proactive Investors",
+      "published_at": "2026-12-16 | 05:52 AM",
+      "link": "https://www.proactiveinvestors.com/companies/news/1103642"
     },
     {
       "symbol": "NVDA",
-      "title": "التوقع: سوف يستعيد سهم Nvidia أعلى مستوى قياسي له في أكتوبر بحلول يونيو 2028",
-      "title_en": "Prediction: Nvidia Stock Will Recover Its October Record High by June 2028",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-16 | 12:00 AM",
-      "link": "https://www.fool.com/investing/2026/12/15/prediction-nvidia-stock-will-recover-its-october-record-high-by-june-2028/"
+      "title": "Nvidia Shares Plunge 50% From High Over Jensen Huang Scandals",
+      "title_en": "Nvidia Shares Plunge 50% From High Over Jensen Huang Scandals",
+      "sentiment": "negative",
+      "publisher": "Bloomberg Markets and Finance",
+      "published_at": "2026-12-16 | 05:51 AM",
+      "link": "https://www.youtube.com/watch?v=_bULQmP_WX4"
     },
     {
-      "symbol": "MU",
-      "title": "تقارير ميكرون يوم الخميس. يقول التاريخ ما يفعله سهم Sandisk عادةً في اليوم التالي.",
-      "title_en": "Micron Reports on Thursday. History Says What Sandisk Stock Usually Does the Day After.",
+      "symbol": "NVDA",
+      "title": "Nvidia Is Now Down More Than 50%. History Says This Is What Happens Next",
+      "title_en": "Nvidia Is Now Down More Than 50%. History Says This Is What Happens Next",
       "sentiment": "neutral",
       "publisher": "The Motley Fool",
-      "published_at": "2026-12-16 | 12:00 AM",
-      "link": "https://www.fool.com/investing/2026/12/15/micron-reports-on-thursday-history-says-what-sandisk-stock-usually-does-the-day-after/"
+      "published_at": "2026-12-16 | 05:45 AM",
+      "link": "https://www.fool.com/investing/2026/12/16/nvidia-is-now-down-more-than-50-history-says-this-is-when-it-will-recover-those-losse/"
+    },
+    {
+      "symbol": "VLE",
+      "title": "Valeura Energy Inc. Announces Successful Nong Yao Drilling From New Well Slots",
+      "title_en": "Valeura Energy Inc. Announces Successful Nong Yao Drilling From New Well Slots",
+      "sentiment": "neutral",
+      "publisher": "ACCESS Newswire",
+      "published_at": "2026-12-16 | 05:45 AM",
+      "link": "https://www.accessnewswire.com/newsroom/en/oil-gas-and-energy/valeura-energy-inc.-announces-successful-nong-yao-drilling-from-new-well-slots-1554375"
+    },
+    {
+      "symbol": "CSTE",
+      "title": "Caesarstone Files Voluntary Chapter 11 in the U.S. in Support of Ongoing Operations and to Facilitate Sale Process",
+      "title_en": "Caesarstone Files Voluntary Chapter 11 in the U.S. in Support of Ongoing Operations and to Facilitate Sale Process",
+      "sentiment": "neutral",
+      "publisher": "Business Wire",
+      "published_at": "2026-12-16 | 05:44 AM",
+      "link": "https://www.businesswire.com/news/home/20261215272714/en/Caesarstone-Files-Voluntary-Chapter-11-in-the-U.S.-in-Support-of-Ongoing-Operations-and-to-Facilitate-Sale-Process/"
+    },
+    {
+      "symbol": "ANT",
+      "title": "Anthropic shares jump 4% overnight over new model buzz",
+      "title_en": "Anthropic shares jump 4% overnight over new model buzz",
+      "sentiment": "positive",
+      "publisher": "Invezz",
+      "published_at": "2026-12-16 | 05:43 AM",
+      "link": "https://invezz.com/news/2026/12/16/anthropic-shares-jump-4-overnight-over-new-model-buzz/"
     }
   ],
   "history": [],
