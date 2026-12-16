@@ -1,13 +1,13 @@
 {
   "date": "2026-12-17",
   "ny_date": "2026-12-16",
-  "updated_at": "2026-12-17 | 12:17 AM بتوقيت السعودية (أفتر-آورز (After-Hours))",
+  "updated_at": "2026-12-17 | 12:23 AM بتوقيت السعودية (أفتر-آورز (After-Hours))",
   "session": "أفتر-آورز (After-Hours)",
   "stocks": [
     {
       "symbol": "RBNE",
       "name": "Robin Energy Ltd.",
-      "price": 1.07,
+      "price": 1.004,
       "track": "pivot",
       "status": "تطرف بيعي حاد (شمعة دوجي + جفاف سيولة + تباطؤ MACD)",
       "session": "after",
@@ -96,7 +96,7 @@
       "target20": 1.866,
       "target30": 2.022,
       "sector": "Commercial Services",
-      "scanned_at": "12:18 AM",
+      "scanned_at": "12:23 AM",
       "news": [
         {
           "title": "تعلن شركة iSpecimen عن إغلاق طرح عام بقيمة 5 ملايين دولار أمريكي للأسهم العادية والمذكرات الممولة مسبقًا",
@@ -107,7 +107,7 @@
           "link": "https://www.globenewswire.com/news-release/2026/08/07/3341397/0/en/ispecimen-inc-announces-closing-of-5-million-public-offering-of-common-stock-and-pre-funded-warrants.html"
         },
         {
-          "title": "تعمل شركة إي إف هوتون وشركاه كوكيل طرح حصري لطرح عام بقيمة 5.0 ملايين دولار أمريكي لشركة iSpecimen",
+          "title": "تعمل شركة إي إف هوتون وشركاه كوكيل طرح حصري لطرح عام بقيمة 5.0 مليون دولار أمريكي لشركة iSpecimen",
           "title_en": "E.F. Hutton & Co. Acts as Acts as Exclusive Placement Agent for $5.0 Million Public Offering for iSpecimen",
           "sentiment": "positive",
           "publisher": "GlobeNewswire Inc.",
@@ -198,7 +198,7 @@
     {
       "symbol": "TPET",
       "name": "Trio Petroleum Corp",
-      "price": 1.504,
+      "price": 1.49,
       "track": "momentum",
       "status": "بداية انطلاقة زخم (+7%)",
       "session": "after",
@@ -217,11 +217,11 @@
       "former_runner": false,
       "max_spike": 29.0,
       "ce_exchange": "nasdaq",
-      "entry": 1.481,
-      "stop": 1.333,
-      "target10": 1.629,
-      "target20": 1.777,
-      "target30": 1.925,
+      "entry": 1.468,
+      "stop": 1.321,
+      "target10": 1.615,
+      "target20": 1.762,
+      "target30": 1.908,
       "sector": "Oil & Gas E&P",
       "scanned_at": "12:06 AM",
       "news": [
@@ -257,71 +257,7 @@
       "score": 87.0,
       "confidence_pct": 83,
       "confidence_grade": "A+ (زخم قيادي)",
-      "forecast": "توقع استمرار الموجة نحو هدف $1.777 (+20%)، بشرط الثبات أعلى VWAP ($1.463) وعدم كسر وقف $1.333."
-    },
-    {
-      "symbol": "APUS",
-      "name": "Apimeds Pharmaceuticals US Inc",
-      "price": 3.257,
-      "track": "momentum",
-      "status": "بداية انطلاقة زخم (+6%)",
-      "session": "after",
-      "power_hour": false,
-      "rsi": 54.0,
-      "ma20": 2.952,
-      "vwap": 3.158,
-      "rvol": 0.13,
-      "macd_bullish": true,
-      "red_flag": false,
-      "float": "821K",
-      "volume": "110K",
-      "float_rotation": 0.16,
-      "r1": 3.43,
-      "breakdown_head": 4.28,
-      "former_runner": true,
-      "max_spike": 282.0,
-      "ce_exchange": "nasdaq",
-      "entry": 3.208,
-      "stop": 2.887,
-      "target10": 3.529,
-      "target20": 3.85,
-      "target30": 4.17,
-      "sector": "Drug Manufacturers - Specialty & Generic",
-      "scanned_at": "12:18 AM",
-      "news": [
-        {
-          "title": "شركة MindWave Innovations Inc. بالولايات المتحدة الأمريكية وSkalup Capital Advance BlockAssure كشركة عالمية لتكنولوجيا التأمين مدعومة من MindChain",
-          "title_en": "MindWave Innovations Inc. USA and Skalup Capital Advance BlockAssure as a Global InsurTech Company Powered by MindChain",
-          "sentiment": "neutral",
-          "publisher": "GlobeNewswire Inc.",
-          "published_at": "2026-12-07 | 05:30 AM",
-          "link": "https://www.globenewswire.com/news-release/2026/12/07/3416019/0/en/mindwave-innovations-inc-usa-and-skalup-capital-advance-blockassure-as-a-global-insurtech-company-powered-by-mindchain.html"
-        },
-        {
-          "title": "MindWave Innovations توقع اتفاقية مع Digital Prizm لبناء وتشغيل VishwasChain للروبوتات البشرية",
-          "title_en": "MindWave Innovations Signs Agreement with Digital Prizm to Build and Operate VishwasChain for Humanoid Robots",
-          "sentiment": "positive",
-          "publisher": "GlobeNewswire Inc.",
-          "published_at": "2026-11-30 | 02:00 AM",
-          "link": "https://www.globenewswire.com/news-release/2026/11/29/3411602/0/en/mindwave-innovations-signs-agreement-with-digital-prizm-to-build-and-operate-vishwaschain-for-humanoid-robots.html"
-        },
-        {
-          "title": "توقع شركة MindWave Innovations 3 اتفاقيات لشبكة العملاء في 10 أيام، مما يؤدي إلى توسيع نطاق MindChain ليشمل تمويل المناخ والإعلام الرياضي والتأمين؛ توفر شركة Apimeds Pharmaceuticals US الإفصاح الأمريكي المطلوب في بورصة نيويورك",
-          "title_en": "MindWave Innovations Signs 3 Client Network Agreements in 10 Days, Extending MindChain into Climate Finance, Sports Media and Insurance; Apimeds Pharmaceuticals US Provides Required NYSE American Disclosure",
-          "sentiment": "negative",
-          "publisher": "GlobeNewswire Inc.",
-          "published_at": "2026-10-10 | 01:00 AM",
-          "link": "https://www.globenewswire.com/news-release/2026/10/09/3378406/0/en/mindwave-innovations-signs-3-client-network-agreements-in-10-days-extending-mindchain-into-climate-finance-sports-media-and-insurance-apimeds-pharmaceuticals-us-provides-required-n.html"
-        }
-      ],
-      "short_avail": "60K",
-      "short_avail_num": 60000,
-      "borrow_fee": "458.6%",
-      "borrow_fee_num": 458.6,
-      "score": 85.0,
-      "confidence_pct": 82,
-      "confidence_grade": "A+ (زخم قيادي)",
-      "forecast": "توقع استمرار الموجة نحو هدف $3.85 (+20%)، بشرط الثبات أعلى VWAP ($3.158) وعدم كسر وقف $2.887."
+      "forecast": "توقع استمرار الموجة نحو هدف $1.762 (+20%)، بشرط الثبات أعلى VWAP ($1.463) وعدم كسر وقف $1.321."
     },
     {
       "symbol": "MOVE",
@@ -386,12 +322,76 @@
       "confidence_pct": 81,
       "confidence_grade": "A+ (زخم قيادي)",
       "forecast": "توقع استمرار الموجة نحو هدف $3.716 (+20%)، بشرط الثبات أعلى VWAP ($2.941) وعدم كسر وقف $2.787."
+    },
+    {
+      "symbol": "VMAR",
+      "name": "Vision Marine Technologies Inc",
+      "price": 5.425,
+      "track": "momentum",
+      "status": "بداية انطلاقة زخم (+16%)",
+      "session": "after",
+      "power_hour": false,
+      "rsi": 55.8,
+      "ma20": 4.331,
+      "vwap": 5.322,
+      "rvol": 2.86,
+      "macd_bullish": true,
+      "red_flag": false,
+      "float": "716K",
+      "volume": "29K",
+      "float_rotation": 0.04,
+      "r1": 5.78,
+      "breakdown_head": null,
+      "former_runner": true,
+      "max_spike": 81.0,
+      "ce_exchange": "nasdaq",
+      "entry": 5.344,
+      "stop": 4.81,
+      "target10": 5.878,
+      "target20": 6.413,
+      "target30": 6.947,
+      "sector": "Recreational Vehicles",
+      "scanned_at": "12:23 AM",
+      "news": [
+        {
+          "title": "تعلن شركة Vision Marine Technologies عن التقسيم العكسي للأسهم",
+          "title_en": "Vision Marine Technologies Announces Reverse Stock Split",
+          "sentiment": "negative",
+          "publisher": "Benzinga",
+          "published_at": "2026-06-15 | 06:42 PM",
+          "link": "https://www.benzinga.com/pressreleases/26/06/n53201340/vision-marine-technologies-announces-reverse-stock-split?utm_source=benzinga_taxonomy&utm_medium=rss_feed_free&utm_content=taxonomy_rss&utm_campaign=channel"
+        },
+        {
+          "title": "تواصل شركة Vision Marine Technologies تطوير Refined P PowerPack للتطبيقات العائمة",
+          "title_en": "Vision Marine Technologies Continues Development of Refined P PowerPack for Pontoon Applications",
+          "sentiment": "neutral",
+          "publisher": "Benzinga",
+          "published_at": "2026-05-28 | 01:30 PM",
+          "link": "https://www.benzinga.com/pressreleases/26/05/n52832198/vision-marine-technologies-continues-development-of-refined-p-powerpack-for-pontoon-applications?utm_source=benzinga_taxonomy&utm_medium=rss_feed_free&utm_content=taxonomy_rss&utm_campaign=channel"
+        },
+        {
+          "title": "شركة Vision Marine Technologies ستبدأ التداول في بورصة TSX Venture Exchange",
+          "title_en": "Vision Marine Technologies to Commence Trading on TSX Venture Exchange",
+          "sentiment": "positive",
+          "publisher": "Benzinga",
+          "published_at": "2026-04-29 | 11:30 PM",
+          "link": "https://www.benzinga.com/pressreleases/26/04/n52152682/vision-marine-technologies-to-commence-trading-on-tsx-venture-exchange?utm_source=benzinga_taxonomy&utm_medium=rss_feed_free&utm_content=taxonomy_rss&utm_campaign=channel"
+        }
+      ],
+      "short_avail": "45K",
+      "short_avail_num": 45000,
+      "borrow_fee": "92.9%",
+      "borrow_fee_num": 92.9,
+      "score": 81.0,
+      "confidence_pct": 80,
+      "confidence_grade": "A (زخم قوي)",
+      "forecast": "توقع استمرار الموجة نحو هدف $6.413 (+20%)، بشرط الثبات أعلى VWAP ($5.322) وعدم كسر وقف $4.81."
     }
   ],
   "news": [
     {
       "symbol": "ARGX",
-      "title": "شركة argenx تكمل عملية الاستحواذ على شركة Unnatural Products, Inc.",
+      "title": "argenx تكمل عملية الاستحواذ على شركة Unnatural Products, Inc.",
       "title_en": "argenx Completes Acquisition of Unnatural Products, Inc.",
       "sentiment": "positive",
       "publisher": "GlobeNewswire Inc.",
@@ -517,7 +517,7 @@
     },
     {
       "symbol": "ANT",
-      "title": "التنبؤ: استثمار بقيمة 10,000 دولار أمريكي في الأعمال الإنسانية التي يتم تصنيعها الآن سيكون يستحق هذا المبلغ الكبير بحلول نهاية عام 2027",
+      "title": "التوقع: استثمار بقيمة 10,000 دولار أمريكي في الأعمال الإنسانية التي تم صنعها الآن سيكون يستحق هذا المبلغ الكبير بحلول نهاية عام 2027",
       "title_en": "Prediction: A $10,000 Investment in Anthropic Made Now Will Be Worth This Much by the End of 2027",
       "sentiment": "neutral",
       "publisher": "The Motley Fool",
