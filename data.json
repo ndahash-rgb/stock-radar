@@ -1,7 +1,7 @@
 {
   "date": "2026-12-17",
   "ny_date": "2026-12-16",
-  "updated_at": "2026-12-17 | 12:32 AM بتوقيت السعودية (أفتر-آورز (After-Hours))",
+  "updated_at": "2026-12-17 | 12:36 AM بتوقيت السعودية (أفتر-آورز (After-Hours))",
   "session": "أفتر-آورز (After-Hours)",
   "stocks": [
     {
@@ -96,7 +96,7 @@
       "target20": 6.413,
       "target30": 6.947,
       "sector": "Recreational Vehicles",
-      "scanned_at": "12:32 AM",
+      "scanned_at": "12:37 AM",
       "news": [
         {
           "title": "تعلن شركة Vision Marine Technologies عن التقسيم العكسي للأسهم",
@@ -136,7 +136,7 @@
   "news": [
     {
       "symbol": "ARGX",
-      "title": "argenx تكمل عملية الاستحواذ على شركة Unnatural Products, Inc.",
+      "title": "شركة argenx تكمل عملية الاستحواذ على شركة Unnatural Products, Inc.",
       "title_en": "argenx Completes Acquisition of Unnatural Products, Inc.",
       "sentiment": "positive",
       "publisher": "GlobeNewswire Inc.",
@@ -262,7 +262,7 @@
     },
     {
       "symbol": "ANT",
-      "title": "التوقع: استثمار بقيمة 10,000 دولار أمريكي في الأعمال الإنسانية التي تم صنعها الآن سيكون يستحق هذا المبلغ الكبير بحلول نهاية عام 2027",
+      "title": "التنبؤ: استثمار بقيمة 10,000 دولار أمريكي في الأعمال الإنسانية التي يتم تصنيعها الآن سيكون يستحق هذا المبلغ الكبير بحلول نهاية عام 2027",
       "title_en": "Prediction: A $10,000 Investment in Anthropic Made Now Will Be Worth This Much by the End of 2027",
       "sentiment": "neutral",
       "publisher": "The Motley Fool",
