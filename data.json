@@ -1,7 +1,7 @@
 {
   "date": "2026-12-16",
   "ny_date": "2026-12-15",
-  "updated_at": "2026-12-16 | 06:02 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "updated_at": "2026-12-16 | 06:11 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "stocks": [
     {
@@ -30,7 +30,7 @@
       "target20": 2.684,
       "target30": 2.908,
       "sector": "Other Consumer Services",
-      "scanned_at": "06:03 AM",
+      "scanned_at": "06:11 AM",
       "news": [
         {
           "title": "الأسهم الخمسة الأكثر تداولًا في مؤشر S&P 500 خلال ساعات الليل منذ بدء التداول على مدار 23/5",
@@ -76,7 +76,7 @@
       "target20": 0.641,
       "target30": 0.694,
       "sector": "Computer Software: Prepackaged Software",
-      "scanned_at": "06:03 AM",
+      "scanned_at": "06:11 AM",
       "news": [
         {
           "title": "أسهم SEGG تخسر 15% بسبب العلامات التجارية لشركة White Diamond، وهي عملية احتيال من \"شركة وهمية\".",
@@ -138,7 +138,7 @@
       "target20": 4.772,
       "target30": 5.17,
       "sector": "Packaged Foods",
-      "scanned_at": "06:03 AM",
+      "scanned_at": "06:11 AM",
       "news": [
         {
           "title": "BC-الأسهم الأكثر نشاطًا",
@@ -177,6 +177,33 @@
   ],
   "news": [
     {
+      "symbol": "BA",
+      "title": "مستثمرو Boeing (BA): Kahn Swick & Foti ينبه المساهمين إلى دعوى جماعية - الموعد النهائي للمدعي الرئيسي هو 2 فبراير 2027",
+      "title_en": "Boeing (BA) Investors: Kahn Swick & Foti Alerts Shareholders to Class Action — Lead Plaintiff Deadline February 2, 2027",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-16 | 01:03 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422315/6713/en/boeing-ba-investors-kahn-swick-foti-alerts-shareholders-to-class-action-lead-plaintiff-deadline-february-2-2027.html"
+    },
+    {
+      "symbol": "TIGR",
+      "title": "الموعد النهائي لـ TIGR: ROSEN، مستشار المستثمرين العالمي، يشجع مستثمري UP Fintech Holding Limited على تأمين المشورة قبل الموعد النهائي المهم في 28 ديسمبر في دعوى فئة الأوراق المالية التي رفعتها الشركة لأول مرة - TIGR",
+      "title_en": "TIGR DEADLINE: ROSEN, GLOBAL INVESTOR COUNSEL, Encourages UP Fintech Holding Limited Investors to Secure Counsel Before Important December 28 Deadline in Securities Class Action First Filed by the Firm - TIGR",
+      "sentiment": "neutral",
+      "publisher": "Newsfile Corp",
+      "published_at": "2026-12-16 | 01:02 AM",
+      "link": "https://www.newsfilecorp.com/release/328876/TIGR-DEADLINE-ROSEN-GLOBAL-INVESTOR-COUNSEL-Encourages-UP-Fintech-Holding-Limited-Investors-to-Secure-Counsel-Before-Important-December-28-Deadline-in-Securities-Class-Action-First-Filed-by-the-Firm-TIGR"
+    },
+    {
+      "symbol": "NFLX",
+      "title": "لماذا يمكن لصفقة كأس العالم الضخمة من Netflix أن تغير قواعد اللعبة بالنسبة للمساهمين",
+      "title_en": "Why Netflix's Massive World Cup Deal Could Be a Game-Changer for Shareholders",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-16 | 01:00 AM",
+      "link": "https://www.fool.com/investing/2026/12/15/why-netflix-s-massive-world-cup-deal-could-be-a-game-changer-for-shareholders/"
+    },
+    {
       "symbol": "LULU",
       "title": "الموعد النهائي لشركة LULULEMON: روزن، مستشار المستثمر الماهر، يشجع شركة lululemon Athletica Inc. يجب على المستثمرين الحصول على المشورة قبل الموعد النهائي المهم في دعوى فئة الأوراق المالية - LULU",
       "title_en": "LULULEMON DEADLINE: ROSEN, SKILLED INVESTOR COUNSEL, Encourages lululemon athletica inc. Investors to Secure Counsel Before Important Deadline in Securities Class Action - LULU",
@@ -184,6 +211,15 @@
       "publisher": "GlobeNewsWire",
       "published_at": "2026-12-16 | 12:54 AM",
       "link": "https://www.globenewswire.com/news-release/2026/12/16/3422313/673/en/lululemon-deadline-rosen-skilled-investor-counsel-encourages-lululemon-athletica-inc-investors-to-secure-counsel-before-important-deadline-in-securities-class-action-lulu.html"
+    },
+    {
+      "symbol": "DXLG",
+      "title": "تعالج شركة FullBeauty Brands مخاوف الميزانية العمومية لمجلس إدارة Destination XL: يوافق المقرضون على تخفيض القرض لأجل إلى ما يقرب من 55 مليون دولار وتحسين شروط الديون، مما يزيد من تعزيز المجموعة لمساهمي DXL",
+      "title_en": "FullBeauty Brands Addresses Destination XL Board's Balance Sheet Concerns: Lenders Agree to Reduce Term Loan to Approximately $55 Million and Improve Debt Terms, Further Strengthening the Combination for DXL Shareholders",
+      "sentiment": "neutral",
+      "publisher": "Business Wire",
+      "published_at": "2026-12-16 | 12:53 AM",
+      "link": "https://www.businesswire.com/news/home/20261215611426/en/FullBeauty-Brands-Addresses-Destination-XL-Board%E2%80%99s-Balance-Sheet-Concerns-Lenders-Agree-to-Reduce-Term-Loan-to-Approximately-55-Million-and-Improve-Debt-Terms-Further-Strengthening-the-Combination-for-DXL-Shareholders/"
     },
     {
       "symbol": "GHC",
@@ -364,42 +400,6 @@
       "publisher": "247 Wallst",
       "published_at": "2026-12-15 | 11:43 PM",
       "link": "https://247wallst.com/investing/cryptocurrency/2026/12/15/how-much-pepe-coin-and-trump-meme-coin-would-you-need-to-become-a-millionaire/"
-    },
-    {
-      "symbol": "السوق العام",
-      "title": "تأتي خطة Medigap Plan G عالية الخصم مع خصم بقيمة 3050 دولارًا في عام 2027. وإليك مقدار SPHD اللازم لتغطيتها",
-      "title_en": "High-Deductible Medigap Plan G Comes With a $3,050 Deductible in 2027. Here’s How Much SPHD It Takes to Cover It",
-      "sentiment": "neutral",
-      "publisher": "247 Wallst",
-      "published_at": "2026-12-15 | 11:33 PM",
-      "link": "https://247wallst.com/investing/etf/2026/12/15/high-deductible-medigap-plan-g-comes-with-a-3050-deductible-in-2027-heres-how-much-sphd-it-takes-to-cover-it/"
-    },
-    {
-      "symbol": "ANT",
-      "title": "وول ستريت متفقة (تقريبًا) على أن الإنسانية تستحق الشراء. هل يجب عليك الشراء أيضًا؟",
-      "title_en": "Wall Street Is (Nearly) Unanimous: Anthropic Is a Buy. Should You Buy Too?",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-15 | 11:30 PM",
-      "link": "https://www.fool.com/investing/2026/12/15/wall-street-is-nearly-unanimous-anthropic-is-a-buy-should-you-buy-too/"
-    },
-    {
-      "symbol": "السوق العام",
-      "title": "ما الذي قد يتطلبه الأمر لكي تصل Chainlink وHyperliquid وHedera إلى مستويات قياسية جديدة؟",
-      "title_en": "What Would It Take for Chainlink, Hyperliquid and Hedera to Hit New Highs?",
-      "sentiment": "neutral",
-      "publisher": "247 Wallst",
-      "published_at": "2026-12-15 | 11:27 PM",
-      "link": "https://247wallst.com/investing/cryptocurrency/2026/12/15/what-would-it-take-for-chainlink-hyperliquid-and-hedera-to-hit-new-highs/"
-    },
-    {
-      "symbol": "GOOG",
-      "title": "عندما طلب الذكاء الاصطناعي من جوجل من مراهقة أن تقطع علاقة والديها",
-      "title_en": "When Google's AI Told a Teen to Cut Off Her Parents",
-      "sentiment": "negative",
-      "publisher": "WSJ",
-      "published_at": "2026-12-15 | 11:20 PM",
-      "link": "https://www.wsj.com/tech/ai/when-googles-ai-told-a-teen-to-cut-off-her-parents-284f8a6d"
     }
   ],
   "history": [
