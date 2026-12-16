@@ -1,8 +1,8 @@
 {
   "date": "2026-12-16",
   "ny_date": "2026-12-16",
-  "updated_at": "2026-12-16 | 11:54 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
-  "session": "السوق مغلق (إعداد للجلسة القادمة)",
+  "updated_at": "2026-12-16 | 12:50 PM بتوقيت السعودية (بري-ماركت (Pre-Market))",
+  "session": "بري-ماركت (Pre-Market)",
   "stocks": [
     {
       "symbol": "ZCMD",
@@ -10,15 +10,15 @@
       "price": 2.33,
       "track": "pivot",
       "status": "تطرف بيعي حاد (شمعة دوجي + جفاف سيولة + تباطؤ MACD)",
-      "session": "closed",
+      "session": "pre",
       "rsi": 16.0,
       "ma20": 45.335,
       "vwap": 3.444,
       "macd_bullish": true,
       "red_flag": false,
       "float": "101K",
-      "volume": "357K",
-      "float_rotation": 3.55,
+      "volume": "0",
+      "float_rotation": 0.0,
       "r1": 2.82,
       "breakdown_head": 3.32,
       "former_runner": true,
@@ -30,10 +30,10 @@
       "target20": 2.684,
       "target30": 2.908,
       "sector": "Other Consumer Services",
-      "scanned_at": "11:54 AM",
+      "scanned_at": "12:51 PM",
       "news": [
         {
-          "title": "The 5 most-traded S&P 500 stocks during overnight hours since 23/5 trading began",
+          "title": "الأسهم الخمسة الأكثر تداولًا في مؤشر S&P 500 خلال ساعات الليل منذ بدء التداول على مدار 23/5",
           "title_en": "The 5 most-traded S&P 500 stocks during overnight hours since 23/5 trading began",
           "sentiment": "neutral",
           "publisher": "MarketWatch",
@@ -48,71 +48,8 @@
       "score": 92.0,
       "confidence_pct": 85,
       "confidence_grade": "A+ (ارتكاز مكتمل)",
-      "forecast": "توقع ارتداد فني نحو $2.684 (+20%) ومقاومة $2.82، بشرط تماسك السعر في منطقة الطلب ($2.237) وعدم كسر وقف $2.058.",
+      "forecast": "توقع ارتداد فني نحو $2.684 (+20%) ومقاومة $2.82، بشرط تماسك السعر في منطقة الطلب ($2.237) وعدم كسر وقف $2.058. (⚠️ سيولة جافة جداً - استخدم أمر محدد Limit وتجنب الشراء بأمر سوق)",
       "last_5m_green": false
-    },
-    {
-      "symbol": "YFOR",
-      "name": "YYForce Inc. Class A Ordinary Shares",
-      "price": 0.9,
-      "track": "momentum",
-      "status": "انفجار زخم (+27%)",
-      "session": "closed",
-      "rsi": 51.3,
-      "ma20": 1.043,
-      "vwap": 0.851,
-      "macd_bullish": true,
-      "red_flag": false,
-      "float": "2.14M",
-      "volume": "3.88M",
-      "float_rotation": 1.81,
-      "r1": 0.95,
-      "breakdown_head": 1.05,
-      "former_runner": true,
-      "max_spike": 87.0,
-      "ce_exchange": "nasdaq",
-      "entry": 0.882,
-      "stop": 0.794,
-      "target10": 0.97,
-      "target20": 1.058,
-      "target30": 1.147,
-      "sector": "Professional Services",
-      "scanned_at": "11:54 AM",
-      "news": [
-        {
-          "title": "YYForce Launches Humanoid Robot for Hotel Concierge Services Using NVIDIA Technology",
-          "title_en": "YYForce Launches Humanoid Robot for Hotel Concierge Services Using NVIDIA Technology",
-          "sentiment": "positive",
-          "publisher": "InvestorsHub",
-          "published_at": "2026-11-24 | 06:28 PM",
-          "link": "https://investorshub.advfn.com/market-news/article/40662/yyforce-launches-humanoid-robot-for-hotel-concierge-services-using-nvidia-technology"
-        },
-        {
-          "title": "BC-Most Active Stocks",
-          "title_en": "BC-Most Active Stocks",
-          "sentiment": "neutral",
-          "publisher": "Associated Press",
-          "published_at": "2026-11-18 | 06:30 PM",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/bc-most-active-stocks-153023964.html"
-        },
-        {
-          "title": "BC-Most Active Stocks",
-          "title_en": "BC-Most Active Stocks",
-          "sentiment": "neutral",
-          "publisher": "Associated Press",
-          "published_at": "2026-11-17 | 06:30 PM",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/bc-most-active-stocks-153021431.html"
-        }
-      ],
-      "short_avail": "20K",
-      "short_avail_num": 20000,
-      "borrow_fee": "169.2%",
-      "borrow_fee_num": 169.2,
-      "score": 89.5,
-      "confidence_pct": 83,
-      "confidence_grade": "A+ (زخم قيادي)",
-      "forecast": "توقع استمرار الموجة نحو هدف $1.058 (+20%)، بشرط الثبات أعلى VWAP ($0.851) وعدم كسر وقف $0.794.",
-      "last_5m_green": true
     },
     {
       "symbol": "SEGG",
@@ -120,7 +57,7 @@
       "price": 0.501,
       "track": "pivot",
       "status": "ارتكاز كلاسيكي (شمعة دوجي + جفاف سيولة + تباطؤ MACD)",
-      "session": "closed",
+      "session": "pre",
       "rsi": 28.7,
       "ma20": 0.654,
       "vwap": 0.549,
@@ -140,10 +77,10 @@
       "target20": 0.641,
       "target30": 0.694,
       "sector": "Computer Software: Prepackaged Software",
-      "scanned_at": "11:54 AM",
+      "scanned_at": "12:51 PM",
       "news": [
         {
-          "title": "SEGG Stock Craters 15% As White Diamond Brands It a ‘Fake Company’ Scam",
+          "title": "أسهم SEGG تخسر 15% بسبب العلامات التجارية لشركة White Diamond، وهي عملية احتيال من \"شركة وهمية\".",
           "title_en": "SEGG Stock Craters 15% As White Diamond Brands It a ‘Fake Company’ Scam",
           "sentiment": "neutral",
           "publisher": "Stocktwits",
@@ -151,7 +88,7 @@
           "link": "https://stocktwits.com/news-articles/markets/equity/segg-stock-craters-as-white-diamond-brands-it-a-fake-company-scam/cZ06qGWR7c3"
         },
         {
-          "title": "SEGG Secures Exclusive Polymarket Deal — Is This the Catalyst for a High-Margin Betting Engine?",
+          "title": "SEGG تؤمن صفقة حصرية مع Polymarket — هل هذا هو الحافز لمحرك الرهان عالي الهامش؟",
           "title_en": "SEGG Secures Exclusive Polymarket Deal — Is This the Catalyst for a High-Margin Betting Engine?",
           "sentiment": "positive",
           "publisher": "InvestorsHub",
@@ -159,7 +96,7 @@
           "link": "https://investorshub.advfn.com/market-news/article/27374/segg-secures-exclusive-polymarket-deal-is-this-the-catalyst-for-a-high-margin-betting-engine"
         },
         {
-          "title": "BC-Most Active Stocks",
+          "title": "BC-الأسهم الأكثر نشاطًا",
           "title_en": "BC-Most Active Stocks",
           "sentiment": "neutral",
           "publisher": "Associated Press Finance",
@@ -176,299 +113,294 @@
       "confidence_grade": "A (ارتكاز قوي)",
       "forecast": "توقع ارتداد فني نحو $0.641 (+20%) ومقاومة $0.53، بشرط تماسك السعر في منطقة الطلب ($0.534) وعدم كسر وقف $0.491.",
       "last_5m_green": false
+    }
+  ],
+  "news": [
+    {
+      "symbol": "PFE",
+      "title": "لماذا يعتبر سهم شركة فايزر رخيصًا جدًا، وهل يمكن أن يصبح أرخص؟",
+      "title_en": "Why is Pfizer stock so cheap, and could it get even cheaper?",
+      "sentiment": "neutral",
+      "publisher": "Invezz",
+      "published_at": "2026-12-16 | 07:44 AM",
+      "link": "https://invezz.com/news/2026/12/16/why-is-pfizer-stock-so-cheap-and-could-it-get-even-cheaper/"
     },
     {
+      "symbol": "NVDA",
+      "title": "لماذا تؤذي معركة جنسن هوانغ من أجل البقاء أسهم Nvidia",
+      "title_en": "Why Jensen Huang's Battle for Survival Is Hurting Nvidia Stock",
+      "sentiment": "neutral",
+      "publisher": "Barrons",
+      "published_at": "2026-12-16 | 07:38 AM",
+      "link": "https://www.barrons.com/articles/nvidia-stock-price-huang-affairs-investigation-3ef212d9"
+    },
+    {
+      "symbol": "META",
+      "title": "لماذا ارتفع سهم Meta في التداول المسائي يوم الثلاثاء",
+      "title_en": "Why Meta stock is up in overnight trading on Tuesday",
+      "sentiment": "neutral",
+      "publisher": "Invezz",
+      "published_at": "2026-12-16 | 07:34 AM",
+      "link": "https://invezz.com/news/2026/12/16/why-meta-stock-is-up-in-overnight-trading-on-tuesday/"
+    },
+    {
+      "symbol": "EBF",
+      "title": "إنيس رخيصة الثمن، ولكن قد يكون هناك تخفيض في التصنيف",
+      "title_en": "Ennis Is Cheap, But A Downgrade Could Be On The Cards",
+      "sentiment": "negative",
+      "publisher": "Seeking Alpha",
+      "published_at": "2026-12-16 | 07:30 AM",
+      "link": "https://seekingalpha.com/article/4978204-ennis-is-cheap-but-a-downgrade-could-be-on-the-cards-hold-for-now"
+    },
+    {
+      "symbol": "TSCDY",
+      "title": "شركة تيسكو البريطانية تقوم بتجربة توصيل البقالة بطائرات بدون طيار",
+      "title_en": "Britain's Tesco to trial grocery deliveries by drone",
+      "sentiment": "neutral",
+      "publisher": "Reuters",
+      "published_at": "2026-12-16 | 07:24 AM",
+      "link": "https://www.reuters.com/business/retail-consumer/britains-tesco-trial-grocery-deliveries-by-drone-2026-12-16/"
+    },
+    {
+      "symbol": "SFM",
+      "title": "سوق المزارعين البراعم: صناعة مركب مقوم بأقل من قيمته الحقيقية",
+      "title_en": "Sprouts Farmers Market: The Making Of An Undervalued Compounder",
+      "sentiment": "neutral",
+      "publisher": "Seeking Alpha",
+      "published_at": "2026-12-16 | 07:20 AM",
+      "link": "https://seekingalpha.com/article/4978201-sprouts-farmers-market-the-making-of-an-undervalued-compounder"
+    },
+    {
+      "symbol": "MNTN",
+      "title": "تعلن كابلان فوكس عن الموعد النهائي للمدعي الرئيسي وهو 19 يناير 2027 في الدعوى الجماعية للأوراق المالية ضد شركة MNTN, Inc. (MNTN)",
+      "title_en": "Kaplan Fox Announces the Lead Plaintiff Deadline of January 19, 2027 in the Securities Class Action Against MNTN, Inc. (MNTN)",
+      "sentiment": "positive",
+      "publisher": "Newsfile Corp",
+      "published_at": "2026-12-16 | 07:20 AM",
+      "link": "https://www.newsfilecorp.com/release/328830/Kaplan-Fox-Announces-the-Lead-Plaintiff-Deadline-of-January-19-2027-in-the-Securities-Class-Action-Against-MNTN-Inc.-MNTN"
+    },
+    {
+      "symbol": "EG",
+      "title": "كابلان فوكس تنصح مستثمري شركة Everest Group, Ltd. (EG) بشأن الموعد النهائي القادم لإجراءات فئة الأوراق المالية في 28 ديسمبر 2026",
+      "title_en": "Kaplan Fox Advises Investors of Everest Group, Ltd. (EG) of an Upcoming Securities Class Action Deadline on December 28, 2026",
+      "sentiment": "neutral",
+      "publisher": "Newsfile Corp",
+      "published_at": "2026-12-16 | 07:20 AM",
+      "link": "https://www.newsfilecorp.com/release/328829/Kaplan-Fox-Advises-Investors-of-Everest-Group-Ltd.-EG-of-an-Upcoming-Securities-Class-Action-Deadline-on-December-28-2026"
+    },
+    {
+      "symbol": "DVA",
+      "title": "DaVita: تقييم جذاب على الرغم من ارتفاع مستويات الديون",
+      "title_en": "DaVita: Attractive Valuation Despite High Debt Levels",
+      "sentiment": "neutral",
+      "publisher": "Seeking Alpha",
+      "published_at": "2026-12-16 | 07:19 AM",
+      "link": "https://seekingalpha.com/article/4978200-davita-attractive-valuation-despite-high-debt-levels"
+    },
+    {
+      "symbol": "ARKR",
+      "title": "مطاعم آرك: 3 وجبات رئيسية للمستثمرين على المدى الطويل",
+      "title_en": "Ark Restaurants: 3 Key Takeaways for Long-Term Investors",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-16 | 07:19 AM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/16/ark-restaurants-3-key-takeaways-for-long-term-investors/"
+    },
+    {
+      "symbol": "VWAGY",
+      "title": "يقول المصدر إن شركة فولكس فاجن تخطط لتعديل برامج السيارات الصينية الصنع لتناسب السوق الأوروبية",
+      "title_en": "Volkswagen plans to adjust its China-made car software for European market, source says",
+      "sentiment": "neutral",
+      "publisher": "Reuters",
+      "published_at": "2026-12-16 | 07:19 AM",
+      "link": "https://www.reuters.com/business/autos-transportation/volkswagen-plans-adjust-its-china-made-car-software-european-market-source-says-2026-12-16/"
+    },
+    {
+      "symbol": "GOOG",
+      "title": "Alphabet vs. Amazon: ما هو سهم الذكاء الاصطناعي الأفضل الذي يمكنك امتلاكه خلال السنوات العشر القادمة؟",
+      "title_en": "Alphabet vs. Amazon: Which Is the Better AI Stock to Own for the Next 10 Years?",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-16 | 07:19 AM",
+      "link": "https://www.fool.com/investing/2026/12/16/alphabet-vs-amazon-which-is-the-better-ai-stock-to-own-for-the-next-10-years/"
+    },
+    {
+      "symbol": "CUYTF",
+      "title": "تراجعت أسهم Colruyt بعد تحذير جديد بشأن الأرباح ونتائج ضعيفة",
+      "title_en": "Colruyt shares take a tumble after fresh profit warning, weak results",
+      "sentiment": "negative",
+      "publisher": "Reuters",
+      "published_at": "2026-12-16 | 07:16 AM",
+      "link": "https://www.reuters.com/markets/stocks/colruyt-shares-take-tumble-after-fresh-profit-warning-weak-results-2026-12-16/"
+    },
+    {
+      "symbol": "NNDNF",
+      "title": "تعلن شركة Nidec عن إخلاء المسؤولية عن نتائج المراجعة للنتائج المالية للربع الأول من السنة المالية المنتهية في 31 مارس 2027، وتقرير الأوراق المالية نصف السنوي للسنة المالية المنتهية في 31 مارس 2027",
+      "title_en": "Nidec Announces Disclaimer of Review Conclusion for the Financial Results for the First Quarter of the Fiscal Year Ending March 31, 2027, and the Semi-Annual Securities Report for the Fiscal Year Ending March 31, 2027",
+      "sentiment": "neutral",
+      "publisher": "Business Wire",
+      "published_at": "2026-12-16 | 07:12 AM",
+      "link": "https://www.businesswire.com/news/home/20261216804335/en/Nidec-Announces-Disclaimer-of-Review-Conclusion-for-the-Financial-Results-for-the-First-Quarter-of-the-Fiscal-Year-Ending-March-31-2027-and-the-Semi-Annual-Securities-Report-for-the-Fiscal-Year-Ending-March-31-2027/"
+    },
+    {
+      "symbol": "WTF",
+      "title": "تعلن شركة Waton Financial Limited عن إطلاق MoTA 3.1 مع ترقيات لمنصة المستثمر ومركز المبدعين",
+      "title_en": "Waton Financial Limited Announces Release of MoTA 3.1, with Upgrades to the Investor Platform and Creator Center",
+      "sentiment": "positive",
+      "publisher": "PRNewsWire",
+      "published_at": "2026-12-16 | 07:11 AM",
+      "link": "https://www.prnewswire.com/news-releases/waton-financial-limited-announces-release-of-mota-3-1--with-upgrades-to-the-investor-platform-and-creator-center-302969084.html"
+    },
+    {
+      "symbol": "FOX",
+      "title": "تعلن كابلان فوكس عن الموعد النهائي للمدعي الرئيسي وهو 19 يناير 2027 في الدعوى الجماعية للأوراق المالية ضد شركة Fervo Energy (FRVO)",
+      "title_en": "Kaplan Fox Announces the Lead Plaintiff Deadline of January 19, 2027 in the Securities Class Action Against Fervo Energy Company (FRVO)",
+      "sentiment": "positive",
+      "publisher": "Newsfile Corp",
+      "published_at": "2026-12-16 | 07:10 AM",
+      "link": "https://www.newsfilecorp.com/release/328828/Kaplan-Fox-Announces-the-Lead-Plaintiff-Deadline-of-January-19-2027-in-the-Securities-Class-Action-Against-Fervo-Energy-Company-FRVO"
+    },
+    {
+      "symbol": "BNO",
+      "title": "النفط ينتعش بعد خسائر يوم الثلاثاء وسط تهديدات الشحن في الخليج",
+      "title_en": "Oil Rebounds After Tuesday's Losses Amid Gulf Shipping Threats",
+      "sentiment": "negative",
+      "publisher": "WSJ",
+      "published_at": "2026-12-16 | 07:07 AM",
+      "link": "https://www.wsj.com/business/energy-oil/oil-rebounds-after-tuesdays-losses-amid-gulf-shipping-threats-da659859"
+    },
+    {
+      "symbol": "AVGOP",
+      "title": "لماذا تعد Broadcom من أفضل أسهم الذكاء الاصطناعي لعام 2027",
+      "title_en": "Why Broadcom Is a Top AI Stock for 2027",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-16 | 07:06 AM",
+      "link": "https://www.fool.com/investing/2026/12/16/why-broadcom-is-a-top-ai-stock-for-2027/"
+    },
+    {
+      "symbol": "NNDNF",
+      "title": "تعلن شركة Nidec عن تسجيل خسائر انخفاض قيمة الأصول غير المالية وإلغاء مخصصات خسارة العقود والتحقيق الخاص والنفقات ذات الصلة",
+      "title_en": "Nidec Announces the Record of Impairment Losses on Non-financial Assets, Reversal of Provisions for Loss of Contract and Special Investigation and Related Expenses",
+      "sentiment": "negative",
+      "publisher": "Business Wire",
+      "published_at": "2026-12-16 | 07:06 AM",
+      "link": "https://www.businesswire.com/news/home/20261216408498/en/Nidec-Announces-the-Record-of-Impairment-Losses-on-Non-financial-Assets-Reversal-of-Provisions-for-Loss-of-Contract-and-Special-Investigation-and-Related-Expenses/"
+    },
+    {
+      "symbol": "LTUM",
+      "title": "LIFT تعلن عن نتائج الحفر الصيفي في مشروع Adina Lithium، كيبيك",
+      "title_en": "LIFT Announces Results from Summer Drilling at the Adina Lithium Project, Québec",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-16 | 07:05 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422380/0/en/lift-announces-results-from-summer-drilling-at-the-adina-lithium-project-qu%C3%A9bec.html"
+    },
+    {
+      "symbol": "CRDO",
+      "title": "العقيدة: السوق لم يكن أبدا هذا الخطأ",
+      "title_en": "Credo: The Market Has Never Been This Wrong",
+      "sentiment": "neutral",
+      "publisher": "Seeking Alpha",
+      "published_at": "2026-12-16 | 07:04 AM",
+      "link": "https://seekingalpha.com/article/4978193-credo-the-market-has-never-been-this-wrong"
+    },
+    {
+      "symbol": "السوق العام",
+      "title": "تقوم Teleste بشحن مكبر الصوت رقم 50000 بسرعة 1.8 جيجا هرتز لترقية شبكة VodafoneZiggo",
+      "title_en": "Teleste Ships 50,000th 1.8 GHz Amplifier for VodafoneZiggo's Network Upgrade",
+      "sentiment": "positive",
+      "publisher": "PRNewsWire",
+      "published_at": "2026-12-16 | 07:01 AM",
+      "link": "https://www.prnewswire.com/news-releases/teleste-ships-50-000th-1-8-ghz-amplifier-for-vodafoneziggos-network-upgrade-302969071.html"
+    },
+    {
+      "symbol": "YRD",
+      "title": "تشجع كابلان فوكس مستثمري شركة Yiren Digital Ltd. (YRD) على التعرف على الإجراءات الجماعية للأوراق المالية قبل الموعد النهائي في 28 ديسمبر 2026",
+      "title_en": "Kaplan Fox Encourages Yiren Digital Ltd. (YRD) Investors to Learn About the Securities Class Action Ahead of the December 28, 2026 Deadline",
+      "sentiment": "neutral",
+      "publisher": "Newsfile Corp",
+      "published_at": "2026-12-16 | 07:00 AM",
+      "link": "https://www.newsfilecorp.com/release/328827/Kaplan-Fox-Encourages-Yiren-Digital-Ltd.-YRD-Investors-to-Learn-About-the-Securities-Class-Action-Ahead-of-the-December-28-2026-Deadline"
+    },
+    {
+      "symbol": "IQ",
+      "title": "iQIYI تعلن عن خطة لتنفيذ تغيير نسبة ADS",
+      "title_en": "iQIYI Announces Plan to Implement ADS Ratio Change",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-16 | 07:00 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422376/0/en/iqiyi-announces-plan-to-implement-ads-ratio-change.html"
+    },
+    {
+      "symbol": "السوق العام",
+      "title": "Aster تطلق خدمة Smart Money، مما يوفر معلومات تداول متقدمة إلى الأسواق عبر المنصات",
+      "title_en": "Aster Launches Smart Money, Bringing Advanced Trading Intelligence to Cross-Platform Markets",
+      "sentiment": "positive",
+      "publisher": "PRNewsWire",
+      "published_at": "2026-12-16 | 07:00 AM",
+      "link": "https://www.prnewswire.com/news-releases/aster-launches-smart-money-bringing-advanced-trading-intelligence-to-cross-platform-markets-302969036.html"
+    }
+  ],
+  "history": [
+    {
       "symbol": "CHSN",
-      "name": "Chanson International Holding Class A Ordinary Shares",
-      "price": 3.49,
       "track": "pivot",
-      "status": "إعادة اختبار دعم (شمعة دوجي + جفاف سيولة + تباطؤ MACD)",
-      "session": "closed",
-      "rsi": 37.4,
-      "ma20": 10.042,
-      "vwap": 4.374,
-      "macd_bullish": true,
-      "red_flag": false,
-      "float": "387K",
-      "volume": "42K",
-      "float_rotation": 0.11,
-      "r1": 4.2,
-      "breakdown_head": 4.75,
-      "former_runner": true,
-      "max_spike": 319.0,
-      "ce_exchange": "nasdaq",
+      "date": "2026-12-16",
+      "ny_date": "2026-12-16",
+      "scanned_at": "12:51 PM",
+      "scanned_ts": 1797414769,
+      "signal_price": 3.49,
       "entry": 3.977,
       "stop": 3.659,
       "target10": 4.375,
       "target20": 4.772,
       "target30": 5.17,
-      "sector": "Packaged Foods",
-      "scanned_at": "11:54 AM",
-      "news": [
-        {
-          "title": "BC-Most Active Stocks",
-          "title_en": "BC-Most Active Stocks",
-          "sentiment": "neutral",
-          "publisher": "Associated Press",
-          "published_at": "2026-11-27 | 06:30 PM",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/bc-most-active-stocks-153017329.html"
-        },
-        {
-          "title": "BC-Most Active Stocks",
-          "title_en": "BC-Most Active Stocks",
-          "sentiment": "neutral",
-          "publisher": "Associated Press",
-          "published_at": "2026-11-25 | 06:30 PM",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/bc-most-active-stocks-153024974.html"
-        },
-        {
-          "title": "BC-Most Active Stocks",
-          "title_en": "BC-Most Active Stocks",
-          "sentiment": "neutral",
-          "publisher": "Associated Press",
-          "published_at": "2026-11-19 | 06:30 PM",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/bc-most-active-stocks-153021724.html"
-        }
-      ],
-      "short_avail": "25K",
-      "short_avail_num": 25000,
-      "borrow_fee": "335.0%",
-      "borrow_fee_num": 335.0,
-      "score": 81.0,
-      "confidence_pct": 80,
-      "confidence_grade": "A (ارتكاز قوي)",
-      "forecast": "توقع ارتداد فني نحو $4.772 (+20%) ومقاومة $4.2، بشرط تماسك السعر في منطقة الطلب ($3.977) وعدم كسر وقف $3.659.",
-      "last_5m_green": false
+      "current_price": 3.49,
+      "change_pct": 0.0,
+      "max_pct": 0.0,
+      "status": "ضرب الوقف",
+      "closed": true
+    },
+    {
+      "symbol": "SEGG",
+      "track": "pivot",
+      "date": "2026-12-16",
+      "ny_date": "2026-12-16",
+      "scanned_at": "12:51 PM",
+      "scanned_ts": 1797414769,
+      "signal_price": 0.501,
+      "entry": 0.534,
+      "stop": 0.491,
+      "target10": 0.587,
+      "target20": 0.641,
+      "target30": 0.694,
+      "current_price": 0.501,
+      "change_pct": 0.0,
+      "max_pct": 0.0,
+      "status": "نشط",
+      "closed": false
+    },
+    {
+      "symbol": "ZCMD",
+      "track": "pivot",
+      "date": "2026-12-16",
+      "ny_date": "2026-12-16",
+      "scanned_at": "12:51 PM",
+      "scanned_ts": 1797414769,
+      "signal_price": 2.33,
+      "entry": 2.237,
+      "stop": 2.058,
+      "target10": 2.461,
+      "target20": 2.684,
+      "target30": 2.908,
+      "current_price": 2.33,
+      "change_pct": 0.0,
+      "max_pct": 0.0,
+      "status": "نشط",
+      "closed": false
     }
   ],
-  "news": [
-    {
-      "symbol": "ETN",
-      "title": "The Bull Case For Eaton Got Stronger: Reiterating Buy",
-      "title_en": "The Bull Case For Eaton Got Stronger: Reiterating Buy",
-      "sentiment": "positive",
-      "publisher": "Seeking Alpha",
-      "published_at": "2026-12-16 | 06:43 AM",
-      "link": "https://seekingalpha.com/article/4978188-the-bull-case-for-eaton-got-stronger-reiterating-buy"
-    },
-    {
-      "symbol": "NDAQ",
-      "title": "XP Adopts Nasdaq Calypso to Support International Growth Strategy",
-      "title_en": "XP Adopts Nasdaq Calypso to Support International Growth Strategy",
-      "sentiment": "positive",
-      "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-16 | 06:40 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422372/6948/en/xp-adopts-nasdaq-calypso-to-support-international-growth-strategy.html"
-    },
-    {
-      "symbol": "CPRT",
-      "title": "Copart: Lower Cost Per Unit And Unit Growth Should Be Visible In Q1",
-      "title_en": "Copart: Lower Cost Per Unit And Unit Growth Should Be Visible In Q1",
-      "sentiment": "neutral",
-      "publisher": "Seeking Alpha",
-      "published_at": "2026-12-16 | 06:39 AM",
-      "link": "https://seekingalpha.com/article/4978187-copart-lower-cost-per-unit-and-unit-growth-should-be-visible-in-q1"
-    },
-    {
-      "symbol": "CHAT",
-      "title": "21shares Launches the 21shares OpenAI Synthetic ETP (CHAT)",
-      "title_en": "21shares Launches the 21shares OpenAI Synthetic ETP (CHAT)",
-      "sentiment": "positive",
-      "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-16 | 06:36 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422368/0/en/21shares-launches-the-21shares-openai-synthetic-etp-chat.html"
-    },
-    {
-      "symbol": "NNDNF",
-      "title": "Nidec Announces Differences between Forecast of Consolidated Financial Performance and Actual Results for the Second Quarter of the Fiscal Year Ending March 31, 2027, and Revision to the Forecast of Full-Year Consolidated Financial Performance",
-      "title_en": "Nidec Announces Differences between Forecast of Consolidated Financial Performance and Actual Results for the Second Quarter of the Fiscal Year Ending March 31, 2027, and Revision to the Forecast of Full-Year Consolidated Financial Performance",
-      "sentiment": "neutral",
-      "publisher": "Business Wire",
-      "published_at": "2026-12-16 | 06:36 AM",
-      "link": "https://www.businesswire.com/news/home/20261216143730/en/Nidec-Announces-Differences-between-Forecast-of-Consolidated-Financial-Performance-and-Actual-Results-for-the-Second-Quarter-of-the-Fiscal-Year-Ending-March-31-2027-and-Revision-to-the-Forecast-of-Full-Year-Consolidated-Financial-Performance/"
-    },
-    {
-      "symbol": "MTX",
-      "title": "Tertiary Minerals \"extremely encouraged\" by Phase 5 drilling at Mushima North",
-      "title_en": "Tertiary Minerals \"extremely encouraged\" by Phase 5 drilling at Mushima North",
-      "sentiment": "neutral",
-      "publisher": "Proactive Investors",
-      "published_at": "2026-12-16 | 06:33 AM",
-      "link": "https://www.proactiveinvestors.com/companies/news/1103648"
-    },
-    {
-      "symbol": "JCRRF",
-      "title": "LifeArc and JCR Pharmaceuticals Partner to Create Novel Blood-Brain Barrier-Penetrating Monoclonal Antibody for the Treatment of Alzheimer's Disease",
-      "title_en": "LifeArc and JCR Pharmaceuticals Partner to Create Novel Blood-Brain Barrier-Penetrating Monoclonal Antibody for the Treatment of Alzheimer's Disease",
-      "sentiment": "neutral",
-      "publisher": "Business Wire",
-      "published_at": "2026-12-16 | 06:30 AM",
-      "link": "https://www.businesswire.com/news/home/20261215426030/en/LifeArc-and-JCR-Pharmaceuticals-Partner-to-Create-Novel-Blood-Brain-Barrier-Penetrating-Monoclonal-Antibody-for-the-Treatment-of-Alzheimer%E2%80%99s-Disease/"
-    },
-    {
-      "symbol": "DEI",
-      "title": "Douglas Emmett: The 2027 Rate Reset Is Priced In, But Not The Occupancy Turn",
-      "title_en": "Douglas Emmett: The 2027 Rate Reset Is Priced In, But Not The Occupancy Turn",
-      "sentiment": "neutral",
-      "publisher": "Seeking Alpha",
-      "published_at": "2026-12-16 | 06:26 AM",
-      "link": "https://seekingalpha.com/article/4978182-douglas-emmett-2027-rate-reset-is-priced-in-but-not-occupancy-turn"
-    },
-    {
-      "symbol": "ZTO",
-      "title": "3 Things Investors Should Know About ZTO Express' Q3 Earnings",
-      "title_en": "3 Things Investors Should Know About ZTO Express' Q3 Earnings",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-16 | 06:18 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/16/3-things-investors-should-know-about-zto-express-q3-earnings/"
-    },
-    {
-      "symbol": "BTGOF",
-      "title": "BT Group's Rescue Deal for Telecom Rival TalkTalk Cleared by U.K. Government",
-      "title_en": "BT Group's Rescue Deal for Telecom Rival TalkTalk Cleared by U.K. Government",
-      "sentiment": "positive",
-      "publisher": "WSJ",
-      "published_at": "2026-12-16 | 06:16 AM",
-      "link": "https://www.wsj.com/business/telecom/bt-groups-rescue-deal-for-telecom-rival-talktalk-cleared-by-u-k-government-16316ee3"
-    },
-    {
-      "symbol": "CLM",
-      "title": "CLM: I Think A Premium May Eventually Return",
-      "title_en": "CLM: I Think A Premium May Eventually Return",
-      "sentiment": "neutral",
-      "publisher": "Seeking Alpha",
-      "published_at": "2026-12-16 | 06:12 AM",
-      "link": "https://seekingalpha.com/article/4978177-clm-i-think-a-premium-may-eventually-return"
-    },
-    {
-      "symbol": "IMMPF",
-      "title": "ImmuPharma and Avion seek FDA meeting on $20m P140 trial",
-      "title_en": "ImmuPharma and Avion seek FDA meeting on $20m P140 trial",
-      "sentiment": "positive",
-      "publisher": "Proactive Investors",
-      "published_at": "2026-12-16 | 06:12 AM",
-      "link": "https://www.proactiveinvestors.com/companies/news/1103647"
-    },
-    {
-      "symbol": "NNDNF",
-      "title": "Nidec Announces Financial Results for Fiscal First Quarter Ended June 30, 2026",
-      "title_en": "Nidec Announces Financial Results for Fiscal First Quarter Ended June 30, 2026",
-      "sentiment": "neutral",
-      "publisher": "Business Wire",
-      "published_at": "2026-12-16 | 06:12 AM",
-      "link": "https://www.businesswire.com/news/home/20261216076361/en/Nidec-Announces-Financial-Results-for-Fiscal-First-Quarter-Ended-June-30-2026/"
-    },
-    {
-      "symbol": "NVDA",
-      "title": "Where Will Nvidia Stock Be in 3 Years?",
-      "title_en": "Where Will Nvidia Stock Be in 3 Years?",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-16 | 06:10 AM",
-      "link": "https://www.fool.com/investing/2026/12/16/where-will-nvidia-stock-be-in-3-years/"
-    },
-    {
-      "symbol": "NNDNF",
-      "title": "Nidec Announces Financial Results for Fiscal Second Quarter and Six Months Ended September 30, 2026",
-      "title_en": "Nidec Announces Financial Results for Fiscal Second Quarter and Six Months Ended September 30, 2026",
-      "sentiment": "neutral",
-      "publisher": "Business Wire",
-      "published_at": "2026-12-16 | 06:03 AM",
-      "link": "https://www.businesswire.com/news/home/20261216869982/en/Nidec-Announces-Financial-Results-for-Fiscal-Second-Quarter-and-Six-Months-Ended-September-30-2026/"
-    },
-    {
-      "symbol": "APXC",
-      "title": "Apex Announces Successful Completion of 2026 Drilling Operations and Prepares for Mineral Resource Estimation at Rift",
-      "title_en": "Apex Announces Successful Completion of 2026 Drilling Operations and Prepares for Mineral Resource Estimation at Rift",
-      "sentiment": "neutral",
-      "publisher": "ACCESS Newswire",
-      "published_at": "2026-12-16 | 06:01 AM",
-      "link": "https://www.accessnewswire.com/newsroom/en/metals-and-mining/apex-announces-successful-completion-of-2026-drilling-operations-and-prepares-for-1554163"
-    },
-    {
-      "symbol": "BCKIF",
-      "title": "Fairbanks Morse Defense's Truflo Marine Signs MOU with Babcock to Enhance Support for Fleet Availability",
-      "title_en": "Fairbanks Morse Defense's Truflo Marine Signs MOU with Babcock to Enhance Support for Fleet Availability",
-      "sentiment": "neutral",
-      "publisher": "Business Wire",
-      "published_at": "2026-12-16 | 06:01 AM",
-      "link": "https://www.businesswire.com/news/home/20261216965106/en/Fairbanks-Morse-Defenses-Truflo-Marine-Signs-MOU-with-Babcock-to-Enhance-Support-for-Fleet-Availability/"
-    },
-    {
-      "symbol": "GXO",
-      "title": "GXO Deploys Tailored Locus Robotics Solution to Boost Productivity and Support Growth for GB Brands in the Netherlands",
-      "title_en": "GXO Deploys Tailored Locus Robotics Solution to Boost Productivity and Support Growth for GB Brands in the Netherlands",
-      "sentiment": "positive",
-      "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-16 | 06:00 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422358/0/en/gxo-deploys-tailored-locus-robotics-solution-to-boost-productivity-and-support-growth-for-gb-brands-in-the-netherlands.html"
-    },
-    {
-      "symbol": "MAN",
-      "title": "ManpowerGroup: An Ambitious Transformation And Innovation Strategy That Showed Results In Q3",
-      "title_en": "ManpowerGroup: An Ambitious Transformation And Innovation Strategy That Showed Results In Q3",
-      "sentiment": "neutral",
-      "publisher": "Seeking Alpha",
-      "published_at": "2026-12-16 | 05:53 AM",
-      "link": "https://seekingalpha.com/article/4978174-manpower-stock-ambitious-transformation-and-innovation-strategy-showed-results-in-q3"
-    },
-    {
-      "symbol": "RNSHF",
-      "title": "Renishaw forecasts revenue growth of over 30% as semiconductor and defence demand strengthens",
-      "title_en": "Renishaw forecasts revenue growth of over 30% as semiconductor and defence demand strengthens",
-      "sentiment": "positive",
-      "publisher": "Proactive Investors",
-      "published_at": "2026-12-16 | 05:52 AM",
-      "link": "https://www.proactiveinvestors.com/companies/news/1103642"
-    },
-    {
-      "symbol": "NVDA",
-      "title": "Nvidia Shares Plunge 50% From High Over Jensen Huang Scandals",
-      "title_en": "Nvidia Shares Plunge 50% From High Over Jensen Huang Scandals",
-      "sentiment": "negative",
-      "publisher": "Bloomberg Markets and Finance",
-      "published_at": "2026-12-16 | 05:51 AM",
-      "link": "https://www.youtube.com/watch?v=_bULQmP_WX4"
-    },
-    {
-      "symbol": "NVDA",
-      "title": "Nvidia Is Now Down More Than 50%. History Says This Is What Happens Next",
-      "title_en": "Nvidia Is Now Down More Than 50%. History Says This Is What Happens Next",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-16 | 05:45 AM",
-      "link": "https://www.fool.com/investing/2026/12/16/nvidia-is-now-down-more-than-50-history-says-this-is-when-it-will-recover-those-losse/"
-    },
-    {
-      "symbol": "VLE",
-      "title": "Valeura Energy Inc. Announces Successful Nong Yao Drilling From New Well Slots",
-      "title_en": "Valeura Energy Inc. Announces Successful Nong Yao Drilling From New Well Slots",
-      "sentiment": "neutral",
-      "publisher": "ACCESS Newswire",
-      "published_at": "2026-12-16 | 05:45 AM",
-      "link": "https://www.accessnewswire.com/newsroom/en/oil-gas-and-energy/valeura-energy-inc.-announces-successful-nong-yao-drilling-from-new-well-slots-1554375"
-    },
-    {
-      "symbol": "CSTE",
-      "title": "Caesarstone Files Voluntary Chapter 11 in the U.S. in Support of Ongoing Operations and to Facilitate Sale Process",
-      "title_en": "Caesarstone Files Voluntary Chapter 11 in the U.S. in Support of Ongoing Operations and to Facilitate Sale Process",
-      "sentiment": "neutral",
-      "publisher": "Business Wire",
-      "published_at": "2026-12-16 | 05:44 AM",
-      "link": "https://www.businesswire.com/news/home/20261215272714/en/Caesarstone-Files-Voluntary-Chapter-11-in-the-U.S.-in-Support-of-Ongoing-Operations-and-to-Facilitate-Sale-Process/"
-    },
-    {
-      "symbol": "ANT",
-      "title": "Anthropic shares jump 4% overnight over new model buzz",
-      "title_en": "Anthropic shares jump 4% overnight over new model buzz",
-      "sentiment": "positive",
-      "publisher": "Invezz",
-      "published_at": "2026-12-16 | 05:43 AM",
-      "link": "https://invezz.com/news/2026/12/16/anthropic-shares-jump-4-overnight-over-new-model-buzz/"
-    }
-  ],
-  "history": [],
   "ipos": [
     {
       "symbol": "DIVZ",
