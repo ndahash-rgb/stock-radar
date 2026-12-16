@@ -1439,12 +1439,16 @@
     function buildPerfCardHtml(h, tradeAmt) {
       const cls = classifyHistoryStatus(h);
       const isOpenT10 = (cls === "t10" && !h.closed);
-      const neutralTxt = String(h.status || "").includes("المدة") ? "⚪ محايد (انتهت المدة)" : "⚪ محايد (انتهى اليوم)";
+      const stRaw = String(h.status || "");
+      const neutralTxt = stRaw.includes("تأمين")
+        ? "🛡️ محايد (تأمين الدخول 0%)"
+        : (stRaw.includes("المدة") ? "⚪ محايد (انتهت المدة)" : "⚪ محايد (انتهى اليوم)");
+      const activeTxt = (h.be_armed || stRaw.includes("مؤمّن")) ? "🛡️ نشط (مؤمّن عند الدخول)" : "🔵 نشط";
       const badgeMap = {
         t30: ["b-t30", "🚀 حقق هدف 30%"],
         t20: ["b-t20", "🎯 حقق هدف 20%"],
         t10: ["b-t10", isOpenT10 ? "✅ حقق +10% (يلاحق +20%)" : "✅ حقق هدف 10%"],
-        active: ["b-active", "🔵 نشط"],
+        active: ["b-active", activeTxt],
         stop: ["b-stop", `🛑 ضرب الوقف (${getStopLossPct(h)}%)`],
         neutral: ["b-neutral", neutralTxt]
       };
@@ -1709,7 +1713,7 @@
           "الرمز": h.symbol || "",
           "المسار": h.track === "pivot" ? "ارتكاز" : "زخم",
           "التصنيف": cls === "stop" ? `ضرب الوقف (${getStopLossPct(h)}%)` : (cls === "t10" && !h.closed ? "نجاح +10% (مفتوحة تلاحق +20%)" : (categoryLabel[cls] || "محايد")),
-          "الحالة": cls === "neutral" ? "محايد (انتهى اليوم)" : (h.status || ""),
+          "الحالة": h.status || (cls === "neutral" ? "محايد (انتهى اليوم)" : ""),
           "سعر الإشارة": h.signal_price ?? "",
           "سعر الدخول": h.entry ?? "",
           "الوقف": h.stop ?? "",
