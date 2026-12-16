@@ -1,18 +1,18 @@
 {
   "date": "2026-12-16",
   "ny_date": "2026-12-16",
-  "updated_at": "2026-12-16 | 02:43 PM بتوقيت السعودية (بري-ماركت (Pre-Market))",
+  "updated_at": "2026-12-16 | 03:30 PM بتوقيت السعودية (بري-ماركت (Pre-Market))",
   "session": "بري-ماركت (Pre-Market)",
   "stocks": [
     {
       "symbol": "ZCMD",
       "name": "Zhongchao Inc. Class A Ordinary Shares",
-      "price": 2.306,
+      "price": 2.28,
       "track": "pivot",
       "status": "تطرف بيعي حاد (شمعة دوجي + جفاف سيولة + تباطؤ MACD)",
       "session": "pre",
       "rsi": 16.0,
-      "ma20": 45.334,
+      "ma20": 45.332,
       "vwap": 3.444,
       "macd_bullish": true,
       "red_flag": false,
@@ -24,13 +24,13 @@
       "former_runner": true,
       "max_spike": 714.0,
       "ce_exchange": "nasdaq",
-      "entry": 2.214,
-      "stop": 2.037,
-      "target10": 2.435,
-      "target20": 2.657,
-      "target30": 2.878,
+      "entry": 2.189,
+      "stop": 2.014,
+      "target10": 2.408,
+      "target20": 2.627,
+      "target30": 2.846,
       "sector": "Other Consumer Services",
-      "scanned_at": "02:44 PM",
+      "scanned_at": "03:31 PM",
       "news": [
         {
           "title": "الأسهم الخمسة الأكثر تداولًا في مؤشر S&P 500 خلال ساعات الليل منذ بدء التداول على مدار 23/5",
@@ -41,32 +41,32 @@
           "link": "https://www.marketwatch.com/story/the-5-most-traded-s-p-500-stocks-during-overnight-hours-since-23-5-trading-began-8f11cc07"
         }
       ],
-      "short_avail": "6K",
-      "short_avail_num": 6000,
+      "short_avail": "5K",
+      "short_avail_num": 5000,
       "borrow_fee": "539.3%",
       "borrow_fee_num": 539.3,
       "score": 92.0,
       "confidence_pct": 85,
       "confidence_grade": "A+ (ارتكاز مكتمل)",
-      "forecast": "توقع ارتداد فني نحو $2.657 (+20%) ومقاومة $2.82، بشرط تماسك السعر في منطقة الطلب ($2.214) وعدم كسر وقف $2.037. (⚠️ سيولة جافة جداً - استخدم أمر محدد Limit وتجنب الشراء بأمر سوق)",
+      "forecast": "توقع ارتداد فني نحو $2.627 (+20%) ومقاومة $2.82، بشرط تماسك السعر في منطقة الطلب ($2.189) وعدم كسر وقف $2.014. (⚠️ سيولة جافة جداً - استخدم أمر محدد Limit وتجنب الشراء بأمر سوق)",
       "last_5m_green": false
     },
     {
       "symbol": "SEGG",
       "name": "Sports Entertainment Gaming Global Corporation Common Stock",
-      "price": 0.501,
+      "price": 0.514,
       "track": "pivot",
       "status": "ارتكاز كلاسيكي (شمعة دوجي + جفاف سيولة + تباطؤ MACD)",
       "session": "pre",
-      "rsi": 28.7,
-      "ma20": 0.654,
+      "rsi": 29.2,
+      "ma20": 0.655,
       "vwap": 0.549,
       "macd_bullish": true,
       "red_flag": false,
       "float": "3.62M",
-      "volume": "63K",
-      "float_rotation": 0.02,
-      "r1": 0.53,
+      "volume": "0",
+      "float_rotation": 0.0,
+      "r1": 0.549,
       "breakdown_head": 0.6,
       "former_runner": true,
       "max_spike": 80.0,
@@ -77,7 +77,7 @@
       "target20": 0.641,
       "target30": 0.694,
       "sector": "Computer Software: Prepackaged Software",
-      "scanned_at": "02:44 PM",
+      "scanned_at": "03:31 PM",
       "news": [
         {
           "title": "أسهم SEGG تخسر 15% بسبب العلامات التجارية لشركة White Diamond، وهي عملية احتيال من \"شركة وهمية\".",
@@ -88,7 +88,7 @@
           "link": "https://stocktwits.com/news-articles/markets/equity/segg-stock-craters-as-white-diamond-brands-it-a-fake-company-scam/cZ06qGWR7c3"
         },
         {
-          "title": "SEGG تؤمن صفقة حصرية مع Polymarket — هل هذا هو الحافز لمحرك الرهان عالي الهامش؟",
+          "title": "SEGG تؤمن صفقة حصرية مع Polymarket — هل هذا هو الحافز لمحرك مراهنة عالي الهامش؟",
           "title_en": "SEGG Secures Exclusive Polymarket Deal — Is This the Catalyst for a High-Margin Betting Engine?",
           "sentiment": "positive",
           "publisher": "InvestorsHub",
@@ -111,235 +111,235 @@
       "score": 83.0,
       "confidence_pct": 81,
       "confidence_grade": "A (ارتكاز قوي)",
-      "forecast": "توقع ارتداد فني نحو $0.641 (+20%) ومقاومة $0.53، بشرط تماسك السعر في منطقة الطلب ($0.534) وعدم كسر وقف $0.491.",
+      "forecast": "توقع ارتداد فني نحو $0.641 (+20%) ومقاومة $0.549، بشرط تماسك السعر في منطقة الطلب ($0.534) وعدم كسر وقف $0.491. (⚠️ سيولة جافة جداً - استخدم أمر محدد Limit وتجنب الشراء بأمر سوق)",
       "last_5m_green": false
     }
   ],
   "news": [
     {
-      "symbol": "JD",
-      "title": "جي دي فانس يدعم الشركات التي تمنح العمال حصص ملكية لبناء الثروة",
-      "title_en": "JD Vance Backs Companies Giving Workers Ownership Stakes to Build Wealth",
+      "symbol": "AVGOP",
+      "title": "لماذا ترتفع أسهم Broadcom في تداولات ما قبل السوق يوم الأربعاء؟",
+      "title_en": "Why Broadcom shares are rising in premarket trading on Wednesday?",
       "sentiment": "neutral",
-      "publisher": "WSJ",
-      "published_at": "2026-12-16 | 09:31 AM",
-      "link": "https://www.wsj.com/finance/investing/jd-vance-backs-companies-giving-workers-ownership-stakes-to-build-wealth-1e9589a6"
+      "publisher": "Invezz",
+      "published_at": "2026-12-16 | 10:21 AM",
+      "link": "https://invezz.com/news/2026/12/16/why-broadcom-shares-are-rising-in-premarket-trading-on-wednesday/"
     },
     {
-      "symbol": "TT",
-      "title": "شركة Trane Technologies تعين كين باولز، نائب الرئيس التنفيذي والمدير المالي لشركة Smurfit Westrock، وباتريك كينيدي، المحافظ السابق لبنك أيرلندا، في مجلس الإدارة",
-      "title_en": "Trane Technologies Appoints Ken Bowles, EVP and CFO of Smurfit Westrock, and Patrick Kennedy, former Governor of Bank of Ireland, to Board of Directors",
+      "symbol": "FXU",
+      "title": "هل ينبغي عليك الاستثمار في صندوق First Trust Utilities AlphaDEX ETF (FXU)؟",
+      "title_en": "Should You Invest in the First Trust Utilities AlphaDEX ETF (FXU)?",
       "sentiment": "neutral",
-      "publisher": "Business Wire",
-      "published_at": "2026-12-16 | 09:31 AM",
-      "link": "https://www.businesswire.com/news/home/20261215741776/en/Trane-Technologies-Appoints-Ken-Bowles-EVP-and-CFO-of-Smurfit-Westrock-and-Patrick-Kennedy-former-Governor-of-Bank-of-Ireland-to-Board-of-Directors/"
+      "publisher": "Zacks Investment Research",
+      "published_at": "2026-12-16 | 10:21 AM",
+      "link": "https://www.zacks.com/stock/news/3046151/should-you-invest-in-the-first-trust-utilities-alphadex-etf-fxu?cid=CS-STOCKNEWSAPI-FT-sector_etf-3046151"
     },
     {
-      "symbol": "HWAUF",
-      "title": "منابع الذهب منح خيارات الأسهم",
-      "title_en": "Headwater Gold Grants Stock Options",
+      "symbol": "EDOW",
+      "title": "هل يجب أن تكون شركة First Trust Dow 30 ETF (EDOW) على رادار الاستثمار الخاص بك؟",
+      "title_en": "Should First Trust Dow 30 Equal Weight ETF (EDOW) Be on Your Investing Radar?",
       "sentiment": "neutral",
-      "publisher": "TheNewswire",
-      "published_at": "2026-12-16 | 09:30 AM",
-      "link": "https://www.thenewswire.com/press-releases/1BjjFe4PY"
+      "publisher": "Zacks Investment Research",
+      "published_at": "2026-12-16 | 10:21 AM",
+      "link": "https://www.zacks.com/stock/news/3046149/should-first-trust-dow-30-equal-weight-etf-edow-be-on-your-investing-radar?cid=CS-STOCKNEWSAPI-FT-style_box_etf-3046149"
     },
     {
-      "symbol": "USA",
-      "title": "Americas Gold and Silver تعلن عن نتائج جديدة لعمليات حفر الفضة عالية الجودة في مجمع Cosalá، بما في ذلك 971.0 جم/طن حج، و1.8% نحاس على 2.5 متر، و486.0 جم/طن حج، و1.3% نحاس على 5.9 متر",
-      "title_en": "Americas Gold and Silver Announces New High-Grade Silver Drill Results at the Cosalá Complex Including 971.0 g/t Ag, 1.8% Cu over 2.5 Meters and 486.0 g/t Ag, 1.3% Cu over 5.9 Meters",
-      "sentiment": "neutral",
-      "publisher": "Newsfile Corp",
-      "published_at": "2026-12-16 | 09:30 AM",
-      "link": "https://www.newsfilecorp.com/release/328926/Americas-Gold-and-Silver-Announces-New-HighGrade-Silver-Drill-Results-at-the-Cosal-Complex-Including-971.0-gt-Ag-1.8-Cu-over-2.5-Meters-and-486.0-gt-Ag-1.3-Cu-over-5.9-Meters"
-    },
-    {
-      "symbol": "PMI",
-      "title": "تعلن شركة بيرسيفيرانس عن نتائج الحفر من منطقة مالوري، مشروع لاك جايوت Ni-Cu-Co-PGE، كيبيك، كندا",
-      "title_en": "Perseverance Reports Drill Results from the Malorie Zone, Lac Gayot Ni-Cu-Co-PGE Project, Quebec, Canada",
-      "sentiment": "neutral",
-      "publisher": "Newsfile Corp",
-      "published_at": "2026-12-16 | 09:30 AM",
-      "link": "https://www.newsfilecorp.com/release/328933/Perseverance-Reports-Drill-Results-from-the-Malorie-Zone-Lac-Gayot-NiCuCoPGE-Project-Quebec-Canada"
-    },
-    {
-      "symbol": "TBRIF",
-      "title": "تعلن شركة Therma Bright عن إعادة الرسملة الإستراتيجية وتستهدف 40 مليونًا من مرضى الدوالي في الولايات المتحدة",
-      "title_en": "Therma Bright Announces Strategic Recapitalization, Sets Sights on 40 Million U.S. Varicose Vein Sufferers",
-      "sentiment": "neutral",
-      "publisher": "Newsfile Corp",
-      "published_at": "2026-12-16 | 09:30 AM",
-      "link": "https://www.newsfilecorp.com/release/328917/Therma-Bright-Announces-Strategic-Recapitalization-Sets-Sights-on-40-Million-U.S.-Varicose-Vein-Sufferers"
-    },
-    {
-      "symbol": "MFG",
-      "title": "حققت شركة Mayfair Gold إنجازات Fenn-Gib في الربع الرابع من العام مع اختيار مصنع تصنيع المعدات الأصلية وشركة EPCM وتطوير المشتريات الكهربائية طويلة الأمد",
-      "title_en": "Mayfair Gold Delivers Q4 Fenn-Gib Milestones with the Selection of Plant OEM, EPCM Firm and Advancement of Long-Lead Electrical Procurement",
-      "sentiment": "neutral",
-      "publisher": "Newsfile Corp",
-      "published_at": "2026-12-16 | 09:30 AM",
-      "link": "https://www.newsfilecorp.com/release/328903/Mayfair-Gold-Delivers-Q4-FennGib-Milestones-with-the-Selection-of-Plant-OEM-EPCM-Firm-and-Advancement-of-LongLead-Electrical-Procurement"
-    },
-    {
-      "symbol": "BESS",
-      "title": "تحصل شركة Bimergen Energy على موافقة مشروطة للحصول على شهادة مزود الكهرباء بالتجزئة في تكساس",
-      "title_en": "Bimergen Energy Receives Conditional Approval for Texas Retail Electric Provider Certificate",
+      "symbol": "HDV",
+      "title": "هل iShares Core High Dividend ETF (HDV) هو صندوق استثمار قوي في الوقت الحالي؟",
+      "title_en": "Is iShares Core High Dividend ETF (HDV) a Strong ETF Right Now?",
       "sentiment": "positive",
-      "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-16 | 09:30 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422436/0/en/bimergen-energy-receives-conditional-approval-for-texas-retail-electric-provider-certificate.html"
+      "publisher": "Zacks Investment Research",
+      "published_at": "2026-12-16 | 10:21 AM",
+      "link": "https://www.zacks.com/stock/news/3046154/is-ishares-core-high-dividend-etf-hdv-a-strong-etf-right-now?cid=CS-STOCKNEWSAPI-FT-smart_beta_etf-3046154"
     },
     {
-      "symbol": "ARES",
-      "title": "آريس يعين ستيف بورتو رئيسًا مشاركًا لقسم أسهم البنية التحتية",
-      "title_en": "Ares Appoints Steve Porto as Co-Head of Infrastructure Equity",
-      "sentiment": "neutral",
-      "publisher": "Business Wire",
-      "published_at": "2026-12-16 | 09:30 AM",
-      "link": "https://www.businesswire.com/news/home/20261216629200/en/Ares-Appoints-Steve-Porto-as-Co-Head-of-Infrastructure-Equity/"
-    },
-    {
-      "symbol": "WT",
-      "title": "WisdomTree تتلقى رسالة هي الأولى من نوعها من موظفي هيئة الأوراق المالية والبورصة بعدم اتخاذ إجراء، مما يمهد الطريق لأسهم ETF المرمزة",
-      "title_en": "WisdomTree Receives First-of-Its-Kind SEC Staff No-Action Letter, Paving the Way for Tokenized ETF Shares",
-      "sentiment": "neutral",
-      "publisher": "Business Wire",
-      "published_at": "2026-12-16 | 09:30 AM",
-      "link": "https://www.businesswire.com/news/home/20261216674740/en/WisdomTree-Receives-First-of-Its-Kind-SEC-Staff-No-Action-Letter-Paving-the-Way-for-Tokenized-ETF-Shares/"
-    },
-    {
-      "symbol": "RWT",
-      "title": "تعلن شركة Redwood Trust, Inc. عن التنازل عن الشروط وتوسيع نطاق عرض التبادل الخاص بها",
-      "title_en": "Redwood Trust, Inc. Announces the Waiver of Conditions to and Extension of Its Exchange Offer",
-      "sentiment": "neutral",
-      "publisher": "Business Wire",
-      "published_at": "2026-12-16 | 09:30 AM",
-      "link": "https://www.businesswire.com/news/home/20261216378007/en/Redwood-Trust-Inc.-Announces-the-Waiver-of-Conditions-to-and-Extension-of-Its-Exchange-Offer/"
-    },
-    {
-      "symbol": "NLRCF",
-      "title": "خط هولندا أمريكا 2028-29 الرحلات البحرية في أوروبا على مدار العام تضع الضيوف في المكان المناسب في الوقت المناسب",
-      "title_en": "Holland America Line 2028-29 Year-Round Europe Cruises Put Guests in the Right Place at the Right Time",
-      "sentiment": "neutral",
-      "publisher": "PRNewsWire",
-      "published_at": "2026-12-16 | 09:29 AM",
-      "link": "https://www.prnewswire.com/news-releases/holland-america-line-2028-29-year-round-europe-cruises-put-guests-in-the-right-place-at-the-right-time-302969010.html"
-    },
-    {
-      "symbol": "CSF",
-      "title": "شركة Gain Therapeutics تعلن عن بيانات المؤشرات الحيوية للسائل الدماغي الشوكي لمدة 12 شهرًا والتي تؤكد استجابة الجهاز العصبي المركزي المستمرة لعقار ريكساسيراكت لدى الأشخاص المصابين بمرض باركنسون",
-      "title_en": "Gain Therapeutics Reports 12-month CSF Biomarker Data Confirming Sustained CNS Response to Rexaceract in People with Parkinson's Disease",
+      "symbol": "IAI",
+      "title": "هل يجب أن تستثمر في صندوق iShares الأمريكي للوساطة المالية وبورصة الأوراق المالية ETF (IAI)؟",
+      "title_en": "Should You Invest in the iShares U.S. Broker-Dealers & Securities Exchanges ETF (IAI)?",
       "sentiment": "positive",
-      "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-16 | 09:28 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422434/0/en/gain-therapeutics-reports-12-month-csf-biomarker-data-confirming-sustained-cns-response-to-rexaceract-in-people-with-parkinson-s-disease.html"
+      "publisher": "Zacks Investment Research",
+      "published_at": "2026-12-16 | 10:21 AM",
+      "link": "https://www.zacks.com/stock/news/3046152/should-you-invest-in-the-ishares-u-s-broker-dealers-securities-exchanges-etf-iai?cid=CS-STOCKNEWSAPI-FT-sector_etf-3046152"
     },
     {
-      "symbol": "FOX",
-      "title": "كابلان فوكس تنبه المستثمرين إلى الموعد النهائي لرفع دعوى جماعية بشأن الاحتيال في الأوراق المالية ضد شركة Lennar (LEN) في 11 يناير 2027",
-      "title_en": "Kaplan Fox Alerts Investors to a Deadline for a Securities Fraud Class Action Lawsuit Against Lennar Corporation (LEN) on January 11, 2027",
+      "symbol": "PFM",
+      "title": "هل يجب أن تكون مؤسسة Invesco Dividend Achievers ETF (PFM) على رادار الاستثمار الخاص بك؟",
+      "title_en": "Should Invesco Dividend Achievers ETF (PFM) Be on Your Investing Radar?",
       "sentiment": "positive",
-      "publisher": "Newsfile Corp",
-      "published_at": "2026-12-16 | 09:25 AM",
-      "link": "https://www.newsfilecorp.com/release/328843/Kaplan-Fox-Alerts-Investors-to-a-Deadline-for-a-Securities-Fraud-Class-Action-Lawsuit-Against-Lennar-Corporation-LEN-on-January-11-2027"
+      "publisher": "Zacks Investment Research",
+      "published_at": "2026-12-16 | 10:21 AM",
+      "link": "https://www.zacks.com/stock/news/3046150/should-invesco-dividend-achievers-etf-pfm-be-on-your-investing-radar?cid=CS-STOCKNEWSAPI-FT-style_box_etf-3046150"
     },
     {
-      "symbol": "TENX",
-      "title": "كابلان فوكس تنبه المستثمرين إلى شركة Tenax Therapeutics, Inc. (TENX) بشأن دعوى احتيال في الأوراق المالية - الموعد النهائي للمدعي الرئيسي هو 28 ديسمبر 2026",
-      "title_en": "Kaplan Fox Alerts Tenax Therapeutics, Inc. (TENX) Investors to a Securities Fraud Lawsuit - Lead Plaintiff Deadline is December 28, 2026",
-      "sentiment": "negative",
-      "publisher": "Newsfile Corp",
-      "published_at": "2026-12-16 | 09:25 AM",
-      "link": "https://www.newsfilecorp.com/release/328841/Kaplan-Fox-Alerts-Tenax-Therapeutics-Inc.-TENX-Investors-to-a-Securities-Fraud-Lawsuit-Lead-Plaintiff-Deadline-is-December-28-2026"
-    },
-    {
-      "symbol": "NFLX",
-      "title": "هل لا تزال Netflix بمثابة أسهم اشتراك تستحق الشراء في ديسمبر والاحتفاظ بها حتى عام 2030؟",
-      "title_en": "Is Netflix Still a Subscription Stock Worth Buying in December and Holding Until 2030?",
+      "symbol": "FTXL",
+      "title": "هل تعتبر مؤسسة First Trust NASDAQ Semiconductor ETF (FTXL) مؤسسة استثمارية قوية في الوقت الحالي؟",
+      "title_en": "Is First Trust NASDAQ Semiconductor ETF (FTXL) a Strong ETF Right Now?",
       "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-16 | 09:20 AM",
-      "link": "https://www.fool.com/investing/2026/12/16/is-netflix-still-a-subscription-stock-worth-buying-in-december-and-holding-until-2030/"
+      "publisher": "Zacks Investment Research",
+      "published_at": "2026-12-16 | 10:20 AM",
+      "link": "https://www.zacks.com/stock/news/3046153/is-first-trust-nasdaq-semiconductor-etf-ftxl-a-strong-etf-right-now?cid=CS-STOCKNEWSAPI-FT-smart_beta_etf-3046153"
     },
     {
-      "symbol": "TTAN",
-      "title": "تذكير $TTAN: قانون منتدى بواو الاسيوى يخطر مستثمري ServiceTitan بالتحقيق المعلق في الاحتيال في الأوراق المالية بشأن التحريفات المحتملة",
-      "title_en": "$TTAN Reminder: BFA Law Notifies ServiceTitan Investors of its Pending Securities Fraud Investigation into Potential Misrepresentations",
+      "symbol": "PGHY",
+      "title": "هل يعتبر صندوق Invesco Global السابق لسندات الشركات الأمريكية ذات العائد المرتفع (PGHY) صندوق استثمار متداول قوي في الوقت الحالي؟",
+      "title_en": "Is Invesco Global ex-US High Yield Corporate Bond ETF (PGHY) a Strong ETF Right Now?",
+      "sentiment": "positive",
+      "publisher": "Zacks Investment Research",
+      "published_at": "2026-12-16 | 10:20 AM",
+      "link": "https://www.zacks.com/stock/news/3046146/is-invesco-global-ex-us-high-yield-corporate-bond-etf-pghy-a-strong-etf-right-now?cid=CS-STOCKNEWSAPI-FT-smart_beta_etf-3046146"
+    },
+    {
+      "symbol": "GTLL",
+      "title": "هل يجب أن يكون Global X Russell 2000 ETF (RSSL) على رادار الاستثمار الخاص بك؟",
+      "title_en": "Should Global X Russell 2000 ETF (RSSL) Be on Your Investing Radar?",
       "sentiment": "negative",
-      "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-16 | 09:18 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422432/0/en/ttan-reminder-bfa-law-notifies-servicetitan-investors-of-its-pending-securities-fraud-investigation-into-potential-misrepresentations.html"
+      "publisher": "Zacks Investment Research",
+      "published_at": "2026-12-16 | 10:20 AM",
+      "link": "https://www.zacks.com/stock/news/3046141/should-global-x-russell-2000-etf-rssl-be-on-your-investing-radar?cid=CS-STOCKNEWSAPI-FT-style_box_etf-3046141"
     },
     {
-      "symbol": "OFRM",
-      "title": "تذكير بـ $OFRM: قانون منتدى بواو الاسيوى يخطر المستثمرين في المزرعة بالتحقيقات المعلقة في الأوراق المالية بشأن التحريفات المحتملة",
-      "title_en": "$OFRM Reminder: BFA Law Notifies Once Upon a Farm Investors of Pending Securities Investigation into Potential Misrepresentations",
-      "sentiment": "negative",
-      "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-16 | 09:18 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422427/0/en/ofrm-reminder-bfa-law-notifies-once-upon-a-farm-investors-of-pending-securities-investigation-into-potential-misrepresentations.html"
-    },
-    {
-      "symbol": "DOX",
-      "title": "تذكير $DOX: قانون منتدى بواو الاسيوى يخطر مستثمري Amdocs بالتحقيق المعلق في الاحتيال في الأوراق المالية حول التحريفات المحتملة",
-      "title_en": "$DOX Reminder: BFA Law Notifies Amdocs Investors of its Pending Securities Fraud Investigation into Potential Misrepresentations",
-      "sentiment": "negative",
-      "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-16 | 09:18 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422430/0/en/dox-reminder-bfa-law-notifies-amdocs-investors-of-its-pending-securities-fraud-investigation-into-potential-misrepresentations.html"
-    },
-    {
-      "symbol": "ALHC",
-      "title": "تذكير ALHC $: قانون منتدى بواو الاسيوى يخطر مستثمري Alignment Healthcare بالتحقيقات المعلقة في الاحتيال في الأوراق المالية حول التحريفات المحتملة",
-      "title_en": "$ALHC Reminder: BFA Law Notifies Alignment Healthcare Investors of its Pending Securities Fraud Investigation into Potential Misrepresentations",
-      "sentiment": "negative",
-      "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-16 | 09:18 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422420/0/en/alhc-reminder-bfa-law-notifies-alignment-healthcare-investors-of-its-pending-securities-fraud-investigation-into-potential-misrepresentations.html"
-    },
-    {
-      "symbol": "AUR",
-      "title": "تذكير $AUR: قانون منتدى بواو الاسيوى يخطر مستثمري أورورا بالتحقيق المعلق في الاحتيال في الأوراق المالية بشأن التحريفات المحتملة",
-      "title_en": "$AUR Reminder: BFA Law Notifies Aurora Investors of its Pending Securities Fraud Investigation into Potential Misrepresentations",
-      "sentiment": "negative",
-      "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-16 | 09:18 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422422/0/en/aur-reminder-bfa-law-notifies-aurora-investors-of-its-pending-securities-fraud-investigation-into-potential-misrepresentations.html"
-    },
-    {
-      "symbol": "LULU",
-      "title": "تذكير $LULU: قانون منتدى بواو الاسيوى يخطر مستثمري Lululemon بالموعد النهائي القادم في 4 يناير في دعوى جماعية للاحتيال في الأوراق المالية",
-      "title_en": "$LULU Reminder: BFA Law Notifies Lululemon Investors of the Upcoming January 4 Deadline in Securities Fraud Class Action",
+      "symbol": "KBWP",
+      "title": "هل يجب عليك الاستثمار في صندوق Invesco KBW للتأمين على الممتلكات والحوادث (KBWP)؟",
+      "title_en": "Should You Invest in the Invesco KBW Property & Casualty Insurance ETF (KBWP)?",
       "sentiment": "neutral",
-      "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-16 | 09:18 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422428/0/en/lulu-reminder-bfa-law-notifies-lululemon-investors-of-the-upcoming-january-4-deadline-in-securities-fraud-class-action.html"
+      "publisher": "Zacks Investment Research",
+      "published_at": "2026-12-16 | 10:20 AM",
+      "link": "https://www.zacks.com/stock/news/3046143/should-you-invest-in-the-invesco-kbw-property-casualty-insurance-etf-kbwp?cid=CS-STOCKNEWSAPI-FT-sector_etf-3046143"
     },
     {
-      "symbol": "CDNL",
-      "title": "تذكير $CDNL: يُخطر قانون منتدى بواو الاسيوى مستثمري البنية التحتية الكاردينال بتحقيقاته المعلقة في الأوراق المالية حول التحريفات المحتملة",
-      "title_en": "$CDNL Reminder: BFA Law Notifies Cardinal Infrastructure Investors of its Pending Securities Investigation into Potential Misrepresentations",
-      "sentiment": "negative",
-      "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-16 | 09:18 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422421/0/en/cdnl-reminder-bfa-law-notifies-cardinal-infrastructure-investors-of-its-pending-securities-investigation-into-potential-misrepresentations.html"
+      "symbol": "QEFA",
+      "title": "هل تعتبر مؤسسة State Street SPDR MSCI EAFE StrategyFactors ETF (QEFA) مؤسسة استثمارية قوية في الوقت الحالي؟",
+      "title_en": "Is State Street SPDR MSCI EAFE StrategicFactors ETF (QEFA) a Strong ETF Right Now?",
+      "sentiment": "positive",
+      "publisher": "Zacks Investment Research",
+      "published_at": "2026-12-16 | 10:20 AM",
+      "link": "https://www.zacks.com/stock/news/3046147/is-state-street-spdr-msci-eafe-strategicfactors-etf-qefa-a-strong-etf-right-now?cid=CS-STOCKNEWSAPI-FT-smart_beta_etf-3046147"
+    },
+    {
+      "symbol": "FMAT",
+      "title": "هل يجب أن تستثمر في مؤشر Fidelity MSCI Materials Index ETF (FMAT)؟",
+      "title_en": "Should You Invest in the Fidelity MSCI Materials Index ETF (FMAT)?",
+      "sentiment": "neutral",
+      "publisher": "Zacks Investment Research",
+      "published_at": "2026-12-16 | 10:20 AM",
+      "link": "https://www.zacks.com/stock/news/3046144/should-you-invest-in-the-fidelity-msci-materials-index-etf-fmat?cid=CS-STOCKNEWSAPI-FT-sector_etf-3046144"
+    },
+    {
+      "symbol": "RWK",
+      "title": "هل يجب أن يكون صندوق Invesco S&P MidCap 400 Revenue ETF (RWK) على رادار الاستثمار الخاص بك؟",
+      "title_en": "Should Invesco S&P MidCap 400 Revenue ETF (RWK) Be on Your Investing Radar?",
+      "sentiment": "neutral",
+      "publisher": "Zacks Investment Research",
+      "published_at": "2026-12-16 | 10:20 AM",
+      "link": "https://www.zacks.com/stock/news/3046142/should-invesco-s-p-midcap-400-revenue-etf-rwk-be-on-your-investing-radar?cid=CS-STOCKNEWSAPI-FT-style_box_etf-3046142"
+    },
+    {
+      "symbol": "JETS",
+      "title": "هل يجب أن تستثمر في صندوق Global Jets ETF (JETS) الأمريكي؟",
+      "title_en": "Should You Invest in the U.S. Global Jets ETF (JETS)?",
+      "sentiment": "neutral",
+      "publisher": "Zacks Investment Research",
+      "published_at": "2026-12-16 | 10:20 AM",
+      "link": "https://www.zacks.com/stock/news/3046145/should-you-invest-in-the-u-s-global-jets-etf-jets?cid=CS-STOCKNEWSAPI-FT-sector_etf-3046145"
+    },
+    {
+      "symbol": "RZV",
+      "title": "هل يعتبر صندوق Invesco S&P SmallCap 600 Pure Value ETF (RZV) من صناديق الاستثمار المتداولة القوية في الوقت الحالي؟",
+      "title_en": "Is Invesco S&P SmallCap 600 Pure Value ETF (RZV) a Strong ETF Right Now?",
+      "sentiment": "positive",
+      "publisher": "Zacks Investment Research",
+      "published_at": "2026-12-16 | 10:20 AM",
+      "link": "https://www.zacks.com/stock/news/3046148/is-invesco-s-p-smallcap-600-pure-value-etf-rzv-a-strong-etf-right-now?cid=CS-STOCKNEWSAPI-FT-smart_beta_etf-3046148"
+    },
+    {
+      "symbol": "QLC",
+      "title": "هل يجب أن تكون مؤسسة Northern Trust US Quality Large Cap ETF (QLC) على رادار الاستثمار الخاص بك؟",
+      "title_en": "Should Northern Trust US Quality Large Cap ETF (QLC) Be on Your Investing Radar?",
+      "sentiment": "neutral",
+      "publisher": "Zacks Investment Research",
+      "published_at": "2026-12-16 | 10:20 AM",
+      "link": "https://www.zacks.com/stock/news/3046140/should-northern-trust-us-quality-large-cap-etf-qlc-be-on-your-investing-radar?cid=CS-STOCKNEWSAPI-FT-style_box_etf-3046140"
     },
     {
       "symbol": "PTLO",
-      "title": "تذكير $PTLO: قانون منتدى بواو الاسيوى يُخطر مستثمري بورتيلو بالموعد النهائي القادم في 11 يناير لرفع دعوى جماعية ضد الاحتيال في الأوراق المالية",
-      "title_en": "$PTLO Reminder: BFA Law Notifies Portillo's Investors of the Upcoming January 11 Deadline in Securities Fraud Class Action",
+      "title": "تُخطر كابلان فوكس مستثمري شركة Portillo's Inc. (PTLO) بالموعد النهائي للمدعي الرئيسي في 11 يناير 2027",
+      "title_en": "Kaplan Fox Notifies Investors of Portillo's Inc. (PTLO) of the Lead Plaintiff Deadline on January 11, 2027",
       "sentiment": "neutral",
-      "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-16 | 09:18 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422431/0/en/ptlo-reminder-bfa-law-notifies-portillo-s-investors-of-the-upcoming-january-11-deadline-in-securities-fraud-class-action.html"
+      "publisher": "Newsfile Corp",
+      "published_at": "2026-12-16 | 10:20 AM",
+      "link": "https://www.newsfilecorp.com/release/328848/Kaplan-Fox-Notifies-Investors-of-Portillos-Inc.-PTLO-of-the-Lead-Plaintiff-Deadline-on-January-11-2027"
     },
     {
-      "symbol": "GOF",
-      "title": "تذكير $GOF: قانون منتدى بواو الاسيوى يُخطر المستثمرين الاستراتيجيين في غوغنهايم بالموعد النهائي القادم في 25 يناير لرفع دعوى جماعية ضد الاحتيال في الأوراق المالية",
-      "title_en": "$GOF Reminder: BFA Law Notifies Guggenheim Strategic Investors of the Upcoming January 25 Deadline in Securities Fraud Class Action",
+      "symbol": "NVDA",
+      "title": "الجميع يشاهدون الذكاء الاصطناعي. قليلون يلاحظون كيف أصبحت NVIDIA رخيصة الثمن",
+      "title_en": "Everyone Is Watching AI. Few Are Noticing How Cheap NVIDIA Has Become",
       "sentiment": "neutral",
+      "publisher": "24/7 Wall Street",
+      "published_at": "2026-12-16 | 10:17 AM",
+      "link": "https://247wallst.com/investing/2026/12/16/everyone-is-watching-ai-few-are-noticing-how-cheap-nvidia-has-become/"
+    },
+    {
+      "symbol": "ALPMY",
+      "title": "أسهم شراء قوية جديدة ليوم 16 ديسمبر",
+      "title_en": "New Strong Buy Stocks for December 16th",
+      "sentiment": "positive",
+      "publisher": "Zacks Investment Research",
+      "published_at": "2026-12-16 | 10:15 AM",
+      "link": "https://www.zacks.com/commentary/3045334/new-strong-buy-stocks-for-december-16th?cid=CS-STOCKNEWSAPI-FT-zacks_1_rank_additions-3045334"
+    },
+    {
+      "symbol": "ACN",
+      "title": "قبل الأرباح، تظل شركة Accenture واحدة من أفضل الرهانات على الذكاء الاصطناعي",
+      "title_en": "Ahead Of Earnings, Accenture Remains One Of The Best AI Bets",
+      "sentiment": "neutral",
+      "publisher": "Seeking Alpha",
+      "published_at": "2026-12-16 | 10:15 AM",
+      "link": "https://seekingalpha.com/article/4978243-ahead-of-earnings-accenture-stock-remains-one-of-best-ai-bets"
+    },
+    {
+      "symbol": "META",
+      "title": "ميتا ضد كوالكوم: الخروج الكامل لبراد غيرستنر يكشف أين تعيش هوامش الذكاء الاصطناعي",
+      "title_en": "Meta vs. Qualcomm: Brad Gerstner's Full Exit Reveals Where AI Margins Live",
+      "sentiment": "neutral",
+      "publisher": "24/7 Wall Street",
+      "published_at": "2026-12-16 | 10:15 AM",
+      "link": "https://247wallst.com/investing/2026/12/16/meta-vs-qualcomm-brad-gerstners-full-exit-reveals-where-ai-margins-live/"
+    },
+    {
+      "symbol": "ORCL",
+      "title": "لماذا تقوم Google وMeta's Cloud Deals بإعداد Oracle Surge في عام 2027",
+      "title_en": "Why Google and Meta's Cloud Deals Set Up an Oracle Surge in 2027",
+      "sentiment": "positive",
+      "publisher": "24/7 Wall Street",
+      "published_at": "2026-12-16 | 10:15 AM",
+      "link": "https://247wallst.com/investing/2026/12/16/why-google-and-metas-cloud-deals-set-up-an-oracle-surge-in-2027/"
+    },
+    {
+      "symbol": "NOTE",
+      "title": "مينيلوكس تعلن عن ما يزيد عن 10 ملايين دولار أمريكي من رأس المال المقترح للنمو من خلال تمويل الأوراق المالية القابلة للتحويل",
+      "title_en": "MINILUXE ANNOUNCES OVER US$10 MILLION OF PROPOSED GROWTH CAPITAL THROUGH CONVERTIBLE NOTE FINANCING",
+      "sentiment": "positive",
       "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-16 | 09:18 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422425/0/en/gof-reminder-bfa-law-notifies-guggenheim-strategic-investors-of-the-upcoming-january-25-deadline-in-securities-fraud-class-action.html"
+      "published_at": "2026-12-16 | 10:15 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422487/0/en/miniluxe-announces-over-us-10-million-of-proposed-growth-capital-through-convertible-note-financing.html"
+    },
+    {
+      "symbol": "ULS",
+      "title": "UL Solutions تعتمد أول محول للحالة الصلبة متوسط ​​الجهد ضمن برنامج الطاقة لمركز بيانات الذكاء الاصطناعي",
+      "title_en": "UL Solutions Certifies First Medium-Voltage Solid-State Transformer Under AI Data Center Power Program",
+      "sentiment": "neutral",
+      "publisher": "Business Wire",
+      "published_at": "2026-12-16 | 10:15 AM",
+      "link": "https://www.businesswire.com/news/home/20261216451122/en/UL-Solutions-Certifies-First-Medium-Voltage-Solid-State-Transformer-Under-AI-Data-Center-Power-Program/"
+    },
+    {
+      "symbol": "VWAGY",
+      "title": "فولكس فاجن توافق على مصنع أودي الجديد في الولايات المتحدة",
+      "title_en": "Volkswagen Approves New Audi Plant in U.S.",
+      "sentiment": "neutral",
+      "publisher": "WSJ",
+      "published_at": "2026-12-16 | 10:13 AM",
+      "link": "https://www.wsj.com/business/autos/volkswagen-approves-new-audi-plant-in-u-s-cd099465"
     }
   ],
   "history": [
@@ -375,9 +375,9 @@
       "target10": 0.587,
       "target20": 0.641,
       "target30": 0.694,
-      "current_price": 0.501,
-      "change_pct": 0.0,
-      "max_pct": 0.0,
+      "current_price": 0.514,
+      "change_pct": 2.6,
+      "max_pct": 2.6,
       "status": "نشط",
       "closed": false
     },
@@ -394,8 +394,8 @@
       "target10": 2.461,
       "target20": 2.684,
       "target30": 2.908,
-      "current_price": 2.306,
-      "change_pct": -1.0,
+      "current_price": 2.28,
+      "change_pct": -2.1,
       "max_pct": 2.3,
       "status": "نشط",
       "closed": false
