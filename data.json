@@ -1,7 +1,7 @@
 {
   "date": "2026-12-16",
   "ny_date": "2026-12-15",
-  "updated_at": "2026-12-16 | 03:29 AM بتوقيت السعودية (أفتر-آورز (After-Hours))",
+  "updated_at": "2026-12-16 | 03:55 AM بتوقيت السعودية (أفتر-آورز (After-Hours))",
   "session": "أفتر-آورز (After-Hours)",
   "stocks": [
     {
@@ -30,7 +30,7 @@
       "target20": 1.337,
       "target30": 1.448,
       "sector": "Restaurants",
-      "scanned_at": "03:30 AM",
+      "scanned_at": "03:55 AM",
       "news": [
         {
           "title": "توفر مجموعة Sadot تحديثًا للتكامل التكنولوجي مع بقاء منصات التداول قيد الاختبار الخاضع للرقابة",
@@ -92,7 +92,7 @@
       "target20": 0.838,
       "target30": 0.907,
       "sector": "Computer peripheral equipment",
-      "scanned_at": "03:30 AM",
+      "scanned_at": "03:55 AM",
       "news": [
         {
           "title": "Ainos تعلن عن زيادة في الإيرادات بنسبة 29,567% إلى 642,889 دولارًا أمريكيًا في الربع الثالث مع تقلص صافي الخسارة بنسبة 36%",
@@ -193,6 +193,168 @@
   ],
   "news": [
     {
+      "symbol": "RCAT",
+      "title": "مستثمرو RCAT: اتصل بشركة Kirby McInerney LLP بشأن دعوى الاحتيال في الأوراق المالية المرفوعة نيابة عن المساهمين في شركة Red Cat Holdings, Inc.",
+      "title_en": "RCAT INVESTORS: Contact Kirby McInerney LLP About the Securities Fraud Lawsuit Filed on Behalf of Red Cat Holdings, Inc. Shareholders",
+      "sentiment": "negative",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-15 | 10:45 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422302/937/en/rcat-investors-contact-kirby-mcinerney-llp-about-the-securities-fraud-lawsuit-filed-on-behalf-of-red-cat-holdings-inc-shareholders.html"
+    },
+    {
+      "symbol": "EYPT",
+      "title": "لدى شركة EyePoint, Inc. المستثمرون الذين يبحثون عن دور المدعي الرئيسي مهلة حتى 19 يناير للاتصال بـ Bragar Eagel & Squire, P.C. فيما يتعلق بحقوقهم",
+      "title_en": "EyePoint, Inc. Investors Seeking Lead Plaintiff Role Have Until January 19th to Contact Bragar Eagel & Squire, P.C. Regarding Their Rights",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-15 | 10:42 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422301/0/en/eyepoint-inc-investors-seeking-lead-plaintiff-role-have-until-january-19th-to-contact-bragar-eagel-squire-p-c-regarding-their-rights.html"
+    },
+    {
+      "symbol": "BABA",
+      "title": "Bragar Eagel & Squire, P.C تحث مستثمري مجموعة Alibaba Group Holding Limited على الاتصال بالشركة بخصوص حقوقهم قبل الموعد النهائي في 19 يناير",
+      "title_en": "Bragar Eagel & Squire, P.C Urges Alibaba Group Holding Limited Investors to Contact the Firm Regarding Their Rights Before the January 19th Deadline",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-15 | 10:40 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422300/0/en/bragar-eagel-squire-p-c-urges-alibaba-group-holding-limited-investors-to-contact-the-firm-regarding-their-rights-before-the-january-19th-deadline.html"
+    },
+    {
+      "symbol": "CVRX",
+      "title": "براغر إيجل وسكواير، بي.سي. يُذكِّر المستثمرين بأنه قد تم رفع دعوى قضائية جماعية ضد شركة CVRx Inc. ويشجع المستثمرين على الاتصال بالشركة قبل الثامن من يناير",
+      "title_en": "Bragar Eagel & Squire, P.C. Reminds Investors that a Class Action Lawsuit Has Been Filed Against CVRx Inc. and Encourages Investors to Contact the Firm Before January 8th",
+      "sentiment": "positive",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-15 | 10:40 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422299/0/en/bragar-eagel-squire-p-c-reminds-investors-that-a-class-action-lawsuit-has-been-filed-against-cvrx-inc-and-encourages-investors-to-contact-the-firm-before-january-8th.html"
+    },
+    {
+      "symbol": "DKNG",
+      "title": "أخبار المستثمر لشركة DraftKings Inc.: إذا تعرضت لخسائر في شركة DraftKings Inc. (NASDAQ: DKNG)، فنحن نشجعك على الاتصال بمكتب Rosen للمحاماة بشأن حقوقك",
+      "title_en": "DraftKings Inc. Investor News: If You Have Suffered Losses in DraftKings Inc. (NASDAQ: DKNG), You Are Encouraged to Contact The Rosen Law Firm About Your Rights",
+      "sentiment": "negative",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-15 | 10:39 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422298/673/en/draftkings-inc-investor-news-if-you-have-suffered-losses-in-draftkings-inc-nasdaq-dkng-you-are-encouraged-to-contact-the-rosen-law-firm-about-your-rights.html"
+    },
+    {
+      "symbol": "IVV",
+      "title": "تومض إشارة غير عادية للسوق مؤخرًا للمرة الثالثة فقط منذ عام 2020، بحسب توم لي. \"المرتان الأخيرتان اللتان أردت فيهما شراء السوق بقبضة اليد.",
+      "title_en": "An Unusual Market Signal Recently Flashed For Just The 3rd Time Since 2020, Per Tom Lee. The Last Two “Times You Wanted To Be Buying The Market Hand Over Fist.",
+      "sentiment": "positive",
+      "publisher": "24/7 Wall Street",
+      "published_at": "2026-12-15 | 10:37 PM",
+      "link": "https://247wallst.com/investing/2026/12/15/an-unusual-market-signal-recently-flashed-for-just-the-3rd-time-since-2020-per-tom-lee-the-last-two-times-you-wanted-to-be-buying-the-market-hand-over-fist/"
+    },
+    {
+      "symbol": "BBW",
+      "title": "براغر إيجل وسكواير، بي.سي. تعلن عن رفع دعوى قضائية جماعية ضد شركة Build-A-Bear Workshop, Inc. وتشجع المستثمرين على الاتصال بالشركة",
+      "title_en": "Bragar Eagel & Squire, P.C. Announces that a Class Action Lawsuit Has Been Filed Against Build-A-Bear Workshop, Inc. and Encourages Investors to Contact the Firm",
+      "sentiment": "positive",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-15 | 10:37 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422297/0/en/bragar-eagel-squire-p-c-announces-that-a-class-action-lawsuit-has-been-filed-against-build-a-bear-workshop-inc-and-encourages-investors-to-contact-the-firm.html"
+    },
+    {
+      "symbol": "AAAU",
+      "title": "الذهب يتراجع مع قيام شركات البيانات برفع أسعار الفائدة من قبل بنك الاحتياطي الفيدرالي",
+      "title_en": "Gold Falls as Data Firms Fed Rate-Hike Case",
+      "sentiment": "negative",
+      "publisher": "WSJ",
+      "published_at": "2026-12-15 | 10:37 PM",
+      "link": "https://www.wsj.com/finance/commodities-futures/gold-falls-as-data-firms-fed-rate-hike-case-79c62cb2"
+    },
+    {
+      "symbol": "GTLL",
+      "title": "تنبيه للمستثمر: شركة Pomerantz للمحاماة تحقق في المطالبات نيابة عن مستثمري شركة Abacus Global Management, Inc. - ABX",
+      "title_en": "INVESTOR ALERT: Pomerantz Law Firm Investigates Claims on Behalf of Investors of Abacus Global Management, Inc. - ABX",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-15 | 10:32 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422296/1087/en/investor-alert-pomerantz-law-firm-investigates-claims-on-behalf-of-investors-of-abacus-global-management-inc-abx.html"
+    },
+    {
+      "symbol": "UUUU",
+      "title": "تنبيه المستثمر: شركة Pomerantz للمحاماة تحقق في المطالبات نيابة عن مستثمري شركة Energy Fuels Inc. - UUUU",
+      "title_en": "INVESTOR ALERT: Pomerantz Law Firm Investigates Claims on Behalf of Investors of Energy Fuels Inc. - UUUU",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-15 | 10:31 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422295/1087/en/investor-alert-pomerantz-law-firm-investigates-claims-on-behalf-of-investors-of-energy-fuels-inc-uuuu.html"
+    },
+    {
+      "symbol": "DTC",
+      "title": "تقوم شركة Better 2.0 بنشر بطاقة الأداء الأسبوعية، الأسبوع العاشر: تأمين نمو الحجم عبر DTC والشركاء الكبار بنسبة 30% شهريًا",
+      "title_en": "Better 2.0 Publishes Weekly Scorecard, Week 10: Lock Volume Growth Across DTC and Large Partners of 30% Month on Month",
+      "sentiment": "positive",
+      "publisher": "Business Wire",
+      "published_at": "2026-12-15 | 10:30 PM",
+      "link": "https://www.businesswire.com/news/home/20261215920527/en/Better-2.0-Publishes-Weekly-Scorecard-Week-10-Lock-Volume-Growth-Across-DTC-and-Large-Partners-of-30-Month-on-Month/"
+    },
+    {
+      "symbol": "F",
+      "title": "تنبيه للمستثمر: شركة Pomerantz للمحاماة تحقق في المطالبات نيابة عن مستثمري شركة Ford Motor Company - F",
+      "title_en": "INVESTOR ALERT: Pomerantz Law Firm Investigates Claims on Behalf of Investors of Ford Motor Company - F",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-15 | 10:29 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422294/1087/en/investor-alert-pomerantz-law-firm-investigates-claims-on-behalf-of-investors-of-ford-motor-company-f.html"
+    },
+    {
+      "symbol": "SOPH",
+      "title": "علم الوراثة صوفيا: النمو يتسارع، لكن الربحية تظل الاختبار الحقيقي",
+      "title_en": "SOPHiA Genetics: Growth Is Accelerating, But Profitability Remains The Real Test",
+      "sentiment": "positive",
+      "publisher": "Seeking Alpha",
+      "published_at": "2026-12-15 | 10:28 PM",
+      "link": "https://seekingalpha.com/article/4978116-sophia-genetics-growth-is-accelerating-but-profitability-remains-the-real-test"
+    },
+    {
+      "symbol": "LWLG",
+      "title": "تنبيه للمستثمر: شركة Pomerantz للمحاماة تحقق في المطالبات نيابة عن مستثمري شركة Lightwave Logic, Inc. - LWLG",
+      "title_en": "INVESTOR ALERT: Pomerantz Law Firm Investigates Claims on Behalf of Investors of Lightwave Logic, Inc. - LWLG",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-15 | 10:27 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422293/1087/en/investor-alert-pomerantz-law-firm-investigates-claims-on-behalf-of-investors-of-lightwave-logic-inc-lwlg.html"
+    },
+    {
+      "symbol": "QTI",
+      "title": "تنبيه للمستثمر: شركة Pomerantz للمحاماة تحقق في المطالبات نيابة عن مستثمري شركة QT Imaging Holdings, Inc. - QTI",
+      "title_en": "INVESTOR ALERT: Pomerantz Law Firm Investigates Claims on Behalf of Investors of QT Imaging Holdings, Inc. - QTI",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-15 | 10:25 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422292/1087/en/investor-alert-pomerantz-law-firm-investigates-claims-on-behalf-of-investors-of-qt-imaging-holdings-inc-qti.html"
+    },
+    {
+      "symbol": "HMY",
+      "title": "تنبيه للمستثمر: شركة Pomerantz للمحاماة تحقق في المطالبات نيابة عن مستثمري شركة Harmony Gold Mining Company Limited - HMY",
+      "title_en": "INVESTOR ALERT: Pomerantz Law Firm Investigates Claims on Behalf of Investors of Harmony Gold Mining Company Limited - HMY",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-15 | 10:24 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422291/1087/en/investor-alert-pomerantz-law-firm-investigates-claims-on-behalf-of-investors-of-harmony-gold-mining-company-limited-hmy.html"
+    },
+    {
+      "symbol": "MTN",
+      "title": "معركة مجلس إدارة منتجعات فيل تؤدي إلى اختلاط الأصوات، مما يشكل تحديًا محتملاً",
+      "title_en": "Vail Resorts Boardroom Battle Leads to Vote Mix-Up, Setting Up Likely Challenge",
+      "sentiment": "neutral",
+      "publisher": "WSJ",
+      "published_at": "2026-12-15 | 10:22 PM",
+      "link": "https://www.wsj.com/business/deals/vail-resorts-boardroom-battle-leads-to-vote-mix-up-setting-up-likely-challenge-13cfa4c4"
+    },
+    {
+      "symbol": "EMAT",
+      "title": "تنبيه للمستثمر: شركة Pomerantz للمحاماة تحقق في المطالبات نيابة عن مستثمري شركة Evolution Metals & Technologies Corp. - EMAT",
+      "title_en": "INVESTOR ALERT: Pomerantz Law Firm Investigates Claims on Behalf of Investors of Evolution Metals & Technologies Corp. - EMAT",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-15 | 10:21 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422290/1087/en/investor-alert-pomerantz-law-firm-investigates-claims-on-behalf-of-investors-of-evolution-metals-technologies-corp-emat.html"
+    },
+    {
       "symbol": "ABR",
       "title": "تنبيه بشأن الموعد النهائي لـ ABR: تشجع شركة ROSEN، وهي شركة محاماة رائدة في مجال حقوق المستثمرين، مستثمري Arbor Realty Trust, Inc. على الحصول على المشورة قبل الموعد النهائي المهم في الدعوى الجماعية للأوراق المالية - ABR",
       "title_en": "ABR DEADLINE ALERT: ROSEN, A LEADING INVESTOR RIGHTS LAW FIRM, Encourages Arbor Realty Trust, Inc. Investors to Secure Counsel Before Important Deadline in Securities Class Action - ABR",
@@ -200,6 +362,15 @@
       "publisher": "Newsfile Corp",
       "published_at": "2026-12-15 | 10:20 PM",
       "link": "https://www.newsfilecorp.com/release/328781/ABR-DEADLINE-ALERT-ROSEN-A-LEADING-INVESTOR-RIGHTS-LAW-FIRM-Encourages-Arbor-Realty-Trust-Inc.-Investors-to-Secure-Counsel-Before-Important-Deadline-in-Securities-Class-Action-ABR"
+    },
+    {
+      "symbol": "السوق العام",
+      "title": "تعلن شركة LIS Technologies عن تسعير طرحها العام الأولي",
+      "title_en": "LIS Technologies Announces Pricing of its Initial Public Offering",
+      "sentiment": "negative",
+      "publisher": "Globe News Wire",
+      "published_at": "2026-12-15 | 10:20 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422289/0/en/lis-technologies-announces-pricing-of-its-initial-public-offering.html"
     },
     {
       "symbol": "LAW",
@@ -220,6 +391,15 @@
       "link": "https://www.globenewswire.com/news-release/2026/12/16/3422287/1087/en/investor-alert-pomerantz-law-firm-investigates-claims-on-behalf-of-investors-of-deutsche-bank-aktiengesellschaft-db.html"
     },
     {
+      "symbol": "OGFGF",
+      "title": "تقوم شركة Origin Energy الأسترالية بالتحقيق في حادث الأمن السيبراني الثاني خلال أسبوع",
+      "title_en": "Australia's Origin Energy probes second cybersecurity incident in a week",
+      "sentiment": "neutral",
+      "publisher": "Reuters",
+      "published_at": "2026-12-15 | 10:16 PM",
+      "link": "https://www.reuters.com/business/energy/australias-origin-energy-probes-second-cybersecurity-incident-week-2026-12-16/"
+    },
+    {
       "symbol": "DHI",
       "title": "دكتور. تراجع هورتون (DHI) أكثر من السوق الأوسع: ما يجب أن تعرفه",
       "title_en": "D.R. Horton (DHI) Dips More Than Broader Market: What You Should Know",
@@ -236,186 +416,6 @@
       "publisher": "Zacks Investment Research",
       "published_at": "2026-12-15 | 10:16 PM",
       "link": "https://www.zacks.com/stock/news/3046096/why-pagaya-technologies-ltd-pgy-dipped-more-than-broader-market-today?cid=CS-STOCKNEWSAPI-FT-fundamental_analysis|yseop_template_6v3-3046096"
-    },
-    {
-      "symbol": "AAL",
-      "title": "الخطوط الجوية الأمريكية (AAL) تنخفض أكثر من السوق: بعض المعلومات للمستثمرين",
-      "title_en": "American Airlines (AAL) Declines More Than Market: Some Information for Investors",
-      "sentiment": "negative",
-      "publisher": "Zacks Investment Research",
-      "published_at": "2026-12-15 | 10:16 PM",
-      "link": "https://www.zacks.com/stock/news/3046093/american-airlines-aal-declines-more-than-market-some-information-for-investors?cid=CS-STOCKNEWSAPI-FT-fundamental_analysis|yseop_template_6v3-3046093"
-    },
-    {
-      "symbol": "GD",
-      "title": "جنرال ديناميكس (GD) تنخفض بشكل حاد أكثر من السوق الأوسع: ما يحتاج المستثمرون إلى معرفته",
-      "title_en": "General Dynamics (GD) Falls More Steeply Than Broader Market: What Investors Need to Know",
-      "sentiment": "negative",
-      "publisher": "Zacks Investment Research",
-      "published_at": "2026-12-15 | 10:16 PM",
-      "link": "https://www.zacks.com/stock/news/3046097/general-dynamics-gd-falls-more-steeply-than-broader-market-what-investors-need-to-know?cid=CS-STOCKNEWSAPI-FT-fundamental_analysis|yseop_template_6v3-3046097"
-    },
-    {
-      "symbol": "NLY",
-      "title": "Annaly Capital Management (NLY) تشهد تراجعًا أكبر من السوق الأوسع: بعض الحقائق التي يجب معرفتها",
-      "title_en": "Annaly Capital Management (NLY) Sees a More Significant Dip Than Broader Market: Some Facts to Know",
-      "sentiment": "neutral",
-      "publisher": "Zacks Investment Research",
-      "published_at": "2026-12-15 | 10:16 PM",
-      "link": "https://www.zacks.com/stock/news/3046088/annaly-capital-management-nly-sees-a-more-significant-dip-than-broader-market-some-facts-to-know?cid=CS-STOCKNEWSAPI-FT-fundamental_analysis|yseop_template_6v3-3046088"
-    },
-    {
-      "symbol": "NUE",
-      "title": "Nucor (NUE) يسقط بشكل حاد أكثر من السوق الأوسع: ما يحتاج المستثمرون إلى معرفته",
-      "title_en": "Nucor (NUE) Falls More Steeply Than Broader Market: What Investors Need to Know",
-      "sentiment": "negative",
-      "publisher": "Zacks Investment Research",
-      "published_at": "2026-12-15 | 10:16 PM",
-      "link": "https://www.zacks.com/stock/news/3046089/nucor-nue-falls-more-steeply-than-broader-market-what-investors-need-to-know?cid=CS-STOCKNEWSAPI-FT-fundamental_analysis|yseop_template_6v3-3046089"
-    },
-    {
-      "symbol": "NET",
-      "title": "لماذا ارتفع سهم Cloudflare بأكثر من 10٪ اليوم",
-      "title_en": "Why Cloudflare Stock Zoomed More Than 10% Higher Today",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-15 | 10:16 PM",
-      "link": "https://www.fool.com/investing/2026/12/15/why-cloudflare-stock-zoomed-more-than-10-higher-today/"
-    },
-    {
-      "symbol": "WHR",
-      "title": "لماذا تراجعت شركة ويرلبول (WHR) أكثر من السوق الأوسع اليوم",
-      "title_en": "Why Whirlpool (WHR) Dipped More Than Broader Market Today",
-      "sentiment": "neutral",
-      "publisher": "Zacks Investment Research",
-      "published_at": "2026-12-15 | 10:16 PM",
-      "link": "https://www.zacks.com/stock/news/3046092/why-whirlpool-whr-dipped-more-than-broader-market-today?cid=CS-STOCKNEWSAPI-FT-fundamental_analysis|yseop_template_6v3-3046092"
-    },
-    {
-      "symbol": "MHO",
-      "title": "M/I Homes (MHO) تنخفض أكثر من السوق الأوسع: ما يجب أن تعرفه",
-      "title_en": "M/I Homes (MHO) Dips More Than Broader Market: What You Should Know",
-      "sentiment": "neutral",
-      "publisher": "Zacks Investment Research",
-      "published_at": "2026-12-15 | 10:16 PM",
-      "link": "https://www.zacks.com/stock/news/3046087/m-i-homes-mho-dips-more-than-broader-market-what-you-should-know?cid=CS-STOCKNEWSAPI-FT-fundamental_analysis|yseop_template_6v3-3046087"
-    },
-    {
-      "symbol": "LAW",
-      "title": "روزن، شركة محاماة رائدة في مجال حقوق المستثمرين، تشجع المستثمرين في شركة Montauk Renewables, Inc. على الحصول على المشورة قبل الموعد النهائي المهم في الدعوى الجماعية للأوراق المالية - MNTK",
-      "title_en": "ROSEN, A LEADING INVESTOR RIGHTS LAW FIRM, Encourages Montauk Renewables, Inc. Investors to Secure Counsel Before Important Deadline in Securities Class Action - MNTK",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-15 | 10:16 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422286/673/en/rosen-a-leading-investor-rights-law-firm-encourages-montauk-renewables-inc-investors-to-secure-counsel-before-important-deadline-in-securities-class-action-mntk.html"
-    },
-    {
-      "symbol": "RMD",
-      "title": "حصل علاج Nidra™ على اعتراف سريري إضافي لعلاج متلازمة تململ الساقين",
-      "title_en": "Nidra™ Therapy Gains Additional Clinical Recognition for Treatment of Restless Legs Syndrome",
-      "sentiment": "positive",
-      "publisher": "PRNewsWire",
-      "published_at": "2026-12-15 | 10:15 PM",
-      "link": "https://www.prnewswire.com/news-releases/nidra-therapy-gains-additional-clinical-recognition-for-treatment-of-restless-legs-syndrome-302968525.html"
-    },
-    {
-      "symbol": "PTLO",
-      "title": "تنبيه الإجراء الخاص بفئة PTLO: Bragar Eagel & Squire، P.C. تذكر على وجه السرعة مستثمري شركة Portillo's Inc. بأنه قد تم رفع دعوى قضائية جماعية وتشجع المستثمرين على الاتصال بالشركة قبل 11 يناير",
-      "title_en": "PTLO CLASS ACTION ALERT: Bragar Eagel & Squire, P.C. Urgently Reminds Portillo's Inc. Investors a Class Action Lawsuit Has Been Filed and Encourages Investors to Contact the Firm Before January 11th",
-      "sentiment": "negative",
-      "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-15 | 10:15 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422285/0/en/ptlo-class-action-alert-bragar-eagel-squire-p-c-urgently-reminds-portillo-s-inc-investors-a-class-action-lawsuit-has-been-filed-and-encourages-investors-to-contact-the-firm-before-.html"
-    },
-    {
-      "symbol": "NEXCF",
-      "title": "شركة Nextech3D.AI (NEXCF) تناقش نص استراتيجية نمو منصة Nextech One الموحدة للذكاء الاصطناعي",
-      "title_en": "Nextech3D.AI Corporation (NEXCF) Discusses Nextech One Unified AI Platform Growth Strategy Transcript",
-      "sentiment": "positive",
-      "publisher": "Seeking Alpha",
-      "published_at": "2026-12-15 | 10:14 PM",
-      "link": "https://seekingalpha.com/article/4978110-nextech3d-ai-corporation-nexcf-discusses-nextech-one-unified-ai-platform-growth-strategy"
-    },
-    {
-      "symbol": "GNSS",
-      "title": "(GNSS) نص مكالمة أرباح الربع الرابع من عام 2026",
-      "title_en": "Genasys Inc. (GNSS) Q4 2026 Earnings Call Transcript",
-      "sentiment": "neutral",
-      "publisher": "Seeking Alpha",
-      "published_at": "2026-12-15 | 10:14 PM",
-      "link": "https://seekingalpha.com/article/4978109-genasys-inc-gnss-q4-2026-earnings-call-transcript"
-    },
-    {
-      "symbol": "PFE",
-      "title": "تستهدف شركة Pfizer توسيع علامة ELREXFIO لعام 2027 بعد الفوز بالمرحلة الثالثة التجريبية",
-      "title_en": "Pfizer Targets 2027 ELREXFIO Label Expansion After Two Phase 3 Trial Wins",
-      "sentiment": "positive",
-      "publisher": "MarketBeat",
-      "published_at": "2026-12-15 | 10:12 PM",
-      "link": "https://www.marketbeat.com/instant-alerts/event-pfizer-targets-2027-elrexfio-label-expansion-after-two-phase-3-trial-wins-2026-12-15/"
-    },
-    {
-      "symbol": "ATHR",
-      "title": "تعلن شركة Aether Holdings, Inc. (ATHR) عن خسارة في الربع الرابع، متجاوزة تقديرات الإيرادات",
-      "title_en": "Aether Holdings, Inc. (ATHR) Reports Q4 Loss, Beats Revenue Estimates",
-      "sentiment": "positive",
-      "publisher": "Zacks Investment Research",
-      "published_at": "2026-12-15 | 10:11 PM",
-      "link": "https://www.zacks.com/stock/news/3046098/aether-holdings-inc-athr-reports-q4-loss-beats-revenue-estimates?cid=CS-STOCKNEWSAPI-FT-fundamental_analysis|yseop_template_4-3046098"
-    },
-    {
-      "symbol": "SMR",
-      "title": "براغر إيجل وسكواير، بي.سي. تحث مستثمري شركة NuScale Power Corporation الذين يبحثون عن المدعي الرئيسي في الدعوى الجماعية على الاتصال بالشركة قبل 11 يناير",
-      "title_en": "Bragar Eagel & Squire, P.C. Urges NuScale Power Corporation Investors Seeking Lead Plaintiff for the Class Action Lawsuit to Contact the Firm Before January 11th",
-      "sentiment": "negative",
-      "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-15 | 10:11 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422284/0/en/bragar-eagel-squire-p-c-urges-nuscale-power-corporation-investors-seeking-lead-plaintiff-for-the-class-action-lawsuit-to-contact-the-firm-before-january-11th.html"
-    },
-    {
-      "symbol": "LAW",
-      "title": "روزن، شركة محاماة مرموقة ورائدة، تشجع مستثمري شركة NuScale Power Corporation على تأمين المشورة قبل الموعد النهائي المهم في الدعوى الجماعية للأوراق المالية - SMR",
-      "title_en": "ROSEN, A RANKED AND LEADING LAW FIRM, Encourages NuScale Power Corporation Investors to Secure Counsel Before Important Deadline in Securities Class Action - SMR",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-15 | 10:09 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422283/673/en/rosen-a-ranked-and-leading-law-firm-encourages-nuscale-power-corporation-investors-to-secure-counsel-before-important-deadline-in-securities-class-action-smr.html"
-    },
-    {
-      "symbol": "ABR",
-      "title": "لدى Arbor Realty Trust, Inc. المستثمرين الذين يبحثون عن دور المدعي الرئيسي مهلة حتى 8 يناير للاتصال بـ Bragar Eagel & Squire, P.C. فيما يتعلق بحقوقهم",
-      "title_en": "Arbor Realty Trust, Inc. Investors Seeking Lead Plaintiff Role Have Until January 8th to Contact Bragar Eagel & Squire, P.C. Regarding Their Rights",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-15 | 10:06 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422282/0/en/arbor-realty-trust-inc-investors-seeking-lead-plaintiff-role-have-until-january-8th-to-contact-bragar-eagel-squire-p-c-regarding-their-rights.html"
-    },
-    {
-      "symbol": "LEN-B",
-      "title": "تنبيه LENNAR (LEN): أمام مستثمري شركة Lennar مهلة حتى 11 يناير للاتصال بـ Bragar Eagel & Squire, P.C. البحث عن دور المدعي الرئيسي",
-      "title_en": "LENNAR (LEN) ALERT: Lennar Corporation Investors Have Until January 11th to Contact Bragar Eagel & Squire, P.C. Seeking Lead Plaintiff Role",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-15 | 10:05 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422281/0/en/lennar-len-alert-lennar-corporation-investors-have-until-january-11th-to-contact-bragar-eagel-squire-p-c-seeking-lead-plaintiff-role.html"
-    },
-    {
-      "symbol": "YRD",
-      "title": "الموعد النهائي النهائي لشركة YRD: تشجع شركة ROSEN، وهي شركة طويلة الأمد، مستثمري شركة Yiren Digital Ltd على الحصول على المشورة قبل الموعد النهائي المهم في 28 ديسمبر في الدعوى الجماعية للأوراق المالية التي رفعتها الشركة لأول مرة - YRD",
-      "title_en": "YRD FINAL DEADLINE: ROSEN, A LONGSTANDING FIRM, Encourages Yiren Digital Ltd. Investors to Secure Counsel Before Important December 28 Deadline in Securities Class Action First Filed by the Firm - YRD",
-      "sentiment": "neutral",
-      "publisher": "Newsfile Corp",
-      "published_at": "2026-12-15 | 10:04 PM",
-      "link": "https://www.newsfilecorp.com/release/328871/YRD-FINAL-DEADLINE-ROSEN-A-LONGSTANDING-FIRM-Encourages-Yiren-Digital-Ltd.-Investors-to-Secure-Counsel-Before-Important-December-28-Deadline-in-Securities-Class-Action-First-Filed-by-the-Firm-YRD"
-    },
-    {
-      "symbol": "CASH",
-      "title": "تعلن شركة SKYDANCE عن توزيع أرباح نقدية ربع سنوية",
-      "title_en": "SKYDANCE DECLARES QUARTERLY CASH DIVIDEND",
-      "sentiment": "positive",
-      "publisher": "PRNewsWire",
-      "published_at": "2026-12-15 | 10:03 PM",
-      "link": "https://www.prnewswire.com/news-releases/skydance-declares-quarterly-cash-dividend-302968516.html"
     }
   ],
   "history": [
