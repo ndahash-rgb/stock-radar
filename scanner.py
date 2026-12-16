@@ -394,10 +394,13 @@ def enrich_with_intraday_vwap(stocks):
                 tp_vol = sum(((r["high"] + r["low"] + r["close"]) / 3.0) * r["volume"] for r in c5 if r["volume"] > 0)
                 true_vwap = round(tp_vol / tot_vol, 3)
                 s["vwap"] = true_vwap
+                last_bar = c5[-1]
+                s["last_5m_green"] = float(last_bar["close"]) > float(last_bar["open"])
                 if "ممتد" in str(s.get("status", "")) and true_vwap < s["price"]:
                     new_entry = round(max(true_vwap, s["price"] * 0.92), 3)
+                    stop_mult = 0.90 if s.get("track") == "momentum" else 0.92
                     s["entry"] = new_entry
-                    s["stop"] = round(new_entry * 0.92, 3)
+                    s["stop"] = round(new_entry * stop_mult, 3)
                     s["target10"] = round(new_entry * 1.10, 3)
                     s["target20"] = round(new_entry * 1.20, 3)
                     s["target30"] = round(new_entry * 1.30, 3)
@@ -443,10 +446,15 @@ def enrich_with_intraday_vwap(stocks):
                     tp = (sub["High"] + sub["Low"] + sub["Close"]) / 3.0
                     true_vwap = round(float((tp * vol).sum()) / total_vol, 3)
                     s["vwap"] = true_vwap
+                    if "Open" in sub.columns:
+                        last_o = float(sub["Open"].iloc[-1])
+                        last_c = float(sub["Close"].iloc[-1])
+                        s["last_5m_green"] = last_c > last_o
                     if "ممتد" in str(s.get("status", "")) and true_vwap < s["price"]:
                         new_entry = round(max(true_vwap, s["price"] * 0.92), 3)
+                        stop_mult = 0.90 if s.get("track") == "momentum" else 0.92
                         s["entry"] = new_entry
-                        s["stop"] = round(new_entry * 0.92, 3)
+                        s["stop"] = round(new_entry * stop_mult, 3)
                         s["target10"] = round(new_entry * 1.10, 3)
                         s["target20"] = round(new_entry * 1.20, 3)
                         s["target30"] = round(new_entry * 1.30, 3)
@@ -1612,7 +1620,9 @@ def update_history(history, qualified_stocks, today_str, session_code="regular")
             t10 = float(h.get("target10") or round(base * 1.10, 3))
             t20 = float(h.get("target20") or round(base * 1.20, 3))
             t30 = float(h.get("target30") or round(base * 1.30, 3))
-            stop = float(h.get("stop") or round(base * 0.92, 3))
+            stop_mult = 0.90 if is_momentum else 0.92
+            stop_pct_limit = -10.0 if is_momentum else -8.0
+            stop = float(h.get("stop") or round(base * stop_mult, 3))
 
             curr = float(h.get("current_price") or base)
             if h["symbol"] in fmp_live and fmp_live[h["symbol"]].get("price"):
@@ -1704,7 +1714,7 @@ def update_history(history, qualified_stocks, today_str, session_code="regular")
                 h["status"] = "حقق هدف 10%"
                 if is_momentum and session_ended:
                     h["closed"] = True
-            elif low_win <= stop or curr <= stop or h["change_pct"] <= -8.0:
+            elif low_win <= stop or curr <= stop or h["change_pct"] <= stop_pct_limit:
                 h["status"] = "ضرب الوقف"
                 h["closed"] = True
             else:
@@ -1762,6 +1772,12 @@ def fetch_candidates(session):
 
     stocks = []
     scan_time = now_ksa().strftime("%I:%M %p")
+    ny_now_scan = datetime.now(NY_TZ)
+    ny_mins_scan = ny_now_scan.hour * 60 + ny_now_scan.minute
+    # حظر إشارات الزخم الجديدة في آخر ساعة ونصف قبل الإغلاق (بعد 2:30 PM نيويورك = 10:30 PM السعودية) لتجنب وقت التصريف
+    block_late_momentum = (session["code"] == "regular" and ny_mins_scan >= 870)
+    if block_late_momentum:
+        print("[TIME FILTER] Blocking new momentum signals after 2:30 PM NY (10:30 PM KSA)")
 
     for sym, item in valid_items.items():
         try:
@@ -1810,14 +1826,15 @@ def fetch_candidates(session):
 
             track, status = None, ""
 
-            # 1. مسار الزخم المضبوط (منع مطاردة القمم: سقف +35% + ثبات أعلى VWAP وبُعد <= 15% عنه)
+            # 1. مسار الزخم المضبوط (منع مطاردة القمم + حظر آخر ساعة ونصف + ثبات أعلى VWAP وبُعد <= 15% عنه)
             vwap_ok = (vwap is None) or (price >= vwap and ((price - vwap) / max(vwap, 1e-6) * 100.0) <= 15.0)
-            if day_change_pct >= session["min_spike_pct"] and day_change_pct <= 45.0 and curr_vol >= session["min_spike_vol"] and vwap_ok:
-                track = "momentum"
-                status = f"انفجار زخم (+{day_change_pct:.0f}%)"
-            elif rsi >= 52 and price >= ma20 and rvol >= session["min_rvol"] and curr_vol >= session["min_reg_vol"] and day_change_pct <= 45.0 and vwap_ok:
-                track = "momentum"
-                status = "زخم نشط"
+            if not block_late_momentum:
+                if day_change_pct >= session["min_spike_pct"] and day_change_pct <= 45.0 and curr_vol >= session["min_spike_vol"] and vwap_ok:
+                    track = "momentum"
+                    status = f"انفجار زخم (+{day_change_pct:.0f}%)"
+                elif rsi >= 52 and price >= ma20 and rvol >= session["min_rvol"] and curr_vol >= session["min_reg_vol"] and day_change_pct <= 45.0 and vwap_ok:
+                    track = "momentum"
+                    status = "زخم نشط"
 
             # 2. مسار الارتكاز (يشترط شمعة توقف نزيف أو تباطؤ MACD لكل مناطق RSI لمنع السكاكين الساقطة)
             if track is None and price < ma20 and (has_candle_confirm or macd_bull):
@@ -1856,7 +1873,8 @@ def fetch_candidates(session):
                 entry = round(max(vwap, price * 0.92), 3)
             else:
                 entry = round(price * 0.98, 3)
-            stop = round(entry * 0.92, 3)
+            stop_mult = 0.90 if track == "momentum" else 0.92
+            stop = round(entry * stop_mult, 3)
             t10 = round(entry * 1.10, 3)
             t20 = round(entry * 1.20, 3)
             t30 = round(entry * 1.30, 3)
@@ -1892,11 +1910,15 @@ def fetch_candidates(session):
     selected = enrich_with_intraday_vwap(selected)
     filtered_selected = []
     for s in selected:
-        if s.get("track") == "momentum" and s.get("vwap") and s["vwap"] > 0:
-            dist_pct = ((s["price"] - s["vwap"]) / s["vwap"]) * 100.0
-            if s["price"] < s["vwap"] or dist_pct > 15.0:
-                print(f"[VWAP FILTER] Dropped extended/weak momentum {s['symbol']} (price={s['price']}, vwap={s['vwap']}, dist={dist_pct:.1f}%)")
+        if s.get("track") == "momentum":
+            if s.get("last_5m_green") is False:
+                print(f"[CANDLE FILTER] Dropped red 5m dumping candle for momentum {s['symbol']}")
                 continue
+            if s.get("vwap") and s["vwap"] > 0:
+                dist_pct = ((s["price"] - s["vwap"]) / s["vwap"]) * 100.0
+                if s["price"] < s["vwap"] or dist_pct > 15.0:
+                    print(f"[VWAP FILTER] Dropped extended/weak momentum {s['symbol']} (price={s['price']}, vwap={s['vwap']}, dist={dist_pct:.1f}%)")
+                    continue
         filtered_selected.append(s)
     selected = select_and_rank_stocks(filtered_selected, session)
 
