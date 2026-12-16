@@ -1,7 +1,7 @@
 {
   "date": "2026-12-17",
   "ny_date": "2026-12-16",
-  "updated_at": "2026-12-17 | 12:51 AM بتوقيت السعودية (أفتر-آورز (After-Hours))",
+  "updated_at": "2026-12-17 | 12:55 AM بتوقيت السعودية (أفتر-آورز (After-Hours))",
   "session": "أفتر-آورز (After-Hours)",
   "stocks": [
     {
@@ -32,10 +32,10 @@
       "target20": 0.816,
       "target30": 0.884,
       "sector": "Process Industries",
-      "scanned_at": "12:51 AM",
+      "scanned_at": "12:56 AM",
       "news": [
         {
-          "title": "Vivakor Announces 1-for-15 Reverse Stock Split",
+          "title": "تعلن Vivakor عن التقسيم العكسي للأسهم بنسبة 1 مقابل 15",
           "title_en": "Vivakor Announces 1-for-15 Reverse Stock Split",
           "sentiment": "negative",
           "publisher": "GlobeNewswire Inc.",
@@ -43,7 +43,7 @@
           "link": "https://www.globenewswire.com/news-release/2026/11/25/3410630/0/en/vivakor-announces-1-for-15-reverse-stock-split.html"
         },
         {
-          "title": "Vivakor Signs LOI for Proposed $40 Million Acquisition of Direct Midstream",
+          "title": "Vivakor توقع خطاب النوايا للاستحواذ المقترح بقيمة 40 مليون دولار على شركة Direct Midstream",
           "title_en": "Vivakor Signs LOI for Proposed $40 Million Acquisition of Direct Midstream",
           "sentiment": "positive",
           "publisher": "GlobeNewswire Inc.",
@@ -51,7 +51,7 @@
           "link": "https://www.globenewswire.com/news-release/2026/10/09/3378095/0/en/vivakor-signs-loi-for-proposed-40-million-acquisition-of-direct-midstream.html"
         },
         {
-          "title": "Vivakor Raises 2026 Supply & Trading Outlook to $3.5 Billion Amid Expanding Crude Oil Market Opportunities",
+          "title": "Vivakor ترفع توقعات التوريد والتجارة لعام 2026 إلى 3.5 مليار دولار وسط اتساع فرص سوق النفط الخام",
           "title_en": "Vivakor Raises 2026 Supply & Trading Outlook to $3.5 Billion Amid Expanding Crude Oil Market Opportunities",
           "sentiment": "positive",
           "publisher": "GlobeNewswire Inc.",
@@ -96,10 +96,10 @@
       "target20": 1.866,
       "target30": 2.022,
       "sector": "Commercial Services",
-      "scanned_at": "12:51 AM",
+      "scanned_at": "12:56 AM",
       "news": [
         {
-          "title": "iSpecimen Inc. Announces Closing of $5 Million Public Offering of Common Stock and Pre-Funded Warrants",
+          "title": "تعلن شركة iSpecimen عن إغلاق طرح عام بقيمة 5 ملايين دولار أمريكي للأسهم العادية والمذكرات الممولة مسبقًا",
           "title_en": "iSpecimen Inc. Announces Closing of $5 Million Public Offering of Common Stock and Pre-Funded Warrants",
           "sentiment": "neutral",
           "publisher": "GlobeNewswire Inc.",
@@ -107,7 +107,7 @@
           "link": "https://www.globenewswire.com/news-release/2026/08/07/3341397/0/en/ispecimen-inc-announces-closing-of-5-million-public-offering-of-common-stock-and-pre-funded-warrants.html"
         },
         {
-          "title": "E.F. Hutton & Co. Acts as Acts as Exclusive Placement Agent for $5.0 Million Public Offering for iSpecimen",
+          "title": "تعمل شركة إي إف هوتون وشركاه كوكيل طرح حصري لطرح عام بقيمة 5.0 ملايين دولار أمريكي لشركة iSpecimen",
           "title_en": "E.F. Hutton & Co. Acts as Acts as Exclusive Placement Agent for $5.0 Million Public Offering for iSpecimen",
           "sentiment": "positive",
           "publisher": "GlobeNewswire Inc.",
@@ -115,7 +115,7 @@
           "link": "https://www.globenewswire.com/news-release/2026/08/07/3341362/0/en/e-f-hutton-co-acts-as-acts-as-exclusive-placement-agent-for-5-0-million-public-offering-for-ispecimen.html"
         },
         {
-          "title": "E.F. Hutton & Co. Serves as Exclusive Placement Agent on iSpecimen Inc. $2.5 Million Private Placement",
+          "title": "تعمل شركة EF Hutton & Co. كوكيل اكتتاب حصري في شركة iSpecimen Inc. اكتتاب خاص بقيمة 2.5 مليون دولار",
           "title_en": "E.F. Hutton & Co. Serves as Exclusive Placement Agent on iSpecimen Inc. $2.5 Million Private Placement",
           "sentiment": "positive",
           "publisher": "GlobeNewswire Inc.",
@@ -142,7 +142,7 @@
       "power_hour": false,
       "rsi": 15.5,
       "ma20": 3.078,
-      "vwap": 1.37,
+      "vwap": 1.369,
       "rvol": 0.3,
       "macd_bullish": true,
       "red_flag": false,
@@ -160,10 +160,10 @@
       "target20": 1.555,
       "target30": 1.685,
       "sector": "Drug Manufacturers - Specialty & Generic",
-      "scanned_at": "12:51 AM",
+      "scanned_at": "12:56 AM",
       "news": [
         {
-          "title": "Why Fastenal Shares Are Trading Lower By Around 7%? Here Are Other Stocks Moving In Thursday's Mid-Day Session",
+          "title": "لماذا يتم تداول أسهم Fastenal على انخفاض بنحو 7٪؟ فيما يلي تحركات للأسهم الأخرى في جلسة منتصف يوم الخميس",
           "title_en": "Why Fastenal Shares Are Trading Lower By Around 7%? Here Are Other Stocks Moving In Thursday's Mid-Day Session",
           "sentiment": "negative",
           "publisher": "Benzinga",
@@ -171,7 +171,7 @@
           "link": "https://www.benzinga.com/news/24/04/38208091/why-fastenal-shares-are-trading-lower-by-around-7-here-are-other-stocks-moving-in-thursdays-mid-day"
         },
         {
-          "title": "3 Steps to Building a Profitable Penny Stocks Plan",
+          "title": "3 خطوات لبناء خطة أسهم بيني مربحة",
           "title_en": "3 Steps to Building a Profitable Penny Stocks Plan",
           "sentiment": "positive",
           "publisher": "PennyStocks",
@@ -179,7 +179,7 @@
           "link": "https://pennystocks.com/featured/2024/03/29/3-steps-to-building-a-profitable-penny-stocks-plan/"
         },
         {
-          "title": "Why Kodiak Sciences Shares Are Trading Lower By Around 20%? Here Are Other Stocks Moving In Thursday's Mid-Day Session",
+          "title": "لماذا يتم تداول أسهم Kodiak Sciences على انخفاض بنحو 20%؟ فيما يلي تحركات للأسهم الأخرى في جلسة منتصف يوم الخميس",
           "title_en": "Why Kodiak Sciences Shares Are Trading Lower By Around 20%? Here Are Other Stocks Moving In Thursday's Mid-Day Session",
           "sentiment": "negative",
           "publisher": "Benzinga",
@@ -195,6 +195,70 @@
       "confidence_pct": 85,
       "confidence_grade": "A+ (ارتكاز مكتمل)",
       "forecast": "توقع ارتداد فني نحو $1.555 (+20%) ومقاومة $1.44، بشرط تماسك السعر في منطقة الطلب ($1.296) وعدم كسر وقف $1.192."
+    },
+    {
+      "symbol": "NXGL",
+      "name": "NexGel, Inc",
+      "price": 3.223,
+      "track": "momentum",
+      "status": "بداية انطلاقة زخم (+18%)",
+      "session": "after",
+      "power_hour": false,
+      "rsi": 51.5,
+      "ma20": 3.123,
+      "vwap": 3.203,
+      "rvol": 15.21,
+      "macd_bullish": true,
+      "red_flag": false,
+      "float": "7.88M",
+      "volume": "82K",
+      "float_rotation": 0.18,
+      "r1": 3.41,
+      "breakdown_head": 3.81,
+      "former_runner": true,
+      "max_spike": 79.0,
+      "ce_exchange": "nasdaq",
+      "entry": 3.203,
+      "stop": 2.883,
+      "target10": 3.523,
+      "target20": 3.844,
+      "target30": 4.164,
+      "sector": "Process Industries",
+      "scanned_at": "12:56 AM",
+      "news": [
+        {
+          "title": "أعلنت شركة Microbot Medical Inc. (MBOT) عن خسارة في الربع الثالث، وأخطأت في تقديرات الإيرادات",
+          "title_en": "Microbot Medical Inc. (MBOT) Reports Q3 Loss, Misses Revenue Estimates",
+          "sentiment": "negative",
+          "publisher": "Zacks Investment Research",
+          "published_at": "2026-11-14 | 12:45 AM",
+          "link": "https://www.zacks.com/stock/news/3029842/microbot-medical-inc-mbot-reports-q3-loss-misses-revenue-estimates?cid=CS-ZC-FT-fundamental_analysis|yseop_template_4-3029842"
+        },
+        {
+          "title": "Idexx Laboratories (IDXX) تتفوق على أرباح الربع الثالث وتقديرات الإيرادات",
+          "title_en": "Idexx Laboratories (IDXX) Beats Q3 Earnings and Revenue Estimates",
+          "sentiment": "negative",
+          "publisher": "Zacks Investment Research",
+          "published_at": "2026-11-02 | 02:45 PM",
+          "link": "https://www.zacks.com/stock/news/3020274/idexx-laboratories-idxx-beats-q3-earnings-and-revenue-estimates?cid=CS-ZC-FT-fundamental_analysis|yseop_template_4-3020274"
+        },
+        {
+          "title": "تقدم NEXGEL دعوة لتحديث المساهمين لمناقشة صفقة Celularity في 21 أبريل الساعة 4:30 مساءً. إت",
+          "title_en": "NEXGEL Moves Forward Shareholder Update Call to Discuss Celularity Transaction on April 21st at 4:30 P.M. ET",
+          "sentiment": "neutral",
+          "publisher": "GlobeNewswire Inc.",
+          "published_at": "2026-04-17 | 10:37 PM",
+          "link": "https://www.globenewswire.com/news-release/2026/04/17/3276466/0/en/NEXGEL-Moves-Forward-Shareholder-Update-Call-to-Discuss-Celularity-Transaction-on-April-21st-at-4-30-P-M-ET.html"
+        }
+      ],
+      "short_avail": "80K",
+      "short_avail_num": 80000,
+      "borrow_fee": "55.7%",
+      "borrow_fee_num": 55.7,
+      "score": 87.0,
+      "confidence_pct": 83,
+      "confidence_grade": "A+ (زخم قيادي)",
+      "forecast": "توقع استمرار الموجة نحو هدف $3.844 (+20%)، بشرط الثبات أعلى VWAP ($3.203) وعدم كسر وقف $2.883."
     },
     {
       "symbol": "MOVE",
@@ -288,10 +352,10 @@
       "target20": 6.413,
       "target30": 6.947,
       "sector": "Recreational Vehicles",
-      "scanned_at": "12:51 AM",
+      "scanned_at": "12:56 AM",
       "news": [
         {
-          "title": "Vision Marine Technologies Announces Reverse Stock Split",
+          "title": "تعلن شركة Vision Marine Technologies عن التقسيم العكسي للأسهم",
           "title_en": "Vision Marine Technologies Announces Reverse Stock Split",
           "sentiment": "negative",
           "publisher": "Benzinga",
@@ -299,7 +363,7 @@
           "link": "https://www.benzinga.com/pressreleases/26/06/n53201340/vision-marine-technologies-announces-reverse-stock-split?utm_source=benzinga_taxonomy&utm_medium=rss_feed_free&utm_content=taxonomy_rss&utm_campaign=channel"
         },
         {
-          "title": "Vision Marine Technologies Continues Development of Refined P PowerPack for Pontoon Applications",
+          "title": "تواصل شركة Vision Marine Technologies تطوير Refined P PowerPack للتطبيقات العائمة",
           "title_en": "Vision Marine Technologies Continues Development of Refined P PowerPack for Pontoon Applications",
           "sentiment": "neutral",
           "publisher": "Benzinga",
@@ -307,7 +371,7 @@
           "link": "https://www.benzinga.com/pressreleases/26/05/n52832198/vision-marine-technologies-continues-development-of-refined-p-powerpack-for-pontoon-applications?utm_source=benzinga_taxonomy&utm_medium=rss_feed_free&utm_content=taxonomy_rss&utm_campaign=channel"
         },
         {
-          "title": "Vision Marine Technologies to Commence Trading on TSX Venture Exchange",
+          "title": "شركة Vision Marine Technologies ستبدأ التداول في بورصة TSX Venture Exchange",
           "title_en": "Vision Marine Technologies to Commence Trading on TSX Venture Exchange",
           "sentiment": "positive",
           "publisher": "Benzinga",
@@ -323,76 +387,12 @@
       "confidence_pct": 80,
       "confidence_grade": "A (زخم قوي)",
       "forecast": "توقع استمرار الموجة نحو هدف $6.413 (+20%)، بشرط الثبات أعلى VWAP ($5.322) وعدم كسر وقف $4.81."
-    },
-    {
-      "symbol": "SWVL",
-      "name": "Swvl Holdings Corp",
-      "price": 4.7,
-      "track": "momentum",
-      "status": "بداية انطلاقة زخم (+12%)",
-      "session": "after",
-      "power_hour": false,
-      "rsi": 64.9,
-      "ma20": 4.329,
-      "vwap": 4.569,
-      "rvol": 2.06,
-      "macd_bullish": true,
-      "red_flag": false,
-      "float": "2.59M",
-      "volume": "43K",
-      "float_rotation": 0.01,
-      "r1": 5.0,
-      "breakdown_head": null,
-      "former_runner": true,
-      "max_spike": 70.0,
-      "ce_exchange": "nasdaq",
-      "entry": 4.63,
-      "stop": 4.167,
-      "target10": 5.093,
-      "target20": 5.556,
-      "target30": 6.019,
-      "sector": "Railroads",
-      "scanned_at": "12:51 AM",
-      "news": [
-        {
-          "title": "Swvl Announces $13 Million Strategic Investment Round Priced At-The-Market Under Nasdaq Rules led by the Sawiris Family and Coefficient LP to Anchor Its Next Phase of Growth and U.S. Expansion",
-          "title_en": "Swvl Announces $13 Million Strategic Investment Round Priced At-The-Market Under Nasdaq Rules led by the Sawiris Family and Coefficient LP to Anchor Its Next Phase of Growth and U.S. Expansion",
-          "sentiment": "positive",
-          "publisher": "GlobeNewswire Inc.",
-          "published_at": "2026-08-25 | 02:30 PM",
-          "link": "https://www.globenewswire.com/news-release/2026/08/25/3350338/0/en/swvl-announces-13-million-strategic-investment-round-priced-at-the-market-under-nasdaq-rules-led-by-the-sawiris-family-and-coefficient-lp-to-anchor-its-next-phase-of-growth-and-u-s.html"
-        },
-        {
-          "title": "Swvl Secures a New Up to $1.5 Million Multi-Year Contract in Saudi Arabia, Expanding Its Healthcare Mobility Footprint Across the GCC",
-          "title_en": "Swvl Secures a New Up to $1.5 Million Multi-Year Contract in Saudi Arabia, Expanding Its Healthcare Mobility Footprint Across the GCC",
-          "sentiment": "positive",
-          "publisher": "GlobeNewswire Inc.",
-          "published_at": "2026-02-09 | 03:00 PM",
-          "link": "https://www.globenewswire.com/news-release/2026/02/09/3234382/0/en/Swvl-Secures-a-New-Up-to-1-5-Million-Multi-Year-Contract-in-Saudi-Arabia-Expanding-Its-Healthcare-Mobility-Footprint-Across-the-GCC.html"
-        },
-        {
-          "title": "Swvl Secures Sustainable Finance with HSBC to Finance New Client Contracts",
-          "title_en": "Swvl Secures Sustainable Finance with HSBC to Finance New Client Contracts",
-          "sentiment": "positive",
-          "publisher": "GlobeNewswire Inc.",
-          "published_at": "2024-11-25 | 03:00 PM",
-          "link": "https://www.globenewswire.com/news-release/2024/11/25/2986527/0/en/Swvl-Secures-Sustainable-Finance-with-HSBC-to-Finance-New-Client-Contracts.html"
-        }
-      ],
-      "short_avail": "500K",
-      "short_avail_num": 500000,
-      "borrow_fee": "98.1%",
-      "borrow_fee_num": 98.1,
-      "score": 79.0,
-      "confidence_pct": 80,
-      "confidence_grade": "A (زخم قوي)",
-      "forecast": "توقع استمرار الموجة نحو هدف $5.556 (+20%)، بشرط الثبات أعلى VWAP ($4.569) وعدم كسر وقف $4.167."
     }
   ],
   "news": [
     {
       "symbol": "ARGX",
-      "title": "argenx Completes Acquisition of Unnatural Products, Inc.",
+      "title": "شركة argenx تكمل عملية الاستحواذ على شركة Unnatural Products, Inc.",
       "title_en": "argenx Completes Acquisition of Unnatural Products, Inc.",
       "sentiment": "positive",
       "publisher": "GlobeNewswire Inc.",
@@ -401,7 +401,7 @@
     },
     {
       "symbol": "PPG",
-      "title": "Fiberglass Pipes Market Forecast to Grow from $5.44 Billion (2025) to $7.97 Billion by 2034, Profiling Future Pipe Industries, Amiantit, Amiblu & 5 Other Key Players",
+      "title": "من المتوقع أن ينمو سوق أنابيب الألياف الزجاجية من 5.44 مليار دولار (2025) إلى 7.97 مليار دولار بحلول عام 2034، مع تحديد ملامح صناعات الأنابيب المستقبلية وأميانتيت وأميبلو و5 لاعبين رئيسيين آخرين",
       "title_en": "Fiberglass Pipes Market Forecast to Grow from $5.44 Billion (2025) to $7.97 Billion by 2034, Profiling Future Pipe Industries, Amiantit, Amiblu & 5 Other Key Players",
       "sentiment": "neutral",
       "publisher": "GlobeNewswire Inc.",
@@ -410,7 +410,7 @@
     },
     {
       "symbol": "GSK",
-      "title": "TCG Labs Soleil Enters Agreement with GSK for Acquisition of Respiratory Disease-Focused Portfolio Company Clement Therapeutics",
+      "title": "TCG Labs Soleil تدخل في اتفاقية مع GSK للاستحواذ على شركة Clement Therapeutics التي تركز على أمراض الجهاز التنفسي",
       "title_en": "TCG Labs Soleil Enters Agreement with GSK for Acquisition of Respiratory Disease-Focused Portfolio Company Clement Therapeutics",
       "sentiment": "positive",
       "publisher": "GlobeNewswire Inc.",
@@ -419,7 +419,7 @@
     },
     {
       "symbol": "NWL",
-      "title": "Barbeque Grill Market Forecast to Grow from $7.17 Billion (2025) to $10.71 Billion by 2034, Profiling Newell Brands, Spectrum Brands, Middleby & 7 Other Key Players",
+      "title": "من المتوقع أن ينمو سوق شوايات الشواء من 7.17 مليار دولار (2025) إلى 10.71 مليار دولار بحلول عام 2034، مع تحديد ملامح Newell Brands وSpectrum Brands وMeddleby و7 لاعبين رئيسيين آخرين",
       "title_en": "Barbeque Grill Market Forecast to Grow from $7.17 Billion (2025) to $10.71 Billion by 2034, Profiling Newell Brands, Spectrum Brands, Middleby & 7 Other Key Players",
       "sentiment": "neutral",
       "publisher": "GlobeNewswire Inc.",
@@ -428,7 +428,7 @@
     },
     {
       "symbol": "AZN",
-      "title": "Pancreatic Cancer Precision Medicine Market Forecast to Grow from $712.47 Million (2025) to $2.88 Billion by 2034, Profiling AstraZeneca, Pfizer, Novartis & 5 Other Key Players",
+      "title": "من المتوقع أن ينمو سوق الأدوية الدقيقة لسرطان البنكرياس من 712.47 مليون دولار (2025) إلى 2.88 مليار دولار بحلول عام 2034، مع تحديد ملامح AstraZeneca وPfizer وNovartis و5 لاعبين رئيسيين آخرين",
       "title_en": "Pancreatic Cancer Precision Medicine Market Forecast to Grow from $712.47 Million (2025) to $2.88 Billion by 2034, Profiling AstraZeneca, Pfizer, Novartis & 5 Other Key Players",
       "sentiment": "positive",
       "publisher": "GlobeNewswire Inc.",
@@ -437,7 +437,7 @@
     },
     {
       "symbol": "LULU",
-      "title": "Lululemon's New CEO Just Called 2027 a \"Reset Year.\" Is the Stock a Buy Under $100?",
+      "title": "الرئيس التنفيذي الجديد لشركة Lululemon وصف عام 2027 بأنه \"عام إعادة الضبط\". هل السهم شراء بأقل من 100 دولار؟",
       "title_en": "Lululemon's New CEO Just Called 2027 a \"Reset Year.\" Is the Stock a Buy Under $100?",
       "sentiment": "negative",
       "publisher": "The Motley Fool",
@@ -446,7 +446,7 @@
     },
     {
       "symbol": "TRMB",
-      "title": "Americas Precision Farming Software Market Forecast to Grow from $2.25 Billion (2025) to $7.30 Billion by 2035, Profiling Trimble, Deere & Company, CNH Industrial & 6 Other Key Players",
+      "title": "توقعات نمو سوق برمجيات الزراعة الدقيقة في الأمريكتين من 2.25 مليار دولار (2025) إلى 7.30 مليار دولار بحلول عام 2035، تقرير تريمبل، ودير آند كومباني، وسي إن إتش إندستريال و6 لاعبين رئيسيين آخرين",
       "title_en": "Americas Precision Farming Software Market Forecast to Grow from $2.25 Billion (2025) to $7.30 Billion by 2035, Profiling Trimble, Deere & Company, CNH Industrial & 6 Other Key Players",
       "sentiment": "positive",
       "publisher": "GlobeNewswire Inc.",
@@ -455,7 +455,7 @@
     },
     {
       "symbol": "XRAY",
-      "title": "North America Regenerative Dentistry Market Forecast to Grow from $1.01 Billion (2024) to $2.07 Billion by 2031, Profiling Evonik, Dentsply Sirona, Envista & 7 Other Key Players",
+      "title": "من المتوقع أن ينمو سوق طب الأسنان التجديدي في أمريكا الشمالية من 1.01 مليار دولار (2024) إلى 2.07 مليار دولار بحلول عام 2031، مع تحديد ملامح Evonik وDentsply Sirona وEnvista و7 لاعبين رئيسيين آخرين",
       "title_en": "North America Regenerative Dentistry Market Forecast to Grow from $1.01 Billion (2024) to $2.07 Billion by 2031, Profiling Evonik, Dentsply Sirona, Envista & 7 Other Key Players",
       "sentiment": "neutral",
       "publisher": "GlobeNewswire Inc.",
@@ -464,7 +464,7 @@
     },
     {
       "symbol": "ZKH",
-      "title": "3 Things Investors Should Know About ZKH's Q3",
+      "title": "3 أشياء يجب أن يعرفها المستثمرون عن الربع الثالث من ZKH",
       "title_en": "3 Things Investors Should Know About ZKH's Q3",
       "sentiment": "positive",
       "publisher": "The Motley Fool",
@@ -473,7 +473,7 @@
     },
     {
       "symbol": "SID",
-      "title": "3 Things to Know About Siderúrgica Nacional's Q3",
+      "title": "3 أشياء يجب معرفتها عن الربع الثالث من Siderúrgica Nacional",
       "title_en": "3 Things to Know About Siderúrgica Nacional's Q3",
       "sentiment": "neutral",
       "publisher": "The Motley Fool",
@@ -482,7 +482,7 @@
     },
     {
       "symbol": "GOOG",
-      "title": "Alphabet Just Landed Its First On-Site Quantum Computer Customer. Here's Why That Matters for Investors in This Market Sell-Off.",
+      "title": "حصلت شركة Alphabet للتو على أول عميل للكمبيوتر الكمومي في الموقع. إليك سبب أهمية ذلك بالنسبة للمستثمرين في عمليات البيع المكثفة في السوق.",
       "title_en": "Alphabet Just Landed Its First On-Site Quantum Computer Customer. Here's Why That Matters for Investors in This Market Sell-Off.",
       "sentiment": "positive",
       "publisher": "The Motley Fool",
@@ -491,7 +491,7 @@
     },
     {
       "symbol": "PANW",
-      "title": "Palo Alto Networks vs. Zscaler: One Cybersecurity Stock Is the Better Buy for 2027",
+      "title": "Palo Alto Networks vs. Zscaler: شراء أحد أسهم الأمن السيبراني هو الأفضل لعام 2027",
       "title_en": "Palo Alto Networks vs. Zscaler: One Cybersecurity Stock Is the Better Buy for 2027",
       "sentiment": "positive",
       "publisher": "The Motley Fool",
@@ -500,7 +500,7 @@
     },
     {
       "symbol": "HIMS",
-      "title": "Hims & Hers Health vs. Intuitive Surgical: Here's the Stock I'd Favor for 2027 and Beyond",
+      "title": "Hims & Hers Health مقابل الجراحة البديهية: هذا هو المخزون الذي أفضّله لعام 2027 وما بعده",
       "title_en": "Hims & Hers Health vs. Intuitive Surgical: Here's the Stock I'd Favor for 2027 and Beyond",
       "sentiment": "negative",
       "publisher": "The Motley Fool",
@@ -509,7 +509,7 @@
     },
     {
       "symbol": "LSCC",
-      "title": "This Unsung Semiconductor Stock Keeps Rallying Higher While the Market Falls",
+      "title": "يستمر سهم أشباه الموصلات المجهول هذا في الارتفاع أثناء انخفاض السوق",
       "title_en": "This Unsung Semiconductor Stock Keeps Rallying Higher While the Market Falls",
       "sentiment": "positive",
       "publisher": "The Motley Fool",
@@ -518,7 +518,7 @@
     },
     {
       "symbol": "ANT",
-      "title": "Prediction: A $10,000 Investment in Anthropic Made Now Will Be Worth This Much by the End of 2027",
+      "title": "التنبؤ: استثمار بقيمة 10,000 دولار أمريكي في الأعمال الإنسانية التي يتم تصنيعها الآن سيكون يستحق هذا المبلغ الكبير بحلول نهاية عام 2027",
       "title_en": "Prediction: A $10,000 Investment in Anthropic Made Now Will Be Worth This Much by the End of 2027",
       "sentiment": "neutral",
       "publisher": "The Motley Fool",
@@ -527,7 +527,7 @@
     },
     {
       "symbol": "STX",
-      "title": "Not Micron. Not Sandisk. This Artificial Intelligence (AI) Stock Will Surge 120% in 2027 Thanks to a Major Shortage",
+      "title": "ليس ميكرون. ليس سانديسك. سيرتفع مخزون الذكاء الاصطناعي (AI) هذا بنسبة 120٪ في عام 2027 بفضل النقص الكبير",
       "title_en": "Not Micron. Not Sandisk. This Artificial Intelligence (AI) Stock Will Surge 120% in 2027 Thanks to a Major Shortage",
       "sentiment": "positive",
       "publisher": "The Motley Fool",
@@ -536,7 +536,7 @@
     },
     {
       "symbol": "UBS",
-      "title": "Deutlich gestiegenes internationales Interesse eröffnet Argentinien neue Perspektiven",
+      "title": "الاهتمام الدولي المتزايد بشكل ملحوظ يفتح آفاقًا جديدة للأرجنتين",
       "title_en": "Deutlich gestiegenes internationales Interesse eröffnet Argentinien neue Perspektiven",
       "sentiment": "neutral",
       "publisher": "GlobeNewswire Inc.",
@@ -545,7 +545,7 @@
     },
     {
       "symbol": "UBS",
-      "title": "Sharp Rise in International Interest Signals New Opportunities for Argentina",
+      "title": "يشير الارتفاع الحاد في الاهتمام الدولي إلى فرص جديدة للأرجنتين",
       "title_en": "Sharp Rise in International Interest Signals New Opportunities for Argentina",
       "sentiment": "neutral",
       "publisher": "GlobeNewswire Inc.",
@@ -554,7 +554,7 @@
     },
     {
       "symbol": "UBS",
-      "title": "國際關注度急劇升溫，為阿根廷帶來新機遇",
+      "title": "أفضل ما في الأمر هو الحصول على أفضل الأسعار",
       "title_en": "國際關注度急劇升溫，為阿根廷帶來新機遇",
       "sentiment": "neutral",
       "publisher": "GlobeNewswire Inc.",
@@ -563,7 +563,7 @@
     },
     {
       "symbol": "UBS",
-      "title": "Grande Aumento no Interesse Internacional Indica Novas Oportunidades para a Argentina",
+      "title": "زيادة كبيرة في الاهتمامات الدولية تشير إلى فرص جديدة للأرجنتين",
       "title_en": "Grande Aumento no Interesse Internacional Indica Novas Oportunidades para a Argentina",
       "sentiment": "neutral",
       "publisher": "GlobeNewswire Inc.",
@@ -572,7 +572,7 @@
     },
     {
       "symbol": "UBS",
-      "title": "国际关注度大幅攀升，昭示阿根廷新机遇",
+      "title": "أفضل ما في الأمر هو الحصول على أفضل الأسعار",
       "title_en": "国际关注度大幅攀升，昭示阿根廷新机遇",
       "sentiment": "neutral",
       "publisher": "GlobeNewswire Inc.",
@@ -581,7 +581,7 @@
     },
     {
       "symbol": "UBS",
-      "title": "זינוק חד בהתעניינות הבינלאומית מסמן הזדמנויות חדשות עבור ארגנטינה",
+      "title": "حديقة جديدة في البرازيل مع أحدث الابتكارات للأرجنتين",
       "title_en": "זינוק חד בהתעניינות הבינלאומית מסמן הזדמנויות חדשות עבור ארגנטינה",
       "sentiment": "neutral",
       "publisher": "GlobeNewswire Inc.",
@@ -590,7 +590,7 @@
     },
     {
       "symbol": "INOD",
-      "title": "GUGGENHEIM ALERT: Bragar Eagel & Squire, P.C. Announces that a Class Action Lawsuit Has Been Filed Against Guggenheim Strategic Opportunities Fund and Encourages Investors to Contact the Firm",
+      "title": "تنبيه غوغنهايم: براغر إيجل وسكواير، بي سي. تعلن عن رفع دعوى قضائية جماعية ضد صندوق الفرص الاستراتيجية لغوغنهايم وتشجع المستثمرين على الاتصال بالشركة",
       "title_en": "GUGGENHEIM ALERT: Bragar Eagel & Squire, P.C. Announces that a Class Action Lawsuit Has Been Filed Against Guggenheim Strategic Opportunities Fund and Encourages Investors to Contact the Firm",
       "sentiment": "negative",
       "publisher": "GlobeNewswire Inc.",
@@ -599,7 +599,7 @@
     },
     {
       "symbol": "SGA",
-      "title": "Saga Communications Stock: 3 Key Insights Investors Should Know",
+      "title": "سهم Saga Communications: 3 رؤى رئيسية يجب على المستثمرين معرفتها",
       "title_en": "Saga Communications Stock: 3 Key Insights Investors Should Know",
       "sentiment": "neutral",
       "publisher": "The Motley Fool",
@@ -608,7 +608,7 @@
     },
     {
       "symbol": "JBL",
-      "title": "Why Jabil Rocketed Over 20% Today",
+      "title": "لماذا ارتفع سهم Jabil بأكثر من 20% اليوم",
       "title_en": "Why Jabil Rocketed Over 20% Today",
       "sentiment": "positive",
       "publisher": "The Motley Fool",
