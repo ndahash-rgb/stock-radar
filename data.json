@@ -1,13 +1,13 @@
 {
   "date": "2026-12-16",
   "ny_date": "2026-12-16",
-  "updated_at": "2026-12-16 | 02:08 PM بتوقيت السعودية (بري-ماركت (Pre-Market))",
+  "updated_at": "2026-12-16 | 02:43 PM بتوقيت السعودية (بري-ماركت (Pre-Market))",
   "session": "بري-ماركت (Pre-Market)",
   "stocks": [
     {
       "symbol": "ZCMD",
       "name": "Zhongchao Inc. Class A Ordinary Shares",
-      "price": 2.308,
+      "price": 2.306,
       "track": "pivot",
       "status": "تطرف بيعي حاد (شمعة دوجي + جفاف سيولة + تباطؤ MACD)",
       "session": "pre",
@@ -24,13 +24,13 @@
       "former_runner": true,
       "max_spike": 714.0,
       "ce_exchange": "nasdaq",
-      "entry": 2.216,
-      "stop": 2.039,
-      "target10": 2.438,
-      "target20": 2.659,
-      "target30": 2.881,
+      "entry": 2.214,
+      "stop": 2.037,
+      "target10": 2.435,
+      "target20": 2.657,
+      "target30": 2.878,
       "sector": "Other Consumer Services",
-      "scanned_at": "02:09 PM",
+      "scanned_at": "02:44 PM",
       "news": [
         {
           "title": "الأسهم الخمسة الأكثر تداولًا في مؤشر S&P 500 خلال ساعات الليل منذ بدء التداول على مدار 23/5",
@@ -41,14 +41,14 @@
           "link": "https://www.marketwatch.com/story/the-5-most-traded-s-p-500-stocks-during-overnight-hours-since-23-5-trading-began-8f11cc07"
         }
       ],
-      "short_avail": "5K",
-      "short_avail_num": 5000,
+      "short_avail": "6K",
+      "short_avail_num": 6000,
       "borrow_fee": "539.3%",
       "borrow_fee_num": 539.3,
       "score": 92.0,
       "confidence_pct": 85,
       "confidence_grade": "A+ (ارتكاز مكتمل)",
-      "forecast": "توقع ارتداد فني نحو $2.659 (+20%) ومقاومة $2.82، بشرط تماسك السعر في منطقة الطلب ($2.216) وعدم كسر وقف $2.039. (⚠️ سيولة جافة جداً - استخدم أمر محدد Limit وتجنب الشراء بأمر سوق)",
+      "forecast": "توقع ارتداد فني نحو $2.657 (+20%) ومقاومة $2.82، بشرط تماسك السعر في منطقة الطلب ($2.214) وعدم كسر وقف $2.037. (⚠️ سيولة جافة جداً - استخدم أمر محدد Limit وتجنب الشراء بأمر سوق)",
       "last_5m_green": false
     },
     {
@@ -77,7 +77,7 @@
       "target20": 0.641,
       "target30": 0.694,
       "sector": "Computer Software: Prepackaged Software",
-      "scanned_at": "02:09 PM",
+      "scanned_at": "02:44 PM",
       "news": [
         {
           "title": "أسهم SEGG تخسر 15% بسبب العلامات التجارية لشركة White Diamond، وهي عملية احتيال من \"شركة وهمية\".",
@@ -117,229 +117,229 @@
   ],
   "news": [
     {
-      "symbol": "BIRK",
-      "title": "بيركنستوك: إعادة ضبط النمو تلقي بظلالها على مستقبل الشركة (خفض التصنيف)",
-      "title_en": "Birkenstock: Growth Reset Casts Shadow Over Company's Future (Rating Downgrade)",
-      "sentiment": "neutral",
-      "publisher": "Seeking Alpha",
-      "published_at": "2026-12-16 | 09:03 AM",
-      "link": "https://seekingalpha.com/article/4978229-birkenstock-growth-reset-casts-shadow-over-companys-future-rating-downgrade"
-    },
-    {
-      "symbol": "IMMR",
-      "title": "شركة CleanGo Innovations Inc. تبدأ اختبار ASTM G31 المستقل للتآكل بالغمر لـ CG-P100 في شركة Advancing Chemistry Inc. لدعم الطرح التجاري في دول مجلس التعاون الخليجي",
-      "title_en": "CleanGo Innovations Inc. Commences Independent ASTM G31 Immersion Corrosion Testing for CG-P100 at Advancing Chemistry Inc. to Support GCC Commercial Rollout",
-      "sentiment": "neutral",
-      "publisher": "TheNewswire",
-      "published_at": "2026-12-16 | 09:00 AM",
-      "link": "https://www.thenewswire.com/press-releases/1A0vFWMEv"
-    },
-    {
-      "symbol": "GTLL",
-      "title": "كيلو إنرجي تنشر شواحن المركبات الكهربائية الشمسية خارج الشبكة من شركة Beam Global في مهرجان ليوا الدولي في أبوظبي",
-      "title_en": "Kilo Energy Deploys Beam Global's Off-Grid Solar EV Chargers at Liwa International Festival in Abu Dhabi",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-16 | 09:00 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422414/0/en/kilo-energy-deploys-beam-global-s-off-grid-solar-ev-chargers-at-liwa-international-festival-in-abu-dhabi.html"
-    },
-    {
-      "symbol": "CGD",
-      "title": "تعلن شركة Carlin Gold عن تاريخ النفاذ المتوقع وتاريخ التسجيل لفصل شركة Carlin Gold Royalty Corporation",
-      "title_en": "Carlin Gold Announces Anticipated Effective Date and Record Date for Spin-Out of Carlin Gold Royalty Corporation",
-      "sentiment": "positive",
-      "publisher": "Newsfile Corp",
-      "published_at": "2026-12-16 | 09:00 AM",
-      "link": "https://www.newsfilecorp.com/release/328887/Carlin-Gold-Announces-Anticipated-Effective-Date-and-Record-Date-for-SpinOut-of-Carlin-Gold-Royalty-Corporation"
-    },
-    {
-      "symbol": "ATEPF",
-      "title": "تقدم Astra تحديثًا: يجري الحفر في مشروع La Manchuria للذهب والفضة في منطقة Deseado Massif، الأرجنتين",
-      "title_en": "Astra Provides Update: Drilling Underway at La Manchuria Gold and Silver Project in the Deseado Massif, Argentina",
-      "sentiment": "neutral",
-      "publisher": "Newsfile Corp",
-      "published_at": "2026-12-16 | 09:00 AM",
-      "link": "https://www.newsfilecorp.com/release/328892/Astra-Provides-Update-Drilling-Underway-at-La-Manchuria-Gold-and-Silver-Project-in-the-Deseado-Massif-Argentina"
-    },
-    {
-      "symbol": "DLPRF",
-      "title": "تعلن شركة DLP Resources عن الاكتتاب الخاص بدون وسيط",
-      "title_en": "DLP Resources Announces Non-Brokered Private Placement",
-      "sentiment": "neutral",
-      "publisher": "Newsfile Corp",
-      "published_at": "2026-12-16 | 09:00 AM",
-      "link": "https://www.newsfilecorp.com/release/328886/DLP-Resources-Announces-NonBrokered-Private-Placement"
-    },
-    {
-      "symbol": "AG",
-      "title": "تعلن شركة First Majestic عن استحواذها على شركة Endeavour Silver لإنشاء الشركة الرائدة في مجال إنتاج الفضة الأولية",
-      "title_en": "First Majestic Announces Acquisition of Endeavour Silver to Create the Leading Primary Silver Producer",
-      "sentiment": "positive",
-      "publisher": "Newsfile Corp",
-      "published_at": "2026-12-16 | 09:00 AM",
-      "link": "https://www.newsfilecorp.com/release/328932/First-Majestic-Announces-Acquisition-of-Endeavour-Silver-to-Create-the-Leading-Primary-Silver-Producer"
-    },
-    {
-      "symbol": "NWS",
-      "title": "أمريكا لديها رقم قياسي بلغ 29.2 مليون غرفة نوم احتياطية. إذًا من لديه مساحة ليوفرها؟",
-      "title_en": "America Has a Record 29.2 Million Spare Bedrooms. So Who Has Room to Spare?",
-      "sentiment": "positive",
-      "publisher": "PRNewsWire",
-      "published_at": "2026-12-16 | 09:00 AM",
-      "link": "https://www.prnewswire.com/news-releases/america-has-a-record-29-2-million-spare-bedrooms-so-who-has-room-to-spare-302968334.html"
-    },
-    {
-      "symbol": "MGHL",
-      "title": "كيندر مورغان: تم توقيع العقود، لكن الأموال تأتي لاحقًا",
-      "title_en": "Kinder Morgan: The Contracts Are Signed, But The Cash Comes Later",
-      "sentiment": "positive",
-      "publisher": "Seeking Alpha",
-      "published_at": "2026-12-16 | 08:59 AM",
-      "link": "https://seekingalpha.com/article/4978227-kinder-morgan-stock-contracts-signed-but-cash-comes-later"
-    },
-    {
-      "symbol": "USAR",
-      "title": "USA Rare Earth تحذر من احتمال التخلف عن السداد في صفقة تجارية بقيمة 1.6 مليار دولار؛ انخفض السهم بنسبة 61٪ هذا العام",
-      "title_en": "USA Rare Earth warns of possible default on $1.6B Commerce deal; stock down 61% this year",
-      "sentiment": "negative",
-      "publisher": "StockAnalysis",
-      "published_at": "2026-12-16 | 08:59 AM",
-      "link": "https://stockanalysis.com/news/usa-rare-earth-commerce-deal-default-risk/"
-    },
-    {
-      "symbol": "GTLL",
-      "title": "ستاندرد آند بورز جلوبال: تعجبني استراتيجية التخفيف من حجمها",
-      "title_en": "S&P Global: I Like The Getting Leaner Strategy",
-      "sentiment": "neutral",
-      "publisher": "Seeking Alpha",
-      "published_at": "2026-12-16 | 08:59 AM",
-      "link": "https://seekingalpha.com/article/4978226-s-and-p-global-i-like-the-getting-leaner-strategy"
-    },
-    {
-      "symbol": "FCBC",
-      "title": "أفضل أسهم الدخل للشراء في 16 ديسمبر",
-      "title_en": "Best Income Stocks to Buy for December 16th",
-      "sentiment": "positive",
-      "publisher": "Zacks Investment Research",
-      "published_at": "2026-12-16 | 08:55 AM",
-      "link": "https://www.zacks.com/commentary/3046125/best-income-stocks-to-buy-for-december-16th?cid=CS-STOCKNEWSAPI-FT-zacks_1_rank_additions|income_additions-3046125"
-    },
-    {
-      "symbol": "NVDA",
-      "title": "تستمر تداعيات جنسن هوانغ مع تقارير عن المزيد من الشؤون",
-      "title_en": "Jensen Huang fallout continues with reports of more affairs",
-      "sentiment": "negative",
-      "publisher": "CNBC International TV",
-      "published_at": "2026-12-16 | 08:54 AM",
-      "link": "https://www.youtube.com/watch?v=fGJ-XT109iE"
-    },
-    {
-      "symbol": "GTLL",
-      "title": "يتفق كوربر وإنفيوس على نقل أعمال الحلول العالمية، مما يزيد من التركيز الاستراتيجي لكلا الشركتين",
-      "title_en": "Körber and Infios agree on transition of Global Solutions business, sharpening strategic focus for both companies",
-      "sentiment": "neutral",
-      "publisher": "PRNewsWire",
-      "published_at": "2026-12-16 | 08:51 AM",
-      "link": "https://www.prnewswire.com/news-releases/korber-and-infios-agree-on-transition-of-global-solutions-business-sharpening-strategic-focus-for-both-companies-302968330.html"
-    },
-    {
-      "symbol": "NVDA",
-      "title": "الجيش الصيني يطلب شراء شرائح Nvidia AI للروبوتات والطائرات بدون طيار على الرغم من الحظر الأمريكي",
-      "title_en": "China's Military Orders Nvidia AI Chips for Robots and Drones Despite U.S. Bans",
+      "symbol": "JD",
+      "title": "جي دي فانس يدعم الشركات التي تمنح العمال حصص ملكية لبناء الثروة",
+      "title_en": "JD Vance Backs Companies Giving Workers Ownership Stakes to Build Wealth",
       "sentiment": "neutral",
       "publisher": "WSJ",
-      "published_at": "2026-12-16 | 08:50 AM",
-      "link": "https://www.wsj.com/world/chinas-military-orders-nvidia-ai-chips-for-robots-and-drones-despite-u-s-bans-96a692e6"
+      "published_at": "2026-12-16 | 09:31 AM",
+      "link": "https://www.wsj.com/finance/investing/jd-vance-backs-companies-giving-workers-ownership-stakes-to-build-wealth-1e9589a6"
     },
     {
-      "symbol": "CAAP",
-      "title": "3 أشياء يجب أن يعرفها المستثمرون عن أرباح شركة Corporación América Airports للربع الثالث",
-      "title_en": "3 Things Investors Should Know About Corporación América Airports' Q3 Earnings",
+      "symbol": "TT",
+      "title": "شركة Trane Technologies تعين كين باولز، نائب الرئيس التنفيذي والمدير المالي لشركة Smurfit Westrock، وباتريك كينيدي، المحافظ السابق لبنك أيرلندا، في مجلس الإدارة",
+      "title_en": "Trane Technologies Appoints Ken Bowles, EVP and CFO of Smurfit Westrock, and Patrick Kennedy, former Governor of Bank of Ireland, to Board of Directors",
       "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-16 | 08:49 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/16/3-things-investors-should-know-about-corporacion-america-airports-q3-earnings/"
+      "publisher": "Business Wire",
+      "published_at": "2026-12-16 | 09:31 AM",
+      "link": "https://www.businesswire.com/news/home/20261215741776/en/Trane-Technologies-Appoints-Ken-Bowles-EVP-and-CFO-of-Smurfit-Westrock-and-Patrick-Kennedy-former-Governor-of-Bank-of-Ireland-to-Board-of-Directors/"
     },
     {
-      "symbol": "EYE",
-      "title": "National Vision Holdings, Inc. (EYE) اجتماع المستثمرين والمحللين: نص الاستراتيجية الموحدة لنمو التجارة",
-      "title_en": "National Vision Holdings, Inc. (EYE) Investor and Analyst Meeting: Unified Commerce Growth Strategy Transcript",
+      "symbol": "HWAUF",
+      "title": "منابع الذهب منح خيارات الأسهم",
+      "title_en": "Headwater Gold Grants Stock Options",
+      "sentiment": "neutral",
+      "publisher": "TheNewswire",
+      "published_at": "2026-12-16 | 09:30 AM",
+      "link": "https://www.thenewswire.com/press-releases/1BjjFe4PY"
+    },
+    {
+      "symbol": "USA",
+      "title": "Americas Gold and Silver تعلن عن نتائج جديدة لعمليات حفر الفضة عالية الجودة في مجمع Cosalá، بما في ذلك 971.0 جم/طن حج، و1.8% نحاس على 2.5 متر، و486.0 جم/طن حج، و1.3% نحاس على 5.9 متر",
+      "title_en": "Americas Gold and Silver Announces New High-Grade Silver Drill Results at the Cosalá Complex Including 971.0 g/t Ag, 1.8% Cu over 2.5 Meters and 486.0 g/t Ag, 1.3% Cu over 5.9 Meters",
+      "sentiment": "neutral",
+      "publisher": "Newsfile Corp",
+      "published_at": "2026-12-16 | 09:30 AM",
+      "link": "https://www.newsfilecorp.com/release/328926/Americas-Gold-and-Silver-Announces-New-HighGrade-Silver-Drill-Results-at-the-Cosal-Complex-Including-971.0-gt-Ag-1.8-Cu-over-2.5-Meters-and-486.0-gt-Ag-1.3-Cu-over-5.9-Meters"
+    },
+    {
+      "symbol": "PMI",
+      "title": "تعلن شركة بيرسيفيرانس عن نتائج الحفر من منطقة مالوري، مشروع لاك جايوت Ni-Cu-Co-PGE، كيبيك، كندا",
+      "title_en": "Perseverance Reports Drill Results from the Malorie Zone, Lac Gayot Ni-Cu-Co-PGE Project, Quebec, Canada",
+      "sentiment": "neutral",
+      "publisher": "Newsfile Corp",
+      "published_at": "2026-12-16 | 09:30 AM",
+      "link": "https://www.newsfilecorp.com/release/328933/Perseverance-Reports-Drill-Results-from-the-Malorie-Zone-Lac-Gayot-NiCuCoPGE-Project-Quebec-Canada"
+    },
+    {
+      "symbol": "TBRIF",
+      "title": "تعلن شركة Therma Bright عن إعادة الرسملة الإستراتيجية وتستهدف 40 مليونًا من مرضى الدوالي في الولايات المتحدة",
+      "title_en": "Therma Bright Announces Strategic Recapitalization, Sets Sights on 40 Million U.S. Varicose Vein Sufferers",
+      "sentiment": "neutral",
+      "publisher": "Newsfile Corp",
+      "published_at": "2026-12-16 | 09:30 AM",
+      "link": "https://www.newsfilecorp.com/release/328917/Therma-Bright-Announces-Strategic-Recapitalization-Sets-Sights-on-40-Million-U.S.-Varicose-Vein-Sufferers"
+    },
+    {
+      "symbol": "MFG",
+      "title": "حققت شركة Mayfair Gold إنجازات Fenn-Gib في الربع الرابع من العام مع اختيار مصنع تصنيع المعدات الأصلية وشركة EPCM وتطوير المشتريات الكهربائية طويلة الأمد",
+      "title_en": "Mayfair Gold Delivers Q4 Fenn-Gib Milestones with the Selection of Plant OEM, EPCM Firm and Advancement of Long-Lead Electrical Procurement",
+      "sentiment": "neutral",
+      "publisher": "Newsfile Corp",
+      "published_at": "2026-12-16 | 09:30 AM",
+      "link": "https://www.newsfilecorp.com/release/328903/Mayfair-Gold-Delivers-Q4-FennGib-Milestones-with-the-Selection-of-Plant-OEM-EPCM-Firm-and-Advancement-of-LongLead-Electrical-Procurement"
+    },
+    {
+      "symbol": "BESS",
+      "title": "تحصل شركة Bimergen Energy على موافقة مشروطة للحصول على شهادة مزود الكهرباء بالتجزئة في تكساس",
+      "title_en": "Bimergen Energy Receives Conditional Approval for Texas Retail Electric Provider Certificate",
       "sentiment": "positive",
-      "publisher": "Seeking Alpha",
-      "published_at": "2026-12-16 | 08:49 AM",
-      "link": "https://seekingalpha.com/article/4978022-national-vision-holdings-inc-eye-investor-and-analyst-meeting-unified-commerce-growth"
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-16 | 09:30 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422436/0/en/bimergen-energy-receives-conditional-approval-for-texas-retail-electric-provider-certificate.html"
     },
     {
-      "symbol": "BRK-A",
-      "title": "الفضيحة التي \"هزت وارن حتى النخاع\" - ولماذا انتقل بافيت إلى نفيديا، وفقًا لما ذكره تود كومز من شركة بيركشاير منذ فترة طويلة",
-      "title_en": "The scandal that ‘shook Warren to his core' — and why Buffett passed on Nvidia, according to longtime Berkshire insider Todd Combs",
+      "symbol": "ARES",
+      "title": "آريس يعين ستيف بورتو رئيسًا مشاركًا لقسم أسهم البنية التحتية",
+      "title_en": "Ares Appoints Steve Porto as Co-Head of Infrastructure Equity",
       "sentiment": "neutral",
-      "publisher": "Market Watch",
-      "published_at": "2026-12-16 | 08:49 AM",
-      "link": "https://www.marketwatch.com/story/the-scandal-that-shook-warren-to-his-core-and-why-buffett-passed-on-nvidia-according-to-longtime-berkshire-insider-todd-combs-1f5a4012"
+      "publisher": "Business Wire",
+      "published_at": "2026-12-16 | 09:30 AM",
+      "link": "https://www.businesswire.com/news/home/20261216629200/en/Ares-Appoints-Steve-Porto-as-Co-Head-of-Infrastructure-Equity/"
     },
     {
-      "symbol": "INSW",
-      "title": "لا يمكن لسياسة توزيع الأرباح الجذابة التي تتبعها شركة International Seaways أن تعوض الانخفاض المتوقع في سعر سهمها",
-      "title_en": "International Seaways' Attractive Dividend Policy Cannot Offset The Projected Decline In Its Share Price",
+      "symbol": "WT",
+      "title": "WisdomTree تتلقى رسالة هي الأولى من نوعها من موظفي هيئة الأوراق المالية والبورصة بعدم اتخاذ إجراء، مما يمهد الطريق لأسهم ETF المرمزة",
+      "title_en": "WisdomTree Receives First-of-Its-Kind SEC Staff No-Action Letter, Paving the Way for Tokenized ETF Shares",
       "sentiment": "neutral",
-      "publisher": "Seeking Alpha",
-      "published_at": "2026-12-16 | 08:47 AM",
-      "link": "https://seekingalpha.com/article/4978224-international-seaways-attractive-dividend-policy-cannot-offset-the-projected-decline-in-its-share-price"
+      "publisher": "Business Wire",
+      "published_at": "2026-12-16 | 09:30 AM",
+      "link": "https://www.businesswire.com/news/home/20261216674740/en/WisdomTree-Receives-First-of-Its-Kind-SEC-Staff-No-Action-Letter-Paving-the-Way-for-Tokenized-ETF-Shares/"
     },
     {
-      "symbol": "NOW",
-      "title": "تذكير $NOW: قانون منتدى بواو الاسيوى يخطر مستثمري ServiceNow بالموعد النهائي القادم في 9 فبراير في دعوى جماعية للاحتيال في الأوراق المالية",
-      "title_en": "$NOW Reminder: BFA Law Notifies ServiceNow Investors of the Upcoming February 9 Deadline in Securities Fraud Class Action",
+      "symbol": "RWT",
+      "title": "تعلن شركة Redwood Trust, Inc. عن التنازل عن الشروط وتوسيع نطاق عرض التبادل الخاص بها",
+      "title_en": "Redwood Trust, Inc. Announces the Waiver of Conditions to and Extension of Its Exchange Offer",
+      "sentiment": "neutral",
+      "publisher": "Business Wire",
+      "published_at": "2026-12-16 | 09:30 AM",
+      "link": "https://www.businesswire.com/news/home/20261216378007/en/Redwood-Trust-Inc.-Announces-the-Waiver-of-Conditions-to-and-Extension-of-Its-Exchange-Offer/"
+    },
+    {
+      "symbol": "NLRCF",
+      "title": "خط هولندا أمريكا 2028-29 الرحلات البحرية في أوروبا على مدار العام تضع الضيوف في المكان المناسب في الوقت المناسب",
+      "title_en": "Holland America Line 2028-29 Year-Round Europe Cruises Put Guests in the Right Place at the Right Time",
+      "sentiment": "neutral",
+      "publisher": "PRNewsWire",
+      "published_at": "2026-12-16 | 09:29 AM",
+      "link": "https://www.prnewswire.com/news-releases/holland-america-line-2028-29-year-round-europe-cruises-put-guests-in-the-right-place-at-the-right-time-302969010.html"
+    },
+    {
+      "symbol": "CSF",
+      "title": "شركة Gain Therapeutics تعلن عن بيانات المؤشرات الحيوية للسائل الدماغي الشوكي لمدة 12 شهرًا والتي تؤكد استجابة الجهاز العصبي المركزي المستمرة لعقار ريكساسيراكت لدى الأشخاص المصابين بمرض باركنسون",
+      "title_en": "Gain Therapeutics Reports 12-month CSF Biomarker Data Confirming Sustained CNS Response to Rexaceract in People with Parkinson's Disease",
+      "sentiment": "positive",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-16 | 09:28 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422434/0/en/gain-therapeutics-reports-12-month-csf-biomarker-data-confirming-sustained-cns-response-to-rexaceract-in-people-with-parkinson-s-disease.html"
+    },
+    {
+      "symbol": "FOX",
+      "title": "كابلان فوكس تنبه المستثمرين إلى الموعد النهائي لرفع دعوى جماعية بشأن الاحتيال في الأوراق المالية ضد شركة Lennar (LEN) في 11 يناير 2027",
+      "title_en": "Kaplan Fox Alerts Investors to a Deadline for a Securities Fraud Class Action Lawsuit Against Lennar Corporation (LEN) on January 11, 2027",
+      "sentiment": "positive",
+      "publisher": "Newsfile Corp",
+      "published_at": "2026-12-16 | 09:25 AM",
+      "link": "https://www.newsfilecorp.com/release/328843/Kaplan-Fox-Alerts-Investors-to-a-Deadline-for-a-Securities-Fraud-Class-Action-Lawsuit-Against-Lennar-Corporation-LEN-on-January-11-2027"
+    },
+    {
+      "symbol": "TENX",
+      "title": "كابلان فوكس تنبه المستثمرين إلى شركة Tenax Therapeutics, Inc. (TENX) بشأن دعوى احتيال في الأوراق المالية - الموعد النهائي للمدعي الرئيسي هو 28 ديسمبر 2026",
+      "title_en": "Kaplan Fox Alerts Tenax Therapeutics, Inc. (TENX) Investors to a Securities Fraud Lawsuit - Lead Plaintiff Deadline is December 28, 2026",
+      "sentiment": "negative",
+      "publisher": "Newsfile Corp",
+      "published_at": "2026-12-16 | 09:25 AM",
+      "link": "https://www.newsfilecorp.com/release/328841/Kaplan-Fox-Alerts-Tenax-Therapeutics-Inc.-TENX-Investors-to-a-Securities-Fraud-Lawsuit-Lead-Plaintiff-Deadline-is-December-28-2026"
+    },
+    {
+      "symbol": "NFLX",
+      "title": "هل لا تزال Netflix بمثابة أسهم اشتراك تستحق الشراء في ديسمبر والاحتفاظ بها حتى عام 2030؟",
+      "title_en": "Is Netflix Still a Subscription Stock Worth Buying in December and Holding Until 2030?",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-16 | 09:20 AM",
+      "link": "https://www.fool.com/investing/2026/12/16/is-netflix-still-a-subscription-stock-worth-buying-in-december-and-holding-until-2030/"
+    },
+    {
+      "symbol": "TTAN",
+      "title": "تذكير $TTAN: قانون منتدى بواو الاسيوى يخطر مستثمري ServiceTitan بالتحقيق المعلق في الاحتيال في الأوراق المالية بشأن التحريفات المحتملة",
+      "title_en": "$TTAN Reminder: BFA Law Notifies ServiceTitan Investors of its Pending Securities Fraud Investigation into Potential Misrepresentations",
+      "sentiment": "negative",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-16 | 09:18 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422432/0/en/ttan-reminder-bfa-law-notifies-servicetitan-investors-of-its-pending-securities-fraud-investigation-into-potential-misrepresentations.html"
+    },
+    {
+      "symbol": "OFRM",
+      "title": "تذكير بـ $OFRM: قانون منتدى بواو الاسيوى يخطر المستثمرين في المزرعة بالتحقيقات المعلقة في الأوراق المالية بشأن التحريفات المحتملة",
+      "title_en": "$OFRM Reminder: BFA Law Notifies Once Upon a Farm Investors of Pending Securities Investigation into Potential Misrepresentations",
+      "sentiment": "negative",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-16 | 09:18 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422427/0/en/ofrm-reminder-bfa-law-notifies-once-upon-a-farm-investors-of-pending-securities-investigation-into-potential-misrepresentations.html"
+    },
+    {
+      "symbol": "DOX",
+      "title": "تذكير $DOX: قانون منتدى بواو الاسيوى يخطر مستثمري Amdocs بالتحقيق المعلق في الاحتيال في الأوراق المالية حول التحريفات المحتملة",
+      "title_en": "$DOX Reminder: BFA Law Notifies Amdocs Investors of its Pending Securities Fraud Investigation into Potential Misrepresentations",
+      "sentiment": "negative",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-16 | 09:18 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422430/0/en/dox-reminder-bfa-law-notifies-amdocs-investors-of-its-pending-securities-fraud-investigation-into-potential-misrepresentations.html"
+    },
+    {
+      "symbol": "ALHC",
+      "title": "تذكير ALHC $: قانون منتدى بواو الاسيوى يخطر مستثمري Alignment Healthcare بالتحقيقات المعلقة في الاحتيال في الأوراق المالية حول التحريفات المحتملة",
+      "title_en": "$ALHC Reminder: BFA Law Notifies Alignment Healthcare Investors of its Pending Securities Fraud Investigation into Potential Misrepresentations",
+      "sentiment": "negative",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-16 | 09:18 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422420/0/en/alhc-reminder-bfa-law-notifies-alignment-healthcare-investors-of-its-pending-securities-fraud-investigation-into-potential-misrepresentations.html"
+    },
+    {
+      "symbol": "AUR",
+      "title": "تذكير $AUR: قانون منتدى بواو الاسيوى يخطر مستثمري أورورا بالتحقيق المعلق في الاحتيال في الأوراق المالية بشأن التحريفات المحتملة",
+      "title_en": "$AUR Reminder: BFA Law Notifies Aurora Investors of its Pending Securities Fraud Investigation into Potential Misrepresentations",
+      "sentiment": "negative",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-16 | 09:18 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422422/0/en/aur-reminder-bfa-law-notifies-aurora-investors-of-its-pending-securities-fraud-investigation-into-potential-misrepresentations.html"
+    },
+    {
+      "symbol": "LULU",
+      "title": "تذكير $LULU: قانون منتدى بواو الاسيوى يخطر مستثمري Lululemon بالموعد النهائي القادم في 4 يناير في دعوى جماعية للاحتيال في الأوراق المالية",
+      "title_en": "$LULU Reminder: BFA Law Notifies Lululemon Investors of the Upcoming January 4 Deadline in Securities Fraud Class Action",
       "sentiment": "neutral",
       "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-16 | 08:46 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422408/0/en/now-reminder-bfa-law-notifies-servicenow-investors-of-the-upcoming-february-9-deadline-in-securities-fraud-class-action.html"
+      "published_at": "2026-12-16 | 09:18 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422428/0/en/lulu-reminder-bfa-law-notifies-lululemon-investors-of-the-upcoming-january-4-deadline-in-securities-fraud-class-action.html"
     },
     {
-      "symbol": "SNDK",
-      "title": "أين سيكون سهم سانديسك خلال 3 سنوات؟",
-      "title_en": "Where Will Sandisk Stock Be in 3 Years?",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-16 | 08:45 AM",
-      "link": "https://www.fool.com/investing/2026/12/16/where-will-sandisk-stock-be-in-3-years/"
-    },
-    {
-      "symbol": "NVDA",
-      "title": "توقعات سهم Nvidia: هل الانخفاض بنسبة 50% فرصة شراء أم علامة تحذير؟",
-      "title_en": "Nvidia stock forecast: is the 50% decline a buying opportunity or a warning sign?",
+      "symbol": "CDNL",
+      "title": "تذكير $CDNL: يُخطر قانون منتدى بواو الاسيوى مستثمري البنية التحتية الكاردينال بتحقيقاته المعلقة في الأوراق المالية حول التحريفات المحتملة",
+      "title_en": "$CDNL Reminder: BFA Law Notifies Cardinal Infrastructure Investors of its Pending Securities Investigation into Potential Misrepresentations",
       "sentiment": "negative",
-      "publisher": "Invezz",
-      "published_at": "2026-12-16 | 08:44 AM",
-      "link": "https://invezz.com/news/2026/12/16/nvidia-stock-forecast-is-the-50-decline-a-buying-opportunity-or-a-warning-sign/"
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-16 | 09:18 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422421/0/en/cdnl-reminder-bfa-law-notifies-cardinal-infrastructure-investors-of-its-pending-securities-investigation-into-potential-misrepresentations.html"
     },
     {
-      "symbol": "السوق العام",
-      "title": "TITAN تحصل على تصنيف استثماري من وكالة فيتش، مما يعزز الزخم المستقبلي لعام 2029",
-      "title_en": "TITAN Secures Investment-Grade Rating from Fitch, Reinforcing Forward 2029 Momentum",
+      "symbol": "PTLO",
+      "title": "تذكير $PTLO: قانون منتدى بواو الاسيوى يُخطر مستثمري بورتيلو بالموعد النهائي القادم في 11 يناير لرفع دعوى جماعية ضد الاحتيال في الأوراق المالية",
+      "title_en": "$PTLO Reminder: BFA Law Notifies Portillo's Investors of the Upcoming January 11 Deadline in Securities Fraud Class Action",
       "sentiment": "neutral",
-      "publisher": "Business Wire",
-      "published_at": "2026-12-16 | 08:44 AM",
-      "link": "https://www.businesswire.com/news/home/20261216319193/en/TITAN-Secures-Investment-Grade-Rating-from-Fitch-Reinforcing-Forward-2029-Momentum/"
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-16 | 09:18 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422431/0/en/ptlo-reminder-bfa-law-notifies-portillo-s-investors-of-the-upcoming-january-11-deadline-in-securities-fraud-class-action.html"
     },
     {
-      "symbol": "ZDGE",
-      "title": "Zedge: 3 نقاط رئيسية للمستثمرين على المدى الطويل",
-      "title_en": "Zedge: 3 Key Takeaways for Long-Term Investors",
+      "symbol": "GOF",
+      "title": "تذكير $GOF: قانون منتدى بواو الاسيوى يُخطر المستثمرين الاستراتيجيين في غوغنهايم بالموعد النهائي القادم في 25 يناير لرفع دعوى جماعية ضد الاحتيال في الأوراق المالية",
+      "title_en": "$GOF Reminder: BFA Law Notifies Guggenheim Strategic Investors of the Upcoming January 25 Deadline in Securities Fraud Class Action",
       "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-16 | 08:43 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/16/zedge-3-key-takeaways-for-long-term-investors/"
-    },
-    {
-      "symbol": "RIO",
-      "title": "وقعت Hindalco وRio Tinto مذكرة تفاهم لاستكشاف مشروع مشترك لتوسيع قدرة الصهر في الهند",
-      "title_en": "Hindalco and Rio Tinto sign MoU to explore joint venture to expand smelting capacity in India",
-      "sentiment": "positive",
-      "publisher": "Business Wire",
-      "published_at": "2026-12-16 | 08:42 AM",
-      "link": "https://www.businesswire.com/news/home/20261215558947/en/Hindalco-and-Rio-Tinto-sign-MoU-to-explore-joint-venture-to-expand-smelting-capacity-in-India/"
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-16 | 09:18 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422425/0/en/gof-reminder-bfa-law-notifies-guggenheim-strategic-investors-of-the-upcoming-january-25-deadline-in-securities-fraud-class-action.html"
     }
   ],
   "history": [
@@ -394,8 +394,8 @@
       "target10": 2.461,
       "target20": 2.684,
       "target30": 2.908,
-      "current_price": 2.308,
-      "change_pct": -0.9,
+      "current_price": 2.306,
+      "change_pct": -1.0,
       "max_pct": 2.3,
       "status": "نشط",
       "closed": false
