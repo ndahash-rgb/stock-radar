@@ -1,13 +1,13 @@
 {
   "date": "2026-12-16",
   "ny_date": "2026-12-16",
-  "updated_at": "2026-12-16 | 11:04 PM بتوقيت السعودية (السوق الرسمي (Regular))",
+  "updated_at": "2026-12-16 | 11:26 PM بتوقيت السعودية (السوق الرسمي (Regular))",
   "session": "السوق الرسمي (Regular)",
   "stocks": [
     {
       "symbol": "JAGX",
       "name": "Jaguar Health Inc. Common Stock",
-      "price": 6.0,
+      "price": 6.13,
       "track": "pivot",
       "status": "ارتكاز كلاسيكي (شمعة دوجي + جفاف سيولة + تباطؤ MACD)",
       "session": "regular",
@@ -33,7 +33,7 @@
       "scanned_at": "11:04 PM",
       "news": [
         {
-          "title": "Jaguar Health Shares Fall 18.8% Following 109% Rally After Reverse Stock Split",
+          "title": "أسهم \"جاكوار هيلث\" تنخفض بنسبة 18.8% بعد ارتفاع بنسبة 109% بعد التقسيم العكسي للأسهم",
           "title_en": "Jaguar Health Shares Fall 18.8% Following 109% Rally After Reverse Stock Split",
           "sentiment": "positive",
           "publisher": "InvestorsHub",
@@ -41,7 +41,7 @@
           "link": "https://investorshub.advfn.com/market-news/article/40715/jaguar-health-shares-fall-18-8-following-109-rally-after-reverse-stock-split"
         },
         {
-          "title": "Top Midday Gainers",
+          "title": "أعلى الرابحين في منتصف النهار",
           "title_en": "Top Midday Gainers",
           "sentiment": "positive",
           "publisher": "MT Newswires",
@@ -49,7 +49,7 @@
           "link": "https://finance.yahoo.com/markets/stocks/articles/top-midday-gainers-192035875.html"
         },
         {
-          "title": "Jaguar Health Inc (JAGX) Q3 2026 Earnings Call Highlights: Debt Cut by $10 Million as Rare ...",
+          "title": "أبرز أخبار أرباح شركة Jaguar Health Inc (JAGX) للربع الثالث من عام 2026: خفض الديون بمقدار 10 ملايين دولار كأمر نادر ...",
           "title_en": "Jaguar Health Inc (JAGX) Q3 2026 Earnings Call Highlights: Debt Cut by $10 Million as Rare ...",
           "sentiment": "negative",
           "publisher": "GuruFocus.com",
@@ -70,7 +70,7 @@
     {
       "symbol": "SUNE",
       "name": "SUNation Energy Inc. Common Stock",
-      "price": 0.923,
+      "price": 0.96,
       "track": "pivot",
       "status": "تطرف بيعي حاد (ارتداد أخضر + جفاف سيولة + تباطؤ MACD)",
       "session": "regular",
@@ -96,7 +96,7 @@
       "scanned_at": "11:04 PM",
       "news": [
         {
-          "title": "SUNation Stock Dips Post Q3 Earnings Despite Commercial Growth",
+          "title": "تراجع سهم SUNation بعد أرباح الربع الثالث على الرغم من النمو التجاري",
           "title_en": "SUNation Stock Dips Post Q3 Earnings Despite Commercial Growth",
           "sentiment": "positive",
           "publisher": "Zacks",
@@ -104,7 +104,7 @@
           "link": "https://finance.yahoo.com/markets/stocks/articles/sunation-stock-dips-post-q3-155500299.html"
         },
         {
-          "title": "SUNation Stock Gains Nearly 150% YTD: What's Behind the Rally?",
+          "title": "مكاسب سهم SUNation تصل إلى 150% تقريبًا منذ بداية العام: ما وراء هذا الارتفاع؟",
           "title_en": "SUNation Stock Gains Nearly 150% YTD: What's Behind the Rally?",
           "sentiment": "positive",
           "publisher": "Zacks",
@@ -112,7 +112,7 @@
           "link": "https://finance.yahoo.com/markets/stocks/articles/sunation-stock-gains-nearly-150-152000243.html"
         },
         {
-          "title": "The Zacks Analyst Blog Highlights Procter & Gamble, Sandisk, Analog Devices, Monarch Cement and SUNation Energy",
+          "title": "تسلط مدونة Zacks Analyst الضوء على شركة Procter & Gamble وSandisk والأجهزة التناظرية وMonarch Cement وSUNation Energy",
           "title_en": "The Zacks Analyst Blog Highlights Procter & Gamble, Sandisk, Analog Devices, Monarch Cement and SUNation Energy",
           "sentiment": "neutral",
           "publisher": "Zacks",
@@ -133,7 +133,7 @@
     {
       "symbol": "AUUD",
       "name": "Auddia Inc. Common Stock",
-      "price": 1.11,
+      "price": 1.2,
       "track": "pivot",
       "status": "إعادة اختبار دعم (ذيل سفلي / مطرقة + جفاف سيولة + تباطؤ MACD)",
       "session": "regular",
@@ -159,7 +159,7 @@
       "scanned_at": "11:04 PM",
       "news": [
         {
-          "title": "Top Midday Gainers",
+          "title": "أعلى الرابحين في منتصف النهار",
           "title_en": "Top Midday Gainers",
           "sentiment": "positive",
           "publisher": "MT Newswires",
@@ -167,7 +167,7 @@
           "link": "https://finance.yahoo.com/markets/stocks/articles/top-midday-gainers-193611401.html"
         },
         {
-          "title": "Auddia Announces LT350 Agreement to Market AI Computing Capacity Across 400 Acres of Texas Ranchland",
+          "title": "Audidia تعلن عن اتفاقية LT350 لتسويق سعة حوسبة الذكاء الاصطناعي على مساحة 400 فدان من تكساس رانشلاند",
           "title_en": "Auddia Announces LT350 Agreement to Market AI Computing Capacity Across 400 Acres of Texas Ranchland",
           "sentiment": "neutral",
           "publisher": "InvestorsHub",
@@ -175,7 +175,7 @@
           "link": "https://investorshub.advfn.com/market-news/article/41926/auddia-announces-lt350-agreement-to-market-ai-computing-capacity-across-400-acres-of-texas-ranchland"
         },
         {
-          "title": "Auddia Signs First Music Distributor Partnership with Symphonic for Discovr Radio Platform",
+          "title": "Audidia توقع أول شراكة لتوزيع الموسيقى مع Symphonic لمنصة راديو Discovr",
           "title_en": "Auddia Signs First Music Distributor Partnership with Symphonic for Discovr Radio Platform",
           "sentiment": "positive",
           "publisher": "InvestorsHub",
@@ -185,8 +185,8 @@
       ],
       "short_avail": "15K",
       "short_avail_num": 15000,
-      "borrow_fee": "770.4%",
-      "borrow_fee_num": 770.4,
+      "borrow_fee": "780.3%",
+      "borrow_fee_num": 780.3,
       "score": 89.0,
       "last_5m_green": true,
       "confidence_pct": 83,
@@ -196,229 +196,229 @@
   ],
   "news": [
     {
-      "symbol": "SPCX",
-      "title": "Musk gives update on SpaceX shares for Trump Accounts",
-      "title_en": "Musk gives update on SpaceX shares for Trump Accounts",
+      "symbol": "UBS",
+      "title": "Deutlich gestiegenes Internationales Interesse eröffnet Argentinien neue Perspektiven",
+      "title_en": "Deutlich gestiegenes internationales Interesse eröffnet Argentinien neue Perspektiven",
       "sentiment": "neutral",
-      "publisher": "Fox Business",
-      "published_at": "2026-12-16 | 05:56 PM",
-      "link": "https://www.foxbusiness.com/markets/musk-gives-update-spacex-shares-trump-accounts"
-    },
-    {
-      "symbol": "IRON",
-      "title": "Disc Medicine, Inc. (IRON) Reviews Pipeline Data and Development Plans for Bitopertin, Selcodabart and DISC-3405 Transcript",
-      "title_en": "Disc Medicine, Inc. (IRON) Reviews Pipeline Data and Development Plans for Bitopertin, Selcodabart and DISC-3405 Transcript",
-      "sentiment": "positive",
-      "publisher": "Seeking Alpha",
-      "published_at": "2026-12-16 | 05:49 PM",
-      "link": "https://seekingalpha.com/article/4978323-disc-medicine-inc-iron-reviews-pipeline-data-and-development-plans-for-bitopertin-selcodabart"
-    },
-    {
-      "symbol": "BNY",
-      "title": "Bank of New York Mellon Shows Again Why It's On My List Of Favorite, Durable Bank Picks",
-      "title_en": "Bank of New York Mellon Shows Again Why It's On My List Of Favorite, Durable Bank Picks",
-      "sentiment": "positive",
-      "publisher": "Seeking Alpha",
-      "published_at": "2026-12-16 | 05:49 PM",
-      "link": "https://seekingalpha.com/article/4978396-bny-shows-again-why-its-on-my-list-of-favorite-durable-bank-picks"
-    },
-    {
-      "symbol": "FITB",
-      "title": "Fifth Third Bank Invests $5 Million to Help Communities Lower Energy Costs and Strengthen Resiliency",
-      "title_en": "Fifth Third Bank Invests $5 Million to Help Communities Lower Energy Costs and Strengthen Resiliency",
-      "sentiment": "negative",
-      "publisher": "Business Wire",
-      "published_at": "2026-12-16 | 05:49 PM",
-      "link": "https://www.businesswire.com/news/home/20261216004694/en/Fifth-Third-Bank-Invests-5-Million-to-Help-Communities-Lower-Energy-Costs-and-Strengthen-Resiliency/"
-    },
-    {
-      "symbol": "AMKBF",
-      "title": "Maersk Line to modernize, add capacity to fleet shipping US military, humanitarian cargo",
-      "title_en": "Maersk Line to modernize, add capacity to fleet shipping US military, humanitarian cargo",
-      "sentiment": "neutral",
-      "publisher": "Reuters",
-      "published_at": "2026-12-16 | 05:48 PM",
-      "link": "https://www.reuters.com/business/maersk-line-modernize-add-capacity-fleet-shipping-us-military-humanitarian-cargo-2026-12-16/"
-    },
-    {
-      "symbol": "QMCO",
-      "title": "Quantum Computing in 2027: 4 Trends That Could Separate the Winners From the Rest",
-      "title_en": "Quantum Computing in 2027: 4 Trends That Could Separate the Winners From the Rest",
-      "sentiment": "positive",
-      "publisher": "MarketBeat",
-      "published_at": "2026-12-16 | 05:47 PM",
-      "link": "https://www.marketbeat.com/articles/quantum-computing-in-2027-4-trends-that-could-separate-the-winners-from-the-rest/"
-    },
-    {
-      "symbol": "O",
-      "title": "Realty Income Just Raised Its Dividend Again. Here's How Many Shares You'd Need for $1,000 in Dividend Income in 2027.",
-      "title_en": "Realty Income Just Raised Its Dividend Again. Here's How Many Shares You'd Need for $1,000 in Dividend Income in 2027.",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-16 | 05:45 PM",
-      "link": "https://www.fool.com/investing/2026/12/16/realty-income-just-raised-its-dividend-again-here-s-how-many-shares-you-d-need-for-usd1-000-in-dividend-income-in-2027/"
-    },
-    {
-      "symbol": "RUBI",
-      "title": "Rubico Inc. Announces Fiscal Year and Fourth Quarter 2026 Adjusted EBITDA Estimates of Approximately $10.0 to $10.4 Million and $3.7 to $4.1 Million",
-      "title_en": "Rubico Inc. Announces Fiscal Year and Fourth Quarter 2026 Adjusted EBITDA Estimates of Approximately $10.0 to $10.4 Million and $3.7 to $4.1 Million",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-16 | 05:45 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/16/3423069/0/en/rubico-inc-announces-fiscal-year-and-fourth-quarter-2026-adjusted-ebitda-estimates-of-approximately-10-0-to-10-4-million-and-3-7-to-4-1-million.html"
-    },
-    {
-      "symbol": "MGHL",
-      "title": "Kinder Morgan's gas projects give UBS reason to look beyond 2030",
-      "title_en": "Kinder Morgan's gas projects give UBS reason to look beyond 2030",
-      "sentiment": "neutral",
-      "publisher": "Proactive Investors",
-      "published_at": "2026-12-16 | 05:43 PM",
-      "link": "https://www.proactiveinvestors.com/companies/news/1103700"
-    },
-    {
-      "symbol": "APP",
-      "title": "AppLovin's $1.5B Criteo deal could boost growth, Wedbush says",
-      "title_en": "AppLovin's $1.5B Criteo deal could boost growth, Wedbush says",
-      "sentiment": "positive",
-      "publisher": "Proactive Investors",
-      "published_at": "2026-12-16 | 05:43 PM",
-      "link": "https://www.proactiveinvestors.com/companies/news/1103701"
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-16 | 11:00 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/16/3423074/0/de/deutlich-gestiegenes-internationales-interesse-er%C3%B6ffnet-argentinien-neue-perspektiven.html"
     },
     {
       "symbol": "UBS",
-      "title": "UBS forecast sees gold back above $5,500/oz in 2027 if AI bet fails and economy falters",
-      "title_en": "UBS forecast sees gold back above $5,500/oz in 2027 if AI bet fails and economy falters",
+      "title": "يشير الارتفاع الحاد في الاهتمام الدولي إلى فرص جديدة للأرجنتين",
+      "title_en": "Sharp Rise in International Interest Signals New Opportunities for Argentina",
       "sentiment": "neutral",
-      "publisher": "Kitco",
-      "published_at": "2026-12-16 | 05:40 PM",
-      "link": "https://www.kitco.com/news/article/2026-12-16/ubs-forecast-sees-gold-back-above-5500oz-2027-if-ai-bet-fails-and-economy"
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-16 | 11:00 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/16/3423073/0/en/sharp-rise-in-international-interest-signals-new-opportunities-for-argentina.html"
+    },
+    {
+      "symbol": "UBS",
+      "title": "أفضل ما في الأمر هو الحصول على أفضل الأسعار",
+      "title_en": "國際關注度急劇升溫，為阿根廷帶來新機遇",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-16 | 11:00 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/16/3423074/0/zh-hant/%E5%9C%8B%E9%9A%9B%E9%97%9C%E6%B3%A8%E5%BA%A6%E6%80%A5%E5%8A%87%E5%8D%87%E6%BA%AB-%E7%82%BA%E9%98%BF%E6%A0%B9%E5%BB%B7%E5%B8%B6%E4%BE%86%E6%96%B0%E6%A9%9F%E9%81%87.html"
+    },
+    {
+      "symbol": "UBS",
+      "title": "زيادة كبيرة في الاهتمامات الدولية تشير إلى فرص جديدة للأرجنتين",
+      "title_en": "Grande Aumento no Interesse Internacional Indica Novas Oportunidades para a Argentina",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-16 | 11:00 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/16/3423074/0/pt/grande-aumento-no-interesse-internacional-indica-novas-oportunidades-para-a-argentina.html"
+    },
+    {
+      "symbol": "UBS",
+      "title": "أفضل ما في الأمر هو الحصول على أفضل الأسعار",
+      "title_en": "国际关注度大幅攀升，昭示阿根廷新机遇",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-16 | 11:00 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/16/3423074/0/zh-hans/%E5%9B%BD%E9%99%85%E5%85%B3%E6%B3%A8%E5%BA%A6%E5%A4%A7%E5%B9%85%E6%94%80%E5%8D%87-%E6%98%AD%E7%A4%BA%E9%98%BF%E6%A0%B9%E5%BB%B7%E6%96%B0%E6%9C%BA%E9%81%87.html"
+    },
+    {
+      "symbol": "UBS",
+      "title": "حديقة جديدة في البرازيل مع أحدث الابتكارات للأرجنتين",
+      "title_en": "זינוק חד בהתעניינות הבינלאומית מסמן הזדמנויות חדשות עבור ארגנטינה",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-16 | 11:00 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/16/3423074/0/he/%D7%96%D7%99%D7%A0%D7%95%D7%A7-%D7%97%D7%93-%D7%91%D7%94%D7%AA%D7%A2%D7%A0%D7%99%D7%99%D7%A0%D7%95%D7%AA-%D7%94%D7%91%D7%99%D7%A0%D7%9C%D7%90%D7%95%D7%9E%D7%99%D7%AA-%D7%9E%D7%A1%D7%9E%D7%9F-%D7%94%D7%96%D7%93%D7%9E%D7%A0%D7%95%D7%99%D7%95%D7%AA-%D7%97%D7%93%D7%A9%D7%95%D7%AA-%D7%A2%D7%91%D7%95%D7%A8-%D7%90%D7%A8%D7%92%D7%A0%D7%98%D7%99%D7%A0%D7%94.html"
+    },
+    {
+      "symbol": "INOD",
+      "title": "تنبيه غوغنهايم: براغر إيجل وسكواير، بي سي. تعلن عن رفع دعوى قضائية جماعية ضد صندوق الفرص الاستراتيجية لغوغنهايم وتشجع المستثمرين على الاتصال بالشركة",
+      "title_en": "GUGGENHEIM ALERT: Bragar Eagel & Squire, P.C. Announces that a Class Action Lawsuit Has Been Filed Against Guggenheim Strategic Opportunities Fund and Encourages Investors to Contact the Firm",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-16 | 11:00 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/16/3423075/0/en/guggenheim-alert-bragar-eagel-squire-p-c-announces-that-a-class-action-lawsuit-has-been-filed-against-guggenheim-strategic-opportunities-fund-and-encourages-investors-to-contact-th.html"
+    },
+    {
+      "symbol": "SGA",
+      "title": "سهم Saga Communications: 3 رؤى رئيسية يجب على المستثمرين معرفتها",
+      "title_en": "Saga Communications Stock: 3 Key Insights Investors Should Know",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-16 | 10:58 PM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/16/saga-communications-stock-3-key-insights-investors-should-know/?source=iedfolrf0000001"
     },
     {
       "symbol": "JBL",
-      "title": "Jabil Stock Jumps on Q1 Earnings Beat, Raised Guidance",
-      "title_en": "Jabil Stock Jumps on Q1 Earnings Beat, Raised Guidance",
+      "title": "لماذا ارتفع سهم Jabil بأكثر من 20% اليوم؟",
+      "title_en": "Why Jabil Rocketed Over 20% Today",
       "sentiment": "positive",
-      "publisher": "Benzinga",
-      "published_at": "2026-12-16 | 05:38 PM",
-      "link": "https://www.benzinga.com/trading-ideas/movers/26/12/64225618/jabil-stock-jumps-on-q1-earnings-beat-raised-guidance"
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-16 | 10:56 PM",
+      "link": "https://www.fool.com/investing/2026/12/16/why-jabil-rocketed-over-20-today/?source=iedfolrf0000001"
     },
     {
-      "symbol": "RSVR",
-      "title": "RSVR Shareholders: Amparo Law Firm PLLC Is Investigating Whether Reservoir Media's $11.75-Per-Share Sale to WESBILD AND RICHMOND HILL FOR Delivers the Best Value for Shareholders",
-      "title_en": "RSVR Shareholders: Amparo Law Firm PLLC Is Investigating Whether Reservoir Media's $11.75-Per-Share Sale to WESBILD AND RICHMOND HILL FOR Delivers the Best Value for Shareholders",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-16 | 05:36 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/16/3423068/0/en/rsvr-shareholders-amparo-law-firm-pllc-is-investigating-whether-reservoir-media-s-11-75-per-share-sale-to-wesbild-and-richmond-hill-for-delivers-the-best-value-for-shareholders.html"
-    },
-    {
-      "symbol": "QQQI",
-      "title": "QQQI: The 14% Yield Is A Withdrawal Plan, Rather Than Income",
-      "title_en": "QQQI: The 14% Yield Is A Withdrawal Plan, Rather Than Income",
-      "sentiment": "neutral",
-      "publisher": "Seeking Alpha",
-      "published_at": "2026-12-16 | 05:32 PM",
-      "link": "https://seekingalpha.com/article/4978394-qqqi-the-14-percent-yield-is-a-withdrawal-plan-rather-than-income"
-    },
-    {
-      "symbol": "NVDA",
-      "title": "Police say this is what $200 million in stolen Nvidia chips looks like",
-      "title_en": "Police say this is what $200 million in stolen Nvidia chips looks like",
-      "sentiment": "neutral",
-      "publisher": "Business Insider",
-      "published_at": "2026-12-16 | 05:31 PM",
-      "link": "https://www.businessinsider.com/nvidia-chips-california-200-million-arrest-2026-12"
-    },
-    {
-      "symbol": "BDN",
-      "title": "Brandywine Realty Trust Announces Quarterly Common Dividend, and Confirms Fourth Quarter 2026 Earnings Release and Conference Call",
-      "title_en": "Brandywine Realty Trust Announces Quarterly Common Dividend, and Confirms Fourth Quarter 2026 Earnings Release and Conference Call",
+      "symbol": "O",
+      "title": "لقد رفع دخل العقارات أرباحه مرة أخرى. إليك عدد الأسهم التي تحتاجها للحصول على 1000 دولار من دخل الأرباح في عام 2027.",
+      "title_en": "Realty Income Just Raised Its Dividend Again. Here's How Many Shares You'd Need for $1,000 in Dividend Income in 2027.",
       "sentiment": "positive",
-      "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-16 | 05:31 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/16/3423066/0/en/brandywine-realty-trust-announces-quarterly-common-dividend-and-confirms-fourth-quarter-2026-earnings-release-and-conference-call.html"
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-16 | 10:45 PM",
+      "link": "https://www.fool.com/investing/2026/12/16/realty-income-just-raised-its-dividend-again-here-s-how-many-shares-you-d-need-for-usd1-000-in-dividend-income-in-2027/?source=iedfolrf0000001"
     },
     {
-      "symbol": "MSI",
-      "title": "Motorola Solutions Strengthens U.S. Military Airspace Defense with up to $200 Million Counter-Drone Award",
-      "title_en": "Motorola Solutions Strengthens U.S. Military Airspace Defense with up to $200 Million Counter-Drone Award",
-      "sentiment": "neutral",
-      "publisher": "Business Wire",
-      "published_at": "2026-12-16 | 05:31 PM",
-      "link": "https://www.businesswire.com/news/home/20261216838477/en/Motorola-Solutions-Strengthens-U.S.-Military-Airspace-Defense-with-up-to-200-Million-Counter-Drone-Award/"
-    },
-    {
-      "symbol": "AAPL",
-      "title": "MU Surges on $8.5B AAPL Expansion as Memory Bulls See AI Bolstering Trade",
-      "title_en": "MU Surges on $8.5B AAPL Expansion as Memory Bulls See AI Bolstering Trade",
+      "symbol": "AG",
+      "title": "إذا كان بإمكاني شراء سهم واحد فقط من الفضة لعام 2027، فسيكون هذا هو الحال",
+      "title_en": "If I Could Only Buy 1 Silver Stock for 2027, This Would Be It",
       "sentiment": "positive",
-      "publisher": "Schwab Network",
-      "published_at": "2026-12-16 | 05:30 PM",
-      "link": "https://www.youtube.com/watch?v=zNIHU_ukBG8"
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-16 | 10:45 PM",
+      "link": "https://www.fool.com/investing/2026/12/16/if-i-could-only-buy-1-silver-stock-for-2027-this-would-be-it/?source=iedfolrf0000001"
     },
     {
-      "symbol": "BE",
-      "title": "Bloom Energy Stock Surges As AI Power Trade Heats Up Again: What's Going On?",
-      "title_en": "Bloom Energy Stock Surges As AI Power Trade Heats Up Again: What's Going On?",
+      "symbol": "BROS",
+      "title": "بيتر لينش حول 1000 دولار إلى 28000 دولار. هذه القواعد الأربعة جعلت الأمر ممكنًا.",
+      "title_en": "Peter Lynch Turned $1,000 Into $28,000. These 4 Rules Made It Possible.",
       "sentiment": "positive",
-      "publisher": "Benzinga",
-      "published_at": "2026-12-16 | 05:30 PM",
-      "link": "https://www.benzinga.com/trading-ideas/movers/26/12/64225093/bloom-energy-stock-surges-as-ai-power-trade-heats-up-again-whats-going-on"
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-16 | 10:35 PM",
+      "link": "https://www.fool.com/investing/2026/12/16/peter-lynch-turned-1000-into-28000-these-4-rules-made-it-possible/?source=iedfolrf0000001"
     },
     {
-      "symbol": "KRYS",
-      "title": "Krystal Biotech, Inc. (KRYS) Discusses HALITE-1 Results and Next Steps for KB111 in Hailey-Hailey Disease Transcript",
-      "title_en": "Krystal Biotech, Inc. (KRYS) Discusses HALITE-1 Results and Next Steps for KB111 in Hailey-Hailey Disease Transcript",
-      "sentiment": "neutral",
-      "publisher": "Seeking Alpha",
-      "published_at": "2026-12-16 | 05:29 PM",
-      "link": "https://seekingalpha.com/article/4978341-krystal-biotech-inc-krys-discusses-haliteminus-1-results-and-next-steps-for-kb111-in-hailey"
-    },
-    {
-      "symbol": "NVDA",
-      "title": "Nvidia Halves From Record High as Huang Scrutiny Grows",
-      "title_en": "Nvidia Halves From Record High as Huang Scrutiny Grows",
+      "symbol": "O",
+      "title": "2 أسهم أرباح مع عقود من الزيادات للشراء لعام 2027",
+      "title_en": "2 Dividend Stocks With Decades of Raises to Buy for 2027",
       "sentiment": "positive",
-      "publisher": "Bloomberg Technology",
-      "published_at": "2026-12-16 | 05:28 PM",
-      "link": "https://www.youtube.com/watch?v=Y4YylRvKLwg"
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-16 | 10:15 PM",
+      "link": "https://www.fool.com/investing/2026/12/16/2-dividend-stocks-with-decades-of-raises-to-buy-for-2027/?source=iedfolrf0000001"
     },
     {
-      "symbol": "AEP",
-      "title": "Vista Energy vs. American Electric Power: Peter Thiel's $123M Shale Bet Signals a Utility Pullback",
-      "title_en": "Vista Energy vs. American Electric Power: Peter Thiel's $123M Shale Bet Signals a Utility Pullback",
-      "sentiment": "neutral",
-      "publisher": "24/7 Wall Street",
-      "published_at": "2026-12-16 | 05:27 PM",
-      "link": "https://247wallst.com/investing/2026/12/16/vista-energy-vs-american-electric-power-peter-thiels-123m-shale-bet-signals-a-utility-pullback/"
-    },
-    {
-      "symbol": "السوق العام",
-      "title": "His Doorman Rakes In $14,000 in Holiday Tips, Much of It From Residents Like Him. If He Needs a Nursing Home, Five Years of Those Envelopes Land in Medicaid’s Gift Lookback",
-      "title_en": "His Doorman Rakes In $14,000 in Holiday Tips, Much of It From Residents Like Him. If He Needs a Nursing Home, Five Years of Those Envelopes Land in Medicaid’s Gift Lookback",
-      "sentiment": "neutral",
-      "publisher": "247 Wallst",
-      "published_at": "2026-12-16 | 05:24 PM",
-      "link": "https://247wallst.com/personal-finance/2026/12/16/his-doorman-rakes-in-14000-in-holiday-tips-much-of-it-from-residents-like-him-if-he-needs-a-nursing-home-five-years-of-those-envelopes-land-in-medicaids-gift-lookback/"
-    },
-    {
-      "symbol": "NGL",
-      "title": "Energy Transfer: 'Strong Buy' With An 8.1% Yield On Cost Prospect",
-      "title_en": "Energy Transfer: 'Strong Buy' With An 8.1% Yield On Cost Prospect",
+      "symbol": "GRAL",
+      "title": "إليكم سبب ارتفاع مخزون Grail اليوم (تلميح: إنه مرتبط بإدارة الغذاء والدواء)",
+      "title_en": "Here's Why Grail Stock Soared Today (Hint: it's FDA-Related)",
       "sentiment": "positive",
-      "publisher": "Seeking Alpha",
-      "published_at": "2026-12-16 | 05:24 PM",
-      "link": "https://seekingalpha.com/article/4978393-energy-transfer-strong-buy-with-an-8-1-percent-yield-on-cost-prospect"
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-16 | 10:09 PM",
+      "link": "https://www.fool.com/investing/2026/12/16/here-s-why-grail-stock-soared-today-hint-it-s-fda-related/?source=iedfolrf0000001"
     },
     {
-      "symbol": "PFE",
-      "title": "Pfizer faces margin pressure as key drugs lose exclusivity, UBS says",
-      "title_en": "Pfizer faces margin pressure as key drugs lose exclusivity, UBS says",
+      "symbol": "LLY",
+      "title": "يعد الفوز السريري الأخير لـ Eli Lilly بمثابة أخبار جيدة بشكل مدهش لشركة Pfizer",
+      "title_en": "Eli Lilly's Latest Clinical Win Is Surprisingly Good News for Pfizer",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-16 | 10:05 PM",
+      "link": "https://www.fool.com/investing/2026/12/16/eli-lilly-s-latest-clinical-win-is-surprisingly-good-news-for-pfizer/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "ADBE",
+      "title": "شركة Carahsoft Canada وشركاؤها يعرضون حلول الأمن السيبراني في AccelerateGov 2026 في أوتاوا، كندا، يومي 16 و17 ديسمبر",
+      "title_en": "Carahsoft Canada and Partners Showcase Cybersecurity Solutions at AccelerateGov 2026 in Ottawa, Canada, on December 16-17",
       "sentiment": "neutral",
-      "publisher": "Proactive Investors",
-      "published_at": "2026-12-16 | 05:23 PM",
-      "link": "https://www.proactiveinvestors.com/companies/news/1103698"
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-16 | 10:00 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/16/3423056/0/en/carahsoft-canada-and-partners-showcase-cybersecurity-solutions-at-accelerategov-2026-in-ottawa-canada-on-december-16-17.html"
+    },
+    {
+      "symbol": "THFF",
+      "title": "\"فيرست فاينانشيال كوربوريشن\" ترفع توزيعات أرباحها الربع سنوية 12.5%",
+      "title_en": "First Financial Corporation Increases Quarterly Dividend 12.5%",
+      "sentiment": "positive",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-16 | 10:00 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/16/3423054/0/en/first-financial-corporation-increases-quarterly-dividend-12-5.html"
+    },
+    {
+      "symbol": "UBER",
+      "title": "Uber وIllumia يتعاونان لتعزيز الابتكار في مجال تناول الطعام والتنقل في الحرم الجامعي",
+      "title_en": "Uber and Illumia Partner to Advance Innovation in Campus Dining and Mobility",
+      "sentiment": "positive",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-16 | 10:00 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/16/3423055/0/en/uber-and-illumia-partner-to-advance-innovation-in-campus-dining-and-mobility.html"
+    },
+    {
+      "symbol": "EG",
+      "title": "الموعد النهائي للمستثمر: يعلن قانون RGRD أن المستثمرين الذين يعانون من خسائر كبيرة في Everest Group, Ltd. (EG) قد يسعون إلى رفع دعوى جماعية قبل الموعد النهائي في 28 ديسمبر 2026",
+      "title_en": "INVESTOR DEADLINE: RGRD Law Announces that Everest Group, Ltd. (EG) Investors with Substantial Losses May Seek to Lead Class Action Lawsuit Before December 28, 2026 Deadline",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-16 | 09:59 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/16/3423052/0/en/investor-deadline-rgrd-law-announces-that-everest-group-ltd-eg-investors-with-substantial-losses-may-seek-to-lead-class-action-lawsuit-before-december-28-2026-deadline.html"
+    },
+    {
+      "symbol": "SRXH",
+      "title": "روزن، المستشار العالمي الأعلى تصنيفًا، يشجع مستثمري شركة SRX Global Inc. f/k/a SRx Health Solutions, Inc. على الحصول على المشورة قبل الموعد النهائي المهم في دعوى فئة الأوراق المالية - SRXH",
+      "title_en": "ROSEN, TOP RANKED GLOBAL COUNSEL, Encourages SRX Global Inc. f/k/a SRx Health Solutions, Inc. Investors to Secure Counsel Before Important Deadline in Securities Class Action - SRXH",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-16 | 09:56 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/16/3423049/673/en/rosen-top-ranked-global-counsel-encourages-srx-global-inc-f-k-a-srx-health-solutions-inc-investors-to-secure-counsel-before-important-deadline-in-securities-class-action-srxh.html"
+    },
+    {
+      "symbol": "TXN",
+      "title": "Vector في معرض CES 2027: نهج النظام البيئي المفتوح قيد التنفيذ",
+      "title_en": "Vector at CES 2027: Open Ecosystem Approach in Action",
+      "sentiment": "positive",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-16 | 09:55 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/16/3423051/0/en/vector-at-ces-2027-open-ecosystem-approach-in-action.html"
+    },
+    {
+      "symbol": "TOUR",
+      "title": "3 أشياء يجب أن يعرفها المستثمرون عن الربع الثالث من Tuniu",
+      "title_en": "3 Things Investors Should Know About Tuniu's Q3",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-16 | 09:49 PM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/16/tuniu-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "AVGO",
+      "title": "إرشادات Broadcom للتو لعام 2027. وإليك لماذا يمكن أن يؤدي هذا إلى إطلاق مسيرة الوحش.",
+      "title_en": "Broadcom Just Raised 2027 Guidance. Here's Why This Could Kickstart a Monster Rally.",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-16 | 09:45 PM",
+      "link": "https://www.fool.com/investing/2026/12/16/broadcom-just-raised-2027-guidance-heres-why-this-could-kickstart-a-monster-rally/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "AMD",
+      "title": "لماذا ارتفع مخزون الأجهزة الدقيقة المتقدمة اليوم؟",
+      "title_en": "Why Advanced Micro Devices Stock Is Up Today",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-16 | 09:35 PM",
+      "link": "https://www.fool.com/investing/2026/12/16/why-advanced-micro-devices-stock-is-up-today/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "SPCX",
+      "title": "التنبؤ: استثمار بقيمة 10,000 دولار أمريكي في SpaceX الآن سيكون ذا قيمة كبيرة بحلول نهاية عام 2027",
+      "title_en": "Prediction: A $10,000 Investment in SpaceX Made Now Will Be Worth This Much by the End of 2027",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-16 | 09:32 PM",
+      "link": "https://www.fool.com/investing/2026/12/16/prediction-a-usd10-000-investment-in-spacex-made-now-will-be-worth-this-much-by-the-end-of-2027/?source=iedfolrf0000001"
     }
   ],
   "history": [
@@ -435,9 +435,9 @@
       "target10": 1.221,
       "target20": 1.332,
       "target30": 1.443,
-      "current_price": 1.11,
-      "change_pct": 0.0,
-      "max_pct": 0.0,
+      "current_price": 1.2,
+      "change_pct": 8.1,
+      "max_pct": 8.1,
       "status": "نشط",
       "closed": false
     },
@@ -454,8 +454,8 @@
       "target10": 6.402,
       "target20": 6.984,
       "target30": 7.566,
-      "current_price": 6.11,
-      "change_pct": 5.0,
+      "current_price": 6.13,
+      "change_pct": 5.3,
       "max_pct": 7.9,
       "status": "نشط",
       "closed": false
@@ -473,9 +473,9 @@
       "target10": 0.996,
       "target20": 1.086,
       "target30": 1.177,
-      "current_price": 0.9,
-      "change_pct": -0.6,
-      "max_pct": 2.0,
+      "current_price": 0.96,
+      "change_pct": 6.1,
+      "max_pct": 6.6,
       "status": "نشط",
       "closed": false
     },
@@ -549,8 +549,8 @@
       "target10": 0.739,
       "target20": 0.806,
       "target30": 0.874,
-      "current_price": 0.646,
-      "change_pct": -3.9,
+      "current_price": 0.64,
+      "change_pct": -4.8,
       "max_pct": 0.0,
       "status": "نشط",
       "closed": false
@@ -710,44 +710,204 @@
   ],
   "ipos": [
     {
-      "symbol": "DIVZ",
-      "company": "Polen Dividend Income ETF",
-      "date": "2026-12-21",
-      "priceRange": "سعر الإدراج: None",
-      "exchange": "إدراج جديد",
-      "float": "6.96M"
-    },
-    {
-      "symbol": "CNTM",
-      "company": "ConnectM Technology Solutions, Inc.",
-      "date": "2026-12-17",
-      "priceRange": "سعر الإدراج: None",
-      "exchange": "إدراج جديد",
-      "float": "3.03M"
-    },
-    {
-      "symbol": "KATX",
-      "company": "KAT Exploration Inc.",
-      "date": "2026-12-17",
-      "priceRange": "سعر الإدراج: None",
-      "exchange": "إدراج جديد",
-      "float": "1.83B"
-    },
-    {
       "symbol": "LIS",
-      "company": "LIS Technologies Inc. Common Stock",
+      "company": "LIS Technologies Inc.",
       "date": "2026-12-16",
-      "priceRange": "سعر الإدراج: None",
+      "priceRange": "سعر الطرح: $6.00",
       "exchange": "إدراج جديد",
-      "float": "74.81M"
+      "float": "3.10M"
     },
     {
       "symbol": "KACQU",
-      "company": "Kartoon Studios Acquisition Corp",
+      "company": "Kartoon Studios Acquisition Corp.",
       "date": "2026-12-16",
-      "priceRange": "سعر الإدراج: 10.00",
+      "priceRange": "سعر الطرح: $10.00",
       "exchange": "إدراج جديد",
-      "float": "—"
+      "float": "11.50M"
+    },
+    {
+      "symbol": "CRWV",
+      "company": "CoreWeave Inc",
+      "date": "2026-12-16",
+      "priceRange": "أبرز تحرك Nasdaq-100 (13.60%)",
+      "exchange": "Nasdaq-100",
+      "float": "359.95M"
+    },
+    {
+      "symbol": "SNDK",
+      "company": "Sandisk Corp",
+      "date": "2026-12-16",
+      "priceRange": "أبرز تحرك Nasdaq-100 (11.81%)",
+      "exchange": "Nasdaq-100",
+      "float": "1.12B"
+    },
+    {
+      "symbol": "ALAB",
+      "company": "Astera Labs Inc",
+      "date": "2026-12-16",
+      "priceRange": "أبرز تحرك Nasdaq-100 (11.50%)",
+      "exchange": "Nasdaq-100",
+      "float": "143.81M"
+    },
+    {
+      "symbol": "STX",
+      "company": "Seagate Technology Holdings Plc",
+      "date": "2026-12-16",
+      "priceRange": "أبرز تحرك Nasdaq-100 (11.06%)",
+      "exchange": "Nasdaq-100",
+      "float": "228.69M"
+    },
+    {
+      "symbol": "WDC",
+      "company": "Western Digital Corp",
+      "date": "2026-12-16",
+      "priceRange": "أبرز تحرك Nasdaq-100 (10.75%)",
+      "exchange": "Nasdaq-100",
+      "float": "372.63M"
+    },
+    {
+      "symbol": "ARM",
+      "company": "Arm Holdings Plc ADR",
+      "date": "2026-12-16",
+      "priceRange": "أبرز تحرك Nasdaq-100 (10.53%)",
+      "exchange": "Nasdaq-100",
+      "float": "1.07B"
+    },
+    {
+      "symbol": "AMD",
+      "company": "Advanced Micro Devices Inc",
+      "date": "2026-12-16",
+      "priceRange": "أبرز تحرك Nasdaq-100 (9.88%)",
+      "exchange": "Nasdaq-100",
+      "float": "1.63B"
+    },
+    {
+      "symbol": "TER",
+      "company": "Teradyne Inc",
+      "date": "2026-12-16",
+      "priceRange": "أبرز تحرك Nasdaq-100 (9.67%)",
+      "exchange": "Nasdaq-100",
+      "float": "154.98M"
+    },
+    {
+      "symbol": "RACV",
+      "company": "Research Alliance Corp. V",
+      "date": "2026-12-02",
+      "priceRange": "سعر الطرح: $10.00",
+      "exchange": "إدراج جديد",
+      "float": "6.20M"
+    },
+    {
+      "symbol": "NACB",
+      "company": "National Capital Bancorp Inc",
+      "date": "12/9/2026",
+      "priceRange": "السعر الحالي: $19.50",
+      "exchange": "إدراج جديد",
+      "float": "1.15M"
+    },
+    {
+      "symbol": "BHAI",
+      "company": "BHAV Acquisition Corp II",
+      "date": "12/9/2026",
+      "priceRange": "السعر الحالي: $10.04",
+      "exchange": "إدراج جديد",
+      "float": "10.57M"
+    },
+    {
+      "symbol": "FBLLU",
+      "company": "Football Manager SPAC Inc",
+      "date": "12/4/2026",
+      "priceRange": "السعر الحالي: $10.02",
+      "exchange": "إدراج جديد",
+      "float": "10.22M"
+    },
+    {
+      "symbol": "FBLL",
+      "company": "Football Manager SPAC Inc",
+      "date": "12/14/2026",
+      "priceRange": "السعر الحالي: $9.90",
+      "exchange": "إدراج جديد",
+      "float": "10.22M"
+    },
+    {
+      "symbol": "LEDR",
+      "company": "Leader's Advantage Acquisition Corp",
+      "date": "11/6/2026",
+      "priceRange": "السعر الحالي: $9.91",
+      "exchange": "إدراج جديد",
+      "float": "15.84M"
+    },
+    {
+      "symbol": "CLYD",
+      "company": "Clywedog Therapeutics Holdings Inc",
+      "date": "11/23/2026",
+      "priceRange": "السعر الحالي: $6.74",
+      "exchange": "إدراج جديد",
+      "float": "2.96M"
+    },
+    {
+      "symbol": "NARA",
+      "company": "Narragansett Bancorp Inc",
+      "date": "11/2/2026",
+      "priceRange": "السعر الحالي: $10.27",
+      "exchange": "إدراج جديد",
+      "float": "7.91M"
+    },
+    {
+      "symbol": "ANT",
+      "company": "Anthropic PBC",
+      "date": "11/19/2026",
+      "priceRange": "السعر الحالي: $133.78",
+      "exchange": "إدراج جديد",
+      "float": "7.58B"
+    },
+    {
+      "symbol": "BRRK",
+      "company": "Bluerock Acquisition Corp II",
+      "date": "11/16/2026",
+      "priceRange": "السعر الحالي: $9.87",
+      "exchange": "إدراج جديد",
+      "float": "17.25M"
+    },
+    {
+      "symbol": "WWB",
+      "company": "Windward Bio Group AG",
+      "date": "11/13/2026",
+      "priceRange": "السعر الحالي: $23.80",
+      "exchange": "إدراج جديد",
+      "float": "15.44M"
+    },
+    {
+      "symbol": "LOVI",
+      "company": "Live Oak Acquisition Corp VI",
+      "date": "11/13/2026",
+      "priceRange": "السعر الحالي: $9.81",
+      "exchange": "إدراج جديد",
+      "float": "23.00M"
+    },
+    {
+      "symbol": "SCQC",
+      "company": "SPACCircle Acquisition Corp",
+      "date": "11/10/2026",
+      "priceRange": "السعر الحالي: $9.92",
+      "exchange": "إدراج جديد",
+      "float": "10.27M"
+    },
+    {
+      "symbol": "BBTX",
+      "company": "Bambusa Therapeutics Inc",
+      "date": "10/30/2026",
+      "priceRange": "السعر الحالي: $16.34",
+      "exchange": "إدراج جديد",
+      "float": "51.97M"
+    },
+    {
+      "symbol": "ASPE",
+      "company": "Aspen Neuroscience Inc",
+      "date": "10/30/2026",
+      "priceRange": "السعر الحالي: $14.79",
+      "exchange": "إدراج جديد",
+      "float": "29.59M"
     }
   ],
   "earnings": [
