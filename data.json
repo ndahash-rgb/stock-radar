@@ -1,13 +1,13 @@
 {
   "date": "2026-12-16",
   "ny_date": "2026-12-16",
-  "updated_at": "2026-12-16 | 11:26 PM بتوقيت السعودية (السوق الرسمي (Regular))",
+  "updated_at": "2026-12-16 | 11:30 PM بتوقيت السعودية (السوق الرسمي (Regular))",
   "session": "السوق الرسمي (Regular)",
   "stocks": [
     {
       "symbol": "JAGX",
       "name": "Jaguar Health Inc. Common Stock",
-      "price": 6.13,
+      "price": 6.03,
       "track": "pivot",
       "status": "ارتكاز كلاسيكي (شمعة دوجي + جفاف سيولة + تباطؤ MACD)",
       "session": "regular",
@@ -70,7 +70,7 @@
     {
       "symbol": "SUNE",
       "name": "SUNation Energy Inc. Common Stock",
-      "price": 0.96,
+      "price": 0.97,
       "track": "pivot",
       "status": "تطرف بيعي حاد (ارتداد أخضر + جفاف سيولة + تباطؤ MACD)",
       "session": "regular",
@@ -454,8 +454,8 @@
       "target10": 6.402,
       "target20": 6.984,
       "target30": 7.566,
-      "current_price": 6.13,
-      "change_pct": 5.3,
+      "current_price": 6.03,
+      "change_pct": 3.6,
       "max_pct": 7.9,
       "status": "نشط",
       "closed": false
@@ -473,9 +473,9 @@
       "target10": 0.996,
       "target20": 1.086,
       "target30": 1.177,
-      "current_price": 0.96,
-      "change_pct": 6.1,
-      "max_pct": 6.6,
+      "current_price": 0.97,
+      "change_pct": 7.2,
+      "max_pct": 7.2,
       "status": "نشط",
       "closed": false
     },
@@ -729,7 +729,7 @@
       "symbol": "CRWV",
       "company": "CoreWeave Inc",
       "date": "2026-12-16",
-      "priceRange": "أبرز تحرك Nasdaq-100 (13.60%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (14.21%)",
       "exchange": "Nasdaq-100",
       "float": "359.95M"
     },
@@ -737,7 +737,7 @@
       "symbol": "SNDK",
       "company": "Sandisk Corp",
       "date": "2026-12-16",
-      "priceRange": "أبرز تحرك Nasdaq-100 (11.81%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (11.97%)",
       "exchange": "Nasdaq-100",
       "float": "1.12B"
     },
@@ -745,7 +745,7 @@
       "symbol": "ALAB",
       "company": "Astera Labs Inc",
       "date": "2026-12-16",
-      "priceRange": "أبرز تحرك Nasdaq-100 (11.50%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (11.71%)",
       "exchange": "Nasdaq-100",
       "float": "143.81M"
     },
@@ -753,7 +753,7 @@
       "symbol": "STX",
       "company": "Seagate Technology Holdings Plc",
       "date": "2026-12-16",
-      "priceRange": "أبرز تحرك Nasdaq-100 (11.06%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (11.32%)",
       "exchange": "Nasdaq-100",
       "float": "228.69M"
     },
@@ -761,7 +761,7 @@
       "symbol": "WDC",
       "company": "Western Digital Corp",
       "date": "2026-12-16",
-      "priceRange": "أبرز تحرك Nasdaq-100 (10.75%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (11.10%)",
       "exchange": "Nasdaq-100",
       "float": "372.63M"
     },
@@ -769,7 +769,7 @@
       "symbol": "ARM",
       "company": "Arm Holdings Plc ADR",
       "date": "2026-12-16",
-      "priceRange": "أبرز تحرك Nasdaq-100 (10.53%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (10.44%)",
       "exchange": "Nasdaq-100",
       "float": "1.07B"
     },
@@ -777,7 +777,7 @@
       "symbol": "AMD",
       "company": "Advanced Micro Devices Inc",
       "date": "2026-12-16",
-      "priceRange": "أبرز تحرك Nasdaq-100 (9.88%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (10.07%)",
       "exchange": "Nasdaq-100",
       "float": "1.63B"
     },
@@ -785,7 +785,7 @@
       "symbol": "TER",
       "company": "Teradyne Inc",
       "date": "2026-12-16",
-      "priceRange": "أبرز تحرك Nasdaq-100 (9.67%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (9.99%)",
       "exchange": "Nasdaq-100",
       "float": "154.98M"
     },
@@ -809,7 +809,7 @@
       "symbol": "BHAI",
       "company": "BHAV Acquisition Corp II",
       "date": "12/9/2026",
-      "priceRange": "السعر الحالي: $10.04",
+      "priceRange": "السعر الحالي: $9.99",
       "exchange": "إدراج جديد",
       "float": "10.57M"
     },
@@ -849,7 +849,7 @@
       "symbol": "NARA",
       "company": "Narragansett Bancorp Inc",
       "date": "11/2/2026",
-      "priceRange": "السعر الحالي: $10.27",
+      "priceRange": "السعر الحالي: $10.18",
       "exchange": "إدراج جديد",
       "float": "7.91M"
     },
@@ -857,7 +857,7 @@
       "symbol": "ANT",
       "company": "Anthropic PBC",
       "date": "11/19/2026",
-      "priceRange": "السعر الحالي: $133.78",
+      "priceRange": "السعر الحالي: $133.45",
       "exchange": "إدراج جديد",
       "float": "7.58B"
     },
@@ -897,7 +897,7 @@
       "symbol": "BBTX",
       "company": "Bambusa Therapeutics Inc",
       "date": "10/30/2026",
-      "priceRange": "السعر الحالي: $16.34",
+      "priceRange": "السعر الحالي: $16.56",
       "exchange": "إدراج جديد",
       "float": "51.97M"
     },
@@ -905,7 +905,7 @@
       "symbol": "ASPE",
       "company": "Aspen Neuroscience Inc",
       "date": "10/30/2026",
-      "priceRange": "السعر الحالي: $14.79",
+      "priceRange": "السعر الحالي: $14.73",
       "exchange": "إدراج جديد",
       "float": "29.59M"
     }
