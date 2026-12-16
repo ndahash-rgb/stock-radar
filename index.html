@@ -574,7 +574,204 @@
       padding: 2px 6px;
     }
 
+  
+    /* Performance Upgrades: PnL Simulator, Day Groups, Win Sub-filters, Neutral */
+    .pnl-sim-box {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.08), rgba(56, 189, 248, 0.08));
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .pnl-sim-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .pnl-sim-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #fff;
+    }
+    .pnl-sim-sub {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .pnl-input-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .pnl-input-wrap label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .pnl-amount-input {
+      width: 105px;
+      background: #070b14;
+      border: 1px solid var(--cyan);
+      color: #fff;
+      padding: 7px 10px;
+      border-radius: 9px;
+      font-size: 15px;
+      font-weight: 700;
+      direction: ltr;
+      text-align: center;
+      outline: none;
+    }
+    .pnl-preset-btn {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 5px 9px;
+      border-radius: 8px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      direction: ltr;
+    }
+    .pnl-preset-btn:active { transform: scale(0.96); }
+    .pnl-metrics-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px;
+    }
+    .pnl-stat {
+      background: rgba(7, 11, 20, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+    }
+    .pnl-stat .lbl {
+      display: block;
+      font-size: 0.73rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .pnl-stat .val {
+      font-size: 1.18rem;
+      font-weight: 800;
+      direction: ltr;
+      display: inline-block;
+    }
+    .pnl-stat .sub {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .win-subfilters {
+      display: none;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: -6px 0 14px;
+      padding: 10px 12px;
+      background: rgba(16, 185, 129, 0.07);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      border-radius: 12px;
+      align-items: center;
+    }
+    .win-subfilters.show { display: flex; }
+    .win-subfilters-lbl {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #34d399;
+      margin-left: 4px;
+    }
+
+    .perf-grouped-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .tier-section {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .tier-section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      background: var(--bg-card-2);
+      border: 1px solid var(--border-strong);
+    }
+    .day-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .day-group-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      background: linear-gradient(90deg, rgba(18, 29, 50, 0.95), rgba(14, 22, 38, 0.95));
+      border: 1px solid var(--border-strong);
+      border-right: 4px solid var(--cyan);
+      border-radius: 12px;
+    }
+    .day-group-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .day-group-stats {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+    }
+    .b-neutral {
+      background: rgba(148, 163, 184, 0.16);
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+    }
+    .b-wins {
+      background: rgba(16, 185, 129, 0.16);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.42);
+    }
+    .btn-excel {
+      background: linear-gradient(135deg, #15803d, #16a34a);
+      border-color: #4ade80;
+      color: #fff;
+      padding: 8px 13px;
+      font-size: 0.82rem;
+    }
+    .card-pnl-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: rgba(7, 11, 20, 0.5);
+      border: 1px solid rgba(148, 163, 184, 0.12);
+      font-size: 0.78rem;
+    }
+
   </style>
+  <script defer src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 </head>
 <body>
   <div class="container">
@@ -657,6 +854,40 @@
 
     <!-- TAB 2: PERFORMANCE (مستوانا) -->
     <div id="tab-perf" class="tab-panel">
+      <!-- محاكي الربح والخسارة -->
+      <div class="pnl-sim-box">
+        <div class="pnl-sim-top">
+          <div>
+            <div class="pnl-sim-title">💵 ملخص الربح والخسارة (لو شاركت مع الرادار)</div>
+            <div class="pnl-sim-sub">الحساب تلقائياً على افتراض دخولك بمبلغ $1,000 ثابت في كل صفقة والالتزام بالوقف (-8%) والأهداف (+10% / +20% / +30%)</div>
+          </div>
+          <span class="badge b-wins" style="font-size:0.84rem;padding:6px 12px;direction:ltr;">$1,000 / صفقة</span>
+        </div>
+        <div class="pnl-metrics-row">
+          <div class="pnl-stat">
+            <span class="lbl">صافي الربح / الخسارة (المغلقة)</span>
+            <span id="pnl-net" class="val">$0</span>
+            <span id="pnl-roi" class="sub">العائد الصافي: —</span>
+          </div>
+          <div class="pnl-stat">
+            <span class="lbl">إجمالي أرباح النجاح</span>
+            <span id="pnl-gross-win" class="val" style="color:#34d399;">+$0</span>
+            <span id="pnl-win-detail" class="sub">+30%: 0 | +20%: 0 | +10%: 0</span>
+          </div>
+          <div class="pnl-stat">
+            <span class="lbl">إجمالي خسائر الوقف</span>
+            <span id="pnl-gross-loss" class="val" style="color:#f87171;">$0</span>
+            <span id="pnl-loss-detail" class="sub">0 صفقات وقف (-8%)</span>
+          </div>
+          <div class="pnl-stat">
+            <span class="lbl">أثر المحايد + المفتوح</span>
+            <span id="pnl-neutral-val" class="val" style="color:#cbd5e1;">$0</span>
+            <span id="pnl-open-val" class="sub">الصفقات النشطة (عائم): $0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- مؤشرات الأداء الرئيسية -->
       <div class="kpi-grid">
         <div class="kpi-card">
           <div class="kpi-title">إجمالي الإشارات</div>
@@ -664,19 +895,19 @@
           <div class="kpi-sub">كل المسارات</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-title">🚀 حقق هدف +30%</div>
-          <div id="kpi-t30" class="kpi-num" style="color:#d8b4fe;">0</div>
-          <div class="kpi-sub">الهدف الثالث</div>
+          <div class="kpi-title">🏆 إجمالي النجاح</div>
+          <div id="kpi-wins" class="kpi-num" style="color:#34d399;">0</div>
+          <div id="kpi-wins-sub" class="kpi-sub">+30%: 0 | +20%: 0 | +10%: 0</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-title">🎯 حقق هدف +20%</div>
-          <div id="kpi-t20" class="kpi-num" style="color:#34d399;">0</div>
-          <div class="kpi-sub">الهدف الثاني</div>
+          <div class="kpi-title">🛑 ضرب الوقف</div>
+          <div id="kpi-stop" class="kpi-num" style="color:#f87171;">0</div>
+          <div class="kpi-sub">محسوب في النسبة</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-title">✅ حقق هدف +10%</div>
-          <div id="kpi-t10" class="kpi-num" style="color:#2dd4bf;">0</div>
-          <div id="kpi-sub">الهدف الأول</div>
+          <div class="kpi-title">⚪ محايد (انتهى اليوم)</div>
+          <div id="kpi-neutral" class="kpi-num" style="color:#cbd5e1;">0</div>
+          <div class="kpi-sub">لا يؤثر على نسبة النجاح</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-title">🔵 نشط (باقي)</div>
@@ -684,30 +915,34 @@
           <div class="kpi-sub">قيد المتابعة</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-title">🛑 ضرب الوقف</div>
-          <div id="kpi-stop" class="kpi-num" style="color:#f87171;">0</div>
-          <div id="kpi-expired-sub" class="kpi-sub">انتهى اليوم: 0</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-title">📊 نسبة النجاح</div>
+          <div class="kpi-title">📊 نسبة النجاح الصافية</div>
           <div id="kpi-winrate" class="kpi-num" style="color:#fbbf24;">—</div>
-          <div id="kpi-avgmax" class="kpi-sub">متوسط أعلى صعود: —</div>
+          <div id="kpi-avgmax" class="kpi-sub">النجاح ÷ (النجاح + الوقف)</div>
         </div>
       </div>
 
+      <!-- فلاتر مستوانا + زر تصدير إكسل -->
       <div class="controls-row">
         <div class="filters" id="perfFilters">
           <button type="button" class="filter-btn active" data-filter="all">كل الحالات (<span id="pf-all">0</span>)</button>
-          <button type="button" class="filter-btn" data-filter="t30">🚀 حقق +30% (<span id="pf-t30">0</span>)</button>
-          <button type="button" class="filter-btn" data-filter="t20">🎯 حقق +20% (<span id="pf-t20">0</span>)</button>
-          <button type="button" class="filter-btn" data-filter="t10">✅ حقق +10% (<span id="pf-t10">0</span>)</button>
+          <button type="button" class="filter-btn" data-filter="wins">🏆 النجاح (<span id="pf-wins">0</span>)</button>
+          <button type="button" class="filter-btn" data-filter="neutral">⚪ محايد (<span id="pf-neutral">0</span>)</button>
           <button type="button" class="filter-btn" data-filter="active">🔵 نشط / باقي (<span id="pf-active">0</span>)</button>
           <button type="button" class="filter-btn" data-filter="stop">🛑 ضرب الوقف (<span id="pf-stop">0</span>)</button>
-          <button type="button" class="filter-btn" data-filter="expired">⏱️ انتهى اليوم (<span id="pf-expired">0</span>)</button>
         </div>
+        <button id="exportExcelBtn" type="button" class="btn btn-excel">📥 تصدير إكسل</button>
       </div>
 
-      <div id="perfList" class="cards-grid"></div>
+      <!-- تقسيم نسب النجاح الثلاث داخل تاب النجاح -->
+      <div id="winSubFilters" class="win-subfilters">
+        <span class="win-subfilters-lbl">تقسيم النجاح:</span>
+        <button type="button" class="filter-btn active" data-wintier="all">الكل مقسّم (<span id="wf-all">0</span>)</button>
+        <button type="button" class="filter-btn" data-wintier="t30">🚀 هدف +30% (<span id="wf-t30">0</span>)</button>
+        <button type="button" class="filter-btn" data-wintier="t20">🎯 هدف +20% (<span id="wf-t20">0</span>)</button>
+        <button type="button" class="filter-btn" data-wintier="t10">✅ هدف +10% (<span id="wf-t10">0</span>)</button>
+      </div>
+
+      <div id="perfList" class="perf-grouped-wrap"></div>
     </div>
 
     <!-- TAB 3: IPOS -->
@@ -775,7 +1010,7 @@
     const PAT_KEYS = ["gh_radar_pat", "github_pat", "radar_gh_token", "stock_radar_pat"];
 
     let appData = { stocks: [], history: [], ipos: [], earnings: [], news: [] };
-    let activeFilters = { radar: "all", perf: "all", ipo: "all", earn: "all", news: "all" };
+    let activeFilters = { radar: "all", perf: "all", winTier: "all", ipo: "all", earn: "all", news: "all" };
 
     function esc(s) {
       return String(s == null ? "" : s)
@@ -1033,111 +1268,419 @@
     }
 
     /* ---------- RENDER PERFORMANCE (مستوانا) ---------- */
+    const FIXED_TRADE_AMOUNT = 1000;
+
+    function getSimTradeAmount() {
+      return FIXED_TRADE_AMOUNT;
+    }
+
+    function fmtMoney(num, showSign = true) {
+      const n = Number(num || 0);
+      const absStr = Math.abs(n).toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+      if (n > 0) return (showSign ? "+$" : "$") + absStr;
+      if (n < 0) return "-$" + absStr;
+      return "$0";
+    }
+
     function classifyHistoryStatus(h) {
       const st = String(h.status || "");
       if (st.includes("30%")) return "t30";
       if (st.includes("20%")) return "t20";
       if (st.includes("10%")) return "t10";
       if (st.includes("الوقف")) return "stop";
-      if (st.includes("انتهى") || st.includes("فشل")) return "expired";
+      if (st.includes("انتهى") || st.includes("فشل") || st.includes("محايد")) return "neutral";
       return "active";
     }
 
-    function renderPerf() {
-      const list = appData.history || [];
-      let c30 = 0, c20 = 0, c10 = 0, cAct = 0, cStop = 0, cExp = 0;
-      let sumMax = 0;
+    function isWinClass(cls) {
+      return cls === "t30" || cls === "t20" || cls === "t10";
+    }
 
-      list.forEach(h => {
-        const cls = classifyHistoryStatus(h);
-        if (cls === "t30") c30++;
-        else if (cls === "t20") c20++;
-        else if (cls === "t10") c10++;
-        else if (cls === "stop") cStop++;
-        else if (cls === "expired") cExp++;
-        else cAct++;
-        sumMax += Number(h.max_pct || 0);
-      });
+    function calcTradeSimPct(h) {
+      const cls = classifyHistoryStatus(h);
+      if (cls === "t30") return 30.0;
+      if (cls === "t20") return 20.0;
+      if (cls === "t10") return 10.0;
+      if (cls === "stop") return -8.0;
+      // للمحايد والنشط نستخدم نسبة التغير الفعلية
+      return Number(h.change_pct || 0);
+    }
 
-      const wins = c30 + c20 + c10;
-      const decided = wins + cStop + cExp;
-      const winRate = decided > 0 ? Math.round((wins / decided) * 100) + "%" : "—";
-      const avgMax = list.length > 0 ? "+" + (sumMax / list.length).toFixed(1) + "%" : "—";
+    function formatArabicDayLabel(dateStr) {
+      if (!dateStr || dateStr === "غير محدد") return "تاريخ غير محدد";
+      try {
+        const parts = String(dateStr).split("-");
+        if (parts.length === 3) {
+          const dt = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+          const dayName = dt.toLocaleDateString("ar-SA", { weekday: "long" });
+          return `${dayName} — ${dateStr}`;
+        }
+      } catch (_) {}
+      return dateStr;
+    }
 
-      document.getElementById("cnt-perf").textContent = list.length;
-      document.getElementById("kpi-total").textContent = list.length;
-      document.getElementById("kpi-t30").textContent = c30;
-      document.getElementById("kpi-t20").textContent = c20;
-      document.getElementById("kpi-t10").textContent = c10;
-      document.getElementById("kpi-active").textContent = cAct;
-      document.getElementById("kpi-stop").textContent = cStop;
-      document.getElementById("kpi-expired-sub").textContent = `انتهى اليوم: ${cExp}`;
-      document.getElementById("kpi-winrate").textContent = winRate;
-      document.getElementById("kpi-avgmax").textContent = `متوسط أعلى صعود: ${avgMax}`;
+    function buildPerfCardHtml(h, tradeAmt) {
+      const cls = classifyHistoryStatus(h);
+      const badgeMap = {
+        t30: ["b-t30", "🚀 حقق هدف 30%"],
+        t20: ["b-t20", "🎯 حقق هدف 20%"],
+        t10: ["b-t10", "✅ حقق هدف 10%"],
+        active: ["b-active", "🔵 نشط"],
+        stop: ["b-stop", "🛑 ضرب الوقف"],
+        neutral: ["b-neutral", "⚪ محايد (انتهى اليوم)"]
+      };
+      const [bCls, bTxt] = badgeMap[cls] || ["b-neutral", "⚪ محايد"];
+      const isPivot = h.track === "pivot";
+      const t10 = h.target10 || (h.entry ? Number((h.entry * 1.10).toFixed(3)) : (h.signal_price ? Number((h.signal_price * 1.10).toFixed(3)) : null));
+      const chg = Number(h.change_pct || 0);
+      const maxp = Number(h.max_pct || 0);
+      const simPct = calcTradeSimPct(h);
+      const simUsd = tradeAmt * (simPct / 100);
+      const pnlColor = simUsd > 0 ? "#34d399" : (simUsd < 0 ? "#f87171" : "#cbd5e1");
 
-      document.getElementById("pf-all").textContent = list.length;
-      document.getElementById("pf-t30").textContent = c30;
-      document.getElementById("pf-t20").textContent = c20;
-      document.getElementById("pf-t10").textContent = c10;
-      document.getElementById("pf-active").textContent = cAct;
-      document.getElementById("pf-stop").textContent = cStop;
-      document.getElementById("pf-expired").textContent = cExp;
-
-      const filtered = activeFilters.perf === "all"
-        ? list
-        : list.filter(h => classifyHistoryStatus(h) === activeFilters.perf);
-
-      const container = document.getElementById("perfList");
-      if (!filtered.length) {
-        container.innerHTML = `<div class="empty-state">لا توجد صفقات مطابقة في سجل «مستوانا».</div>`;
-        return;
-      }
-
-      container.innerHTML = filtered.map(h => {
-        const cls = classifyHistoryStatus(h);
-        const badgeMap = {
-          t30: ["b-t30", "🚀 حقق هدف 30%"],
-          t20: ["b-t20", "🎯 حقق هدف 20%"],
-          t10: ["b-t10", "✅ حقق هدف 10%"],
-          active: ["b-active", "🔵 نشط"],
-          stop: ["b-stop", "🛑 ضرب الوقف"],
-          expired: ["b-expired", "⏱️ انتهى اليوم"]
-        };
-        const [bCls, bTxt] = badgeMap[cls];
-        const isPivot = h.track === "pivot";
-        const t10 = h.target10 || (h.entry ? Number((h.entry * 1.10).toFixed(3)) : (h.signal_price ? Number((h.signal_price * 1.10).toFixed(3)) : null));
-        const chg = Number(h.change_pct || 0);
-        const maxp = Number(h.max_pct || 0);
-
-        return `
-          <div class="card">
-            <div class="card-top">
-              <div>
-                <div class="sym-row">
-                  <span class="sym">${esc(h.symbol)}</span>
-                  <span class="badge ${isPivot ? "b-pivot" : "b-mom"}">${isPivot ? "ارتكاز" : "زخم"}</span>
-                  <span class="badge ${bCls}">${bTxt}</span>
-                </div>
-                <div style="font-size:0.75rem;color:var(--muted);margin-top:4px;">${esc(h.date || "")} | ${esc(h.scanned_at || "")} ${h.closed ? "• مغلقة" : "• مفتوحة"}</div>
+      return `
+        <div class="card">
+          <div class="card-top">
+            <div>
+              <div class="sym-row">
+                <span class="sym">${esc(h.symbol)}</span>
+                <span class="badge ${isPivot ? "b-pivot" : "b-mom"}">${isPivot ? "ارتكاز" : "زخم"}</span>
+                <span class="badge ${bCls}">${bTxt}</span>
               </div>
-              <div style="text-align:left;">
-                <div class="price">${fmtPrice(h.current_price)}</div>
-                <div style="font-size:0.78rem;font-weight:700;direction:ltr;color:${chg >= 0 ? "#34d399" : "#f87171"};">
-                  ${chg >= 0 ? "+" : ""}${chg.toFixed(1)}% (أعلى: +${maxp.toFixed(1)}%)
-                </div>
+              <div style="font-size:0.75rem;color:var(--muted);margin-top:4px;">${esc(h.date || "")} | ${esc(h.scanned_at || "")} ${h.closed ? "• مغلقة" : "• مفتوحة"}</div>
+            </div>
+            <div style="text-align:left;">
+              <div class="price">${fmtPrice(h.current_price)}</div>
+              <div style="font-size:0.78rem;font-weight:700;direction:ltr;color:${chg >= 0 ? "#34d399" : "#f87171"};">
+                ${chg >= 0 ? "+" : ""}${chg.toFixed(1)}% (أعلى: +${maxp.toFixed(1)}%)
               </div>
             </div>
+          </div>
 
-            <div class="levels-grid">
-              <div class="lvl-box"><span class="lbl">الإشارة</span><span class="val">${fmtPrice(h.signal_price)}</span></div>
-              <div class="lvl-box"><span class="lbl">الوقف</span><span class="val" style="color:#f87171;">${fmtPrice(h.stop)}</span></div>
-              <div class="lvl-box"><span class="lbl">+10%</span><span class="val" style="color:#2dd4bf;">${fmtPrice(t10)}</span></div>
-              <div class="lvl-box"><span class="lbl">+20%</span><span class="val" style="color:#34d399;">${fmtPrice(h.target20)}</span></div>
-              <div class="lvl-box"><span class="lbl">+30%</span><span class="val" style="color:#d8b4fe;">${fmtPrice(h.target30)}</span></div>
+          <div class="card-pnl-bar">
+            <span style="color:var(--muted);">لو دخلت بـ ${fmtMoney(tradeAmt, false)}:</span>
+            <strong style="direction:ltr;color:${pnlColor};">${fmtMoney(simUsd)} (${simPct >= 0 ? "+" : ""}${simPct.toFixed(1)}%)</strong>
+          </div>
+
+          <div class="levels-grid">
+            <div class="lvl-box"><span class="lbl">الإشارة</span><span class="val">${fmtPrice(h.signal_price)}</span></div>
+            <div class="lvl-box"><span class="lbl">الوقف</span><span class="val" style="color:#f87171;">${fmtPrice(h.stop)}</span></div>
+            <div class="lvl-box"><span class="lbl">+10%</span><span class="val" style="color:#2dd4bf;">${fmtPrice(t10)}</span></div>
+            <div class="lvl-box"><span class="lbl">+20%</span><span class="val" style="color:#34d399;">${fmtPrice(h.target20)}</span></div>
+            <div class="lvl-box"><span class="lbl">+30%</span><span class="val" style="color:#d8b4fe;">${fmtPrice(h.target30)}</span></div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderDayGroupsHtml(items, tradeAmt) {
+      if (!items.length) {
+        return `<div class="empty-state">لا توجد صفقات مطابقة في هذا القسم.</div>`;
+      }
+      const byDay = {};
+      items.forEach(h => {
+        const d = h.date || h.ny_date || "غير محدد";
+        if (!byDay[d]) byDay[d] = [];
+        byDay[d].push(h);
+      });
+
+      // ترتيب الأيام من الأحدث إلى الأقدم
+      const sortedDays = Object.keys(byDay).sort((a, b) => b.localeCompare(a));
+
+      return sortedDays.map(day => {
+        const dayItems = byDay[day];
+        let dWins = 0, dStop = 0, dNeu = 0, dAct = 0, dPnl = 0;
+        dayItems.forEach(h => {
+          const c = classifyHistoryStatus(h);
+          if (isWinClass(c)) dWins++;
+          else if (c === "stop") dStop++;
+          else if (c === "neutral") dNeu++;
+          else dAct++;
+          dPnl += tradeAmt * (calcTradeSimPct(h) / 100);
+        });
+        const pnlColor = dPnl > 0 ? "#34d399" : (dPnl < 0 ? "#f87171" : "#cbd5e1");
+
+        return `
+          <div class="day-group">
+            <div class="day-group-header">
+              <div class="day-group-title">
+                <span>📅 ${esc(formatArabicDayLabel(day))}</span>
+                <span class="badge b-active">${dayItems.length} صفقات</span>
+              </div>
+              <div class="day-group-stats">
+                ${dWins ? `<span class="badge b-wins">🏆 ${dWins}</span>` : ""}
+                ${dStop ? `<span class="badge b-stop">🛑 ${dStop}</span>` : ""}
+                ${dNeu ? `<span class="badge b-neutral">⚪ ${dNeu}</span>` : ""}
+                ${dAct ? `<span class="badge b-active">🔵 ${dAct}</span>` : ""}
+                <span class="badge" style="background:rgba(7,11,20,0.65);border:1px solid var(--border);color:${pnlColor};direction:ltr;">
+                  ${fmtMoney(dPnl)}
+                </span>
+              </div>
+            </div>
+            <div class="cards-grid">
+              ${dayItems.map(h => buildPerfCardHtml(h, tradeAmt)).join("")}
             </div>
           </div>
         `;
       }).join("");
+    }
+
+    function renderPerf() {
+      const list = appData.history || [];
+      const tradeAmt = getSimTradeAmount();
+      let c30 = 0, c20 = 0, c10 = 0, cAct = 0, cStop = 0, cNeu = 0;
+      let sumMax = 0;
+
+      // متغيرات حاسبة الربح والخسارة
+      let grossWinUsd = 0, grossLossUsd = 0, neutralUsd = 0, openUsd = 0;
+      let closedCount = 0;
+
+      list.forEach(h => {
+        const cls = classifyHistoryStatus(h);
+        const simUsd = tradeAmt * (calcTradeSimPct(h) / 100);
+        if (cls === "t30") { c30++; grossWinUsd += simUsd; closedCount++; }
+        else if (cls === "t20") { c20++; grossWinUsd += simUsd; closedCount++; }
+        else if (cls === "t10") { c10++; grossWinUsd += simUsd; closedCount++; }
+        else if (cls === "stop") { cStop++; grossLossUsd += simUsd; closedCount++; }
+        else if (cls === "neutral") { cNeu++; neutralUsd += simUsd; closedCount++; }
+        else { cAct++; openUsd += simUsd; }
+        sumMax += Number(h.max_pct || 0);
+      });
+
+      const wins = c30 + c20 + c10;
+      // نسبة النجاح الصافية: النجاح ÷ (النجاح + الوقف) فقط — المحايد والنشط لا يخربان النسبة
+      const decided = wins + cStop;
+      const winRate = decided > 0 ? Math.round((wins / decided) * 100) + "%" : "—";
+      const avgMax = list.length > 0 ? "+" + (sumMax / list.length).toFixed(1) + "%" : "—";
+
+      const netClosedUsd = grossWinUsd + grossLossUsd + neutralUsd;
+      const totalCapitalUsed = closedCount * tradeAmt;
+      const netRoiPct = totalCapitalUsed > 0 ? (netClosedUsd / totalCapitalUsed) * 100 : 0;
+
+      // تحديث حاسبة الربح والخسارة
+      const netEl = document.getElementById("pnl-net");
+      if (netEl) {
+        netEl.textContent = fmtMoney(netClosedUsd);
+        netEl.style.color = netClosedUsd > 0 ? "#34d399" : (netClosedUsd < 0 ? "#f87171" : "#e2e8f0");
+        document.getElementById("pnl-roi").textContent = closedCount > 0
+          ? `متوسط العائد للصفقة: ${netRoiPct >= 0 ? "+" : ""}${netRoiPct.toFixed(1)}% (${closedCount} صفقة مغلقة)`
+          : "لا توجد صفقات مغلقة بعد";
+        document.getElementById("pnl-gross-win").textContent = fmtMoney(grossWinUsd);
+        document.getElementById("pnl-win-detail").textContent = `+30%: ${c30} | +20%: ${c20} | +10%: ${c10}`;
+        document.getElementById("pnl-gross-loss").textContent = fmtMoney(grossLossUsd);
+        document.getElementById("pnl-loss-detail").textContent = `${cStop} صفقات وقف (-8%)`;
+        const neuEl = document.getElementById("pnl-neutral-val");
+        neuEl.textContent = fmtMoney(neutralUsd);
+        neuEl.style.color = neutralUsd > 0 ? "#34d399" : (neutralUsd < 0 ? "#f87171" : "#cbd5e1");
+        document.getElementById("pnl-open-val").textContent = `النشط حالياً (عائم): ${fmtMoney(openUsd)}`;
+      }
+
+      // تحديث KPIs
+      document.getElementById("cnt-perf").textContent = list.length;
+      document.getElementById("kpi-total").textContent = list.length;
+      document.getElementById("kpi-wins").textContent = wins;
+      document.getElementById("kpi-wins-sub").textContent = `+30%: ${c30} | +20%: ${c20} | +10%: ${c10}`;
+      document.getElementById("kpi-stop").textContent = cStop;
+      document.getElementById("kpi-neutral").textContent = cNeu;
+      document.getElementById("kpi-active").textContent = cAct;
+      document.getElementById("kpi-winrate").textContent = winRate;
+      document.getElementById("kpi-avgmax").textContent = `أعلى صعود متوسط: ${avgMax}`;
+
+      // تحديث أعداد الفلاتر
+      document.getElementById("pf-all").textContent = list.length;
+      document.getElementById("pf-wins").textContent = wins;
+      document.getElementById("pf-neutral").textContent = cNeu;
+      document.getElementById("pf-active").textContent = cAct;
+      document.getElementById("pf-stop").textContent = cStop;
+
+      document.getElementById("wf-all").textContent = wins;
+      document.getElementById("wf-t30").textContent = c30;
+      document.getElementById("wf-t20").textContent = c20;
+      document.getElementById("wf-t10").textContent = c10;
+
+      // إظهار تقسيم النجاح الثلاثي فقط عند اختيار تاب النجاح
+      const winSubBox = document.getElementById("winSubFilters");
+      if (winSubBox) {
+        winSubBox.classList.toggle("show", activeFilters.perf === "wins");
+      }
+
+      const container = document.getElementById("perfList");
+      if (!list.length) {
+        container.innerHTML = `<div class="empty-state">لا توجد صفقات مسجلة في سجل «مستوانا» حتى الآن.</div>`;
+        return;
+      }
+
+      // إذا كان المستخدم في تاب النجاح ومختار "الكل مقسّم"، نقسّمها للأقسام الثلاثة (+30% / +20% / +10%) وكل قسم مرتب يومياً
+      if (activeFilters.perf === "wins" && activeFilters.winTier === "all") {
+        const tiers = [
+          { key: "t30", title: "🚀 حقق هدف +30%", color: "#d8b4fe", items: list.filter(h => classifyHistoryStatus(h) === "t30") },
+          { key: "t20", title: "🎯 حقق هدف +20%", color: "#34d399", items: list.filter(h => classifyHistoryStatus(h) === "t20") },
+          { key: "t10", title: "✅ حقق هدف +10%", color: "#2dd4bf", items: list.filter(h => classifyHistoryStatus(h) === "t10") }
+        ].filter(t => t.items.length > 0);
+
+        if (!tiers.length) {
+          container.innerHTML = `<div class="empty-state">لا توجد صفقات نجاح مسجلة بعد.</div>`;
+          return;
+        }
+
+        container.innerHTML = tiers.map(t => `
+          <div class="tier-section">
+            <div class="tier-section-header" style="border-right:4px solid ${t.color};color:${t.color};">
+              <span>${t.title}</span>
+              <span class="badge" style="background:rgba(7,11,20,0.6);color:${t.color};">${t.items.length} صفقات</span>
+            </div>
+            ${renderDayGroupsHtml(t.items, tradeAmt)}
+          </div>
+        `).join("");
+        return;
+      }
+
+      // التصفية العادية ثم الترتيب كل يوم لحاله
+      let filtered = list;
+      if (activeFilters.perf === "wins") {
+        filtered = list.filter(h => classifyHistoryStatus(h) === activeFilters.winTier);
+      } else if (activeFilters.perf !== "all") {
+        filtered = list.filter(h => classifyHistoryStatus(h) === activeFilters.perf);
+      }
+
+      container.innerHTML = renderDayGroupsHtml(filtered, tradeAmt);
+    }
+
+    /* ---------- EXPORT TO EXCEL (تصدير إكسل .xlsx مع احتياطي CSV) ---------- */
+    function exportPerformanceToExcel() {
+      const history = appData.history || [];
+      const stocks = appData.stocks || [];
+      const tradeAmt = getSimTradeAmount();
+      const todayTag = new Date().toISOString().slice(0, 10);
+
+      const categoryLabel = {
+        t30: "نجاح (+30%)",
+        t20: "نجاح (+20%)",
+        t10: "نجاح (+10%)",
+        stop: "ضرب الوقف (-8%)",
+        neutral: "محايد (انتهى اليوم)",
+        active: "نشط"
+      };
+
+      // 1. جدول صفقات مستوانا مرتبة حسب اليوم
+      const sortedHist = [...history].sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+      const histRows = sortedHist.map(h => {
+        const cls = classifyHistoryStatus(h);
+        const simPct = calcTradeSimPct(h);
+        const simUsd = Number((tradeAmt * (simPct / 100)).toFixed(2));
+        return {
+          "التاريخ": h.date || "",
+          "وقت الرصد": h.scanned_at || "",
+          "الرمز": h.symbol || "",
+          "المسار": h.track === "pivot" ? "ارتكاز" : "زخم",
+          "التصنيف": categoryLabel[cls] || "محايد",
+          "الحالة": cls === "neutral" ? "محايد (انتهى اليوم)" : (h.status || ""),
+          "سعر الإشارة": h.signal_price ?? "",
+          "سعر الدخول": h.entry ?? "",
+          "الوقف": h.stop ?? "",
+          "هدف +10%": h.target10 ?? "",
+          "هدف +20%": h.target20 ?? "",
+          "هدف +30%": h.target30 ?? "",
+          "السعر الحالي": h.current_price ?? "",
+          "التغير %": h.change_pct ?? 0,
+          "أعلى صعود %": h.max_pct ?? 0,
+          "النسبة المحققة (محاكاة) %": Number(simPct.toFixed(1)),
+          [`الربح/الخسارة ($) على ${tradeAmt}$`]: simUsd,
+          "مغلقة؟": h.closed ? "نعم" : "لا"
+        };
+      });
+
+      // 2. جدول ملخص الأيام
+      const byDay = {};
+      sortedHist.forEach(h => {
+        const d = h.date || "غير محدد";
+        if (!byDay[d]) byDay[d] = { date: d, total: 0, t30: 0, t20: 0, t10: 0, stop: 0, neu: 0, act: 0, pnl: 0 };
+        const row = byDay[d];
+        const cls = classifyHistoryStatus(h);
+        row.total++;
+        if (cls === "t30") row.t30++;
+        else if (cls === "t20") row.t20++;
+        else if (cls === "t10") row.t10++;
+        else if (cls === "stop") row.stop++;
+        else if (cls === "neutral") row.neu++;
+        else row.act++;
+        row.pnl += tradeAmt * (calcTradeSimPct(h) / 100);
+      });
+
+      const dailyRows = Object.values(byDay)
+        .sort((a, b) => b.date.localeCompare(a.date))
+        .map(d => {
+          const wins = d.t30 + d.t20 + d.t10;
+          const dec = wins + d.stop;
+          return {
+            "التاريخ": d.date,
+            "إجمالي الصفقات": d.total,
+            "إجمالي النجاح": wins,
+            "هدف +30%": d.t30,
+            "هدف +20%": d.t20,
+            "هدف +10%": d.t10,
+            "ضرب الوقف": d.stop,
+            "محايد": d.neu,
+            "نشط": d.act,
+            "نسبة النجاح الصافية %": dec > 0 ? Math.round((wins / dec) * 100) + "%" : "—",
+            [`صافي اليوم ($) على ${tradeAmt}$`]: Number(d.pnl.toFixed(2))
+          };
+        });
+
+      // 3. جدول أسهم الرادار النشطة حالياً
+      const radarRows = stocks.map(s => ({
+        "الرمز": s.symbol || "",
+        "الشركة": s.name || "",
+        "المسار": s.track === "pivot" ? "ارتكاز" : "زخم",
+        "الحالة": s.status || "",
+        "السعر": s.price ?? "",
+        "RSI 14": s.rsi ?? "",
+        "VWAP": s.vwap ?? "",
+        "الفلوت": s.float || "",
+        "الفوليوم": s.volume || "",
+        "الدخول": s.entry ?? "",
+        "الوقف": s.stop ?? "",
+        "هدف +10%": s.target10 ?? "",
+        "هدف +20%": s.target20 ?? "",
+        "هدف +30%": s.target30 ?? "",
+        "التقييم %": s.confidence_pct ?? "",
+        "وقت الرصد": s.scanned_at || ""
+      }));
+
+      // تصدير ملف Excel حقيقي (.xlsx) عبر SheetJS إذا كان متاحاً
+      if (window.XLSX) {
+        const wb = XLSX.utils.book_new();
+        const wsHist = XLSX.utils.json_to_sheet(histRows.length ? histRows : [{ "ملاحظة": "لا توجد صفقات في مستوانا حالياً" }]);
+        const wsDaily = XLSX.utils.json_to_sheet(dailyRows.length ? dailyRows : [{ "ملاحظة": "لا توجد بيانات يومية" }]);
+        const wsRadar = XLSX.utils.json_to_sheet(radarRows.length ? radarRows : [{ "ملاحظة": "لا توجد أسهم نشطة في الرادار حالياً" }]);
+        XLSX.utils.book_append_sheet(wb, wsHist, "سجل مستوانا");
+        XLSX.utils.book_append_sheet(wb, wsDaily, "ملخص الأيام والربح");
+        XLSX.utils.book_append_sheet(wb, wsRadar, "الرادار الحالي");
+        XLSX.writeFile(wb, `stock_radar_${todayTag}.xlsx`);
+        return;
+      }
+
+      // احتياطي تلقائي CSV بترميز UTF-8 BOM (يفتح مباشرة في Excel بالعربي بدون مشاكل)
+      const rowsForCsv = histRows.length ? histRows : radarRows;
+      if (!rowsForCsv.length) {
+        alert("لا توجد بيانات متاحة للتصدير حالياً.");
+        return;
+      }
+      const headers = Object.keys(rowsForCsv[0]);
+      const csvLines = [
+        headers.join(","),
+        ...rowsForCsv.map(r => headers.map(h => `"${String(r[h] ?? "").replace(/"/g, '""')}"`).join(","))
+      ];
+      const blob = new Blob(["﻿" + csvLines.join("
+")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `stock_radar_${todayTag}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
     }
 
     /* ---------- RENDER IPOS ---------- */
@@ -1616,7 +2159,35 @@
     }
 
     bindFilters("radarFilters", "radar", renderRadar);
-    bindFilters("perfFilters", "perf", renderPerf);
+    bindFilters("perfFilters", "perf", () => {
+      if (activeFilters.perf === "wins") {
+        activeFilters.winTier = "all";
+        const wf = document.getElementById("winSubFilters");
+        if (wf) {
+          wf.querySelectorAll(".filter-btn").forEach(x => x.classList.remove("active"));
+          const firstBtn = wf.querySelector('[data-wintier="all"]');
+          if (firstBtn) firstBtn.classList.add("active");
+        }
+      }
+      renderPerf();
+    });
+
+    const winSubWrap = document.getElementById("winSubFilters");
+    if (winSubWrap) {
+      winSubWrap.addEventListener("click", (e) => {
+        const b = e.target.closest(".filter-btn");
+        if (!b) return;
+        winSubWrap.querySelectorAll(".filter-btn").forEach(x => x.classList.remove("active"));
+        b.classList.add("active");
+        activeFilters.winTier = b.dataset.wintier || "all";
+        renderPerf();
+      });
+    }
+
+    const exportBtn = document.getElementById("exportExcelBtn");
+    if (exportBtn) {
+      exportBtn.addEventListener("click", exportPerformanceToExcel);
+    }
     bindFilters("ipoFilters", "ipo", renderIpos);
     bindFilters("earnFilters", "earn", renderEarnings);
     bindFilters("newsFilters", "news", renderNews);
