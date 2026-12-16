@@ -1,7 +1,7 @@
 {
   "date": "2026-12-16",
   "ny_date": "2026-12-15",
-  "updated_at": "2026-12-16 | 06:30 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "updated_at": "2026-12-16 | 06:34 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "stocks": [
     {
@@ -30,7 +30,7 @@
       "target20": 2.684,
       "target30": 2.908,
       "sector": "Other Consumer Services",
-      "scanned_at": "06:31 AM",
+      "scanned_at": "06:35 AM",
       "news": [
         {
           "title": "الأسهم الخمسة الأكثر تداولًا في مؤشر S&P 500 خلال ساعات الليل منذ بدء التداول على مدار 23/5",
@@ -77,7 +77,7 @@
       "target20": 0.641,
       "target30": 0.694,
       "sector": "Computer Software: Prepackaged Software",
-      "scanned_at": "06:31 AM",
+      "scanned_at": "06:35 AM",
       "news": [
         {
           "title": "أسهم SEGG تخسر 15% بسبب العلامات التجارية لشركة White Diamond، وهي عملية احتيال من \"شركة وهمية\".",
@@ -140,7 +140,7 @@
       "target20": 4.772,
       "target30": 5.17,
       "sector": "Packaged Foods",
-      "scanned_at": "06:31 AM",
+      "scanned_at": "06:35 AM",
       "news": [
         {
           "title": "BC-الأسهم الأكثر نشاطًا",
@@ -176,72 +176,27 @@
       "confidence_grade": "A (ارتكاز قوي)",
       "forecast": "توقع ارتداد فني نحو $4.772 (+20%) ومقاومة $4.2، بشرط تماسك السعر في منطقة الطلب ($3.977) وعدم كسر وقف $3.659.",
       "last_5m_green": false
-    },
-    {
-      "symbol": "YFOR",
-      "name": "YYForce Inc. Class A Ordinary Shares",
-      "price": 0.9,
-      "track": "momentum",
-      "status": "انفجار زخم (+27%)",
-      "session": "closed",
-      "rsi": 51.3,
-      "ma20": 1.043,
-      "vwap": 0.824,
-      "macd_bullish": true,
-      "red_flag": false,
-      "float": "2.14M",
-      "volume": "3.88M",
-      "float_rotation": 1.81,
-      "r1": 0.95,
-      "breakdown_head": 1.05,
-      "former_runner": true,
-      "max_spike": 87.0,
-      "ce_exchange": "nasdaq",
-      "entry": 0.882,
-      "stop": 0.794,
-      "target10": 0.97,
-      "target20": 1.058,
-      "target30": 1.147,
-      "sector": "Professional Services",
-      "scanned_at": "06:31 AM",
-      "news": [
-        {
-          "title": "تطلق YYForce روبوتًا بشريًا لخدمات الكونسيرج في الفنادق باستخدام تقنية NVIDIA",
-          "title_en": "YYForce Launches Humanoid Robot for Hotel Concierge Services Using NVIDIA Technology",
-          "sentiment": "positive",
-          "publisher": "InvestorsHub",
-          "published_at": "2026-11-24 | 06:28 PM",
-          "link": "https://investorshub.advfn.com/market-news/article/40662/yyforce-launches-humanoid-robot-for-hotel-concierge-services-using-nvidia-technology"
-        },
-        {
-          "title": "BC-الأسهم الأكثر نشاطًا",
-          "title_en": "BC-Most Active Stocks",
-          "sentiment": "neutral",
-          "publisher": "Associated Press",
-          "published_at": "2026-11-18 | 06:30 PM",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/bc-most-active-stocks-153023964.html"
-        },
-        {
-          "title": "BC-الأسهم الأكثر نشاطًا",
-          "title_en": "BC-Most Active Stocks",
-          "sentiment": "neutral",
-          "publisher": "Associated Press",
-          "published_at": "2026-11-17 | 06:30 PM",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/bc-most-active-stocks-153021431.html"
-        }
-      ],
-      "short_avail": "0",
-      "short_avail_num": 0,
-      "borrow_fee": "—",
-      "borrow_fee_num": null,
-      "score": 79.5,
-      "confidence_pct": 79,
-      "confidence_grade": "A (زخم قوي)",
-      "forecast": "توقع استمرار الموجة نحو هدف $1.058 (+20%)، بشرط الثبات أعلى VWAP ($0.824) وعدم كسر وقف $0.794.",
-      "last_5m_green": true
     }
   ],
   "news": [
+    {
+      "symbol": "FRVO",
+      "title": "مستثمرو الطرح العام الأولي لشركة Fervo Energy (FRVO): Kahn Swick & Foti ينبه المساهمين إلى دعوى جماعية - الموعد النهائي للمدعي الرئيسي هو 19 يناير 2027",
+      "title_en": "Fervo Energy (FRVO) IPO Investors: Kahn Swick & Foti Alerts Shareholders to Class Action — Lead Plaintiff Deadline January 19, 2027",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-16 | 01:21 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422321/6713/en/fervo-energy-frvo-ipo-investors-kahn-swick-foti-alerts-shareholders-to-class-action-lead-plaintiff-deadline-january-19-2027.html"
+    },
+    {
+      "symbol": "TCOM",
+      "title": "مستثمرو Trip.com (TCOM): Kahn Swick & Foti ينبه المساهمين إلى دعوى جماعية - الموعد النهائي للمدعي الرئيسي هو 29 يناير 2027",
+      "title_en": "Trip.com (TCOM) Investors: Kahn Swick & Foti Alerts Shareholders to Class Action — Lead Plaintiff Deadline January 29, 2027",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-16 | 01:21 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422320/6713/en/trip-com-tcom-investors-kahn-swick-foti-alerts-shareholders-to-class-action-lead-plaintiff-deadline-january-29-2027.html"
+    },
     {
       "symbol": "BABA",
       "title": "إشعار محدود لمجموعة Alibaba Group Holding بتاريخ 19 يناير 2027، الموعد النهائي لتقديم الطلبات لرفع دعوى جماعية - اتصل بـ Lewis Kahn, Esq. في Kahn Swick & Foti, LLC، قبل الموعد النهائي لتقديم الطلبات",
@@ -261,8 +216,17 @@
       "link": "https://www.globenewswire.com/news-release/2026/12/16/3422318/6713/en/medline-mdln-investors-kahn-swick-foti-alerts-shareholders-to-class-action-lead-plaintiff-deadline-january-25-2027.html"
     },
     {
+      "symbol": "SPCX",
+      "title": "أبلغت SpaceX عن حريق صغير في موقع اختبار Starbase في تكساس، دون وقوع إصابات",
+      "title_en": "SpaceX reports small fire at Starbase test site in Texas, none injured",
+      "sentiment": "neutral",
+      "publisher": "Reuters",
+      "published_at": "2026-12-16 | 01:16 AM",
+      "link": "https://www.reuters.com/business/media-telecom/spacex-reports-small-fire-starbase-test-site-texas-none-injured-2026-12-16/"
+    },
+    {
       "symbol": "EG",
-      "title": "إشعار Everest Group, Ltd بتاريخ 28 ديسمبر 2026، الموعد النهائي لتقديم الطلبات لرفع دعوى جماعية - اتصل بـ Lewis Kahn, Esq.",
+      "title": "إشعار Everest Group, Ltd. بتاريخ 28 ديسمبر 2026، الموعد النهائي لتقديم الطلبات لرفع دعوى جماعية - اتصل بـ Lewis Kahn, Esq.",
       "title_en": "Everest Group, Ltd. Notice of December 28, 2026 Application Deadline for Class Action Lawsuit - Contact Lewis Kahn, Esq.",
       "sentiment": "negative",
       "publisher": "GlobeNewsWire",
@@ -343,7 +307,7 @@
     },
     {
       "symbol": "FTC",
-      "title": "تدفع Klarna مبلغ 16 مليون دولار لتسوية مطالبات حماية المشتري الصادرة عن لجنة التجارة الفيدرالية (FTC).",
+      "title": "تدفع Klarna 16 مليون دولار لتسوية مطالبات حماية المشتري الخاصة بلجنة التجارة الفيدرالية (FTC).",
       "title_en": "Klarna Pays $16 Million to Settle FTC Buyer Protection Claims",
       "sentiment": "positive",
       "publisher": "PYMNTS",
@@ -406,7 +370,7 @@
     },
     {
       "symbol": "BLLN",
-      "title": "أخبار المستثمرين: BillionToOne, Inc.: إذا تعرضت لخسائر في شركة BillionToOne, Inc. (NASDAQ: BLLN)، فنحن نشجعك على الاتصال بمكتب Rosen للمحاماة بشأن حقوقك",
+      "title": "أخبار المستثمرين: BillionToOne, Inc.: إذا تعرضت لخسائر في شركة BillionToOne, Inc. (NASDAQ: BLLN)، فنحن نشجعك على الاتصال بمكتب Rosen للمحاماة بخصوص حقوقك",
       "title_en": "BillionToOne, Inc. Investor News: If You Have Suffered Losses in BillionToOne, Inc. (NASDAQ: BLLN), You Are Encouraged to Contact The Rosen Law Firm About Your Rights",
       "sentiment": "negative",
       "publisher": "GlobeNewsWire",
@@ -439,33 +403,6 @@
       "publisher": "The Motley Fool",
       "published_at": "2026-12-16 | 12:00 AM",
       "link": "https://www.fool.com/investing/2026/12/15/micron-reports-on-thursday-history-says-what-sandisk-stock-usually-does-the-day-after/"
-    },
-    {
-      "symbol": "NVDA",
-      "title": "لقد طور الجيش الصيني شهية لا تشبع لرقائق Nvidia",
-      "title_en": "The Chinese Military Has Developed an Insatiable Appetite for Nvidia Chips",
-      "sentiment": "neutral",
-      "publisher": "WSJ",
-      "published_at": "2026-12-16 | 12:00 AM",
-      "link": "https://www.wsj.com/world/china/china-military-nvidia-chips-80cb1c1d"
-    },
-    {
-      "symbol": "RY",
-      "title": "رويال بنك أوف كندا يكمل عملية الاستحواذ على شركة يارا كابيتال مانجمنت",
-      "title_en": "Royal Bank of Canada completes acquisition of Yarra Capital Management",
-      "sentiment": "positive",
-      "publisher": "PRNewsWire",
-      "published_at": "2026-12-16 | 12:00 AM",
-      "link": "https://www.prnewswire.com/news-releases/royal-bank-of-canada-completes-acquisition-of-yarra-capital-management-302968550.html"
-    },
-    {
-      "symbol": "CYBE",
-      "title": "إعلانات شركة CyberCatch",
-      "title_en": "CyberCatch Corporate Announcements",
-      "sentiment": "neutral",
-      "publisher": "Newsfile Corp",
-      "published_at": "2026-12-16 | 12:00 AM",
-      "link": "https://www.newsfilecorp.com/release/328915/CyberCatch-Corporate-Announcements"
     }
   ],
   "history": [],
