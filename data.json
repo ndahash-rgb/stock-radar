@@ -1,7 +1,7 @@
 {
   "date": "2026-12-16",
   "ny_date": "2026-12-15",
-  "updated_at": "2026-12-16 | 04:54 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "updated_at": "2026-12-16 | 06:02 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "stocks": [
     {
@@ -30,7 +30,7 @@
       "target20": 2.684,
       "target30": 2.908,
       "sector": "Other Consumer Services",
-      "scanned_at": "04:55 AM",
+      "scanned_at": "06:03 AM",
       "news": [
         {
           "title": "الأسهم الخمسة الأكثر تداولًا في مؤشر S&P 500 خلال ساعات الليل منذ بدء التداول على مدار 23/5",
@@ -76,7 +76,7 @@
       "target20": 0.641,
       "target30": 0.694,
       "sector": "Computer Software: Prepackaged Software",
-      "scanned_at": "04:55 AM",
+      "scanned_at": "06:03 AM",
       "news": [
         {
           "title": "أسهم SEGG تخسر 15% بسبب العلامات التجارية لشركة White Diamond، وهي عملية احتيال من \"شركة وهمية\".",
@@ -87,7 +87,7 @@
           "link": "https://stocktwits.com/news-articles/markets/equity/segg-stock-craters-as-white-diamond-brands-it-a-fake-company-scam/cZ06qGWR7c3"
         },
         {
-          "title": "SEGG تؤمن صفقة حصرية مع Polymarket — هل هذا هو الحافز لمحرك مراهنة عالي الهامش؟",
+          "title": "SEGG تؤمن صفقة حصرية مع Polymarket — هل هذا هو الحافز لمحرك الرهان عالي الهامش؟",
           "title_en": "SEGG Secures Exclusive Polymarket Deal — Is This the Catalyst for a High-Margin Betting Engine?",
           "sentiment": "positive",
           "publisher": "InvestorsHub",
@@ -138,7 +138,7 @@
       "target20": 4.772,
       "target30": 5.17,
       "sector": "Packaged Foods",
-      "scanned_at": "04:55 AM",
+      "scanned_at": "06:03 AM",
       "news": [
         {
           "title": "BC-الأسهم الأكثر نشاطًا",
@@ -177,6 +177,204 @@
   ],
   "news": [
     {
+      "symbol": "LULU",
+      "title": "الموعد النهائي لشركة LULULEMON: روزن، مستشار المستثمر الماهر، يشجع شركة lululemon Athletica Inc. يجب على المستثمرين الحصول على المشورة قبل الموعد النهائي المهم في دعوى فئة الأوراق المالية - LULU",
+      "title_en": "LULULEMON DEADLINE: ROSEN, SKILLED INVESTOR COUNSEL, Encourages lululemon athletica inc. Investors to Secure Counsel Before Important Deadline in Securities Class Action - LULU",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-16 | 12:54 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422313/673/en/lululemon-deadline-rosen-skilled-investor-counsel-encourages-lululemon-athletica-inc-investors-to-secure-counsel-before-important-deadline-in-securities-class-action-lulu.html"
+    },
+    {
+      "symbol": "GHC",
+      "title": "13 فريق Graham Value Dividend All-Stars (GVAS) يضيء في ديسمبر",
+      "title_en": "13 Graham Value Dividend All-Stars (GVAS) Light Up December",
+      "sentiment": "positive",
+      "publisher": "Seeking Alpha",
+      "published_at": "2026-12-16 | 12:42 AM",
+      "link": "https://seekingalpha.com/article/4978129-13-graham-value-dividend-all-stars-gvas-light-up-december"
+    },
+    {
+      "symbol": "DOX",
+      "title": "أخبار المستثمر من شركة Amdocs: إذا تعرضت لخسائر في شركة Amdocs Limited (NASDAQ: DOX)، فنحن نشجعك على الاتصال بشركة Rosen Law Firm بشأن حقوقك",
+      "title_en": "Amdocs Investor News: If You Have Suffered Losses in Amdocs Limited (NASDAQ: DOX), You Are Encouraged to Contact The Rosen Law Firm About Your Rights",
+      "sentiment": "negative",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-16 | 12:32 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422312/673/en/amdocs-investor-news-if-you-have-suffered-losses-in-amdocs-limited-nasdaq-dox-you-are-encouraged-to-contact-the-rosen-law-firm-about-your-rights.html"
+    },
+    {
+      "symbol": "FTC",
+      "title": "تدفع Klarna مبلغ 16 مليون دولار لتسوية مطالبات حماية المشتري الصادرة عن لجنة التجارة الفيدرالية (FTC).",
+      "title_en": "Klarna Pays $16 Million to Settle FTC Buyer Protection Claims",
+      "sentiment": "positive",
+      "publisher": "PYMNTS",
+      "published_at": "2026-12-16 | 12:31 AM",
+      "link": "https://www.pymnts.com/legal/2026/klarna-pays-16-million-to-settle-ftc-buyer-protection-claims/"
+    },
+    {
+      "symbol": "PYPL",
+      "title": "حصل PayPal على العرض، وحصل Fiserv على الخصم - حان الوقت للتبديل إلى Fiserv",
+      "title_en": "PayPal Got The Bid, Fiserv Got The Discount - Time To Switch To Fiserv",
+      "sentiment": "neutral",
+      "publisher": "Seeking Alpha",
+      "published_at": "2026-12-16 | 12:30 AM",
+      "link": "https://seekingalpha.com/article/4978128-paypal-got-the-bid-fiserv-got-the-discount-time-to-switch-to-fiserv"
+    },
+    {
+      "symbol": "FULT",
+      "title": "إن التصحيح الأخير لشركة Fulton Financial يحركه السوق إلى حد كبير",
+      "title_en": "Fulton Financial's Recent Correction Is Largely Market-Driven",
+      "sentiment": "neutral",
+      "publisher": "Seeking Alpha",
+      "published_at": "2026-12-16 | 12:16 AM",
+      "link": "https://seekingalpha.com/article/4978127-fulton-financial-recent-correction-is-largely-market-driven"
+    },
+    {
+      "symbol": "LAES",
+      "title": "تعلن SEALSQ عن طرح مباشر مسجل بقيمة 150.0 مليون دولار",
+      "title_en": "SEALSQ Announces $150.0 Million Registered Direct Offering",
+      "sentiment": "negative",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-16 | 12:10 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422310/0/en/sealsq-announces-150-0-million-registered-direct-offering.html"
+    },
+    {
+      "symbol": "NVDA",
+      "title": "يعترف رئيس Nvidia بوجود المزيد من الشؤون – مع انخفاض الأسهم بشكل أكبر",
+      "title_en": "Nvidia boss admits having more affairs - as shares fall further",
+      "sentiment": "negative",
+      "publisher": "Skynews",
+      "published_at": "2026-12-16 | 12:07 AM",
+      "link": "https://news.sky.com/story/nvidia-boss-jensen-huang-admits-having-more-affairs-as-shares-fall-further-13624280"
+    },
+    {
+      "symbol": "HDV",
+      "title": "تبدو شركة Assembly Biosciences رخيصة الثمن قبل نتائج HDV",
+      "title_en": "Assembly Biosciences Looks Cheap Ahead Of Its HDV Results",
+      "sentiment": "neutral",
+      "publisher": "Seeking Alpha",
+      "published_at": "2026-12-16 | 12:04 AM",
+      "link": "https://seekingalpha.com/article/4978126-assembly-biosciences-looks-cheap-ahead-of-its-hdv-results"
+    },
+    {
+      "symbol": "BNO",
+      "title": "أسعار النفط ترتفع بفعل سحب المخزونات الأمريكية",
+      "title_en": "Oil prices edge higher on US inventory draw",
+      "sentiment": "positive",
+      "publisher": "Reuters",
+      "published_at": "2026-12-16 | 12:04 AM",
+      "link": "https://www.reuters.com/business/energy/oil-prices-edge-higher-us-inventory-draw-2026-12-16/"
+    },
+    {
+      "symbol": "BLLN",
+      "title": "أخبار المستثمرين: BillionToOne, Inc.: إذا تعرضت لخسائر في شركة BillionToOne, Inc. (NASDAQ: BLLN)، فنحن نشجعك على الاتصال بمكتب Rosen للمحاماة بشأن حقوقك",
+      "title_en": "BillionToOne, Inc. Investor News: If You Have Suffered Losses in BillionToOne, Inc. (NASDAQ: BLLN), You Are Encouraged to Contact The Rosen Law Firm About Your Rights",
+      "sentiment": "negative",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-16 | 12:03 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422309/673/en/billiontoone-inc-investor-news-if-you-have-suffered-losses-in-billiontoone-inc-nasdaq-blln-you-are-encouraged-to-contact-the-rosen-law-firm-about-your-rights.html"
+    },
+    {
+      "symbol": "TENX",
+      "title": "الموعد النهائي النهائي لـ TENX: ROSEN، مستشار المستثمرين الموثوق بهم، يشجع مستثمري Tenax Therapeutics, Inc. على الحصول على المشورة قبل الموعد النهائي المهم في 28 ديسمبر في دعوى جماعية للأوراق المالية - TENX",
+      "title_en": "TENX FINAL DEADLINE: ROSEN, TRUSTED INVESTOR COUNSEL, Encourages Tenax Therapeutics, Inc. Investors to Secure Counsel Before Important December 28 Deadline in Securities Class Action - TENX",
+      "sentiment": "neutral",
+      "publisher": "Newsfile Corp",
+      "published_at": "2026-12-16 | 12:02 AM",
+      "link": "https://www.newsfilecorp.com/release/328872/TENX-FINAL-DEADLINE-ROSEN-TRUSTED-INVESTOR-COUNSEL-Encourages-Tenax-Therapeutics-Inc.-Investors-to-Secure-Counsel-Before-Important-December-28-Deadline-in-Securities-Class-Action-TENX"
+    },
+    {
+      "symbol": "NVDA",
+      "title": "التوقع: سوف يستعيد سهم Nvidia أعلى مستوى قياسي له في أكتوبر بحلول يونيو 2028",
+      "title_en": "Prediction: Nvidia Stock Will Recover Its October Record High by June 2028",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-16 | 12:00 AM",
+      "link": "https://www.fool.com/investing/2026/12/15/prediction-nvidia-stock-will-recover-its-october-record-high-by-june-2028/"
+    },
+    {
+      "symbol": "MU",
+      "title": "تقارير ميكرون يوم الخميس. يقول التاريخ ما يفعله سهم Sandisk عادةً في اليوم التالي.",
+      "title_en": "Micron Reports on Thursday. History Says What Sandisk Stock Usually Does the Day After.",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-16 | 12:00 AM",
+      "link": "https://www.fool.com/investing/2026/12/15/micron-reports-on-thursday-history-says-what-sandisk-stock-usually-does-the-day-after/"
+    },
+    {
+      "symbol": "NVDA",
+      "title": "لقد طور الجيش الصيني شهية لا تشبع لرقائق Nvidia",
+      "title_en": "The Chinese Military Has Developed an Insatiable Appetite for Nvidia Chips",
+      "sentiment": "neutral",
+      "publisher": "WSJ",
+      "published_at": "2026-12-16 | 12:00 AM",
+      "link": "https://www.wsj.com/world/china/china-military-nvidia-chips-80cb1c1d"
+    },
+    {
+      "symbol": "RY",
+      "title": "رويال بنك أوف كندا يكمل عملية الاستحواذ على شركة يارا كابيتال مانجمنت",
+      "title_en": "Royal Bank of Canada completes acquisition of Yarra Capital Management",
+      "sentiment": "positive",
+      "publisher": "PRNewsWire",
+      "published_at": "2026-12-16 | 12:00 AM",
+      "link": "https://www.prnewswire.com/news-releases/royal-bank-of-canada-completes-acquisition-of-yarra-capital-management-302968550.html"
+    },
+    {
+      "symbol": "CYBE",
+      "title": "إعلانات شركة CyberCatch",
+      "title_en": "CyberCatch Corporate Announcements",
+      "sentiment": "neutral",
+      "publisher": "Newsfile Corp",
+      "published_at": "2026-12-16 | 12:00 AM",
+      "link": "https://www.newsfilecorp.com/release/328915/CyberCatch-Corporate-Announcements"
+    },
+    {
+      "symbol": "CASY",
+      "title": "سؤال كيسي الثاني: أفضل عمل بيتزا في السوق ليس دومينوز",
+      "title_en": "Casey's Q2: The Best Pizza Business On The Market Isn't Domino's",
+      "sentiment": "neutral",
+      "publisher": "Seeking Alpha",
+      "published_at": "2026-12-15 | 11:58 PM",
+      "link": "https://seekingalpha.com/article/4978125-caseys-q2-the-best-pizza-business-on-the-market-isnt-dominos"
+    },
+    {
+      "symbol": "FHN",
+      "title": "موديز تقوم بترقية First Horizon إلى Baa2 من Baa3؛ توقعات مستقرة (تصنيف المصدر على المدى الطويل)",
+      "title_en": "Moody's Upgrades First Horizon to Baa2 from Baa3; Outlook Stable (long-term issuer rating)",
+      "sentiment": "positive",
+      "publisher": "PRNewsWire",
+      "published_at": "2026-12-15 | 11:52 PM",
+      "link": "https://www.prnewswire.com/news-releases/moodys-upgrades-first-horizon-to-baa2-from-baa3-outlook-stable-long-term-issuer-rating-302968588.html"
+    },
+    {
+      "symbol": "SKHY",
+      "title": "أخبار المستثمرين: شركة SK hynix Inc.: إذا تعرضت لخسائر في شركة SK hynix Inc. (NASDAQ: SKHY)، فنحن نشجعك على الاتصال بمكتب Rosen Law Firm بخصوص حقوقك",
+      "title_en": "SK hynix Inc. Investor News: If You Have Suffered Losses in SK hynix Inc. (NASDAQ: SKHY), You Are Encouraged to Contact The Rosen Law Firm About Your Rights",
+      "sentiment": "negative",
+      "publisher": "GlobeNewsWire",
+      "published_at": "2026-12-15 | 11:46 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422307/673/en/sk-hynix-inc-investor-news-if-you-have-suffered-losses-in-sk-hynix-inc-nasdaq-skhy-you-are-encouraged-to-contact-the-rosen-law-firm-about-your-rights.html"
+    },
+    {
+      "symbol": "السوق العام",
+      "title": "ما هو مقدار عملة Pepe Coin وعملة TRUMP Meme التي تحتاجها لتصبح مليونيراً؟",
+      "title_en": "How Much Pepe Coin and TRUMP Meme Coin Would You Need to Become a Millionaire?",
+      "sentiment": "neutral",
+      "publisher": "247 Wallst",
+      "published_at": "2026-12-15 | 11:43 PM",
+      "link": "https://247wallst.com/investing/cryptocurrency/2026/12/15/how-much-pepe-coin-and-trump-meme-coin-would-you-need-to-become-a-millionaire/"
+    },
+    {
+      "symbol": "السوق العام",
+      "title": "تأتي خطة Medigap Plan G عالية الخصم مع خصم بقيمة 3050 دولارًا في عام 2027. وإليك مقدار SPHD اللازم لتغطيتها",
+      "title_en": "High-Deductible Medigap Plan G Comes With a $3,050 Deductible in 2027. Here’s How Much SPHD It Takes to Cover It",
+      "sentiment": "neutral",
+      "publisher": "247 Wallst",
+      "published_at": "2026-12-15 | 11:33 PM",
+      "link": "https://247wallst.com/investing/etf/2026/12/15/high-deductible-medigap-plan-g-comes-with-a-3050-deductible-in-2027-heres-how-much-sphd-it-takes-to-cover-it/"
+    },
+    {
       "symbol": "ANT",
       "title": "وول ستريت متفقة (تقريبًا) على أن الإنسانية تستحق الشراء. هل يجب عليك الشراء أيضًا؟",
       "title_en": "Wall Street Is (Nearly) Unanimous: Anthropic Is a Buy. Should You Buy Too?",
@@ -186,220 +384,22 @@
       "link": "https://www.fool.com/investing/2026/12/15/wall-street-is-nearly-unanimous-anthropic-is-a-buy-should-you-buy-too/"
     },
     {
+      "symbol": "السوق العام",
+      "title": "ما الذي قد يتطلبه الأمر لكي تصل Chainlink وHyperliquid وHedera إلى مستويات قياسية جديدة؟",
+      "title_en": "What Would It Take for Chainlink, Hyperliquid and Hedera to Hit New Highs?",
+      "sentiment": "neutral",
+      "publisher": "247 Wallst",
+      "published_at": "2026-12-15 | 11:27 PM",
+      "link": "https://247wallst.com/investing/cryptocurrency/2026/12/15/what-would-it-take-for-chainlink-hyperliquid-and-hedera-to-hit-new-highs/"
+    },
+    {
       "symbol": "GOOG",
-      "title": "عندما طلب الذكاء الاصطناعي من جوجل من مراهقة أن تقطع علاقتها بوالديها",
+      "title": "عندما طلب الذكاء الاصطناعي من جوجل من مراهقة أن تقطع علاقة والديها",
       "title_en": "When Google's AI Told a Teen to Cut Off Her Parents",
       "sentiment": "negative",
       "publisher": "WSJ",
       "published_at": "2026-12-15 | 11:20 PM",
       "link": "https://www.wsj.com/tech/ai/when-googles-ai-told-a-teen-to-cut-off-her-parents-284f8a6d"
-    },
-    {
-      "symbol": "BOMBF",
-      "title": "وافق عمال بومباردييه في مونتريال على صفقة مدتها خمس سنوات بعد الرفض مرتين",
-      "title_en": "Bombardier's Montreal workers approve five-year deal after two rejections",
-      "sentiment": "positive",
-      "publisher": "Reuters",
-      "published_at": "2026-12-15 | 11:19 PM",
-      "link": "https://www.reuters.com/business/world-at-work/bombardiers-montreal-workers-approve-five-year-deal-after-two-rejections-2026-12-16/"
-    },
-    {
-      "symbol": "BNO",
-      "title": "النفط مستقر مع آمال السوق في تطبيع العرض تدريجيا",
-      "title_en": "Oil Steady as Market Hopes for Gradual Supply Normalization",
-      "sentiment": "neutral",
-      "publisher": "WSJ",
-      "published_at": "2026-12-15 | 11:18 PM",
-      "link": "https://www.wsj.com/finance/commodities-futures/oil-steady-as-market-hopes-for-gradual-supply-normalization-cdaa38c8"
-    },
-    {
-      "symbol": "LKQ",
-      "title": "أخبار المستثمر في LKQ: إذا تعرضت لخسائر في شركة LKQ، فنحن نشجعك على الاتصال بمكتب Rosen للمحاماة بشأن حقوقك",
-      "title_en": "LKQ Investor News: If You Have Suffered Losses in LKQ Corporation, You Are Encouraged to Contact The Rosen Law Firm About Your Rights",
-      "sentiment": "negative",
-      "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-15 | 11:17 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422305/673/en/lkq-investor-news-if-you-have-suffered-losses-in-lkq-corporation-you-are-encouraged-to-contact-the-rosen-law-firm-about-your-rights.html"
-    },
-    {
-      "symbol": "NVDA",
-      "title": "يقول ترامب إنه تحدث إلى شي بشأن الادعاءات الموجهة ضد الرئيس التنفيذي لشركة Nvidia جنسن هوانغ",
-      "title_en": "Trump says he spoke to Xi about allegations against Nvidia CEO Jensen Huang",
-      "sentiment": "positive",
-      "publisher": "CNBC",
-      "published_at": "2026-12-15 | 11:14 PM",
-      "link": "https://www.cnbc.com/2026/12/16/trump-xi-nvidia-huang.html"
-    },
-    {
-      "symbol": "NBIX",
-      "title": "تحدد شركة Neurocrine Biosciences القراءات التجريبية لعام 2027، وتعالج مخاوف السلامة الخاصة بـ VYKAT XR",
-      "title_en": "Neurocrine Biosciences Maps 2027 Trial Readouts, Addresses VYKAT XR Safety Concerns",
-      "sentiment": "neutral",
-      "publisher": "MarketBeat",
-      "published_at": "2026-12-15 | 11:12 PM",
-      "link": "https://www.marketbeat.com/instant-alerts/event-neurocrine-biosciences-maps-2027-trial-readouts-addresses-vykat-xr-safety-concerns-2026-12-15/"
-    },
-    {
-      "symbol": "GTLL",
-      "title": "روزن، مستشار المستثمرين العالمي، يشجع مستثمري شركة SRX Global Inc. f/k/a SRx Health Solutions, Inc. على الحصول على المشورة قبل الموعد النهائي المهم في دعوى فئة الأوراق المالية - SRXH",
-      "title_en": "ROSEN, GLOBAL INVESTOR COUNSEL, Encourages SRX Global Inc. f/k/a SRx Health Solutions, Inc. Investors to Secure Counsel Before Important Deadline in Securities Class Action - SRXH",
-      "sentiment": "neutral",
-      "publisher": "Newsfile Corp",
-      "published_at": "2026-12-15 | 11:10 PM",
-      "link": "https://www.newsfilecorp.com/release/328866/ROSEN-GLOBAL-INVESTOR-COUNSEL-Encourages-SRX-Global-Inc.-fka-SRx-Health-Solutions-Inc.-Investors-to-Secure-Counsel-Before-Important-Deadline-in-Securities-Class-Action-SRXH"
-    },
-    {
-      "symbol": "ERAS",
-      "title": "لماذا ارتفع سهم Erasca يوم الثلاثاء",
-      "title_en": "Why Erasca Stock Bumped Higher on Tuesday",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-15 | 11:03 PM",
-      "link": "https://www.fool.com/investing/2026/12/15/why-erasca-stock-bumped-higher-on-tuesday/"
-    },
-    {
-      "symbol": "PLTR",
-      "title": "OpenAI بناء حواجز حماية الذكاء الاصطناعي يفتح الأبواب الرقمية للتكلفة وأسئلة الأمن السيبراني",
-      "title_en": "OpenAI Building AI Guardrails Opens Digital Doors to Cost, Cybersecurity Questions",
-      "sentiment": "neutral",
-      "publisher": "Schwab Network",
-      "published_at": "2026-12-15 | 11:00 PM",
-      "link": "https://www.youtube.com/watch?v=-KPkZ2EV1tk"
-    },
-    {
-      "symbol": "ORCL",
-      "title": "هل تستطيع Oracle الدفع مقابل إنشاء الذكاء الاصطناعي الخاص بها؟",
-      "title_en": "Can Oracle Pay for Its AI Buildout?",
-      "sentiment": "neutral",
-      "publisher": "Yahoo Finance",
-      "published_at": "2026-12-15 | 11:00 PM",
-      "link": "https://www.youtube.com/watch?v=c1C80IpeMKQ"
-    },
-    {
-      "symbol": "EG",
-      "title": "الموعد النهائي النهائي: روزن، مستشار المستثمرين المهرة، يشجع مستثمري Everest Group, Ltd. على الحصول على المشورة قبل الموعد النهائي المهم في 28 ديسمبر في الدعوى الجماعية للأوراق المالية - EG",
-      "title_en": "EG FINAL DEADLINE: ROSEN, SKILLED INVESTOR COUNSEL, Encourages Everest Group, Ltd. Investors to Secure Counsel Before Important December 28 Deadline in Securities Class Action - EG",
-      "sentiment": "neutral",
-      "publisher": "Newsfile Corp",
-      "published_at": "2026-12-15 | 11:00 PM",
-      "link": "https://www.newsfilecorp.com/release/328785/EG-FINAL-DEADLINE-ROSEN-SKILLED-INVESTOR-COUNSEL-Encourages-Everest-Group-Ltd.-Investors-to-Secure-Counsel-Before-Important-December-28-Deadline-in-Securities-Class-Action-EG"
-    },
-    {
-      "symbol": "CDXS",
-      "title": "تعلن Codexis عن منحة تحفيزية لرئيس الشؤون التجارية",
-      "title_en": "Codexis Announces Inducement Grant to Chief Commercial Officer",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-15 | 10:52 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422303/24825/en/codexis-announces-inducement-grant-to-chief-commercial-officer.html"
-    },
-    {
-      "symbol": "TSLA",
-      "title": "لم يعد اندماج SpaceX و Tesla موجودًا. ما هو الشراء الأفضل لعام 2027؟",
-      "title_en": "The SpaceX and Tesla Merger Is No More. Which Is the Better Buy for 2027?",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-15 | 10:51 PM",
-      "link": "https://www.fool.com/investing/2026/12/15/the-spacex-and-tesla-merger-is-no-more-which-is-the-better-buy-for-2027/"
-    },
-    {
-      "symbol": "RCAT",
-      "title": "مستثمرو RCAT: اتصل بشركة Kirby McInerney LLP بشأن دعوى الاحتيال في الأوراق المالية المرفوعة نيابة عن المساهمين في شركة Red Cat Holdings, Inc.",
-      "title_en": "RCAT INVESTORS: Contact Kirby McInerney LLP About the Securities Fraud Lawsuit Filed on Behalf of Red Cat Holdings, Inc. Shareholders",
-      "sentiment": "negative",
-      "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-15 | 10:45 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422302/937/en/rcat-investors-contact-kirby-mcinerney-llp-about-the-securities-fraud-lawsuit-filed-on-behalf-of-red-cat-holdings-inc-shareholders.html"
-    },
-    {
-      "symbol": "BAYRY",
-      "title": "وقعت شركة سوتشو ريبو الصينية وباير صفقة بقيمة 1.1 مليار دولار لعلاج القلب بالحمض النووي الريبوزي",
-      "title_en": "China's Suzhou Ribo, Bayer sign $1.1 billion deal for heart-targeted RNA therapy",
-      "sentiment": "positive",
-      "publisher": "Reuters",
-      "published_at": "2026-12-15 | 10:43 PM",
-      "link": "https://www.reuters.com/business/healthcare-pharmaceuticals/chinas-suzhou-ribo-bayer-sign-11-billion-deal-heart-targeted-rna-therapy-2026-12-16/"
-    },
-    {
-      "symbol": "APH",
-      "title": "لماذا تعثر سهم أمفينول يوم الثلاثاء",
-      "title_en": "Why Amphenol Stock Tripped on Tuesday",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-15 | 10:42 PM",
-      "link": "https://www.fool.com/investing/2026/12/15/why-amphenol-stock-tripped-on-tuesday/"
-    },
-    {
-      "symbol": "EYPT",
-      "title": "لدى شركة EyePoint, Inc. المستثمرون الذين يبحثون عن دور المدعي الرئيسي مهلة حتى 19 يناير للاتصال بـ Bragar Eagel & Squire, P.C. فيما يتعلق بحقوقهم",
-      "title_en": "EyePoint, Inc. Investors Seeking Lead Plaintiff Role Have Until January 19th to Contact Bragar Eagel & Squire, P.C. Regarding Their Rights",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-15 | 10:42 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422301/0/en/eyepoint-inc-investors-seeking-lead-plaintiff-role-have-until-january-19th-to-contact-bragar-eagel-squire-p-c-regarding-their-rights.html"
-    },
-    {
-      "symbol": "BABA",
-      "title": "Bragar Eagel & Squire, P.C تحث مستثمري مجموعة Alibaba Group Holding Limited على الاتصال بالشركة بخصوص حقوقهم قبل الموعد النهائي في 19 يناير",
-      "title_en": "Bragar Eagel & Squire, P.C Urges Alibaba Group Holding Limited Investors to Contact the Firm Regarding Their Rights Before the January 19th Deadline",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-15 | 10:40 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422300/0/en/bragar-eagel-squire-p-c-urges-alibaba-group-holding-limited-investors-to-contact-the-firm-regarding-their-rights-before-the-january-19th-deadline.html"
-    },
-    {
-      "symbol": "CVRX",
-      "title": "براغر إيجل وسكواير، بي.سي. يُذكِّر المستثمرين بأنه قد تم رفع دعوى قضائية جماعية ضد شركة CVRx Inc. ويشجع المستثمرين على الاتصال بالشركة قبل الثامن من يناير",
-      "title_en": "Bragar Eagel & Squire, P.C. Reminds Investors that a Class Action Lawsuit Has Been Filed Against CVRx Inc. and Encourages Investors to Contact the Firm Before January 8th",
-      "sentiment": "positive",
-      "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-15 | 10:40 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422299/0/en/bragar-eagel-squire-p-c-reminds-investors-that-a-class-action-lawsuit-has-been-filed-against-cvrx-inc-and-encourages-investors-to-contact-the-firm-before-january-8th.html"
-    },
-    {
-      "symbol": "DKNG",
-      "title": "أخبار المستثمر لشركة DraftKings Inc.: إذا تعرضت لخسائر في شركة DraftKings Inc. (NASDAQ: DKNG)، فنحن نشجعك على الاتصال بمكتب Rosen للمحاماة بشأن حقوقك",
-      "title_en": "DraftKings Inc. Investor News: If You Have Suffered Losses in DraftKings Inc. (NASDAQ: DKNG), You Are Encouraged to Contact The Rosen Law Firm About Your Rights",
-      "sentiment": "negative",
-      "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-15 | 10:39 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422298/673/en/draftkings-inc-investor-news-if-you-have-suffered-losses-in-draftkings-inc-nasdaq-dkng-you-are-encouraged-to-contact-the-rosen-law-firm-about-your-rights.html"
-    },
-    {
-      "symbol": "IVV",
-      "title": "تومض إشارة غير عادية للسوق مؤخرًا للمرة الثالثة فقط منذ عام 2020، بحسب توم لي. \"المرتان الأخيرتان اللتان أردت فيهما شراء السوق بقبضة اليد.",
-      "title_en": "An Unusual Market Signal Recently Flashed For Just The 3rd Time Since 2020, Per Tom Lee. The Last Two “Times You Wanted To Be Buying The Market Hand Over Fist.",
-      "sentiment": "positive",
-      "publisher": "24/7 Wall Street",
-      "published_at": "2026-12-15 | 10:37 PM",
-      "link": "https://247wallst.com/investing/2026/12/15/an-unusual-market-signal-recently-flashed-for-just-the-3rd-time-since-2020-per-tom-lee-the-last-two-times-you-wanted-to-be-buying-the-market-hand-over-fist/"
-    },
-    {
-      "symbol": "BBW",
-      "title": "براغر إيجل وسكواير، بي.سي. تعلن عن رفع دعوى قضائية جماعية ضد شركة Build-A-Bear Workshop, Inc. وتشجع المستثمرين على الاتصال بالشركة",
-      "title_en": "Bragar Eagel & Squire, P.C. Announces that a Class Action Lawsuit Has Been Filed Against Build-A-Bear Workshop, Inc. and Encourages Investors to Contact the Firm",
-      "sentiment": "positive",
-      "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-15 | 10:37 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422297/0/en/bragar-eagel-squire-p-c-announces-that-a-class-action-lawsuit-has-been-filed-against-build-a-bear-workshop-inc-and-encourages-investors-to-contact-the-firm.html"
-    },
-    {
-      "symbol": "AAAU",
-      "title": "الذهب يتراجع مع قيام شركات البيانات برفع أسعار الفائدة من قبل بنك الاحتياطي الفيدرالي",
-      "title_en": "Gold Falls as Data Firms Fed Rate-Hike Case",
-      "sentiment": "negative",
-      "publisher": "WSJ",
-      "published_at": "2026-12-15 | 10:37 PM",
-      "link": "https://www.wsj.com/finance/commodities-futures/gold-falls-as-data-firms-fed-rate-hike-case-79c62cb2"
-    },
-    {
-      "symbol": "GTLL",
-      "title": "تنبيه للمستثمر: شركة Pomerantz للمحاماة تحقق في المطالبات نيابة عن مستثمري شركة Abacus Global Management, Inc. - ABX",
-      "title_en": "INVESTOR ALERT: Pomerantz Law Firm Investigates Claims on Behalf of Investors of Abacus Global Management, Inc. - ABX",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewsWire",
-      "published_at": "2026-12-15 | 10:32 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422296/1087/en/investor-alert-pomerantz-law-firm-investigates-claims-on-behalf-of-investors-of-abacus-global-management-inc-abx.html"
     }
   ],
   "history": [
