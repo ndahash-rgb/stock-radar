@@ -1,7 +1,7 @@
 {
   "date": "2026-12-17",
   "ny_date": "2026-12-16",
-  "updated_at": "2026-12-17 | 12:30 AM بتوقيت السعودية (أفتر-آورز (After-Hours))",
+  "updated_at": "2026-12-17 | 12:32 AM بتوقيت السعودية (أفتر-آورز (After-Hours))",
   "session": "أفتر-آورز (After-Hours)",
   "stocks": [
     {
@@ -96,7 +96,7 @@
       "target20": 6.413,
       "target30": 6.947,
       "sector": "Recreational Vehicles",
-      "scanned_at": "12:30 AM",
+      "scanned_at": "12:32 AM",
       "news": [
         {
           "title": "تعلن شركة Vision Marine Technologies عن التقسيم العكسي للأسهم",
@@ -131,76 +131,12 @@
       "confidence_pct": 80,
       "confidence_grade": "A (زخم قوي)",
       "forecast": "توقع استمرار الموجة نحو هدف $6.413 (+20%)، بشرط الثبات أعلى VWAP ($5.322) وعدم كسر وقف $4.81."
-    },
-    {
-      "symbol": "PMCB",
-      "name": "PharmaCyte Biotech Inc",
-      "price": 4.314,
-      "track": "momentum",
-      "status": "بداية انطلاقة زخم (+10%)",
-      "session": "after",
-      "power_hour": false,
-      "rsi": 52.0,
-      "ma20": 4.531,
-      "vwap": 4.204,
-      "rvol": 0.89,
-      "macd_bullish": true,
-      "red_flag": false,
-      "float": "9.26M",
-      "volume": "22K",
-      "float_rotation": 0.0,
-      "r1": 4.53,
-      "breakdown_head": 4.74,
-      "former_runner": false,
-      "max_spike": 31.0,
-      "ce_exchange": "nasdaq",
-      "entry": 4.249,
-      "stop": 3.824,
-      "target10": 4.674,
-      "target20": 5.099,
-      "target30": 5.524,
-      "sector": "Biotechnology",
-      "scanned_at": "12:30 AM",
-      "news": [
-        {
-          "title": "حجم سوق علاج سرطان البنكرياس بقيمة 10.53 مليار دولار أمريكي بحلول عام 2032 مدفوعًا بارتفاع معدل انتشار السمنة والتدخين واستهلاك الكحول | بحث بواسطة SNS Insider",
-          "title_en": "Pancreatic Cancer Treatment Market Size Worth USD 10.53 Billion by 2032 Driven by Rising Prevalence of Obesity, Smoking, and Alcohol Consumption | Research by SNS Insider",
-          "sentiment": "positive",
-          "publisher": "GlobeNewswire Inc.",
-          "published_at": "2024-08-27 | 03:49 PM",
-          "link": "https://www.globenewswire.com/news-release/2024/08/27/2936259/0/en/Pancreatic-Cancer-Treatment-Market-Size-Worth-USD-10-53-Billion-by-2032-Driven-by-Rising-Prevalence-of-Obesity-Smoking-and-Alcohol-Consumption-Research-by-SNS-Insider.html"
-        },
-        {
-          "title": "تعلن Meta Platforms عن إعادة شراء أسهم بقيمة 40 مليار دولار - إعادة الشراء أيام الأربعاء",
-          "title_en": "Meta Platforms Announces $40 Billion Share Buyback - Buyback Wednesdays",
-          "sentiment": "positive",
-          "publisher": "Seeking Alpha",
-          "published_at": "2023-02-09 | 10:06 AM",
-          "link": "https://seekingalpha.com/article/4576663-meta-platforms-announces-40-billion-share-buyback-buyback-wednesdays"
-        },
-        {
-          "title": "يعلن مجلس إدارة PharmaCyte Biotech عن لجنة مراجعة الأعمال لتقييم الفرص لتحسين القيمة للمساهمين",
-          "title_en": "PharmaCyte Biotech Board of Directors Announces Business Review Committee to Evaluate Opportunities to Optimize Shareholder Value",
-          "sentiment": "neutral",
-          "publisher": "GlobeNewswire Inc.",
-          "published_at": "2022-10-07 | 04:00 PM",
-          "link": "https://www.globenewswire.com/news-release/2022/10/07/2530304/0/en/PharmaCyte-Biotech-Board-of-Directors-Announces-Business-Review-Committee-to-Evaluate-Opportunities-to-Optimize-Shareholder-Value.html"
-        }
-      ],
-      "short_avail": "0",
-      "short_avail_num": 0,
-      "borrow_fee": "—",
-      "borrow_fee_num": null,
-      "score": 63.0,
-      "confidence_pct": 73,
-      "confidence_grade": "B (زخم جيد)",
-      "forecast": "توقع استمرار الموجة نحو هدف $5.099 (+20%)، بشرط الثبات أعلى VWAP ($4.204) وعدم كسر وقف $3.824."
     }
   ],
   "news": [
     {
       "symbol": "ARGX",
-      "title": "شركة argenx تكمل عملية الاستحواذ على شركة Unnatural Products, Inc.",
+      "title": "argenx تكمل عملية الاستحواذ على شركة Unnatural Products, Inc.",
       "title_en": "argenx Completes Acquisition of Unnatural Products, Inc.",
       "sentiment": "positive",
       "publisher": "GlobeNewswire Inc.",
@@ -290,7 +226,7 @@
     },
     {
       "symbol": "GOOG",
-      "title": "حصلت شركة Alphabet للتو على أول عميل للكمبيوتر الكمومي في الموقع. إليك سبب أهمية ذلك بالنسبة للمستثمرين في عمليات البيع المكثفة في السوق.",
+      "title": "حصلت شركة Alphabet للتو على أول عميل للكمبيوتر الكمومي في الموقع. إليك سبب أهمية ذلك للمستثمرين في عمليات البيع المكثفة في السوق.",
       "title_en": "Alphabet Just Landed Its First On-Site Quantum Computer Customer. Here's Why That Matters for Investors in This Market Sell-Off.",
       "sentiment": "positive",
       "publisher": "The Motley Fool",
@@ -326,7 +262,7 @@
     },
     {
       "symbol": "ANT",
-      "title": "التنبؤ: استثمار بقيمة 10,000 دولار أمريكي في الأعمال الإنسانية التي يتم تصنيعها الآن سيكون يستحق هذا المبلغ الكبير بحلول نهاية عام 2027",
+      "title": "التوقع: استثمار بقيمة 10,000 دولار أمريكي في الأعمال الإنسانية التي تم صنعها الآن سيكون يستحق هذا المبلغ الكبير بحلول نهاية عام 2027",
       "title_en": "Prediction: A $10,000 Investment in Anthropic Made Now Will Be Worth This Much by the End of 2027",
       "sentiment": "neutral",
       "publisher": "The Motley Fool",
@@ -416,7 +352,7 @@
     },
     {
       "symbol": "JBL",
-      "title": "لماذا ارتفع سهم Jabil بأكثر من 20% اليوم",
+      "title": "لماذا ارتفع سهم Jabil بأكثر من 20% اليوم؟",
       "title_en": "Why Jabil Rocketed Over 20% Today",
       "sentiment": "positive",
       "publisher": "The Motley Fool",
