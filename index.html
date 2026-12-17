@@ -335,6 +335,7 @@
     }
     .b-pivot { background: var(--green-soft); color: #34d399; border: 1px solid rgba(16,185,129,0.35); }
     .b-mom { background: var(--orange-soft); color: #fbbf24; border: 1px solid rgba(245,158,11,0.35); }
+    .b-spark { background: rgba(168, 85, 247, 0.18); color: #e9d5ff; border: 1px solid rgba(192, 132, 252, 0.5); }
     .b-conf { background: var(--purple-soft); color: #d8b4fe; border: 1px solid rgba(168,85,247,0.35); }
     .b-pos { background: var(--green-soft); color: #34d399; }
     .b-neg { background: var(--red-soft); color: #f87171; }
@@ -816,6 +817,7 @@
           <button type="button" class="filter-btn active" data-filter="all">الكل (<span id="rf-all">0</span>)</button>
           <button type="button" class="filter-btn" data-filter="pivot">🟢 ارتكاز (<span id="rf-pivot">0</span>)</button>
           <button type="button" class="filter-btn" data-filter="momentum">🟠 زخم (<span id="rf-mom">0</span>)</button>
+          <button type="button" class="filter-btn" data-filter="spark">🟣 شرارة / طرح (<span id="rf-spark">0</span>)</button>
         </div>
 
         <form id="quickSearchForm" class="quick-search-form" autocomplete="off" novalidate>
@@ -865,7 +867,7 @@
         <div class="pnl-sim-top">
           <div>
             <div class="pnl-sim-title">💵 ملخص الربح والخسارة (لو شاركت مع الرادار)</div>
-            <div class="pnl-sim-sub">الحساب تلقائياً على افتراض دخولك بمبلغ $1,000 ثابت في كل صفقة والالتزام بالوقف (-8% ارتكاز / -6% زخم + تأمين الدخول عند +6%) والأهداف (+10% / +20% / +30%)</div>
+            <div class="pnl-sim-sub">الحساب تلقائياً على افتراض دخولك بمبلغ $1,000 ثابت في كل صفقة والالتزام بالوقف (-8% ارتكاز / -6% زخم وشرارة + تأمين الدخول عند +6%) والأهداف (+10% / +20% / +30%)</div>
           </div>
           <span class="badge b-wins" style="font-size:0.84rem;padding:6px 12px;direction:ltr;">$1,000 / صفقة</span>
         </div>
@@ -939,6 +941,7 @@
           <button type="button" class="filter-btn active" data-filter="all">كل المسارات</button>
           <button type="button" class="filter-btn" data-filter="pivot">🟢 ارتكاز</button>
           <button type="button" class="filter-btn" data-filter="momentum">🟠 زخم</button>
+          <button type="button" class="filter-btn" data-filter="spark">🟣 شرارة / طرح</button>
         </div>
       </div>
 
@@ -1047,7 +1050,7 @@
     function fmtPrice(v) {
       if (v == null || isNaN(Number(v))) return "—";
       const n = Number(v);
-      if (n > 0 && n < 0.1) return "$" + n.toFixed(4);
+      if (n > 0 && n < 0.5) return "$" + n.toFixed(4);
       return "$" + (n < 1 ? n.toFixed(3) : n.toFixed(2));
     }
 
@@ -1305,16 +1308,25 @@
       renderNews();
     }
 
+    function getTrackMeta(track) {
+      if (track === "pivot") return { cls: "b-pivot", icon: "🟢 ارتكاز", plain: "ارتكاز" };
+      if (track === "spark") return { cls: "b-spark", icon: "🟣 شرارة / طرح", plain: "شرارة / طرح" };
+      return { cls: "b-mom", icon: "🟠 زخم", plain: "زخم" };
+    }
+
     /* ---------- RENDER RADAR ---------- */
     function renderRadar() {
       const list = appData.stocks || [];
       const pivots = list.filter(s => s.track === "pivot");
       const moms = list.filter(s => s.track === "momentum");
+      const sparks = list.filter(s => s.track === "spark");
 
       document.getElementById("cnt-radar").textContent = list.length;
       document.getElementById("rf-all").textContent = list.length;
       document.getElementById("rf-pivot").textContent = pivots.length;
       document.getElementById("rf-mom").textContent = moms.length;
+      const spkEl = document.getElementById("rf-spark");
+      if (spkEl) spkEl.textContent = sparks.length;
 
       const filtered = activeFilters.radar === "all"
         ? list
@@ -1327,7 +1339,7 @@
       }
 
       container.innerHTML = filtered.map(s => {
-        const isPivot = s.track === "pivot";
+        const tMeta = getTrackMeta(s.track);
         const t10 = s.target10 || (s.entry ? Number((s.entry * 1.10).toFixed(3)) : null);
         const ceExch = s.ce_exchange || "nasdaq";
         const newsHtml = (s.news || []).slice(0, 2).map(n => {
@@ -1344,7 +1356,7 @@
               <div>
                 <div class="sym-row">
                   <span class="sym">${esc(s.symbol)}</span>
-                  <span class="badge ${isPivot ? "b-pivot" : "b-mom"}">${isPivot ? "🟢 ارتكاز" : "🟠 زخم"}</span>
+                  <span class="badge ${tMeta.cls}">${tMeta.icon}</span>
                   ${s.confidence_pct ? `<span class="badge b-conf">${esc(s.confidence_pct)}%</span>` : ""}
                   ${s.has_catalyst ? `<span class="badge b-pos">📰 محفز إيجابي</span>` : ""}
                   ${s.former_runner ? `<span class="badge b-mom">🔥 Runner +${esc(s.max_spike || "")}%</span>` : ""}
@@ -1426,7 +1438,7 @@
         const pct = ((stp - ref) / ref) * 100;
         if (pct >= -20 && pct <= -3) return Number(pct.toFixed(1));
       }
-      return h.track === "momentum" ? -6.0 : -8.0;
+      return (h.track === "momentum" || h.track === "spark") ? -6.0 : -8.0;
     }
 
     function calcTradeSimPct(h) {
@@ -1500,7 +1512,7 @@
         neutral: ["b-neutral", neutralTxt]
       };
       const [bCls, bTxt] = badgeMap[cls] || ["b-neutral", "⚪ محايد"];
-      const isPivot = h.track === "pivot";
+      const tMeta = getTrackMeta(h.track);
       const t10 = h.target10 || (h.entry ? Number((h.entry * 1.10).toFixed(3)) : (h.signal_price ? Number((h.signal_price * 1.10).toFixed(3)) : null));
       const chg = Number(h.change_pct || 0);
       const maxp = Number(h.max_pct || 0);
@@ -1514,7 +1526,7 @@
             <div>
               <div class="sym-row">
                 <span class="sym">${esc(h.symbol)}</span>
-                <span class="badge ${isPivot ? "b-pivot" : "b-mom"}">${isPivot ? "ارتكاز" : "زخم"}</span>
+                <span class="badge ${tMeta.cls}">${tMeta.plain}</span>
                 <span class="badge b-neu">${esc(getTradeSessionLabel(h))}</span>
                 <span class="badge ${bCls}">${bTxt}</span>
               </div>
@@ -1667,7 +1679,7 @@
         document.getElementById("pnl-gross-win").textContent = fmtMoney(grossWinUsd);
         document.getElementById("pnl-win-detail").textContent = `+30%: ${c30} | +20%: ${c20} | +10%: ${c10}`;
         document.getElementById("pnl-gross-loss").textContent = fmtMoney(grossLossUsd);
-        document.getElementById("pnl-loss-detail").textContent = `${cStop} صفقات وقف (-8% ارتكاز / -6% زخم)`;
+        document.getElementById("pnl-loss-detail").textContent = `${cStop} صفقات وقف (-8% ارتكاز / -6% زخم وشرارة)`;
         const neuEl = document.getElementById("pnl-neutral-val");
         neuEl.textContent = fmtMoney(neutralUsd);
         neuEl.style.color = neutralUsd > 0 ? "#34d399" : (neutralUsd < 0 ? "#f87171" : "#cbd5e1");
@@ -1777,7 +1789,7 @@
           "وقت الرصد": h.scanned_at || "",
           "فترة السوق": h.session_label || getTradeSessionPlain(h),
           "الرمز": h.symbol || "",
-          "المسار": h.track === "pivot" ? "ارتكاز" : "زخم",
+          "المسار": getTrackMeta(h.track).plain,
           "التصنيف": cls === "stop" ? `ضرب الوقف (${getStopLossPct(h)}%)` : (cls === "t10" && !h.closed ? "نجاح +10% (مفتوحة تلاحق +20%)" : (categoryLabel[cls] || "محايد")),
           "الحالة": h.status || (cls === "neutral" ? "محايد (انتهى اليوم)" : ""),
           "سعر الإشارة": h.signal_price ?? "",
@@ -1836,7 +1848,7 @@
       const radarRows = stocks.map(s => ({
         "الرمز": s.symbol || "",
         "الشركة": s.name || "",
-        "المسار": s.track === "pivot" ? "ارتكاز" : "زخم",
+        "المسار": getTrackMeta(s.track).plain,
         "الحالة": s.status || "",
         "السعر": s.price ?? "",
         "RSI 14": s.rsi ?? "",
@@ -1857,7 +1869,7 @@
       const bySessTrack = {};
       sortedHist.forEach(h => {
         const sPlain = h.session_label || getTradeSessionPlain(h);
-        const tPlain = h.track === "pivot" ? "ارتكاز" : "زخم";
+        const tPlain = getTrackMeta(h.track).plain;
         const key = `${sPlain} | ${tPlain}`;
         if (!bySessTrack[key]) {
           bySessTrack[key] = { sess: sPlain, track: tPlain, total: 0, t30: 0, t20: 0, t10: 0, stop: 0, neu: 0, act: 0, pnl: 0 };
@@ -2331,27 +2343,31 @@
           trackLabel = "🚫 طار السهم / متضخم (تجنب المطاردة)";
           trackBadge = "b-stop";
           verdict = "السهم متضخم ومخاطرة التصريف عالية؛ درع الحماية في الاستراتيجية يستبعد الأسهم الطائرة لتجنب التعليقة.";
-        } else if (changePct >= 5.5 && changePct <= 32 && currVol >= 20000) {
+        } else if (price >= 0.40 && changePct >= 5.5 && changePct <= 32 && currVol >= 20000) {
           trackLabel = "🟠 بداية انطلاقة زخم";
           trackBadge = "b-mom";
           verdict = price >= vwap * 0.98
             ? "زخم صاعد في منطقة آمنة قرب الـ VWAP؛ مناسب للمضاربة السريعة مع التزام بالوقف الرشيق (-6%)."
             : "السهم يتحرك بفوليوم لكنه تحت الـ VWAP حالياً؛ انتظر استرجاع الـ VWAP بثبات قبل الدخول.";
-        } else if (price <= ma20 * 1.04 && rsi != null && rsi <= 42 && changePct > -12) {
+        } else if (price >= 0.15 && price <= 5.0 && changePct >= 1.8 && changePct <= 24 && rvol >= 2.2 && currVol >= 25000 && price >= vwap * 0.988) {
+          trackLabel = "🟣 شرارة سيولة مبكرة";
+          trackBadge = "b-spark";
+          verdict = "دخول سيولة شاذة مبكرة (Unusual Volume) أعلى الـ VWAP؛ مرشح لمسار الشرارة المستقل بوقف رشيق (-6%).";
+        } else if (price >= 0.40 && price <= ma20 * 1.04 && rsi != null && rsi <= 42 && changePct > -12) {
           trackLabel = rsi < 24 ? "🟢 ارتكاز (تطرف بيعي حاد)" : (rsi <= 31 ? "🟢 ارتكاز كلاسيكي" : "🟢 ارتكاز مرن / إعادة اختبار");
           trackBadge = "b-pivot";
           verdict = "السهم في منطقة ارتكاز وتشبّع بيعي؛ راقب تماسك الدعم وجفاف السيولة مع التزام بالوقف (-8%).";
         }
 
-        if (price < 0.40) {
-          verdict += " (⚠️ تنبيه: السعر أقل من $0.40 — مخاطرة تذبذب/شطب عالية ومستبعد من المسح التلقائي للرادار).";
+        if (price < 0.40 && trackBadge !== "b-spark") {
+          verdict += " (⚠️ تنبيه: السعر أقل من $0.40 — مستبعد من الزخم والارتكاز ولا يدخل إلا في مسار الشرارة عند انفجار السيولة).";
         }
 
         const recentLow = Math.min(...lows.slice(-2));
         const entry = trackBadge === "b-pivot"
           ? Math.max(recentLow * 0.995, price * 0.96)
           : price * 0.985;
-        const stop = entry * (trackBadge === "b-mom" ? 0.94 : 0.92);
+        const stop = entry * ((trackBadge === "b-mom" || trackBadge === "b-spark") ? 0.94 : 0.92);
         const t10 = entry * 1.10;
         const t20 = entry * 1.20;
         const t30 = entry * 1.30;
