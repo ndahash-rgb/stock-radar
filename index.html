@@ -336,6 +336,160 @@
     .b-pivot { background: var(--green-soft); color: #34d399; border: 1px solid rgba(16,185,129,0.35); }
     .b-mom { background: var(--orange-soft); color: #fbbf24; border: 1px solid rgba(245,158,11,0.35); }
     .b-spark { background: rgba(168, 85, 247, 0.18); color: #e9d5ff; border: 1px solid rgba(192, 132, 252, 0.5); }
+    .b-gemini { background: linear-gradient(135deg, rgba(6, 182, 212, 0.22), rgba(168, 85, 247, 0.22)); color: #67e8f9; border: 1px solid rgba(56, 189, 248, 0.55); }
+
+    /* Challenge Arena Styles (أنت vs جيميناي) */
+    .arena-hero {
+      background: linear-gradient(135deg, rgba(14, 22, 38, 0.98), rgba(19, 28, 52, 0.98));
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+    }
+    .arena-verdict-banner {
+      text-align: center;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #fff;
+    }
+    .arena-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 14px;
+      align-items: stretch;
+    }
+    .fighter-card {
+      background: rgba(7, 11, 20, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: relative;
+    }
+    .fighter-card.leading {
+      border-color: #10b981;
+      box-shadow: 0 0 22px rgba(16, 185, 129, 0.18);
+    }
+    .fighter-card.gemini-side.leading {
+      border-color: #38bdf8;
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.22);
+    }
+    .fighter-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+    .fighter-name {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: #fff;
+    }
+    .fighter-sub {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+    .fighter-pnl {
+      font-size: 1.75rem;
+      font-weight: 900;
+      direction: ltr;
+      text-align: center;
+      padding: 6px 0 2px;
+    }
+    .fighter-pnl-sub {
+      text-align: center;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .fighter-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+    .vs-pill {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      font-weight: 900;
+      color: var(--cyan);
+      padding: 0 6px;
+      letter-spacing: 1px;
+    }
+    .tug-bar-wrap {
+      margin-top: 14px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      height: 12px;
+      overflow: hidden;
+      display: flex;
+    }
+    .tug-seg-user {
+      background: linear-gradient(90deg, #059669, #34d399);
+      height: 100%;
+      transition: width 0.35s ease;
+    }
+    .tug-seg-ai {
+      background: linear-gradient(90deg, #0284c7, #a855f7);
+      height: 100%;
+      transition: width 0.35s ease;
+    }
+    .arena-table-wrap {
+      overflow-x: auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 16px;
+    }
+    .arena-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+      text-align: center;
+    }
+    .arena-table th, .arena-table td {
+      padding: 10px 8px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+    }
+    .arena-table th {
+      background: var(--bg-card-2);
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.77rem;
+    }
+    .section-heading-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 16px 0 10px;
+      padding: 10px 14px;
+      background: var(--bg-card-2);
+      border: 1px solid var(--border-strong);
+      border-right: 4px solid var(--cyan);
+      border-radius: 12px;
+    }
+    @media (max-width: 720px) {
+      .arena-grid {
+        grid-template-columns: 1fr;
+      }
+      .vs-pill {
+        padding: 2px 0;
+      }
+    }
     .b-conf { background: var(--purple-soft); color: #d8b4fe; border: 1px solid rgba(168,85,247,0.35); }
     .b-pos { background: var(--green-soft); color: #34d399; }
     .b-neg { background: var(--red-soft); color: #f87171; }
@@ -805,6 +959,7 @@
     <div class="tabs">
       <button type="button" class="tab-btn active" data-tab="radar">📡 الرادار <span id="cnt-radar" class="count">0</span></button>
       <button type="button" class="tab-btn" data-tab="perf">📊 مستوانا <span id="cnt-perf" class="count">0</span></button>
+      <button type="button" class="tab-btn" data-tab="challenge">⚔️ التحدي <span id="cnt-challenge" class="count">VS</span></button>
       <button type="button" class="tab-btn" data-tab="ipos">🚀 إضافات ناسداك <span id="cnt-ipos" class="count">0</span></button>
       <button type="button" class="tab-btn" data-tab="earnings">💰 الأرباح <span id="cnt-earnings" class="count">0</span></button>
       <button type="button" class="tab-btn" data-tab="news">🌍 أخبار السوق <span id="cnt-news" class="count">0</span></button>
@@ -1008,6 +1163,110 @@
       </div>
       <div id="newsList" class="cards-grid"></div>
     </div>
+
+    <!-- TAB 6: HEAD-TO-HEAD CHALLENGE (أنت vs جيميناي) -->
+    <div id="tab-challenge" class="tab-panel">
+      <div class="controls-row">
+        <div class="filters" id="challengeScopeFilters">
+          <button type="button" class="filter-btn active" data-filter="since_start">⚔️ منذ انطلاق التحدي (تعادل $0)</button>
+          <button type="button" class="filter-btn" data-filter="all">📅 كامل السجل اليومي</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span id="challengeStartInfo" style="font-size:0.78rem;color:var(--muted);">نقطة البداية: مع أول مسحة</span>
+          <button id="exportChallengeBtn" type="button" class="btn btn-excel">📥 تصدير إكسل</button>
+        </div>
+      </div>
+
+      <!-- لوحة الصدارة المباشرة -->
+      <div class="arena-hero">
+        <div id="arenaVerdict" class="arena-verdict-banner">⚔️ المواجهة جاهزة — بانتظار أول إشارة بعد انطلاق التحدي ($1,000 لكل صفقة)</div>
+        <div class="arena-grid">
+          <!-- الطرف الأول: المستخدم -->
+          <div id="fighterUserCard" class="fighter-card">
+            <div class="fighter-head">
+              <div>
+                <div class="fighter-name">👤 استراتيجيتك (الـ 3 مسارات)</div>
+                <div class="fighter-sub">ارتكاز + زخم + شرارة/طرح • سقف مفتوح</div>
+              </div>
+              <span id="userCrownBadge" class="badge b-pivot">المدافع</span>
+            </div>
+            <div id="ch-user-total-pnl" class="fighter-pnl" style="color:#e2e8f0;">$0</div>
+            <div id="ch-user-pnl-split" class="fighter-pnl-sub">المغلق: $0 • العائم: $0</div>
+            <div class="fighter-stats-grid">
+              <div class="metric"><span class="lbl">نسبة النجاح الصافية</span><span id="ch-user-wr" class="val">—</span></div>
+              <div class="metric"><span class="lbl">متوسط الصفقة</span><span id="ch-user-avg" class="val">$0</span></div>
+              <div class="metric"><span class="lbl">الرابح / الوقف</span><span id="ch-user-wl" class="val">0 / 0</span></div>
+              <div class="metric"><span class="lbl">إجمالي الصفقات</span><span id="ch-user-cnt" class="val">0</span></div>
+            </div>
+          </div>
+
+          <div class="vs-pill">VS</div>
+
+          <!-- الطرف الثاني: جيميناي -->
+          <div id="fighterAiCard" class="fighter-card gemini-side">
+            <div class="fighter-head">
+              <div>
+                <div class="fighter-name">🤖 جيميناي (كمين الموجة 2)</div>
+                <div class="fighter-sub">استرجاع VWAP + عصر شورت • وقف -4.5% • أهداف 15%/30%/60%</div>
+              </div>
+              <span id="aiBulletsBadge" class="badge b-gemini">رصاصات اليوم: 0 / 3</span>
+            </div>
+            <div id="ch-ai-total-pnl" class="fighter-pnl" style="color:#e2e8f0;">$0</div>
+            <div id="ch-ai-pnl-split" class="fighter-pnl-sub">المغلق: $0 • العائم: $0</div>
+            <div class="fighter-stats-grid">
+              <div class="metric"><span class="lbl">نسبة النجاح الصافية</span><span id="ch-ai-wr" class="val">—</span></div>
+              <div class="metric"><span class="lbl">متوسط الصفقة</span><span id="ch-ai-avg" class="val">$0</span></div>
+              <div class="metric"><span class="lbl">الرابح / الوقف</span><span id="ch-ai-wl" class="val">0 / 0</span></div>
+              <div class="metric"><span class="lbl">إجمالي الصفقات</span><span id="ch-ai-cnt" class="val">0</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tug-bar-wrap" title="ميزان التفوق المالي">
+          <div id="tugUserBar" class="tug-seg-user" style="width:50%;"></div>
+          <div id="tugAiBar" class="tug-seg-ai" style="width:50%;"></div>
+        </div>
+      </div>
+
+      <!-- جدول المقارنة اليومي -->
+      <div class="arena-table-wrap">
+        <table class="arena-table">
+          <thead>
+            <tr>
+              <th>التاريخ</th>
+              <th>صفقاتك</th>
+              <th>صافيك ($)</th>
+              <th>صفقات جيميناي</th>
+              <th>صافي جيميناي ($)</th>
+              <th>المتفوق باليوم</th>
+            </tr>
+          </thead>
+          <tbody id="arenaDailyBody">
+            <tr><td colspan="6" style="color:var(--muted);padding:16px;">لا توجد بيانات مقارنة يومية بعد.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- قناصات جيميناي النشطة حالياً -->
+      <div class="section-heading-bar">
+        <strong style="color:#fff;font-size:0.94rem;">🎯 رادار جيميناي النشط حالياً (حد أقصى 3 قناصات يومياً)</strong>
+        <span style="font-size:0.77rem;color:var(--cyan);">لا يدخل إلا بعد موجة أولى + تهدئة جافة + استرجاع VWAP و EMA9</span>
+      </div>
+      <div id="aiRadarList" class="cards-grid" style="margin-bottom:18px;"></div>
+
+      <!-- سجل صفقات جيميناي -->
+      <div class="section-heading-bar">
+        <strong style="color:#fff;font-size:0.94rem;">📜 سجل صفقات جيميناي في التحدي</strong>
+        <div class="filters" id="aiHistFilters">
+          <button type="button" class="filter-btn active" data-filter="all">الكل (<span id="ahf-all">0</span>)</button>
+          <button type="button" class="filter-btn" data-filter="wins">🏆 النجاح (<span id="ahf-wins">0</span>)</button>
+          <button type="button" class="filter-btn" data-filter="neutral">🛡️ تعادل/محايد (<span id="ahf-neu">0</span>)</button>
+          <button type="button" class="filter-btn" data-filter="active">🔵 نشط (<span id="ahf-act">0</span>)</button>
+          <button type="button" class="filter-btn" data-filter="stop">🛑 وقف -4.5% (<span id="ahf-stop">0</span>)</button>
+        </div>
+      </div>
+      <div id="aiHistList" class="perf-grouped-wrap"></div>
+    </div>
   </div>
 
   <!-- GitHub PAT Modal -->
@@ -1035,8 +1294,8 @@
     const PERF_START_DATE = "2026-12-17";
     const JUST_UPDATED_FLAG = "radar_just_updated_v1";
 
-    let appData = { stocks: [], history: [], ipos: [], earnings: [], news: [] };
-    let activeFilters = { radar: "all", perf: "all", perfSession: "all", perfTrack: "all", winTier: "all", ipo: "all", earn: "all", news: "all" };
+    let appData = { stocks: [], history: [], ai_stocks: [], ai_history: [], ipos: [], earnings: [], news: [] };
+    let activeFilters = { radar: "all", perf: "all", perfSession: "all", perfTrack: "all", winTier: "all", challengeScope: "since_start", aiHist: "all", ipo: "all", earn: "all", news: "all" };
     let bannerHideTimer = null;
 
     function esc(s) {
@@ -1137,8 +1396,13 @@
     function normalizeAppData(parsed) {
       const clean = parsed || {};
       clean.stocks = Array.isArray(clean.stocks) ? clean.stocks : [];
-      // تصفير مستوانا لكل ما سبق بري-ماركت الخميس 2026-12-17
+      clean.ai_stocks = Array.isArray(clean.ai_stocks) ? clean.ai_stocks : [];
+      // تصفير مستوانا والتحدي لكل ما سبق بري-ماركت الخميس 2026-12-17
       clean.history = (Array.isArray(clean.history) ? clean.history : []).filter(h => {
+        const d = String((h && (h.ny_date || h.date)) || "");
+        return d >= PERF_START_DATE;
+      });
+      clean.ai_history = (Array.isArray(clean.ai_history) ? clean.ai_history : []).filter(h => {
         const d = String((h && (h.ny_date || h.date)) || "");
         return d >= PERF_START_DATE;
       });
@@ -1150,7 +1414,7 @@
 
     async function translateRemainingNewsInBrowser() {
       const itemsToTranslate = [];
-      (appData.stocks || []).forEach(s => {
+      [...(appData.stocks || []), ...(appData.ai_stocks || [])].forEach(s => {
         (s.news || []).forEach(n => {
           if (n && n.title && !hasArabicChars(n.title)) itemsToTranslate.push(n);
         });
@@ -1187,6 +1451,7 @@
       }
       if (changed) {
         renderRadar();
+        renderChallenge();
         renderNews();
       }
     }
@@ -1303,6 +1568,7 @@
     function renderAll() {
       renderRadar();
       renderPerf();
+      renderChallenge();
       renderIpos();
       renderEarnings();
       renderNews();
@@ -1311,6 +1577,7 @@
     function getTrackMeta(track) {
       if (track === "pivot") return { cls: "b-pivot", icon: "🟢 ارتكاز", plain: "ارتكاز" };
       if (track === "spark") return { cls: "b-spark", icon: "🟣 شرارة / طرح", plain: "شرارة / طرح" };
+      if (track === "gemini") return { cls: "b-gemini", icon: "🤖 كمين الموجة 2", plain: "كمين جيميناي" };
       return { cls: "b-mom", icon: "🟠 زخم", plain: "زخم" };
     }
 
@@ -1423,8 +1690,12 @@
 
     function classifyHistoryStatus(h) {
       const st = String((h && h.status) || "");
-      const isSpark = Boolean(h && h.track === "spark");
-      if (isSpark) {
+      const trk = (h && h.track) || "";
+      if (trk === "gemini") {
+        if (st.includes("60%")) return "t30";
+        if (st.includes("30%")) return "t20";
+        if (st.includes("15%")) return "t10";
+      } else if (trk === "spark") {
         if (st.includes("100%")) return "t30";
         if (st.includes("50%")) return "t20";
         if (st.includes("20%") || st.includes("30%")) return "t10";
@@ -1447,15 +1718,20 @@
       const stp = Number(h.stop || 0);
       if (ref > 0 && stp > 0 && stp < ref) {
         const pct = ((stp - ref) / ref) * 100;
-        if (pct >= -20 && pct <= -3) return Number(pct.toFixed(1));
+        if (pct >= -20 && pct <= -2) return Number(pct.toFixed(1));
       }
+      if (h.track === "gemini") return -4.5;
       return (h.track === "momentum" || h.track === "spark") ? -6.0 : -8.0;
     }
 
     function calcTradeSimPct(h) {
       const cls = classifyHistoryStatus(h);
-      const isSpark = Boolean(h && h.track === "spark");
-      if (isSpark) {
+      const trk = (h && h.track) || "";
+      if (trk === "gemini") {
+        if (cls === "t30") return 60.0;
+        if (cls === "t20") return h.closed ? 30.0 : Math.max(30.0, Number(h.change_pct ?? 30.0));
+        if (cls === "t10") return h.closed ? 15.0 : Math.max(15.0, Number(h.change_pct ?? 15.0));
+      } else if (trk === "spark") {
         if (cls === "t30") return 100.0;
         if (cls === "t20") return h.closed ? 50.0 : Math.max(50.0, Number(h.change_pct ?? 50.0));
         if (cls === "t10") return h.closed ? 20.0 : Math.max(20.0, Number(h.change_pct ?? 20.0));
@@ -1516,13 +1792,22 @@
     function buildPerfCardHtml(h, tradeAmt) {
       const cls = classifyHistoryStatus(h);
       const isSpark = h.track === "spark";
+      const isGemini = h.track === "gemini";
+      const isTrailingTrack = (isSpark || isGemini);
       const isOpenRunner = (!h.closed && (cls === "t10" || cls === "t20"));
       const stRaw = String(h.status || "");
       const neutralTxt = stRaw.includes("تأمين")
         ? "🛡️ محايد (تأمين الدخول 0%)"
         : (stRaw.includes("المدة") ? "⚪ محايد (انتهت المدة)" : "⚪ محايد (انتهى اليوم)");
       const activeTxt = (h.be_armed || stRaw.includes("مؤمّن")) ? "🛡️ نشط (مؤمّن عند الدخول)" : "🔵 نشط";
-      const badgeMap = isSpark ? {
+      const badgeMap = isGemini ? {
+        t30: ["b-t30", "🔥 حقق هدف 60%"],
+        t20: ["b-t20", !h.closed ? "🚀 حقق +30% (يلاحق +60%)" : "🚀 حقق هدف 30%"],
+        t10: ["b-t10", !h.closed ? "🎯 حقق +15% (يلاحق +30%)" : "🎯 حقق هدف 15%"],
+        active: ["b-active", activeTxt],
+        stop: ["b-stop", `🛑 ضرب الوقف (${getStopLossPct(h)}%)`],
+        neutral: ["b-neutral", neutralTxt]
+      } : (isSpark ? {
         t30: ["b-t30", "🔥 حقق هدف 100%"],
         t20: ["b-t20", !h.closed ? "🚀 حقق +50% (يلاحق +100%)" : "🚀 حقق هدف 50%"],
         t10: ["b-t10", !h.closed ? "🎯 حقق +20% (يلاحق +50%)" : "🎯 حقق هدف 20%"],
@@ -1536,16 +1821,17 @@
         active: ["b-active", activeTxt],
         stop: ["b-stop", `🛑 ضرب الوقف (${getStopLossPct(h)}%)`],
         neutral: ["b-neutral", neutralTxt]
-      };
+      });
       const [bCls, bTxt] = badgeMap[cls] || ["b-neutral", "⚪ محايد"];
       const tMeta = getTrackMeta(h.track);
       const refBase = Number(h.ref_price || h.entry || h.signal_price || 0);
-      const [lblT1, lblT2, lblT3] = isSpark ? ["+20%", "+50%", "+100%"] : ["+10%", "+20%", "+30%"];
-      const t1Val = h.target10 || (refBase ? Number((refBase * (isSpark ? 1.20 : 1.10)).toFixed(4)) : null);
-      const t2Val = h.target20 || (refBase ? Number((refBase * (isSpark ? 1.50 : 1.20)).toFixed(4)) : null);
-      const t3Val = h.target30 || (refBase ? Number((refBase * (isSpark ? 2.00 : 1.30)).toFixed(4)) : null);
-      const stopLbl = (isSpark && isOpenRunner) ? "وقف رابح" : ((h.be_armed && cls === "active") ? "وقف التعادل" : "الوقف");
-      const stopColor = (isSpark && isOpenRunner) ? "#34d399" : ((h.be_armed && cls === "active") ? "#38bdf8" : "#f87171");
+      const [lblT1, lblT2, lblT3] = isGemini ? ["+15%", "+30%", "+60%"] : (isSpark ? ["+20%", "+50%", "+100%"] : ["+10%", "+20%", "+30%"]);
+      const [m1, m2, m3] = isGemini ? [1.15, 1.30, 1.60] : (isSpark ? [1.20, 1.50, 2.00] : [1.10, 1.20, 1.30]);
+      const t1Val = h.target10 || (refBase ? Number((refBase * m1).toFixed(4)) : null);
+      const t2Val = h.target20 || (refBase ? Number((refBase * m2).toFixed(4)) : null);
+      const t3Val = h.target30 || (refBase ? Number((refBase * m3).toFixed(4)) : null);
+      const stopLbl = (isTrailingTrack && isOpenRunner) ? "وقف رابح" : ((h.be_armed && cls === "active") ? "وقف التعادل" : "الوقف");
+      const stopColor = (isTrailingTrack && isOpenRunner) ? "#34d399" : ((h.be_armed && cls === "active") ? "#38bdf8" : "#f87171");
       const chg = Number(h.change_pct || 0);
       const maxp = Number(h.max_pct || 0);
       const simPct = calcTradeSimPct(h);
@@ -1835,6 +2121,260 @@
       container.innerHTML = renderDayGroupsHtml(filtered, tradeAmt);
     }
 
+
+    /* ---------- RENDER CHALLENGE ARENA (أنت vs جيميناي) ---------- */
+    function summarizeFighterMetrics(items, tradeAmt) {
+      let wins = 0, stops = 0, neu = 0, act = 0;
+      let closedPnl = 0, openPnl = 0;
+      (items || []).forEach(h => {
+        const cls = classifyHistoryStatus(h);
+        const usd = tradeAmt * (calcTradeSimPct(h) / 100);
+        if (isWinClass(cls)) wins++;
+        else if (cls === "stop") stops++;
+        else if (cls === "neutral") neu++;
+        else act++;
+
+        if (h.closed) closedPnl += usd;
+        else openPnl += usd;
+      });
+      const total = (items || []).length;
+      const totalPnl = closedPnl + openPnl;
+      const decided = wins + stops;
+      const winRatePct = decided > 0 ? Math.round((wins / decided) * 100) : null;
+      const avgPnl = total > 0 ? (totalPnl / total) : 0;
+      return { total, wins, stops, neu, act, closedPnl, openPnl, totalPnl, winRatePct, avgPnl };
+    }
+
+    function renderChallenge() {
+      const tradeAmt = getSimTradeAmount();
+      const startTs = Number(appData.challenge_started_ts || 0);
+      const startAtTxt = appData.challenge_started_at || "مع أول مسحة قادمة";
+      const startInfoEl = document.getElementById("challengeStartInfo");
+      if (startInfoEl) {
+        startInfoEl.textContent = activeFilters.challengeScope === "since_start"
+          ? `نقطة انطلاق التحدي: ${startAtTxt}`
+          : `النطاق: كامل السجل منذ ${PERF_START_DATE}`;
+      }
+
+      const rawUserHist = appData.history || [];
+      const rawAiHist = appData.ai_history || [];
+
+      const filterByScope = (arr) => {
+        if (activeFilters.challengeScope !== "since_start" || !startTs) return arr;
+        return arr.filter(h => Number(h.scanned_ts || 0) >= startTs);
+      };
+
+      const userItems = filterByScope(rawUserHist);
+      const aiItems = filterByScope(rawAiHist);
+
+      const uStat = summarizeFighterMetrics(userItems, tradeAmt);
+      const aStat = summarizeFighterMetrics(aiItems, tradeAmt);
+
+      // عداد رصاصات جيميناي لليوم الحالي
+      const nyToday = appData.ny_date || appData.date || "";
+      const aiTodayUsed = rawAiHist.filter(h => (h.ny_date || h.date) === nyToday).length;
+      const bulletsEl = document.getElementById("aiBulletsBadge");
+      if (bulletsEl) {
+        bulletsEl.textContent = `رصاصات اليوم: ${Math.min(aiTodayUsed, 3)} / 3`;
+      }
+
+      // تحديث بطاقة المستخدم
+      const uPnlEl = document.getElementById("ch-user-total-pnl");
+      if (uPnlEl) {
+        uPnlEl.textContent = fmtMoney(uStat.totalPnl);
+        uPnlEl.style.color = uStat.totalPnl > 0 ? "#34d399" : (uStat.totalPnl < 0 ? "#f87171" : "#e2e8f0");
+        document.getElementById("ch-user-pnl-split").textContent = `المغلق: ${fmtMoney(uStat.closedPnl)} • العائم: ${fmtMoney(uStat.openPnl)}`;
+        document.getElementById("ch-user-wr").textContent = uStat.winRatePct != null ? `${uStat.winRatePct}%` : "—";
+        document.getElementById("ch-user-avg").textContent = fmtMoney(uStat.avgPnl);
+        document.getElementById("ch-user-wl").textContent = `${uStat.wins} / ${uStat.stops}`;
+        document.getElementById("ch-user-cnt").textContent = uStat.total;
+      }
+
+      // تحديث بطاقة جيميناي
+      const aPnlEl = document.getElementById("ch-ai-total-pnl");
+      if (aPnlEl) {
+        aPnlEl.textContent = fmtMoney(aStat.totalPnl);
+        aPnlEl.style.color = aStat.totalPnl > 0 ? "#38bdf8" : (aStat.totalPnl < 0 ? "#f87171" : "#e2e8f0");
+        document.getElementById("ch-ai-pnl-split").textContent = `المغلق: ${fmtMoney(aStat.closedPnl)} • العائم: ${fmtMoney(aStat.openPnl)}`;
+        document.getElementById("ch-ai-wr").textContent = aStat.winRatePct != null ? `${aStat.winRatePct}%` : "—";
+        document.getElementById("ch-ai-avg").textContent = fmtMoney(aStat.avgPnl);
+        document.getElementById("ch-ai-wl").textContent = `${aStat.wins} / ${aStat.stops}`;
+        document.getElementById("ch-ai-cnt").textContent = aStat.total;
+      }
+
+      // حكم المتصدر الحالي وشريط شد الحبل
+      const verdictEl = document.getElementById("arenaVerdict");
+      const uCard = document.getElementById("fighterUserCard");
+      const aCard = document.getElementById("fighterAiCard");
+      const tabBadge = document.getElementById("cnt-challenge");
+      const crownEl = document.getElementById("userCrownBadge");
+      const diff = Math.round(uStat.totalPnl - aStat.totalPnl);
+
+      if (uCard && aCard && verdictEl) {
+        uCard.classList.remove("leading");
+        aCard.classList.remove("leading");
+        if (uStat.total === 0 && aStat.total === 0) {
+          verdictEl.textContent = "⚔️ الحلبة جاهزة على نقطة الصفر ($0 مقابل $0) — ننتظر أول رصاصة في المسحات القادمة!";
+          verdictEl.style.borderColor = "rgba(56, 189, 248, 0.35)";
+          if (tabBadge) tabBadge.textContent = "VS";
+          if (crownEl) crownEl.textContent = "متعادل";
+        } else if (diff > 0) {
+          uCard.classList.add("leading");
+          verdictEl.textContent = `🏆 أنت متفوق حالياً بفارق +$${Math.abs(diff).toLocaleString("en-US")} عن جيميناي!`;
+          verdictEl.style.borderColor = "#10b981";
+          if (tabBadge) tabBadge.textContent = "أنت 🏆";
+          if (crownEl) crownEl.textContent = "👑 المتصدر";
+        } else if (diff < 0) {
+          aCard.classList.add("leading");
+          verdictEl.textContent = `🤖 جيميناي متفوق حالياً بفارق +$${Math.abs(diff).toLocaleString("en-US")} — شد حيلك!`;
+          verdictEl.style.borderColor = "#38bdf8";
+          if (tabBadge) tabBadge.textContent = "🤖 +$" + Math.abs(diff);
+          if (crownEl) crownEl.textContent = "ملاحِق";
+        } else {
+          verdictEl.textContent = `⚖️ تعادل تام في الصافي (${fmtMoney(uStat.totalPnl)} لكل طرف) — المنافسة مشتعلة!`;
+          verdictEl.style.borderColor = "rgba(168, 85, 247, 0.45)";
+          if (tabBadge) tabBadge.textContent = "تعادل";
+          if (crownEl) crownEl.textContent = "متعادل";
+        }
+
+        const shift = Math.max(-500, Math.min(500, uStat.totalPnl - aStat.totalPnl));
+        const userPct = Math.round(50 + (shift / 500) * 38);
+        document.getElementById("tugUserBar").style.width = `${userPct}%`;
+        document.getElementById("tugAiBar").style.width = `${100 - userPct}%`;
+      }
+
+      // جدول المقارنة اليومي (أنت vs جيميناي)
+      const daysSet = new Set();
+      userItems.forEach(h => daysSet.add(h.date || h.ny_date || "غير محدد"));
+      aiItems.forEach(h => daysSet.add(h.date || h.ny_date || "غير محدد"));
+      const sortedDays = Array.from(daysSet).sort((a, b) => b.localeCompare(a));
+      const dailyTbody = document.getElementById("arenaDailyBody");
+      if (dailyTbody) {
+        if (!sortedDays.length) {
+          dailyTbody.innerHTML = `<tr><td colspan="6" style="color:var(--muted);padding:16px;">لا توجد صفقات مسجلة في نطاق التحدي حتى الآن.</td></tr>`;
+        } else {
+          dailyTbody.innerHTML = sortedDays.map(day => {
+            const uDay = summarizeFighterMetrics(userItems.filter(h => (h.date || h.ny_date || "غير محدد") === day), tradeAmt);
+            const aDay = summarizeFighterMetrics(aiItems.filter(h => (h.date || h.ny_date || "غير محدد") === day), tradeAmt);
+            const dDiff = Math.round(uDay.totalPnl - aDay.totalPnl);
+            const winnerBadge = dDiff > 0
+              ? `<span class="badge b-pivot">🏆 أنت (+$${Math.abs(dDiff)})</span>`
+              : (dDiff < 0 ? `<span class="badge b-gemini">🤖 جيميناي (+$${Math.abs(dDiff)})</span>` : `<span class="badge b-neu">⚖️ تعادل</span>`);
+            return `
+              <tr>
+                <td style="font-weight:700;color:#fff;">${esc(day)}</td>
+                <td>${uDay.total} (${uDay.wins}✓ / ${uDay.stops}✕)</td>
+                <td style="direction:ltr;font-weight:800;color:${uDay.totalPnl > 0 ? "#34d399" : (uDay.totalPnl < 0 ? "#f87171" : "#cbd5e1")};">${fmtMoney(uDay.totalPnl)}</td>
+                <td>${aDay.total} (${aDay.wins}✓ / ${aDay.stops}✕)</td>
+                <td style="direction:ltr;font-weight:800;color:${aDay.totalPnl > 0 ? "#38bdf8" : (aDay.totalPnl < 0 ? "#f87171" : "#cbd5e1")};">${fmtMoney(aDay.totalPnl)}</td>
+                <td>${winnerBadge}</td>
+              </tr>
+            `;
+          }).join("");
+        }
+      }
+
+      // عرض قناصات جيميناي النشطة حالياً (ai_stocks)
+      const aiStocks = appData.ai_stocks || [];
+      const aiRadarContainer = document.getElementById("aiRadarList");
+      if (aiRadarContainer) {
+        if (!aiStocks.length) {
+          const remBullets = Math.max(0, 3 - aiTodayUsed);
+          aiRadarContainer.innerHTML = `
+            <div class="empty-state" style="grid-column: 1 / -1;">
+              <strong>🔭 جيميناي في وضع الكمين (كاش حالياً)</strong><br/>
+              لم يكتمل شرط الموجة الثانية واسترجاع الـ VWAP مع جفاف البيع في هذه المسحة — القناص لا يدخل صفقات متوسطة الجودة (الرصاصات المتبقية اليوم: ${remBullets} من 3).
+            </div>
+          `;
+        } else {
+          aiRadarContainer.innerHTML = aiStocks.map(s => {
+            const ceExch = s.ce_exchange || "nasdaq";
+            const t15 = s.target10 || (s.entry ? Number((s.entry * 1.15).toFixed(4)) : null);
+            const t30 = s.target20 || (s.entry ? Number((s.entry * 1.30).toFixed(4)) : null);
+            const t60 = s.target30 || (s.entry ? Number((s.entry * 1.60).toFixed(4)) : null);
+            const newsHtml = (s.news || []).slice(0, 2).map(n => {
+              const sentCls = n.sentiment === "positive" ? "b-pos" : (n.sentiment === "negative" ? "b-neg" : "b-neu");
+              const sentTxt = n.sentiment === "positive" ? "إيجابي" : (n.sentiment === "negative" ? "سلبي" : "محايد");
+              return `<a href="${esc(n.link)}" target="_blank" rel="noopener">
+                <span class="badge ${sentCls}" style="margin-left:5px;">${sentTxt}</span>${esc(n.title)}
+              </a>`;
+            }).join("");
+
+            return `
+              <div class="card" style="border-color:rgba(56,189,248,0.45);">
+                <div class="card-top">
+                  <div>
+                    <div class="sym-row">
+                      <span class="sym">${esc(s.symbol)}</span>
+                      <span class="badge b-gemini">🤖 كمين الموجة 2</span>
+                      ${s.confidence_pct ? `<span class="badge b-conf">${esc(s.confidence_pct)}%</span>` : ""}
+                      ${s.short_squeeze ? `<span class="badge b-stop">🔥 شورت مضغوط</span>` : ""}
+                      ${s.has_catalyst ? `<span class="badge b-pos">📰 محفز إيجابي</span>` : ""}
+                    </div>
+                    <div style="font-size:0.78rem;color:var(--muted);margin-top:3px;">${esc(s.name || s.sector || "")}</div>
+                  </div>
+                  <div style="text-align:left;">
+                    <div class="price">${fmtPrice(s.price)}</div>
+                    <div style="font-size:0.72rem;color:var(--muted);">${esc(s.scanned_at || "")}</div>
+                  </div>
+                </div>
+
+                <div class="status-line">${esc(s.status || "")}</div>
+
+                <div class="metrics-grid">
+                  <div class="metric"><span class="lbl">RSI 14</span><span class="val">${esc(s.rsi ?? "—")}</span></div>
+                  <div class="metric"><span class="lbl">VWAP</span><span class="val">${fmtPrice(s.vwap)}</span></div>
+                  <div class="metric"><span class="lbl">EMA 9 (5m)</span><span class="val">${fmtPrice(s.ema9_5m || s.ma20)}</span></div>
+                  <div class="metric"><span class="lbl">الفلوت</span><span class="val">${esc(s.float || "—")}</span></div>
+                  <div class="metric"><span class="lbl">الفوليوم</span><span class="val">${esc(s.volume || "—")}</span></div>
+                  <div class="metric"><span class="lbl">الشورت / الفائدة</span><span class="val">${esc(s.short_avail || "—")} / ${esc(s.borrow_fee || "—")}</span></div>
+                </div>
+
+                <div class="levels-grid">
+                  <div class="lvl-box"><span class="lbl">الدخول</span><span class="val" style="color:#38bdf8;">${fmtPrice(s.entry)}</span></div>
+                  <div class="lvl-box"><span class="lbl">وقف -4.5%</span><span class="val" style="color:#f87171;">${fmtPrice(s.stop)}</span></div>
+                  <div class="lvl-box"><span class="lbl">+15%</span><span class="val" style="color:#2dd4bf;">${fmtPrice(t15)}</span></div>
+                  <div class="lvl-box"><span class="lbl">+30%</span><span class="val" style="color:#34d399;">${fmtPrice(t30)}</span></div>
+                  <div class="lvl-box"><span class="lbl">+60%</span><span class="val" style="color:#d8b4fe;">${fmtPrice(t60)}</span></div>
+                </div>
+
+                ${s.forecast ? `<div class="forecast-box"><strong>${esc(s.confidence_grade || "خطة الكمين")}:</strong> ${esc(s.forecast)}</div>` : ""}
+
+                <div class="links-row">
+                  <a class="ext-link" href="https://www.tradingview.com/chart/?symbol=${encodeURIComponent(s.symbol)}" target="_blank" rel="noopener">📈 TradingView</a>
+                  <a class="ext-link" href="https://chartexchange.com/symbol/${encodeURIComponent(ceExch)}-${encodeURIComponent(s.symbol.toLowerCase())}/borrow-fee/" target="_blank" rel="noopener">📊 ChartExchange</a>
+                  <a class="ext-link" href="https://finance.yahoo.com/quote/${encodeURIComponent(s.symbol)}" target="_blank" rel="noopener">🔎 Yahoo</a>
+                </div>
+
+                ${newsHtml ? `<div class="news-mini">${newsHtml}</div>` : ""}
+              </div>
+            `;
+          }).join("");
+        }
+      }
+
+      // عرض سجل صفقات جيميناي (ai_history)
+      document.getElementById("ahf-all").textContent = aiItems.length;
+      document.getElementById("ahf-wins").textContent = aStat.wins;
+      document.getElementById("ahf-neu").textContent = aStat.neu;
+      document.getElementById("ahf-act").textContent = aStat.act;
+      document.getElementById("ahf-stop").textContent = aStat.stops;
+
+      let filteredAiHist = aiItems;
+      if (activeFilters.aiHist === "wins") {
+        filteredAiHist = aiItems.filter(h => isWinClass(classifyHistoryStatus(h)));
+      } else if (activeFilters.aiHist !== "all") {
+        filteredAiHist = aiItems.filter(h => classifyHistoryStatus(h) === activeFilters.aiHist);
+      }
+
+      const aiHistContainer = document.getElementById("aiHistList");
+      if (aiHistContainer) {
+        aiHistContainer.innerHTML = aiItems.length
+          ? renderDayGroupsHtml(filteredAiHist, tradeAmt)
+          : `<div class="empty-state">لم يسجل جيميناي أي صفقة مغلقة أو نشطة في هذا النطاق بعد — الرصد التلقائي يلتقط الفرص مع المسحات القادمة.</div>`;
+      }
+    }
+
     /* ---------- EXPORT TO EXCEL (تصدير إكسل .xlsx مع احتياطي CSV) ---------- */
     function exportPerformanceToExcel() {
       const history = appData.history || [];
@@ -1990,13 +2530,80 @@
         };
       });
 
+      // 4. جداول التحدي (أنت vs جيميناي)
+      const aiHistory = appData.ai_history || [];
+      const startTs = Number(appData.challenge_started_ts || 0);
+      const userSinceStart = startTs ? history.filter(h => Number(h.scanned_ts || 0) >= startTs) : history;
+      const aiSinceStart = startTs ? aiHistory.filter(h => Number(h.scanned_ts || 0) >= startTs) : aiHistory;
+      const uCh = summarizeFighterMetrics(userSinceStart, tradeAmt);
+      const aCh = summarizeFighterMetrics(aiSinceStart, tradeAmt);
+
+      const challengeSummaryRows = [
+        {
+          "المتنافس": "استراتيجيتك (3 مسارات)",
+          "إجمالي الصفقات": uCh.total,
+          "الرابح": uCh.wins,
+          "ضرب الوقف": uCh.stops,
+          "محايد / تعادل": uCh.neu,
+          "نشط": uCh.act,
+          "نسبة النجاح الصافية %": uCh.winRatePct != null ? uCh.winRatePct + "%" : "—",
+          "صافي المغلق ($)": Number(uCh.closedPnl.toFixed(2)),
+          "العائم المفتوح ($)": Number(uCh.openPnl.toFixed(2)),
+          "الإجمالي الصافي ($)": Number(uCh.totalPnl.toFixed(2))
+        },
+        {
+          "المتنافس": "جيميناي (كمين الموجة 2)",
+          "إجمالي الصفقات": aCh.total,
+          "الرابح": aCh.wins,
+          "ضرب الوقف": aCh.stops,
+          "محايد / تعادل": aCh.neu,
+          "نشط": aCh.act,
+          "نسبة النجاح الصافية %": aCh.winRatePct != null ? aCh.winRatePct + "%" : "—",
+          "صافي المغلق ($)": Number(aCh.closedPnl.toFixed(2)),
+          "العائم المفتوح ($)": Number(aCh.openPnl.toFixed(2)),
+          "الإجمالي الصافي ($)": Number(aCh.totalPnl.toFixed(2))
+        }
+      ];
+
+      const aiHistRows = [...aiHistory]
+        .sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")))
+        .map(h => {
+          const cls = classifyHistoryStatus(h);
+          const simPct = calcTradeSimPct(h);
+          const simUsd = Number((tradeAmt * (simPct / 100)).toFixed(2));
+          return {
+            "التاريخ": h.date || "",
+            "وقت الرصد": h.scanned_at || "",
+            "فترة السوق": h.session_label || getTradeSessionPlain(h),
+            "الرمز": h.symbol || "",
+            "الاستراتيجية": "كمين جيميناي (الموجة 2)",
+            "الحالة": h.status || "",
+            "سعر الإشارة": h.signal_price ?? "",
+            "سعر الدخول": h.entry ?? "",
+            "الوقف (-4.5% / متحرك)": h.stop ?? "",
+            "هدف +15%": h.target10 ?? "",
+            "هدف +30%": h.target20 ?? "",
+            "هدف +60%": h.target30 ?? "",
+            "السعر الحالي": h.current_price ?? "",
+            "التغير %": h.change_pct ?? 0,
+            "أعلى صعود %": h.max_pct ?? 0,
+            "النسبة المحققة %": Number(simPct.toFixed(1)),
+            [`الربح/الخسارة ($) على ${tradeAmt}$`]: simUsd,
+            "مغلقة؟": h.closed ? "نعم" : "لا"
+          };
+        });
+
       if (window.XLSX) {
         const wb = XLSX.utils.book_new();
         const wsHist = XLSX.utils.json_to_sheet(histRows.length ? histRows : [{ "ملاحظة": "لا توجد صفقات في مستوانا حالياً" }]);
+        const wsChallenge = XLSX.utils.json_to_sheet(challengeSummaryRows);
+        const wsAiHist = XLSX.utils.json_to_sheet(aiHistRows.length ? aiHistRows : [{ "ملاحظة": "لا توجد صفقات لجيميناي بعد" }]);
         const wsDiag = XLSX.utils.json_to_sheet(sessDiagRows.length ? sessDiagRows : [{ "ملاحظة": "لا توجد بيانات فترات بعد" }]);
         const wsDaily = XLSX.utils.json_to_sheet(dailyRows.length ? dailyRows : [{ "ملاحظة": "لا توجد بيانات يومية" }]);
         const wsRadar = XLSX.utils.json_to_sheet(radarRows.length ? radarRows : [{ "ملاحظة": "لا توجد أسهم نشطة في الرادار حالياً" }]);
         XLSX.utils.book_append_sheet(wb, wsHist, "سجل مستوانا");
+        XLSX.utils.book_append_sheet(wb, wsChallenge, "مواجهة التحدي");
+        XLSX.utils.book_append_sheet(wb, wsAiHist, "صفقات جيميناي");
         XLSX.utils.book_append_sheet(wb, wsDiag, "تحليل الفترات والمسارات");
         XLSX.utils.book_append_sheet(wb, wsDaily, "ملخص الأيام والربح");
         XLSX.utils.book_append_sheet(wb, wsRadar, "الرادار الحالي");
@@ -2717,9 +3324,16 @@
       });
     }
 
+    bindFilters("challengeScopeFilters", "challengeScope", renderChallenge);
+    bindFilters("aiHistFilters", "aiHist", renderChallenge);
+
     const exportBtn = document.getElementById("exportExcelBtn");
     if (exportBtn) {
       exportBtn.addEventListener("click", exportPerformanceToExcel);
+    }
+    const exportChallengeBtn = document.getElementById("exportChallengeBtn");
+    if (exportChallengeBtn) {
+      exportChallengeBtn.addEventListener("click", exportPerformanceToExcel);
     }
     bindFilters("ipoFilters", "ipo", renderIpos);
     bindFilters("earnFilters", "earn", renderEarnings);
