@@ -1,7 +1,7 @@
 {
   "date": "2026-12-17",
   "ny_date": "2026-12-17",
-  "updated_at": "2026-12-17 | 02:21 PM بتوقيت السعودية (بري-ماركت (Pre-Market))",
+  "updated_at": "2026-12-17 | 02:40 PM بتوقيت السعودية (بري-ماركت (Pre-Market))",
   "session": "بري-ماركت (Pre-Market)",
   "stocks": [
     {
@@ -32,7 +32,7 @@
       "target20": 1.21,
       "target30": 1.31,
       "sector": "Transportation",
-      "scanned_at": "02:22 PM",
+      "scanned_at": "02:41 PM",
       "news": [
         {
           "title": "تضيف شركة Robin Energy تعرضًا لقطاع ناقلات النفط العملاقة",
@@ -71,7 +71,7 @@
     {
       "symbol": "FCHL",
       "name": "Fitness Champs Holdings Limited",
-      "price": 0.55,
+      "price": 0.553,
       "track": "pivot",
       "status": "تطرف بيعي حاد (ذيل سفلي / مطرقة + جفاف سيولة + تباطؤ MACD)",
       "session": "pre",
@@ -83,20 +83,20 @@
       "macd_bullish": true,
       "red_flag": false,
       "float": "1.27M",
-      "volume": "6K",
+      "volume": "7K",
       "float_rotation": 0.01,
       "r1": 0.604,
       "breakdown_head": 0.678,
       "former_runner": true,
       "max_spike": 69.0,
       "ce_exchange": "nasdaq",
-      "entry": 0.528,
-      "stop": 0.486,
-      "target10": 0.581,
-      "target20": 0.634,
-      "target30": 0.686,
+      "entry": 0.531,
+      "stop": 0.489,
+      "target10": 0.584,
+      "target20": 0.637,
+      "target30": 0.69,
       "sector": "Commercial Services",
-      "scanned_at": "02:22 PM",
+      "scanned_at": "02:41 PM",
       "news": [
         {
           "title": "ستقوم FCHL بتوحيد الأسهم في 3 ديسمبر 2026",
@@ -130,17 +130,17 @@
       "score": 93.0,
       "confidence_pct": 85,
       "confidence_grade": "A+ (ارتكاز مكتمل)",
-      "forecast": "توقع ارتداد فني نحو $0.634 (+20%) ومقاومة $0.604، بشرط تماسك السعر في منطقة الطلب ($0.528) وعدم كسر وقف $0.486. (⚠️ سيولة جافة جداً - استخدم أمر محدد Limit)"
+      "forecast": "توقع ارتداد فني نحو $0.637 (+20%) ومقاومة $0.604، بشرط تماسك السعر في منطقة الطلب ($0.531) وعدم كسر وقف $0.489. (⚠️ سيولة جافة جداً - استخدم أمر محدد Limit)"
     },
     {
       "symbol": "SDOT",
       "name": "Sadot Group Inc.",
-      "price": 1.15,
+      "price": 1.145,
       "track": "pivot",
       "status": "تطرف بيعي حاد (شمعة دوجي + جفاف سيولة + تباطؤ MACD)",
       "session": "pre",
       "power_hour": false,
-      "rsi": 23.9,
+      "rsi": 23.8,
       "ma20": 2.474,
       "vwap": 1.156,
       "rvol": 0.07,
@@ -154,13 +154,13 @@
       "former_runner": true,
       "max_spike": 268.0,
       "ce_exchange": "nasdaq",
-      "entry": 1.104,
-      "stop": 1.016,
-      "target10": 1.214,
-      "target20": 1.325,
-      "target30": 1.435,
+      "entry": 1.099,
+      "stop": 1.011,
+      "target10": 1.209,
+      "target20": 1.319,
+      "target30": 1.429,
       "sector": "Consumer Services",
-      "scanned_at": "02:22 PM",
+      "scanned_at": "02:41 PM",
       "news": [
         {
           "title": "مجموعة Sadot تقدم تحديثًا بشأن دمج منصات تكنولوجيا SalesIQ وTradeIQ وTradeOS ضمن عمليات تداول السلع الخاصة بها",
@@ -194,71 +194,7 @@
       "score": 93.0,
       "confidence_pct": 85,
       "confidence_grade": "A+ (ارتكاز مكتمل)",
-      "forecast": "توقع ارتداد فني نحو $1.325 (+20%) ومقاومة $1.25، بشرط تماسك السعر في منطقة الطلب ($1.104) وعدم كسر وقف $1.016. (⚠️ سيولة جافة جداً - استخدم أمر محدد Limit)"
-    },
-    {
-      "symbol": "FGL",
-      "name": "Founder Group Ltd",
-      "price": 0.695,
-      "track": "momentum",
-      "status": "زخم صاعد (+24%)",
-      "session": "pre",
-      "power_hour": false,
-      "rsi": 50.1,
-      "ma20": 0.723,
-      "vwap": 0.682,
-      "rvol": 0.17,
-      "macd_bullish": true,
-      "red_flag": false,
-      "float": "965K",
-      "volume": "3.58M",
-      "float_rotation": 51.16,
-      "r1": 0.747,
-      "breakdown_head": 0.824,
-      "former_runner": true,
-      "max_spike": 179.0,
-      "ce_exchange": "nasdaq",
-      "entry": 0.685,
-      "stop": 0.617,
-      "target10": 0.754,
-      "target20": 0.822,
-      "target30": 0.891,
-      "sector": "Engineering & Construction",
-      "scanned_at": "12:20 PM",
-      "news": [
-        {
-          "title": "المجموعة المؤسسية تعمل على تسريع استراتيجية ملكية أصول الطاقة الشمسية من خلال برنامج استثماري مقترح بقيمة 100 مليون دولار أمريكي",
-          "title_en": "Founder Group Accelerates Solar Asset Ownership Strategy with Proposed US$100 Million Investment Program",
-          "sentiment": "positive",
-          "publisher": "GlobeNewswire Inc.",
-          "published_at": "2026-12-04 | 11:30 PM",
-          "link": "https://www.globenewswire.com/news-release/2026/12/04/3415842/0/en/founder-group-accelerates-solar-asset-ownership-strategy-with-proposed-us-100-million-investment-program.html"
-        },
-        {
-          "title": "تعلن مجموعة Founder عن الاستثمار في Nichcom Go Sdn. Bhd.، مشغل شبكة شحن المركبات الكهربائية SpacePlus، لتوسيع الريادة في السوق في صناعة المركبات الكهربائية",
-          "title_en": "Founder Group Announces Investment in Nichcom Go Sdn. Bhd., Operator of SpacePlus EV Charging Network, to Expand Market Leadership in EV Industry",
-          "sentiment": "positive",
-          "publisher": "GlobeNewswire Inc.",
-          "published_at": "2026-08-25 | 03:30 PM",
-          "link": "https://www.globenewswire.com/news-release/2026/08/25/3350451/0/en/founder-group-announces-investment-in-nichcom-go-sdn-bhd-operator-of-spaceplus-ev-charging-network-to-expand-market-leadership-in-ev-industry.html"
-        },
-        {
-          "title": "Founder Group Limited تمتلك 500 مليون جنيه إسترليني EPC، وتحصل على LSS5 PETRA 5.5 جنيهات إسترلينية",
-          "title_en": "Founder Group Limited 斩获 500 万美元 EPC 大单，将承建马来西亚 LSS5 PETRA 计划下的 5.5 兆瓦太阳能发电厂",
-          "sentiment": "positive",
-          "publisher": "GlobeNewswire Inc.",
-          "published_at": "2026-03-16 | 08:34 PM",
-          "link": "https://www.globenewswire.com/news-release/2026/03/16/3256593/0/zh-hans/Founder-Group-Limited-%E6%96%A9%E8%8E%B7-500-%E4%B8%87%E7%BE%8E%E5%85%83-EPC-%E5%A4%A7%E5%8D%95-%E5%B0%86%E6%89%BF%E5%BB%BA%E9%A9%AC%E6%9D%A5%E8%A5%BF%E4%BA%9A-LSS5-PETRA-%E8%AE%A1%E5%88%92%E4%B8%8B%E7%9A%84-5-5-%E5%85%86%E7%93%A6%E5%A4%AA%E9%98%B3%E8%83%BD%E5%8F%91%E7%94%B5%E5%8E%82.html"
-        }
-      ],
-      "short_avail": "100K",
-      "short_avail_num": 100000,
-      "borrow_fee": "778.4%",
-      "borrow_fee_num": 778.4,
-      "score": 80.0,
-      "confidence_pct": 80,
-      "confidence_grade": "A (زخم قوي)",
-      "forecast": "توقع استمرار الموجة نحو هدف $0.822 (+20%)، بشرط الثبات أعلى VWAP ($0.682) وعدم كسر وقف $0.617."
+      "forecast": "توقع ارتداد فني نحو $1.319 (+20%) ومقاومة $1.25، بشرط تماسك السعر في منطقة الطلب ($1.099) وعدم كسر وقف $1.011. (⚠️ سيولة جافة جداً - استخدم أمر محدد Limit)"
     },
     {
       "symbol": "EDBL",
@@ -323,6 +259,45 @@
       "confidence_pct": 80,
       "confidence_grade": "A (زخم قوي)",
       "forecast": "توقع استمرار الموجة نحو هدف $2.034 (+20%)، بشرط الثبات أعلى VWAP ($1.647) وعدم كسر وقف $1.526."
+    },
+    {
+      "symbol": "BTDL",
+      "name": "BTDL",
+      "price": 0.65,
+      "track": "momentum",
+      "status": "بداية انطلاقة زخم (+17%)",
+      "session": "pre",
+      "power_hour": false,
+      "rsi": 48.7,
+      "ma20": 0.804,
+      "vwap": 0.65,
+      "rvol": 0.95,
+      "macd_bullish": true,
+      "red_flag": false,
+      "float": "—",
+      "volume": "299K",
+      "float_rotation": 0.0,
+      "r1": 0.71,
+      "breakdown_head": 0.75,
+      "former_runner": true,
+      "max_spike": 58.0,
+      "ce_exchange": "nasdaq",
+      "entry": 0.65,
+      "stop": 0.585,
+      "target10": 0.715,
+      "target20": 0.78,
+      "target30": 0.845,
+      "sector": "غير محدد",
+      "scanned_at": "02:41 PM",
+      "news": [],
+      "short_avail": "200K",
+      "short_avail_num": 200000,
+      "borrow_fee": "38.2%",
+      "borrow_fee_num": 38.2,
+      "score": 76.0,
+      "confidence_pct": 78,
+      "confidence_grade": "A (زخم قوي)",
+      "forecast": "توقع استمرار الموجة نحو هدف $0.78 (+20%)، بشرط الثبات أعلى VWAP ($0.65) وعدم كسر وقف $0.585."
     },
     {
       "symbol": "PLAY",
@@ -437,7 +412,7 @@
     },
     {
       "symbol": "NPIXY",
-      "title": "نورثلاند باور تطور استراتيجية إعادة تدوير رأس المال من خلال اتفاقية لبيع اثنين من أصول طاقة الرياح البرية في نيويورك مقابل 110 مليون دولار أمريكي من العائدات النقدية",
+      "title": "نورثلاند باور تطور استراتيجية إعادة تدوير رأس المال من خلال اتفاق لبيع اثنين من أصول طاقة الرياح البرية في نيويورك مقابل 110 مليون دولار أمريكي من العائدات النقدية",
       "title_en": "Northland Power Advances Capital Recycling Strategy With Agreement to Sell Two New York Onshore Wind Assets for US$110 Million of Cash Proceeds",
       "sentiment": "positive",
       "publisher": "GlobeNewswire Inc.",
@@ -618,6 +593,27 @@
   ],
   "history": [
     {
+      "symbol": "BTDL",
+      "track": "momentum",
+      "session": "pre",
+      "session_label": "بري-ماركت",
+      "date": "2026-12-17",
+      "ny_date": "2026-12-17",
+      "scanned_at": "02:41 PM",
+      "scanned_ts": 1797507703,
+      "signal_price": 0.65,
+      "entry": 0.65,
+      "stop": 0.585,
+      "target10": 0.715,
+      "target20": 0.78,
+      "target30": 0.845,
+      "current_price": 0.65,
+      "change_pct": 0.0,
+      "max_pct": 0.0,
+      "status": "نشط",
+      "closed": false
+    },
+    {
       "symbol": "EDBL",
       "track": "momentum",
       "session": "pre",
@@ -695,8 +691,8 @@
       "target10": 0.778,
       "target20": 0.848,
       "target30": 0.919,
-      "current_price": 0.695,
-      "change_pct": -1.7,
+      "current_price": 0.696,
+      "change_pct": -1.6,
       "max_pct": 0.0,
       "status": "نشط",
       "closed": false
@@ -716,8 +712,8 @@
       "target10": 1.276,
       "target20": 1.392,
       "target30": 1.508,
-      "current_price": 1.15,
-      "change_pct": -0.9,
+      "current_price": 1.145,
+      "change_pct": -1.3,
       "max_pct": 3.4,
       "status": "نشط",
       "closed": false
@@ -737,8 +733,8 @@
       "target10": 0.608,
       "target20": 0.664,
       "target30": 0.719,
-      "current_price": 0.55,
-      "change_pct": -0.5,
+      "current_price": 0.553,
+      "change_pct": 0.0,
       "max_pct": 0.0,
       "status": "نشط",
       "closed": false
@@ -770,25 +766,25 @@
       "symbol": "AMIX",
       "company": "Autonomix Medical Inc",
       "date": "2026-12-17",
-      "priceRange": "السعر الحالي: $1.45",
+      "priceRange": "السعر الحالي: $1.42",
       "exchange": "إدراج جديد",
       "float": "1.92M"
-    },
-    {
-      "symbol": "RETO",
-      "company": "ReTo Eco-Solutions Inc",
-      "date": "2026-12-17",
-      "priceRange": "السعر الحالي: $0.16",
-      "exchange": "إدراج جديد",
-      "float": "32.88M"
     },
     {
       "symbol": "WIMI",
       "company": "Wimi Hologram Cloud Inc",
       "date": "2026-12-17",
-      "priceRange": "السعر الحالي: $0.50",
+      "priceRange": "السعر الحالي: $0.54",
       "exchange": "إدراج جديد",
       "float": "15.30M"
+    },
+    {
+      "symbol": "RETO",
+      "company": "ReTo Eco-Solutions Inc",
+      "date": "2026-12-17",
+      "priceRange": "السعر الحالي: $0.15",
+      "exchange": "إدراج جديد",
+      "float": "32.88M"
     },
     {
       "symbol": "XPON",
@@ -802,33 +798,9 @@
       "symbol": "NUR",
       "company": "Nuran Wireless Inc",
       "date": "2026-12-17",
-      "priceRange": "السعر الحالي: $0.24",
+      "priceRange": "السعر الحالي: $0.23",
       "exchange": "إدراج جديد",
       "float": "7.72M"
-    },
-    {
-      "symbol": "ITOC",
-      "company": "iTonic Holdings Ltd",
-      "date": "2026-12-17",
-      "priceRange": "السعر الحالي: $1.82",
-      "exchange": "إدراج جديد",
-      "float": "6.04M"
-    },
-    {
-      "symbol": "RZAI",
-      "company": "Roze AI Inc",
-      "date": "2026-12-17",
-      "priceRange": "السعر الحالي: $1.35",
-      "exchange": "إدراج جديد",
-      "float": "44.91M"
-    },
-    {
-      "symbol": "MYSE",
-      "company": "Myseum.AI Inc",
-      "date": "2026-12-17",
-      "priceRange": "السعر الحالي: $0.67",
-      "exchange": "إدراج جديد",
-      "float": "4.90M"
     },
     {
       "symbol": "ENSC",
@@ -903,6 +875,14 @@
       "float": "12.65M"
     },
     {
+      "symbol": "ESYN",
+      "company": "EnerSyn Global Inc",
+      "date": "2026-12-17",
+      "priceRange": "السعر الحالي: $1.11",
+      "exchange": "إدراج جديد",
+      "float": "277K"
+    },
+    {
       "symbol": "CXAI",
       "company": "CXApp Inc",
       "date": "2026-12-17",
@@ -911,10 +891,26 @@
       "float": "2.42M"
     },
     {
+      "symbol": "NMRA",
+      "company": "Neumora Therapeutics Inc",
+      "date": "2026-12-17",
+      "priceRange": "السعر الحالي: $0.22",
+      "exchange": "إدراج جديد",
+      "float": "79.62M"
+    },
+    {
+      "symbol": "FBGL",
+      "company": "FBS Global Ltd",
+      "date": "2026-12-17",
+      "priceRange": "السعر الحالي: $1.46",
+      "exchange": "إدراج جديد",
+      "float": "6.58M"
+    },
+    {
       "symbol": "MSTR",
       "company": "Strategy Inc",
       "date": "2026-12-17",
-      "priceRange": "أبرز تحرك Nasdaq-100 (7.22%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (7.09%)",
       "exchange": "Nasdaq-100",
       "float": "361.63M"
     },
@@ -922,7 +918,7 @@
       "symbol": "ARM",
       "company": "Arm Holdings Plc ADR",
       "date": "2026-12-17",
-      "priceRange": "أبرز تحرك Nasdaq-100 (6.23%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (6.07%)",
       "exchange": "Nasdaq-100",
       "float": "1.07B"
     },
@@ -930,7 +926,7 @@
       "symbol": "NVDA",
       "company": "NVIDIA Corp",
       "date": "2026-12-17",
-      "priceRange": "أبرز تحرك Nasdaq-100 (5.79%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (5.10%)",
       "exchange": "Nasdaq-100",
       "float": "23.15B"
     },
@@ -938,7 +934,7 @@
       "symbol": "ALAB",
       "company": "Astera Labs Inc",
       "date": "2026-12-17",
-      "priceRange": "أبرز تحرك Nasdaq-100 (5.14%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (4.98%)",
       "exchange": "Nasdaq-100",
       "float": "155.03M"
     },
@@ -946,7 +942,7 @@
       "symbol": "SNDK",
       "company": "Sandisk Corp",
       "date": "2026-12-17",
-      "priceRange": "أبرز تحرك Nasdaq-100 (5.02%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (4.58%)",
       "exchange": "Nasdaq-100",
       "float": "140.85M"
     },
@@ -954,17 +950,17 @@
       "symbol": "LRCX",
       "company": "Lam Research Corp",
       "date": "2026-12-17",
-      "priceRange": "أبرز تحرك Nasdaq-100 (4.90%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (4.34%)",
       "exchange": "Nasdaq-100",
       "float": "1.25B"
     },
     {
-      "symbol": "TER",
-      "company": "Teradyne Inc",
+      "symbol": "STX",
+      "company": "Seagate Technology Holdings Plc",
       "date": "2026-12-17",
-      "priceRange": "أبرز تحرك Nasdaq-100 (4.76%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (4.24%)",
       "exchange": "Nasdaq-100",
-      "float": "155.93M"
+      "float": "229.12M"
     }
   ],
   "earnings": [
@@ -1014,15 +1010,6 @@
       "sentiment": "negative"
     },
     {
-      "symbol": "KEP",
-      "date": "2026-12-17",
-      "time": "غير محدد",
-      "eps": "$1.17",
-      "lastYearEps": "$2.11",
-      "revenue": "$13,006,192,600",
-      "sentiment": "negative"
-    },
-    {
       "symbol": "FDS",
       "date": "2026-12-17",
       "time": "قبل افتتاح السوق",
@@ -1057,6 +1044,15 @@
       "lastYearEps": "$0.49",
       "revenue": "$1,182,708,860",
       "sentiment": "negative"
+    },
+    {
+      "symbol": "AVO",
+      "date": "2026-12-17",
+      "time": "بعد إغلاق السوق",
+      "eps": "$0.33",
+      "lastYearEps": "$0.27",
+      "revenue": "$974,983,870",
+      "sentiment": "positive"
     },
     {
       "symbol": "CCL",
