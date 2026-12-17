@@ -1,7 +1,7 @@
 {
   "date": "2026-12-17",
   "ny_date": "2026-12-17",
-  "updated_at": "2026-12-17 | 09:20 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "updated_at": "2026-12-17 | 11:49 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "stocks": [
     {
@@ -14,7 +14,7 @@
       "power_hour": false,
       "rsi": 10.5,
       "ma20": 4.856,
-      "vwap": 1.253,
+      "vwap": 1.247,
       "rvol": 5.11,
       "macd_bullish": true,
       "red_flag": false,
@@ -32,7 +32,7 @@
       "target20": 1.525,
       "target30": 1.652,
       "sector": "Industrial Services",
-      "scanned_at": "09:20 AM",
+      "scanned_at": "11:49 AM",
       "news": [
         {
           "title": "شركة روزن للمحاماة، P.A. وPomerantz LLP تعلنان عن تسوية الدعوى الجماعية المقترحة نيابة عن مشتري أسهم Golden Heaven Group Holdings Ltd. - GDHG",
@@ -66,7 +66,7 @@
       "score": 95.0,
       "confidence_pct": 86,
       "confidence_grade": "A+ (زخم قيادي)",
-      "forecast": "توقع استمرار الموجة نحو هدف $1.525 (+20%)، بشرط الثبات أعلى VWAP ($1.253) وعدم كسر وقف $1.144."
+      "forecast": "توقع استمرار الموجة نحو هدف $1.525 (+20%)، بشرط الثبات أعلى VWAP ($1.247) وعدم كسر وقف $1.144."
     },
     {
       "symbol": "RBNE",
@@ -78,7 +78,7 @@
       "power_hour": false,
       "rsi": 5.9,
       "ma20": 1.648,
-      "vwap": 1.01,
+      "vwap": 1.023,
       "rvol": 0.47,
       "macd_bullish": true,
       "red_flag": false,
@@ -96,7 +96,7 @@
       "target20": 1.232,
       "target30": 1.335,
       "sector": "Transportation",
-      "scanned_at": "09:20 AM",
+      "scanned_at": "11:49 AM",
       "news": [
         {
           "title": "تضيف شركة Robin Energy تعرضًا لقطاع ناقلات النفط العملاقة",
@@ -160,7 +160,7 @@
       "target20": 0.647,
       "target30": 0.701,
       "sector": "Commercial Services",
-      "scanned_at": "09:20 AM",
+      "scanned_at": "11:49 AM",
       "news": [
         {
           "title": "ستقوم FCHL بتوحيد الأسهم في 3 ديسمبر 2026",
@@ -206,7 +206,7 @@
       "power_hour": false,
       "rsi": 23.9,
       "ma20": 2.474,
-      "vwap": 1.145,
+      "vwap": 1.16,
       "rvol": 0.25,
       "macd_bullish": true,
       "red_flag": false,
@@ -224,7 +224,7 @@
       "target20": 1.325,
       "target30": 1.435,
       "sector": "Consumer Services",
-      "scanned_at": "09:20 AM",
+      "scanned_at": "11:49 AM",
       "news": [
         {
           "title": "مجموعة Sadot تقدم تحديثًا بشأن دمج منصات تكنولوجيا SalesIQ وTradeIQ وTradeOS ضمن عمليات تداول السلع الخاصة بها",
@@ -261,70 +261,6 @@
       "forecast": "توقع ارتداد فني نحو $1.325 (+20%) ومقاومة $1.25، بشرط تماسك السعر في منطقة الطلب ($1.104) وعدم كسر وقف $1.016."
     },
     {
-      "symbol": "YMAT",
-      "name": "J-Star Holding Co., Ltd.",
-      "price": 2.0,
-      "track": "momentum",
-      "status": "بداية انطلاقة زخم (+10%)",
-      "session": "closed",
-      "power_hour": false,
-      "rsi": 11.8,
-      "ma20": 5.651,
-      "vwap": 2.021,
-      "rvol": 4.83,
-      "macd_bullish": true,
-      "red_flag": false,
-      "float": "1.78M",
-      "volume": "8.24M",
-      "float_rotation": 4.63,
-      "r1": 2.16,
-      "breakdown_head": 2.16,
-      "former_runner": true,
-      "max_spike": 248.0,
-      "ce_exchange": "nasdaq",
-      "entry": 2.021,
-      "stop": 1.819,
-      "target10": 2.223,
-      "target20": 2.425,
-      "target30": 2.627,
-      "sector": "Producer Manufacturing",
-      "scanned_at": "09:20 AM",
-      "news": [
-        {
-          "title": "شركة جي ستار القابضة المحدودة تستعيد التزامها بالحد الأدنى لمتطلبات الأسهم العامة في بورصة ناسداك",
-          "title_en": "J-Star Holding Co., Ltd. Regains Compliance with Nasdaq Minimum Publicly Held Shares Requirement",
-          "sentiment": "positive",
-          "publisher": "GlobeNewswire Inc.",
-          "published_at": "2026-12-17 | 01:00 AM",
-          "link": "https://www.globenewswire.com/news-release/2026/12/16/3423172/0/en/j-star-holding-co-ltd-regains-compliance-with-nasdaq-minimum-publicly-held-shares-requirement.html"
-        },
-        {
-          "title": "شركة J-Star Holding Co., Ltd. تتلقى إشعار ناسداك بخصوص الحد الأدنى من النقص في الأسهم العامة",
-          "title_en": "J-Star Holding Co., Ltd. Receives Nasdaq Notification Regarding Minimum Publicly Held Shares Deficiency",
-          "sentiment": "negative",
-          "publisher": "GlobeNewswire Inc.",
-          "published_at": "2026-12-12 | 01:00 AM",
-          "link": "https://www.globenewswire.com/news-release/2026/12/11/3420263/0/en/j-star-holding-co-ltd-receives-nasdaq-notification-regarding-minimum-publicly-held-shares-deficiency.html"
-        },
-        {
-          "title": "تعلن شركة J-Star Holding Co., Ltd عن تاريخ سريان توحيد أسهم 1 مقابل 10",
-          "title_en": "J-Star Holding Co., Ltd Announces Effective Date of 1-for-10 Share Consolidation",
-          "sentiment": "neutral",
-          "publisher": "GlobeNewswire Inc.",
-          "published_at": "2026-12-03 | 05:00 PM",
-          "link": "https://www.globenewswire.com/news-release/2026/12/03/3414767/0/en/j-star-holding-co-ltd-announces-effective-date-of-1-for-10-share-consolidation.html"
-        }
-      ],
-      "short_avail": "1K",
-      "short_avail_num": 1000,
-      "borrow_fee": "463.0%",
-      "borrow_fee_num": 463.0,
-      "score": 88.0,
-      "confidence_pct": 83,
-      "confidence_grade": "A+ (زخم قيادي)",
-      "forecast": "توقع استمرار الموجة نحو هدف $2.425 (+20%)، بشرط الثبات أعلى VWAP ($2.021) وعدم كسر وقف $1.819."
-    },
-    {
       "symbol": "CISS",
       "name": "C3is Inc.",
       "price": 1.42,
@@ -352,7 +288,7 @@
       "target20": 1.67,
       "target30": 1.81,
       "sector": "Transportation",
-      "scanned_at": "09:20 AM",
+      "scanned_at": "11:49 AM",
       "news": [
         {
           "title": "C3is: 3 نقاط رئيسية للمستثمرين على المدى الطويل",
@@ -379,17 +315,189 @@
           "link": "https://www.globenewswire.com/news-release/2026/11/05/3396493/0/en/c3is-inc-announces-reverse-stock-split.html"
         }
       ],
-      "short_avail": "80K",
-      "short_avail_num": 80000,
+      "short_avail": "85K",
+      "short_avail_num": 85000,
       "borrow_fee": "153.4%",
       "borrow_fee_num": 153.4,
       "score": 85.0,
       "confidence_pct": 82,
       "confidence_grade": "A+ (زخم قيادي)",
       "forecast": "توقع استمرار الموجة نحو هدف $1.67 (+20%)، بشرط الثبات أعلى VWAP ($1.291) وعدم كسر وقف $1.253."
+    },
+    {
+      "symbol": "TPET",
+      "name": "Trio Petroleum Corp.",
+      "price": 1.48,
+      "track": "momentum",
+      "status": "بداية انطلاقة زخم (+8%)",
+      "session": "closed",
+      "power_hour": false,
+      "rsi": 38.9,
+      "ma20": 1.641,
+      "vwap": 1.392,
+      "rvol": 5.48,
+      "macd_bullish": true,
+      "red_flag": false,
+      "float": "5.04M",
+      "volume": "875K",
+      "float_rotation": 0.17,
+      "r1": 1.56,
+      "breakdown_head": 1.68,
+      "former_runner": false,
+      "max_spike": 29.0,
+      "ce_exchange": "nyseamerican",
+      "entry": 1.45,
+      "stop": 1.305,
+      "target10": 1.595,
+      "target20": 1.74,
+      "target30": 1.885,
+      "sector": "Energy Minerals",
+      "scanned_at": "11:49 AM",
+      "news": [
+        {
+          "title": "تعلن شركة TRIO PETROLEUM عن استحواذها على LLOYDMINSTER مع بئر نفط CUMMINGS متعدد الأطراف وفرصة نمو إنتاج الآبار",
+          "title_en": "TRIO PETROLEUM ANNOUNCES LLOYDMINSTER ACQUISITION WITH CUMMINGS MULTILATERAL OIL WELL AND WORKOVER PRODUCTION GROWTH OPPORTUNITY",
+          "sentiment": "positive",
+          "publisher": "GlobeNewswire Inc.",
+          "published_at": "2026-09-30 | 03:00 PM",
+          "link": "https://www.globenewswire.com/news-release/2026/09/30/3371803/0/en/trio-petroleum-announces-lloydminster-acquisition-with-cummings-multilateral-oil-well-and-workover-production-growth-opportunity.html"
+        },
+        {
+          "title": "تصدر شركة Trio Petroleum Corp إشعارًا بإجراءات الوساطة والوكلاء قبل الاجتماع السنوي في 21 مايو 2026",
+          "title_en": "Trio Petroleum Corp Issues Broker-Dealer Action Notice Ahead of May 21, 2026 Annual Meeting",
+          "sentiment": "neutral",
+          "publisher": "GlobeNewswire Inc.",
+          "published_at": "2026-05-20 | 03:00 PM",
+          "link": "https://www.globenewswire.com/news-release/2026/05/20/3298387/0/en/Trio-Petroleum-Corp-Issues-Broker-Dealer-Action-Notice-Ahead-of-May-21-2026-Annual-Meeting.html"
+        },
+        {
+          "title": "تعلن شركة TRIO PETROLEUM CORP عن مبادرة التوسع الاستراتيجي في أعقاب زيادة رأس المال الناجحة وتشجع دعم المساهمين في الاجتماع السنوي الحادي والعشرين في مايو",
+          "title_en": "TRIO PETROLEUM CORP ANNOUNCES STRATEGIC EXPANSION INITIATIVE FOLLOWING SUCCESSFUL CAPITAL RAISE AND ENCOURAGES STOCKHOLDER SUPPORT AT MAY 21ST ANNUAL MEETING",
+          "sentiment": "positive",
+          "publisher": "GlobeNewswire Inc.",
+          "published_at": "2026-05-11 | 03:00 PM",
+          "link": "https://www.globenewswire.com/news-release/2026/05/11/3291800/0/en/TRIO-PETROLEUM-CORP-ANNOUNCES-STRATEGIC-EXPANSION-INITIATIVE-FOLLOWING-SUCCESSFUL-CAPITAL-RAISE-AND-ENCOURAGES-STOCKHOLDER-SUPPORT-AT-MAY-21ST-ANNUAL-MEETING.html"
+        }
+      ],
+      "short_avail": "35K",
+      "short_avail_num": 35000,
+      "borrow_fee": "15.7%",
+      "borrow_fee_num": 15.7,
+      "score": 77.0,
+      "confidence_pct": 79,
+      "confidence_grade": "A (زخم قوي)",
+      "forecast": "توقع استمرار الموجة نحو هدف $1.74 (+20%)، بشرط الثبات أعلى VWAP ($1.392) وعدم كسر وقف $1.305."
     }
   ],
   "news": [
+    {
+      "symbol": "TTC",
+      "title": "3 أشياء يجب أن يعرفها المستثمرون عن الربع الرابع من تورو",
+      "title_en": "3 Things Investors Should Know About Toro's Q4",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-17 | 10:51 AM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/17/toro-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "AMZN",
+      "title": "الاتحاد الدولي للسيارات يتوج أبطال العالم لعام 2026 في حفل توزيع جوائز شنغهاي المذهل",
+      "title_en": "FIA Crowns 2026 World Champions at Spectacular Shanghai Awards Show",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-17 | 10:51 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/17/3423274/0/en/fia-crowns-2026-world-champions-at-spectacular-shanghai-awards-show.html"
+    },
+    {
+      "symbol": "HEI",
+      "title": "3 أشياء يجب أن يعرفها المستثمرون عن الربع الرابع من HEICO",
+      "title_en": "3 Things Investors Should Know About HEICO's Q4",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-17 | 10:50 AM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/17/heico-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "FLIDY",
+      "title": "FLSmidth تستحوذ على Transcale، مما يؤدي إلى توسيع عروض الخدمات الرقمية وخدمات دورة الحياة لتعزيز إنتاجية التعدين",
+      "title_en": "FLSmidth to acquire Transcale, expanding digital and lifecycle service offerings to enhance mining productivity",
+      "sentiment": "positive",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-17 | 10:45 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/17/3423272/0/en/flsmidth-to-acquire-transcale-expanding-digital-and-lifecycle-service-offerings-to-enhance-mining-productivity.html"
+    },
+    {
+      "symbol": "SPCX",
+      "title": "هل اشتريت SpaceX بالقرب من ذروتها البالغة 225 دولارًا؟ إليك المدة التي استغرقتها عمليات الاكتتاب العام الأولي الكبرى للعودة إلى ما كانت عليه.",
+      "title_en": "Did You Buy SpaceX Near Its $225 Peak? Here's How Long Past Mega-IPOs Took to Get Back to Even.",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-17 | 10:30 AM",
+      "link": "https://www.fool.com/investing/2026/12/17/did-you-buy-spacex-near-its-225-peak-heres-how-long-past-mega-ipos-took-to-get-back-to-even/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "HMC",
+      "title": "دوللي بارتون تم تسميتها 2027 روز باراد جراند مارشال",
+      "title_en": "DOLLY PARTON NAMED 2027 ROSE PARADE GRAND MARSHAL",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-17 | 10:19 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/17/3423268/0/en/dolly-parton-named-2027-rose-parade-grand-marshal.html"
+    },
+    {
+      "symbol": "NVO",
+      "title": "هل نوفو نورديسك هي أرخص وسيلة لامتلاك طفرة السمنة؟ ها هي وجهة نظري الصادقة",
+      "title_en": "Is Novo Nordisk the Cheapest Way to Own the Obesity Boom? Here's My Honest Take",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-17 | 10:15 AM",
+      "link": "https://www.fool.com/investing/2026/12/17/is-novo-nordisk-the-cheapest-way-to-own-the-obesity-boom-heres-my-honest-take/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "TGVSY",
+      "title": "Tryg A/S - النشرة الإخبارية قبل الصمت للربع الرابع من عام 2026",
+      "title_en": "Tryg A/S – Q4 2026 pre-silent newsletter",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-17 | 10:00 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/17/3423252/0/en/tryg-a-s-q4-2026-pre-silent-newsletter.html"
+    },
+    {
+      "symbol": "TGOPY",
+      "title": "تعلن NBPE عن تحديث صافي قيمة الأصول الشهري لشهر نوفمبر",
+      "title_en": "NBPE Announces November Monthly NAV Update",
+      "sentiment": "positive",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-17 | 10:00 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/17/3423255/0/en/nbpe-announces-november-monthly-nav-update.html"
+    },
+    {
+      "symbol": "BEKAY",
+      "title": "أطلقت بيكارت برنامجًا جديدًا لإعادة شراء الأسهم",
+      "title_en": "Bekaert launches a new Share Buyback Program",
+      "sentiment": "positive",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-17 | 09:30 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/17/3423244/0/en/bekaert-launches-a-new-share-buyback-program.html"
+    },
+    {
+      "symbol": "NVDA",
+      "title": "انخفض سهم Nvidia بنسبة 49٪ عن أعلى مستوى له. يشير التاريخ إلى أن الاستثمار الذي تم إجراؤه الآن بقيمة 5000 دولار قد يساوي هذا المبلغ بحلول نهاية عام 2027.",
+      "title_en": "Nvidia Stock Is Down 49% From Its High. History Suggests a $5,000 Investment Made Now Could Be Worth This Much by the End of 2027.",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-17 | 09:22 AM",
+      "link": "https://www.fool.com/investing/2026/12/17/nvidia-stock-is-down-49-from-its-high-history-suggests-a-usd5-000-investment-made-now-could-be-worth-this-much-by-the-end-of-2027/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "RKLB",
+      "title": "هل يجب عليك شراء أسهم Rocket Lab الآن بعد أن تغلبت صفقة Iridium على آخر عقبة تنظيمية لها؟",
+      "title_en": "Should You Buy Rocket Lab Stock Now That Its Iridium Deal Has Cleared Its Last Regulatory Hurdle?",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-17 | 09:08 AM",
+      "link": "https://www.fool.com/investing/2026/12/17/should-you-buy-rocket-lab-stock-now-that-its-iridium-deal-has-cleared-its-last-regulatory-hurdle/?source=iedfolrf0000001"
+    },
     {
       "symbol": "ISADY",
       "title": "تدخل ISS في شراكة جديدة مع عملاء الرعاية الصحية العامة في النمسا",
@@ -506,114 +614,6 @@
       "publisher": "GlobeNewswire Inc.",
       "published_at": "2026-12-17 | 06:36 AM",
       "link": "https://www.globenewswire.com/news-release/2026/12/17/3423227/35454/en/everest-group-shareholder-alert-claimsfiler-reminds-investors-with-losses-in-excess-of-100-000-of-lead-plaintiff-deadline-in-class-action-lawsuit-against-everest-group-ltd-eg.html"
-    },
-    {
-      "symbol": "BA",
-      "title": "تنبيه للمساهمين من شركة Boeing: ملف المطالبات يذكر المستثمرين بخسائر تزيد عن 100000 دولار أمريكي بالموعد النهائي للمدعي الرئيسي في دعوى جماعية ضد شركة Boeing - BA",
-      "title_en": "Boeing Shareholder Alert: ClaimsFiler Reminds Investors With Losses In Excess Of $100,000 Of Lead Plaintiff Deadline In Class Action Lawsuit Against The Boeing Company - BA",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-17 | 06:35 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/17/3423226/35454/en/boeing-shareholder-alert-claimsfiler-reminds-investors-with-losses-in-excess-of-100-000-of-lead-plaintiff-deadline-in-class-action-lawsuit-against-the-boeing-company-ba.html"
-    },
-    {
-      "symbol": "NVDA",
-      "title": "أفضل ربع سنوي لـ Nvidia جاء مع قائمة من التحذيرات هنا 3 تستحق القراءة.",
-      "title_en": "Nvidia's Best Quarter Ever Came With a List of Warnings. Here Are 3 Worth Reading.",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-17 | 06:30 AM",
-      "link": "https://www.fool.com/investing/2026/12/16/nvidia-s-best-quarter-ever-came-with-a-list-of-warnings-here-are-3-worth-reading/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "TLN",
-      "title": "تالين: 3 نصائح أساسية للمستثمرين على المدى الطويل",
-      "title_en": "Talen: 3 Key Takeaways for Long-Term Investors",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-17 | 06:28 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/16/talen-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "FISV",
-      "title": "Fiserv: 3 نقاط رئيسية للمستثمرين على المدى الطويل",
-      "title_en": "Fiserv: 3 Key Takeaways for Long-Term Investors",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-17 | 06:22 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/16/fiserv-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "BABA",
-      "title": "تنبيه للمساهمين في مجموعة علي بابا: يُذكِّر موقع مطالبات المطالبات المستثمرين بخسائر تزيد عن 100000 دولار أمريكي بالموعد النهائي للمدعي الرئيسي في دعوى جماعية ضد مجموعة علي بابا القابضة المحدودة - BABA",
-      "title_en": "Alibaba Group Shareholder Alert: ClaimsFiler Reminds Investors With Losses In Excess Of $100,000 Of Lead Plaintiff Deadline In Class Action Lawsuit Against Alibaba Group Holding Limited - BABA",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-17 | 06:22 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/17/3423224/35454/en/alibaba-group-shareholder-alert-claimsfiler-reminds-investors-with-losses-in-excess-of-100-000-of-lead-plaintiff-deadline-in-class-action-lawsuit-against-alibaba-group-holding-limi.html"
-    },
-    {
-      "symbol": "FANG",
-      "title": "Diamondback Energy: 3 نقاط رئيسية للمستثمرين على المدى الطويل",
-      "title_en": "Diamondback Energy: 3 Key Takeaways for Long-Term Investors",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-17 | 06:14 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/16/diamondback-energy-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "T",
-      "title": "تسلط EIOTCLUB الضوء على نقاط اتصال 4G LTE بدون عقود للسفر والمنزل في الولايات المتحدة",
-      "title_en": "EIOTCLUB Highlights No-Contract 4G LTE Hotspots for U.S. Travel and Home",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-17 | 05:52 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/17/3423222/0/en/eiotclub-highlights-no-contract-4g-lte-hotspots-for-u-s-travel-and-home.html"
-    },
-    {
-      "symbol": "HLMN",
-      "title": "حلول هيلمان: 3 نصائح أساسية للمستثمرين على المدى الطويل",
-      "title_en": "Hillman Solutions: 3 Key Takeaways for Long-Term Investors",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-17 | 05:47 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/16/hillman-solutions-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "MU",
-      "title": "قامت شركة Apple للتو باختيار شركة Micron لتصنيع شرائح الذاكرة في ولاية فرجينيا. إليك ما تستحقه الصفقة فعليًا بالنسبة إلى أسهم Micron.",
-      "title_en": "Apple Just Picked Micron to Make Memory Chips in Virginia. Here's What the Deal Is Actually Worth to Micron Stock.",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-17 | 05:43 AM",
-      "link": "https://www.fool.com/investing/2026/12/16/apple-just-picked-micron-to-make-memory-chips-in-virginia-here-s-what-the-deal-is-actually-worth-to-micron-stock/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "LPX",
-      "title": "لويزيانا والمحيط الهادئ: 3 نصائح رئيسية للمستثمرين على المدى الطويل",
-      "title_en": "Louisiana-Pacific: 3 Key Takeaways for Long-Term Investors",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-17 | 05:38 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/16/louisiana-pacific-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "FRHC",
-      "title": "أخبار المستثمر من FRHC: إذا تعرضت لخسائر في شركة Freedom Holding Corp.، فنحن نشجعك على الاتصال بمكتب Rosen للمحاماة بخصوص حقوقك",
-      "title_en": "FRHC Investor News: If You Have Suffered Losses in Freedom Holding Corp., You Are Encouraged to Contact The Rosen Law Firm About Your Rights",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-17 | 05:38 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/17/3423221/673/en/frhc-investor-news-if-you-have-suffered-losses-in-freedom-holding-corp-you-are-encouraged-to-contact-the-rosen-law-firm-about-your-rights.html"
-    },
-    {
-      "symbol": "ACHR",
-      "title": "التنبؤ: إليك قيمة الاستثمار بقيمة 2500 دولار في شركة Archer Aviation خلال 5 سنوات بعد أن أصبحت تمتلك 3 شركات تابعة لشركة Boeing",
-      "title_en": "Prediction: Here's What a $2,500 Investment in Archer Aviation Will Be Worth in 5 Years Now That It Owns 3 Boeing Businesses",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-17 | 05:30 AM",
-      "link": "https://www.fool.com/investing/2026/12/16/prediction-heres-what-a-2500-investment-in-archer-aviation-will-be-worth-in-5-years-now-that-it-owns-3-boeing-businesses/?source=iedfolrf0000001"
     }
   ],
   "history": [],
