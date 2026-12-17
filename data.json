@@ -1,9 +1,73 @@
 {
   "date": "2026-12-17",
   "ny_date": "2026-12-17",
-  "updated_at": "2026-12-17 | 02:40 PM بتوقيت السعودية (بري-ماركت (Pre-Market))",
+  "updated_at": "2026-12-17 | 03:08 PM بتوقيت السعودية (بري-ماركت (Pre-Market))",
   "session": "بري-ماركت (Pre-Market)",
   "stocks": [
+    {
+      "symbol": "NXL",
+      "name": "Nexalin Technology Inc",
+      "price": 1.0,
+      "track": "momentum",
+      "status": "بداية انطلاقة زخم (+10%)",
+      "session": "pre",
+      "power_hour": false,
+      "rsi": 41.5,
+      "ma20": 1.396,
+      "vwap": 0.942,
+      "rvol": 2.53,
+      "macd_bullish": true,
+      "red_flag": false,
+      "float": "979K",
+      "volume": "266K",
+      "float_rotation": 0.27,
+      "r1": 1.3,
+      "breakdown_head": 1.93,
+      "former_runner": true,
+      "max_spike": 157.0,
+      "ce_exchange": "nasdaq",
+      "entry": 0.98,
+      "stop": 0.882,
+      "target10": 1.078,
+      "target20": 1.176,
+      "target30": 1.274,
+      "sector": "Medical Devices",
+      "scanned_at": "03:08 PM",
+      "news": [
+        {
+          "title": "من المتوقع أن تصل إيرادات صناعة التوزيع بالجملة للمعدات الطبية وطب الأسنان والمستشفيات في الولايات المتحدة إلى 488.1 مليار دولار بحلول عام 2033، مع تحديد ملامح هنري شين وأوينز وماينور وغيرهم من اللاعبين الرئيسيين",
+          "title_en": "U.S. Medical, Dental and Hospital Equipment Wholesale Distribution Industry Revenue Forecast to Reach $488.1 Billion by 2033, Profiling Henry Schein, Owens & Minor & Other Key Players",
+          "sentiment": "neutral",
+          "publisher": "GlobeNewswire Inc.",
+          "published_at": "2026-12-15 | 10:58 PM",
+          "link": "https://www.globenewswire.com/news-release/2026/12/15/3422091/28124/en/u-s-medical-dental-and-hospital-equipment-wholesale-distribution-industry-revenue-forecast-to-reach-488-1-billion-by-2033-profiling-henry-schein-owens-minor-other-key-players.html"
+        },
+        {
+          "title": "تعلن شركة Nexalin Technology عن إصدار براءة اختراع أمريكية تغطي التحفيز الديناميكي بالترددات لعلاج القلق والاكتئاب والأرق",
+          "title_en": "Nexalin Technology Announces Issuance of U.S. Patent Covering Dynamic Frequency Stimulation for Anxiety, Depression and Insomnia",
+          "sentiment": "positive",
+          "publisher": "GlobeNewswire Inc.",
+          "published_at": "2026-06-04 | 05:00 PM",
+          "link": "https://www.globenewswire.com/news-release/2026/06/04/3306897/0/en/Nexalin-Technology-Announces-Issuance-of-U-S-Patent-Covering-Dynamic-Frequency-Stimulation-for-Anxiety-Depression-and-Insomnia.html"
+        },
+        {
+          "title": "تعلن شركة Nexalin عن دراسة تمت مراجعتها من قبل النظراء تظهر أن تقنية DIFS™ التي طورتها الشركة قللت من أعراض الإصابة بالاكتئاب والإيذاء الذاتي لدى المراهقات",
+          "title_en": "Nexalin Announces Peer-Reviewed Study Showing the Company’s DIFS™ Technology Reduced Self-Injury and Depression Symptoms in Female Adolescents",
+          "sentiment": "positive",
+          "publisher": "GlobeNewswire Inc.",
+          "published_at": "2026-04-09 | 02:47 PM",
+          "link": "https://www.globenewswire.com/news-release/2026/04/09/3270844/0/en/Nexalin-Announces-Peer-Reviewed-Study-Showing-the-Company-s-DIFS-Technology-Reduced-Self-Injury-and-Depression-Symptoms-in-Female-Adolescents.html"
+        }
+      ],
+      "short_avail": "0",
+      "short_avail_num": 0,
+      "borrow_fee": "—",
+      "borrow_fee_num": null,
+      "score": 95.0,
+      "confidence_pct": 86,
+      "confidence_grade": "A+ (زخم قيادي)",
+      "forecast": "توقع استمرار الموجة نحو هدف $1.176 (+20%)، بشرط الثبات أعلى VWAP ($0.942) وعدم كسر وقف $0.882."
+    },
     {
       "symbol": "RBNE",
       "name": "Robin Energy Ltd.",
@@ -14,12 +78,12 @@
       "power_hour": false,
       "rsi": 4.8,
       "ma20": 1.647,
-      "vwap": 1.041,
+      "vwap": 1.042,
       "rvol": 0.46,
       "macd_bullish": true,
       "red_flag": false,
       "float": "1.30M",
-      "volume": "3K",
+      "volume": "4K",
       "float_rotation": 0.0,
       "r1": 1.135,
       "breakdown_head": 1.23,
@@ -32,7 +96,7 @@
       "target20": 1.21,
       "target30": 1.31,
       "sector": "Transportation",
-      "scanned_at": "02:41 PM",
+      "scanned_at": "03:08 PM",
       "news": [
         {
           "title": "تضيف شركة Robin Energy تعرضًا لقطاع ناقلات النفط العملاقة",
@@ -96,7 +160,7 @@
       "target20": 0.637,
       "target30": 0.69,
       "sector": "Commercial Services",
-      "scanned_at": "02:41 PM",
+      "scanned_at": "03:08 PM",
       "news": [
         {
           "title": "ستقوم FCHL بتوحيد الأسهم في 3 ديسمبر 2026",
@@ -135,32 +199,32 @@
     {
       "symbol": "SDOT",
       "name": "Sadot Group Inc.",
-      "price": 1.145,
+      "price": 1.148,
       "track": "pivot",
       "status": "تطرف بيعي حاد (شمعة دوجي + جفاف سيولة + تباطؤ MACD)",
       "session": "pre",
       "power_hour": false,
-      "rsi": 23.8,
+      "rsi": 23.9,
       "ma20": 2.474,
-      "vwap": 1.156,
+      "vwap": 1.152,
       "rvol": 0.07,
       "macd_bullish": true,
       "red_flag": false,
       "float": "1.38M",
-      "volume": "2K",
+      "volume": "5K",
       "float_rotation": 0.0,
       "r1": 1.25,
       "breakdown_head": 1.309,
       "former_runner": true,
       "max_spike": 268.0,
       "ce_exchange": "nasdaq",
-      "entry": 1.099,
-      "stop": 1.011,
-      "target10": 1.209,
-      "target20": 1.319,
-      "target30": 1.429,
+      "entry": 1.102,
+      "stop": 1.014,
+      "target10": 1.212,
+      "target20": 1.322,
+      "target30": 1.433,
       "sector": "Consumer Services",
-      "scanned_at": "02:41 PM",
+      "scanned_at": "03:08 PM",
       "news": [
         {
           "title": "مجموعة Sadot تقدم تحديثًا بشأن دمج منصات تكنولوجيا SalesIQ وTradeIQ وTradeOS ضمن عمليات تداول السلع الخاصة بها",
@@ -194,7 +258,7 @@
       "score": 93.0,
       "confidence_pct": 85,
       "confidence_grade": "A+ (ارتكاز مكتمل)",
-      "forecast": "توقع ارتداد فني نحو $1.319 (+20%) ومقاومة $1.25، بشرط تماسك السعر في منطقة الطلب ($1.099) وعدم كسر وقف $1.011. (⚠️ سيولة جافة جداً - استخدم أمر محدد Limit)"
+      "forecast": "توقع ارتداد فني نحو $1.322 (+20%) ومقاومة $1.25، بشرط تماسك السعر في منطقة الطلب ($1.102) وعدم كسر وقف $1.014. (⚠️ سيولة جافة جداً - استخدم أمر محدد Limit)"
     },
     {
       "symbol": "EDBL",
@@ -288,7 +352,7 @@
       "target20": 0.78,
       "target30": 0.845,
       "sector": "غير محدد",
-      "scanned_at": "02:41 PM",
+      "scanned_at": "03:08 PM",
       "news": [],
       "short_avail": "200K",
       "short_avail_num": 200000,
@@ -298,73 +362,135 @@
       "confidence_pct": 78,
       "confidence_grade": "A (زخم قوي)",
       "forecast": "توقع استمرار الموجة نحو هدف $0.78 (+20%)، بشرط الثبات أعلى VWAP ($0.65) وعدم كسر وقف $0.585."
-    },
-    {
-      "symbol": "PLAY",
-      "name": "Dave & Buster's Entertainment, ",
-      "price": 6.5,
-      "track": "momentum",
-      "status": "بداية انطلاقة زخم (+7%)",
-      "session": "pre",
-      "power_hour": false,
-      "rsi": 56.1,
-      "ma20": 6.125,
-      "vwap": 6.5,
-      "rvol": 1.87,
-      "macd_bullish": true,
-      "red_flag": false,
-      "float": "26.98M",
-      "volume": "5.86M",
-      "float_rotation": 0.18,
-      "r1": 6.88,
-      "breakdown_head": 7.51,
-      "former_runner": false,
-      "max_spike": 30.0,
-      "ce_exchange": "nasdaq",
-      "entry": 6.5,
-      "stop": 5.85,
-      "target10": 7.15,
-      "target20": 7.8,
-      "target30": 8.45,
-      "sector": "غير محدد",
-      "scanned_at": "01:42 PM",
-      "news": [
-        {
-          "title": "لماذا تغلبت أسهم Dave & Buster على السوق اليوم",
-          "title_en": "Why Dave & Buster's Stock Trounced the Market Today",
-          "sentiment": "neutral",
-          "publisher": "The Motley Fool",
-          "published_at": "2026-12-16 | 01:45 AM",
-          "link": "https://www.fool.com/investing/2026/12/15/why-dave-and-buster-s-stock-trounced-the-market-today/?source=iedfolrf0000001"
-        },
-        {
-          "title": "سهم Dave & Buster: 3 نصائح رئيسية يجب على المستثمرين معرفتها",
-          "title_en": "Dave & Buster's Stock: 3 Key Takeaways Investors Should Know",
-          "sentiment": "negative",
-          "publisher": "The Motley Fool",
-          "published_at": "2026-12-15 | 11:22 PM",
-          "link": "https://www.fool.com/earnings/takeaways/2026/12/15/dave-and-buster-s-stock-3-key-takeaways-investors-should-know/?source=iedfolrf0000001"
-        },
-        {
-          "title": "أرباح Dave & Buster's (PLAY) للربع الثالث: إلقاء نظرة على المقاييس الرئيسية مقابل التقديرات",
-          "title_en": "Dave & Buster's (PLAY) Q3 Earnings: Taking a Look at Key Metrics Versus Estimates",
-          "sentiment": "negative",
-          "publisher": "Zacks Investment Research",
-          "published_at": "2026-12-15 | 01:00 AM",
-          "link": "https://www.zacks.com/stock/news/3045298/dave-buster-s-play-q3-earnings-taking-a-look-at-key-metrics-versus-estimates?cid=CS-ZC-FT-fundamental_analysis|nfm-3045298"
-        }
-      ],
-      "short_avail": "600K",
-      "short_avail_num": 600000,
-      "borrow_fee": "0.4%",
-      "borrow_fee_num": 0.4,
-      "score": 73.0,
-      "confidence_pct": 77,
-      "confidence_grade": "A (زخم قوي)",
-      "forecast": "توقع استمرار الموجة نحو هدف $7.8 (+20%)، بشرط الثبات أعلى VWAP ($6.5) وعدم كسر وقف $5.85."
     }
   ],
   "news": [
+    {
+      "symbol": "BEAM",
+      "title": "شركة Beam Therapeutics ستقدم عرضها في مؤتمر جي بي مورغان السنوي الخامس والأربعين للرعاية الصحية",
+      "title_en": "Beam Therapeutics to Present at 45th Annual J.P. Morgan Healthcare Conference",
+      "sentiment": "positive",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-17 | 03:00 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/17/3423368/0/en/beam-therapeutics-to-present-at-45th-annual-j-p-morgan-healthcare-conference.html"
+    },
+    {
+      "symbol": "SABS",
+      "title": "SAB BIO تكمل التسجيل في دراسة الحماية المحورية لـ SAB-142 في المرحلة 3 من مرض السكري من النوع الأول التي تم تشخيصها حديثًا",
+      "title_en": "SAB BIO Completes Enrollment in Pivotal SAFEGUARD Study of SAB-142 in Newly Diagnosed Stage 3 Type 1 Diabetes",
+      "sentiment": "positive",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-17 | 03:00 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/17/3423369/0/en/sab-bio-completes-enrollment-in-pivotal-safeguard-study-of-sab-142-in-newly-diagnosed-stage-3-type-1-diabetes.html"
+    },
+    {
+      "symbol": "NVDA",
+      "title": "تجمع شركة Solid مبلغ 6 ملايين دولار أمريكي لتقديم عمليات تجارية مستقلة",
+      "title_en": "Solid Raises $6M Seed to Deliver Autonomous Business Operations",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-17 | 03:00 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/17/3423370/0/en/solid-raises-6m-seed-to-deliver-autonomous-business-operations.html"
+    },
+    {
+      "symbol": "LLY",
+      "title": "Sitryx ستقدم عرضًا في مؤتمر جي بي مورجان السنوي الخامس والأربعين للرعاية الصحية",
+      "title_en": "Sitryx to Present at the 45th Annual J.P. Morgan Healthcare Conference",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-17 | 03:00 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/17/3423367/0/en/sitryx-to-present-at-the-45th-annual-j-p-morgan-healthcare-conference.html"
+    },
+    {
+      "symbol": "EVO",
+      "title": "حصلت شركة Infex Therapeutics على مليون جنيه إسترليني من iiCON لقيادة منصة اكتشاف الأدوية في المراحل المبكرة للكونسورتيوم",
+      "title_en": "Infex Therapeutics awarded £1 million from iiCON to lead consortium’s early-stage drug discovery platform",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-17 | 03:00 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/17/3423365/0/en/infex-therapeutics-awarded-1-million-from-iicon-to-lead-consortium-s-early-stage-drug-discovery-platform.html"
+    },
+    {
+      "symbol": "GOOG",
+      "title": "انخفض سهم Alphabet بنسبة 30% عن أعلى مستوى له. إليك ما سأفعله قبل عام 2027.",
+      "title_en": "Alphabet Stock Is Down 30% From Its High. Here's What I'm Doing Before 2027.",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-17 | 02:45 PM",
+      "link": "https://www.fool.com/investing/2026/12/17/alphabet-stock-down-30-from-high-what-i-m-doing-before-2027/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "MU",
+      "title": "Micron's Wild Ride تختبر حالة الشراء بسعر مرتفع",
+      "title_en": "Micron's Wild Ride Tests the Case for Buying High",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-17 | 02:45 PM",
+      "link": "https://www.fool.com/investing/2026/12/17/micron-s-wild-ride-tests-the-case-for-buying-high/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "ANT",
+      "title": "أنثروبيك تنضم إلى مؤشر ناسداك 100 قبل نهاية العام. التاريخ يقول أن هذا هو ما سيحدث بعد ذلك.",
+      "title_en": "Anthropic Joins the Nasdaq-100 Before the End of the Year. History Says This Is What Happens Next.",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-17 | 02:32 PM",
+      "link": "https://www.fool.com/investing/2026/12/17/anthropic-joins-the-nasdaq-100-before-the-end-of-the-year-history-says-this-is-what-happens-next/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "NVDA",
+      "title": "يقول برنامج Backstop الذي تبلغ قيمته 118 مليار دولار من Nvidia الكثير عن من يدفع حقًا مقابل الذكاء الاصطناعي",
+      "title_en": "Nvidia's $118 Billion Backstop Says a Lot About Who's Really Paying for AI",
+      "sentiment": "negative",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-17 | 02:32 PM",
+      "link": "https://www.fool.com/investing/2026/12/17/nvidia-s-usd118-billion-backstop-says-a-lot-about-who-s-really-paying-for-ai/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "NVDA",
+      "title": "هل يستحق سهم Nvidia الشراء الآن؟",
+      "title_en": "Is Nvidia Stock Worth Buying Right Now?",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-17 | 02:25 PM",
+      "link": "https://www.fool.com/investing/2026/12/17/is-nvidia-stock-worth-buying-right-now/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "USAR",
+      "title": "ما المبلغ الذي ستحتاجه للاستثمار في الأرض النادرة بالولايات المتحدة الأمريكية اليوم للوصول إلى 10000 دولار بحلول عام 2030؟",
+      "title_en": "How Much Would You Need to Invest in USA Rare Earth Today to Reach $10,000 by 2030?",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-17 | 02:20 PM",
+      "link": "https://www.fool.com/investing/2026/12/17/how-much-would-you-need-to-invest-in-usa-rare-earth-today-to-reach-usd10-000-by-2030/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "WMT",
+      "title": "إن استثمار 1000 دولار في Walmart عند الاكتتاب العام الأولي يساوي هذا المبلغ اليوم",
+      "title_en": "$1,000 Invested in Walmart at Its IPO Is Worth This Much Today",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-17 | 02:20 PM",
+      "link": "https://www.fool.com/investing/2026/12/17/1000-invested-in-walmart-at-its-ipo-is-worth-this-much-today/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "W",
+      "title": "هل Wayfair Stock شراء لعام 2027؟",
+      "title_en": "Is Wayfair Stock a Buy for 2027?",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-17 | 02:06 PM",
+      "link": "https://www.fool.com/investing/2026/12/17/is-wayfair-stock-a-buy-for-2027/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "NEE",
+      "title": "لقد اشتريت مخزون طاقة الذكاء الاصطناعي هذا أثناء عملية البيع. إليكم لماذا سأشتري المزيد.",
+      "title_en": "I Bought This AI Power Stock in the Sell-Off. Here's Why I'd Buy More.",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-17 | 02:06 PM",
+      "link": "https://www.fool.com/investing/2026/12/17/i-bought-this-ai-power-stock-in-the-sell-off-here-s-why-i-d-buy-more/?source=iedfolrf0000001"
+    },
     {
       "symbol": "NA",
       "title": "تعلن شركة Nano Labs عن نتائج الاجتماع العام السنوي للمساهمين لعام 2026",
@@ -463,135 +589,30 @@
       "publisher": "The Motley Fool",
       "published_at": "2026-12-17 | 01:30 PM",
       "link": "https://www.fool.com/investing/2026/12/17/if-wall-street-right-anthropic-stock-worth-this-much-2027/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "NVDA",
-      "title": "الربع الثالث من نفيديا 10-Q: الجيد والسيئ والقبيح",
-      "title_en": "Nvidia's Third-Quarter 10-Q: The Good, The Bad, and The Ugly",
-      "sentiment": "negative",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-17 | 01:30 PM",
-      "link": "https://www.fool.com/investing/2026/12/17/nvidia-third-quarter-10-q-good-bad-and-ugly-disclosure/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "POWL",
-      "title": "3 أشياء يجب أن يعرفها المستثمرون عن تقرير باول للربع الرابع",
-      "title_en": "3 Things Investors Should Know About Powell's Q4",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-17 | 01:11 PM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/17/powell-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "ESLT",
-      "title": "3 أشياء يجب أن يعرفها المستثمرون عن الربع الثالث لشركة Elbit",
-      "title_en": "3 Things Investors Should Know About Elbit's Q3",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-17 | 01:10 PM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/17/elbit-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "AVGO",
-      "title": "يقال إن شركة SpaceX تعمل على بناء شريحة ذكاء اصطناعي بالتعاون مع شركة Broadcom. يقول إيلون ماسك إن هذا \"غير صحيح\". هل أسهم Broadcom شراء؟",
-      "title_en": "SpaceX Is Reportedly Building an AI Chip With Broadcom. Elon Musk Says That's 'Not True.' Is Broadcom Stock a Buy?",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-17 | 01:09 PM",
-      "link": "https://www.fool.com/investing/2026/12/17/spacex-is-reportedly-building-an-ai-chip-with-broadcom-elon-musk-says-that-s-not-true-is-broadcom-stock-a-buy/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "HRL",
-      "title": "قامت شركة Hormel للتو برفع أرباحها للعام الحادي والستين على التوالي. هل السهم شراء؟",
-      "title_en": "Hormel Just Raised Its Dividend for the 61st Straight Year. Is the Stock a Buy?",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-17 | 01:06 PM",
-      "link": "https://www.fool.com/investing/2026/12/17/hormel-just-raised-its-dividend-for-the-61st-straight-year-is-the-stock-a-buy/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "YB",
-      "title": "تعلن شركة Yuanbao Inc. عن النتائج المالية غير المدققة للربع الثالث من عام 2026",
-      "title_en": "Yuanbao Inc. Announces Third Quarter 2026 Unaudited Financial Results",
-      "sentiment": "positive",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-17 | 01:00 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/17/3423301/0/en/yuanbao-inc-announces-third-quarter-2026-unaudited-financial-results.html"
-    },
-    {
-      "symbol": "GOOG",
-      "title": "اكتشف بحث ESET أن GhostBroker يقوم بتجذير أجهزة Android وأن DarkSwordBroker يستهدف iOS",
-      "title_en": "GhostBroker roots Android devices and DarkSwordBroker targets iOS, ESET Research discovers",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-17 | 01:00 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/17/3423302/0/en/ghostbroker-roots-android-devices-and-darkswordbroker-targets-ios-eset-research-discovers.html"
-    },
-    {
-      "symbol": "SMMNY",
-      "title": "NUCLIDIUM تعزز سلسلة التوريد التشخيصية للنحاس 61 من خلال التعاون مع Siemens Healthineers",
-      "title_en": "NUCLIDIUM Strengthens Copper-61 Diagnostic Supply Chain Through Collaboration with Siemens Healthineers",
-      "sentiment": "positive",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-17 | 01:00 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/17/3423300/0/en/nuclidium-strengthens-copper-61-diagnostic-supply-chain-through-collaboration-with-siemens-healthineers.html"
-    },
-    {
-      "symbol": "FGC",
-      "title": "توفر FG Communities Holdings تحديثًا بشأن برامج إعادة شراء الأسهم المشتركة والمفضلة",
-      "title_en": "FG Communities Holdings Provides Update on Its Common and Preferred Stock Repurchase Programs",
-      "sentiment": "positive",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-17 | 12:48 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/17/3423298/0/en/fg-communities-holdings-provides-update-on-its-common-and-preferred-stock-repurchase-programs.html"
-    },
-    {
-      "symbol": "AVGO",
-      "title": "انخفض سهم Broadcom بنسبة 27٪ عن أعلى مستوى له. يقول التاريخ أن الاستثمار الذي تم إجراؤه الآن بقيمة 5000 دولار سيكون ذا قيمة كبيرة بحلول عام 2027.",
-      "title_en": "Broadcom Stock Is Down 27% From Its High. History Says a $5,000 Investment Made Now Will Be Worth This Much by 2027.",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-17 | 12:45 PM",
-      "link": "https://www.fool.com/investing/2026/12/17/broadcom-stock-down-from-high-history-usd5000-investment-worth-this-much-2027/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "AVAV",
-      "title": "ليس ايروفايرونمينت. ليس كراتوس. يحتوي مخزون الطائرات بدون طيار هذا على 835 مليون دولار أمريكي وهو أقل بنسبة 75٪ من أعلى مستوى له.",
-      "title_en": "Not AeroVironment. Not Kratos. This Drone Stock Has an $835 Million Backlog and Is Down 75% From Its High.",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-17 | 12:30 PM",
-      "link": "https://www.fool.com/investing/2026/12/17/aerovironment-kratos-drone-stock-ondas-usd835-million-backlog-down-75-from-high/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "IPSAY",
-      "title": "إبسوس: تخفيض رأس المال عن طريق إلغاء أسهم الخزينة",
-      "title_en": "Ipsos: Share capital reduction by cancellation of treasury shares",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-17 | 12:30 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/17/3423296/0/en/ipsos-share-capital-reduction-by-cancellation-of-treasury-shares.html"
-    },
-    {
-      "symbol": "RSSS",
-      "title": "3 أشياء يجب معرفتها حول الحلول البحثية السؤال الأول",
-      "title_en": "3 Things to Know About Research Solutions' Q1",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-17 | 12:27 PM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/17/research-solutions-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "MU",
-      "title": "ميكرون فتحت للتو نافذة إعادة الشراء. هل يجب عليك شراء السهم قبل عام 2027؟",
-      "title_en": "Micron Just Opened Its Buyback Window. Should You Buy the Stock Before 2027?",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-17 | 12:22 PM",
-      "link": "https://www.fool.com/investing/2026/12/17/micron-just-opened-its-buyback-window-should-you-buy-the-stock-before-2027/?source=iedfolrf0000001"
     }
   ],
   "history": [
+    {
+      "symbol": "NXL",
+      "track": "momentum",
+      "session": "pre",
+      "session_label": "بري-ماركت",
+      "date": "2026-12-17",
+      "ny_date": "2026-12-17",
+      "scanned_at": "03:08 PM",
+      "scanned_ts": 1797509365,
+      "signal_price": 1.0,
+      "entry": 0.98,
+      "stop": 0.9,
+      "target10": 1.1,
+      "target20": 1.2,
+      "target30": 1.3,
+      "current_price": 1.0,
+      "change_pct": 0.0,
+      "max_pct": 0.0,
+      "status": "نشط",
+      "closed": false
+    },
     {
       "symbol": "BTDL",
       "track": "momentum",
@@ -691,10 +712,10 @@
       "target10": 0.778,
       "target20": 0.848,
       "target30": 0.919,
-      "current_price": 0.696,
-      "change_pct": -1.6,
-      "max_pct": 0.0,
-      "status": "نشط",
+      "current_price": 0.758,
+      "change_pct": 7.2,
+      "max_pct": 11.7,
+      "status": "حقق هدف 10%",
       "closed": false
     },
     {
@@ -712,8 +733,8 @@
       "target10": 1.276,
       "target20": 1.392,
       "target30": 1.508,
-      "current_price": 1.145,
-      "change_pct": -1.3,
+      "current_price": 1.148,
+      "change_pct": -1.0,
       "max_pct": 3.4,
       "status": "نشط",
       "closed": false
@@ -763,18 +784,10 @@
   ],
   "ipos": [
     {
-      "symbol": "AMIX",
-      "company": "Autonomix Medical Inc",
-      "date": "2026-12-17",
-      "priceRange": "السعر الحالي: $1.42",
-      "exchange": "إدراج جديد",
-      "float": "1.92M"
-    },
-    {
       "symbol": "WIMI",
       "company": "Wimi Hologram Cloud Inc",
       "date": "2026-12-17",
-      "priceRange": "السعر الحالي: $0.54",
+      "priceRange": "السعر الحالي: $0.58",
       "exchange": "إدراج جديد",
       "float": "15.30M"
     },
@@ -782,25 +795,57 @@
       "symbol": "RETO",
       "company": "ReTo Eco-Solutions Inc",
       "date": "2026-12-17",
-      "priceRange": "السعر الحالي: $0.15",
+      "priceRange": "السعر الحالي: $0.16",
       "exchange": "إدراج جديد",
       "float": "32.88M"
     },
     {
-      "symbol": "XPON",
-      "company": "Expion Energy Inc",
+      "symbol": "AMIX",
+      "company": "Autonomix Medical Inc",
       "date": "2026-12-17",
-      "priceRange": "السعر الحالي: $1.24",
+      "priceRange": "السعر الحالي: $1.36",
       "exchange": "إدراج جديد",
-      "float": "740K"
+      "float": "1.92M"
+    },
+    {
+      "symbol": "MRNA",
+      "company": "Moderna Inc",
+      "date": "2026-12-17",
+      "priceRange": "السعر الحالي: $282.00",
+      "exchange": "إدراج جديد",
+      "float": "363.34M"
+    },
+    {
+      "symbol": "VRAX",
+      "company": "Virax Biolabs Group Ltd",
+      "date": "2026-12-17",
+      "priceRange": "السعر الحالي: $0.40",
+      "exchange": "إدراج جديد",
+      "float": "1.34M"
     },
     {
       "symbol": "NUR",
       "company": "Nuran Wireless Inc",
       "date": "2026-12-17",
-      "priceRange": "السعر الحالي: $0.23",
+      "priceRange": "السعر الحالي: $0.24",
       "exchange": "إدراج جديد",
       "float": "7.72M"
+    },
+    {
+      "symbol": "XPON",
+      "company": "Expion Energy Inc",
+      "date": "2026-12-17",
+      "priceRange": "السعر الحالي: $1.21",
+      "exchange": "إدراج جديد",
+      "float": "740K"
+    },
+    {
+      "symbol": "PLSE",
+      "company": "Pulse Biosciences Inc",
+      "date": "2026-12-17",
+      "priceRange": "السعر الحالي: $57.66",
+      "exchange": "إدراج جديد",
+      "float": "18.27M"
     },
     {
       "symbol": "ENSC",
@@ -835,12 +880,12 @@
       "float": "900K"
     },
     {
-      "symbol": "BNKK",
-      "company": "Bonk Inc",
+      "symbol": "COSM",
+      "company": "Cosmos Health Inc",
       "date": "2026-12-17",
-      "priceRange": "السعر الحالي: $0.88",
+      "priceRange": "السعر الحالي: $2.32",
       "exchange": "إدراج جديد",
-      "float": "5.31M"
+      "float": "71.31M"
     },
     {
       "symbol": "DRDB",
@@ -849,6 +894,14 @@
       "priceRange": "السعر الحالي: $12.00",
       "exchange": "إدراج جديد",
       "float": "23.00M"
+    },
+    {
+      "symbol": "IMCC",
+      "company": "IM Cannabis Corp",
+      "date": "2026-12-17",
+      "priceRange": "السعر الحالي: $0.41",
+      "exchange": "إدراج جديد",
+      "float": "1.24M"
     },
     {
       "symbol": "HCAC",
@@ -867,50 +920,18 @@
       "float": "7.05M"
     },
     {
-      "symbol": "TMCR",
-      "company": "Metals Royalty Co Inc",
+      "symbol": "DSC",
+      "company": "DSC Holdings Ltd ADR",
       "date": "2026-12-17",
-      "priceRange": "السعر الحالي: $2.19",
+      "priceRange": "السعر الحالي: $1.68",
       "exchange": "إدراج جديد",
-      "float": "12.65M"
-    },
-    {
-      "symbol": "ESYN",
-      "company": "EnerSyn Global Inc",
-      "date": "2026-12-17",
-      "priceRange": "السعر الحالي: $1.11",
-      "exchange": "إدراج جديد",
-      "float": "277K"
-    },
-    {
-      "symbol": "CXAI",
-      "company": "CXApp Inc",
-      "date": "2026-12-17",
-      "priceRange": "السعر الحالي: $1.63",
-      "exchange": "إدراج جديد",
-      "float": "2.42M"
-    },
-    {
-      "symbol": "NMRA",
-      "company": "Neumora Therapeutics Inc",
-      "date": "2026-12-17",
-      "priceRange": "السعر الحالي: $0.22",
-      "exchange": "إدراج جديد",
-      "float": "79.62M"
-    },
-    {
-      "symbol": "FBGL",
-      "company": "FBS Global Ltd",
-      "date": "2026-12-17",
-      "priceRange": "السعر الحالي: $1.46",
-      "exchange": "إدراج جديد",
-      "float": "6.58M"
+      "float": "25.03M"
     },
     {
       "symbol": "MSTR",
       "company": "Strategy Inc",
       "date": "2026-12-17",
-      "priceRange": "أبرز تحرك Nasdaq-100 (7.09%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (7.11%)",
       "exchange": "Nasdaq-100",
       "float": "361.63M"
     },
@@ -918,49 +939,49 @@
       "symbol": "ARM",
       "company": "Arm Holdings Plc ADR",
       "date": "2026-12-17",
-      "priceRange": "أبرز تحرك Nasdaq-100 (6.07%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (6.56%)",
       "exchange": "Nasdaq-100",
       "float": "1.07B"
-    },
-    {
-      "symbol": "NVDA",
-      "company": "NVIDIA Corp",
-      "date": "2026-12-17",
-      "priceRange": "أبرز تحرك Nasdaq-100 (5.10%)",
-      "exchange": "Nasdaq-100",
-      "float": "23.15B"
     },
     {
       "symbol": "ALAB",
       "company": "Astera Labs Inc",
       "date": "2026-12-17",
-      "priceRange": "أبرز تحرك Nasdaq-100 (4.98%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (5.25%)",
       "exchange": "Nasdaq-100",
       "float": "155.03M"
     },
     {
-      "symbol": "SNDK",
-      "company": "Sandisk Corp",
+      "symbol": "TER",
+      "company": "Teradyne Inc",
       "date": "2026-12-17",
-      "priceRange": "أبرز تحرك Nasdaq-100 (4.58%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (5.05%)",
       "exchange": "Nasdaq-100",
-      "float": "140.85M"
-    },
-    {
-      "symbol": "LRCX",
-      "company": "Lam Research Corp",
-      "date": "2026-12-17",
-      "priceRange": "أبرز تحرك Nasdaq-100 (4.34%)",
-      "exchange": "Nasdaq-100",
-      "float": "1.25B"
+      "float": "155.93M"
     },
     {
       "symbol": "STX",
       "company": "Seagate Technology Holdings Plc",
       "date": "2026-12-17",
-      "priceRange": "أبرز تحرك Nasdaq-100 (4.24%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (5.01%)",
       "exchange": "Nasdaq-100",
       "float": "229.12M"
+    },
+    {
+      "symbol": "LRCX",
+      "company": "Lam Research Corp",
+      "date": "2026-12-17",
+      "priceRange": "أبرز تحرك Nasdaq-100 (4.87%)",
+      "exchange": "Nasdaq-100",
+      "float": "1.25B"
+    },
+    {
+      "symbol": "CRWV",
+      "company": "CoreWeave Inc",
+      "date": "2026-12-17",
+      "priceRange": "أبرز تحرك Nasdaq-100 (4.80%)",
+      "exchange": "Nasdaq-100",
+      "float": "390.78M"
     }
   ],
   "earnings": [
