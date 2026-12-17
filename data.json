@@ -1,20 +1,20 @@
 {
   "date": "2026-12-17",
   "ny_date": "2026-12-17",
-  "updated_at": "2026-12-17 | 12:45 PM بتوقيت السعودية (بري-ماركت (Pre-Market))",
+  "updated_at": "2026-12-17 | 01:41 PM بتوقيت السعودية (بري-ماركت (Pre-Market))",
   "session": "بري-ماركت (Pre-Market)",
   "stocks": [
     {
       "symbol": "FCHL",
       "name": "Fitness Champs Holdings Limited",
-      "price": 0.54,
+      "price": 0.52,
       "track": "pivot",
       "status": "تطرف بيعي حاد (ذيل سفلي / مطرقة + جفاف سيولة + تباطؤ MACD)",
       "session": "pre",
       "power_hour": false,
       "rsi": 6.2,
       "ma20": 7.612,
-      "vwap": 0.548,
+      "vwap": 0.543,
       "rvol": 0.13,
       "macd_bullish": true,
       "red_flag": false,
@@ -71,32 +71,32 @@
     {
       "symbol": "RBNE",
       "name": "Robin Energy Ltd.",
-      "price": 1.059,
+      "price": 1.06,
       "track": "pivot",
       "status": "تطرف بيعي حاد (شمعة دوجي + جفاف سيولة + تباطؤ MACD)",
       "session": "pre",
       "power_hour": false,
-      "rsi": 5.1,
+      "rsi": 5.2,
       "ma20": 1.647,
-      "vwap": 1.028,
+      "vwap": 1.041,
       "rvol": 0.46,
       "macd_bullish": true,
       "red_flag": false,
       "float": "1.30M",
-      "volume": "329",
+      "volume": "3K",
       "float_rotation": 0.0,
       "r1": 1.135,
       "breakdown_head": 1.23,
       "former_runner": true,
       "max_spike": 196.0,
       "ce_exchange": "nasdaq",
-      "entry": 1.017,
-      "stop": 0.936,
-      "target10": 1.119,
-      "target20": 1.22,
-      "target30": 1.322,
+      "entry": 1.018,
+      "stop": 0.937,
+      "target10": 1.12,
+      "target20": 1.222,
+      "target30": 1.323,
       "sector": "Transportation",
-      "scanned_at": "12:46 PM",
+      "scanned_at": "01:42 PM",
       "news": [
         {
           "title": "تضيف شركة Robin Energy تعرضًا لقطاع ناقلات النفط العملاقة",
@@ -130,37 +130,37 @@
       "score": 93.0,
       "confidence_pct": 85,
       "confidence_grade": "A+ (ارتكاز مكتمل)",
-      "forecast": "توقع ارتداد فني نحو $1.22 (+20%) ومقاومة $1.135، بشرط تماسك السعر في منطقة الطلب ($1.017) وعدم كسر وقف $0.936. (⚠️ سيولة جافة جداً - استخدم أمر محدد Limit)"
+      "forecast": "توقع ارتداد فني نحو $1.222 (+20%) ومقاومة $1.135، بشرط تماسك السعر في منطقة الطلب ($1.018) وعدم كسر وقف $0.937. (⚠️ سيولة جافة جداً - استخدم أمر محدد Limit)"
     },
     {
       "symbol": "SDOT",
       "name": "Sadot Group Inc.",
-      "price": 1.155,
+      "price": 1.16,
       "track": "pivot",
-      "status": "تطرف بيعي حاد (شمعة دوجي + جفاف سيولة + تباطؤ MACD)",
+      "status": "ارتكاز كلاسيكي (شمعة دوجي + جفاف سيولة + تباطؤ MACD)",
       "session": "pre",
       "power_hour": false,
-      "rsi": 23.9,
-      "ma20": 2.474,
+      "rsi": 24.0,
+      "ma20": 2.475,
       "vwap": 1.155,
       "rvol": 0.07,
       "macd_bullish": true,
       "red_flag": false,
       "float": "1.38M",
-      "volume": "1K",
+      "volume": "2K",
       "float_rotation": 0.0,
       "r1": 1.25,
       "breakdown_head": 1.309,
       "former_runner": true,
       "max_spike": 268.0,
       "ce_exchange": "nasdaq",
-      "entry": 1.109,
-      "stop": 1.02,
-      "target10": 1.22,
-      "target20": 1.331,
-      "target30": 1.442,
+      "entry": 1.114,
+      "stop": 1.025,
+      "target10": 1.225,
+      "target20": 1.337,
+      "target30": 1.448,
       "sector": "Consumer Services",
-      "scanned_at": "12:46 PM",
+      "scanned_at": "01:42 PM",
       "news": [
         {
           "title": "مجموعة Sadot تقدم تحديثًا بشأن دمج منصات تكنولوجيا SalesIQ وTradeIQ وTradeOS ضمن عمليات تداول السلع الخاصة بها",
@@ -191,22 +191,22 @@
       "short_avail_num": 70000,
       "borrow_fee": "92.4%",
       "borrow_fee_num": 92.4,
-      "score": 93.0,
-      "confidence_pct": 85,
+      "score": 89.0,
+      "confidence_pct": 84,
       "confidence_grade": "A+ (ارتكاز مكتمل)",
-      "forecast": "توقع ارتداد فني نحو $1.331 (+20%) ومقاومة $1.25، بشرط تماسك السعر في منطقة الطلب ($1.109) وعدم كسر وقف $1.02. (⚠️ سيولة جافة جداً - استخدم أمر محدد Limit)"
+      "forecast": "توقع ارتداد فني نحو $1.337 (+20%) ومقاومة $1.25، بشرط تماسك السعر في منطقة الطلب ($1.114) وعدم كسر وقف $1.025. (⚠️ سيولة جافة جداً - استخدم أمر محدد Limit)"
     },
     {
       "symbol": "FGL",
       "name": "Founder Group Ltd",
-      "price": 0.707,
+      "price": 0.696,
       "track": "momentum",
       "status": "زخم صاعد (+24%)",
       "session": "pre",
       "power_hour": false,
       "rsi": 50.1,
       "ma20": 0.723,
-      "vwap": 0.676,
+      "vwap": 0.682,
       "rvol": 0.17,
       "macd_bullish": true,
       "red_flag": false,
@@ -218,11 +218,11 @@
       "former_runner": true,
       "max_spike": 179.0,
       "ce_exchange": "nasdaq",
-      "entry": 0.693,
-      "stop": 0.624,
-      "target10": 0.762,
-      "target20": 0.832,
-      "target30": 0.901,
+      "entry": 0.686,
+      "stop": 0.617,
+      "target10": 0.755,
+      "target20": 0.823,
+      "target30": 0.892,
       "sector": "Engineering & Construction",
       "scanned_at": "12:20 PM",
       "news": [
@@ -258,7 +258,7 @@
       "score": 80.0,
       "confidence_pct": 80,
       "confidence_grade": "A (زخم قوي)",
-      "forecast": "توقع استمرار الموجة نحو هدف $0.832 (+20%)، بشرط الثبات أعلى VWAP ($0.676) وعدم كسر وقف $0.624."
+      "forecast": "توقع استمرار الموجة نحو هدف $0.823 (+20%)، بشرط الثبات أعلى VWAP ($0.682) وعدم كسر وقف $0.617."
     },
     {
       "symbol": "EDBL",
@@ -288,7 +288,7 @@
       "target20": 2.046,
       "target30": 2.217,
       "sector": "غير محدد",
-      "scanned_at": "12:46 PM",
+      "scanned_at": "01:42 PM",
       "news": [
         {
           "title": "حديقة صالحة للأكل: 3 نصائح أساسية للمستثمرين على المدى الطويل",
@@ -352,7 +352,7 @@
       "target20": 7.682,
       "target30": 8.323,
       "sector": "غير محدد",
-      "scanned_at": "12:46 PM",
+      "scanned_at": "01:42 PM",
       "news": [
         {
           "title": "لماذا تغلبت أسهم Dave & Buster على السوق اليوم",
@@ -390,6 +390,123 @@
     }
   ],
   "news": [
+    {
+      "symbol": "YB",
+      "title": "تعلن شركة Yuanbao Inc. عن النتائج المالية غير المدققة للربع الثالث من عام 2026",
+      "title_en": "Yuanbao Inc. Announces Third Quarter 2026 Unaudited Financial Results",
+      "sentiment": "positive",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-17 | 01:00 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/17/3423301/0/en/yuanbao-inc-announces-third-quarter-2026-unaudited-financial-results.html"
+    },
+    {
+      "symbol": "GOOG",
+      "title": "اكتشف بحث ESET أن GhostBroker يقوم بتجذير أجهزة Android وأن DarkSwordBroker يستهدف iOS",
+      "title_en": "GhostBroker roots Android devices and DarkSwordBroker targets iOS, ESET Research discovers",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-17 | 01:00 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/17/3423302/0/en/ghostbroker-roots-android-devices-and-darkswordbroker-targets-ios-eset-research-discovers.html"
+    },
+    {
+      "symbol": "SMMNY",
+      "title": "NUCLIDIUM تعزز سلسلة التوريد التشخيصية للنحاس 61 من خلال التعاون مع Siemens Healthineers",
+      "title_en": "NUCLIDIUM Strengthens Copper-61 Diagnostic Supply Chain Through Collaboration with Siemens Healthineers",
+      "sentiment": "positive",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-17 | 01:00 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/17/3423300/0/en/nuclidium-strengthens-copper-61-diagnostic-supply-chain-through-collaboration-with-siemens-healthineers.html"
+    },
+    {
+      "symbol": "FGC",
+      "title": "توفر FG Communities Holdings تحديثًا بشأن برامج إعادة شراء الأسهم المشتركة والمفضلة",
+      "title_en": "FG Communities Holdings Provides Update on Its Common and Preferred Stock Repurchase Programs",
+      "sentiment": "positive",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-17 | 12:48 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/17/3423298/0/en/fg-communities-holdings-provides-update-on-its-common-and-preferred-stock-repurchase-programs.html"
+    },
+    {
+      "symbol": "AVGO",
+      "title": "انخفض سهم Broadcom بنسبة 27٪ عن أعلى مستوى له. يقول التاريخ أن الاستثمار الذي تم إجراؤه الآن بقيمة 5000 دولار سيكون ذا قيمة كبيرة بحلول عام 2027.",
+      "title_en": "Broadcom Stock Is Down 27% From Its High. History Says a $5,000 Investment Made Now Will Be Worth This Much by 2027.",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-17 | 12:45 PM",
+      "link": "https://www.fool.com/investing/2026/12/17/broadcom-stock-down-from-high-history-usd5000-investment-worth-this-much-2027/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "AVAV",
+      "title": "ليس ايروفايرونمينت. ليس كراتوس. يحتوي مخزون الطائرات بدون طيار هذا على 835 مليون دولار أمريكي وهو أقل بنسبة 75٪ من أعلى مستوى له.",
+      "title_en": "Not AeroVironment. Not Kratos. This Drone Stock Has an $835 Million Backlog and Is Down 75% From Its High.",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-17 | 12:30 PM",
+      "link": "https://www.fool.com/investing/2026/12/17/aerovironment-kratos-drone-stock-ondas-usd835-million-backlog-down-75-from-high/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "IPSAY",
+      "title": "إبسوس: تخفيض رأس المال عن طريق إلغاء أسهم الخزينة",
+      "title_en": "Ipsos: Share capital reduction by cancellation of treasury shares",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-17 | 12:30 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/17/3423296/0/en/ipsos-share-capital-reduction-by-cancellation-of-treasury-shares.html"
+    },
+    {
+      "symbol": "RSSS",
+      "title": "3 أشياء يجب معرفتها حول الحلول البحثية السؤال الأول",
+      "title_en": "3 Things to Know About Research Solutions' Q1",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-17 | 12:27 PM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/17/research-solutions-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "MU",
+      "title": "ميكرون فتحت للتو نافذة إعادة الشراء. هل يجب عليك شراء السهم قبل عام 2027؟",
+      "title_en": "Micron Just Opened Its Buyback Window. Should You Buy the Stock Before 2027?",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-17 | 12:22 PM",
+      "link": "https://www.fool.com/investing/2026/12/17/micron-just-opened-its-buyback-window-should-you-buy-the-stock-before-2027/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "OCSL",
+      "title": "3 أشياء يجب معرفتها حول الإقراض المتخصص من Oaktree",
+      "title_en": "3 Things to Know About Oaktree Specialty Lending",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-17 | 12:21 PM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/17/oaktree-specialty-lending-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "COST",
+      "title": "هل الركود قادم في 2027؟ 3 أسهم استهلاكية مقاومة للركود يجب امتلاكها في كلتا الحالتين.",
+      "title_en": "Is a Recession Coming in 2027? 3 Recession-Resistant Consumer Stocks to Own Either Way.",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-17 | 12:10 PM",
+      "link": "https://www.fool.com/investing/2026/12/17/is-a-recession-coming-in-2027-3-recession-resistant-consumer-stocks-to-own-either-way/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "GOOG",
+      "title": "تصنيفي للأسهم \"السبعة الرائعة\" لعام 2027: هنا تقف Nvidia.",
+      "title_en": "My Ranking of the “Magnificent Seven” Stocks for 2027: Here’s Where Nvidia Stands.",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-17 | 12:10 PM",
+      "link": "https://www.fool.com/investing/2026/12/17/my-ranking-of-the-magnificent-seven-stocks-for-2027-here-s-where-nvidia-stands/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "NVDA",
+      "title": "تتداول Nvidia بأقل من 8 أضعاف الأرباح الآجلة بينما تنمو الإيرادات بنسبة 103٪. هل هي صفقة العقد؟",
+      "title_en": "Nvidia Trades for Less Than 8 Times Forward Earnings While Growing Revenue 103%. Is It the Bargain of the Decade?",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-17 | 12:06 PM",
+      "link": "https://www.fool.com/investing/2026/12/17/nvidia-trades-for-less-than-10-times-forward-earnings-while-growing-revenue-103-is-it-the-bargain-of-the-decade/?source=iedfolrf0000001"
+    },
     {
       "symbol": "WTKWY",
       "title": "تفاصيل معاملة إعادة شراء الأسهم من 10 ديسمبر إلى 16 ديسمبر 2026",
@@ -497,123 +614,6 @@
       "publisher": "The Motley Fool",
       "published_at": "2026-12-17 | 11:18 AM",
       "link": "https://www.fool.com/investing/2026/12/17/costcos-earnings-jumped-26-is-the-stock-a-buy-before-2027/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "NVDA",
-      "title": "متوتر بشأن سوق الأسهم؟ التاريخ يحمل أخبارًا مطمئنة للمستثمرين.",
-      "title_en": "Nervous About the Stock Market? History Has Reassuring News for Investors.",
-      "sentiment": "negative",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-17 | 11:17 AM",
-      "link": "https://www.fool.com/investing/2026/12/17/nervous-about-the-stock-market-history-has-reassuring-news-for-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "DELL",
-      "title": "ديل انخفضت بنسبة 49% هل هو شراء لعام 2027؟",
-      "title_en": "Dell Is Down 49%. Is It a Buy for 2027?",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-17 | 11:17 AM",
-      "link": "https://www.fool.com/investing/2026/12/17/dell-is-down-49-is-it-a-buy-for-2027/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "ABM",
-      "title": "3 أشياء يجب أن يعرفها المستثمرون عن الربع الرابع من ABM",
-      "title_en": "3 Things Investors Should Know About ABM's Q4",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-17 | 11:16 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/17/abm-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "NDSN",
-      "title": "3 أشياء يجب أن يعرفها المستثمرون عن الربع الرابع من نوردسون",
-      "title_en": "3 Things Investors Should Know About Nordson's Q4",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-17 | 11:14 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/17/nordson-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "TTC",
-      "title": "3 أشياء يجب أن يعرفها المستثمرون عن الربع الرابع من تورو",
-      "title_en": "3 Things Investors Should Know About Toro's Q4",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-17 | 10:51 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/17/toro-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "AMZN",
-      "title": "الاتحاد الدولي للسيارات يتوج أبطال العالم لعام 2026 في حفل توزيع جوائز شنغهاي المذهل",
-      "title_en": "FIA Crowns 2026 World Champions at Spectacular Shanghai Awards Show",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-17 | 10:51 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/17/3423274/0/en/fia-crowns-2026-world-champions-at-spectacular-shanghai-awards-show.html"
-    },
-    {
-      "symbol": "HEI",
-      "title": "3 أشياء يجب أن يعرفها المستثمرون عن الربع الرابع من HEICO",
-      "title_en": "3 Things Investors Should Know About HEICO's Q4",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-17 | 10:50 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/17/heico-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "FLIDY",
-      "title": "FLSmidth تستحوذ على Transcale، مما يؤدي إلى توسيع عروض الخدمات الرقمية وخدمات دورة الحياة لتعزيز إنتاجية التعدين",
-      "title_en": "FLSmidth to acquire Transcale, expanding digital and lifecycle service offerings to enhance mining productivity",
-      "sentiment": "positive",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-17 | 10:45 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/17/3423272/0/en/flsmidth-to-acquire-transcale-expanding-digital-and-lifecycle-service-offerings-to-enhance-mining-productivity.html"
-    },
-    {
-      "symbol": "SPCX",
-      "title": "هل اشتريت SpaceX بالقرب من ذروتها البالغة 225 دولارًا؟ إليك المدة التي استغرقتها عمليات الاكتتاب العام الأولي الكبرى للعودة إلى ما كانت عليه.",
-      "title_en": "Did You Buy SpaceX Near Its $225 Peak? Here's How Long Past Mega-IPOs Took to Get Back to Even.",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-17 | 10:30 AM",
-      "link": "https://www.fool.com/investing/2026/12/17/did-you-buy-spacex-near-its-225-peak-heres-how-long-past-mega-ipos-took-to-get-back-to-even/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "HMC",
-      "title": "دوللي بارتون تم تسميتها 2027 روز باراد جراند مارشال",
-      "title_en": "DOLLY PARTON NAMED 2027 ROSE PARADE GRAND MARSHAL",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-17 | 10:19 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/17/3423268/0/en/dolly-parton-named-2027-rose-parade-grand-marshal.html"
-    },
-    {
-      "symbol": "NVO",
-      "title": "هل نوفو نورديسك هي أرخص وسيلة لامتلاك طفرة السمنة؟ ها هي وجهة نظري الصادقة",
-      "title_en": "Is Novo Nordisk the Cheapest Way to Own the Obesity Boom? Here's My Honest Take",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-17 | 10:15 AM",
-      "link": "https://www.fool.com/investing/2026/12/17/is-novo-nordisk-the-cheapest-way-to-own-the-obesity-boom-heres-my-honest-take/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "TGVSY",
-      "title": "Tryg A/S - النشرة الإخبارية قبل الصمت للربع الرابع من عام 2026",
-      "title_en": "Tryg A/S – Q4 2026 pre-silent newsletter",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-17 | 10:00 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/17/3423252/0/en/tryg-a-s-q4-2026-pre-silent-newsletter.html"
-    },
-    {
-      "symbol": "TGOPY",
-      "title": "تعلن NBPE عن تحديث صافي قيمة الأصول الشهري لشهر نوفمبر",
-      "title_en": "NBPE Announces November Monthly NAV Update",
-      "sentiment": "positive",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-17 | 10:00 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/17/3423255/0/en/nbpe-announces-november-monthly-nav-update.html"
     }
   ],
   "history": [
@@ -695,8 +695,8 @@
       "target10": 0.778,
       "target20": 0.848,
       "target30": 0.919,
-      "current_price": 0.707,
-      "change_pct": 0.0,
+      "current_price": 0.696,
+      "change_pct": -1.6,
       "max_pct": 0.0,
       "status": "نشط",
       "closed": false
@@ -716,9 +716,9 @@
       "target10": 1.276,
       "target20": 1.392,
       "target30": 1.508,
-      "current_price": 1.155,
-      "change_pct": -0.4,
-      "max_pct": 0.0,
+      "current_price": 1.16,
+      "change_pct": 0.0,
+      "max_pct": 1.7,
       "status": "نشط",
       "closed": false
     },
@@ -737,8 +737,8 @@
       "target10": 0.608,
       "target20": 0.664,
       "target30": 0.719,
-      "current_price": 0.54,
-      "change_pct": -2.4,
+      "current_price": 0.52,
+      "change_pct": -6.0,
       "max_pct": 0.0,
       "status": "نشط",
       "closed": false
@@ -758,45 +758,45 @@
       "target10": 1.162,
       "target20": 1.267,
       "target30": 1.373,
-      "current_price": 1.059,
-      "change_pct": 0.3,
-      "max_pct": 0.3,
+      "current_price": 1.06,
+      "change_pct": 0.4,
+      "max_pct": 1.3,
       "status": "نشط",
       "closed": false
     }
   ],
   "ipos": [
     {
-      "symbol": "SXTC",
-      "company": "China SXT Pharmaceuticals Inc",
+      "symbol": "RZAI",
+      "company": "Roze AI Inc",
       "date": "2026-12-17",
-      "priceRange": "السعر الحالي: $0.04",
+      "priceRange": "السعر الحالي: $1.69",
       "exchange": "إدراج جديد",
-      "float": "872K"
+      "float": "44.91M"
     },
     {
       "symbol": "AMIX",
       "company": "Autonomix Medical Inc",
       "date": "2026-12-17",
-      "priceRange": "السعر الحالي: $1.36",
+      "priceRange": "السعر الحالي: $1.43",
       "exchange": "إدراج جديد",
       "float": "1.92M"
     },
     {
-      "symbol": "RZAI",
-      "company": "Roze AI Inc",
+      "symbol": "RETO",
+      "company": "ReTo Eco-Solutions Inc",
       "date": "2026-12-17",
-      "priceRange": "السعر الحالي: $1.42",
+      "priceRange": "السعر الحالي: $0.17",
       "exchange": "إدراج جديد",
-      "float": "44.91M"
+      "float": "32.88M"
     },
     {
-      "symbol": "DSC",
-      "company": "DSC Holdings Ltd ADR",
+      "symbol": "XPON",
+      "company": "Expion Energy Inc",
       "date": "2026-12-17",
-      "priceRange": "السعر الحالي: $1.85",
+      "priceRange": "السعر الحالي: $1.23",
       "exchange": "إدراج جديد",
-      "float": "25.03M"
+      "float": "740K"
     },
     {
       "symbol": "NUR",
@@ -807,36 +807,28 @@
       "float": "7.72M"
     },
     {
-      "symbol": "RETO",
-      "company": "ReTo Eco-Solutions Inc",
-      "date": "2026-12-17",
-      "priceRange": "السعر الحالي: $0.15",
-      "exchange": "إدراج جديد",
-      "float": "32.88M"
-    },
-    {
-      "symbol": "XPON",
-      "company": "Expion Energy Inc",
-      "date": "2026-12-17",
-      "priceRange": "السعر الحالي: $1.20",
-      "exchange": "إدراج جديد",
-      "float": "660K"
-    },
-    {
       "symbol": "ITOC",
       "company": "iTonic Holdings Ltd",
       "date": "2026-12-17",
-      "priceRange": "السعر الحالي: $1.79",
+      "priceRange": "السعر الحالي: $1.82",
       "exchange": "إدراج جديد",
       "float": "6.04M"
     },
     {
-      "symbol": "PRSO",
-      "company": "Peraso Inc",
+      "symbol": "ENSC",
+      "company": "Ensysce Biosciences Inc",
       "date": "2026-12-17",
-      "priceRange": "السعر الحالي: $0.27",
+      "priceRange": "السعر الحالي: $0.34",
       "exchange": "إدراج جديد",
-      "float": "20.83M"
+      "float": "18.54M"
+    },
+    {
+      "symbol": "NMRA",
+      "company": "Neumora Therapeutics Inc",
+      "date": "2026-12-17",
+      "priceRange": "السعر الحالي: $0.23",
+      "exchange": "إدراج جديد",
+      "float": "79.62M"
     },
     {
       "symbol": "SQFT",
@@ -847,12 +839,44 @@
       "float": "1.73M"
     },
     {
+      "symbol": "SFWL",
+      "company": "Shengfeng Development Ltd",
+      "date": "2026-12-17",
+      "priceRange": "السعر الحالي: $7.01",
+      "exchange": "إدراج جديد",
+      "float": "900K"
+    },
+    {
+      "symbol": "BNKK",
+      "company": "Bonk Inc",
+      "date": "2026-12-17",
+      "priceRange": "السعر الحالي: $0.88",
+      "exchange": "إدراج جديد",
+      "float": "5.31M"
+    },
+    {
+      "symbol": "LGO",
+      "company": "Largo Inc",
+      "date": "2026-12-17",
+      "priceRange": "السعر الحالي: $0.21",
+      "exchange": "إدراج جديد",
+      "float": "75.09M"
+    },
+    {
       "symbol": "CXAI",
       "company": "CXApp Inc",
       "date": "2026-12-17",
-      "priceRange": "السعر الحالي: $1.66",
+      "priceRange": "السعر الحالي: $1.65",
       "exchange": "إدراج جديد",
       "float": "2.42M"
+    },
+    {
+      "symbol": "DRDB",
+      "company": "Roman DBDR Acquisition Corp II",
+      "date": "2026-12-17",
+      "priceRange": "السعر الحالي: $12.00",
+      "exchange": "إدراج جديد",
+      "float": "23.00M"
     },
     {
       "symbol": "HCAC",
@@ -863,12 +887,12 @@
       "float": "20.93M"
     },
     {
-      "symbol": "DUO",
-      "company": "Fangdd Network Group Ltd",
+      "symbol": "TMCR",
+      "company": "Metals Royalty Co Inc",
       "date": "2026-12-17",
-      "priceRange": "السعر الحالي: $0.45",
+      "priceRange": "السعر الحالي: $2.19",
       "exchange": "إدراج جديد",
-      "float": "38.53M"
+      "float": "12.65M"
     },
     {
       "symbol": "FBGL",
@@ -879,92 +903,68 @@
       "float": "6.58M"
     },
     {
-      "symbol": "CDXS",
-      "company": "Codexis Inc",
+      "symbol": "TRLN",
+      "company": "Treeline Biosciences Inc",
       "date": "2026-12-17",
-      "priceRange": "السعر الحالي: $1.19",
+      "priceRange": "السعر الحالي: $32.55",
       "exchange": "إدراج جديد",
-      "float": "101.81M"
-    },
-    {
-      "symbol": "BTBT",
-      "company": "Bit Digital Inc",
-      "date": "2026-12-17",
-      "priceRange": "السعر الحالي: $0.51",
-      "exchange": "إدراج جديد",
-      "float": "303.53M"
-    },
-    {
-      "symbol": "PN",
-      "company": "PN Smart Energy Ltd",
-      "date": "2026-12-17",
-      "priceRange": "السعر الحالي: $2.49",
-      "exchange": "إدراج جديد",
-      "float": "8.48M"
-    },
-    {
-      "symbol": "PASW",
-      "company": "Ping An Biomedical Co Ltd",
-      "date": "2026-12-17",
-      "priceRange": "السعر الحالي: $1.06",
-      "exchange": "إدراج جديد",
-      "float": "9.13M"
-    },
-    {
-      "symbol": "ALAB",
-      "company": "Astera Labs Inc",
-      "date": "2026-12-17",
-      "priceRange": "أبرز تحرك Nasdaq-100 (5.15%)",
-      "exchange": "Nasdaq-100",
-      "float": "155.03M"
-    },
-    {
-      "symbol": "SNDK",
-      "company": "Sandisk Corp",
-      "date": "2026-12-17",
-      "priceRange": "أبرز تحرك Nasdaq-100 (5.10%)",
-      "exchange": "Nasdaq-100",
-      "float": "140.85M"
-    },
-    {
-      "symbol": "LRCX",
-      "company": "Lam Research Corp",
-      "date": "2026-12-17",
-      "priceRange": "أبرز تحرك Nasdaq-100 (4.93%)",
-      "exchange": "Nasdaq-100",
-      "float": "1.25B"
-    },
-    {
-      "symbol": "ARM",
-      "company": "Arm Holdings Plc ADR",
-      "date": "2026-12-17",
-      "priceRange": "أبرز تحرك Nasdaq-100 (4.92%)",
-      "exchange": "Nasdaq-100",
-      "float": "1.07B"
+      "float": "226.37M"
     },
     {
       "symbol": "MSTR",
       "company": "Strategy Inc",
       "date": "2026-12-17",
-      "priceRange": "أبرز تحرك Nasdaq-100 (4.90%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (6.66%)",
       "exchange": "Nasdaq-100",
       "float": "361.63M"
     },
     {
-      "symbol": "TER",
-      "company": "Teradyne Inc",
+      "symbol": "ARM",
+      "company": "Arm Holdings Plc ADR",
       "date": "2026-12-17",
-      "priceRange": "أبرز تحرك Nasdaq-100 (4.78%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (5.31%)",
       "exchange": "Nasdaq-100",
-      "float": "155.93M"
+      "float": "1.07B"
+    },
+    {
+      "symbol": "SNDK",
+      "company": "Sandisk Corp",
+      "date": "2026-12-17",
+      "priceRange": "أبرز تحرك Nasdaq-100 (5.16%)",
+      "exchange": "Nasdaq-100",
+      "float": "140.85M"
     },
     {
       "symbol": "NVDA",
       "company": "NVIDIA Corp",
       "date": "2026-12-17",
-      "priceRange": "أبرز تحرك Nasdaq-100 (4.68%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (5.00%)",
       "exchange": "Nasdaq-100",
       "float": "23.15B"
+    },
+    {
+      "symbol": "ALAB",
+      "company": "Astera Labs Inc",
+      "date": "2026-12-17",
+      "priceRange": "أبرز تحرك Nasdaq-100 (4.94%)",
+      "exchange": "Nasdaq-100",
+      "float": "155.03M"
+    },
+    {
+      "symbol": "TER",
+      "company": "Teradyne Inc",
+      "date": "2026-12-17",
+      "priceRange": "أبرز تحرك Nasdaq-100 (4.91%)",
+      "exchange": "Nasdaq-100",
+      "float": "155.93M"
+    },
+    {
+      "symbol": "NBIS",
+      "company": "Nebius Group NV",
+      "date": "2026-12-17",
+      "priceRange": "أبرز تحرك Nasdaq-100 (4.82%)",
+      "exchange": "Nasdaq-100",
+      "float": "216.44M"
     }
   ],
   "earnings": [
