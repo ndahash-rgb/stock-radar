@@ -1,7 +1,7 @@
 {
   "date": "2026-12-17",
   "ny_date": "2026-12-16",
-  "updated_at": "2026-12-17 | 05:29 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "updated_at": "2026-12-17 | 05:52 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "stocks": [
     {
@@ -32,7 +32,7 @@
       "target20": 1.232,
       "target30": 1.335,
       "sector": "Transportation",
-      "scanned_at": "05:29 AM",
+      "scanned_at": "05:52 AM",
       "news": [
         {
           "title": "تضيف شركة Robin Energy تعرضًا لقطاع ناقلات النفط العملاقة",
@@ -96,7 +96,7 @@
       "target20": 0.647,
       "target30": 0.701,
       "sector": "Commercial Services",
-      "scanned_at": "05:29 AM",
+      "scanned_at": "05:52 AM",
       "news": [
         {
           "title": "ستقوم FCHL بتوحيد الأسهم في 3 ديسمبر 2026",
@@ -160,7 +160,7 @@
       "target20": 1.325,
       "target30": 1.435,
       "sector": "Consumer Services",
-      "scanned_at": "05:29 AM",
+      "scanned_at": "05:52 AM",
       "news": [
         {
           "title": "مجموعة Sadot تقدم تحديثًا بشأن دمج منصات تكنولوجيا SalesIQ وTradeIQ وTradeOS ضمن عمليات تداول السلع الخاصة بها",
@@ -224,7 +224,7 @@
       "target20": 3.499,
       "target30": 3.791,
       "sector": "Technology Services",
-      "scanned_at": "05:29 AM",
+      "scanned_at": "05:52 AM",
       "news": [
         {
           "title": "تعلن شركة Wellchange Holdings Limited عن إغلاق طرح عام لأسهمها العادية من الفئة \"أ\" بقيمة 7.5 مليون دولار أمريكي",
@@ -288,7 +288,7 @@
       "target20": 1.754,
       "target30": 1.901,
       "sector": "Energy Minerals",
-      "scanned_at": "05:29 AM",
+      "scanned_at": "05:52 AM",
       "news": [
         {
           "title": "تعلن شركة TRIO PETROLEUM عن استحواذها على LLOYDMINSTER مع بئر نفط CUMMINGS متعدد الأطراف وفرصة نمو إنتاج الآبار",
@@ -352,7 +352,7 @@
       "target20": 1.301,
       "target30": 1.409,
       "sector": "Biotechnology",
-      "scanned_at": "05:29 AM",
+      "scanned_at": "05:52 AM",
       "news": [
         {
           "title": "تقوم شركة Imuron بإشراك مجموعة Altura لإطلاق Travelan في المملكة المتحدة",
@@ -437,7 +437,7 @@
     },
     {
       "symbol": "NOW",
-      "title": "دعوى قضائية جماعية تسعى شركة ServiceNow, Inc. (NOW) إلى استردادها للمستثمرين؛ 11 فبراير 2027 الموعد النهائي - Kessler Topaz Meltzer & Check, LLP",
+      "title": "دعوى قضائية جماعية تسعى شركة ServiceNow, Inc. (الآن) إلى استردادها للمستثمرين؛ 11 فبراير 2027 الموعد النهائي - Kessler Topaz Meltzer & Check, LLP",
       "title_en": "ServiceNow, Inc. (NOW) Class Action Lawsuit Seeks Recovery for Investors; February 11, 2027 Deadline - Kessler Topaz Meltzer & Check, LLP",
       "sentiment": "negative",
       "publisher": "GlobeNewswire Inc.",
@@ -563,7 +563,7 @@
     },
     {
       "symbol": "GTE",
-      "title": "تعلن شركة Gran Tierra Energy Inc. عن تعيينات قيادية وحجم مناسب من الإدارة العامة والإدارية لتسليم محفظة النمو الخاصة بها في كندا وأذربيجان",
+      "title": "تعلن شركة Gran Tierra Energy Inc. عن تعيينات قيادية وحجم مناسب من G&A لتحقيق محفظة النمو الخاصة بها في كندا وأذربيجان",
       "title_en": "Gran Tierra Energy Inc. Announces Leadership Appointments and Right-Sized G&A to Deliver Its Canada and Azerbaijan Growth Portfolio",
       "sentiment": "positive",
       "publisher": "GlobeNewswire Inc.",
