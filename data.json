@@ -1,7 +1,7 @@
 {
   "date": "2026-12-17",
   "ny_date": "2026-12-16",
-  "updated_at": "2026-12-17 | 03:06 AM بتوقيت السعودية (أفتر-آورز (After-Hours))",
+  "updated_at": "2026-12-17 | 03:36 AM بتوقيت السعودية (أفتر-آورز (After-Hours))",
   "session": "أفتر-آورز (After-Hours)",
   "stocks": [
     {
@@ -32,10 +32,10 @@
       "target20": 0.809,
       "target30": 0.876,
       "sector": "Process Industries",
-      "scanned_at": "03:06 AM",
+      "scanned_at": "03:37 AM",
       "news": [
         {
-          "title": "تعلن Vivakor عن التقسيم العكسي للأسهم بنسبة 1 مقابل 15",
+          "title": "تعلن شركة Vivakor عن التقسيم العكسي للأسهم بنسبة 1 مقابل 15",
           "title_en": "Vivakor Announces 1-for-15 Reverse Stock Split",
           "sentiment": "negative",
           "publisher": "GlobeNewswire Inc.",
@@ -96,7 +96,7 @@
       "target20": 1.855,
       "target30": 2.01,
       "sector": "Commercial Services",
-      "scanned_at": "03:06 AM",
+      "scanned_at": "03:37 AM",
       "news": [
         {
           "title": "تعلن شركة iSpecimen عن إغلاق طرح عام بقيمة 5 ملايين دولار أمريكي للأسهم العادية والمذكرات الممولة مسبقًا",
@@ -107,7 +107,7 @@
           "link": "https://www.globenewswire.com/news-release/2026/08/07/3341397/0/en/ispecimen-inc-announces-closing-of-5-million-public-offering-of-common-stock-and-pre-funded-warrants.html"
         },
         {
-          "title": "تعمل شركة إي إف هوتون وشركاه كوكيل طرح حصري لطرح عام بقيمة 5.0 مليون دولار أمريكي لشركة iSpecimen",
+          "title": "تعمل شركة إي إف هوتون وشركاه كوكيل طرح حصري لطرح عام بقيمة 5.0 ملايين دولار أمريكي لشركة iSpecimen",
           "title_en": "E.F. Hutton & Co. Acts as Acts as Exclusive Placement Agent for $5.0 Million Public Offering for iSpecimen",
           "sentiment": "positive",
           "publisher": "GlobeNewswire Inc.",
@@ -147,7 +147,7 @@
       "macd_bullish": true,
       "red_flag": false,
       "float": "2.39M",
-      "volume": "473K",
+      "volume": "475K",
       "float_rotation": 0.2,
       "r1": 1.62,
       "breakdown_head": 1.62,
@@ -160,7 +160,7 @@
       "target20": 1.59,
       "target30": 1.722,
       "sector": "Drug Manufacturers - Specialty & Generic",
-      "scanned_at": "03:06 AM",
+      "scanned_at": "03:37 AM",
       "news": [
         {
           "title": "لماذا يتم تداول أسهم Fastenal على انخفاض بنحو 7٪؟ فيما يلي تحركات للأسهم الأخرى في جلسة منتصف يوم الخميس",
@@ -197,70 +197,6 @@
       "forecast": "توقع ارتداد فني نحو $1.59 (+20%) ومقاومة $1.62، بشرط تماسك السعر في منطقة الطلب ($1.325) وعدم كسر وقف $1.219."
     },
     {
-      "symbol": "MOVE",
-      "name": "Corvex Inc",
-      "price": 3.16,
-      "track": "momentum",
-      "status": "بداية انطلاقة زخم (+6%)",
-      "session": "after",
-      "power_hour": false,
-      "rsi": 48.4,
-      "ma20": 3.324,
-      "vwap": 2.941,
-      "rvol": 1.52,
-      "macd_bullish": true,
-      "red_flag": false,
-      "float": "16.28M",
-      "volume": "294K",
-      "float_rotation": 0.01,
-      "r1": 3.29,
-      "breakdown_head": 3.48,
-      "former_runner": true,
-      "max_spike": 76.0,
-      "ce_exchange": "nasdaq",
-      "entry": 3.097,
-      "stop": 2.787,
-      "target10": 3.407,
-      "target20": 3.716,
-      "target30": 4.026,
-      "sector": "Software - Infrastructure",
-      "scanned_at": "12:06 AM",
-      "news": [
-        {
-          "title": "تعلن شركة CORVEX, INC. عن تفاصيل إضافية عن أرباح الأسهم الخاصة بنسبة 35.8% للمساهمين المسجلين في 30 مارس 2026",
-          "title_en": "CORVEX, INC. ANNOUNCES ADDITIONAL DETAILS OF SPECIAL 35.8% STOCK DIVIDEND FOR SHAREHOLDERS OF RECORD ON MARCH 30, 2026",
-          "sentiment": "positive",
-          "publisher": "Benzinga",
-          "published_at": "2026-03-24 | 03:00 PM",
-          "link": "https://www.benzinga.com/pressreleases/26/03/n51427741/corvex-inc-announces-additional-details-of-special-35-8-stock-dividend-for-shareholders-of-record-?utm_source=benzinga_taxonomy&utm_medium=rss_feed_free&utm_content=taxonomy_rss&utm_campaign=channel"
-        },
-        {
-          "title": "صفقة Nvidia GPU ترسل هذا السهم إلى الارتفاع بنسبة تزيد عن 114٪ بعد ساعات العمل: إليك ما حدث",
-          "title_en": "Nvidia GPU Deal Sends This Stock Soaring Over 114% After-Hours: Here's What Happened",
-          "sentiment": "positive",
-          "publisher": "Benzinga",
-          "published_at": "2026-01-23 | 09:10 AM",
-          "link": "https://www.benzinga.com/markets/equities/26/01/50089154/nvidia-gpu-deal-sends-this-stock-soaring-over-114-after-hours-heres-what-happened?utm_source=benzinga_taxonomy&utm_medium=rss_feed_free&utm_content=taxonomy_rss&utm_campaign=channel"
-        },
-        {
-          "title": "تشجع شركة Halper Sadeh LLC المساهمين في SEE وMOVE وRMBI على الاتصال بالشركة لمناقشة حقوقهم",
-          "title_en": "Halper Sadeh LLC Encourages SEE, MOVE, RMBI Shareholders to Contact the Firm to Discuss Their Rights",
-          "sentiment": "negative",
-          "publisher": "GlobeNewswire Inc.",
-          "published_at": "2025-12-02 | 02:25 AM",
-          "link": "https://www.globenewswire.com/news-release/2025/12/01/3197543/0/en/Halper-Sadeh-LLC-Encourages-SEE-MOVE-RMBI-Shareholders-to-Contact-the-Firm-to-Discuss-Their-Rights.html"
-        }
-      ],
-      "short_avail": "25K",
-      "short_avail_num": 25000,
-      "borrow_fee": "7.7%",
-      "borrow_fee_num": 7.7,
-      "score": 83.0,
-      "confidence_pct": 81,
-      "confidence_grade": "A+ (زخم قيادي)",
-      "forecast": "توقع استمرار الموجة نحو هدف $3.716 (+20%)، بشرط الثبات أعلى VWAP ($2.941) وعدم كسر وقف $2.787."
-    },
-    {
       "symbol": "VMAR",
       "name": "Vision Marine Technologies Inc",
       "price": 5.425,
@@ -288,7 +224,7 @@
       "target20": 6.413,
       "target30": 6.947,
       "sector": "Recreational Vehicles",
-      "scanned_at": "03:06 AM",
+      "scanned_at": "03:37 AM",
       "news": [
         {
           "title": "تعلن شركة Vision Marine Technologies عن التقسيم العكسي للأسهم",
@@ -352,7 +288,7 @@
       "target20": 5.556,
       "target30": 6.019,
       "sector": "Railroads",
-      "scanned_at": "03:06 AM",
+      "scanned_at": "03:37 AM",
       "news": [
         {
           "title": "سويفل تعلن عن جولة استثمارية استراتيجية بقيمة 13 مليون دولار أمريكي مسعرة في السوق بموجب قواعد ناسداك بقيادة عائلة ساويرس وCoefficiency LP لترسيخ المرحلة التالية من النمو والتوسع في الولايات المتحدة",
@@ -387,9 +323,82 @@
       "confidence_pct": 80,
       "confidence_grade": "A (زخم قوي)",
       "forecast": "توقع استمرار الموجة نحو هدف $5.556 (+20%)، بشرط الثبات أعلى VWAP ($4.569) وعدم كسر وقف $4.167."
+    },
+    {
+      "symbol": "MOVE",
+      "name": "Corvex Inc",
+      "price": 3.18,
+      "track": "momentum",
+      "status": "بداية انطلاقة زخم (+6%)",
+      "session": "after",
+      "power_hour": false,
+      "rsi": 48.4,
+      "ma20": 3.324,
+      "vwap": 2.943,
+      "rvol": 1.52,
+      "macd_bullish": true,
+      "red_flag": false,
+      "float": "16.28M",
+      "volume": "294K",
+      "float_rotation": 0.01,
+      "r1": 3.29,
+      "breakdown_head": 3.48,
+      "former_runner": true,
+      "max_spike": 76.0,
+      "ce_exchange": "nasdaq",
+      "entry": 3.116,
+      "stop": 2.804,
+      "target10": 3.428,
+      "target20": 3.739,
+      "target30": 4.051,
+      "sector": "Software - Infrastructure",
+      "scanned_at": "12:06 AM",
+      "news": [
+        {
+          "title": "تعلن شركة CORVEX, INC. عن تفاصيل إضافية عن أرباح الأسهم الخاصة بنسبة 35.8% للمساهمين المسجلين في 30 مارس 2026",
+          "title_en": "CORVEX, INC. ANNOUNCES ADDITIONAL DETAILS OF SPECIAL 35.8% STOCK DIVIDEND FOR SHAREHOLDERS OF RECORD ON MARCH 30, 2026",
+          "sentiment": "positive",
+          "publisher": "Benzinga",
+          "published_at": "2026-03-24 | 03:00 PM",
+          "link": "https://www.benzinga.com/pressreleases/26/03/n51427741/corvex-inc-announces-additional-details-of-special-35-8-stock-dividend-for-shareholders-of-record-?utm_source=benzinga_taxonomy&utm_medium=rss_feed_free&utm_content=taxonomy_rss&utm_campaign=channel"
+        },
+        {
+          "title": "صفقة Nvidia GPU ترسل هذا السهم إلى الارتفاع بنسبة تزيد عن 114٪ بعد ساعات العمل: إليك ما حدث",
+          "title_en": "Nvidia GPU Deal Sends This Stock Soaring Over 114% After-Hours: Here's What Happened",
+          "sentiment": "positive",
+          "publisher": "Benzinga",
+          "published_at": "2026-01-23 | 09:10 AM",
+          "link": "https://www.benzinga.com/markets/equities/26/01/50089154/nvidia-gpu-deal-sends-this-stock-soaring-over-114-after-hours-heres-what-happened?utm_source=benzinga_taxonomy&utm_medium=rss_feed_free&utm_content=taxonomy_rss&utm_campaign=channel"
+        },
+        {
+          "title": "تشجع شركة Halper Sadeh LLC المساهمين في SEE وMOVE وRMBI على الاتصال بالشركة لمناقشة حقوقهم",
+          "title_en": "Halper Sadeh LLC Encourages SEE, MOVE, RMBI Shareholders to Contact the Firm to Discuss Their Rights",
+          "sentiment": "negative",
+          "publisher": "GlobeNewswire Inc.",
+          "published_at": "2025-12-02 | 02:25 AM",
+          "link": "https://www.globenewswire.com/news-release/2025/12/01/3197543/0/en/Halper-Sadeh-LLC-Encourages-SEE-MOVE-RMBI-Shareholders-to-Contact-the-Firm-to-Discuss-Their-Rights.html"
+        }
+      ],
+      "short_avail": "25K",
+      "short_avail_num": 25000,
+      "borrow_fee": "7.7%",
+      "borrow_fee_num": 7.7,
+      "score": 77.0,
+      "confidence_pct": 79,
+      "confidence_grade": "A (زخم قوي)",
+      "forecast": "توقع استمرار الموجة نحو هدف $3.739 (+20%)، بشرط الثبات أعلى VWAP ($2.943) وعدم كسر وقف $2.804."
     }
   ],
   "news": [
+    {
+      "symbol": "AMIX",
+      "title": "شركة Autonomix Medical تعمل على تعزيز محفظة الملكية الفكرية في الولايات المتحدة من خلال الاستشعار العصبي الجديد وبراءة اختراع إزالة التعصيب الموجهة بالتغذية الراجعة",
+      "title_en": "Autonomix Medical Strengthens U.S. Intellectual Property Portfolio with New Neural Sensing and Feedback-Guided Denervation Patent",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-17 | 03:00 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/17/3423207/0/en/autonomix-medical-strengthens-u-s-intellectual-property-portfolio-with-new-neural-sensing-and-feedback-guided-denervation-patent.html"
+    },
     {
       "symbol": "CRDO",
       "title": "لماذا ارتفع سهم Credo Technology يوم الأربعاء",
@@ -434,6 +443,42 @@
       "publisher": "The Motley Fool",
       "published_at": "2026-12-17 | 02:30 AM",
       "link": "https://www.fool.com/investing/2026/12/16/5-stocks-im-most-excited-to-own-in-2027/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "FRVO",
+      "title": "تنبيه مستثمر FRVO: Bragar Eagel & Squire، P.C. تعلن عن رفع دعوى جماعية ضد شركة فيرفو للطاقة وتشجع المستثمرين على الاتصال بالشركة",
+      "title_en": "FRVO INVESTOR ALERT: Bragar Eagel & Squire, P.C. Announces that a Class Action Lawsuit Has Been Filed Against Fervo Energy Company and Encourages Investors to Contact the Firm",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-17 | 02:15 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/16/3423204/0/en/frvo-investor-alert-bragar-eagel-squire-p-c-announces-that-a-class-action-lawsuit-has-been-filed-against-fervo-energy-company-and-encourages-investors-to-contact-the-firm.html"
+    },
+    {
+      "symbol": "GTE",
+      "title": "تعلن شركة Gran Tierra Energy Inc. عن تعيينات قيادية وحجم مناسب من G&A لتحقيق محفظة النمو الخاصة بها في كندا وأذربيجان",
+      "title_en": "Gran Tierra Energy Inc. Announces Leadership Appointments and Right-Sized G&A to Deliver Its Canada and Azerbaijan Growth Portfolio",
+      "sentiment": "positive",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-17 | 02:15 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/16/3423205/0/en/gran-tierra-energy-inc-announces-leadership-appointments-and-right-sized-g-a-to-deliver-its-canada-and-azerbaijan-growth-portfolio.html"
+    },
+    {
+      "symbol": "MDLN",
+      "title": "براغر إيجل وسكواير، بي.سي. تُذكِّر شركة Medline Inc. المستثمرين بالدعوى الجماعية المعلقة مع تحديد الموعد النهائي للمدعي الرئيسي في 25 يناير - MDLN",
+      "title_en": "Bragar Eagel & Squire, P.C. Reminds Medline Inc. Investors of the Pending Class Action Lawsuit With a Lead Plaintiff Deadline of January 25th - MDLN",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-17 | 02:13 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/16/3423203/0/en/bragar-eagel-squire-p-c-reminds-medline-inc-investors-of-the-pending-class-action-lawsuit-with-a-lead-plaintiff-deadline-of-january-25th-mdln.html"
+    },
+    {
+      "symbol": "DUKX",
+      "title": "تعلن شركة أوشن بارك لإدارة الأصول ذ.م.م عن تصفية صندوق أوشن بارك إنترناشيونال المتداول (DUKX)",
+      "title_en": "Ocean Park Asset Management LLC Announces Liquidation of the Ocean Park International ETF (DUKX)",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-17 | 02:05 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/16/3423201/0/en/ocean-park-asset-management-llc-announces-liquidation-of-the-ocean-park-international-etf-dukx.html"
     },
     {
       "symbol": "FNKO",
@@ -518,7 +563,7 @@
     },
     {
       "symbol": "HCKT",
-      "title": "في الوقت الذي يسعى فيه المديرون الماليون إلى تحقيق عائد استثمار قوي من الذكاء الاصطناعي، يقوم مونك بتوسيع قواعد اللعب الخاصة بالذكاء الاصطناعي لسحب الأموال النقدية إلى الأمام في المجموعات",
+      "title": "بينما يسعى المديرون الماليون لتحقيق عائد استثمار قوي من الذكاء الاصطناعي، يقوم مونك بتوسيع قواعد اللعب الخاصة بالذكاء الاصطناعي لسحب الأموال النقدية إلى الأمام في المجموعات",
       "title_en": "As CFOs Push for Hard ROI from AI, Monk Expands AI Playbooks to Pull Cash Forward in Collections",
       "sentiment": "neutral",
       "publisher": "GlobeNewswire Inc.",
@@ -563,57 +608,12 @@
     },
     {
       "symbol": "MSTR",
-      "title": "سوق الأسهم اليوم، 16 ديسمبر: وصل السهم الاستراتيجي إلى مستويات منخفضة جديدة حيث أثار تحويل بيتكوين بقيمة 1.18 مليار دولار تساؤلات",
+      "title": "سوق الأسهم اليوم، 16 ديسمبر: يصل السهم الاستراتيجي إلى مستويات منخفضة جديدة حيث يثير تحويل بيتكوين بقيمة 1.18 مليار دولار تساؤلات",
       "title_en": "Stock Market Today, Dec. 16: Strategy Stock Hits Fresh Lows as a $1.18 Billion Bitcoin Transfer Raises Questions",
       "sentiment": "negative",
       "publisher": "The Motley Fool",
       "published_at": "2026-12-17 | 01:11 AM",
       "link": "https://www.fool.com/coverage/stock-market-today/2026/12/16/stock-market-today-dec-16-strategy-stock-hits-fresh-lows-as-a-usd1-18-billion-bitcoin-transfer-raises-questions/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "MDLN",
-      "title": "تنبيه بشأن الموعد النهائي: لدى شركة Medline, Inc. لدى المستثمرين مهلة حتى 25 يناير 2027 للبحث عن دور المدعي الرئيسي في دعوى جماعية بشأن الاحتيال في الأوراق المالية، تذكر شركة Glancy Prongay Wolke & Rotter LLP المستثمرين",
-      "title_en": "Deadline Alert: Medline, Inc. Investors Have Until January 25, 2027 to Seek Lead Plaintiff Role in Securities Fraud Class Action, Glancy Prongay Wolke & Rotter LLP Reminds Investors",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-17 | 01:00 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/16/3423173/34548/en/deadline-alert-medline-inc-investors-have-until-january-25-2027-to-seek-lead-plaintiff-role-in-securities-fraud-class-action-glancy-prongay-wolke-rotter-llp-reminds-investors.html"
-    },
-    {
-      "symbol": "YMAT",
-      "title": "شركة جي ستار القابضة المحدودة تستعيد التزامها بالحد الأدنى لمتطلبات الأسهم العامة في بورصة ناسداك",
-      "title_en": "J-Star Holding Co., Ltd. Regains Compliance with Nasdaq Minimum Publicly Held Shares Requirement",
-      "sentiment": "positive",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-17 | 01:00 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/16/3423172/0/en/j-star-holding-co-ltd-regains-compliance-with-nasdaq-minimum-publicly-held-shares-requirement.html"
-    },
-    {
-      "symbol": "NVDA",
-      "title": "سوق الأسهم اليوم، 16 ديسمبر: ارتفاع Nvidia بعد قراءات بكين بشأن توسيع صادرات الرقائق",
-      "title_en": "Stock Market Today, Dec. 16: Nvidia Rises After Beijing Readout on Expanded Chip Exports",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-17 | 12:56 AM",
-      "link": "https://www.fool.com/coverage/stock-market-today/2026/12/16/stock-market-today-dec-16-nvidia-rises-after-beijing-readout-on-expanded-chip-exports/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "MU",
-      "title": "سوق الأسهم اليوم، 16 ديسمبر: انتعاش الأسهم مع ارتفاع شركات صناعة الرقائق بفضل الآمال التجارية بين الولايات المتحدة والصين",
-      "title_en": "Stock Market Today, Dec. 16: Stocks Rebound as Chipmakers Rally on U.S.-China Trade Hopes",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-17 | 12:55 AM",
-      "link": "https://www.fool.com/coverage/stock-market-today/2026/12/16/stock-market-today-dec-16-stocks-rebound-as-chipmakers-rally-on-us-china-trade-hopes/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "CRTO",
-      "title": "تنبيه بشأن سهم CRTO: تقوم شركة Halper Sadeh LLC بالتحقيق فيما إذا كانت شركة Criteo S.A. تحصل على سعر عادل لمساهميها",
-      "title_en": "CRTO Stock Alert: Halper Sadeh LLC is Investigating Whether Criteo S.A. is Obtaining a Fair Price for its Shareholders",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-17 | 12:55 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/16/3423170/0/en/crto-stock-alert-halper-sadeh-llc-is-investigating-whether-criteo-s-a-is-obtaining-a-fair-price-for-its-shareholders.html"
     }
   ],
   "history": [],
