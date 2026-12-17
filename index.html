@@ -865,7 +865,7 @@
         <div class="pnl-sim-top">
           <div>
             <div class="pnl-sim-title">💵 ملخص الربح والخسارة (لو شاركت مع الرادار)</div>
-            <div class="pnl-sim-sub">الحساب تلقائياً على افتراض دخولك بمبلغ $1,000 ثابت في كل صفقة والالتزام بالوقف (-8% ارتكاز / -10% زخم) والأهداف (+10% / +20% / +30%)</div>
+            <div class="pnl-sim-sub">الحساب تلقائياً على افتراض دخولك بمبلغ $1,000 ثابت في كل صفقة والالتزام بالوقف (-8% ارتكاز / -6% زخم + تأمين الدخول عند +6%) والأهداف (+10% / +20% / +30%)</div>
           </div>
           <span class="badge b-wins" style="font-size:0.84rem;padding:6px 12px;direction:ltr;">$1,000 / صفقة</span>
         </div>
@@ -883,7 +883,7 @@
           <div class="pnl-stat">
             <span class="lbl">إجمالي خسائر الوقف</span>
             <span id="pnl-gross-loss" class="val" style="color:#f87171;">$0</span>
-            <span id="pnl-loss-detail" class="sub">0 صفقات وقف (-8% / -10%)</span>
+            <span id="pnl-loss-detail" class="sub">0 صفقات وقف (-8% / -6%)</span>
           </div>
           <div class="pnl-stat">
             <span class="lbl">أثر المحايد + المفتوح</span>
@@ -1346,6 +1346,7 @@
                   <span class="sym">${esc(s.symbol)}</span>
                   <span class="badge ${isPivot ? "b-pivot" : "b-mom"}">${isPivot ? "🟢 ارتكاز" : "🟠 زخم"}</span>
                   ${s.confidence_pct ? `<span class="badge b-conf">${esc(s.confidence_pct)}%</span>` : ""}
+                  ${s.has_catalyst ? `<span class="badge b-pos">📰 محفز إيجابي</span>` : ""}
                   ${s.former_runner ? `<span class="badge b-mom">🔥 Runner +${esc(s.max_spike || "")}%</span>` : ""}
                 </div>
                 <div style="font-size:0.78rem;color:var(--muted);margin-top:3px;">${esc(s.name || s.sector || "")}</div>
@@ -1419,13 +1420,13 @@
     }
 
     function getStopLossPct(h) {
-      const sig = Number(h.signal_price || 0);
+      const ref = Number(h.ref_price || (h.filled_at_entry ? h.entry : h.signal_price) || h.signal_price || 0);
       const stp = Number(h.stop || 0);
-      if (sig > 0 && stp > 0 && stp < sig) {
-        const pct = ((stp - sig) / sig) * 100;
+      if (ref > 0 && stp > 0 && stp < ref) {
+        const pct = ((stp - ref) / ref) * 100;
         if (pct >= -20 && pct <= -3) return Number(pct.toFixed(1));
       }
-      return h.track === "momentum" ? -10.0 : -8.0;
+      return h.track === "momentum" ? -6.0 : -8.0;
     }
 
     function calcTradeSimPct(h) {
@@ -1485,12 +1486,16 @@
     function buildPerfCardHtml(h, tradeAmt) {
       const cls = classifyHistoryStatus(h);
       const isOpenT10 = (cls === "t10" && !h.closed);
-      const neutralTxt = String(h.status || "").includes("المدة") ? "⚪ محايد (انتهت المدة)" : "⚪ محايد (انتهى اليوم)";
+      const stRaw = String(h.status || "");
+      const neutralTxt = stRaw.includes("تأمين")
+        ? "🛡️ محايد (تأمين الدخول 0%)"
+        : (stRaw.includes("المدة") ? "⚪ محايد (انتهت المدة)" : "⚪ محايد (انتهى اليوم)");
+      const activeTxt = (h.be_armed || stRaw.includes("مؤمّن")) ? "🛡️ نشط (مؤمّن عند الدخول)" : "🔵 نشط";
       const badgeMap = {
         t30: ["b-t30", "🚀 حقق هدف 30%"],
         t20: ["b-t20", "🎯 حقق هدف 20%"],
         t10: ["b-t10", isOpenT10 ? "✅ حقق +10% (يلاحق +20%)" : "✅ حقق هدف 10%"],
-        active: ["b-active", "🔵 نشط"],
+        active: ["b-active", activeTxt],
         stop: ["b-stop", `🛑 ضرب الوقف (${getStopLossPct(h)}%)`],
         neutral: ["b-neutral", neutralTxt]
       };
@@ -1529,7 +1534,7 @@
           </div>
 
           <div class="levels-grid">
-            <div class="lvl-box"><span class="lbl">الإشارة</span><span class="val">${fmtPrice(h.signal_price)}</span></div>
+            <div class="lvl-box"><span class="lbl">${h.filled_at_entry ? "الدخول المفعّل" : "الإشارة"}</span><span class="val" style="color:${h.filled_at_entry ? "#38bdf8" : "#fff"};">${fmtPrice(h.ref_price || h.signal_price)}</span></div>
             <div class="lvl-box"><span class="lbl">الوقف</span><span class="val" style="color:#f87171;">${fmtPrice(h.stop)}</span></div>
             <div class="lvl-box"><span class="lbl">+10%</span><span class="val" style="color:#2dd4bf;">${fmtPrice(t10)}</span></div>
             <div class="lvl-box"><span class="lbl">+20%</span><span class="val" style="color:#34d399;">${fmtPrice(h.target20)}</span></div>
@@ -1662,7 +1667,7 @@
         document.getElementById("pnl-gross-win").textContent = fmtMoney(grossWinUsd);
         document.getElementById("pnl-win-detail").textContent = `+30%: ${c30} | +20%: ${c20} | +10%: ${c10}`;
         document.getElementById("pnl-gross-loss").textContent = fmtMoney(grossLossUsd);
-        document.getElementById("pnl-loss-detail").textContent = `${cStop} صفقات وقف (-8% ارتكاز / -10% زخم)`;
+        document.getElementById("pnl-loss-detail").textContent = `${cStop} صفقات وقف (-8% ارتكاز / -6% زخم)`;
         const neuEl = document.getElementById("pnl-neutral-val");
         neuEl.textContent = fmtMoney(neutralUsd);
         neuEl.style.color = neutralUsd > 0 ? "#34d399" : (neutralUsd < 0 ? "#f87171" : "#cbd5e1");
@@ -1774,7 +1779,7 @@
           "الرمز": h.symbol || "",
           "المسار": h.track === "pivot" ? "ارتكاز" : "زخم",
           "التصنيف": cls === "stop" ? `ضرب الوقف (${getStopLossPct(h)}%)` : (cls === "t10" && !h.closed ? "نجاح +10% (مفتوحة تلاحق +20%)" : (categoryLabel[cls] || "محايد")),
-          "الحالة": cls === "neutral" ? "محايد (انتهى اليوم)" : (h.status || ""),
+          "الحالة": h.status || (cls === "neutral" ? "محايد (انتهى اليوم)" : ""),
           "سعر الإشارة": h.signal_price ?? "",
           "سعر الدخول": h.entry ?? "",
           "الوقف": h.stop ?? "",
@@ -2330,7 +2335,7 @@
           trackLabel = "🟠 بداية انطلاقة زخم";
           trackBadge = "b-mom";
           verdict = price >= vwap * 0.98
-            ? "زخم صاعد في منطقة آمنة قرب الـ VWAP؛ مناسب للمضاربة السريعة مع التزام صارم بالوقف (-10%)."
+            ? "زخم صاعد في منطقة آمنة قرب الـ VWAP؛ مناسب للمضاربة السريعة مع التزام بالوقف الرشيق (-6%)."
             : "السهم يتحرك بفوليوم لكنه تحت الـ VWAP حالياً؛ انتظر استرجاع الـ VWAP بثبات قبل الدخول.";
         } else if (price <= ma20 * 1.04 && rsi != null && rsi <= 42 && changePct > -12) {
           trackLabel = rsi < 24 ? "🟢 ارتكاز (تطرف بيعي حاد)" : (rsi <= 31 ? "🟢 ارتكاز كلاسيكي" : "🟢 ارتكاز مرن / إعادة اختبار");
@@ -2346,7 +2351,7 @@
         const entry = trackBadge === "b-pivot"
           ? Math.max(recentLow * 0.995, price * 0.96)
           : price * 0.985;
-        const stop = entry * (trackBadge === "b-mom" ? 0.90 : 0.92);
+        const stop = entry * (trackBadge === "b-mom" ? 0.94 : 0.92);
         const t10 = entry * 1.10;
         const t20 = entry * 1.20;
         const t30 = entry * 1.30;
