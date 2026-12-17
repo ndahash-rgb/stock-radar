@@ -1,84 +1,20 @@
 {
   "date": "2026-12-17",
   "ny_date": "2026-12-17",
-  "updated_at": "2026-12-17 | 12:20 PM بتوقيت السعودية (بري-ماركت (Pre-Market))",
+  "updated_at": "2026-12-17 | 12:45 PM بتوقيت السعودية (بري-ماركت (Pre-Market))",
   "session": "بري-ماركت (Pre-Market)",
   "stocks": [
     {
-      "symbol": "RBNE",
-      "name": "Robin Energy Ltd.",
-      "price": 1.056,
-      "track": "pivot",
-      "status": "تطرف بيعي حاد (شمعة دوجي + جفاف سيولة + تباطؤ MACD)",
-      "session": "pre",
-      "power_hour": false,
-      "rsi": 4.9,
-      "ma20": 1.647,
-      "vwap": 1.028,
-      "rvol": 0.46,
-      "macd_bullish": true,
-      "red_flag": false,
-      "float": "1.30M",
-      "volume": "100",
-      "float_rotation": 0.0,
-      "r1": 1.135,
-      "breakdown_head": 1.23,
-      "former_runner": true,
-      "max_spike": 196.0,
-      "ce_exchange": "nasdaq",
-      "entry": 1.014,
-      "stop": 0.933,
-      "target10": 1.115,
-      "target20": 1.217,
-      "target30": 1.318,
-      "sector": "Transportation",
-      "scanned_at": "12:20 PM",
-      "news": [
-        {
-          "title": "تضيف شركة Robin Energy تعرضًا لقطاع ناقلات النفط العملاقة",
-          "title_en": "Robin Energy Adds Exposure to the VLCC Segment",
-          "sentiment": "positive",
-          "publisher": "GlobeNewswire Inc.",
-          "published_at": "2026-10-09 | 04:00 PM",
-          "link": "https://www.globenewswire.com/news-release/2026/10/09/3378100/0/en/robin-energy-adds-exposure-to-the-vlcc-segment.html"
-        },
-        {
-          "title": "يتجه سهم Robin Energy (RBNE) - وهذا هو سبب ارتفاعه بنسبة 18٪ تقريبًا بين عشية وضحاها",
-          "title_en": "Robin Energy (RBNE) Stock Is Trending — Here's Why It Spiked Nearly 18% Overnight",
-          "sentiment": "positive",
-          "publisher": "Benzinga",
-          "published_at": "2026-06-11 | 09:12 AM",
-          "link": "https://www.benzinga.com/markets/equities/26/06/53133447/robin-energy-rbne-stock-is-trending-heres-why-it-spiked-nearly-18-overnight?utm_source=benzinga_taxonomy&utm_medium=rss_feed_free&utm_content=taxonomy_rss&utm_campaign=channel"
-        },
-        {
-          "title": "تعلن شركة Robin Energy Ltd. عن الاستحواذ على سفينتها الثالثة",
-          "title_en": "Robin Energy Ltd. Announces the Acquisition of its Third Vessel",
-          "sentiment": "positive",
-          "publisher": "Benzinga",
-          "published_at": "2025-09-16 | 04:15 PM",
-          "link": "https://www.benzinga.com/pressreleases/25/09/g47689918/robin-energy-ltd-announces-the-acquisition-of-its-third-vessel"
-        }
-      ],
-      "short_avail": "1K",
-      "short_avail_num": 1000,
-      "borrow_fee": "73.4%",
-      "borrow_fee_num": 73.4,
-      "score": 93.0,
-      "confidence_pct": 85,
-      "confidence_grade": "A+ (ارتكاز مكتمل)",
-      "forecast": "توقع ارتداد فني نحو $1.217 (+20%) ومقاومة $1.135، بشرط تماسك السعر في منطقة الطلب ($1.014) وعدم كسر وقف $0.933. (⚠️ سيولة جافة جداً - استخدم أمر محدد Limit)"
-    },
-    {
       "symbol": "FCHL",
       "name": "Fitness Champs Holdings Limited",
-      "price": 0.553,
+      "price": 0.54,
       "track": "pivot",
       "status": "تطرف بيعي حاد (ذيل سفلي / مطرقة + جفاف سيولة + تباطؤ MACD)",
       "session": "pre",
       "power_hour": false,
       "rsi": 6.2,
       "ma20": 7.612,
-      "vwap": 0.552,
+      "vwap": 0.548,
       "rvol": 0.13,
       "macd_bullish": true,
       "red_flag": false,
@@ -123,8 +59,8 @@
           "link": "https://www.globenewswire.com/news-release/2026/11/20/3407860/0/en/univest-securities-llc-announces-closing-of-5-0-million-public-offering-for-its-client-fitness-champs-holdings-limited-nasdaq-fchl.html"
         }
       ],
-      "short_avail": "25K",
-      "short_avail_num": 25000,
+      "short_avail": "35K",
+      "short_avail_num": 35000,
       "borrow_fee": "124.4%",
       "borrow_fee_num": 124.4,
       "score": 93.0,
@@ -133,34 +69,98 @@
       "forecast": "توقع ارتداد فني نحو $0.637 (+20%) ومقاومة $0.604، بشرط تماسك السعر في منطقة الطلب ($0.531) وعدم كسر وقف $0.489. (⚠️ سيولة جافة جداً - استخدم أمر محدد Limit)"
     },
     {
-      "symbol": "SDOT",
-      "name": "Sadot Group Inc.",
-      "price": 1.16,
+      "symbol": "RBNE",
+      "name": "Robin Energy Ltd.",
+      "price": 1.059,
       "track": "pivot",
-      "status": "ارتكاز كلاسيكي (شمعة دوجي + جفاف سيولة + تباطؤ MACD)",
+      "status": "تطرف بيعي حاد (شمعة دوجي + جفاف سيولة + تباطؤ MACD)",
       "session": "pre",
       "power_hour": false,
-      "rsi": 24.0,
-      "ma20": 2.475,
-      "vwap": 1.158,
+      "rsi": 5.1,
+      "ma20": 1.647,
+      "vwap": 1.028,
+      "rvol": 0.46,
+      "macd_bullish": true,
+      "red_flag": false,
+      "float": "1.30M",
+      "volume": "329",
+      "float_rotation": 0.0,
+      "r1": 1.135,
+      "breakdown_head": 1.23,
+      "former_runner": true,
+      "max_spike": 196.0,
+      "ce_exchange": "nasdaq",
+      "entry": 1.017,
+      "stop": 0.936,
+      "target10": 1.119,
+      "target20": 1.22,
+      "target30": 1.322,
+      "sector": "Transportation",
+      "scanned_at": "12:46 PM",
+      "news": [
+        {
+          "title": "تضيف شركة Robin Energy تعرضًا لقطاع ناقلات النفط العملاقة",
+          "title_en": "Robin Energy Adds Exposure to the VLCC Segment",
+          "sentiment": "positive",
+          "publisher": "GlobeNewswire Inc.",
+          "published_at": "2026-10-09 | 04:00 PM",
+          "link": "https://www.globenewswire.com/news-release/2026/10/09/3378100/0/en/robin-energy-adds-exposure-to-the-vlcc-segment.html"
+        },
+        {
+          "title": "يتجه سهم Robin Energy (RBNE) - وهذا هو سبب ارتفاعه بنسبة 18٪ تقريبًا بين عشية وضحاها",
+          "title_en": "Robin Energy (RBNE) Stock Is Trending — Here's Why It Spiked Nearly 18% Overnight",
+          "sentiment": "positive",
+          "publisher": "Benzinga",
+          "published_at": "2026-06-11 | 09:12 AM",
+          "link": "https://www.benzinga.com/markets/equities/26/06/53133447/robin-energy-rbne-stock-is-trending-heres-why-it-spiked-nearly-18-overnight?utm_source=benzinga_taxonomy&utm_medium=rss_feed_free&utm_content=taxonomy_rss&utm_campaign=channel"
+        },
+        {
+          "title": "تعلن شركة Robin Energy Ltd. عن الاستحواذ على سفينتها الثالثة",
+          "title_en": "Robin Energy Ltd. Announces the Acquisition of its Third Vessel",
+          "sentiment": "positive",
+          "publisher": "Benzinga",
+          "published_at": "2025-09-16 | 04:15 PM",
+          "link": "https://www.benzinga.com/pressreleases/25/09/g47689918/robin-energy-ltd-announces-the-acquisition-of-its-third-vessel"
+        }
+      ],
+      "short_avail": "1K",
+      "short_avail_num": 1000,
+      "borrow_fee": "73.4%",
+      "borrow_fee_num": 73.4,
+      "score": 93.0,
+      "confidence_pct": 85,
+      "confidence_grade": "A+ (ارتكاز مكتمل)",
+      "forecast": "توقع ارتداد فني نحو $1.22 (+20%) ومقاومة $1.135، بشرط تماسك السعر في منطقة الطلب ($1.017) وعدم كسر وقف $0.936. (⚠️ سيولة جافة جداً - استخدم أمر محدد Limit)"
+    },
+    {
+      "symbol": "SDOT",
+      "name": "Sadot Group Inc.",
+      "price": 1.155,
+      "track": "pivot",
+      "status": "تطرف بيعي حاد (شمعة دوجي + جفاف سيولة + تباطؤ MACD)",
+      "session": "pre",
+      "power_hour": false,
+      "rsi": 23.9,
+      "ma20": 2.474,
+      "vwap": 1.155,
       "rvol": 0.07,
       "macd_bullish": true,
       "red_flag": false,
       "float": "1.38M",
-      "volume": "200",
+      "volume": "1K",
       "float_rotation": 0.0,
       "r1": 1.25,
       "breakdown_head": 1.309,
       "former_runner": true,
       "max_spike": 268.0,
       "ce_exchange": "nasdaq",
-      "entry": 1.114,
-      "stop": 1.025,
-      "target10": 1.225,
-      "target20": 1.337,
-      "target30": 1.448,
+      "entry": 1.109,
+      "stop": 1.02,
+      "target10": 1.22,
+      "target20": 1.331,
+      "target30": 1.442,
       "sector": "Consumer Services",
-      "scanned_at": "12:20 PM",
+      "scanned_at": "12:46 PM",
       "news": [
         {
           "title": "مجموعة Sadot تقدم تحديثًا بشأن دمج منصات تكنولوجيا SalesIQ وTradeIQ وTradeOS ضمن عمليات تداول السلع الخاصة بها",
@@ -191,10 +191,10 @@
       "short_avail_num": 70000,
       "borrow_fee": "92.4%",
       "borrow_fee_num": 92.4,
-      "score": 89.0,
-      "confidence_pct": 84,
+      "score": 93.0,
+      "confidence_pct": 85,
       "confidence_grade": "A+ (ارتكاز مكتمل)",
-      "forecast": "توقع ارتداد فني نحو $1.337 (+20%) ومقاومة $1.25، بشرط تماسك السعر في منطقة الطلب ($1.114) وعدم كسر وقف $1.025. (⚠️ سيولة جافة جداً - استخدم أمر محدد Limit)"
+      "forecast": "توقع ارتداد فني نحو $1.331 (+20%) ومقاومة $1.25، بشرط تماسك السعر في منطقة الطلب ($1.109) وعدم كسر وقف $1.02. (⚠️ سيولة جافة جداً - استخدم أمر محدد Limit)"
     },
     {
       "symbol": "FGL",
@@ -206,7 +206,7 @@
       "power_hour": false,
       "rsi": 50.1,
       "ma20": 0.723,
-      "vwap": 0.671,
+      "vwap": 0.676,
       "rvol": 0.17,
       "macd_bullish": true,
       "red_flag": false,
@@ -258,71 +258,71 @@
       "score": 80.0,
       "confidence_pct": 80,
       "confidence_grade": "A (زخم قوي)",
-      "forecast": "توقع استمرار الموجة نحو هدف $0.832 (+20%)، بشرط الثبات أعلى VWAP ($0.671) وعدم كسر وقف $0.624."
+      "forecast": "توقع استمرار الموجة نحو هدف $0.832 (+20%)، بشرط الثبات أعلى VWAP ($0.676) وعدم كسر وقف $0.624."
     },
     {
-      "symbol": "CETX",
-      "name": "CETX",
-      "price": 1.63,
+      "symbol": "EDBL",
+      "name": "EDBL",
+      "price": 1.74,
       "track": "momentum",
       "status": "بداية انطلاقة زخم (+14%)",
       "session": "pre",
       "power_hour": false,
-      "rsi": 39.0,
-      "ma20": 2.517,
-      "vwap": 1.629,
-      "rvol": 0.24,
+      "rsi": 48.5,
+      "ma20": 2.185,
+      "vwap": 1.646,
+      "rvol": 0.54,
       "macd_bullish": true,
       "red_flag": false,
-      "float": "1.72M",
-      "volume": "16K",
-      "float_rotation": 0.02,
-      "r1": 1.95,
-      "breakdown_head": 1.95,
+      "float": "2.29M",
+      "volume": "85K",
+      "float_rotation": 0.04,
+      "r1": 1.93,
+      "breakdown_head": 2.01,
       "former_runner": true,
-      "max_spike": 75.0,
+      "max_spike": 174.0,
       "ce_exchange": "nasdaq",
-      "entry": 1.629,
-      "stop": 1.466,
-      "target10": 1.792,
-      "target20": 1.955,
-      "target30": 2.118,
+      "entry": 1.705,
+      "stop": 1.535,
+      "target10": 1.876,
+      "target20": 2.046,
+      "target30": 2.217,
       "sector": "غير محدد",
-      "scanned_at": "12:20 PM",
+      "scanned_at": "12:46 PM",
       "news": [
         {
-          "title": "Cemtrex تكمل عملية الاستحواذ على Richland Industries، وتوسع منصة خدماتها الصناعية في الجنوب الشرقي",
-          "title_en": "Cemtrex Completes Acquisition of Richland Industries, Expanding Its Industrial Services Platform into the Southeast",
+          "title": "حديقة صالحة للأكل: 3 نصائح أساسية للمستثمرين على المدى الطويل",
+          "title_en": "Edible Garden: 3 Key Takeaways for Long-Term Investors",
           "sentiment": "positive",
-          "publisher": "Benzinga",
-          "published_at": "2026-02-06 | 12:10 AM",
-          "link": "https://www.benzinga.com/pressreleases/26/02/g50431355/cemtrex-completes-acquisition-of-richland-industries-expanding-its-industrial-services-platform-in?utm_source=benzinga_taxonomy&utm_medium=rss_feed_free&utm_content=taxonomy_rss&utm_campaign=channel"
+          "publisher": "The Motley Fool",
+          "published_at": "2026-11-20 | 03:46 AM",
+          "link": "https://www.fool.com/earnings/takeaways/2026/11/19/edible-garden-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
         },
         {
-          "title": "Cemtrex تكمل عملية الاستحواذ على Invocon، وتطلق قطاع الطيران والدفاع وتوسع مشاركتها في تحديث الدفاع الصاروخي",
-          "title_en": "Cemtrex Completes Acquisition of Invocon, Launches Aerospace & Defense Segment and Expands Participation in Missile Defense Modernization",
-          "sentiment": "positive",
-          "publisher": "Benzinga",
-          "published_at": "2026-01-09 | 12:10 AM",
-          "link": "https://www.benzinga.com/pressreleases/26/01/g49800474/cemtrex-completes-acquisition-of-invocon-launches-aerospace-defense-segment-and-expands-participat?utm_source=benzinga_taxonomy&utm_medium=rss_feed_free&utm_content=taxonomy_rss&utm_campaign=channel"
-        },
-        {
-          "title": "تسلط Cemtrex الضوء على التركيز على الربحية والتحول الاستراتيجي والتقدم نحو توسيع المحفظة",
-          "title_en": "Cemtrex Highlights Profitability Focus, Strategic Transformation, and Progress Toward Portfolio Expansion",
+          "title": "إيديبل جاردن تعين إرنستو إنسيناريس، المخضرم في شركة تيترا باك، مديرًا أول للمشروع لدعم مرفق Prairie Hills RTD",
+          "title_en": "Edible Garden Appoints Tetra Pak Veteran Ernesto Insignares as Senior Project Manager to Support Prairie Hills RTD Facility",
           "sentiment": "positive",
           "publisher": "GlobeNewswire Inc.",
-          "published_at": "2025-12-11 | 04:00 PM",
-          "link": "https://www.globenewswire.com/news-release/2025/12/11/3203826/0/en/Cemtrex-Highlights-Profitability-Focus-Strategic-Transformation-and-Progress-Toward-Portfolio-Expansion.html"
+          "published_at": "2026-08-25 | 02:37 PM",
+          "link": "https://www.globenewswire.com/news-release/2026/08/25/3350344/0/en/edible-garden-appoints-tetra-pak-veteran-ernesto-insignares-as-senior-project-manager-to-support-prairie-hills-rtd-facility.html"
+        },
+        {
+          "title": "Edible Garden تحصل على قرار إيجابي من لجنة جلسات الاستماع في Nasdaq",
+          "title_en": "Edible Garden Receives Favorable Decision from Nasdaq Hearings Panel",
+          "sentiment": "positive",
+          "publisher": "GlobeNewswire Inc.",
+          "published_at": "2026-07-28 | 05:50 PM",
+          "link": "https://www.globenewswire.com/news-release/2026/07/28/3334472/0/en/Edible-Garden-Receives-Favorable-Decision-from-Nasdaq-Hearings-Panel.html"
         }
       ],
-      "short_avail": "3K",
-      "short_avail_num": 3000,
-      "borrow_fee": "53.0%",
-      "borrow_fee_num": 53.0,
-      "score": 75.0,
-      "confidence_pct": 78,
+      "short_avail": "30K",
+      "short_avail_num": 30000,
+      "borrow_fee": "82.4%",
+      "borrow_fee_num": 82.4,
+      "score": 79.0,
+      "confidence_pct": 80,
       "confidence_grade": "A (زخم قوي)",
-      "forecast": "توقع استمرار الموجة نحو هدف $1.955 (+20%)، بشرط الثبات أعلى VWAP ($1.629) وعدم كسر وقف $1.466."
+      "forecast": "توقع استمرار الموجة نحو هدف $2.046 (+20%)، بشرط الثبات أعلى VWAP ($1.646) وعدم كسر وقف $1.535."
     },
     {
       "symbol": "PLAY",
@@ -352,7 +352,7 @@
       "target20": 7.682,
       "target30": 8.323,
       "sector": "غير محدد",
-      "scanned_at": "12:20 PM",
+      "scanned_at": "12:46 PM",
       "news": [
         {
           "title": "لماذا تغلبت أسهم Dave & Buster على السوق اليوم",
@@ -428,7 +428,7 @@
     },
     {
       "symbol": "CRAUY",
-      "title": "قيادة خالية من الهموم: يجمع LEPAS CARE بين الأناقة السهلة وتجربة قيادة مريحة تمامًا",
+      "title": "قيادة خالية من الهموم: تجمع LEPAS CARE بين الأناقة السهلة وتجربة القيادة المريحة تمامًا",
       "title_en": "Sorglos unterwegs: LEPAS CARE verbindet mühelose Eleganz mit einem rundum entspannten Fahrerlebnis",
       "sentiment": "positive",
       "publisher": "GlobeNewswire Inc.",
@@ -509,7 +509,7 @@
     },
     {
       "symbol": "DELL",
-      "title": "ديل انخفضت بنسبة 49٪. هل هو شراء لعام 2027؟",
+      "title": "ديل انخفضت بنسبة 49% هل هو شراء لعام 2027؟",
       "title_en": "Dell Is Down 49%. Is It a Buy for 2027?",
       "sentiment": "positive",
       "publisher": "The Motley Fool",
@@ -572,7 +572,7 @@
     },
     {
       "symbol": "SPCX",
-      "title": "هل اشتريت SpaceX بالقرب من ذروتها البالغة 225 دولارًا؟ إليك المدة التي استغرقتها عمليات الاكتتاب العام الأولي الكبرى حتى تعود إلى ما كانت عليه.",
+      "title": "هل اشتريت SpaceX بالقرب من ذروتها البالغة 225 دولارًا؟ إليك المدة التي استغرقتها عمليات الاكتتاب العام الأولي الكبرى للعودة إلى ما كانت عليه.",
       "title_en": "Did You Buy SpaceX Near Its $225 Peak? Here's How Long Past Mega-IPOs Took to Get Back to Even.",
       "sentiment": "neutral",
       "publisher": "The Motley Fool",
@@ -618,6 +618,27 @@
   ],
   "history": [
     {
+      "symbol": "EDBL",
+      "track": "momentum",
+      "session": "pre",
+      "session_label": "بري-ماركت",
+      "date": "2026-12-17",
+      "ny_date": "2026-12-17",
+      "scanned_at": "12:46 PM",
+      "scanned_ts": 1797500786,
+      "signal_price": 1.74,
+      "entry": 1.705,
+      "stop": 1.566,
+      "target10": 1.914,
+      "target20": 2.088,
+      "target30": 2.262,
+      "current_price": 1.74,
+      "change_pct": 0.0,
+      "max_pct": 0.0,
+      "status": "نشط",
+      "closed": false
+    },
+    {
       "symbol": "PLAY",
       "track": "momentum",
       "session": "pre",
@@ -653,11 +674,11 @@
       "target10": 1.793,
       "target20": 1.956,
       "target30": 2.119,
-      "current_price": 1.63,
-      "change_pct": 0.0,
+      "current_price": 1.425,
+      "change_pct": -12.6,
       "max_pct": 0.0,
-      "status": "نشط",
-      "closed": false
+      "status": "ضرب الوقف",
+      "closed": true
     },
     {
       "symbol": "FGL",
@@ -695,8 +716,8 @@
       "target10": 1.276,
       "target20": 1.392,
       "target30": 1.508,
-      "current_price": 1.16,
-      "change_pct": 0.0,
+      "current_price": 1.155,
+      "change_pct": -0.4,
       "max_pct": 0.0,
       "status": "نشط",
       "closed": false
@@ -716,8 +737,8 @@
       "target10": 0.608,
       "target20": 0.664,
       "target30": 0.719,
-      "current_price": 0.553,
-      "change_pct": 0.0,
+      "current_price": 0.54,
+      "change_pct": -2.4,
       "max_pct": 0.0,
       "status": "نشط",
       "closed": false
@@ -737,19 +758,27 @@
       "target10": 1.162,
       "target20": 1.267,
       "target30": 1.373,
-      "current_price": 1.056,
-      "change_pct": 0.0,
-      "max_pct": 0.0,
+      "current_price": 1.059,
+      "change_pct": 0.3,
+      "max_pct": 0.3,
       "status": "نشط",
       "closed": false
     }
   ],
   "ipos": [
     {
+      "symbol": "SXTC",
+      "company": "China SXT Pharmaceuticals Inc",
+      "date": "2026-12-17",
+      "priceRange": "السعر الحالي: $0.04",
+      "exchange": "إدراج جديد",
+      "float": "872K"
+    },
+    {
       "symbol": "AMIX",
       "company": "Autonomix Medical Inc",
       "date": "2026-12-17",
-      "priceRange": "السعر الحالي: $1.49",
+      "priceRange": "السعر الحالي: $1.36",
       "exchange": "إدراج جديد",
       "float": "1.92M"
     },
@@ -757,7 +786,7 @@
       "symbol": "RZAI",
       "company": "Roze AI Inc",
       "date": "2026-12-17",
-      "priceRange": "السعر الحالي: $1.41",
+      "priceRange": "السعر الحالي: $1.42",
       "exchange": "إدراج جديد",
       "float": "44.91M"
     },
@@ -773,25 +802,65 @@
       "symbol": "NUR",
       "company": "Nuran Wireless Inc",
       "date": "2026-12-17",
-      "priceRange": "السعر الحالي: $0.24",
+      "priceRange": "السعر الحالي: $0.23",
       "exchange": "إدراج جديد",
       "float": "7.72M"
-    },
-    {
-      "symbol": "XPON",
-      "company": "Expion Energy Inc",
-      "date": "2026-12-17",
-      "priceRange": "السعر الحالي: $1.19",
-      "exchange": "إدراج جديد",
-      "float": "740K"
     },
     {
       "symbol": "RETO",
       "company": "ReTo Eco-Solutions Inc",
       "date": "2026-12-17",
-      "priceRange": "السعر الحالي: $0.14",
+      "priceRange": "السعر الحالي: $0.15",
       "exchange": "إدراج جديد",
       "float": "32.88M"
+    },
+    {
+      "symbol": "XPON",
+      "company": "Expion Energy Inc",
+      "date": "2026-12-17",
+      "priceRange": "السعر الحالي: $1.20",
+      "exchange": "إدراج جديد",
+      "float": "660K"
+    },
+    {
+      "symbol": "ITOC",
+      "company": "iTonic Holdings Ltd",
+      "date": "2026-12-17",
+      "priceRange": "السعر الحالي: $1.79",
+      "exchange": "إدراج جديد",
+      "float": "6.04M"
+    },
+    {
+      "symbol": "PRSO",
+      "company": "Peraso Inc",
+      "date": "2026-12-17",
+      "priceRange": "السعر الحالي: $0.27",
+      "exchange": "إدراج جديد",
+      "float": "20.83M"
+    },
+    {
+      "symbol": "SQFT",
+      "company": "Presidio Property Trust Inc",
+      "date": "2026-12-17",
+      "priceRange": "السعر الحالي: $0.48",
+      "exchange": "إدراج جديد",
+      "float": "1.73M"
+    },
+    {
+      "symbol": "CXAI",
+      "company": "CXApp Inc",
+      "date": "2026-12-17",
+      "priceRange": "السعر الحالي: $1.66",
+      "exchange": "إدراج جديد",
+      "float": "2.42M"
+    },
+    {
+      "symbol": "HCAC",
+      "company": "Hall Chadwick Acquisition Corp",
+      "date": "2026-12-17",
+      "priceRange": "السعر الحالي: $6.51",
+      "exchange": "إدراج جديد",
+      "float": "20.93M"
     },
     {
       "symbol": "DUO",
@@ -802,12 +871,12 @@
       "float": "38.53M"
     },
     {
-      "symbol": "ESYN",
-      "company": "EnerSyn Global Inc",
+      "symbol": "FBGL",
+      "company": "FBS Global Ltd",
       "date": "2026-12-17",
-      "priceRange": "السعر الحالي: $1.10",
+      "priceRange": "السعر الحالي: $1.46",
       "exchange": "إدراج جديد",
-      "float": "1.64M"
+      "float": "6.58M"
     },
     {
       "symbol": "CDXS",
@@ -818,6 +887,14 @@
       "float": "101.81M"
     },
     {
+      "symbol": "BTBT",
+      "company": "Bit Digital Inc",
+      "date": "2026-12-17",
+      "priceRange": "السعر الحالي: $0.51",
+      "exchange": "إدراج جديد",
+      "float": "303.53M"
+    },
+    {
       "symbol": "PN",
       "company": "PN Smart Energy Ltd",
       "date": "2026-12-17",
@@ -826,124 +903,68 @@
       "float": "8.48M"
     },
     {
-      "symbol": "LOOP",
-      "company": "Loop Industries Inc",
+      "symbol": "PASW",
+      "company": "Ping An Biomedical Co Ltd",
       "date": "2026-12-17",
-      "priceRange": "السعر الحالي: $0.14",
+      "priceRange": "السعر الحالي: $1.06",
       "exchange": "إدراج جديد",
-      "float": "23.57M"
-    },
-    {
-      "symbol": "USDE",
-      "company": "StableCoinX Inc",
-      "date": "2026-12-17",
-      "priceRange": "السعر الحالي: $4.75",
-      "exchange": "إدراج جديد",
-      "float": "20.82M"
-    },
-    {
-      "symbol": "BIYA",
-      "company": "Baiya International Group Inc",
-      "date": "2026-12-17",
-      "priceRange": "السعر الحالي: $1.39",
-      "exchange": "إدراج جديد",
-      "float": "2.70M"
-    },
-    {
-      "symbol": "ARRY",
-      "company": "Array Technologies Inc",
-      "date": "2026-12-17",
-      "priceRange": "السعر الحالي: $4.05",
-      "exchange": "إدراج جديد",
-      "float": "151.79M"
-    },
-    {
-      "symbol": "PARA",
-      "company": "Parabolic Technologies Inc",
-      "date": "2026-12-17",
-      "priceRange": "السعر الحالي: $1.70",
-      "exchange": "إدراج جديد",
-      "float": "430K"
-    },
-    {
-      "symbol": "FCEL",
-      "company": "Fuelcell Energy Inc",
-      "date": "2026-12-17",
-      "priceRange": "السعر الحالي: $8.51",
-      "exchange": "إدراج جديد",
-      "float": "73.75M"
-    },
-    {
-      "symbol": "ENLT",
-      "company": "Enlight Renewable Energy Ltd",
-      "date": "2026-12-17",
-      "priceRange": "السعر الحالي: $81.40",
-      "exchange": "إدراج جديد",
-      "float": "138.78M"
-    },
-    {
-      "symbol": "APLD",
-      "company": "Applied Digital Corp",
-      "date": "2026-12-17",
-      "priceRange": "السعر الحالي: $11.65",
-      "exchange": "إدراج جديد",
-      "float": "269.73M"
+      "float": "9.13M"
     },
     {
       "symbol": "ALAB",
       "company": "Astera Labs Inc",
       "date": "2026-12-17",
-      "priceRange": "أبرز تحرك Nasdaq-100 (4.93%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (5.15%)",
       "exchange": "Nasdaq-100",
       "float": "155.03M"
-    },
-    {
-      "symbol": "MSTR",
-      "company": "Strategy Inc",
-      "date": "2026-12-17",
-      "priceRange": "أبرز تحرك Nasdaq-100 (4.77%)",
-      "exchange": "Nasdaq-100",
-      "float": "361.63M"
-    },
-    {
-      "symbol": "LRCX",
-      "company": "Lam Research Corp",
-      "date": "2026-12-17",
-      "priceRange": "أبرز تحرك Nasdaq-100 (4.57%)",
-      "exchange": "Nasdaq-100",
-      "float": "1.25B"
     },
     {
       "symbol": "SNDK",
       "company": "Sandisk Corp",
       "date": "2026-12-17",
-      "priceRange": "أبرز تحرك Nasdaq-100 (4.40%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (5.10%)",
       "exchange": "Nasdaq-100",
       "float": "140.85M"
     },
     {
-      "symbol": "NVDA",
-      "company": "NVIDIA Corp",
+      "symbol": "LRCX",
+      "company": "Lam Research Corp",
       "date": "2026-12-17",
-      "priceRange": "أبرز تحرك Nasdaq-100 (4.40%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (4.93%)",
       "exchange": "Nasdaq-100",
-      "float": "23.15B"
+      "float": "1.25B"
     },
     {
       "symbol": "ARM",
       "company": "Arm Holdings Plc ADR",
       "date": "2026-12-17",
-      "priceRange": "أبرز تحرك Nasdaq-100 (4.39%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (4.92%)",
       "exchange": "Nasdaq-100",
       "float": "1.07B"
+    },
+    {
+      "symbol": "MSTR",
+      "company": "Strategy Inc",
+      "date": "2026-12-17",
+      "priceRange": "أبرز تحرك Nasdaq-100 (4.90%)",
+      "exchange": "Nasdaq-100",
+      "float": "361.63M"
     },
     {
       "symbol": "TER",
       "company": "Teradyne Inc",
       "date": "2026-12-17",
-      "priceRange": "أبرز تحرك Nasdaq-100 (4.23%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (4.78%)",
       "exchange": "Nasdaq-100",
       "float": "155.93M"
+    },
+    {
+      "symbol": "NVDA",
+      "company": "NVIDIA Corp",
+      "date": "2026-12-17",
+      "priceRange": "أبرز تحرك Nasdaq-100 (4.68%)",
+      "exchange": "Nasdaq-100",
+      "float": "23.15B"
     }
   ],
   "earnings": [
