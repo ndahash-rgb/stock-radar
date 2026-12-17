@@ -1,7 +1,7 @@
 {
   "date": "2026-12-17",
   "ny_date": "2026-12-16",
-  "updated_at": "2026-12-17 | 02:30 AM بتوقيت السعودية (أفتر-آورز (After-Hours))",
+  "updated_at": "2026-12-17 | 03:06 AM بتوقيت السعودية (أفتر-آورز (After-Hours))",
   "session": "أفتر-آورز (After-Hours)",
   "stocks": [
     {
@@ -32,7 +32,7 @@
       "target20": 0.809,
       "target30": 0.876,
       "sector": "Process Industries",
-      "scanned_at": "02:30 AM",
+      "scanned_at": "03:06 AM",
       "news": [
         {
           "title": "تعلن Vivakor عن التقسيم العكسي للأسهم بنسبة 1 مقابل 15",
@@ -96,7 +96,7 @@
       "target20": 1.855,
       "target30": 2.01,
       "sector": "Commercial Services",
-      "scanned_at": "02:30 AM",
+      "scanned_at": "03:06 AM",
       "news": [
         {
           "title": "تعلن شركة iSpecimen عن إغلاق طرح عام بقيمة 5 ملايين دولار أمريكي للأسهم العادية والمذكرات الممولة مسبقًا",
@@ -135,13 +135,13 @@
     {
       "symbol": "AKAN",
       "name": "Akanda Corp",
-      "price": 1.359,
+      "price": 1.38,
       "track": "pivot",
       "status": "تطرف بيعي حاد (شمعة دوجي + جفاف سيولة + تباطؤ MACD)",
       "session": "after",
       "power_hour": false,
-      "rsi": 15.5,
-      "ma20": 3.078,
+      "rsi": 15.6,
+      "ma20": 3.08,
       "vwap": 1.369,
       "rvol": 0.3,
       "macd_bullish": true,
@@ -149,18 +149,18 @@
       "float": "2.39M",
       "volume": "473K",
       "float_rotation": 0.2,
-      "r1": 1.44,
+      "r1": 1.62,
       "breakdown_head": 1.62,
       "former_runner": true,
       "max_spike": 162.0,
       "ce_exchange": "nasdaq",
-      "entry": 1.305,
-      "stop": 1.201,
-      "target10": 1.435,
-      "target20": 1.566,
-      "target30": 1.696,
+      "entry": 1.325,
+      "stop": 1.219,
+      "target10": 1.458,
+      "target20": 1.59,
+      "target30": 1.722,
       "sector": "Drug Manufacturers - Specialty & Generic",
-      "scanned_at": "02:30 AM",
+      "scanned_at": "03:06 AM",
       "news": [
         {
           "title": "لماذا يتم تداول أسهم Fastenal على انخفاض بنحو 7٪؟ فيما يلي تحركات للأسهم الأخرى في جلسة منتصف يوم الخميس",
@@ -189,12 +189,12 @@
       ],
       "short_avail": "150K",
       "short_avail_num": 150000,
-      "borrow_fee": "546.3%",
-      "borrow_fee_num": 546.3,
+      "borrow_fee": "546.5%",
+      "borrow_fee_num": 546.5,
       "score": 93.0,
       "confidence_pct": 85,
       "confidence_grade": "A+ (ارتكاز مكتمل)",
-      "forecast": "توقع ارتداد فني نحو $1.566 (+20%) ومقاومة $1.44، بشرط تماسك السعر في منطقة الطلب ($1.305) وعدم كسر وقف $1.201."
+      "forecast": "توقع ارتداد فني نحو $1.59 (+20%) ومقاومة $1.62، بشرط تماسك السعر في منطقة الطلب ($1.325) وعدم كسر وقف $1.219."
     },
     {
       "symbol": "MOVE",
@@ -253,8 +253,8 @@
       ],
       "short_avail": "25K",
       "short_avail_num": 25000,
-      "borrow_fee": "7.8%",
-      "borrow_fee_num": 7.8,
+      "borrow_fee": "7.7%",
+      "borrow_fee_num": 7.7,
       "score": 83.0,
       "confidence_pct": 81,
       "confidence_grade": "A+ (زخم قيادي)",
@@ -288,7 +288,7 @@
       "target20": 6.413,
       "target30": 6.947,
       "sector": "Recreational Vehicles",
-      "scanned_at": "02:30 AM",
+      "scanned_at": "03:06 AM",
       "news": [
         {
           "title": "تعلن شركة Vision Marine Technologies عن التقسيم العكسي للأسهم",
@@ -352,7 +352,7 @@
       "target20": 5.556,
       "target30": 6.019,
       "sector": "Railroads",
-      "scanned_at": "02:30 AM",
+      "scanned_at": "03:06 AM",
       "news": [
         {
           "title": "سويفل تعلن عن جولة استثمارية استراتيجية بقيمة 13 مليون دولار أمريكي مسعرة في السوق بموجب قواعد ناسداك بقيادة عائلة ساويرس وCoefficiency LP لترسيخ المرحلة التالية من النمو والتوسع في الولايات المتحدة",
@@ -381,8 +381,8 @@
       ],
       "short_avail": "500K",
       "short_avail_num": 500000,
-      "borrow_fee": "98.1%",
-      "borrow_fee_num": 98.1,
+      "borrow_fee": "97.9%",
+      "borrow_fee_num": 97.9,
       "score": 79.0,
       "confidence_pct": 80,
       "confidence_grade": "A (زخم قوي)",
@@ -390,6 +390,51 @@
     }
   ],
   "news": [
+    {
+      "symbol": "CRDO",
+      "title": "لماذا ارتفع سهم Credo Technology يوم الأربعاء",
+      "title_en": "Why Credo Technology Stock Soared on Wednesday",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-17 | 02:53 AM",
+      "link": "https://www.fool.com/investing/2026/12/16/why-credo-technology-stock-soared-on-wednesday/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "VWAGY",
+      "title": "تعلن شركة فولكس فاجن عن مصنع أودي الجديد في الولايات المتحدة",
+      "title_en": "Vollkswagen Announces New Audi Factory In The United States",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-17 | 02:34 AM",
+      "link": "https://www.fool.com/investing/2026/12/16/vollkswagen-announces-new-audi-factory-in-the-united-states/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "MU",
+      "title": "ميكرون تعلن عن أرباحها بعد ظهر الخميس. 3 أشياء يمكن أن ترسل الأسهم إلى الارتفاع.",
+      "title_en": "Micron Reports Earnings Thursday Afternoon. 3 Things That Could Send the Stock Soaring.",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-17 | 02:33 AM",
+      "link": "https://www.fool.com/investing/2026/12/16/micron-reports-earnings-thursday-afternoon-3-things-that-could-send-the-stock-soaring/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "AXSM",
+      "title": "لماذا تراجعت شركة Axsome Therapeutics بنسبة 9٪ اليوم",
+      "title_en": "Why Axsome Therapeutics Slumped by 9% Today",
+      "sentiment": "negative",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-17 | 02:32 AM",
+      "link": "https://www.fool.com/investing/2026/12/16/why-axsome-therapeutics-slumped-by-9-today/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "UBER",
+      "title": "5 أسهم أنا متحمس لامتلاكها في عام 2027",
+      "title_en": "5 Stocks I'm Most Excited to Own in 2027",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-17 | 02:30 AM",
+      "link": "https://www.fool.com/investing/2026/12/16/5-stocks-im-most-excited-to-own-in-2027/?source=iedfolrf0000001"
+    },
     {
       "symbol": "FNKO",
       "title": "الدليل النهائي لهدايا العطلات في اللحظة الأخيرة: ماريسا براهني، مقدمة البرامج التليفزيونية وخبيرة أسلوب الحياة الحائزة على جائزة إيمي، تشاركنا أفضل أفكارها لهدايا العطلات",
@@ -569,51 +614,6 @@
       "publisher": "GlobeNewswire Inc.",
       "published_at": "2026-12-17 | 12:55 AM",
       "link": "https://www.globenewswire.com/news-release/2026/12/16/3423170/0/en/crto-stock-alert-halper-sadeh-llc-is-investigating-whether-criteo-s-a-is-obtaining-a-fair-price-for-its-shareholders.html"
-    },
-    {
-      "symbol": "ANT",
-      "title": "تنضم Anthropic إلى مؤشر Nasdaq-100 في 21 ديسمبر. إليك ما يمكن أن تبلغ قيمته استثمارًا بقيمة 5000 دولار بحلول نهاية عام 2027.",
-      "title_en": "Anthropic Joins the Nasdaq-100 on Dec. 21. Here's What a $5,000 Investment Could Be Worth by the End of 2027.",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-17 | 12:52 AM",
-      "link": "https://www.fool.com/investing/2026/12/16/anthropic-joins-nasdaq-100-dec-21-what-usd5000-investment-could-be-worth-by-end-2027/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "RSVR",
-      "title": "تقوم شركة Halper Sadeh LLC بالتحقيق فيما إذا كانت شركة Reservoir Media, Inc. (RSVR) قد حصلت على صفقة عادلة لمساهميها",
-      "title_en": "Halper Sadeh LLC is Investigating Whether Reservoir Media, Inc. (RSVR) is Obtaining a Fair Deal for its Shareholders",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-17 | 12:52 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/16/3423168/0/en/halper-sadeh-llc-is-investigating-whether-reservoir-media-inc-rsvr-is-obtaining-a-fair-deal-for-its-shareholders.html"
-    },
-    {
-      "symbol": "INOD",
-      "title": "تنبيه بشأن الموعد النهائي: لدى المستثمرين في شركة Innodata Inc. مهلة حتى 1 فبراير 2027 للحصول على دور المدعي الرئيسي في دعوى جماعية تتعلق بالاحتيال في الأوراق المالية، تذكر شركة Glancy Prongay Wolke & Rotter LLP المستثمرين",
-      "title_en": "Deadline Alert: Innodata Inc. Investors Have Until February 1, 2027 to Seek Lead Plaintiff Role in Securities Fraud Class Action, Glancy Prongay Wolke & Rotter LLP Reminds Investors",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-17 | 12:50 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/16/3423167/34548/en/deadline-alert-innodata-inc-investors-have-until-february-1-2027-to-seek-lead-plaintiff-role-in-securities-fraud-class-action-glancy-prongay-wolke-rotter-llp-reminds-investors.html"
-    },
-    {
-      "symbol": "WULF",
-      "title": "تحديث جداول TeraWulf للمكالمة الجماعية",
-      "title_en": "TeraWulf Schedules Update Conference Call",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-17 | 12:46 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/16/3423166/0/en/terawulf-schedules-update-conference-call.html"
-    },
-    {
-      "symbol": "GEV",
-      "title": "لماذا ارتفعت قوة GE Vernova اليوم، ولماذا يظل سوق البنية التحتية للذكاء الاصطناعي في وضع النمو",
-      "title_en": "Why GE Vernova Powered Higher Today, And Why The AI Infrastructure Market Remains in Growth Mode",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-17 | 12:37 AM",
-      "link": "https://www.fool.com/investing/2026/12/16/why-ge-vernova-powered-higher-today-and-why-the-ai-infrastructure-market-remains-in-growth-mode/?source=iedfolrf0000001"
     }
   ],
   "history": [],
