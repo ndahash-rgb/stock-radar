@@ -867,7 +867,7 @@
         <div class="pnl-sim-top">
           <div>
             <div class="pnl-sim-title">💵 ملخص الربح والخسارة (لو شاركت مع الرادار)</div>
-            <div class="pnl-sim-sub">الحساب تلقائياً على افتراض دخولك بمبلغ $1,000 ثابت في كل صفقة والالتزام بالوقف (-8% ارتكاز / -6% زخم وشرارة + تأمين الدخول عند +6%) والأهداف (+10% / +20% / +30%)</div>
+            <div class="pnl-sim-sub">الحساب تلقائياً على افتراض دخولك بمبلغ $1,000 ثابت في كل صفقة والالتزام بالوقف (-8% ارتكاز / -6% زخم وشرارة + تأمين الدخول عند +6%) والأهداف (+10%/+20%/+30% للارتكاز والزخم • وسُلّم مفتوح +20%/+50%/+100% بوقف متحرك لمسار الشرارة)</div>
           </div>
           <span class="badge b-wins" style="font-size:0.84rem;padding:6px 12px;direction:ltr;">$1,000 / صفقة</span>
         </div>
@@ -961,9 +961,9 @@
       <div id="winSubFilters" class="win-subfilters">
         <span class="win-subfilters-lbl">تقسيم النجاح:</span>
         <button type="button" class="filter-btn active" data-wintier="all">الكل مقسّم (<span id="wf-all">0</span>)</button>
-        <button type="button" class="filter-btn" data-wintier="t30">🚀 هدف +30% (<span id="wf-t30">0</span>)</button>
-        <button type="button" class="filter-btn" data-wintier="t20">🎯 هدف +20% (<span id="wf-t20">0</span>)</button>
-        <button type="button" class="filter-btn" data-wintier="t10">✅ هدف +10% (<span id="wf-t10">0</span>)</button>
+        <button type="button" class="filter-btn" data-wintier="t30"><span id="wfl-t30">🚀 هدف +30%</span> (<span id="wf-t30">0</span>)</button>
+        <button type="button" class="filter-btn" data-wintier="t20"><span id="wfl-t20">🎯 هدف +20%</span> (<span id="wf-t20">0</span>)</button>
+        <button type="button" class="filter-btn" data-wintier="t10"><span id="wfl-t10">✅ هدف +10%</span> (<span id="wf-t10">0</span>)</button>
       </div>
 
       <div id="perfList" class="perf-grouped-wrap"></div>
@@ -1340,7 +1340,11 @@
 
       container.innerHTML = filtered.map(s => {
         const tMeta = getTrackMeta(s.track);
-        const t10 = s.target10 || (s.entry ? Number((s.entry * 1.10).toFixed(3)) : null);
+        const isSpark = s.track === "spark";
+        const [lblT1, lblT2, lblT3] = isSpark ? ["+20%", "+50%", "+100%"] : ["+10%", "+20%", "+30%"];
+        const t10 = s.target10 || (s.entry ? Number((s.entry * (isSpark ? 1.20 : 1.10)).toFixed(4)) : null);
+        const t20 = s.target20 || (s.entry ? Number((s.entry * (isSpark ? 1.50 : 1.20)).toFixed(4)) : null);
+        const t30 = s.target30 || (s.entry ? Number((s.entry * (isSpark ? 2.00 : 1.30)).toFixed(4)) : null);
         const ceExch = s.ce_exchange || "nasdaq";
         const newsHtml = (s.news || []).slice(0, 2).map(n => {
           const sentCls = n.sentiment === "positive" ? "b-pos" : (n.sentiment === "negative" ? "b-neg" : "b-neu");
@@ -1383,9 +1387,9 @@
             <div class="levels-grid">
               <div class="lvl-box"><span class="lbl">الدخول</span><span class="val" style="color:#38bdf8;">${fmtPrice(s.entry)}</span></div>
               <div class="lvl-box"><span class="lbl">الوقف</span><span class="val" style="color:#f87171;">${fmtPrice(s.stop)}</span></div>
-              <div class="lvl-box"><span class="lbl">+10%</span><span class="val" style="color:#2dd4bf;">${fmtPrice(t10)}</span></div>
-              <div class="lvl-box"><span class="lbl">+20%</span><span class="val" style="color:#34d399;">${fmtPrice(s.target20)}</span></div>
-              <div class="lvl-box"><span class="lbl">+30%</span><span class="val" style="color:#d8b4fe;">${fmtPrice(s.target30)}</span></div>
+              <div class="lvl-box"><span class="lbl">${lblT1}</span><span class="val" style="color:#2dd4bf;">${fmtPrice(t10)}</span></div>
+              <div class="lvl-box"><span class="lbl">${lblT2}</span><span class="val" style="color:#34d399;">${fmtPrice(t20)}</span></div>
+              <div class="lvl-box"><span class="lbl">${lblT3}</span><span class="val" style="color:#d8b4fe;">${fmtPrice(t30)}</span></div>
             </div>
 
             ${s.forecast ? `<div class="forecast-box"><strong>${esc(s.confidence_grade || "التوقع")}:</strong> ${esc(s.forecast)}</div>` : ""}
@@ -1418,10 +1422,17 @@
     }
 
     function classifyHistoryStatus(h) {
-      const st = String(h.status || "");
-      if (st.includes("30%")) return "t30";
-      if (st.includes("20%")) return "t20";
-      if (st.includes("10%")) return "t10";
+      const st = String((h && h.status) || "");
+      const isSpark = Boolean(h && h.track === "spark");
+      if (isSpark) {
+        if (st.includes("100%")) return "t30";
+        if (st.includes("50%")) return "t20";
+        if (st.includes("20%") || st.includes("30%")) return "t10";
+      } else {
+        if (st.includes("100%") || st.includes("50%") || st.includes("30%")) return "t30";
+        if (st.includes("20%")) return "t20";
+        if (st.includes("10%")) return "t10";
+      }
       if (st.includes("الوقف")) return "stop";
       if (st.includes("انتهى") || st.includes("انتهت") || st.includes("فشل") || st.includes("محايد")) return "neutral";
       return "active";
@@ -1443,9 +1454,16 @@
 
     function calcTradeSimPct(h) {
       const cls = classifyHistoryStatus(h);
-      if (cls === "t30") return 30.0;
-      if (cls === "t20") return 20.0;
-      if (cls === "t10") return h.closed ? 10.0 : Number(h.change_pct ?? 10.0);
+      const isSpark = Boolean(h && h.track === "spark");
+      if (isSpark) {
+        if (cls === "t30") return 100.0;
+        if (cls === "t20") return h.closed ? 50.0 : Math.max(50.0, Number(h.change_pct ?? 50.0));
+        if (cls === "t10") return h.closed ? 20.0 : Math.max(20.0, Number(h.change_pct ?? 20.0));
+      } else {
+        if (cls === "t30") return 30.0;
+        if (cls === "t20") return 20.0;
+        if (cls === "t10") return h.closed ? 10.0 : Math.max(10.0, Number(h.change_pct ?? 10.0));
+      }
       if (cls === "stop") return getStopLossPct(h);
       // للمحايد والنشط نستخدم نسبة التغير الفعلية
       return Number(h.change_pct || 0);
@@ -1497,23 +1515,37 @@
 
     function buildPerfCardHtml(h, tradeAmt) {
       const cls = classifyHistoryStatus(h);
-      const isOpenT10 = (cls === "t10" && !h.closed);
+      const isSpark = h.track === "spark";
+      const isOpenRunner = (!h.closed && (cls === "t10" || cls === "t20"));
       const stRaw = String(h.status || "");
       const neutralTxt = stRaw.includes("تأمين")
         ? "🛡️ محايد (تأمين الدخول 0%)"
         : (stRaw.includes("المدة") ? "⚪ محايد (انتهت المدة)" : "⚪ محايد (انتهى اليوم)");
       const activeTxt = (h.be_armed || stRaw.includes("مؤمّن")) ? "🛡️ نشط (مؤمّن عند الدخول)" : "🔵 نشط";
-      const badgeMap = {
+      const badgeMap = isSpark ? {
+        t30: ["b-t30", "🔥 حقق هدف 100%"],
+        t20: ["b-t20", !h.closed ? "🚀 حقق +50% (يلاحق +100%)" : "🚀 حقق هدف 50%"],
+        t10: ["b-t10", !h.closed ? "🎯 حقق +20% (يلاحق +50%)" : "🎯 حقق هدف 20%"],
+        active: ["b-active", activeTxt],
+        stop: ["b-stop", `🛑 ضرب الوقف (${getStopLossPct(h)}%)`],
+        neutral: ["b-neutral", neutralTxt]
+      } : {
         t30: ["b-t30", "🚀 حقق هدف 30%"],
         t20: ["b-t20", "🎯 حقق هدف 20%"],
-        t10: ["b-t10", isOpenT10 ? "✅ حقق +10% (يلاحق +20%)" : "✅ حقق هدف 10%"],
+        t10: ["b-t10", !h.closed ? "✅ حقق +10% (يلاحق +20%)" : "✅ حقق هدف 10%"],
         active: ["b-active", activeTxt],
         stop: ["b-stop", `🛑 ضرب الوقف (${getStopLossPct(h)}%)`],
         neutral: ["b-neutral", neutralTxt]
       };
       const [bCls, bTxt] = badgeMap[cls] || ["b-neutral", "⚪ محايد"];
       const tMeta = getTrackMeta(h.track);
-      const t10 = h.target10 || (h.entry ? Number((h.entry * 1.10).toFixed(3)) : (h.signal_price ? Number((h.signal_price * 1.10).toFixed(3)) : null));
+      const refBase = Number(h.ref_price || h.entry || h.signal_price || 0);
+      const [lblT1, lblT2, lblT3] = isSpark ? ["+20%", "+50%", "+100%"] : ["+10%", "+20%", "+30%"];
+      const t1Val = h.target10 || (refBase ? Number((refBase * (isSpark ? 1.20 : 1.10)).toFixed(4)) : null);
+      const t2Val = h.target20 || (refBase ? Number((refBase * (isSpark ? 1.50 : 1.20)).toFixed(4)) : null);
+      const t3Val = h.target30 || (refBase ? Number((refBase * (isSpark ? 2.00 : 1.30)).toFixed(4)) : null);
+      const stopLbl = (isSpark && isOpenRunner) ? "وقف رابح" : ((h.be_armed && cls === "active") ? "وقف التعادل" : "الوقف");
+      const stopColor = (isSpark && isOpenRunner) ? "#34d399" : ((h.be_armed && cls === "active") ? "#38bdf8" : "#f87171");
       const chg = Number(h.change_pct || 0);
       const maxp = Number(h.max_pct || 0);
       const simPct = calcTradeSimPct(h);
@@ -1547,10 +1579,10 @@
 
           <div class="levels-grid">
             <div class="lvl-box"><span class="lbl">${h.filled_at_entry ? "الدخول المفعّل" : "الإشارة"}</span><span class="val" style="color:${h.filled_at_entry ? "#38bdf8" : "#fff"};">${fmtPrice(h.ref_price || h.signal_price)}</span></div>
-            <div class="lvl-box"><span class="lbl">الوقف</span><span class="val" style="color:#f87171;">${fmtPrice(h.stop)}</span></div>
-            <div class="lvl-box"><span class="lbl">+10%</span><span class="val" style="color:#2dd4bf;">${fmtPrice(t10)}</span></div>
-            <div class="lvl-box"><span class="lbl">+20%</span><span class="val" style="color:#34d399;">${fmtPrice(h.target20)}</span></div>
-            <div class="lvl-box"><span class="lbl">+30%</span><span class="val" style="color:#d8b4fe;">${fmtPrice(h.target30)}</span></div>
+            <div class="lvl-box"><span class="lbl">${stopLbl}</span><span class="val" style="color:${stopColor};">${fmtPrice(h.stop)}</span></div>
+            <div class="lvl-box"><span class="lbl">${lblT1}</span><span class="val" style="color:#2dd4bf;">${fmtPrice(t1Val)}</span></div>
+            <div class="lvl-box"><span class="lbl">${lblT2}</span><span class="val" style="color:#34d399;">${fmtPrice(t2Val)}</span></div>
+            <div class="lvl-box"><span class="lbl">${lblT3}</span><span class="val" style="color:#d8b4fe;">${fmtPrice(t3Val)}</span></div>
           </div>
         </div>
       `;
@@ -1627,24 +1659,25 @@
       let c30 = 0, c20 = 0, c10 = 0, cAct = 0, cStop = 0, cNeu = 0;
       let sumMax = 0;
 
-      // متغيرات حاسبة الربح والخسارة (فصل دقيق بين الصفقات المغلقة فعلياً والمفتوحة)
+      // متغيرات حاسبة الربح والخسارة (فصل دقيق بين الصفقات المغلقة فعلياً والمفتوحة بوقف متحرك)
       let grossWinUsd = 0, grossLossUsd = 0, neutralUsd = 0, openUsd = 0;
-      let closedCount = 0, openT10Count = 0;
+      let closedCount = 0, openRunnerCount = 0;
+      let hasSparkWins = false;
 
       list.forEach(h => {
         const cls = classifyHistoryStatus(h);
         const isClosed = Boolean(h.closed);
         const simUsd = tradeAmt * (calcTradeSimPct(h) / 100);
+        if (h.track === "spark" && isWinClass(cls)) hasSparkWins = true;
         if (cls === "t30") {
           c30++;
-          if (isClosed) { grossWinUsd += simUsd; closedCount++; } else { openUsd += simUsd; }
+          if (isClosed) { grossWinUsd += simUsd; closedCount++; } else { openRunnerCount++; openUsd += simUsd; }
         } else if (cls === "t20") {
           c20++;
-          if (isClosed) { grossWinUsd += simUsd; closedCount++; } else { openUsd += simUsd; }
+          if (isClosed) { grossWinUsd += simUsd; closedCount++; } else { openRunnerCount++; openUsd += simUsd; }
         } else if (cls === "t10") {
           c10++;
-          if (isClosed) { grossWinUsd += tradeAmt * 0.10; closedCount++; }
-          else { openT10Count++; openUsd += simUsd; }
+          if (isClosed) { grossWinUsd += simUsd; closedCount++; } else { openRunnerCount++; openUsd += simUsd; }
         } else if (cls === "stop") {
           cStop++;
           if (isClosed) { grossLossUsd += simUsd; closedCount++; } else { openUsd += simUsd; }
@@ -1659,7 +1692,6 @@
       });
 
       const wins = c30 + c20 + c10;
-      // نسبة النجاح الصافية: النجاح ÷ (النجاح + الوقف) فقط — المحايد والنشط لا يخربان النسبة
       const decided = wins + cStop;
       const winRate = decided > 0 ? Math.round((wins / decided) * 100) + "%" : "—";
       const avgMax = list.length > 0 ? "+" + (sumMax / list.length).toFixed(1) + "%" : "—";
@@ -1667,6 +1699,32 @@
       const netClosedUsd = grossWinUsd + grossLossUsd + neutralUsd;
       const totalCapitalUsed = closedCount * tradeAmt;
       const netRoiPct = totalCapitalUsed > 0 ? (netClosedUsd / totalCapitalUsed) * 100 : 0;
+
+      const isSparkFilter = activeFilters.perfTrack === "spark";
+      const isMixedSpark = (activeFilters.perfTrack === "all" && hasSparkWins);
+      const winSummaryTxt = isSparkFilter
+        ? `+100%: ${c30} | +50%: ${c20} | +20%: ${c10}`
+        : (isMixedSpark ? `هدف 3: ${c30} | هدف 2: ${c20} | هدف 1: ${c10}` : `+30%: ${c30} | +20%: ${c20} | +10%: ${c10}`);
+
+      // تحديث عناوين تقسيم النجاح حسب المسار المختار
+      const wfl30 = document.getElementById("wfl-t30");
+      const wfl20 = document.getElementById("wfl-t20");
+      const wfl10 = document.getElementById("wfl-t10");
+      if (wfl30 && wfl20 && wfl10) {
+        if (isSparkFilter) {
+          wfl30.textContent = "🔥 هدف +100%";
+          wfl20.textContent = "🚀 هدف +50%";
+          wfl10.textContent = "🎯 هدف +20%";
+        } else if (isMixedSpark) {
+          wfl30.textContent = "🚀 هدف 3 (+30%/100%)";
+          wfl20.textContent = "🎯 هدف 2 (+20%/50%)";
+          wfl10.textContent = "✅ هدف 1 (+10%/20%)";
+        } else {
+          wfl30.textContent = "🚀 هدف +30%";
+          wfl20.textContent = "🎯 هدف +20%";
+          wfl10.textContent = "✅ هدف +10%";
+        }
+      }
 
       // تحديث حاسبة الربح والخسارة
       const netEl = document.getElementById("pnl-net");
@@ -1677,13 +1735,13 @@
           ? `متوسط العائد للصفقة: ${netRoiPct >= 0 ? "+" : ""}${netRoiPct.toFixed(1)}% (${closedCount} صفقة مغلقة)`
           : "لا توجد صفقات مغلقة بعد";
         document.getElementById("pnl-gross-win").textContent = fmtMoney(grossWinUsd);
-        document.getElementById("pnl-win-detail").textContent = `+30%: ${c30} | +20%: ${c20} | +10%: ${c10}`;
+        document.getElementById("pnl-win-detail").textContent = winSummaryTxt;
         document.getElementById("pnl-gross-loss").textContent = fmtMoney(grossLossUsd);
         document.getElementById("pnl-loss-detail").textContent = `${cStop} صفقات وقف (-8% ارتكاز / -6% زخم وشرارة)`;
         const neuEl = document.getElementById("pnl-neutral-val");
         neuEl.textContent = fmtMoney(neutralUsd);
         neuEl.style.color = neutralUsd > 0 ? "#34d399" : (neutralUsd < 0 ? "#f87171" : "#cbd5e1");
-        const openNote = openT10Count > 0 ? ` (يشمل ${openT10Count} حقق +10% ويلاحق +20%)` : "";
+        const openNote = openRunnerCount > 0 ? ` (يشمل ${openRunnerCount} حقق هدفاً أولياً ويلاحق هدفاً أعلى بوقف متحرك)` : "";
         document.getElementById("pnl-open-val").textContent = `المفتوح حالياً (عائم): ${fmtMoney(openUsd)}${openNote}`;
       }
 
@@ -1691,7 +1749,7 @@
       document.getElementById("cnt-perf").textContent = fullHistory.length;
       document.getElementById("kpi-total").textContent = list.length;
       document.getElementById("kpi-wins").textContent = wins;
-      document.getElementById("kpi-wins-sub").textContent = `+30%: ${c30} | +20%: ${c20} | +10%: ${c10}`;
+      document.getElementById("kpi-wins-sub").textContent = winSummaryTxt;
       document.getElementById("kpi-stop").textContent = cStop;
       document.getElementById("kpi-neutral").textContent = cNeu;
       document.getElementById("kpi-active").textContent = cAct;
@@ -1729,9 +1787,24 @@
       // إذا كان المستخدم في تاب النجاح ومختار "الكل مقسّم"، نقسّمها للأقسام الثلاثة (+30% / +20% / +10%) وكل قسم مرتب يومياً
       if (activeFilters.perf === "wins" && activeFilters.winTier === "all") {
         const tiers = [
-          { key: "t30", title: "🚀 حقق هدف +30%", color: "#d8b4fe", items: list.filter(h => classifyHistoryStatus(h) === "t30") },
-          { key: "t20", title: "🎯 حقق هدف +20%", color: "#34d399", items: list.filter(h => classifyHistoryStatus(h) === "t20") },
-          { key: "t10", title: "✅ حقق هدف +10%", color: "#2dd4bf", items: list.filter(h => classifyHistoryStatus(h) === "t10") }
+          {
+            key: "t30",
+            title: isSparkFilter ? "🔥 حقق هدف +100%" : (isMixedSpark ? "🚀 حقق الهدف الثالث (+30% / +100%)" : "🚀 حقق هدف +30%"),
+            color: "#d8b4fe",
+            items: list.filter(h => classifyHistoryStatus(h) === "t30")
+          },
+          {
+            key: "t20",
+            title: isSparkFilter ? "🚀 حقق هدف +50%" : (isMixedSpark ? "🎯 حقق الهدف الثاني (+20% / +50%)" : "🎯 حقق هدف +20%"),
+            color: "#34d399",
+            items: list.filter(h => classifyHistoryStatus(h) === "t20")
+          },
+          {
+            key: "t10",
+            title: isSparkFilter ? "🎯 حقق هدف +20%" : (isMixedSpark ? "✅ حقق الهدف الأول (+10% / +20%)" : "✅ حقق هدف +10%"),
+            color: "#2dd4bf",
+            items: list.filter(h => classifyHistoryStatus(h) === "t10")
+          }
         ].filter(t => t.items.length > 0);
 
         if (!tiers.length) {
@@ -1778,6 +1851,18 @@
         active: "نشط"
       };
 
+      function formatHistCategoryForExcel(h, cls) {
+        if (cls === "stop") return `ضرب الوقف (${getStopLossPct(h)}%)`;
+        if (h.track === "spark") {
+          if (cls === "t30") return "نجاح انفجاري (+100%)";
+          if (cls === "t20") return h.closed ? "نجاح (+50%)" : "نجاح +50% (مفتوحة تلاحق +100%)";
+          if (cls === "t10") return h.closed ? "نجاح (+20%)" : "نجاح +20% (مفتوحة تلاحق +50%)";
+        } else {
+          if (cls === "t10" && !h.closed) return "نجاح +10% (مفتوحة تلاحق +20%)";
+        }
+        return categoryLabel[cls] || "محايد";
+      }
+
       // 1. جدول صفقات مستوانا مرتبة حسب اليوم
       const sortedHist = [...history].sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
       const histRows = sortedHist.map(h => {
@@ -1790,14 +1875,14 @@
           "فترة السوق": h.session_label || getTradeSessionPlain(h),
           "الرمز": h.symbol || "",
           "المسار": getTrackMeta(h.track).plain,
-          "التصنيف": cls === "stop" ? `ضرب الوقف (${getStopLossPct(h)}%)` : (cls === "t10" && !h.closed ? "نجاح +10% (مفتوحة تلاحق +20%)" : (categoryLabel[cls] || "محايد")),
+          "التصنيف": formatHistCategoryForExcel(h, cls),
           "الحالة": h.status || (cls === "neutral" ? "محايد (انتهى اليوم)" : ""),
           "سعر الإشارة": h.signal_price ?? "",
           "سعر الدخول": h.entry ?? "",
           "الوقف": h.stop ?? "",
-          "هدف +10%": h.target10 ?? "",
-          "هدف +20%": h.target20 ?? "",
-          "هدف +30%": h.target30 ?? "",
+          "الهدف 1 (+10% / +20% شرارة)": h.target10 ?? "",
+          "الهدف 2 (+20% / +50% شرارة)": h.target20 ?? "",
+          "الهدف 3 (+30% / +100% شرارة)": h.target30 ?? "",
           "السعر الحالي": h.current_price ?? "",
           "التغير %": h.change_pct ?? 0,
           "أعلى صعود %": h.max_pct ?? 0,
@@ -1833,9 +1918,9 @@
             "التاريخ": d.date,
             "إجمالي الصفقات": d.total,
             "إجمالي النجاح": wins,
-            "هدف +30%": d.t30,
-            "هدف +20%": d.t20,
-            "هدف +10%": d.t10,
+            "هدف 3 (+30%/100%)": d.t30,
+            "هدف 2 (+20%/50%)": d.t20,
+            "هدف 1 (+10%/20%)": d.t10,
             "ضرب الوقف": d.stop,
             "محايد": d.neu,
             "نشط": d.act,
@@ -1857,9 +1942,10 @@
         "الفوليوم": s.volume || "",
         "الدخول": s.entry ?? "",
         "الوقف": s.stop ?? "",
-        "هدف +10%": s.target10 ?? "",
-        "هدف +20%": s.target20 ?? "",
-        "هدف +30%": s.target30 ?? "",
+        "سُلّم الأهداف": s.track === "spark" ? "+20% / +50% / +100%" : "+10% / +20% / +30%",
+        "الهدف 1": s.target10 ?? "",
+        "الهدف 2": s.target20 ?? "",
+        "الهدف 3": s.target30 ?? "",
         "التقييم %": s.confidence_pct ?? "",
         "وقت الرصد": s.scanned_at || ""
       }));
@@ -1893,9 +1979,9 @@
           "المسار": g.track,
           "إجمالي الصفقات": g.total,
           "إجمالي النجاح": wins,
-          "هدف +30%": g.t30,
-          "هدف +20%": g.t20,
-          "هدف +10%": g.t10,
+          "هدف 3 (+30%/100%)": g.t30,
+          "هدف 2 (+20%/50%)": g.t20,
+          "هدف 1 (+10%/20%)": g.t10,
           "ضرب الوقف": g.stop,
           "محايد": g.neu,
           "نشط": g.act,
@@ -2365,12 +2451,14 @@
 
         const recentLow = Math.min(...lows.slice(-2));
         const entry = trackBadge === "b-pivot"
-          ? Math.max(recentLow * 0.995, price * 0.96)
+          ? Math.min(price, Math.max(recentLow * 0.995, price * 0.96))
           : price * 0.985;
         const stop = entry * ((trackBadge === "b-mom" || trackBadge === "b-spark") ? 0.94 : 0.92);
-        const t10 = entry * 1.10;
-        const t20 = entry * 1.20;
-        const t30 = entry * 1.30;
+        const isQuickSpark = trackBadge === "b-spark";
+        const [qLbl1, qLbl2, qLbl3] = isQuickSpark ? ["+20%", "+50%", "+100%"] : ["+10%", "+20%", "+30%"];
+        const t10 = entry * (isQuickSpark ? 1.20 : 1.10);
+        const t20 = entry * (isQuickSpark ? 1.50 : 1.20);
+        const t30 = entry * (isQuickSpark ? 2.00 : 1.30);
 
         body.innerHTML = `
           <div class="card-top" style="margin-bottom:10px;">
@@ -2402,9 +2490,9 @@
           <div class="levels-grid" style="margin-bottom:10px;">
             <div class="lvl-box"><span class="lbl">الدخول</span><span class="val" style="color:#38bdf8;">${fmtPrice(entry)}</span></div>
             <div class="lvl-box"><span class="lbl">الوقف</span><span class="val" style="color:#f87171;">${fmtPrice(stop)}</span></div>
-            <div class="lvl-box"><span class="lbl">+10%</span><span class="val" style="color:#2dd4bf;">${fmtPrice(t10)}</span></div>
-            <div class="lvl-box"><span class="lbl">+20%</span><span class="val" style="color:#34d399;">${fmtPrice(t20)}</span></div>
-            <div class="lvl-box"><span class="lbl">+30%</span><span class="val" style="color:#d8b4fe;">${fmtPrice(t30)}</span></div>
+            <div class="lvl-box"><span class="lbl">${qLbl1}</span><span class="val" style="color:#2dd4bf;">${fmtPrice(t10)}</span></div>
+            <div class="lvl-box"><span class="lbl">${qLbl2}</span><span class="val" style="color:#34d399;">${fmtPrice(t20)}</span></div>
+            <div class="lvl-box"><span class="lbl">${qLbl3}</span><span class="val" style="color:#d8b4fe;">${fmtPrice(t30)}</span></div>
           </div>
 
           <div class="forecast-box" style="margin-bottom:10px;">${esc(verdict)}</div>

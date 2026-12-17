@@ -1,4 +1,4 @@
-# Stock Radar Scanner — 3-Track Edition (3 Pivot + 3 Momentum + 2 Spark/IPO_Today + 6-Pillar Intelligence)
+# Stock Radar Scanner — 3-Track Edition (Spark Explosive +20%/+50%/+100% Trailing Ladder + 6-Pillar Intelligence)
 import os
 import re
 import io
@@ -98,6 +98,13 @@ def round_px(val):
     """تقريب الأسعار بدقة 4 خانات لأسهم السنتات تحت $0.50 (لتفادي تشوه نسب الوقف والأهداف) و3 خانات لما فوقها"""
     v = float(val or 0.0)
     return round(v, 4) if (0 < abs(v) < 0.50) else round(v, 3)
+
+
+def get_track_target_mults(track):
+    """سُلّم أهداف خاص لمسار الشرارة/الطرح (+20% / +50% / +100%) مع إبقاء الارتكاز والزخم على (+10% / +20% / +30%)"""
+    if track == "spark":
+        return (1.20, 1.50, 2.00)
+    return (1.10, 1.20, 1.30)
 BREAKEVEN_TRIGGER_PCT = 6.0          # تأمين الصفقة على نقطة الدخول (0% خسارة) تلقائياً بمجرد وصول +6%
 MIN_DOLLAR_VOL_MOM_EXT = 35_000.0    # حد أدنى للسيولة الدولارية الفعلية لزخم البري-ماركت/الأفتر لمنع شموع الـ $5K الوهمية
 MIN_DOLLAR_VOL_MOM_REG = 90_000.0    # حد أدنى للسيولة الدولارية الفعلية لزخم السوق الرسمي
@@ -746,11 +753,12 @@ def _recalc_momentum_levels_after_vwap(s, true_vwap):
     s["overextended_or_broken"] = False
     new_entry = round_px(min(price, max(true_vwap, price * 0.985))) if dist_pct <= 4.0 else round_px(price * 0.98)
     stop_mult = SPARK_STOP_MULT if trk == "spark" else MOMENTUM_STOP_MULT
+    t1_m, t2_m, t3_m = get_track_target_mults(trk)
     s["entry"] = new_entry
     s["stop"] = round_px(new_entry * stop_mult)
-    s["target10"] = round_px(new_entry * 1.10)
-    s["target20"] = round_px(new_entry * 1.20)
-    s["target30"] = round_px(new_entry * 1.30)
+    s["target10"] = round_px(new_entry * t1_m)
+    s["target20"] = round_px(new_entry * t2_m)
+    s["target30"] = round_px(new_entry * t3_m)
 
 
 def enrich_with_intraday_vwap(stocks):
@@ -2805,16 +2813,19 @@ def build_stock_forecast(s):
         else:
             grade = "C (شرارة للمراقبة)"
 
+        t1_p = s.get("target10")
+        t2_p = s.get("target20")
+        t3_p = s.get("target30")
         support_ref = f"VWAP (${vwap})" if vwap else f"دعم ${entry}"
         if is_ipo_td:
             forecast = (
-                f"طرح جديد سيولة حية{cat_note} يستهدف ${target20} (+20%)، "
-                f"بشرط الثبات أعلى {support_ref} والالتزام الصارم بوقف ${stop} (-6%)."
+                f"طرح جديد بسيولة حية{cat_note}؛ سُلّم أهداف مفتوح يبدأ من ${t1_p} (+20%) ثم ${t2_p} (+50%) وحتى ${t3_p} (+100%) بوقف متحرك، "
+                f"بشرط الثبات أعلى {support_ref} ووقف مبدئي عند ${stop} (-6%)."
             )
         else:
             forecast = (
-                f"شرارة سيولة شاذة مبكرة على فلوت مضغوط{cat_note} قبل التمدد نحو ${target20} (+20%){room_note}، "
-                f"بشرط الثبات أعلى {support_ref} بوقف رشيق عند ${stop} (-6%).{power_hour_note}"
+                f"شرارة سيولة شاذة على فلوت مضغوط{cat_note}{room_note}؛ تستهدف ${t1_p} (+20%) ثم تلاحق ${t2_p} (+50%) و${t3_p} (+100%) بوقف رابح متحرك، "
+                f"مع التزام بوقف ${stop} (-6%) تحت {support_ref}.{power_hour_note}"
             )
     else:
         if score >= 82:
@@ -3059,14 +3070,16 @@ def filter_dead_old_stocks(old_stocks, new_syms, session_code="regular"):
             if curr <= stop or curr <= orig_prc * 0.91:
                 print(f"[CLEANUP] Dropped stopped/weak stock {sym} (curr: {curr:.3f}, stop: {stop})")
                 continue
-            if entry_ref > 0 and curr >= entry_ref * 1.18:
-                print(f"[CLEANUP] Dropped already-flown stock {sym} (+18% reached from entry)")
+            max_fly_mult = 1.35 if trk_old == "spark" else 1.18
+            if entry_ref > 0 and curr >= entry_ref * max_fly_mult:
+                print(f"[CLEANUP] Dropped already-flown stock {sym} (reached cap from entry)")
                 continue
             if trk_old in ("momentum", "spark"):
-                if vwap_ref > 0 and (curr < vwap_ref * 0.98 or curr > vwap_ref * (1.0 + MAX_VWAP_EXTENSION_PCT / 100.0)):
-                    print(f"[CLEANUP] Dropped broken/overextended momentum {sym} (curr: {curr:.3f}, vwap: {vwap_ref:.3f})")
+                max_vw_ext_old = 16.0 if s.get("is_ipo_today") else MAX_VWAP_EXTENSION_PCT
+                if vwap_ref > 0 and (curr < vwap_ref * 0.98 or curr > vwap_ref * (1.0 + max_vw_ext_old / 100.0)):
+                    print(f"[CLEANUP] Dropped broken/overextended {trk_old} {sym} (curr: {curr:.3f}, vwap: {vwap_ref:.3f})")
                     continue
-            s["price"] = round(curr, 3)
+            s["price"] = round_px(curr)
         kept.append(s)
     return kept
 
@@ -3195,6 +3208,7 @@ def register_new_signals(history, qualified_stocks, today_str, session_code="reg
             lim_entry = round_px(min(float(s.get("entry") or base), base))
             trk_s = s.get("track")
             stop_mult = SPARK_STOP_MULT if trk_s == "spark" else (MOMENTUM_STOP_MULT if trk_s == "momentum" else PIVOT_STOP_MULT)
+            t1_m, t2_m, t3_m = get_track_target_mults(trk_s)
             sess_c = s.get("session") if s.get("session") in ("pre", "regular", "after") else session_code
             sess_lbl = SESSION_LABELS_AR.get(sess_c, "السوق الرسمي")
             history.insert(0, {
@@ -3212,9 +3226,9 @@ def register_new_signals(history, qualified_stocks, today_str, session_code="reg
                 "filled_at_entry": (lim_entry >= base),
                 "be_armed": False,
                 "stop": round_px(base * stop_mult),
-                "target10": round_px(base * 1.10),
-                "target20": round_px(base * 1.20),
-                "target30": round_px(base * 1.30),
+                "target10": round_px(base * t1_m),
+                "target20": round_px(base * t2_m),
+                "target30": round_px(base * t3_m),
                 "current_price": base,
                 "change_pct": 0.0,
                 "max_pct": 0.0,
@@ -3291,26 +3305,50 @@ def update_history(history, qualified_stocks, today_str, session_code="regular")
                 h["status"] = "محايد (انتهى اليوم)" if is_momentum else "محايد (انتهت المدة)"
             continue
 
+        is_spark = (trk_h == "spark")
+        t1_m, t2_m, t3_m = get_track_target_mults(trk_h)
+        t1_pct = round((t1_m - 1.0) * 100.0, 1)  # 20.0 للشرارة | 10.0 للزخم والارتكاز
+        t2_pct = round((t2_m - 1.0) * 100.0, 1)  # 50.0 للشرارة | 20.0 للزخم والارتكاز
+        t3_pct = round((t3_m - 1.0) * 100.0, 1)  # 100.0 للشرارة | 30.0 للزخم والارتكاز
+
+        lbl_t1 = "حقق هدف 20%" if is_spark else "حقق هدف 10%"
+        lbl_t2 = "حقق هدف 50%" if is_spark else "حقق هدف 20%"
+        lbl_t3 = "حقق هدف 100%" if is_spark else "حقق هدف 30%"
+
         filled_entry = bool(h.get("filled_at_entry") or (lim_entry >= sig_base))
         base = lim_entry if filled_entry else sig_base
 
         def _levels_for(b_ref):
             return (
                 round_px(b_ref * (1.0 + BREAKEVEN_TRIGGER_PCT / 100.0)),
-                round_px(b_ref * 1.10),
-                round_px(b_ref * 1.20),
-                round_px(b_ref * 1.30),
+                round_px(b_ref * t1_m),
+                round_px(b_ref * t2_m),
+                round_px(b_ref * t3_m),
                 round_px(b_ref * stop_mult)
             )
 
-        be_trigger, t10, t20, t30, orig_stop = _levels_for(base)
-        prev_status = h.get("status", "نشط")
-        hit_30 = prev_status == "حقق هدف 30%"
-        hit_20 = prev_status in ("حقق هدف 20%", "حقق هدف 30%")
-        hit_10 = prev_status in ("حقق هدف 10%", "حقق هدف 20%", "حقق هدف 30%")
-        be_armed = bool(h.get("be_armed") or hit_10 or (float(h.get("max_pct") or 0.0) >= BREAKEVEN_TRIGGER_PCT))
+        be_trigger, t1, t2, t3, orig_stop = _levels_for(base)
+        prev_status = str(h.get("status") or "نشط")
+        prev_max = float(h.get("max_pct") or 0.0)
+
+        if is_spark:
+            prev_hit_t3 = ("100%" in prev_status) or (prev_max >= 100.0)
+            prev_hit_t2 = prev_hit_t3 or ("50%" in prev_status) or (prev_max >= 50.0)
+            prev_hit_t1 = prev_hit_t2 or ("20%" in prev_status) or ("30%" in prev_status) or (prev_max >= 20.0)
+        else:
+            prev_hit_t3 = ("30%" in prev_status) or (prev_max >= 30.0)
+            prev_hit_t2 = prev_hit_t3 or ("20%" in prev_status) or (prev_max >= 20.0)
+            prev_hit_t1 = prev_hit_t2 or ("10%" in prev_status) or (prev_max >= 10.0)
+
+        prev_be_armed = bool(h.get("be_armed") or prev_hit_t1 or (prev_max >= BREAKEVEN_TRIGGER_PCT))
+
+        hit_t1 = False
+        hit_t2 = False
+        hit_t3 = False
+        be_armed = False
         hit_stop = False
-        locked_10_breakeven = False
+        locked_t2_profit = False
+        locked_t1_profit = False
         locked_early_breakeven = False
 
         start_ny = _parse_history_start_ny(h)
@@ -3318,9 +3356,9 @@ def update_history(history, qualified_stocks, today_str, session_code="regular")
         try:
             live_tick = None
             if session_code != "closed" and h["symbol"] in live_quotes and live_quotes[h["symbol"]].get("price"):
-                live_tick = round(float(live_quotes[h["symbol"]]["price"]), 3)
+                live_tick = round_px(live_quotes[h["symbol"]]["price"])
 
-            curr = live_tick if live_tick else float(h.get("current_price") or base)
+            curr = live_tick if live_tick else round_px(h.get("current_price") or base)
             to_day_q = sig_ny_date if is_momentum else ny_today
             merged_5m = fetch_merged_intraday_5m(h["symbol"], sig_ny_date, to_day_q, yf_period="5d")
 
@@ -3345,113 +3383,261 @@ def update_history(history, qualified_stocks, today_str, session_code="regular")
                 })
 
             high_win = curr
-            if post_bars:
-                curr = round(float(post_bars[-1]["close"]), 3)
-                for b in post_bars:
-                    bh = round(float(b["high"]), 3)
-                    bl = round(float(b["low"]), 3)
-                    bc = round(float(b["close"]), 3)
+            walk_entry = bool(lim_entry >= sig_base)
+            if walk_entry != filled_entry:
+                base = lim_entry if walk_entry else sig_base
+                be_trigger, t1, t2, t3, orig_stop = _levels_for(base)
 
-                    # تفعيل سعر الدخول المعلق (Limit Entry) تلقائياً إذا تراجع السهم للمنطقة قبل تحقيق الهدف
-                    if (not filled_entry) and (not hit_10) and bl <= lim_entry:
-                        filled_entry = True
+            if post_bars:
+                curr = round_px(post_bars[-1]["close"])
+                for b in post_bars:
+                    bh = round_px(b["high"])
+                    bl = round_px(b["low"])
+                    bc = round_px(b["close"])
+
+                    # تفعيل سعر الدخول المعلق (Limit Entry) تلقائياً إذا تراجع السهم للمنطقة قبل تحقيق الهدف الأول
+                    if (not walk_entry) and (not hit_t1) and bl <= lim_entry:
+                        walk_entry = True
                         base = lim_entry
-                        be_trigger, t10, t20, t30, orig_stop = _levels_for(base)
+                        be_trigger, t1, t2, t3, orig_stop = _levels_for(base)
 
                     high_win = max(high_win, bh)
 
-                    if hit_10:
-                        if bh >= t30:
-                            hit_30 = hit_20 = True
-                            break
-                        if bh >= t20:
-                            hit_20 = True
-                        if not hit_20 and bl <= base:
-                            locked_10_breakeven = True
-                            break
-                    elif be_armed:
-                        # الصفقة مؤمّنة عند نقطة الدخول بعد بلوغ +6%
-                        if bl <= base:
-                            locked_early_breakeven = True
-                            curr = base
-                            break
-                        if bh >= t30:
-                            hit_30 = hit_20 = hit_10 = True
-                            break
-                        if bh >= t20:
-                            hit_20 = hit_10 = True
-                        elif bh >= t10:
-                            hit_10 = True
-                    else:
-                        if bl <= orig_stop:
-                            hit_stop = True
-                            curr = round(min(bc, orig_stop), 3)
-                            break
-                        if bh >= t30:
-                            hit_30 = hit_20 = hit_10 = be_armed = True
-                            break
-                        if bh >= t20:
-                            hit_20 = hit_10 = be_armed = True
-                        elif bh >= t10:
-                            hit_10 = be_armed = True
-                        elif bh >= be_trigger:
-                            be_armed = True
-                            if bc <= base:
+                    if is_spark:
+                        # سُلّم مسار الشرارة/الطرح المتحرك: +20% (يحجز +20% ويلاحق +50%) -> +50% (يحجز +50% ويلاحق +100%) -> +100%
+                        if hit_t2:
+                            if bl <= t2:
+                                locked_t2_profit = True
+                                curr = t2
+                                break
+                            if bh >= t3:
+                                hit_t3 = True
+                                break
+                        elif hit_t1:
+                            if bl <= t1:
+                                locked_t1_profit = True
+                                curr = t1
+                                break
+                            if bh >= t3:
+                                hit_t3 = hit_t2 = True
+                                break
+                            if bh >= t2:
+                                hit_t2 = True
+                                if bc <= round_px(t2 * 0.992):
+                                    locked_t2_profit = True
+                                    curr = t2
+                                    break
+                        elif be_armed:
+                            if bl <= base:
                                 locked_early_breakeven = True
                                 curr = base
                                 break
+                            if bh >= t3:
+                                hit_t3 = hit_t2 = hit_t1 = True
+                                break
+                            if bh >= t2:
+                                hit_t2 = hit_t1 = True
+                                if bc <= round_px(t2 * 0.992):
+                                    locked_t2_profit = True
+                                    curr = t2
+                                    break
+                            elif bh >= t1:
+                                hit_t1 = True
+                                if bc <= round_px(t1 * 0.992):
+                                    locked_t1_profit = True
+                                    curr = t1
+                                    break
+                        else:
+                            if bl <= orig_stop:
+                                hit_stop = True
+                                curr = round_px(min(bc, orig_stop))
+                                break
+                            if bh >= t3:
+                                hit_t3 = hit_t2 = hit_t1 = be_armed = True
+                                break
+                            if bh >= t2:
+                                hit_t2 = hit_t1 = be_armed = True
+                                if bc <= round_px(t2 * 0.992):
+                                    locked_t2_profit = True
+                                    curr = t2
+                                    break
+                            elif bh >= t1:
+                                hit_t1 = be_armed = True
+                                if bc <= round_px(t1 * 0.992):
+                                    locked_t1_profit = True
+                                    curr = t1
+                                    break
+                            elif bh >= be_trigger:
+                                be_armed = True
+                                if bc <= base:
+                                    locked_early_breakeven = True
+                                    curr = base
+                                    break
+                    else:
+                        # سُلّم الارتكاز والزخم المعتاد (+10% -> +20% -> +30%) كما هو تماماً
+                        if hit_t1:
+                            if bh >= t3:
+                                hit_t3 = hit_t2 = True
+                                break
+                            if bh >= t2:
+                                hit_t2 = True
+                                break
+                            if bl <= base:
+                                locked_t1_profit = True
+                                break
+                        elif be_armed:
+                            if bl <= base:
+                                locked_early_breakeven = True
+                                curr = base
+                                break
+                            if bh >= t3:
+                                hit_t3 = hit_t2 = hit_t1 = True
+                                break
+                            if bh >= t2:
+                                hit_t2 = hit_t1 = True
+                                break
+                            elif bh >= t1:
+                                hit_t1 = True
+                        else:
+                            if bl <= orig_stop:
+                                hit_stop = True
+                                curr = round_px(min(bc, orig_stop))
+                                break
+                            if bh >= t3:
+                                hit_t3 = hit_t2 = hit_t1 = be_armed = True
+                                break
+                            if bh >= t2:
+                                hit_t2 = hit_t1 = be_armed = True
+                                break
+                            elif bh >= t1:
+                                hit_t1 = be_armed = True
+                            elif bh >= be_trigger:
+                                be_armed = True
+                                if bc <= base:
+                                    locked_early_breakeven = True
+                                    curr = base
+                                    break
+
+            filled_entry = bool(walk_entry or filled_entry)
+            if filled_entry and base != lim_entry:
+                base = lim_entry
+                be_trigger, t1, t2, t3, orig_stop = _levels_for(base)
+
+            # دمج أي قمة مسجلة في مسحة سابقة (في حال تأخر شموع الـ 5 دقائق في البري-ماركت)
+            if not hit_stop:
+                hit_t3 = bool(hit_t3 or prev_hit_t3)
+                hit_t2 = bool(hit_t2 or prev_hit_t2 or hit_t3)
+                hit_t1 = bool(hit_t1 or prev_hit_t1 or hit_t2)
+                be_armed = bool(be_armed or prev_be_armed or hit_t1)
+                if is_spark and not hit_t3:
+                    if hit_t2 and curr <= t2:
+                        locked_t2_profit = True
+                        curr = t2
+                    elif hit_t1 and (not hit_t2) and curr <= t1:
+                        locked_t1_profit = True
+                        curr = t1
+                    elif be_armed and (not hit_t1) and curr <= base:
+                        locked_early_breakeven = True
+                        curr = base
+                elif (not is_spark) and (not hit_t2):
+                    if hit_t1 and curr <= base:
+                        locked_t1_profit = True
+                    elif be_armed and (not hit_t1) and curr <= base:
+                        locked_early_breakeven = True
+                        curr = base
 
             h["filled_at_entry"] = bool(filled_entry)
             h["ref_price"] = round_px(base)
             h["be_armed"] = bool(be_armed)
-            h["target10"] = t10
-            h["target20"] = t20
-            h["target30"] = t30
-            h["stop"] = round_px(base) if be_armed else orig_stop
+            h["target10"] = t1
+            h["target20"] = t2
+            h["target30"] = t3
+
+            # تحديد مستوى الوقف الفعّال (وقف رابح متحرك عند t2 أو t1 لمسار الشرارة، أو وقف التعادل، أو الوقف الأساسي)
+            if is_spark and hit_t3:
+                h["stop"] = t3
+            elif is_spark and hit_t2:
+                h["stop"] = t2
+            elif is_spark and hit_t1:
+                h["stop"] = t1
+            elif be_armed:
+                h["stop"] = round_px(base)
+            else:
+                h["stop"] = orig_stop
 
             h["current_price"] = curr
             h["change_pct"] = round(((curr - base) / base) * 100, 1)
             win_max_pct = round(((high_win - base) / base) * 100, 1)
             if not hit_stop:
-                h["max_pct"] = max(float(h.get("max_pct") or 0.0), win_max_pct)
+                h["max_pct"] = max(prev_max, win_max_pct)
             else:
-                h["max_pct"] = max(float(h.get("max_pct") or 0.0), 0.0)
+                h["max_pct"] = max(prev_max, 0.0)
 
-            if hit_30 or (not hit_stop and h["max_pct"] >= 30.0):
-                h["status"] = "حقق هدف 30%"
-                h["closed"] = True
-            elif hit_20 or (not hit_stop and h["max_pct"] >= 20.0):
-                h["status"] = "حقق هدف 20%"
-                h["closed"] = True
-            elif hit_stop:
-                h["status"] = "ضرب الوقف"
-                h["closed"] = True
-            elif hit_10 or h["max_pct"] >= 10.0:
-                h["status"] = "حقق هدف 10%"
-                if locked_10_breakeven or (is_momentum and session_ended) or pivot_expired:
+            if is_spark:
+                if hit_t3 or (not hit_stop and h["max_pct"] >= t3_pct):
+                    h["status"] = lbl_t3
                     h["closed"] = True
-            elif locked_early_breakeven or (be_armed and curr <= base):
-                h["current_price"] = round(base, 3)
-                h["change_pct"] = 0.0
-                h["status"] = "محايد (تأمين الدخول)"
-                h["closed"] = True
-            elif (not be_armed) and (curr <= orig_stop or h["change_pct"] <= stop_pct_limit):
-                h["status"] = "ضرب الوقف"
-                h["closed"] = True
-            else:
-                if is_momentum and session_ended:
-                    h["status"] = "محايد (انتهى اليوم)"
+                elif hit_stop:
+                    h["status"] = "ضرب الوقف"
                     h["closed"] = True
-                elif pivot_expired:
-                    h["status"] = "محايد (انتهت المدة)"
+                elif hit_t2 or h["max_pct"] >= t2_pct:
+                    h["status"] = lbl_t2
+                    if locked_t2_profit or session_ended:
+                        h["closed"] = True
+                elif hit_t1 or h["max_pct"] >= t1_pct:
+                    h["status"] = lbl_t1
+                    if locked_t1_profit or session_ended:
+                        h["closed"] = True
+                elif locked_early_breakeven or (be_armed and curr <= base):
+                    h["current_price"] = round_px(base)
+                    h["change_pct"] = 0.0
+                    h["status"] = "محايد (تأمين الدخول)"
+                    h["closed"] = True
+                elif (not be_armed) and (curr <= orig_stop or h["change_pct"] <= stop_pct_limit):
+                    h["status"] = "ضرب الوقف"
                     h["closed"] = True
                 else:
-                    h["status"] = "نشط (مؤمّن)" if be_armed else "نشط"
+                    if session_ended:
+                        h["status"] = "محايد (انتهى اليوم)"
+                        h["closed"] = True
+                    else:
+                        h["status"] = "نشط (مؤمّن)" if be_armed else "نشط"
+            else:
+                if hit_t3 or (not hit_stop and h["max_pct"] >= t3_pct):
+                    h["status"] = lbl_t3
+                    h["closed"] = True
+                elif hit_t2 or (not hit_stop and h["max_pct"] >= t2_pct):
+                    h["status"] = lbl_t2
+                    h["closed"] = True
+                elif hit_stop:
+                    h["status"] = "ضرب الوقف"
+                    h["closed"] = True
+                elif hit_t1 or h["max_pct"] >= t1_pct:
+                    h["status"] = lbl_t1
+                    if locked_t1_profit or (is_momentum and session_ended) or pivot_expired:
+                        h["closed"] = True
+                elif locked_early_breakeven or (be_armed and curr <= base):
+                    h["current_price"] = round_px(base)
+                    h["change_pct"] = 0.0
+                    h["status"] = "محايد (تأمين الدخول)"
+                    h["closed"] = True
+                elif (not be_armed) and (curr <= orig_stop or h["change_pct"] <= stop_pct_limit):
+                    h["status"] = "ضرب الوقف"
+                    h["closed"] = True
+                else:
+                    if is_momentum and session_ended:
+                        h["status"] = "محايد (انتهى اليوم)"
+                        h["closed"] = True
+                    elif pivot_expired:
+                        h["status"] = "محايد (انتهت المدة)"
+                        h["closed"] = True
+                    else:
+                        h["status"] = "نشط (مؤمّن)" if be_armed else "نشط"
         except Exception:
-            if is_momentum and session_ended and not hit_10:
+            if is_momentum and session_ended and not prev_hit_t1:
                 h["status"] = "محايد (انتهى اليوم)"
                 h["closed"] = True
-            elif pivot_expired and not hit_10:
+            elif pivot_expired and not prev_hit_t1:
                 h["status"] = "محايد (انتهت المدة)"
                 h["closed"] = True
             continue
@@ -3711,10 +3897,11 @@ def fetch_candidates(session, incumbent_syms=None, history=None):
                 entry = round_px(price * 0.985)
 
             stop_mult = SPARK_STOP_MULT if track == "spark" else (MOMENTUM_STOP_MULT if track == "momentum" else PIVOT_STOP_MULT)
+            t1_m, t2_m, t3_m = get_track_target_mults(track)
             stop = round_px(entry * stop_mult)
-            t10 = round_px(entry * 1.10)
-            t20 = round_px(entry * 1.20)
-            t30 = round_px(entry * 1.30)
+            t10 = round_px(entry * t1_m)
+            t20 = round_px(entry * t2_m)
+            t30 = round_px(entry * t3_m)
             room_pct = calc_overhead_room_pct(entry, r1, breakdown_head, ma20, track)
             exchange = str(item.get("exchangeShortName") or "nasdaq").lower()
             ce_exch = "nyseamerican" if ("amex" in exchange or "ase" in exchange) else "nasdaq"
