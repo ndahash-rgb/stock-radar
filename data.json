@@ -1,102 +1,38 @@
 {
   "date": "2026-12-17",
   "ny_date": "2026-12-17",
-  "updated_at": "2026-12-17 | 05:21 PM بتوقيت السعودية (بري-ماركت (Pre-Market))",
-  "session": "بري-ماركت (Pre-Market)",
+  "updated_at": "2026-12-17 | 06:16 PM بتوقيت السعودية (السوق الرسمي (Regular))",
+  "session": "السوق الرسمي (Regular)",
   "stocks": [
-    {
-      "symbol": "NXL",
-      "name": "Nexalin Technology Inc",
-      "price": 0.986,
-      "track": "momentum",
-      "status": "بداية انطلاقة زخم (+10%)",
-      "session": "pre",
-      "power_hour": false,
-      "rsi": 41.5,
-      "ma20": 1.396,
-      "vwap": 0.973,
-      "rvol": 2.53,
-      "macd_bullish": true,
-      "red_flag": false,
-      "float": "979K",
-      "volume": "266K",
-      "float_rotation": 0.27,
-      "r1": 1.3,
-      "breakdown_head": 1.93,
-      "former_runner": true,
-      "max_spike": 157.0,
-      "ce_exchange": "nasdaq",
-      "entry": 0.973,
-      "stop": 0.876,
-      "target10": 1.07,
-      "target20": 1.168,
-      "target30": 1.265,
-      "sector": "Medical Devices",
-      "scanned_at": "03:08 PM",
-      "news": [
-        {
-          "title": "من المتوقع أن تصل إيرادات صناعة التوزيع بالجملة للمعدات الطبية وطب الأسنان والمستشفيات في الولايات المتحدة إلى 488.1 مليار دولار بحلول عام 2033، مع تحديد ملامح هنري شين وأوينز وماينور وغيرهم من اللاعبين الرئيسيين",
-          "title_en": "U.S. Medical, Dental and Hospital Equipment Wholesale Distribution Industry Revenue Forecast to Reach $488.1 Billion by 2033, Profiling Henry Schein, Owens & Minor & Other Key Players",
-          "sentiment": "neutral",
-          "publisher": "GlobeNewswire Inc.",
-          "published_at": "2026-12-15 | 10:58 PM",
-          "link": "https://www.globenewswire.com/news-release/2026/12/15/3422091/28124/en/u-s-medical-dental-and-hospital-equipment-wholesale-distribution-industry-revenue-forecast-to-reach-488-1-billion-by-2033-profiling-henry-schein-owens-minor-other-key-players.html"
-        },
-        {
-          "title": "تعلن شركة Nexalin Technology عن إصدار براءة اختراع أمريكية تغطي التحفيز الديناميكي بالترددات لعلاج القلق والاكتئاب والأرق",
-          "title_en": "Nexalin Technology Announces Issuance of U.S. Patent Covering Dynamic Frequency Stimulation for Anxiety, Depression and Insomnia",
-          "sentiment": "positive",
-          "publisher": "GlobeNewswire Inc.",
-          "published_at": "2026-06-04 | 05:00 PM",
-          "link": "https://www.globenewswire.com/news-release/2026/06/04/3306897/0/en/Nexalin-Technology-Announces-Issuance-of-U-S-Patent-Covering-Dynamic-Frequency-Stimulation-for-Anxiety-Depression-and-Insomnia.html"
-        },
-        {
-          "title": "تعلن شركة Nexalin عن دراسة تمت مراجعتها من قبل النظراء تظهر أن تقنية DIFS™ التي طورتها الشركة قللت من أعراض الإصابة بالاكتئاب والإيذاء الذاتي لدى المراهقات",
-          "title_en": "Nexalin Announces Peer-Reviewed Study Showing the Company’s DIFS™ Technology Reduced Self-Injury and Depression Symptoms in Female Adolescents",
-          "sentiment": "positive",
-          "publisher": "GlobeNewswire Inc.",
-          "published_at": "2026-04-09 | 02:47 PM",
-          "link": "https://www.globenewswire.com/news-release/2026/04/09/3270844/0/en/Nexalin-Announces-Peer-Reviewed-Study-Showing-the-Company-s-DIFS-Technology-Reduced-Self-Injury-and-Depression-Symptoms-in-Female-Adolescents.html"
-        }
-      ],
-      "short_avail": "0",
-      "short_avail_num": 0,
-      "borrow_fee": "—",
-      "borrow_fee_num": null,
-      "score": 95.0,
-      "confidence_pct": 86,
-      "confidence_grade": "A+ (زخم قيادي)",
-      "forecast": "توقع استمرار الموجة نحو هدف $1.168 (+20%)، بشرط الثبات أعلى VWAP ($0.973) وعدم كسر وقف $0.876."
-    },
     {
       "symbol": "RBNE",
       "name": "Robin Energy Ltd.",
-      "price": 1.04,
+      "price": 1.1,
       "track": "pivot",
       "status": "تطرف بيعي حاد (شمعة دوجي + جفاف سيولة + تباطؤ MACD)",
-      "session": "pre",
+      "session": "regular",
       "power_hour": false,
-      "rsi": 4.8,
-      "ma20": 1.646,
-      "vwap": 1.039,
-      "rvol": 0.46,
+      "rsi": 9.4,
+      "ma20": 1.617,
+      "vwap": 1.051,
+      "rvol": 0.21,
       "macd_bullish": true,
       "red_flag": false,
       "float": "1.30M",
-      "volume": "17K",
-      "float_rotation": 0.01,
-      "r1": 1.135,
+      "volume": "41K",
+      "float_rotation": 0.03,
+      "r1": 1.169,
       "breakdown_head": 1.23,
       "former_runner": true,
       "max_spike": 196.0,
       "ce_exchange": "nasdaq",
-      "entry": 0.998,
-      "stop": 0.918,
-      "target10": 1.098,
-      "target20": 1.198,
-      "target30": 1.297,
+      "entry": 1.056,
+      "stop": 0.972,
+      "target10": 1.162,
+      "target20": 1.267,
+      "target30": 1.373,
       "sector": "Transportation",
-      "scanned_at": "05:21 PM",
+      "scanned_at": "06:17 PM",
       "news": [
         {
           "title": "تضيف شركة Robin Energy تعرضًا لقطاع ناقلات النفط العملاقة",
@@ -125,12 +61,12 @@
       ],
       "short_avail": "2K",
       "short_avail_num": 2000,
-      "borrow_fee": "73.4%",
-      "borrow_fee_num": 73.4,
+      "borrow_fee": "71.8%",
+      "borrow_fee_num": 71.8,
       "score": 93.0,
       "confidence_pct": 85,
       "confidence_grade": "A+ (ارتكاز مكتمل)",
-      "forecast": "توقع ارتداد فني نحو $1.198 (+20%) ومقاومة $1.135، بشرط تماسك السعر في منطقة الطلب ($0.998) وعدم كسر وقف $0.918."
+      "forecast": "توقع ارتداد فني نحو $1.267 (+20%) ومقاومة $1.169، بشرط تماسك السعر في منطقة الطلب ($1.056) وعدم كسر وقف $0.972."
     },
     {
       "symbol": "ABTS",
@@ -138,17 +74,17 @@
       "price": 0.76,
       "track": "pivot",
       "status": "تطرف بيعي حاد (شمعة دوجي + جفاف سيولة + تباطؤ MACD)",
-      "session": "pre",
+      "session": "regular",
       "power_hour": false,
-      "rsi": 5.2,
-      "ma20": 2.414,
-      "vwap": 0.771,
-      "rvol": 0.06,
+      "rsi": 4.4,
+      "ma20": 2.118,
+      "vwap": 0.767,
+      "rvol": 0.01,
       "macd_bullish": true,
       "red_flag": false,
       "float": "120K",
-      "volume": "7K",
-      "float_rotation": 0.05,
+      "volume": "15K",
+      "float_rotation": 0.12,
       "r1": 0.8,
       "breakdown_head": 0.886,
       "former_runner": true,
@@ -160,7 +96,7 @@
       "target20": 0.876,
       "target30": 0.949,
       "sector": "Technology Services",
-      "scanned_at": "05:21 PM",
+      "scanned_at": "06:17 PM",
       "news": [
         {
           "title": "تعلن ABITS GROUP Inc عن نتائج مالية غير مدققة للنصف الأول من عام 2026",
@@ -187,26 +123,26 @@
           "link": "https://www.globenewswire.com/news-release/2025/03/05/3037803/0/en/Abits-Group-Inc-Announces-Changes-of-the-Authorized-Shares-and-Share-Consolidation.html"
         }
       ],
-      "short_avail": "10K",
-      "short_avail_num": 10000,
+      "short_avail": "20K",
+      "short_avail_num": 20000,
       "borrow_fee": "119.7%",
       "borrow_fee_num": 119.7,
       "score": 93.0,
       "confidence_pct": 85,
       "confidence_grade": "A+ (ارتكاز مكتمل)",
-      "forecast": "توقع ارتداد فني نحو $0.876 (+20%) ومقاومة $0.8، بشرط تماسك السعر في منطقة الطلب ($0.73) وعدم كسر وقف $0.672. (⚠️ سيولة جافة جداً - استخدم أمر محدد Limit)"
+      "forecast": "توقع ارتداد فني نحو $0.876 (+20%) ومقاومة $0.8، بشرط تماسك السعر في منطقة الطلب ($0.73) وعدم كسر وقف $0.672."
     },
     {
       "symbol": "SDOT",
       "name": "Sadot Group Inc.",
-      "price": 1.16,
+      "price": 1.2,
       "track": "pivot",
       "status": "ارتكاز كلاسيكي (شمعة دوجي + جفاف سيولة + تباطؤ MACD)",
       "session": "pre",
       "power_hour": false,
       "rsi": 24.0,
       "ma20": 2.475,
-      "vwap": 1.159,
+      "vwap": 1.187,
       "rvol": 0.07,
       "macd_bullish": true,
       "red_flag": false,
@@ -253,143 +189,297 @@
       ],
       "short_avail": "80K",
       "short_avail_num": 80000,
-      "borrow_fee": "92.4%",
-      "borrow_fee_num": 92.4,
+      "borrow_fee": "90.8%",
+      "borrow_fee_num": 90.8,
       "score": 89.0,
       "confidence_pct": 84,
       "confidence_grade": "A+ (ارتكاز مكتمل)",
       "forecast": "توقع ارتداد فني نحو $1.337 (+20%) ومقاومة $1.25، بشرط تماسك السعر في منطقة الطلب ($1.114) وعدم كسر وقف $1.025."
     },
     {
-      "symbol": "EVRL",
-      "name": "Everli Global Holdings",
+      "symbol": "RDHL",
+      "name": "Redhill Biopharma Ltd ADR",
       "price": 0.41,
       "track": "momentum",
-      "status": "بداية زخم من القاع (+4%)",
-      "session": "pre",
+      "status": "بداية انطلاقة زخم (+10%)",
+      "session": "regular",
       "power_hour": false,
-      "rsi": 38.7,
-      "ma20": 2.291,
-      "vwap": 0.407,
-      "rvol": 1.99,
-      "macd_bullish": true,
+      "rsi": 56.1,
+      "ma20": 0.396,
+      "vwap": 0.388,
+      "rvol": 6.48,
+      "macd_bullish": false,
       "red_flag": false,
-      "float": "9.55M",
-      "volume": "478K",
-      "float_rotation": 0.12,
-      "r1": 0.434,
-      "breakdown_head": 0.634,
+      "float": "7.90M",
+      "volume": "1.32M",
+      "float_rotation": 0.17,
+      "r1": 0.44,
+      "breakdown_head": 0.461,
       "former_runner": true,
-      "max_spike": 299.0,
+      "max_spike": 142.0,
       "ce_exchange": "nasdaq",
-      "entry": 0.407,
-      "stop": 0.366,
-      "target10": 0.448,
-      "target20": 0.488,
-      "target30": 0.529,
-      "sector": "Retail Trade",
-      "scanned_at": "05:21 PM",
+      "entry": 0.402,
+      "stop": 0.362,
+      "target10": 0.442,
+      "target20": 0.482,
+      "target30": 0.523,
+      "sector": "Drug Manufacturers - Specialty & Generic",
+      "scanned_at": "06:17 PM",
       "news": [
         {
-          "title": "تقديم عرض تقديمي في مؤتمر النمو الناشئ 98، اليوم الأول في 9 ديسمبر؛ سجل للبث المباشر",
-          "title_en": "Presenting on Emerging Growth Conference 98 Day 1 on December 9; Register to live stream",
-          "sentiment": "neutral",
-          "publisher": "GlobeNewswire Inc.",
-          "published_at": "2026-12-08 | 03:00 PM",
-          "link": "https://www.globenewswire.com/news-release/2026/12/08/3417052/0/en/presenting-on-emerging-growth-conference-98-day-1-on-december-9-register-to-live-stream.html"
-        },
-        {
-          "title": "BC-الأسهم الأكثر نشاطًا",
-          "title_en": "BC-Most Active Stocks",
-          "sentiment": "neutral",
-          "publisher": "Associated Press",
-          "published_at": "2026-12-04 | 06:30 PM",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/bc-most-active-stocks-153025022.html"
-        },
-        {
-          "title": "Visa توسع نطاق الدفع من خلال الذكاء الاصطناعي والشراكات التجارية",
-          "title_en": "Visa Expands Payment Reach With AI and Commercial Partnerships",
+          "title": "سوق الالتهابات الفطرية غير السلية سيُظهر نموًا بمعدل نمو سنوي مركب قدره 12.6٪ خلال فترة التوقعات (2026-2036)، مدفوعًا بارتفاع عبء المرض والعلاجات الناشئة | DelveInsight",
+          "title_en": "Nontuberculous Mycobacterial Infections Market to Showcase Growth at a CAGR of 12.6% During the Forecast Period (2026–2036), Driven by Rising Disease Burden and Emerging Therapies | DelveInsight",
           "sentiment": "positive",
-          "publisher": "Zacks",
-          "published_at": "2026-12-04 | 03:50 PM",
-          "link": "https://finance.yahoo.com/technology/ai/articles/visa-expands-payment-reach-ai-125000338.html"
+          "publisher": "GlobeNewswire Inc.",
+          "published_at": "2026-08-31 | 08:00 PM",
+          "link": "https://www.globenewswire.com/news-release/2026/08/31/3353611/0/en/nontuberculous-mycobacterial-infections-market-to-showcase-growth-at-a-cagr-of-12-6-during-the-forecast-period-2026-2036-driven-by-rising-disease-burden-and-emerging-therapies-delv.html"
+        },
+        {
+          "title": "تتلقى شركة RedHill Biopharma إخطارًا بقرار موظفي Nasdaq",
+          "title_en": "RedHill Biopharma Receives Nasdaq Staff Determination Notification",
+          "sentiment": "neutral",
+          "publisher": "Benzinga",
+          "published_at": "2025-10-22 | 11:50 PM",
+          "link": "https://www.benzinga.com/pressreleases/25/10/n48367881/redhill-biopharma-receives-nasdaq-staff-determination-notification"
+        },
+        {
+          "title": "مؤشر ناسداك يتجه للأسفل؛ الخطوط الجوية الأمريكية تعلن عن أرباح متفائلة",
+          "title_en": "Nasdaq Edges Lower; American Airlines Posts Upbeat Earnings",
+          "sentiment": "neutral",
+          "publisher": "Benzinga",
+          "published_at": "2024-01-25 | 11:18 PM",
+          "link": "https://www.benzinga.com/news/earnings/24/01/36789093/nasdaq-edges-lower-american-airlines-posts-upbeat-earnings"
         }
       ],
-      "short_avail": "100K",
-      "short_avail_num": 100000,
-      "borrow_fee": "781.3%",
-      "borrow_fee_num": 781.3,
-      "score": 84.0,
-      "confidence_pct": 82,
-      "confidence_grade": "A+ (زخم قيادي)",
-      "forecast": "توقع استمرار الموجة نحو هدف $0.488 (+20%)، بشرط الثبات أعلى VWAP ($0.407) وعدم كسر وقف $0.366."
+      "short_avail": "450K",
+      "short_avail_num": 450000,
+      "borrow_fee": "29.1%",
+      "borrow_fee_num": 29.1,
+      "score": 81.0,
+      "confidence_pct": 80,
+      "confidence_grade": "A (زخم قوي)",
+      "forecast": "توقع استمرار الموجة نحو هدف $0.482 (+20%)، بشرط الثبات أعلى VWAP ($0.388) وعدم كسر وقف $0.362."
     },
     {
-      "symbol": "PMEC",
-      "name": "Primech Holdings Ltd.",
-      "price": 0.447,
+      "symbol": "STI",
+      "name": "Solidion Technology Inc",
+      "price": 2.9,
       "track": "momentum",
-      "status": "بداية انطلاقة زخم (+16%)",
-      "session": "pre",
+      "status": "بداية انطلاقة زخم (+13%)",
+      "session": "regular",
       "power_hour": false,
-      "rsi": 51.2,
-      "ma20": 0.371,
-      "vwap": 0.436,
-      "rvol": 0.07,
+      "rsi": 48.8,
+      "ma20": 3.005,
+      "vwap": 2.765,
+      "rvol": 2.26,
       "macd_bullish": true,
       "red_flag": false,
-      "float": "7.53M",
-      "volume": "173K",
+      "float": "4.05M",
+      "volume": "102K",
       "float_rotation": 0.03,
-      "r1": 0.47,
-      "breakdown_head": null,
-      "former_runner": true,
-      "max_spike": 67.0,
+      "r1": 3.151,
+      "breakdown_head": 3.19,
+      "former_runner": false,
+      "max_spike": 28.0,
       "ce_exchange": "nasdaq",
-      "entry": 0.44,
-      "stop": 0.396,
-      "target10": 0.484,
-      "target20": 0.528,
-      "target30": 0.572,
-      "sector": "Commercial Services",
-      "scanned_at": "05:21 PM",
+      "entry": 2.842,
+      "stop": 2.558,
+      "target10": 3.126,
+      "target20": 3.41,
+      "target30": 3.695,
+      "sector": "Electrical Equipment & Parts",
+      "scanned_at": "06:17 PM",
       "news": [
         {
-          "title": "Primech Holdings (Nasdaq: PMEC) تفوز بعقد خدمات المرافق المتكاملة بقيمة 5.78 مليون دولار أمريكي لمدة ثلاث سنوات",
-          "title_en": "Primech Holdings (Nasdaq: PMEC) Wins US$5.78 Million Three-Year Integrated Facility Services Contract",
+          "title": "شركة Solidion Technology (NASDAQ: STI) تستحوذ على أعمال بطاريات الليثيوم فوسفات الحديد التابعة لشركة Expion Energy (NASDAQ: XPON) في صفقة نقدية بالكامل",
+          "title_en": "Solidion Technology (NASDAQ: STI) to Acquire Expion Energy’s (NASDAQ: XPON) Lithium Iron Phosphate Battery Business in All-Cash Deal",
           "sentiment": "positive",
           "publisher": "GlobeNewswire Inc.",
-          "published_at": "2026-09-17 | 03:45 PM",
-          "link": "https://www.globenewswire.com/news-release/2026/09/17/3364003/0/en/primech-holdings-nasdaq-pmec-wins-us-5-78-million-three-year-integrated-facility-services-contract.html"
+          "published_at": "2026-12-14 | 02:00 PM",
+          "link": "https://www.globenewswire.com/news-release/2026/12/14/3420514/0/en/solidion-technology-nasdaq-sti-to-acquire-expion-energy-s-nasdaq-xpon-lithium-iron-phosphate-battery-business-in-all-cash-deal.html"
         },
         {
-          "title": "مجموعة WELLE البيئية تحت اسم Primech Holdings",
-          "title_en": "WELLE Environmental Group 與 Primech Holdings 達成策略合作關係，共同推動智能工業機械人及可持續營運發展",
+          "title": "تعلن شركة Solidion Technology عن طرح خاص بقيمة 35 مليون دولار أمريكي لأسهم عادية بسعر أعلى من سعر السوق بموجب قواعد ناسداك",
+          "title_en": "Solidion Technology Announces $35 Million Private Placement of Common Stock Priced Above Market Under Nasdaq Rules",
           "sentiment": "positive",
           "publisher": "GlobeNewswire Inc.",
-          "published_at": "2025-12-13 | 03:52 PM",
-          "link": "https://www.globenewswire.com/news-release/2025/12/13/3204974/0/zh-hant/WELLE-Environmental-Group-%E8%88%87-Primech-Holdings-%E9%81%94%E6%88%90%E7%AD%96%E7%95%A5%E5%90%88%E4%BD%9C%E9%97%9C%E4%BF%82-%E5%85%B1%E5%90%8C%E6%8E%A8%E5%8B%95%E6%99%BA%E8%83%BD%E5%B7%A5%E6%A5%AD%E6%A9%9F%E6%A2%B0%E4%BA%BA%E5%8F%8A%E5%8F%AF%E6%8C%81%E7%BA%8C%E7%87%9F%E9%81%8B%E7%99%BC%E5%B1%95.html"
+          "published_at": "2026-06-08 | 04:49 AM",
+          "link": "https://www.globenewswire.com/news-release/2026/06/08/3307760/0/en/Solidion-Technology-Announces-35-Million-Private-Placement-of-Common-Stock-Priced-Above-Market-Under-Nasdaq-Rules.html"
         },
         {
-          "title": "Primech AI تعرض روبوت تنظيف الحمامات HYTRON LITE الثوري في حدث مجتمع ممارسات إدارة المرافق في سنغافورة",
-          "title_en": "Primech AI Showcases Revolutionary HYTRON LITE Bathroom Cleaning Robot at Facilities Management Community of Practice Event in Singapore",
+          "title": "تخطط شركة Solidion Technology لتقديم شكوى بموجب المادة 337 من قانون التعريفة الجمركية ضد الشركات المصنعة للبطاريات الأجنبية العالمية",
+          "title_en": "Solidion Technology Plans to File Section 337 Tariff Act Complaint Against Global Foreign Battery Manufacturers",
           "sentiment": "positive",
-          "publisher": "GlobeNewswire Inc.",
-          "published_at": "2025-05-15 | 11:56 PM",
-          "link": "https://www.globenewswire.com/news-release/2025/05/15/3082718/0/en/Primech-AI-Showcases-Revolutionary-HYTRON-LITE-Bathroom-Cleaning-Robot-at-Facilities-Management-Community-of-Practice-Event-in-Singapore.html"
+          "publisher": "Benzinga",
+          "published_at": "2026-04-27 | 05:40 PM",
+          "link": "https://www.benzinga.com/pressreleases/26/04/n52065634/solidion-technology-plans-to-file-section-337-tariff-act-complaint-against-global-foreign-battery-?utm_source=benzinga_taxonomy&utm_medium=rss_feed_free&utm_content=taxonomy_rss&utm_campaign=channel"
         }
       ],
-      "short_avail": "100K",
-      "short_avail_num": 100000,
-      "borrow_fee": "12.1%",
-      "borrow_fee_num": 12.1,
+      "short_avail": "150K",
+      "short_avail_num": 150000,
+      "borrow_fee": "29.6%",
+      "borrow_fee_num": 29.6,
       "score": 73.0,
       "confidence_pct": 77,
       "confidence_grade": "A (زخم قوي)",
-      "forecast": "توقع استمرار الموجة نحو هدف $0.528 (+20%)، بشرط الثبات أعلى VWAP ($0.436) وعدم كسر وقف $0.396."
+      "forecast": "توقع استمرار الموجة نحو هدف $3.41 (+20%)، بشرط الثبات أعلى VWAP ($2.765) وعدم كسر وقف $2.558."
+    },
+    {
+      "symbol": "USDE",
+      "name": "StablecoinX Inc.",
+      "price": 5.36,
+      "track": "momentum",
+      "status": "زخم صاعد (+21%)",
+      "session": "regular",
+      "power_hour": false,
+      "rsi": 63.2,
+      "ma20": 4.206,
+      "vwap": 5.094,
+      "rvol": 1.1,
+      "macd_bullish": true,
+      "red_flag": false,
+      "float": "23.02M",
+      "volume": "878K",
+      "float_rotation": 0.04,
+      "r1": 6.19,
+      "breakdown_head": 6.4,
+      "former_runner": true,
+      "max_spike": 120.0,
+      "ce_exchange": "nasdaq",
+      "entry": 5.253,
+      "stop": 4.728,
+      "target10": 5.778,
+      "target20": 6.304,
+      "target30": 6.829,
+      "sector": "Technology Services",
+      "scanned_at": "06:17 PM",
+      "news": [
+        {
+          "title": "تدعم Tether مختبرات Ethena في سعيها لتوسيع اعتماد العملات المستقرة عبر التمويل اللامركزي",
+          "title_en": "Tether Backs Ethena Labs in Push to Expand Stablecoin Adoption Across DeFi",
+          "sentiment": "positive",
+          "publisher": "CryptoProwl",
+          "published_at": "2026-12-08 | 04:20 PM",
+          "link": "https://www.cryptoprowl.com/releases/tether-backs-ethena-labs-in-push-to-expand-stablecoin-adoption-across-defi-8272"
+        },
+        {
+          "title": "تراجعت أسهم StablecoinX بنسبة 15٪ حيث طغت خسارة 100.2 مليون دولار على زيادة الإيرادات",
+          "title_en": "StablecoinX Shares Slide 15% as $100.2M Loss Overshadows Revenue Surge",
+          "sentiment": "neutral",
+          "publisher": "CryptoProwl",
+          "published_at": "2026-11-16 | 08:05 PM",
+          "link": "https://www.cryptoprowl.com/releases/stablecoinx-shares-slide-15-as-1002m-loss-overshadows-revenue-surge-7933"
+        },
+        {
+          "title": "\"ستاندرد تشارترد\" يضع هدفًا بقيمة 40 مليار دولار أمريكي على USDe، و2 دولار أمريكي على ENA",
+          "title_en": "Standard Chartered Puts $40B Target on USDe, $2 on ENA",
+          "sentiment": "neutral",
+          "publisher": "CryptoProwl",
+          "published_at": "2026-10-01 | 12:20 AM",
+          "link": "https://www.cryptoprowl.com/releases/standard-chartered-puts-40b-target-on-usde-2-on-ena-7186"
+        }
+      ],
+      "short_avail": "1.00M",
+      "short_avail_num": 1000000,
+      "borrow_fee": "13.4%",
+      "borrow_fee_num": 13.4,
+      "score": 70.0,
+      "confidence_pct": 76,
+      "confidence_grade": "A (زخم قوي)",
+      "forecast": "توقع استمرار الموجة نحو هدف $6.304 (+20%)، بشرط الثبات أعلى VWAP ($5.094) وعدم كسر وقف $4.728."
     }
   ],
   "news": [
+    {
+      "symbol": "COCO",
+      "title": "الأمريكيون يغيرون طريقة تناولهم للوجبات الخفيفة. فيما يلي المخزونات الغذائية التي يمكن وضعها في أفضل وضع.",
+      "title_en": "Americans Are Changing How They Snack. Here Are the Food Stocks That Could Be Best Positioned.",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-17 | 06:00 PM",
+      "link": "https://www.fool.com/investing/2026/12/17/americans-are-changing-how-they-snack-here-are-the-food-stocks-that-could-be-best-positioned/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "MRNA",
+      "title": "صواريخ موديرنا تنتصر على سرطان المثانة",
+      "title_en": "Moderna Rockets on a Win Against Bladder Cancer",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-17 | 06:00 PM",
+      "link": "https://www.fool.com/investing/2026/12/17/moderna-rockets-on-a-win-against-bladder-cancer/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "SWKS",
+      "title": "تقييم سوق أشباه الموصلات المركبة والاستخبارات التنافسية والتنبؤ بها حتى عام 2035",
+      "title_en": "Compound Semiconductor Market Assessment, Competitive Intelligence & Forecasting to 2035",
+      "sentiment": "positive",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-17 | 06:00 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/17/3423697/0/en/compound-semiconductor-market-assessment-competitive-intelligence-forecasting-to-2035.html"
+    },
+    {
+      "symbol": "UAL",
+      "title": "ما الجديد في ساحل فلوريدا التاريخي لعام 2027؟",
+      "title_en": "What’s New on Florida’s Historic Coast for 2027",
+      "sentiment": "positive",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-17 | 06:00 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/17/3423695/0/en/what-s-new-on-florida-s-historic-coast-for-2027.html"
+    },
+    {
+      "symbol": "MNTN",
+      "title": "تقوم شركة Kirby McInerney LLP بتنبيه المستثمرين الذين استحوذوا على شركة MNTN, Inc. MNTN Securities بين 5 أغسطس 2026 و4 نوفمبر 2026 بشأن الدعوى القضائية المعلقة",
+      "title_en": "Kirby McInerney LLP Alerts Investors Who Acquired MNTN, Inc. MNTN Securities Between August 5, 2026 and November 4, 2026 of Pending Lawsuit",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-17 | 06:00 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/17/3423692/937/en/kirby-mcinerney-llp-alerts-investors-who-acquired-mntn-inc-mntn-securities-between-august-5-2026-and-november-4-2026-of-pending-lawsuit.html"
+    },
+    {
+      "symbol": "AVGO",
+      "title": "أخبار رائعة لمستثمري أسهم Broadcom",
+      "title_en": "Great News for Broadcom Stock Investors",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-17 | 05:52 PM",
+      "link": "https://www.fool.com/investing/2026/12/17/great-news-for-broadcom-stock-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "ORCL",
+      "title": "التنبؤ: سيكون هذا هو سعر سهم Oracle في نهاية عام 2027",
+      "title_en": "Prediction: This Will Be Oracle’s Stock Price at the End of 2027",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-17 | 05:52 PM",
+      "link": "https://www.fool.com/investing/2026/12/17/prediction-this-will-be-oracle-s-stock-price-at-the-end-of-2027/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "DGRO",
+      "title": "سوق الأوراق المالية تومض علامات التحذير. هذا هو السبب وراء قيامي باستثمار 3000 دولار في صندوق الأرباح المتداول هذا.",
+      "title_en": "The Stock Market Is Flashing Warning Signs. Here's Why I Just Invested $3,000 in This Dividend ETF.",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-17 | 05:46 PM",
+      "link": "https://www.fool.com/investing/2026/12/17/the-stock-market-is-flashing-warning-signs-here-s-why-i-just-invested-usd3-000-in-this-dividend-etf/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "NVDA",
+      "title": "هل يصل بناء الذكاء الاصطناعي بقيمة 7 تريليون دولار إلى جدار تمويلي؟ 3 علامات تحذيرية يجب على المستثمرين مراقبتها.",
+      "title_en": "Is the $7 Trillion AI Build-Out Hitting a Funding Wall? 3 Warning Signs Investors Should Watch.",
+      "sentiment": "negative",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-17 | 05:20 PM",
+      "link": "https://www.fool.com/investing/2026/12/17/is-the-usd7-trillion-ai-build-out-hitting-a-funding-wall-3-warning-signs-investors-should-watch/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "PG",
+      "title": "التنبؤ: الركود قادم. وإليك كيف يستعد أذكى المستثمرين.",
+      "title_en": "Prediction: A Recession Is Coming. Here's How the Smartest Investors Are Preparing.",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-17 | 05:15 PM",
+      "link": "https://www.fool.com/investing/2026/12/17/prediction-a-recession-is-coming-heres-how-the-smartest-investors-are-preparing/?source=iedfolrf0000001"
+    },
     {
       "symbol": "MAR",
       "title": "12 عامًا من العقارات",
@@ -455,7 +545,7 @@
     },
     {
       "symbol": "MAR",
-      "title": "Sidang Kemuncak Hartanah Asia PropertyGuru ke-12 membincangkan pendekatan baharu dalam membentuk bandar masa depan",
+      "title": "ناقش مؤتمر قمة العقارات الآسيوية الثاني عشر من PropertyGuru النهج الجديد في تشكيل مدن المستقبل",
       "title_en": "Sidang Kemuncak Hartanah Asia PropertyGuru ke-12 membincangkan pendekatan baharu dalam membentuk bandar masa depan",
       "sentiment": "neutral",
       "publisher": "GlobeNewswire Inc.",
@@ -524,99 +614,72 @@
       "publisher": "The Motley Fool",
       "published_at": "2026-12-17 | 04:01 PM",
       "link": "https://www.fool.com/investing/2026/12/17/biggest-supply-shortage-spacex-needs-worry-about-2027-hint-not-chips-power/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "AONC",
-      "title": "ترحب شبكة فلوريدا للأورام وأمراض الدم والشبكة الأمريكية للأورام بالدكتورة ليا بلاكويل",
-      "title_en": "Florida Oncology and Hematology and American Oncology Network Welcome Dr. Lea Blackwell",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-17 | 04:00 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/17/3423441/0/en/florida-oncology-and-hematology-and-american-oncology-network-welcome-dr-lea-blackwell.html"
-    },
-    {
-      "symbol": "MIRA",
-      "title": "شركة MIRA Pharmaceuticals تعلن عن نتائج إيجابية لاستقرار الدم البشري والتمثيل الغذائي لعقار SKNY-1، وهو الدواء المرشح لعلاج السمنة عن طريق الفم",
-      "title_en": "MIRA Pharmaceuticals Reports Favorable Human Blood Stability and Metabolism Results for SKNY-1, Its Oral Obesity Drug Candidate",
-      "sentiment": "positive",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-17 | 04:00 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/17/3423437/0/en/mira-pharmaceuticals-reports-favorable-human-blood-stability-and-metabolism-results-for-skny-1-its-oral-obesity-drug-candidate.html"
-    },
-    {
-      "symbol": "GOOG",
-      "title": "تقوم Arctera بتوسيع نطاق الذكاء الاصطناعي مع Google Gemini Connectivity",
-      "title_en": "Arctera Expands AI Converge with Google Gemini Connectivity",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-17 | 04:00 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/17/3423438/0/en/arctera-expands-ai-converge-with-google-gemini-connectivity.html"
-    },
-    {
-      "symbol": "IMC",
-      "title": "IMC Rare Earths تعمل على تطوير مسار تطوير ISR في Itarantim مع ما يصل إلى 82.1% من نتائج استعادة الأرض النادرة والمغناطيس التحويلي لنتائج استعادة الأرض النادرة",
-      "title_en": "IMC Rare Earths Advances ISR Development Pathway at Itarantim with Up to 82.1% Rare Earth Recovery and Transformational Magnet Rare Earth Recovery Results",
-      "sentiment": "positive",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-17 | 04:00 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/17/3423440/0/en/imc-rare-earths-advances-isr-development-pathway-at-itarantim-with-up-to-82-1-rare-earth-recovery-and-transformational-magnet-rare-earth-recovery-results.html"
-    },
-    {
-      "symbol": "AEBI",
-      "title": "مجموعة Aebi Schmidt ستقوم بتوريد منفاخ الثلج الثالث عالي الأداء لشبكة السكك الحديدية النرويجية بقيمة تزيد عن 10 ملايين دولار أمريكي",
-      "title_en": "Aebi Schmidt Group to Supply Third High-Performance Snow Blower for Norway's Rail Network Worth More Than USD 10 Million",
-      "sentiment": "positive",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-17 | 04:00 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/17/3423433/0/en/aebi-schmidt-group-to-supply-third-high-performance-snow-blower-for-norway-s-rail-network-worth-more-than-usd-10-million.html"
-    },
-    {
-      "symbol": "TTWO",
-      "title": "يفحص دليل ألعاب الفيديو Timothy Plan 2026 150 عنوانًا",
-      "title_en": "Timothy Plan 2026 Video Game Guide Examines 150 Titles",
-      "sentiment": "positive",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-17 | 04:00 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/17/3423439/0/en/timothy-plan-2026-video-game-guide-examines-150-titles.html"
-    },
-    {
-      "symbol": "AAPL",
-      "title": "التنبؤ: ستبلغ قيمة أسهم Apple هذا المبلغ بحلول نهاية عام 2027",
-      "title_en": "Prediction: Apple Stock Will Be Worth This Much by the End of 2027",
-      "sentiment": "negative",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-17 | 03:55 PM",
-      "link": "https://www.fool.com/investing/2026/12/17/prediction-apple-stock-will-be-worth-this-much-by-the-end-of-2027/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "MELI",
-      "title": "التنبؤ: 10,000 دولار أمريكي من أسهم MercadoLibre سوف تساوي هذا المبلغ في عام 2031",
-      "title_en": "Prediction: $10,000 in MercadoLibre Stock Will Be Worth This Much in 2031",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-17 | 03:42 PM",
-      "link": "https://www.fool.com/investing/2026/12/17/prediction-usd10-000-in-mercadolibre-stock-will-be-worth-this-much-in-2031/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "COST",
-      "title": "قفزت أرباح كوستكو بنسبة 26٪. هل سيتم شراء السهم قبل عام 2027؟",
-      "title_en": "Costco's Earnings Jumped 26%. Is the Stock a Buy Before 2027?",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-17 | 03:30 PM",
-      "link": "https://www.fool.com/investing/2026/12/17/costcos-earnings-jumped-26-is-the-stock-a-buy-before-2027/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "ANT",
-      "title": "أخبار الإفطار: أنثروبولوجية، أكبر شركة بحلول عام 2030؟",
-      "title_en": "Breakfast News: Anthropic, Largest Company by 2030?",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-17 | 03:30 PM",
-      "link": "https://www.fool.com/investing/breakfast-news/2026/12/17/breakfast-news/?source=iedfolrf0000001"
     }
   ],
   "history": [
+    {
+      "symbol": "USDE",
+      "track": "momentum",
+      "session": "regular",
+      "session_label": "السوق الرسمي",
+      "date": "2026-12-17",
+      "ny_date": "2026-12-17",
+      "scanned_at": "06:17 PM",
+      "scanned_ts": 1797520683,
+      "signal_price": 5.36,
+      "entry": 5.253,
+      "stop": 4.824,
+      "target10": 5.896,
+      "target20": 6.432,
+      "target30": 6.968,
+      "current_price": 5.36,
+      "change_pct": 0.0,
+      "max_pct": 0.0,
+      "status": "نشط",
+      "closed": false
+    },
+    {
+      "symbol": "STI",
+      "track": "momentum",
+      "session": "regular",
+      "session_label": "السوق الرسمي",
+      "date": "2026-12-17",
+      "ny_date": "2026-12-17",
+      "scanned_at": "06:17 PM",
+      "scanned_ts": 1797520683,
+      "signal_price": 2.9,
+      "entry": 2.842,
+      "stop": 2.61,
+      "target10": 3.19,
+      "target20": 3.48,
+      "target30": 3.77,
+      "current_price": 2.9,
+      "change_pct": 0.0,
+      "max_pct": 0.0,
+      "status": "نشط",
+      "closed": false
+    },
+    {
+      "symbol": "RDHL",
+      "track": "momentum",
+      "session": "regular",
+      "session_label": "السوق الرسمي",
+      "date": "2026-12-17",
+      "ny_date": "2026-12-17",
+      "scanned_at": "06:17 PM",
+      "scanned_ts": 1797520683,
+      "signal_price": 0.41,
+      "entry": 0.402,
+      "stop": 0.369,
+      "target10": 0.451,
+      "target20": 0.492,
+      "target30": 0.533,
+      "current_price": 0.41,
+      "change_pct": 0.0,
+      "max_pct": 0.0,
+      "status": "نشط",
+      "closed": false
+    },
     {
       "symbol": "PMEC",
       "track": "momentum",
@@ -632,11 +695,11 @@
       "target10": 0.492,
       "target20": 0.536,
       "target30": 0.581,
-      "current_price": 0.447,
-      "change_pct": 0.0,
+      "current_price": 0.393,
+      "change_pct": -12.1,
       "max_pct": 0.0,
-      "status": "نشط",
-      "closed": false
+      "status": "ضرب الوقف",
+      "closed": true
     },
     {
       "symbol": "EVRL",
@@ -655,7 +718,7 @@
       "target30": 0.533,
       "current_price": 0.41,
       "change_pct": 0.0,
-      "max_pct": 0.0,
+      "max_pct": 8.3,
       "status": "نشط",
       "closed": false
     },
@@ -674,11 +737,11 @@
       "target10": 1.408,
       "target20": 1.536,
       "target30": 1.664,
-      "current_price": 1.25,
-      "change_pct": -2.3,
-      "max_pct": 0.0,
-      "status": "نشط",
-      "closed": false
+      "current_price": 1.4,
+      "change_pct": 9.4,
+      "max_pct": 17.2,
+      "status": "حقق هدف 10%",
+      "closed": true
     },
     {
       "symbol": "ABTS",
@@ -697,7 +760,7 @@
       "target30": 0.975,
       "current_price": 0.76,
       "change_pct": 1.3,
-      "max_pct": 1.3,
+      "max_pct": 2.7,
       "status": "نشط",
       "closed": false
     },
@@ -716,11 +779,11 @@
       "target10": 1.1,
       "target20": 1.2,
       "target30": 1.3,
-      "current_price": 0.986,
-      "change_pct": -1.4,
+      "current_price": 0.9,
+      "change_pct": -10.0,
       "max_pct": 5.0,
-      "status": "نشط",
-      "closed": false
+      "status": "ضرب الوقف",
+      "closed": true
     },
     {
       "symbol": "BTDL",
@@ -737,8 +800,8 @@
       "target10": 0.715,
       "target20": 0.78,
       "target30": 0.845,
-      "current_price": 0.637,
-      "change_pct": -2.0,
+      "current_price": 0.68,
+      "change_pct": 4.6,
       "max_pct": 9.5,
       "status": "نشط",
       "closed": false
@@ -779,9 +842,9 @@
       "target10": 7.15,
       "target20": 7.8,
       "target30": 8.45,
-      "current_price": 6.5,
-      "change_pct": 0.0,
-      "max_pct": 2.5,
+      "current_price": 7.05,
+      "change_pct": 8.5,
+      "max_pct": 9.2,
       "status": "نشط",
       "closed": false
     },
@@ -842,9 +905,9 @@
       "target10": 1.276,
       "target20": 1.392,
       "target30": 1.508,
-      "current_price": 1.16,
-      "change_pct": 0.0,
-      "max_pct": 3.4,
+      "current_price": 1.19,
+      "change_pct": 2.6,
+      "max_pct": 4.3,
       "status": "نشط",
       "closed": false
     },
@@ -863,8 +926,8 @@
       "target10": 0.608,
       "target20": 0.664,
       "target30": 0.719,
-      "current_price": 0.532,
-      "change_pct": -3.8,
+      "current_price": 0.53,
+      "change_pct": -4.2,
       "max_pct": 1.4,
       "status": "نشط",
       "closed": false
@@ -884,9 +947,9 @@
       "target10": 1.162,
       "target20": 1.267,
       "target30": 1.373,
-      "current_price": 1.04,
-      "change_pct": -1.5,
-      "max_pct": 1.3,
+      "current_price": 1.07,
+      "change_pct": 1.3,
+      "max_pct": 5.8,
       "status": "نشط",
       "closed": false
     }
@@ -896,151 +959,159 @@
       "symbol": "WIMI",
       "company": "Wimi Hologram Cloud Inc",
       "date": "2026-12-17",
-      "priceRange": "السعر الحالي: $1.67",
+      "priceRange": "السعر الحالي: $1.14",
       "exchange": "إدراج جديد",
       "float": "15.30M"
-    },
-    {
-      "symbol": "IMCC",
-      "company": "IM Cannabis Corp",
-      "date": "2026-12-17",
-      "priceRange": "السعر الحالي: $0.58",
-      "exchange": "إدراج جديد",
-      "float": "1.24M"
     },
     {
       "symbol": "OCC",
       "company": "Optical Cable Corp",
       "date": "2026-12-17",
-      "priceRange": "السعر الحالي: $11.18",
+      "priceRange": "السعر الحالي: $13.15",
       "exchange": "إدراج جديد",
       "float": "5.93M"
     },
     {
-      "symbol": "PPCB",
-      "company": "Propanc Biopharma Inc",
-      "date": "2026-12-17",
-      "priceRange": "السعر الحالي: $4.91",
-      "exchange": "إدراج جديد",
-      "float": "6.91M"
-    },
-    {
-      "symbol": "XPON",
-      "company": "Expion Energy Inc",
-      "date": "2026-12-17",
-      "priceRange": "السعر الحالي: $1.26",
-      "exchange": "إدراج جديد",
-      "float": "740K"
-    },
-    {
-      "symbol": "TRUG",
-      "company": "TruGolf Holdings Inc",
+      "symbol": "DFNS",
+      "company": "T3 Defense Inc",
       "date": "2026-12-17",
       "priceRange": "السعر الحالي: $0.93",
       "exchange": "إدراج جديد",
-      "float": "3.05M"
+      "float": "5.20M"
     },
     {
-      "symbol": "MRNA",
-      "company": "Moderna Inc",
+      "symbol": "EUDA",
+      "company": "Euda Health Holdings Limited",
       "date": "2026-12-17",
-      "priceRange": "السعر الحالي: $269.13",
+      "priceRange": "السعر الحالي: $2.38",
       "exchange": "إدراج جديد",
-      "float": "363.34M"
-    },
-    {
-      "symbol": "VRAX",
-      "company": "Virax Biolabs Group Ltd",
-      "date": "2026-12-17",
-      "priceRange": "السعر الحالي: $0.37",
-      "exchange": "إدراج جديد",
-      "float": "1.34M"
-    },
-    {
-      "symbol": "HSCS",
-      "company": "HeartSciences Inc",
-      "date": "2026-12-17",
-      "priceRange": "السعر الحالي: $1.31",
-      "exchange": "إدراج جديد",
-      "float": "4.80M"
-    },
-    {
-      "symbol": "NMTC",
-      "company": "NeuroOne Medical Technologies Corp",
-      "date": "2026-12-17",
-      "priceRange": "السعر الحالي: $0.78",
-      "exchange": "إدراج جديد",
-      "float": "7.28M"
-    },
-    {
-      "symbol": "AACG",
-      "company": "ATA Creativity Global ADR",
-      "date": "2026-12-17",
-      "priceRange": "السعر الحالي: $0.59",
-      "exchange": "إدراج جديد",
-      "float": "8.84M"
-    },
-    {
-      "symbol": "BIOA",
-      "company": "BioAge Labs Inc",
-      "date": "2026-12-17",
-      "priceRange": "السعر الحالي: $7.30",
-      "exchange": "إدراج جديد",
-      "float": "31.44M"
-    },
-    {
-      "symbol": "HOLO",
-      "company": "MicroCloud Hologram Inc",
-      "date": "2026-12-17",
-      "priceRange": "السعر الحالي: $1.00",
-      "exchange": "إدراج جديد",
-      "float": "22.51M"
-    },
-    {
-      "symbol": "AMIX",
-      "company": "Autonomix Medical Inc",
-      "date": "2026-12-17",
-      "priceRange": "السعر الحالي: $1.20",
-      "exchange": "إدراج جديد",
-      "float": "1.79M"
-    },
-    {
-      "symbol": "RDHL",
-      "company": "Redhill Biopharma Ltd ADR",
-      "date": "2026-12-17",
-      "priceRange": "السعر الحالي: $0.42",
-      "exchange": "إدراج جديد",
-      "float": "7.90M"
+      "float": "1.76M"
     },
     {
       "symbol": "MLGO",
       "company": "MicroAlgo Inc",
       "date": "2026-12-17",
-      "priceRange": "السعر الحالي: $1.67",
+      "priceRange": "السعر الحالي: $2.09",
       "exchange": "إدراج جديد",
-      "float": "198.05M"
+      "float": "5.81M"
     },
     {
-      "symbol": "DRDB",
-      "company": "Roman DBDR Acquisition Corp II",
+      "symbol": "XPON",
+      "company": "Expion Energy Inc",
       "date": "2026-12-17",
-      "priceRange": "السعر الحالي: $12.00",
+      "priceRange": "السعر الحالي: $1.39",
       "exchange": "إدراج جديد",
-      "float": "23.00M"
+      "float": "660K"
     },
     {
-      "symbol": "LGO",
-      "company": "Largo Inc",
+      "symbol": "PPCB",
+      "company": "Propanc Biopharma Inc",
       "date": "2026-12-17",
-      "priceRange": "السعر الحالي: $0.21",
+      "priceRange": "السعر الحالي: $5.02",
       "exchange": "إدراج جديد",
-      "float": "75.09M"
+      "float": "6.91M"
+    },
+    {
+      "symbol": "AVAT",
+      "company": "Avalanche Treasury Corp",
+      "date": "2026-12-17",
+      "priceRange": "السعر الحالي: $0.84",
+      "exchange": "إدراج جديد",
+      "float": "30.14M"
+    },
+    {
+      "symbol": "AIIO",
+      "company": "Robo.ai Inc",
+      "date": "2026-12-17",
+      "priceRange": "السعر الحالي: $10.09",
+      "exchange": "إدراج جديد",
+      "float": "7.02M"
+    },
+    {
+      "symbol": "IMCC",
+      "company": "IM Cannabis Corp",
+      "date": "2026-12-17",
+      "priceRange": "السعر الحالي: $0.49",
+      "exchange": "إدراج جديد",
+      "float": "1.24M"
+    },
+    {
+      "symbol": "BNAI",
+      "company": "Brand Engagement Network Inc",
+      "date": "2026-12-17",
+      "priceRange": "السعر الحالي: $18.31",
+      "exchange": "إدراج جديد",
+      "float": "5.22M"
+    },
+    {
+      "symbol": "VBIO",
+      "company": "Valion Bio Inc",
+      "date": "2026-12-17",
+      "priceRange": "السعر الحالي: $1.25",
+      "exchange": "إدراج جديد",
+      "float": "570K"
+    },
+    {
+      "symbol": "ESLA",
+      "company": "Estrella Immunopharma Inc",
+      "date": "2026-12-17",
+      "priceRange": "السعر الحالي: $0.82",
+      "exchange": "إدراج جديد",
+      "float": "17.40M"
+    },
+    {
+      "symbol": "TMCR",
+      "company": "Metals Royalty Co Inc",
+      "date": "2026-12-17",
+      "priceRange": "السعر الحالي: $2.46",
+      "exchange": "إدراج جديد",
+      "float": "12.65M"
+    },
+    {
+      "symbol": "BLSM",
+      "company": "BlossomHill Therapeutics Inc",
+      "date": "2026-12-17",
+      "priceRange": "السعر الحالي: $12.35",
+      "exchange": "إدراج جديد",
+      "float": "22.59M"
+    },
+    {
+      "symbol": "RXT",
+      "company": "Rackspace Technology Inc",
+      "date": "2026-12-17",
+      "priceRange": "السعر الحالي: $2.01",
+      "exchange": "إدراج جديد",
+      "float": "102.31M"
+    },
+    {
+      "symbol": "HXHX",
+      "company": "Haoxin Holdings Ltd",
+      "date": "2026-12-17",
+      "priceRange": "السعر الحالي: $1.89",
+      "exchange": "إدراج جديد",
+      "float": "4.32M"
+    },
+    {
+      "symbol": "USDE",
+      "company": "StableCoinX Inc",
+      "date": "2026-12-17",
+      "priceRange": "السعر الحالي: $5.41",
+      "exchange": "إدراج جديد",
+      "float": "23.02M"
+    },
+    {
+      "symbol": "MRNA",
+      "company": "Moderna Inc",
+      "date": "2026-12-17",
+      "priceRange": "أبرز تحرك Nasdaq-100 (21.61%)",
+      "exchange": "Nasdaq-100",
+      "float": "363.34M"
     },
     {
       "symbol": "ARM",
       "company": "Arm Holdings Plc ADR",
       "date": "2026-12-17",
-      "priceRange": "أبرز تحرك Nasdaq-100 (8.00%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (10.63%)",
       "exchange": "Nasdaq-100",
       "float": "1.07B"
     },
@@ -1048,366 +1119,42 @@
       "symbol": "ALAB",
       "company": "Astera Labs Inc",
       "date": "2026-12-17",
-      "priceRange": "أبرز تحرك Nasdaq-100 (5.71%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (10.43%)",
       "exchange": "Nasdaq-100",
       "float": "155.03M"
-    },
-    {
-      "symbol": "MSTR",
-      "company": "Strategy Inc",
-      "date": "2026-12-17",
-      "priceRange": "أبرز تحرك Nasdaq-100 (5.31%)",
-      "exchange": "Nasdaq-100",
-      "float": "361.63M"
-    },
-    {
-      "symbol": "NVDA",
-      "company": "NVIDIA Corp",
-      "date": "2026-12-17",
-      "priceRange": "أبرز تحرك Nasdaq-100 (5.29%)",
-      "exchange": "Nasdaq-100",
-      "float": "23.15B"
-    },
-    {
-      "symbol": "TER",
-      "company": "Teradyne Inc",
-      "date": "2026-12-17",
-      "priceRange": "أبرز تحرك Nasdaq-100 (5.11%)",
-      "exchange": "Nasdaq-100",
-      "float": "155.93M"
-    },
-    {
-      "symbol": "KLAC",
-      "company": "KLA Corp",
-      "date": "2026-12-17",
-      "priceRange": "أبرز تحرك Nasdaq-100 (5.02%)",
-      "exchange": "Nasdaq-100",
-      "float": "1.28B"
     },
     {
       "symbol": "NBIS",
       "company": "Nebius Group NV",
       "date": "2026-12-17",
-      "priceRange": "أبرز تحرك Nasdaq-100 (4.98%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (9.73%)",
       "exchange": "Nasdaq-100",
       "float": "216.44M"
+    },
+    {
+      "symbol": "CRWV",
+      "company": "CoreWeave Inc",
+      "date": "2026-12-17",
+      "priceRange": "أبرز تحرك Nasdaq-100 (9.19%)",
+      "exchange": "Nasdaq-100",
+      "float": "390.78M"
+    },
+    {
+      "symbol": "STX",
+      "company": "Seagate Technology Holdings Plc",
+      "date": "2026-12-17",
+      "priceRange": "أبرز تحرك Nasdaq-100 (8.20%)",
+      "exchange": "Nasdaq-100",
+      "float": "229.12M"
+    },
+    {
+      "symbol": "NVDA",
+      "company": "NVIDIA Corp",
+      "date": "2026-12-17",
+      "priceRange": "أبرز تحرك Nasdaq-100 (8.01%)",
+      "exchange": "Nasdaq-100",
+      "float": "23.15B"
     }
   ],
-  "earnings": [
-    {
-      "symbol": "MU",
-      "date": "2026-12-17",
-      "time": "بعد إغلاق السوق",
-      "eps": "$38.22",
-      "lastYearEps": "$4.61",
-      "revenue": "$841,926,970,000",
-      "sentiment": "positive"
-    },
-    {
-      "symbol": "ACN",
-      "date": "2026-12-17",
-      "time": "قبل افتتاح السوق",
-      "eps": "$3.90",
-      "lastYearEps": "$3.94",
-      "revenue": "$152,815,714,000",
-      "sentiment": "negative"
-    },
-    {
-      "symbol": "CTAS",
-      "date": "2026-12-17",
-      "time": "قبل افتتاح السوق",
-      "eps": "$1.36",
-      "lastYearEps": "$1.21",
-      "revenue": "$85,978,669,000",
-      "sentiment": "positive"
-    },
-    {
-      "symbol": "NKE",
-      "date": "2026-12-17",
-      "time": "بعد إغلاق السوق",
-      "eps": "$0.36",
-      "lastYearEps": "$0.53",
-      "revenue": "$50,203,439,000",
-      "sentiment": "negative"
-    },
-    {
-      "symbol": "GIS",
-      "date": "2026-12-17",
-      "time": "قبل افتتاح السوق",
-      "eps": "$0.95",
-      "lastYearEps": "$1.10",
-      "revenue": "$16,404,201,500",
-      "sentiment": "negative"
-    },
-    {
-      "symbol": "FDS",
-      "date": "2026-12-17",
-      "time": "قبل افتتاح السوق",
-      "eps": "$5.03",
-      "lastYearEps": "$4.51",
-      "revenue": "$10,274,818,000",
-      "sentiment": "positive"
-    },
-    {
-      "symbol": "KMX",
-      "date": "2026-12-17",
-      "time": "قبل افتتاح السوق",
-      "eps": "$0.40",
-      "lastYearEps": "$0.51",
-      "revenue": "$6,820,352,000",
-      "sentiment": "negative"
-    },
-    {
-      "symbol": "BB",
-      "date": "2026-12-17",
-      "time": "بعد إغلاق السوق",
-      "eps": "$0.04",
-      "lastYearEps": "$0.04",
-      "revenue": "$6,564,430,800",
-      "sentiment": "neutral"
-    },
-    {
-      "symbol": "HUBG",
-      "date": "2026-12-17",
-      "time": "غير محدد",
-      "eps": "$0.26",
-      "lastYearEps": "$0.49",
-      "revenue": "$1,182,708,860",
-      "sentiment": "negative"
-    },
-    {
-      "symbol": "AVO",
-      "date": "2026-12-17",
-      "time": "بعد إغلاق السوق",
-      "eps": "$0.33",
-      "lastYearEps": "$0.27",
-      "revenue": "$974,983,870",
-      "sentiment": "positive"
-    },
-    {
-      "symbol": "CCL",
-      "date": "2026-12-18",
-      "time": "قبل افتتاح السوق",
-      "eps": "$0.23",
-      "lastYearEps": "$0.34",
-      "revenue": "$38,563,418,000",
-      "sentiment": "negative"
-    },
-    {
-      "symbol": "DRI",
-      "date": "2026-12-18",
-      "time": "قبل افتتاح السوق",
-      "eps": "$2.26",
-      "lastYearEps": "$2.08",
-      "revenue": "$25,805,707,300",
-      "sentiment": "positive"
-    },
-    {
-      "symbol": "WGO",
-      "date": "2026-12-18",
-      "time": "قبل افتتاح السوق",
-      "eps": "$0.30",
-      "lastYearEps": "$0.38",
-      "revenue": "$682,006,460",
-      "sentiment": "negative"
-    },
-    {
-      "symbol": "AREC",
-      "date": "2026-12-18",
-      "time": "غير محدد",
-      "eps": "($0.10)",
-      "lastYearEps": "($0.07)",
-      "revenue": "$131,610,536",
-      "sentiment": "negative"
-    },
-    {
-      "symbol": "OTLK",
-      "date": "2026-12-18",
-      "time": "غير محدد",
-      "eps": "($0.08)",
-      "lastYearEps": "($0.22)",
-      "revenue": "$98,474,536",
-      "sentiment": "positive"
-    },
-    {
-      "symbol": "SIDU",
-      "date": "2026-12-18",
-      "time": "غير محدد",
-      "eps": "—",
-      "lastYearEps": "($0.24)",
-      "revenue": "$95,465,608",
-      "sentiment": "neutral"
-    },
-    {
-      "symbol": "HERE",
-      "date": "2026-12-18",
-      "time": "قبل افتتاح السوق",
-      "eps": "—",
-      "lastYearEps": "($0.06)",
-      "revenue": "$81,951,008",
-      "sentiment": "neutral"
-    },
-    {
-      "symbol": "CSPI",
-      "date": "2026-12-18",
-      "time": "قبل افتتاح السوق",
-      "eps": "—",
-      "lastYearEps": "($0.02)",
-      "revenue": "$68,951,616",
-      "sentiment": "neutral"
-    },
-    {
-      "symbol": "BDL",
-      "date": "2026-12-18",
-      "time": "غير محدد",
-      "eps": "—",
-      "lastYearEps": "$0.48",
-      "revenue": "$65,294,268",
-      "sentiment": "neutral"
-    },
-    {
-      "symbol": "PVL",
-      "date": "2026-12-18",
-      "time": "غير محدد",
-      "eps": "—",
-      "lastYearEps": "$0.02",
-      "revenue": "$62,700,000",
-      "sentiment": "neutral"
-    },
-    {
-      "symbol": "HTT",
-      "date": "2026-12-21",
-      "time": "غير محدد",
-      "eps": "—",
-      "lastYearEps": "$0.35",
-      "revenue": "$222,055,408",
-      "sentiment": "neutral"
-    },
-    {
-      "symbol": "AIV",
-      "date": "2026-12-21",
-      "time": "غير محدد",
-      "eps": "—",
-      "lastYearEps": "N/A",
-      "revenue": "$179,421,616",
-      "sentiment": "neutral"
-    },
-    {
-      "symbol": "LOT",
-      "date": "2026-12-21",
-      "time": "غير محدد",
-      "eps": "—",
-      "lastYearEps": "($0.10)",
-      "revenue": "$132,270,512",
-      "sentiment": "neutral"
-    },
-    {
-      "symbol": "GDEV",
-      "date": "2026-12-21",
-      "time": "غير محدد",
-      "eps": "$1.33",
-      "lastYearEps": "$1.32",
-      "revenue": "$113,440,560",
-      "sentiment": "positive"
-    },
-    {
-      "symbol": "RFIL",
-      "date": "2026-12-21",
-      "time": "بعد إغلاق السوق",
-      "eps": "$0.18",
-      "lastYearEps": "$0.18",
-      "revenue": "$79,188,656",
-      "sentiment": "neutral"
-    },
-    {
-      "symbol": "CBAT",
-      "date": "2026-12-21",
-      "time": "غير محدد",
-      "eps": "—",
-      "lastYearEps": "$0.03",
-      "revenue": "$72,725,040",
-      "sentiment": "neutral"
-    },
-    {
-      "symbol": "CURR",
-      "date": "2026-12-21",
-      "time": "غير محدد",
-      "eps": "—",
-      "lastYearEps": "$0.05",
-      "revenue": "$57,993,592",
-      "sentiment": "neutral"
-    },
-    {
-      "symbol": "IHT",
-      "date": "2026-12-21",
-      "time": "غير محدد",
-      "eps": "—",
-      "lastYearEps": "($0.04)",
-      "revenue": "$9,764,253",
-      "sentiment": "neutral"
-    },
-    {
-      "symbol": "INHD",
-      "date": "2026-12-21",
-      "time": "غير محدد",
-      "eps": "—",
-      "lastYearEps": "N/A",
-      "revenue": "$4,377,459",
-      "sentiment": "neutral"
-    },
-    {
-      "symbol": "NCPL",
-      "date": "2026-12-21",
-      "time": "غير محدد",
-      "eps": "—",
-      "lastYearEps": "($0.44)",
-      "revenue": "$3,918,544",
-      "sentiment": "neutral"
-    },
-    {
-      "symbol": "BHP",
-      "date": "2026-12-22",
-      "time": "غير محدد",
-      "eps": "—",
-      "lastYearEps": "N/A",
-      "revenue": "$178,346,770,000",
-      "sentiment": "neutral"
-    },
-    {
-      "symbol": "PAYX",
-      "date": "2026-12-22",
-      "time": "قبل افتتاح السوق",
-      "eps": "$1.29",
-      "lastYearEps": "$1.26",
-      "revenue": "$38,136,189,000",
-      "sentiment": "positive"
-    },
-    {
-      "symbol": "KBH",
-      "date": "2026-12-22",
-      "time": "بعد إغلاق السوق",
-      "eps": "$1.19",
-      "lastYearEps": "$1.92",
-      "revenue": "$2,434,762,750",
-      "sentiment": "negative"
-    },
-    {
-      "symbol": "DRVN",
-      "date": "2026-12-22",
-      "time": "غير محدد",
-      "eps": "$0.26",
-      "lastYearEps": "$0.32",
-      "revenue": "$1,742,186,880",
-      "sentiment": "negative"
-    },
-    {
-      "symbol": "DRUG",
-      "date": "2026-12-22",
-      "time": "غير محدد",
-      "eps": "($0.79)",
-      "lastYearEps": "($0.41)",
-      "revenue": "$364,403,904",
-      "sentiment": "negative"
-    }
-  ]
+  "earnings": []
 }
