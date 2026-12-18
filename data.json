@@ -1,7 +1,7 @@
 {
   "date": "2026-12-18",
   "ny_date": "2026-12-18",
-  "updated_at": "2026-12-18 | 01:18 PM بتوقيت السعودية (بري-ماركت (Pre-Market))",
+  "updated_at": "2026-12-18 | 01:27 PM بتوقيت السعودية (بري-ماركت (Pre-Market))",
   "session": "بري-ماركت (Pre-Market)",
   "challenge_started_ts": 1797529267,
   "challenge_started_at": "2026-12-17 | 08:41 PM بتوقيت السعودية",
@@ -9,8 +9,8 @@
     {
       "symbol": "YMAT",
       "name": "J-Star Holding Co., Ltd.",
-      "price": 1.6,
-      "dollar_vol": 13745.6,
+      "price": 1.572,
+      "dollar_vol": 13681.12,
       "track": "pivot",
       "status": "تطرف بيعي حاد (شمعة دوجي + جفاف سيولة + تباطؤ MACD)",
       "session": "pre",
@@ -18,9 +18,9 @@
       "unusual_vol_signal": false,
       "power_hour": false,
       "has_catalyst": true,
-      "room_pct": 44.5,
+      "room_pct": 47.1,
       "rsi": 11.7,
-      "ma20": 5.296,
+      "ma20": 5.295,
       "vwap": 1.579,
       "rvol": 0.5,
       "macd_bullish": true,
@@ -33,13 +33,13 @@
       "former_runner": true,
       "max_spike": 248.0,
       "ce_exchange": "nasdaq",
-      "entry": 1.536,
-      "stop": 1.413,
-      "target10": 1.69,
-      "target20": 1.843,
-      "target30": 1.997,
+      "entry": 1.509,
+      "stop": 1.388,
+      "target10": 1.66,
+      "target20": 1.811,
+      "target30": 1.962,
       "sector": "Producer Manufacturing",
-      "scanned_at": "01:19 PM",
+      "scanned_at": "01:28 PM",
       "news": [
         {
           "title": "شركة جي ستار القابضة المحدودة تستعيد التزامها بالحد الأدنى لمتطلبات الأسهم العامة في بورصة ناسداك",
@@ -71,11 +71,11 @@
       "borrow_fee": "395.1%",
       "borrow_fee_num": 395.1,
       "score": 100.0,
-      "ema9_5m": 1.589,
+      "ema9_5m": 1.586,
       "intraday_5m_bonus": 7.0,
       "confidence_pct": 90,
       "confidence_grade": "A+ (ارتكاز مكتمل)",
-      "forecast": "توقع ارتداد فني مدعوماً بمحفز خبري إيجابي نحو $1.843 (+20%) ومقاومة $2.22 (مساحة مفتوحة +44% قبل أول مقاومة)، بشرط تماسك الطلب قرب $1.536 وعدم كسر وقف $1.413. (⚠️ سيولة جافة - استخدم أمر محدد Limit)"
+      "forecast": "توقع ارتداد فني مدعوماً بمحفز خبري إيجابي نحو $1.811 (+20%) ومقاومة $2.22 (مساحة مفتوحة +47% قبل أول مقاومة)، بشرط تماسك الطلب قرب $1.509 وعدم كسر وقف $1.388. (⚠️ سيولة جافة - استخدم أمر محدد Limit)"
     },
     {
       "symbol": "PRZO",
@@ -195,6 +195,128 @@
       "forecast": "توقع ارتداد فني نحو $2.972 (+20%) ومقاومة $3.148 (مساحة مفتوحة +27% قبل أول مقاومة)، بشرط تماسك الطلب قرب $2.477 وعدم كسر وقف $2.279."
     },
     {
+      "symbol": "YSXT",
+      "name": "YSX Tech. Co., Ltd",
+      "price": 1.11,
+      "dollar_vol": 742874.16,
+      "track": "momentum",
+      "status": "زخم صاعد (+21%)",
+      "session": "pre",
+      "is_ipo_today": false,
+      "unusual_vol_signal": false,
+      "power_hour": false,
+      "has_catalyst": false,
+      "room_pct": 14.0,
+      "rsi": 48.4,
+      "ma20": 1.45,
+      "vwap": 1.05,
+      "rvol": 0.09,
+      "macd_bullish": false,
+      "red_flag": false,
+      "float": "13.41M",
+      "volume": "669K",
+      "float_rotation": 0.05,
+      "r1": 1.24,
+      "breakdown_head": 1.28,
+      "former_runner": true,
+      "max_spike": 768.0,
+      "ce_exchange": "nasdaq",
+      "entry": 1.088,
+      "stop": 1.023,
+      "target10": 1.197,
+      "target20": 1.306,
+      "target30": 1.414,
+      "sector": "Finance",
+      "scanned_at": "01:28 PM",
+      "news": [
+        {
+          "title": "واي اس اكس تك. CO. LTD تعقد اجتماعًا عامًا غير عادي للمساهمين",
+          "title_en": "YSX TECH. CO. LTD to Hold Extraordinary General Meeting of Shareholders",
+          "sentiment": "neutral",
+          "publisher": "GlobeNewswire Inc.",
+          "published_at": "2026-10-06 | 05:00 AM",
+          "link": "https://www.globenewswire.com/news-release/2026/10/06/3375094/0/en/ysx-tech-co-ltd-to-hold-extraordinary-general-meeting-of-shareholders.html"
+        },
+        {
+          "title": "واي اس اكس تك. CO. LTD تعلن عن النتائج المالية لعام 2026 بالكامل",
+          "title_en": "YSX TECH. CO. LTD Reports Full Year 2026 Financial Results",
+          "sentiment": "neutral",
+          "publisher": "GlobeNewswire Inc.",
+          "published_at": "2026-07-10 | 11:37 PM",
+          "link": "https://www.globenewswire.com/news-release/2026/07/10/3325758/0/en/YSX-TECH-CO-LTD-Reports-Full-Year-2026-Financial-Results.html"
+        }
+      ],
+      "short_avail": "1.20M",
+      "short_avail_num": 1200000,
+      "borrow_fee": "139.9%",
+      "borrow_fee_num": 139.9,
+      "score": 88.5,
+      "ema9_5m": 1.009,
+      "early_5m_ignition": true,
+      "vol_spike_5m": 206.6,
+      "boring_base_breakout": false,
+      "rot_15m_pct": 7.5,
+      "intraday_5m_bonus": 19.5,
+      "confidence_pct": 85,
+      "confidence_grade": "A+ (زخم قيادي)",
+      "forecast": "توقع استمرار الموجة نحو هدف $1.306 (+20%) (مساحة مفتوحة +14% قبل أول مقاومة)، بشرط الثبات أعلى VWAP ($1.05) بوقف رشيق عند $1.023 (-6%)."
+    },
+    {
+      "symbol": "MSTZ",
+      "name": "MSTZ",
+      "price": 12.21,
+      "dollar_vol": 8264533.86,
+      "track": "momentum",
+      "status": "بداية انطلاقة زخم (+12%)",
+      "session": "pre",
+      "is_ipo_today": false,
+      "unusual_vol_signal": false,
+      "power_hour": false,
+      "has_catalyst": false,
+      "room_pct": 19.9,
+      "rsi": 68.6,
+      "ma20": 9.05,
+      "vwap": 11.993,
+      "rvol": 0.03,
+      "macd_bullish": true,
+      "red_flag": false,
+      "float": "—",
+      "volume": "677K",
+      "float_rotation": 0.0,
+      "r1": 14.42,
+      "breakdown_head": null,
+      "former_runner": true,
+      "max_spike": 35.0,
+      "ce_exchange": "nasdaq",
+      "entry": 12.027,
+      "stop": 11.305,
+      "target10": 13.23,
+      "target20": 14.432,
+      "target30": 15.635,
+      "sector": "غير محدد",
+      "scanned_at": "01:28 PM",
+      "news": [
+        {
+          "title": "صناديق الاستثمار المتداولة ذات الرافعة المالية الأفضل أداءً لشهر نوفمبر",
+          "title_en": "Best-Performing Leveraged ETFs of November",
+          "sentiment": "positive",
+          "publisher": "Zacks Investment Research",
+          "published_at": "2026-12-03 | 06:00 PM",
+          "link": "https://www.zacks.com/stock/news/3039485/best-performing-leveraged-etfs-of-november?cid=CS-ZC-FT-etf_news_and_commentary-3039485"
+        }
+      ],
+      "short_avail": "0",
+      "short_avail_num": 0,
+      "borrow_fee": "—",
+      "borrow_fee_num": null,
+      "score": 79.0,
+      "ema9_5m": 12.149,
+      "intraday_5m_bonus": 8.0,
+      "confidence_pct": 81,
+      "confidence_grade": "A (زخم قوي)",
+      "forecast": "توقع استمرار الموجة نحو هدف $14.432 (+20%) (مساحة مفتوحة +20% قبل أول مقاومة)، بشرط الثبات أعلى VWAP ($11.993) بوقف رشيق عند $11.305 (-6%)."
+    },
+    {
       "symbol": "GPRK",
       "name": "Geopark Ltd",
       "price": 7.52,
@@ -302,7 +424,7 @@
       "target20": 5.986,
       "target30": 6.484,
       "sector": "Technology Services",
-      "scanned_at": "01:19 PM",
+      "scanned_at": "01:28 PM",
       "news": [
         {
           "title": "تعلن شركة Diginex Limited عن توحيد أسهمها العادية بنسبة 10 مقابل 1 وتغيير CUSIP",
@@ -313,7 +435,7 @@
           "link": "https://www.globenewswire.com/news-release/2026/12/10/3418913/0/en/diginex-limited-announces-a-10-for-1-share-consolidation-of-its-ordinary-shares-and-change-of-cusip.html"
         },
         {
-          "title": "تعلن شركة Diginex عن تمديد تاريخ التوقف الطويل للحصول على النتائج المقترحة وتعقد اجتماعًا عامًا غير عادي",
+          "title": "تعلن شركة Diginex عن تمديد تاريخ التوقف الطويل للحصول على النتائج المقترحة وتعقد اجتماع الجمعية العامة غير العادية",
           "title_en": "Diginex Announces Extension of Long Stop Date for Proposed Acquisition of Resulticks and Convenes Extraordinary General Meeting",
           "sentiment": "neutral",
           "publisher": "GlobeNewswire Inc.",
@@ -321,7 +443,7 @@
           "link": "https://www.globenewswire.com/news-release/2026/11/07/3397979/0/en/diginex-announces-extension-of-long-stop-date-for-proposed-acquisition-of-resulticks-and-convenes-extraordinary-general-meeting.html"
         },
         {
-          "title": "تعلن Diginex عن تقدم التمويل والتمديد النهائي لتاريخ التوقف الطويل للحصول المقترح على النتائج",
+          "title": "تعلن شركة Diginex عن تقدم التمويل والتمديد النهائي لتاريخ التوقف الطويل للحصول على النتائج المقترحة",
           "title_en": "Diginex Announces Funding Progress and Final Extension of Long-Stop Date for Proposed Acquisition of Resulticks",
           "sentiment": "neutral",
           "publisher": "GlobeNewswire Inc.",
@@ -342,6 +464,54 @@
     }
   ],
   "history": [
+    {
+      "symbol": "MSTZ",
+      "track": "momentum",
+      "session": "pre",
+      "session_label": "بري-ماركت",
+      "date": "2026-12-18",
+      "ny_date": "2026-12-18",
+      "scanned_at": "01:28 PM",
+      "scanned_ts": 1797589716,
+      "signal_price": 12.21,
+      "entry": 12.027,
+      "ref_price": 12.21,
+      "filled_at_entry": false,
+      "be_armed": false,
+      "stop": 11.477,
+      "target10": 13.431,
+      "target20": 14.652,
+      "target30": 15.873,
+      "current_price": 12.21,
+      "change_pct": 0.0,
+      "max_pct": 0.0,
+      "status": "نشط",
+      "closed": false
+    },
+    {
+      "symbol": "YSXT",
+      "track": "momentum",
+      "session": "pre",
+      "session_label": "بري-ماركت",
+      "date": "2026-12-18",
+      "ny_date": "2026-12-18",
+      "scanned_at": "01:28 PM",
+      "scanned_ts": 1797589716,
+      "signal_price": 1.11,
+      "entry": 1.088,
+      "ref_price": 1.11,
+      "filled_at_entry": false,
+      "be_armed": false,
+      "stop": 1.043,
+      "target10": 1.221,
+      "target20": 1.332,
+      "target30": 1.443,
+      "current_price": 1.11,
+      "change_pct": 0.0,
+      "max_pct": 0.0,
+      "status": "نشط",
+      "closed": false
+    },
     {
       "symbol": "DGNX",
       "track": "momentum",
@@ -384,8 +554,8 @@
       "target10": 1.76,
       "target20": 1.92,
       "target30": 2.08,
-      "current_price": 1.6,
-      "change_pct": 0.0,
+      "current_price": 1.572,
+      "change_pct": -1.8,
       "max_pct": 0.0,
       "status": "نشط",
       "closed": false
@@ -432,8 +602,8 @@
       "target10": 0.684,
       "target20": 0.855,
       "target30": 1.14,
-      "current_price": 0.54,
-      "change_pct": -5.3,
+      "current_price": 0.56,
+      "change_pct": -1.8,
       "max_pct": 0.0,
       "status": "نشط",
       "closed": false
@@ -901,7 +1071,7 @@
   "news": [
     {
       "symbol": "HERE",
-      "title": "هنا تعلن النتائج المالية غير المدققة للربع الأول من السنة المالية 2027",
+      "title": "هنا تعلن عن النتائج المالية غير المدققة للربع الأول من السنة المالية 2027",
       "title_en": "Here Announces Unaudited Financial Results for the First Quarter of Fiscal Year 2027",
       "sentiment": "negative",
       "publisher": "GlobeNewswire Inc.",
@@ -973,7 +1143,7 @@
     },
     {
       "symbol": "TSLA",
-      "title": "تجاوز أسطول سيارات Tesla Robotaxi للتو 1500 سيارة. وإليك كم هو مطلوب لتبرير سعر السهم.",
+      "title": "تجاوز أسطول سيارات Tesla Robotaxi للتو 1500 سيارة. وإليك كم يحتاج لتبرير سعر السهم.",
       "title_en": "Tesla's Robotaxi Fleet Just Passed 1,500 Cars. Here's How Many It Needs to Justify the Stock Price.",
       "sentiment": "positive",
       "publisher": "The Motley Fool",
@@ -1072,7 +1242,7 @@
     },
     {
       "symbol": "TSLA",
-      "title": "تسلا وسبيس إكس لا يندمجان. ماذا يعني ذلك بالنسبة للمستثمرين؟",
+      "title": "تسلا و SpaceX لا يندمجان. ماذا يعني ذلك بالنسبة للمستثمرين؟",
       "title_en": "Tesla and SpaceX Aren't Merging. What Does That Mean for Investors?",
       "sentiment": "neutral",
       "publisher": "The Motley Fool",
@@ -1090,7 +1260,7 @@
     },
     {
       "symbol": "CRSP",
-      "title": "هل يمكن لاستثمار 10000 دولار في أسهم التكنولوجيا الحيوية أن يجعلك مليونيرًا؟ وهنا ما يقوله التاريخ.",
+      "title": "هل يمكن لاستثمار 10000 دولار في أسهم التكنولوجيا الحيوية أن يجعلك مليونيرًا؟ وإليكم ما يقوله التاريخ.",
       "title_en": "Could a $10,000 Investment in Biotech Stocks Make You a Millionaire? Here's What History Says.",
       "sentiment": "negative",
       "publisher": "The Motley Fool",
@@ -1130,25 +1300,33 @@
       "symbol": "BDRX",
       "company": "Biodexa Pharmaceuticals Plc ADR",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $2.40",
+      "priceRange": "السعر الحالي: $2.31",
       "exchange": "إدراج جديد",
       "float": "932.64M"
-    },
-    {
-      "symbol": "CNEY",
-      "company": "CN Energy Group Inc",
-      "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $3.78",
-      "exchange": "إدراج جديد",
-      "float": "7.57M"
     },
     {
       "symbol": "CGTL",
       "company": "Creative Global Technology Holdings Ltd",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $1.98",
+      "priceRange": "السعر الحالي: $2.01",
       "exchange": "إدراج جديد",
       "float": "1.10M"
+    },
+    {
+      "symbol": "CNEY",
+      "company": "CN Energy Group Inc",
+      "date": "2026-12-18",
+      "priceRange": "السعر الحالي: $3.68",
+      "exchange": "إدراج جديد",
+      "float": "7.57M"
+    },
+    {
+      "symbol": "RDHL",
+      "company": "Redhill Biopharma Ltd ADR",
+      "date": "2026-12-18",
+      "priceRange": "السعر الحالي: $0.48",
+      "exchange": "إدراج جديد",
+      "float": "7.90M"
     },
     {
       "symbol": "SRTM",
@@ -1159,14 +1337,6 @@
       "float": "430K"
     },
     {
-      "symbol": "ACRS",
-      "company": "Aclaris Therapeutics Inc",
-      "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $4.83",
-      "exchange": "إدراج جديد",
-      "float": "119.67M"
-    },
-    {
       "symbol": "RYM",
       "company": "RYTHM Inc",
       "date": "2026-12-18",
@@ -1175,12 +1345,12 @@
       "float": "1.31M"
     },
     {
-      "symbol": "HOLO",
-      "company": "MicroCloud Hologram Inc",
+      "symbol": "ACRS",
+      "company": "Aclaris Therapeutics Inc",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $1.38",
+      "priceRange": "السعر الحالي: $4.80",
       "exchange": "إدراج جديد",
-      "float": "22.30M"
+      "float": "119.67M"
     },
     {
       "symbol": "AIRE",
@@ -1191,6 +1361,14 @@
       "float": "5.42M"
     },
     {
+      "symbol": "TROO",
+      "company": "TROOPS Inc",
+      "date": "2026-12-18",
+      "priceRange": "السعر الحالي: $3.90",
+      "exchange": "إدراج جديد",
+      "float": "48.91M"
+    },
+    {
       "symbol": "YSXT",
       "company": "Ysx Tech Co Ltd",
       "date": "2026-12-18",
@@ -1199,12 +1377,12 @@
       "float": "13.41M"
     },
     {
-      "symbol": "RDHL",
-      "company": "Redhill Biopharma Ltd ADR",
+      "symbol": "LIMN",
+      "company": "Liminatus Pharma Inc",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $0.42",
+      "priceRange": "السعر الحالي: $4.84",
       "exchange": "إدراج جديد",
-      "float": "7.90M"
+      "float": "780K"
     },
     {
       "symbol": "MTCH",
@@ -1215,28 +1393,20 @@
       "float": "227.51M"
     },
     {
+      "symbol": "DAVI",
+      "company": "Davion Healthcare Plc",
+      "date": "2026-12-18",
+      "priceRange": "السعر الحالي: $0.43",
+      "exchange": "إدراج جديد",
+      "float": "13.48M"
+    },
+    {
       "symbol": "BVC",
       "company": "BitVentures Ltd",
       "date": "2026-12-18",
       "priceRange": "السعر الحالي: $5.29",
       "exchange": "إدراج جديد",
       "float": "2.65M"
-    },
-    {
-      "symbol": "WOK",
-      "company": "Work Medical Technology Group Ltd",
-      "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $1.18",
-      "exchange": "إدراج جديد",
-      "float": "4.42M"
-    },
-    {
-      "symbol": "TROO",
-      "company": "TROOPS Inc",
-      "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $3.83",
-      "exchange": "إدراج جديد",
-      "float": "48.91M"
     },
     {
       "symbol": "NIVF",
@@ -1247,6 +1417,22 @@
       "float": "5.92M"
     },
     {
+      "symbol": "WOK",
+      "company": "Work Medical Technology Group Ltd",
+      "date": "2026-12-18",
+      "priceRange": "السعر الحالي: $1.18",
+      "exchange": "إدراج جديد",
+      "float": "4.42M"
+    },
+    {
+      "symbol": "HOLO",
+      "company": "MicroCloud Hologram Inc",
+      "date": "2026-12-18",
+      "priceRange": "السعر الحالي: $1.32",
+      "exchange": "إدراج جديد",
+      "float": "22.30M"
+    },
+    {
       "symbol": "ZBAO",
       "company": "Zhibao Technology Inc",
       "date": "2026-12-18",
@@ -1255,26 +1441,10 @@
       "float": "4.55M"
     },
     {
-      "symbol": "SAEN",
-      "company": "Genenta Science SpA ADR",
-      "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $0.40",
-      "exchange": "إدراج جديد",
-      "float": "23.43M"
-    },
-    {
-      "symbol": "KXIN",
-      "company": "Kaixin Holdings",
-      "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $4.62",
-      "exchange": "إدراج جديد",
-      "float": "42.13M"
-    },
-    {
       "symbol": "MRNA",
       "company": "Moderna Inc",
       "date": "2026-12-18",
-      "priceRange": "أبرز تحرك Nasdaq-100 (2.21%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (2.45%)",
       "exchange": "Nasdaq-100",
       "float": "363.34M"
     },
@@ -1290,7 +1460,7 @@
       "symbol": "CRWD",
       "company": "Crowdstrike Holdings Inc",
       "date": "2026-12-18",
-      "priceRange": "أبرز تحرك Nasdaq-100 (1.62%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (1.66%)",
       "exchange": "Nasdaq-100",
       "float": "1.01B"
     },
@@ -1298,7 +1468,7 @@
       "symbol": "PANW",
       "company": "Palo Alto Networks Inc",
       "date": "2026-12-18",
-      "priceRange": "أبرز تحرك Nasdaq-100 (1.57%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (1.58%)",
       "exchange": "Nasdaq-100",
       "float": "811.98M"
     },
@@ -1319,12 +1489,12 @@
       "float": "3.50B"
     },
     {
-      "symbol": "COST",
-      "company": "Costco Wholesale Corp",
+      "symbol": "MSFT",
+      "company": "Microsoft Corp",
       "date": "2026-12-18",
-      "priceRange": "أبرز تحرك Nasdaq-100 (0.96%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (1.19%)",
       "exchange": "Nasdaq-100",
-      "float": "442.46M"
+      "float": "7.42B"
     }
   ],
   "earnings": []
