@@ -1,7 +1,7 @@
 {
   "date": "2026-12-18",
   "ny_date": "2026-12-18",
-  "updated_at": "2026-12-18 | 07:47:43 PM بتوقيت السعودية (السوق الرسمي (Regular) • بث لحظي ⚡)",
+  "updated_at": "2026-12-18 | 07:48:36 PM بتوقيت السعودية (السوق الرسمي (Regular) • نبض لحظي ⚡)",
   "session": "السوق الرسمي (Regular)",
   "challenge_started_ts": 1797601763,
   "challenge_started_at": "2026-12-18 | 04:49 PM بتوقيت السعودية",
@@ -80,8 +80,8 @@
       "target10": 4.23,
       "target20": 5.287,
       "target30": 7.05,
-      "current_price": 3.86,
-      "change_pct": 9.5,
+      "current_price": 3.9,
+      "change_pct": 10.6,
       "max_pct": 12.1,
       "status": "نشط (مؤمّن)",
       "closed": false
@@ -155,8 +155,8 @@
       "target10": 1.897,
       "target20": 2.372,
       "target30": 3.162,
-      "current_price": 1.57,
-      "change_pct": -0.7,
+      "current_price": 1.58,
+      "change_pct": -0.1,
       "max_pct": 3.1,
       "status": "نشط",
       "closed": false
