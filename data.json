@@ -1,7 +1,7 @@
 {
   "date": "2026-12-18",
   "ny_date": "2026-12-18",
-  "updated_at": "2026-12-18 | 07:13 PM بتوقيت السعودية (السوق الرسمي (Regular) • بث لحظي ⚡)",
+  "updated_at": "2026-12-18 | 07:15 PM بتوقيت السعودية (السوق الرسمي (Regular))",
   "session": "السوق الرسمي (Regular)",
   "challenge_started_ts": 1797601763,
   "challenge_started_at": "2026-12-18 | 04:49 PM بتوقيت السعودية",
@@ -13,38 +13,38 @@
     {
       "symbol": "PARA",
       "name": "Parabolic Technologies, Inc.",
-      "price": 2.21,
-      "dollar_vol": 993527.6,
-      "track": "momentum",
-      "status": "زخم صاعد (+32% • RVOL 4.2x)",
+      "price": 2.23,
+      "dollar_vol": 1059591.19,
+      "track": "spark",
+      "status": "💥 انفجار وتدوير فلوت 111% (+34%)",
       "session": "regular",
       "is_ipo_today": false,
-      "is_explosion_squeeze": false,
+      "is_explosion_squeeze": true,
       "unusual_vol_signal": false,
       "power_hour": false,
       "has_catalyst": false,
-      "room_pct": 15.2,
+      "room_pct": 14.2,
       "rsi": 25.2,
-      "ma20": 2.483,
-      "vwap": 2.111,
-      "rvol": 4.19,
+      "ma20": 2.484,
+      "vwap": 2.114,
+      "rvol": 4.32,
       "macd_bullish": true,
       "red_flag": false,
       "float": "2.06M",
-      "volume": "450K",
-      "float_rotation": 1.05,
+      "volume": "475K",
+      "float_rotation": 1.11,
       "r1": 2.5,
       "breakdown_head": 2.5,
       "former_runner": true,
       "max_spike": 428.0,
       "ce_exchange": "nasdaq",
-      "entry": 2.17,
-      "stop": 2.04,
-      "target10": 2.604,
-      "target20": 2.929,
-      "target30": 3.472,
+      "entry": 2.19,
+      "stop": 2.059,
+      "target10": 2.628,
+      "target20": 3.285,
+      "target30": 4.38,
       "sector": "Technology Services",
-      "scanned_at": "07:14 PM",
+      "scanned_at": "07:16 PM",
       "news": [
         {
           "title": "تطلق OpenReel تقنية OpenReel AI لتحويل التسجيلات الموجودة إلى فيديو نهائي خاص بالعلامة التجارية",
@@ -67,51 +67,55 @@
       "short_avail_num": 25000,
       "borrow_fee": "58.3%",
       "borrow_fee_num": 58.3,
-      "score": 89.0,
-      "ema9_5m": 2.072,
+      "score": 100.0,
+      "ema9_5m": 2.103,
       "intraday_open_5m": 1.68,
       "near_hod_5m": false,
       "green_vol_dom_5m": true,
-      "intraday_5m_bonus": 7.0,
-      "confidence_pct": 85,
-      "confidence_grade": "A+ (زخم قيادي)",
-      "forecast": "بداية موجة زخم حية بنبض شريط متسارع؛ تستهدف $2.604 (+20%) ثم تلاحق $2.929 (+35%) و$3.472 (+60%) بوقف رابح متحرك (مساحة مفتوحة +15% قبل أول مقاومة)، بشرط الثبات أعلى VWAP ($2.111) بوقف رشيق عند $2.04 (-6%)."
+      "early_5m_ignition": true,
+      "vol_spike_5m": 6.0,
+      "boring_base_breakout": false,
+      "rot_15m_pct": 58.9,
+      "intraday_5m_bonus": 23.5,
+      "confidence_pct": 90,
+      "confidence_grade": "A+ (شرارة انفجارية)",
+      "forecast": "شرارة سيولة شاذة على فلوت مضغوط (مساحة مفتوحة +14% قبل أول مقاومة)؛ تستهدف $2.628 (+20%) ثم تلاحق $3.285 (+50%) و$4.38 (+100%) بوقف رابح متحرك، مع التزام بوقف $2.059 (-6%) تحت VWAP ($2.114)."
     },
     {
       "symbol": "CABO",
       "name": "Cable One, Inc.",
-      "price": 3.69,
-      "dollar_vol": 11715436.35,
+      "price": 3.68,
+      "dollar_vol": 11743873.6,
       "track": "spark",
-      "status": "💥 انفجار وتدوير فلوت 67% (+47%)",
+      "status": "💥 انفجار وتدوير فلوت 68% (+47%)",
       "session": "regular",
       "is_ipo_today": false,
       "is_explosion_squeeze": true,
       "unusual_vol_signal": true,
       "power_hour": false,
       "has_catalyst": false,
-      "room_pct": 29.7,
-      "rsi": 52.5,
+      "room_pct": 30.0,
+      "rsi": 52.4,
       "ma20": 2.444,
-      "vwap": 3.483,
-      "rvol": 1.64,
+      "vwap": 3.481,
+      "rvol": 1.62,
       "macd_bullish": true,
       "red_flag": false,
       "float": "4.87M",
-      "volume": "3.17M",
-      "float_rotation": 0.67,
+      "volume": "3.19M",
+      "float_rotation": 0.68,
       "r1": 4.7,
       "breakdown_head": 4.9,
       "former_runner": true,
       "max_spike": 220.0,
       "ce_exchange": "nasdaq",
-      "entry": 3.624,
-      "stop": 3.407,
-      "target10": 4.349,
-      "target20": 5.436,
-      "target30": 7.248,
+      "entry": 3.614,
+      "stop": 3.397,
+      "target10": 4.337,
+      "target20": 5.421,
+      "target30": 7.228,
       "sector": "Consumer Services",
-      "scanned_at": "07:14 PM",
+      "scanned_at": "07:16 PM",
       "news": [
         {
           "title": "يصدر CoBank بيانًا بشأن الدعاوى القضائية المستمرة مع Cable One",
@@ -143,20 +147,20 @@
       "borrow_fee": "156.8%",
       "borrow_fee_num": 156.8,
       "score": 85.5,
-      "ema9_5m": 3.58,
+      "ema9_5m": 3.585,
       "intraday_open_5m": 2.598,
       "near_hod_5m": false,
       "green_vol_dom_5m": false,
       "intraday_5m_bonus": 5.5,
       "confidence_pct": 84,
       "confidence_grade": "A+ (شرارة انفجارية)",
-      "forecast": "شرارة سيولة شاذة على فلوت مضغوط (مساحة مفتوحة +30% قبل أول مقاومة)؛ تستهدف $4.349 (+20%) ثم تلاحق $5.436 (+50%) و$7.248 (+100%) بوقف رابح متحرك، مع التزام بوقف $3.407 (-6%) تحت VWAP ($3.483)."
+      "forecast": "شرارة سيولة شاذة على فلوت مضغوط (مساحة مفتوحة +30% قبل أول مقاومة)؛ تستهدف $4.337 (+20%) ثم تلاحق $5.421 (+50%) و$7.228 (+100%) بوقف رابح متحرك، مع التزام بوقف $3.397 (-6%) تحت VWAP ($3.481)."
     },
     {
       "symbol": "HKPD",
       "name": "Cellyan Biotechnology Co Ltd",
       "price": 1.25,
-      "dollar_vol": 157100.0,
+      "dollar_vol": 157115.0,
       "track": "pivot",
       "status": "ارتكاز LPS / إعادة اختبار (ارتداد أخضر + تباطؤ MACD)",
       "session": "regular",
@@ -168,7 +172,7 @@
       "room_pct": 13.8,
       "rsi": 34.8,
       "ma20": 1.373,
-      "vwap": 1.226,
+      "vwap": 1.227,
       "rvol": 10.47,
       "macd_bullish": true,
       "red_flag": false,
@@ -186,7 +190,7 @@
       "target20": 1.628,
       "target30": 1.93,
       "sector": "Medical Distribution",
-      "scanned_at": "07:14 PM",
+      "scanned_at": "07:16 PM",
       "news": [
         {
           "title": "تعلن شركة Hong Kong Pharma Digital Technology Holdings Limited عن إغلاق الطرح العام الأولي",
@@ -231,8 +235,8 @@
       "target10": 2.533,
       "target20": 3.167,
       "target30": 4.222,
-      "current_price": 2.21,
-      "change_pct": 4.7,
+      "current_price": 2.23,
+      "change_pct": 5.6,
       "max_pct": 12.7,
       "status": "نشط (مؤمّن)",
       "closed": false
@@ -281,8 +285,8 @@
       "target10": 4.23,
       "target20": 5.287,
       "target30": 7.05,
-      "current_price": 3.69,
-      "change_pct": 4.7,
+      "current_price": 3.66,
+      "change_pct": 3.8,
       "max_pct": 6.7,
       "status": "نشط",
       "closed": false
@@ -356,8 +360,8 @@
       "target10": 1.897,
       "target20": 2.372,
       "target30": 3.162,
-      "current_price": 1.57,
-      "change_pct": -0.7,
+      "current_price": 1.58,
+      "change_pct": -0.1,
       "max_pct": 3.1,
       "status": "نشط",
       "closed": false
@@ -417,6 +421,141 @@
     }
   ],
   "news": [
+    {
+      "symbol": "NKE",
+      "title": "انخفضت إيرادات شركة Nike في الصين بنسبة 29% وانخفضت الملابس الرياضية بنسبة 16%. هذا هو المكان الذي يقف فيه التحول في Nike.",
+      "title_en": "Nike's China Revenue Fell 29% and Sportswear Dropped 16%. Here's Where Nike's Turnaround Stands.",
+      "sentiment": "negative",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-18 | 07:00 PM",
+      "link": "https://www.fool.com/investing/2026/12/18/nikes-china-revenue-fell-29-and-sportswear-dropped-16-heres-where-nikes-turnaround-stands/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "VGIT",
+      "title": "أفضل 5 صناديق استثمار متداولة للسندات الطليعية لعام 2027",
+      "title_en": "The 5 Best Vanguard Bond ETFs for 2027",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-18 | 07:00 PM",
+      "link": "https://www.fool.com/investing/2026/12/18/5-best-vanguard-bond-etfs-for-2027/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "SFNC",
+      "title": "هل خسرت الأموال في أسهم شركة Simmons First National Corporation؟ تواصل شركة Glancy Prongay Wolke & Rotter LLP التحقيق في الاحتيال المحتمل في الأوراق المالية بعد انخفاض أسعار الأسهم بنسبة 3.67%",
+      "title_en": "Lost Money on Simmons First National Corporation Stock? Glancy Prongay Wolke & Rotter LLP Continues to Investigate Possible Securities Fraud After 3.67% Share Price Drop",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-18 | 07:00 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/18/3424552/34548/en/lost-money-on-simmons-first-national-corporation-stock-glancy-prongay-wolke-rotter-llp-continues-to-investigate-possible-securities-fraud-after-3-67-share-price-drop.html"
+    },
+    {
+      "symbol": "NTHI",
+      "title": "يضع مسار إدارة الغذاء والدواء الأمريكية NeOnc ضمن أهم قصص التكنولوجيا الحيوية التي يتم التركيز عليها",
+      "title_en": "FDA Pathway Places NeOnc Among the Top Biotech Stories in Focus",
+      "sentiment": "positive",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-18 | 07:00 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/18/3424551/0/en/fda-pathway-places-neonc-among-the-top-biotech-stories-in-focus.html"
+    },
+    {
+      "symbol": "KVYO",
+      "title": "استراتيجية التسويق عبر البريد الإلكتروني لعيد الميلاد تنقل تاريخ الطلب إلى أعلى رسائل البريد الإلكتروني في Klaviyo",
+      "title_en": "Christmas Email Marketing Strategy Moves the Order-By Date to the Top of Klaviyo Emails",
+      "sentiment": "positive",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-18 | 07:00 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/18/3424550/0/en/christmas-email-marketing-strategy-moves-the-order-by-date-to-the-top-of-klaviyo-emails.html"
+    },
+    {
+      "symbol": "ZLDPY",
+      "title": "إجمالي عدد الأسهم وحقوق التصويت في شركة زيلاند فارما اعتبارًا من 18 ديسمبر 2026",
+      "title_en": "Total number of shares and voting rights in Zealand Pharma as of December 18, 2026",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-18 | 07:00 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/18/3424549/0/en/total-number-of-shares-and-voting-rights-in-zealand-pharma-as-of-december-18-2026.html"
+    },
+    {
+      "symbol": "NTHI",
+      "title": "تطورات التكنولوجيا الحيوية تضع معالم إدارة الغذاء والدواء الأمريكية والتمويل الرئيسي والبيانات السريرية تحت التركيز",
+      "title_en": "Biotech Developments Put FDA Milestones, Major Financing and Clinical Data in Focus",
+      "sentiment": "positive",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-18 | 07:00 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/18/3424553/0/en/biotech-developments-put-fda-milestones-major-financing-and-clinical-data-in-focus.html"
+    },
+    {
+      "symbol": "ELVR",
+      "title": "توفر شركة Elevra Lithium تحديثًا لدراسة تحديد نطاق Moblan",
+      "title_en": "Elevra Lithium Provides Moblan Scoping Study Update",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-18 | 06:53 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/18/3424547/0/en/elevra-lithium-provides-moblan-scoping-study-update.html"
+    },
+    {
+      "symbol": "TOL",
+      "title": "تعلن شركة Toll Brothers عن بيع منازل نموذجية في مجتمع Seven Shores في نابولي، فلوريدا",
+      "title_en": "Toll Brothers Announces Model Homes for Sale at Seven Shores Community in Naples, Florida",
+      "sentiment": "positive",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-18 | 06:53 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/18/3424546/1924/en/toll-brothers-announces-model-homes-for-sale-at-seven-shores-community-in-naples-florida.html"
+    },
+    {
+      "symbol": "MP",
+      "title": "انخفضت المواد MP بنسبة 60% والأرض النادرة في الولايات المتحدة بنسبة 80%. سهم واحد فقط هو الشراء.",
+      "title_en": "MP Materials Is Down 60% and USA Rare Earth Is Down 80%. Only 1 Stock Is a Buy.",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-18 | 06:45 PM",
+      "link": "https://www.fool.com/investing/2026/12/18/mp-materials-is-down-60-and-usa-rare-earth-is-down-80-only-1-stock-is-a-buy/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "ORCL",
+      "title": "لماذا ارتفعت أسهم Oracle بأكثر من 20% هذا الأسبوع؟",
+      "title_en": "Why Oracle Stock Surged Over 20% This Week",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-18 | 06:30 PM",
+      "link": "https://www.fool.com/coverage/market-movers/2026/12/18/why-oracle-stock-surged-over-20-this-week/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "NEE",
+      "title": "أفضل 3 أسهم للطاقة المتجددة للشراء في عام 2027 والاحتفاظ بها لعقود من الزمن",
+      "title_en": "The Best 3 Renewable Energy Stocks to Buy in 2027 and Hold for Decades",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-18 | 06:30 PM",
+      "link": "https://www.fool.com/investing/2026/12/18/the-best-3-renewable-energy-stocks-to-buy-in-2027-and-hold-for-decades/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "NKE",
+      "title": "هل تصبح شركة نايكي قابلة للاستثمار مرة أخرى؟",
+      "title_en": "Will Nike Ever Be Investable Again?",
+      "sentiment": "negative",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-18 | 06:23 PM",
+      "link": "https://www.fool.com/investing/2026/12/18/will-nike-ever-be-investable-again/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "SPCX",
+      "title": "التنبؤ: 2 من أسهم الذكاء الاصطناعي ستكون قيمتها أكبر من SpaceX بحلول نهاية عام 2027",
+      "title_en": "Prediction: 2 AI Stocks That Will Be Worth More Than SpaceX by the End of 2027",
+      "sentiment": "negative",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-18 | 06:15 PM",
+      "link": "https://www.fool.com/investing/2026/12/18/prediction-2-ai-stocks-that-will-be-worth-more-than-spacex-by-the-end-of-2027/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "MRNA",
+      "title": "ارتفعت شركة موديرنا في عام 2026. إليكم توقعاتي لعام 2027.",
+      "title_en": "Moderna Skyrocketed in 2026. Here’s My Prediction for 2027.",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-18 | 06:15 PM",
+      "link": "https://www.fool.com/investing/2026/12/18/moderna-skyrocketed-in-2026-here-s-my-prediction-for-2027/?source=iedfolrf0000001"
+    },
     {
       "symbol": "SEOAY",
       "title": "سوق الورق في أوروبا سيصل إلى 90.08 مليون طن بحلول عام 2031 مع تسارع الطلب على التغليف المستدام - تحليل الاتجاه والاستراتيجية (2026-2031)",
@@ -506,141 +645,6 @@
       "publisher": "GlobeNewswire Inc.",
       "published_at": "2026-12-18 | 05:00 PM",
       "link": "https://www.globenewswire.com/news-release/2026/12/18/3424372/0/en/financial-15-split-corp-monthly-dividend-declaration-for-class-a-preferred-share.html"
-    },
-    {
-      "symbol": "ITT",
-      "title": "سوق المتجانسات سيصل إلى 3.90 مليار دولار أمريكي بحلول عام 2031، بمعدل نمو سنوي مركب قدره 5.84% — MarketsandMarkets™",
-      "title_en": "Homogenizers Market to Reach USD 3.90 Billion by 2031, at a CAGR of 5.84% — MarketsandMarkets™",
-      "sentiment": "positive",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-18 | 05:00 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/18/3424366/0/en/homogenizers-market-to-reach-usd-3-90-billion-by-2031-at-a-cagr-of-5-84-marketsandmarkets.html"
-    },
-    {
-      "symbol": "SFNC",
-      "title": "هل خسرت المال على أسهم شركة Simmons First National Corporation؟ تواصل مكاتب المحاماة التابعة لشركة Howard G. Smith تحقيقاتها في الاحتيال في الأوراق المالية بعد انخفاض سعر السهم بنسبة 3.67%",
-      "title_en": "Did You Lose Money on Simmons First National Corporation Stock? The Law Offices of Howard G. Smith Continues Its Securities Fraud Investigation After 3.67% Share Price Decline",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-18 | 05:00 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/18/3424373/3448/en/did-you-lose-money-on-simmons-first-national-corporation-stock-the-law-offices-of-howard-g-smith-continues-its-securities-fraud-investigation-after-3-67-share-price-decline.html"
-    },
-    {
-      "symbol": "BRCB",
-      "title": "يفتتح Black Rock Coffee Bar موقعًا جديدًا في Peyton مع استمرار توسعة منطقة كولورادو سبرينغز",
-      "title_en": "Black Rock Coffee Bar Opens New Peyton Location as Colorado Springs-area Expansion Continues",
-      "sentiment": "positive",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-18 | 05:00 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/18/3424368/0/en/black-rock-coffee-bar-opens-new-peyton-location-as-colorado-springs-area-expansion-continues.html"
-    },
-    {
-      "symbol": "NMTC",
-      "title": "3 أشياء يجب معرفتها عن سؤال NeuroOne Q4",
-      "title_en": "3 Things to Know About NeuroOne's Q4",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-18 | 04:50 PM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/18/neuroone-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "YB",
-      "title": "3 أشياء يجب أن يعرفها المستثمرون عن الربع الثالث من يوانباو",
-      "title_en": "3 Things Investors Should Know About Yuanbao's Q3",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-18 | 04:50 PM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/18/yuanbao-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "AMJB",
-      "title": "بعد الذكاء الاصطناعي والمخاوف الكمومية، أصبح الإيثريوم الآن في \"وضع الحرب\". إليك ما يعنيه ذلك بالنسبة لمستثمري ETH.",
-      "title_en": "After AI and Quantum Fears, Ethereum Is Now in \"War Mode.\" Here's What That Means for ETH Investors.",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-18 | 04:45 PM",
-      "link": "https://www.fool.com/investing/2026/12/18/after-ai-and-quantum-fears-ethereum-is-now-in-war-mode-heres-what-that-means-for-eth-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "OGI",
-      "title": "3 أشياء يجب معرفتها حول سؤال Organigram Q4",
-      "title_en": "3 Things to Know About Organigram's Q4",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-18 | 04:44 PM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/18/organigram-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "ANT",
-      "title": "مركز بيانات الذكاء الاصطناعي الذي تبلغ تكلفته 45 مليار دولار يواجه عقبة تمويلية هذه الأسهم الثلاثة أصبحت أكثر خطورة.",
-      "title_en": "A $45 Billion AI Data Center Just Hit a Funding Snag. These 3 Stocks Just Got Riskier.",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-18 | 04:30 PM",
-      "link": "https://www.fool.com/investing/2026/12/18/usd45-billion-ai-data-center-funding-snag-3-stocks-got-riskier-anthropic-oracle-nvidia/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "ABT",
-      "title": "أقوم بإعداد محفظتي لسوق هابطة محتملة في عام 2027. إليك 3 أسهم اشتريتها للتو.",
-      "title_en": "I'm Preparing My Portfolio for a Potential Bear Market in 2027. Here Are 3 Stocks I Just Bought.",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-18 | 04:17 PM",
-      "link": "https://www.fool.com/investing/2026/12/18/i-m-preparing-my-portfolio-for-a-potential-bear-market-in-2027-here-are-3-stocks-i-just-bought/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "MU",
-      "title": "الربع القياسي لميكرون لم يكن كافيا",
-      "title_en": "Micron's Record Quarter Wasn't Enough",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-18 | 04:01 PM",
-      "link": "https://www.fool.com/investing/2026/12/18/microns-record-quarter-wasn-t-enough/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "TLRY",
-      "title": "Tilray Brands تستحوذ على الأعمال الكندية لشركة Carlsberg، لتصبح رابع أكبر شركة لصناعة البيرة في كندا وتنمي أعمالها العالمية في مجال المشروبات إلى أكثر من 500 مليون دولار أمريكي من الإيرادات السنوية المتوقعة في 25 دولة وأربع قارات",
-      "title_en": "Tilray Brands to Acquire Carlsberg’s Canadian Business, Becoming Canada's Fourth-Largest Brewer and Growing Its Global Beverage Business to Over US$500 Million in Expected Annualized Revenue Across 25 Countries and Four Continents",
-      "sentiment": "positive",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-18 | 04:00 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/18/3424310/0/en/tilray-brands-to-acquire-carlsberg-s-canadian-business-becoming-canada-s-fourth-largest-brewer-and-growing-its-global-beverage-business-to-over-us-500-million-in-expected-annualize.html"
-    },
-    {
-      "symbol": "DASTY",
-      "title": "تم تسمية Medidata كشركة رائدة في منصات البيانات والتحليلات السريرية لعلوم الحياة (D&A) لعام 2026 التابعة لمجموعة Everest Group PEAK Matrix® وحصلت على تصنيف \"Star Performance\" في منتجات التقاط البيانات الإلكترونية لعلوم الحياة (EDC) لعام 2026 PEAK Matrix® Assessment®",
-      "title_en": "Medidata Named a Leader in Everest Group’s 2026 Life Sciences Clinical Data & Analytics (D&A) Platforms PEAK Matrix® and Earns “Star Performer” Designation in 2026 Life Sciences Electronic Data Capture (EDC) Products PEAK Matrix® Assessment®",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-18 | 04:00 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/18/3424309/0/en/medidata-named-a-leader-in-everest-group-s-2026-life-sciences-clinical-data-analytics-d-a-platforms-peak-matrix-and-earns-star-performer-designation-in-2026-life-sciences-electroni.html"
-    },
-    {
-      "symbol": "DVN",
-      "title": "تعلن شركة Devon عن تحويل إلزامي لـ 8 1/8% من الأسهم المفضلة التراكمية الدائمة القابلة للتحويل من السلسلة A",
-      "title_en": "Devon Announces Mandatory Conversion of 8 1/8% Series A Cumulative Perpetual Convertible Preferred Stock",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-18 | 04:00 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/18/3424317/0/en/devon-announces-mandatory-conversion-of-8-1-8-series-a-cumulative-perpetual-convertible-preferred-stock.html"
-    },
-    {
-      "symbol": "SAIQ",
-      "title": "تخطط WISeSat.Space لإطلاق أقمار صناعية جديدة بعد التصلب الكمي في عام 2027 لتسريع نشر السحابة المدارية المكانية الكمومية (QSOC)",
-      "title_en": "WISeSat.Space Plans New Post-Quantum Hardened Satellite Launches in 2027 to Accelerate the Deployment of the Quantum Spatial Orbital Cloud (QSOC)",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-18 | 04:00 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/18/3424308/0/en/wisesat-space-plans-new-post-quantum-hardened-satellite-launches-in-2027-to-accelerate-the-deployment-of-the-quantum-spatial-orbital-cloud-qsoc.html"
-    },
-    {
-      "symbol": "GBFH",
-      "title": "تسلط شركة GBank Financial Holdings الضوء على إنجاز مدفوعات الألعاب بعد إطلاق BoltBetz في Terrible’s Gaming",
-      "title_en": "GBank Financial Holdings Highlights Gaming Payments Milestone Following BoltBetz Launch at Terrible’s Gaming",
-      "sentiment": "positive",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-18 | 04:00 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/18/3424311/0/en/gbank-financial-holdings-highlights-gaming-payments-milestone-following-boltbetz-launch-at-terrible-s-gaming.html"
     }
   ],
   "ipos": [
@@ -648,7 +652,7 @@
       "symbol": "JUNS",
       "company": "Jupiter Neurosciences Inc",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $4.02",
+      "priceRange": "السعر الحالي: $3.84",
       "exchange": "إدراج جديد",
       "float": "910K"
     },
@@ -661,10 +665,18 @@
       "float": "2.11M"
     },
     {
+      "symbol": "BGLC",
+      "company": "BioNexus Gene Lab Corp",
+      "date": "2026-12-18",
+      "priceRange": "السعر الحالي: $1.06",
+      "exchange": "إدراج جديد",
+      "float": "1.85M"
+    },
+    {
       "symbol": "BDRX",
       "company": "Biodexa Pharmaceuticals Plc ADR",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $1.69",
+      "priceRange": "السعر الحالي: $1.73",
       "exchange": "إدراج جديد",
       "float": "932.64M"
     },
@@ -672,7 +684,7 @@
       "symbol": "TKLF",
       "company": "Tokyo Lifestyle Co Ltd ADR",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $2.40",
+      "priceRange": "السعر الحالي: $2.39",
       "exchange": "إدراج جديد",
       "float": "4.00M"
     },
@@ -680,7 +692,7 @@
       "symbol": "WFF",
       "company": "WF Holding Ltd",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $0.78",
+      "priceRange": "السعر الحالي: $0.81",
       "exchange": "إدراج جديد",
       "float": "3.85M"
     },
@@ -693,98 +705,90 @@
       "float": "7.57M"
     },
     {
-      "symbol": "BGLC",
-      "company": "BioNexus Gene Lab Corp",
-      "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $0.81",
-      "exchange": "إدراج جديد",
-      "float": "1.85M"
-    },
-    {
       "symbol": "EUDA",
       "company": "Euda Health Holdings Limited",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $3.20",
+      "priceRange": "السعر الحالي: $3.22",
       "exchange": "إدراج جديد",
       "float": "1.76M"
-    },
-    {
-      "symbol": "CGTL",
-      "company": "Creative Global Technology Holdings Ltd",
-      "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $2.02",
-      "exchange": "إدراج جديد",
-      "float": "1.10M"
     },
     {
       "symbol": "MOBX",
       "company": "Mobix Labs Inc",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $1.48",
+      "priceRange": "السعر الحالي: $1.49",
       "exchange": "إدراج جديد",
       "float": "21.30M"
     },
     {
-      "symbol": "ZNB",
-      "company": "Zeta Network Group",
+      "symbol": "CGTL",
+      "company": "Creative Global Technology Holdings Ltd",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $1.53",
+      "priceRange": "السعر الحالي: $2.00",
       "exchange": "إدراج جديد",
-      "float": "620K"
-    },
-    {
-      "symbol": "ALPS",
-      "company": "ALPS Group Inc",
-      "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $1.50",
-      "exchange": "إدراج جديد",
-      "float": "9.69M"
+      "float": "1.10M"
     },
     {
       "symbol": "AZI",
       "company": "Autozi Internet Technology (Global) Ltd",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $5.22",
+      "priceRange": "السعر الحالي: $5.57",
       "exchange": "إدراج جديد",
       "float": "1.12M"
-    },
-    {
-      "symbol": "ATER",
-      "company": "Aterian Inc",
-      "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $3.48",
-      "exchange": "إدراج جديد",
-      "float": "198.08M"
-    },
-    {
-      "symbol": "GSIW",
-      "company": "Garden Stage Ltd",
-      "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $12.89",
-      "exchange": "إدراج جديد",
-      "float": "1.46M"
-    },
-    {
-      "symbol": "WBUY",
-      "company": "Webuy Global Ltd",
-      "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $0.54",
-      "exchange": "إدراج جديد",
-      "float": "2.54M"
     },
     {
       "symbol": "PARA",
       "company": "Parabolic Technologies Inc",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $2.05",
+      "priceRange": "السعر الحالي: $2.23",
       "exchange": "إدراج جديد",
-      "float": "430K"
+      "float": "2.06M"
+    },
+    {
+      "symbol": "AIFC",
+      "company": "AI Financial Corp",
+      "date": "2026-12-18",
+      "priceRange": "السعر الحالي: $2.59",
+      "exchange": "إدراج جديد",
+      "float": "139.24M"
+    },
+    {
+      "symbol": "EBON",
+      "company": "Ebang International Holdings Inc",
+      "date": "2026-12-18",
+      "priceRange": "السعر الحالي: $1.24",
+      "exchange": "إدراج جديد",
+      "float": "4.69M"
+    },
+    {
+      "symbol": "ATER",
+      "company": "Aterian Inc",
+      "date": "2026-12-18",
+      "priceRange": "السعر الحالي: $3.41",
+      "exchange": "إدراج جديد",
+      "float": "198.08M"
+    },
+    {
+      "symbol": "INHD",
+      "company": "Inno Holdings Inc",
+      "date": "2026-12-18",
+      "priceRange": "السعر الحالي: $1.84",
+      "exchange": "إدراج جديد",
+      "float": "3.07M"
+    },
+    {
+      "symbol": "PODC",
+      "company": "PodcastOne Inc",
+      "date": "2026-12-18",
+      "priceRange": "السعر الحالي: $1.98",
+      "exchange": "إدراج جديد",
+      "float": "6.38M"
     },
     {
       "symbol": "FTNT",
       "company": "Fortinet Inc",
       "date": "2026-12-18",
-      "priceRange": "أبرز تحرك Nasdaq-100 (8.97%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (8.88%)",
       "exchange": "Nasdaq-100",
       "float": "604.07M"
     },
@@ -792,7 +796,7 @@
       "symbol": "CRWD",
       "company": "Crowdstrike Holdings Inc",
       "date": "2026-12-18",
-      "priceRange": "أبرز تحرك Nasdaq-100 (8.92%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (8.54%)",
       "exchange": "Nasdaq-100",
       "float": "1.01B"
     },
@@ -800,7 +804,7 @@
       "symbol": "PANW",
       "company": "Palo Alto Networks Inc",
       "date": "2026-12-18",
-      "priceRange": "أبرز تحرك Nasdaq-100 (7.86%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (7.44%)",
       "exchange": "Nasdaq-100",
       "float": "811.98M"
     },
@@ -808,7 +812,7 @@
       "symbol": "APP",
       "company": "Applovin Corp",
       "date": "2026-12-18",
-      "priceRange": "أبرز تحرك Nasdaq-100 (6.69%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (6.67%)",
       "exchange": "Nasdaq-100",
       "float": "272.87M"
     },
@@ -816,7 +820,7 @@
       "symbol": "PLTR",
       "company": "Palantir Technologies Inc",
       "date": "2026-12-18",
-      "priceRange": "أبرز تحرك Nasdaq-100 (5.25%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (5.35%)",
       "exchange": "Nasdaq-100",
       "float": "2.22B"
     },
@@ -824,7 +828,7 @@
       "symbol": "CRWV",
       "company": "CoreWeave Inc",
       "date": "2026-12-18",
-      "priceRange": "أبرز تحرك Nasdaq-100 (4.50%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (4.92%)",
       "exchange": "Nasdaq-100",
       "float": "390.78M"
     },
@@ -832,17 +836,17 @@
       "symbol": "CSCO",
       "company": "Cisco Systems Inc",
       "date": "2026-12-18",
-      "priceRange": "أبرز تحرك Nasdaq-100 (4.08%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (4.57%)",
       "exchange": "Nasdaq-100",
       "float": "3.58B"
     },
     {
-      "symbol": "TMUS",
-      "company": "T-Mobile US Inc",
+      "symbol": "AXON",
+      "company": "Axon Enterprise Inc",
       "date": "2026-12-18",
-      "priceRange": "أبرز تحرك Nasdaq-100 (3.74%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (4.33%)",
       "exchange": "Nasdaq-100",
-      "float": "455.03M"
+      "float": "77.85M"
     }
   ],
   "earnings": []
