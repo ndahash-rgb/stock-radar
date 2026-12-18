@@ -1,7 +1,7 @@
 {
   "date": "2026-12-18",
   "ny_date": "2026-12-18",
-  "updated_at": "2026-12-18 | 02:14 PM بتوقيت السعودية (بري-ماركت (Pre-Market))",
+  "updated_at": "2026-12-18 | 02:58 PM بتوقيت السعودية (بري-ماركت (Pre-Market))",
   "session": "بري-ماركت (Pre-Market)",
   "challenge_started_ts": 1797529267,
   "challenge_started_at": "2026-12-17 | 08:41 PM بتوقيت السعودية",
@@ -10,7 +10,7 @@
       "symbol": "YMAT",
       "name": "J-Star Holding Co., Ltd.",
       "price": 1.56,
-      "dollar_vol": 17843.28,
+      "dollar_vol": 25679.16,
       "track": "pivot",
       "status": "تطرف بيعي حاد (ذيل سفلي / مطرقة + جفاف سيولة + تباطؤ MACD)",
       "session": "pre",
@@ -21,12 +21,12 @@
       "room_pct": 48.2,
       "rsi": 11.7,
       "ma20": 5.294,
-      "vwap": 1.578,
+      "vwap": 1.575,
       "rvol": 0.5,
       "macd_bullish": true,
       "red_flag": false,
       "float": "1.78M",
-      "volume": "11K",
+      "volume": "16K",
       "float_rotation": 0.01,
       "r1": 2.22,
       "breakdown_head": 2.22,
@@ -39,7 +39,7 @@
       "target20": 1.798,
       "target30": 1.947,
       "sector": "Producer Manufacturing",
-      "scanned_at": "02:15 PM",
+      "scanned_at": "02:58 PM",
       "news": [
         {
           "title": "شركة جي ستار القابضة المحدودة تستعيد التزامها بالحد الأدنى لمتطلبات الأسهم العامة في بورصة ناسداك",
@@ -71,82 +71,11 @@
       "borrow_fee": "395.1%",
       "borrow_fee_num": 395.1,
       "score": 100.0,
-      "ema9_5m": 1.568,
+      "ema9_5m": 1.569,
       "intraday_5m_bonus": 7.0,
       "confidence_pct": 90,
       "confidence_grade": "A+ (ارتكاز مكتمل)",
-      "forecast": "توقع ارتداد فني مدعوماً بمحفز خبري إيجابي نحو $1.798 (+20%) ومقاومة $2.22 (مساحة مفتوحة +48% قبل أول مقاومة)، بشرط تماسك الطلب قرب $1.498 وعدم كسر وقف $1.378. (⚠️ سيولة جافة - استخدم أمر محدد Limit)"
-    },
-    {
-      "symbol": "PRZO",
-      "name": "ParaZero Technologies Ltd.",
-      "price": 2.09,
-      "dollar_vol": 102745.69,
-      "track": "pivot",
-      "status": "تطرف بيعي حاد (شمعة دوجي + جفاف سيولة + تباطؤ MACD)",
-      "session": "pre",
-      "is_ipo_today": true,
-      "unusual_vol_signal": false,
-      "power_hour": false,
-      "has_catalyst": false,
-      "room_pct": 59.2,
-      "rsi": 19.3,
-      "ma20": 5.462,
-      "vwap": 2.079,
-      "rvol": 0.95,
-      "macd_bullish": true,
-      "red_flag": false,
-      "float": "1.49M",
-      "volume": "52K",
-      "float_rotation": 0.03,
-      "r1": 3.04,
-      "breakdown_head": 3.04,
-      "former_runner": true,
-      "max_spike": 44.0,
-      "ce_exchange": "nasdaq",
-      "entry": 1.91,
-      "stop": 1.757,
-      "target10": 2.101,
-      "target20": 2.292,
-      "target30": 2.483,
-      "sector": "Electronic Technology",
-      "scanned_at": "12:44 PM",
-      "news": [
-        {
-          "title": "تتلقى ParaZero أول طلب من DefendAir من الوكالة الفيدرالية الأمريكية، مما يشير إلى الدخول إلى سوق مكافحة الطائرات بدون طيار في الولايات المتحدة",
-          "title_en": "ParaZero Receives First DefendAir Order from U.S. Federal Agency, Marking Entry into the U.S. Counter-UAS Market",
-          "sentiment": "positive",
-          "publisher": "GlobeNewswire Inc.",
-          "published_at": "2026-08-25 | 03:18 PM",
-          "link": "https://www.globenewswire.com/news-release/2026/08/25/3350425/0/en/parazero-receives-first-defendair-order-from-u-s-federal-agency-marking-entry-into-the-u-s-counter-uas-market.html"
-        },
-        {
-          "title": "تقدم ParaZero وAxon Vision تكوين ForceField الجديد المضاد للطائرات بدون طيار مع اعتراض DefendAir Net-Based",
-          "title_en": "ParaZero and Axon Vision Introduce New ForceField Counter-UAS Configuration with DefendAir Net-Based Interception",
-          "sentiment": "positive",
-          "publisher": "GlobeNewswire Inc.",
-          "published_at": "2026-07-27 | 02:55 PM",
-          "link": "https://www.globenewswire.com/news-release/2026/07/27/3333431/0/en/ParaZero-and-Axon-Vision-Introduce-New-ForceField-Counter-UAS-Configuration-with-DefendAir-Net-Based-Interception.html"
-        },
-        {
-          "title": "وحدة الأعمال الثالثة لشركة الدفاع العالمية من المستوى الأول ومقرها إسرائيل تقدم طلب شراء DefendAir Net Pod مع ParaZero",
-          "title_en": "Third Business Unit of Tier-1 Israeli-Based Global Defense Company Places DefendAir Net Pod Order with ParaZero",
-          "sentiment": "positive",
-          "publisher": "GlobeNewswire Inc.",
-          "published_at": "2026-07-24 | 03:55 PM",
-          "link": "https://www.globenewswire.com/news-release/2026/07/24/3332850/0/en/Third-Business-Unit-of-Tier-1-Israeli-Based-Global-Defense-Company-Places-DefendAir-Net-Pod-Order-with-ParaZero.html"
-        }
-      ],
-      "short_avail": "60K",
-      "short_avail_num": 60000,
-      "borrow_fee": "3.9%",
-      "borrow_fee_num": 3.9,
-      "score": 96.0,
-      "ema9_5m": 2.09,
-      "intraday_5m_bonus": 7.0,
-      "confidence_pct": 88,
-      "confidence_grade": "A+ (ارتكاز مكتمل)",
-      "forecast": "توقع ارتداد فني نحو $2.292 (+20%) ومقاومة $3.04 (مساحة مفتوحة +59% قبل أول مقاومة)، بشرط تماسك الطلب قرب $1.91 وعدم كسر وقف $1.757."
+      "forecast": "توقع ارتداد فني مدعوماً بمحفز خبري إيجابي نحو $1.798 (+20%) ومقاومة $2.22 (مساحة مفتوحة +48% قبل أول مقاومة)، بشرط تماسك الطلب قرب $1.498 وعدم كسر وقف $1.378."
     },
     {
       "symbol": "ZYN",
@@ -193,6 +122,136 @@
       "confidence_pct": 88,
       "confidence_grade": "A+ (ارتكاز مكتمل)",
       "forecast": "توقع ارتداد فني نحو $2.972 (+20%) ومقاومة $3.148 (مساحة مفتوحة +27% قبل أول مقاومة)، بشرط تماسك الطلب قرب $2.477 وعدم كسر وقف $2.279."
+    },
+    {
+      "symbol": "ONCO",
+      "name": "Onconetix Inc",
+      "price": 1.09,
+      "dollar_vol": 9001.22,
+      "track": "pivot",
+      "status": "تطرف بيعي حاد (شمعة دوجي + جفاف سيولة + تباطؤ MACD)",
+      "session": "pre",
+      "is_ipo_today": false,
+      "unusual_vol_signal": false,
+      "power_hour": false,
+      "has_catalyst": false,
+      "room_pct": 23.3,
+      "rsi": 9.1,
+      "ma20": 2.183,
+      "vwap": 1.067,
+      "rvol": 0.34,
+      "macd_bullish": true,
+      "red_flag": false,
+      "float": "769K",
+      "volume": "8K",
+      "float_rotation": 0.01,
+      "r1": 1.29,
+      "breakdown_head": 1.29,
+      "former_runner": true,
+      "max_spike": 68.0,
+      "ce_exchange": "nasdaq",
+      "entry": 1.046,
+      "stop": 0.962,
+      "target10": 1.151,
+      "target20": 1.255,
+      "target30": 1.36,
+      "sector": "Biotechnology",
+      "scanned_at": "02:58 PM",
+      "news": [
+        {
+          "title": "Veru: 3 نقاط رئيسية للمستثمرين على المدى الطويل",
+          "title_en": "Veru: 3 Key Takeaways for Long-Term Investors",
+          "sentiment": "neutral",
+          "publisher": "The Motley Fool",
+          "published_at": "2026-12-10 | 05:07 PM",
+          "link": "https://www.fool.com/earnings/takeaways/2026/12/10/veru-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+        },
+        {
+          "title": "Onconetix تسلط الضوء على شراكة Realbotix مع Bloom Services لإطلاق طيار بريطاني يستخدم الروبوتات البشرية لمكافحة العزلة الاجتماعية لكبار السن",
+          "title_en": "Onconetix Highlights Realbotix Partnership with Bloom Services to Launch UK Pilot Using Humanoid Robots to Combat Elderly Social Isolation",
+          "sentiment": "positive",
+          "publisher": "GlobeNewswire Inc.",
+          "published_at": "2026-07-07 | 04:00 PM",
+          "link": "https://www.globenewswire.com/news-release/2026/07/07/3323233/0/en/Onconetix-Highlights-Realbotix-Partnership-with-Bloom-Services-to-Launch-UK-Pilot-Using-Humanoid-Robots-to-Combat-Elderly-Social-Isolation.html"
+        },
+        {
+          "title": "ارتفع سهم Onconetix (ONCO) بأكثر من 23٪ بين عشية وضحاها: لماذا يتحرك؟",
+          "title_en": "Onconetix (ONCO) Stock Surges Over 23% Overnight: Why Is It Moving?",
+          "sentiment": "neutral",
+          "publisher": "Benzinga",
+          "published_at": "2026-05-19 | 10:03 AM",
+          "link": "https://www.benzinga.com/markets/equities/26/05/52654323/onconetix-onco-stock-surges-over-23-overnight-why-is-it-moving?utm_source=benzinga_taxonomy&utm_medium=rss_feed_free&utm_content=taxonomy_rss&utm_campaign=channel"
+        }
+      ],
+      "short_avail": "250K",
+      "short_avail_num": 250000,
+      "borrow_fee": "82.1%",
+      "borrow_fee_num": 82.1,
+      "score": 94.0,
+      "ema9_5m": 1.08,
+      "intraday_5m_bonus": 7.0,
+      "confidence_pct": 87,
+      "confidence_grade": "A+ (ارتكاز مكتمل)",
+      "forecast": "توقع ارتداد فني نحو $1.255 (+20%) ومقاومة $1.29 (مساحة مفتوحة +23% قبل أول مقاومة)، بشرط تماسك الطلب قرب $1.046 وعدم كسر وقف $0.962. (⚠️ سيولة جافة - استخدم أمر محدد Limit)"
+    },
+    {
+      "symbol": "MSTZ",
+      "name": "MSTZ",
+      "price": 12.21,
+      "dollar_vol": 8264533.86,
+      "track": "momentum",
+      "status": "بداية انطلاقة زخم (+12%)",
+      "session": "pre",
+      "is_ipo_today": false,
+      "unusual_vol_signal": false,
+      "power_hour": false,
+      "has_catalyst": false,
+      "room_pct": 19.9,
+      "rsi": 68.6,
+      "ma20": 9.05,
+      "vwap": 12.104,
+      "rvol": 0.03,
+      "macd_bullish": true,
+      "red_flag": false,
+      "float": "—",
+      "volume": "677K",
+      "float_rotation": 0.0,
+      "r1": 14.42,
+      "breakdown_head": null,
+      "former_runner": true,
+      "max_spike": 35.0,
+      "ce_exchange": "nasdaq",
+      "entry": 12.104,
+      "stop": 11.378,
+      "target10": 13.314,
+      "target20": 14.525,
+      "target30": 15.735,
+      "sector": "غير محدد",
+      "scanned_at": "01:28 PM",
+      "news": [
+        {
+          "title": "صناديق الاستثمار المتداولة ذات الرافعة المالية الأفضل أداءً لشهر نوفمبر",
+          "title_en": "Best-Performing Leveraged ETFs of November",
+          "sentiment": "positive",
+          "publisher": "Zacks Investment Research",
+          "published_at": "2026-12-03 | 06:00 PM",
+          "link": "https://www.zacks.com/stock/news/3039485/best-performing-leveraged-etfs-of-november?cid=CS-ZC-FT-etf_news_and_commentary-3039485"
+        }
+      ],
+      "short_avail": "90K",
+      "short_avail_num": 90000,
+      "borrow_fee": "11.7%",
+      "borrow_fee_num": 11.7,
+      "score": 81.5,
+      "ema9_5m": 12.093,
+      "intraday_5m_bonus": 14.5,
+      "confidence_pct": 82,
+      "confidence_grade": "A (زخم قوي)",
+      "forecast": "توقع استمرار الموجة نحو هدف $14.525 (+20%) (مساحة مفتوحة +20% قبل أول مقاومة)، بشرط الثبات أعلى VWAP ($12.104) بوقف رشيق عند $11.378 (-6%).",
+      "early_5m_ignition": true,
+      "vol_spike_5m": 4.7,
+      "boring_base_breakout": true,
+      "rot_15m_pct": 0.0
     },
     {
       "symbol": "GPRK",
@@ -254,8 +313,8 @@
           "link": "https://www.benzinga.com/pressreleases/25/08/g46850880/gran-tierra-energy-acquires-strategic-assets-in-ecuadors-oriente-basin"
         }
       ],
-      "short_avail": "200K",
-      "short_avail_num": 200000,
+      "short_avail": "250K",
+      "short_avail_num": 250000,
       "borrow_fee": "14.3%",
       "borrow_fee_num": 14.3,
       "score": 78.5,
@@ -268,61 +327,6 @@
       "vol_spike_5m": 13.6,
       "boring_base_breakout": false,
       "rot_15m_pct": 0.4
-    },
-    {
-      "symbol": "MSTZ",
-      "name": "MSTZ",
-      "price": 12.21,
-      "dollar_vol": 8264533.86,
-      "track": "momentum",
-      "status": "بداية انطلاقة زخم (+12%)",
-      "session": "pre",
-      "is_ipo_today": false,
-      "unusual_vol_signal": false,
-      "power_hour": false,
-      "has_catalyst": false,
-      "room_pct": 19.9,
-      "rsi": 68.6,
-      "ma20": 9.05,
-      "vwap": 12.113,
-      "rvol": 0.03,
-      "macd_bullish": true,
-      "red_flag": false,
-      "float": "—",
-      "volume": "677K",
-      "float_rotation": 0.0,
-      "r1": 14.42,
-      "breakdown_head": null,
-      "former_runner": true,
-      "max_spike": 35.0,
-      "ce_exchange": "nasdaq",
-      "entry": 12.113,
-      "stop": 11.386,
-      "target10": 13.324,
-      "target20": 14.536,
-      "target30": 15.747,
-      "sector": "غير محدد",
-      "scanned_at": "01:28 PM",
-      "news": [
-        {
-          "title": "صناديق الاستثمار المتداولة ذات الرافعة المالية الأفضل أداءً لشهر نوفمبر",
-          "title_en": "Best-Performing Leveraged ETFs of November",
-          "sentiment": "positive",
-          "publisher": "Zacks Investment Research",
-          "published_at": "2026-12-03 | 06:00 PM",
-          "link": "https://www.zacks.com/stock/news/3039485/best-performing-leveraged-etfs-of-november?cid=CS-ZC-FT-etf_news_and_commentary-3039485"
-        }
-      ],
-      "short_avail": "0",
-      "short_avail_num": 0,
-      "borrow_fee": "—",
-      "borrow_fee_num": null,
-      "score": 75.5,
-      "ema9_5m": 12.103,
-      "intraday_5m_bonus": 4.5,
-      "confidence_pct": 80,
-      "confidence_grade": "A (زخم قوي)",
-      "forecast": "توقع استمرار الموجة نحو هدف $14.536 (+20%) (مساحة مفتوحة +20% قبل أول مقاومة)، بشرط الثبات أعلى VWAP ($12.113) بوقف رشيق عند $11.386 (-6%)."
     },
     {
       "symbol": "DGNX",
@@ -357,7 +361,7 @@
       "target20": 5.986,
       "target30": 6.484,
       "sector": "Technology Services",
-      "scanned_at": "02:15 PM",
+      "scanned_at": "02:58 PM",
       "news": [
         {
           "title": "تعلن شركة Diginex Limited عن توحيد أسهمها العادية بنسبة 10 مقابل 1 وتغيير CUSIP",
@@ -398,6 +402,30 @@
   ],
   "history": [
     {
+      "symbol": "ONCO",
+      "track": "pivot",
+      "session": "pre",
+      "session_label": "بري-ماركت",
+      "date": "2026-12-18",
+      "ny_date": "2026-12-18",
+      "scanned_at": "02:58 PM",
+      "scanned_ts": 1797595165,
+      "signal_price": 1.09,
+      "entry": 1.046,
+      "ref_price": 1.09,
+      "filled_at_entry": false,
+      "be_armed": false,
+      "stop": 1.003,
+      "target10": 1.199,
+      "target20": 1.308,
+      "target30": 1.417,
+      "current_price": 1.09,
+      "change_pct": 0.0,
+      "max_pct": 0.0,
+      "status": "نشط",
+      "closed": false
+    },
+    {
       "symbol": "MSTZ",
       "track": "momentum",
       "session": "pre",
@@ -415,8 +443,8 @@
       "target10": 13.23,
       "target20": 14.432,
       "target30": 15.635,
-      "current_price": 12.052,
-      "change_pct": 0.2,
+      "current_price": 12.08,
+      "change_pct": 0.4,
       "max_pct": 2.1,
       "status": "نشط",
       "closed": false
@@ -559,9 +587,9 @@
       "target10": 1.166,
       "target20": 1.272,
       "target30": 1.378,
-      "current_price": 1.063,
-      "change_pct": 0.3,
-      "max_pct": 0.3,
+      "current_price": 1.07,
+      "change_pct": 0.9,
+      "max_pct": 0.9,
       "status": "نشط",
       "closed": false
     },
@@ -607,8 +635,8 @@
       "target10": 2.189,
       "target20": 2.388,
       "target30": 2.587,
-      "current_price": 2.09,
-      "change_pct": 5.0,
+      "current_price": 2.03,
+      "change_pct": 2.0,
       "max_pct": 5.0,
       "status": "نشط",
       "closed": false
@@ -775,8 +803,8 @@
       "target10": 1.188,
       "target20": 1.296,
       "target30": 1.404,
-      "current_price": 1.063,
-      "change_pct": -1.6,
+      "current_price": 1.07,
+      "change_pct": -0.9,
       "max_pct": 0.9,
       "status": "نشط",
       "closed": false
@@ -1233,15 +1261,23 @@
       "symbol": "BDRX",
       "company": "Biodexa Pharmaceuticals Plc ADR",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $2.21",
+      "priceRange": "السعر الحالي: $2.06",
       "exchange": "إدراج جديد",
       "float": "932.64M"
+    },
+    {
+      "symbol": "TKLF",
+      "company": "Tokyo Lifestyle Co Ltd ADR",
+      "date": "2026-12-18",
+      "priceRange": "السعر الحالي: $2.33",
+      "exchange": "إدراج جديد",
+      "float": "4.00M"
     },
     {
       "symbol": "CNEY",
       "company": "CN Energy Group Inc",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $4.20",
+      "priceRange": "السعر الحالي: $4.00",
       "exchange": "إدراج جديد",
       "float": "7.57M"
     },
@@ -1249,47 +1285,23 @@
       "symbol": "CGTL",
       "company": "Creative Global Technology Holdings Ltd",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $1.96",
+      "priceRange": "السعر الحالي: $1.91",
       "exchange": "إدراج جديد",
       "float": "1.10M"
     },
     {
-      "symbol": "STKS",
-      "company": "ONE Group Hospitality Inc",
+      "symbol": "RDHL",
+      "company": "Redhill Biopharma Ltd ADR",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $0.93",
+      "priceRange": "السعر الحالي: $0.47",
       "exchange": "إدراج جديد",
-      "float": "20.00M"
-    },
-    {
-      "symbol": "TKLF",
-      "company": "Tokyo Lifestyle Co Ltd ADR",
-      "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $1.83",
-      "exchange": "إدراج جديد",
-      "float": "4.00M"
-    },
-    {
-      "symbol": "OWLS",
-      "company": "OBOOK Holdings Inc",
-      "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $0.86",
-      "exchange": "إدراج جديد",
-      "float": "17.05M"
-    },
-    {
-      "symbol": "SRTM",
-      "company": "Stratum Holdings Corp",
-      "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $0.09",
-      "exchange": "إدراج جديد",
-      "float": "430K"
+      "float": "7.90M"
     },
     {
       "symbol": "YSXT",
       "company": "Ysx Tech Co Ltd",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $1.08",
+      "priceRange": "السعر الحالي: $1.05",
       "exchange": "إدراج جديد",
       "float": "13.41M"
     },
@@ -1302,20 +1314,20 @@
       "float": "1.31M"
     },
     {
-      "symbol": "RDHL",
-      "company": "Redhill Biopharma Ltd ADR",
+      "symbol": "MOBX",
+      "company": "Mobix Labs Inc",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $0.43",
+      "priceRange": "السعر الحالي: $1.23",
       "exchange": "إدراج جديد",
-      "float": "7.90M"
+      "float": "21.30M"
     },
     {
-      "symbol": "ACRS",
-      "company": "Aclaris Therapeutics Inc",
+      "symbol": "APXC",
+      "company": "Apex Critical Metals Corp ADR",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $4.80",
+      "priceRange": "السعر الحالي: $3.63",
       "exchange": "إدراج جديد",
-      "float": "119.67M"
+      "float": "16.67M"
     },
     {
       "symbol": "AIRE",
@@ -1334,20 +1346,44 @@
       "float": "17.91M"
     },
     {
+      "symbol": "PLUR",
+      "company": "Pluri Inc",
+      "date": "2026-12-18",
+      "priceRange": "السعر الحالي: $1.06",
+      "exchange": "إدراج جديد",
+      "float": "9.49M"
+    },
+    {
+      "symbol": "RYOJ",
+      "company": "rYojbaba Co Ltd",
+      "date": "2026-12-18",
+      "priceRange": "السعر الحالي: $2.13",
+      "exchange": "إدراج جديد",
+      "float": "2.30M"
+    },
+    {
+      "symbol": "TROO",
+      "company": "TROOPS Inc",
+      "date": "2026-12-18",
+      "priceRange": "السعر الحالي: $3.89",
+      "exchange": "إدراج جديد",
+      "float": "48.91M"
+    },
+    {
       "symbol": "HOLO",
       "company": "MicroCloud Hologram Inc",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $1.35",
+      "priceRange": "السعر الحالي: $1.34",
       "exchange": "إدراج جديد",
       "float": "22.30M"
     },
     {
-      "symbol": "LIMN",
-      "company": "Liminatus Pharma Inc",
+      "symbol": "RML",
+      "company": "Resolution Minerals Ltd ADR",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $4.84",
+      "priceRange": "السعر الحالي: $3.80",
       "exchange": "إدراج جديد",
-      "float": "780K"
+      "float": "11.20M"
     },
     {
       "symbol": "MTCH",
@@ -1358,26 +1394,18 @@
       "float": "227.51M"
     },
     {
-      "symbol": "KXIN",
-      "company": "Kaixin Holdings",
+      "symbol": "FMND",
+      "company": "Formind Group Inc",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $4.66",
+      "priceRange": "السعر الحالي: $6.20",
       "exchange": "إدراج جديد",
-      "float": "42.13M"
-    },
-    {
-      "symbol": "BVC",
-      "company": "BitVentures Ltd",
-      "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $5.29",
-      "exchange": "إدراج جديد",
-      "float": "2.65M"
+      "float": "510K"
     },
     {
       "symbol": "MRNA",
       "company": "Moderna Inc",
       "date": "2026-12-18",
-      "priceRange": "أبرز تحرك Nasdaq-100 (2.22%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (2.55%)",
       "exchange": "Nasdaq-100",
       "float": "363.34M"
     },
@@ -1385,9 +1413,17 @@
       "symbol": "PANW",
       "company": "Palo Alto Networks Inc",
       "date": "2026-12-18",
-      "priceRange": "أبرز تحرك Nasdaq-100 (1.83%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (2.30%)",
       "exchange": "Nasdaq-100",
       "float": "811.98M"
+    },
+    {
+      "symbol": "CRWD",
+      "company": "Crowdstrike Holdings Inc",
+      "date": "2026-12-18",
+      "priceRange": "أبرز تحرك Nasdaq-100 (2.24%)",
+      "exchange": "Nasdaq-100",
+      "float": "1.01B"
     },
     {
       "symbol": "PCAR",
@@ -1398,36 +1434,28 @@
       "float": "516.21M"
     },
     {
-      "symbol": "CRWD",
-      "company": "Crowdstrike Holdings Inc",
+      "symbol": "MAR",
+      "company": "Marriott International Inc",
       "date": "2026-12-18",
-      "priceRange": "أبرز تحرك Nasdaq-100 (1.79%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (1.53%)",
       "exchange": "Nasdaq-100",
-      "float": "1.01B"
+      "float": "189.16M"
     },
     {
-      "symbol": "REGN",
-      "company": "Regeneron Pharmaceuticals Inc",
+      "symbol": "MSFT",
+      "company": "Microsoft Corp",
       "date": "2026-12-18",
-      "priceRange": "أبرز تحرك Nasdaq-100 (1.23%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (1.07%)",
       "exchange": "Nasdaq-100",
-      "float": "96.23M"
+      "float": "7.42B"
     },
     {
-      "symbol": "CMCSA",
-      "company": "Comcast Corp",
+      "symbol": "FTNT",
+      "company": "Fortinet Inc",
       "date": "2026-12-18",
-      "priceRange": "أبرز تحرك Nasdaq-100 (1.21%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (0.99%)",
       "exchange": "Nasdaq-100",
-      "float": "3.50B"
-    },
-    {
-      "symbol": "MNST",
-      "company": "Monster Beverage Corp",
-      "date": "2026-12-18",
-      "priceRange": "أبرز تحرك Nasdaq-100 (1.12%)",
-      "exchange": "Nasdaq-100",
-      "float": "697.42M"
+      "float": "604.07M"
     }
   ],
   "earnings": []
