@@ -1,7 +1,7 @@
 {
   "date": "2026-12-18",
   "ny_date": "2026-12-17",
-  "updated_at": "2026-12-18 | 04:39 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "updated_at": "2026-12-18 | 05:24 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "challenge_started_ts": 1797529267,
   "challenge_started_at": "2026-12-17 | 08:41 PM بتوقيت السعودية",
@@ -39,7 +39,7 @@
       "target20": 1.924,
       "target30": 2.084,
       "sector": "Technology Services",
-      "scanned_at": "04:40 AM",
+      "scanned_at": "05:24 AM",
       "news": [
         {
           "title": "تطلق OpenReel تقنية OpenReel AI لتحويل التسجيلات الموجودة إلى فيديو نهائي خاص بالعلامة التجارية",
@@ -58,8 +58,8 @@
           "link": "https://www.benzinga.com/pressreleases/25/08/g46856077/skydance-media-announces-full-slate-of-board-designees-for-paramount"
         }
       ],
-      "short_avail": "5K",
-      "short_avail_num": 5000,
+      "short_avail": "3K",
+      "short_avail_num": 3000,
       "borrow_fee": "58.3%",
       "borrow_fee_num": 58.3,
       "score": 93.0,
@@ -70,10 +70,10 @@
       "forecast": "توقع ارتداد فني نحو $1.924 (+20%) ومقاومة $2.5 (مساحة مفتوحة +56% قبل أول مقاومة)، بشرط تماسك الطلب قرب $1.603 وعدم كسر وقف $1.475."
     },
     {
-      "symbol": "ABTS",
-      "name": "Abits Group Inc",
-      "price": 0.75,
-      "dollar_vol": 29602.5,
+      "symbol": "SOWG",
+      "name": "Sow Good Inc.",
+      "price": 1.05,
+      "dollar_vol": 20913.9,
       "track": "pivot",
       "status": "تطرف بيعي حاد (شمعة دوجي + جفاف سيولة + تباطؤ MACD)",
       "session": "closed",
@@ -81,64 +81,64 @@
       "unusual_vol_signal": false,
       "power_hour": false,
       "has_catalyst": false,
-      "room_pct": 23.1,
-      "rsi": 5.2,
-      "ma20": 2.413,
-      "vwap": 0.761,
-      "rvol": 0.02,
+      "room_pct": 23.2,
+      "rsi": 12.6,
+      "ma20": 1.792,
+      "vwap": 1.051,
+      "rvol": 0.64,
       "macd_bullish": true,
       "red_flag": false,
-      "float": "120K",
-      "volume": "39K",
-      "float_rotation": 0.33,
-      "r1": 0.886,
-      "breakdown_head": 0.886,
+      "float": "15.43M",
+      "volume": "20K",
+      "float_rotation": 0.0,
+      "r1": 1.25,
+      "breakdown_head": 1.25,
       "former_runner": true,
-      "max_spike": 93.0,
+      "max_spike": 40.0,
       "ce_exchange": "nasdaq",
-      "entry": 0.72,
-      "stop": 0.662,
-      "target10": 0.792,
-      "target20": 0.864,
-      "target30": 0.936,
-      "sector": "Technology Services",
-      "scanned_at": "04:40 AM",
+      "entry": 1.015,
+      "stop": 0.934,
+      "target10": 1.117,
+      "target20": 1.218,
+      "target30": 1.319,
+      "sector": "Consumer Non-Durables",
+      "scanned_at": "05:24 AM",
       "news": [
         {
-          "title": "تعلن ABITS GROUP Inc عن نتائج مالية غير مدققة للنصف الأول من عام 2026",
-          "title_en": "ABITS GROUP Inc Reports Unaudited Financial Results for the First Half of 2026",
+          "title": "انخفض سهم \"Sow Good\" (SOWG) بنسبة 59% بعد ساعات العمل - وإليك السبب",
+          "title_en": "Sow Good (SOWG) Stock Plunges 59% After Hours — Here's Why",
           "sentiment": "negative",
-          "publisher": "GlobeNewswire Inc.",
-          "published_at": "2026-10-16 | 12:00 AM",
-          "link": "https://www.globenewswire.com/news-release/2026/10/15/3382170/0/en/abits-group-inc-reports-unaudited-financial-results-for-the-first-half-of-2026.html"
+          "publisher": "Benzinga",
+          "published_at": "2026-04-01 | 09:31 AM",
+          "link": "https://www.benzinga.com/markets/equities/26/04/51590582/sow-good-sowg-stock-plunges-59-after-hours-heres-why?utm_source=benzinga_taxonomy&utm_medium=rss_feed_free&utm_content=taxonomy_rss&utm_campaign=channel"
         },
         {
-          "title": "تحصل شركة Abits Group Inc على قرض لتوسيع ممفيس ومضاعفة قدرة التعدين بحلول أوائل أبريل 2025",
-          "title_en": "Abits Group Inc Secures Loan for Memphis Expansion, Doubling Mining Capacity by Early April 2025",
-          "sentiment": "positive",
-          "publisher": "GlobeNewswire Inc.",
-          "published_at": "2025-03-19 | 01:00 PM",
-          "link": "https://www.globenewswire.com/news-release/2025/03/19/3045190/0/en/Abits-Group-Inc-Secures-Loan-for-Memphis-Expansion-Doubling-Mining-Capacity-by-Early-April-2025.html"
+          "title": "Sow Good (SOWG) نص مكالمة أرباح الربع الثالث لعام 2025",
+          "title_en": "Sow Good (SOWG) Q3 2025 Earnings Call Transcript",
+          "sentiment": "negative",
+          "publisher": "The Motley Fool",
+          "published_at": "2025-11-14 | 06:35 PM",
+          "link": "https://www.fool.com/earnings/call-transcripts/2025/11/14/sow-good-sowg-q3-2025-earnings-call-transcript/?source=iedfolrf0000001"
         },
         {
-          "title": "تعلن شركة Abits Group Inc عن تغييرات في الأسهم المصرح بها وتوحيد الأسهم",
-          "title_en": "Abits Group Inc Announces Changes of the Authorized Shares and Share Consolidation",
-          "sentiment": "positive",
+          "title": "ازرع جيدًا لعقد مكالمة جماعية للربع الثالث من عام 2025 يوم الجمعة 14 نوفمبر 2025 الساعة 10:00 صباحًا بالتوقيت الشرقي",
+          "title_en": "Sow Good to Hold Third Quarter 2025 Conference Call on Friday, November 14, 2025 at 10:00 a.m. ET",
+          "sentiment": "neutral",
           "publisher": "GlobeNewswire Inc.",
-          "published_at": "2025-03-06 | 01:00 AM",
-          "link": "https://www.globenewswire.com/news-release/2025/03/05/3037803/0/en/Abits-Group-Inc-Announces-Changes-of-the-Authorized-Shares-and-Share-Consolidation.html"
+          "published_at": "2025-10-31 | 03:00 PM",
+          "link": "https://www.globenewswire.com/news-release/2025/10/31/3178271/0/en/Sow-Good-to-Hold-Third-Quarter-2025-Conference-Call-on-Friday-November-14-2025-at-10-00-a-m-ET.html"
         }
       ],
-      "short_avail": "10K",
-      "short_avail_num": 10000,
-      "borrow_fee": "119.3%",
-      "borrow_fee_num": 119.3,
-      "score": 89.0,
-      "ema9_5m": 0.751,
+      "short_avail": "50K",
+      "short_avail_num": 50000,
+      "borrow_fee": "7.0%",
+      "borrow_fee_num": 7.0,
+      "score": 90.0,
+      "ema9_5m": 1.049,
       "intraday_5m_bonus": 7.0,
-      "confidence_pct": 85,
+      "confidence_pct": 86,
       "confidence_grade": "A+ (ارتكاز مكتمل)",
-      "forecast": "توقع ارتداد فني نحو $0.864 (+20%) ومقاومة $0.886 (مساحة مفتوحة +23% قبل أول مقاومة)، بشرط تماسك الطلب قرب $0.72 وعدم كسر وقف $0.662."
+      "forecast": "توقع ارتداد فني نحو $1.218 (+20%) ومقاومة $1.25 (مساحة مفتوحة +23% قبل أول مقاومة)، بشرط تماسك الطلب قرب $1.015 وعدم كسر وقف $0.934."
     },
     {
       "symbol": "MTVA",
@@ -173,7 +173,7 @@
       "target20": 1.048,
       "target30": 1.398,
       "sector": "Health Technology",
-      "scanned_at": "04:40 AM",
+      "scanned_at": "05:24 AM",
       "news": [
         {
           "title": "تقديم عرض تقديمي في مؤتمر النمو الناشئ 98، اليوم الأول في 9 ديسمبر؛ سجل للبث المباشر",
@@ -200,16 +200,62 @@
           "link": "https://www.globenewswire.com/news-release/2026/10/21/3385077/0/en/metabolic-dysfunction-associated-steatohepatitis-clinical-trial-and-competitive-landscape-expands-as-180-companies-target-new-treatment-options-delveinsight.html"
         }
       ],
-      "short_avail": "10K",
-      "short_avail_num": 10000,
-      "borrow_fee": "30.5%",
-      "borrow_fee_num": 30.5,
+      "short_avail": "0",
+      "short_avail_num": 0,
+      "borrow_fee": "—",
+      "borrow_fee_num": null,
       "score": 85.5,
       "ema9_5m": 0.705,
       "intraday_5m_bonus": 4.5,
       "confidence_pct": 84,
       "confidence_grade": "A+ (طرح قيادي نشط)",
       "forecast": "طرح جديد بسيولة حية؛ سُلّم أهداف مفتوح يبدأ من $0.839 (+20%) ثم $1.048 (+50%) وحتى $1.398 (+100%) بوقف متحرك، بشرط الثبات أعلى VWAP ($0.652) ووقف مبدئي عند $0.657 (-6%)."
+    },
+    {
+      "symbol": "MUZ",
+      "name": "MUZ",
+      "price": 5.82,
+      "dollar_vol": 179475495.48,
+      "track": "momentum",
+      "status": "بداية انطلاقة زخم (+14%)",
+      "session": "closed",
+      "is_ipo_today": false,
+      "unusual_vol_signal": false,
+      "power_hour": false,
+      "has_catalyst": false,
+      "room_pct": 35.2,
+      "rsi": 24.7,
+      "ma20": 9.218,
+      "vwap": 5.582,
+      "rvol": 1.42,
+      "macd_bullish": false,
+      "red_flag": false,
+      "float": "—",
+      "volume": "30.84M",
+      "float_rotation": 0.0,
+      "r1": 7.71,
+      "breakdown_head": 7.71,
+      "former_runner": true,
+      "max_spike": 36.0,
+      "ce_exchange": "nasdaq",
+      "entry": 5.704,
+      "stop": 5.362,
+      "target10": 6.274,
+      "target20": 6.845,
+      "target30": 7.415,
+      "sector": "غير محدد",
+      "scanned_at": "05:24 AM",
+      "news": [],
+      "short_avail": "800K",
+      "short_avail_num": 800000,
+      "borrow_fee": "75.9%",
+      "borrow_fee_num": 75.9,
+      "score": 82.0,
+      "ema9_5m": 5.82,
+      "intraday_5m_bonus": 8.0,
+      "confidence_pct": 82,
+      "confidence_grade": "A+ (زخم قيادي)",
+      "forecast": "توقع استمرار الموجة نحو هدف $6.845 (+20%) (مساحة مفتوحة +35% قبل أول مقاومة)، بشرط الثبات أعلى VWAP ($5.582) بوقف رشيق عند $5.362 (-6%)."
     }
   ],
   "history": [
@@ -603,6 +649,96 @@
   ],
   "news": [
     {
+      "symbol": "TSLA",
+      "title": "التنبؤ: سيكون عام 2027 هو عام الازدهار لشركة Tesla Robotaxi - وإليك السبب",
+      "title_en": "Prediction: 2027 Will Be Tesla Robotaxi's Breakout Year -- Here's Why",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-18 | 05:00 AM",
+      "link": "https://www.fool.com/investing/2026/12/17/prediction-2027-will-be-tesla-robotaxi-s-breakout-year-here-s-why/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "NVDA",
+      "title": "ليس جنسن هوانغ. ليس الصين. هذا هو أكبر خطر على أسهم Nvidia في عام 2027.",
+      "title_en": "Not Jensen Huang. Not China. This Is the Biggest Risk for Nvidia Stock in 2027.",
+      "sentiment": "negative",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-18 | 05:00 AM",
+      "link": "https://www.fool.com/investing/2026/12/17/not-jensen-huang-not-china-this-is-the-biggest-risk-for-nvidia-stock-in-2027/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "GOOG",
+      "title": "شركة ROSEN، وهي شركة طويلة الأمد، تشجع شركة Alphabet Inc. المستثمرين على تأمين المشورة في دعوى جماعية للأوراق المالية - GOOGL، GOOG، GOOGM، GOOGN",
+      "title_en": "ROSEN, A LONGSTANDING FIRM, Encourages Alphabet Inc. Investors to Secure Counsel in Securities Class Action – GOOGL, GOOG, GOOGM, GOOGN",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-18 | 04:57 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/18/3424159/673/en/rosen-a-longstanding-firm-encourages-alphabet-inc-investors-to-secure-counsel-in-securities-class-action-googl-goog-googm-googn.html"
+    },
+    {
+      "symbol": "XIFR",
+      "title": "XPLR: 3 نقاط رئيسية للمستثمرين على المدى الطويل",
+      "title_en": "XPLR: 3 Key Takeaways for Long-Term Investors",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-18 | 04:45 AM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/17/xplr-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "CEG",
+      "title": "المرافق المستخدمة لتكون آمنة في عمليات البيع. الذكاء الاصطناعي غير ذلك. إليك ما يجب أن يعرفه مستثمرو الدخل.",
+      "title_en": "Utilities Used to Be Safe in a Sell-Off. AI Changed That. Here's What Income Investors Should Know.",
+      "sentiment": "negative",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-18 | 04:45 AM",
+      "link": "https://www.fool.com/investing/2026/12/17/utilities-used-to-be-safe-in-a-sell-off-ai-changed-that-heres-what-income-investors-should-know/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "BBW",
+      "title": "روزن، أول شركة إيداع، تشجع شركة Build-A-Bear Workshop, Inc. المستثمرين على الحصول على المشورة قبل الموعد النهائي المهم في الدعوى الجماعية للأوراق المالية التي رفعتها الشركة لأول مرة - BBW",
+      "title_en": "ROSEN, THE FIRST FILING FIRM, Encourages Build-A-Bear Workshop, Inc. Investors to Secure Counsel Before Important Deadline in Securities Class Action First Filed by the Firm - BBW",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-18 | 04:38 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/18/3424158/673/en/rosen-the-first-filing-firm-encourages-build-a-bear-workshop-inc-investors-to-secure-counsel-before-important-deadline-in-securities-class-action-first-filed-by-the-firm-bbw.html"
+    },
+    {
+      "symbol": "SAFE",
+      "title": "الملاذ الآمن: 3 نقاط رئيسية للمستثمرين على المدى الطويل",
+      "title_en": "Safehold: 3 Key Takeaways for Long-Term Investors",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-18 | 04:30 AM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/17/safehold-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "META",
+      "title": "تم إطلاق شركة James & Maria Photography مع صور الملفات الشخصية للمواعدة الأصيلة في عصر الذكاء الاصطناعي",
+      "title_en": "James & Maria Photography Launches with Authentic Dating Profile Photos in the Age of AI",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-18 | 04:10 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/18/3424156/0/en/james-maria-photography-launches-with-authentic-dating-profile-photos-in-the-age-of-ai.html"
+    },
+    {
+      "symbol": "CMCO",
+      "title": "كولومبوس ماكينون: 3 نقاط رئيسية للمستثمرين على المدى الطويل",
+      "title_en": "Columbus McKinnon: 3 Key Takeaways for Long-Term Investors",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-18 | 04:07 AM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/17/columbus-mckinnon-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "YRD",
+      "title": "تنبيه بشأن الموعد النهائي لشركة YRD: شركة ROSEN، شركة محاماة عالمية ورائدة، تشجع مستثمري شركة Yiren Digital Ltd على الحصول على استشارة قبل الموعد النهائي المهم في 28 ديسمبر في الدعوى الجماعية للأوراق المالية التي رفعتها الشركة لأول مرة - YRD",
+      "title_en": "YRD DEADLINE ALERT: ROSEN, A GLOBAL AND LEADING LAW FIRM, Encourages Yiren Digital Ltd. Investors to Secure Counsel Before Important December 28 Deadline in Securities Class Action First Filed by the Firm - YRD",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-18 | 04:05 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/18/3424154/673/en/yrd-deadline-alert-rosen-a-global-and-leading-law-firm-encourages-yiren-digital-ltd-investors-to-secure-counsel-before-important-december-28-deadline-in-securities-class-action-fir.html"
+    },
+    {
       "symbol": "LHAI",
       "title": "LiNKHOME جهاز التحكم عن بعد MEILE MI-8800",
       "title_en": "LiNKHOME 高階智慧電子鎖 MEILE MI-8800 正式在台上市",
@@ -649,7 +785,7 @@
     },
     {
       "symbol": "AMGN",
-      "title": "أمجن: 3 نقاط رئيسية للمستثمرين على المدى الطويل",
+      "title": "أمجين: 3 نصائح أساسية للمستثمرين على المدى الطويل",
       "title_en": "Amgen: 3 Key Takeaways for Long-Term Investors",
       "sentiment": "positive",
       "publisher": "The Motley Fool",
@@ -703,7 +839,7 @@
     },
     {
       "symbol": "ORCL",
-      "title": "قد يشير أحد الافتراضات الخاطئة إلى وجود فرصة في Oracle Stock",
+      "title": "أحد الافتراضات الخاطئة يمكن أن يشير إلى فرصة في Oracle Stock",
       "title_en": "One Mistaken Assumption Could Signal an Opportunity in Oracle Stock",
       "sentiment": "positive",
       "publisher": "The Motley Fool",
@@ -736,96 +872,6 @@
       "publisher": "GlobeNewswire Inc.",
       "published_at": "2026-12-18 | 02:53 AM",
       "link": "https://www.globenewswire.com/news-release/2026/12/17/3424141/32719/en/ptlo-stock-drop-robbins-llp-reminds-investors-they-may-be-eligible-to-lead-the-class-action-lawsuit-against-portillo-s-inc.html"
-    },
-    {
-      "symbol": "OPI",
-      "title": "خصائص المكاتب: 3 نقاط رئيسية للمستثمرين على المدى الطويل",
-      "title_en": "Office Properties: 3 Key Takeaways for Long-Term Investors",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-18 | 02:50 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/17/office-properties-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "AXP",
-      "title": "أمريكان إكسبريس مقابل ماستركارد: ما هو السهم الأفضل للشراء لعام 2027؟",
-      "title_en": "American Express vs. Mastercard: Which Stock Is a Better Buy for 2027?",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-18 | 02:45 AM",
-      "link": "https://www.fool.com/coverage/better-buy/2026/12/17/american-express-vs-mastercard-which-stock-is-a-better-buy-for-2027/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "ORCL",
-      "title": "التنبؤ: حتى بعد الارتفاع، لدى Oracle Stock القدرة على المضاعفة بحلول نهاية عام 2027",
-      "title_en": "Prediction: Even After Rally, Oracle Stock Has the Potential to Double by the End of 2027",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-18 | 02:45 AM",
-      "link": "https://www.fool.com/investing/2026/12/17/prediction-even-after-rally-oracle-stock-has-the-potential-to-double-by-the-end-of-2027/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "RCAT",
-      "title": "روزن، مستشار المستثمرين المهرة، يشجع المستثمرين في شركة Red Cat Holdings, Inc. على الحصول على المشورة قبل الموعد النهائي المهم في الدعوى الجماعية للأوراق المالية - RCAT",
-      "title_en": "ROSEN, SKILLED INVESTOR COUNSEL, Encourages Red Cat Holdings, Inc. Investors to Secure Counsel Before Important Deadline in Securities Class Action - RCAT",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-18 | 02:43 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/17/3424139/673/en/rosen-skilled-investor-counsel-encourages-red-cat-holdings-inc-investors-to-secure-counsel-before-important-deadline-in-securities-class-action-rcat.html"
-    },
-    {
-      "symbol": "SER",
-      "title": "شركة Serina Therapeutics تعلن عن نتائج إيجابية غير معماة من أول مجموعتين من الجرعة الواحدة للدراسة التسجيلية لـ SER-252 في مرض باركنسون المتقدم",
-      "title_en": "Serina Therapeutics Reports Positive Unblinded Results from First Two Single-Dose Cohorts of SER-252 Registrational Study in Advanced Parkinson’s Disease",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-18 | 02:40 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/17/3424137/0/en/serina-therapeutics-reports-positive-unblinded-results-from-first-two-single-dose-cohorts-of-ser-252-registrational-study-in-advanced-parkinson-s-disease.html"
-    },
-    {
-      "symbol": "GTE",
-      "title": "تعلن شركة Gran Tierra Energy Inc. عن عزمها بدء عرض مناقصة هولندية معدلة بقيمة 80 مليون دولار",
-      "title_en": "Gran Tierra Energy Inc. Announces Intention to Commence $80 Million Modified Dutch Auction Tender Offer",
-      "sentiment": "positive",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-18 | 02:31 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/17/3424136/0/en/gran-tierra-energy-inc-announces-intention-to-commence-80-million-modified-dutch-auction-tender-offer.html"
-    },
-    {
-      "symbol": "TLRY",
-      "title": "هل يجب عليك شراء مخزون القنب قبل عام 2027؟ ها هي وجهة نظري الصادقة.",
-      "title_en": "Should You Buy Cannabis Stocks Before 2027? Here's My Honest Take.",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-18 | 02:30 AM",
-      "link": "https://www.fool.com/investing/2026/12/17/should-you-buy-cannabis-stocks-before-2027-heres-my-honest-take/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "RYN",
-      "title": "رايونير: 3 نقاط رئيسية للمستثمرين على المدى الطويل",
-      "title_en": "Rayonier: 3 Key Takeaways for Long-Term Investors",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-18 | 02:20 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/17/rayonier-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "WOLF",
-      "title": "لماذا ارتفع سهم Wolfspeed اليوم",
-      "title_en": "Why Wolfspeed Stock Is Up Today",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-18 | 02:20 AM",
-      "link": "https://www.fool.com/investing/2026/12/17/why-wolfspeed-stock-just-jumped/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "PTLO",
-      "title": "موعد نهائي مهم لشركة PTLO: روزن، مستشار المستثمرين العالميين، يشجع مستثمري شركة Portillo’s Inc. على الحصول على المشورة قبل الموعد النهائي المهم في دعوى جماعية للأوراق المالية – PTLO",
-      "title_en": "PTLO IMPORTANT DEADLINE: ROSEN, GLOBAL INVESTOR COUNSEL, Encourages Portillo’s Inc. Investors to Secure Counsel Before Important Deadline in Securities Class Action – PTLO",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-18 | 02:14 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/17/3424133/673/en/ptlo-important-deadline-rosen-global-investor-counsel-encourages-portillo-s-inc-investors-to-secure-counsel-before-important-deadline-in-securities-class-action-ptlo.html"
     }
   ],
   "ipos": [
