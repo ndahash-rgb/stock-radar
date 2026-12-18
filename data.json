@@ -1,21 +1,21 @@
 {
   "date": "2026-12-19",
   "ny_date": "2026-12-18",
-  "updated_at": "2026-12-19 | 01:34:17 AM بتوقيت السعودية (أفتر-آورز (After-Hours) • بث لحظي ⚡)",
+  "updated_at": "2026-12-19 | 01:36:14 AM بتوقيت السعودية (أفتر-آورز (After-Hours) • بث لحظي ⚡)",
   "session": "أفتر-آورز (After-Hours)",
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "01:34:45 AM",
+    "updated_at": "01:36:43 AM",
     "session_code": "after",
     "source": "TradingView Extended Live",
     "bullish": [
       {
         "symbol": "TROO",
         "company": "TROOPS, Inc.",
-        "price": 0.92,
-        "change_pct": 58.62,
-        "volume": "5.51M",
-        "vol_num": 5514087,
+        "price": 0.932,
+        "change_pct": 60.62,
+        "volume": "5.52M",
+        "vol_num": 5521011,
         "rvol": 7.6,
         "float": "48.91M",
         "signal": "Top Gainers",
@@ -24,10 +24,10 @@
       {
         "symbol": "ATPC",
         "company": "Agape ATP Corporation",
-        "price": 1.85,
-        "change_pct": 52.89,
-        "volume": "5.66M",
-        "vol_num": 5655660,
+        "price": 1.84,
+        "change_pct": 52.07,
+        "volume": "5.71M",
+        "vol_num": 5710438,
         "rvol": 1.6,
         "float": "475K",
         "signal": "Top Gainers",
@@ -36,11 +36,11 @@
       {
         "symbol": "INHD",
         "company": "Inno Holdings Inc.",
-        "price": 2.32,
-        "change_pct": 22.75,
-        "volume": "1.89M",
-        "vol_num": 1894068,
-        "rvol": 22.5,
+        "price": 2.36,
+        "change_pct": 24.87,
+        "volume": "1.94M",
+        "vol_num": 1944706,
+        "rvol": 23.2,
         "float": "3.07M",
         "signal": "Top Gainers",
         "signal_ar": "أعلى الرابحين"
@@ -48,10 +48,10 @@
       {
         "symbol": "RDHL",
         "company": "Redhill Biopharma Ltd.",
-        "price": 0.3977,
-        "change_pct": 15.95,
-        "volume": "1.34M",
-        "vol_num": 1340220,
+        "price": 0.4037,
+        "change_pct": 17.7,
+        "volume": "1.35M",
+        "vol_num": 1345746,
         "rvol": 10.2,
         "float": "7.90M",
         "signal": "Top Gainers",
@@ -61,10 +61,10 @@
         "symbol": "SPRO",
         "company": "Spero Therapeutics, Inc.",
         "price": 1.02,
-        "change_pct": 14.53,
-        "volume": "1.17M",
-        "vol_num": 1169860,
-        "rvol": 4.5,
+        "change_pct": 14.47,
+        "volume": "1.18M",
+        "vol_num": 1184683,
+        "rvol": 4.6,
         "float": "43.00M",
         "signal": "Top Gainers",
         "signal_ar": "أعلى الرابحين"
@@ -75,7 +75,7 @@
         "price": 0.2385,
         "change_pct": 13.57,
         "volume": "296K",
-        "vol_num": 295954,
+        "vol_num": 296284,
         "rvol": 2.2,
         "float": "15.40M",
         "signal": "Top Gainers",
@@ -97,9 +97,9 @@
         "symbol": "CHGG",
         "company": "Chegg, Inc.",
         "price": 0.531,
-        "change_pct": 11.83,
+        "change_pct": 11.79,
         "volume": "1.49M",
-        "vol_num": 1485324,
+        "vol_num": 1486324,
         "rvol": 3.4,
         "float": "96.02M",
         "signal": "Top Gainers",
@@ -108,10 +108,10 @@
       {
         "symbol": "LVWR",
         "company": "LiveWire Group, Inc.",
-        "price": 0.2266,
-        "change_pct": 11.24,
-        "volume": "460K",
-        "vol_num": 459567,
+        "price": 0.2275,
+        "change_pct": 11.68,
+        "volume": "461K",
+        "vol_num": 461279,
         "rvol": 0.4,
         "float": "10.94M",
         "signal": "Top Gainers",
@@ -130,6 +130,18 @@
         "signal_ar": "أعلى الرابحين"
       },
       {
+        "symbol": "FRGT",
+        "company": "Freight Technologies, Inc.",
+        "price": 0.2839,
+        "change_pct": 10.47,
+        "volume": "73K",
+        "vol_num": 72561,
+        "rvol": 7.1,
+        "float": "1.75M",
+        "signal": "Top Gainers",
+        "signal_ar": "أعلى الرابحين"
+      },
+      {
         "symbol": "IHRT",
         "company": "iHeartMedia, Inc.",
         "price": 0.3996,
@@ -142,37 +154,13 @@
         "signal_ar": "أعلى الرابحين"
       },
       {
-        "symbol": "RZAI",
-        "company": "Roze AI Inc.",
-        "price": 0.56,
-        "change_pct": 8.46,
-        "volume": "205K",
-        "vol_num": 204928,
-        "rvol": 1.2,
-        "float": "44.91M",
-        "signal": "Top Gainers",
-        "signal_ar": "أعلى الرابحين"
-      },
-      {
-        "symbol": "BGLC",
-        "company": "BioNexus Gene Lab Corp",
-        "price": 1.17,
-        "change_pct": 2.63,
-        "volume": "1.92M",
-        "vol_num": 1916068,
-        "rvol": 2132.3,
-        "float": "1.85M",
-        "signal": "Unusual Volume",
-        "signal_ar": "سيولة شاذة"
-      },
-      {
         "symbol": "INHD",
         "company": "Inno Holdings Inc.",
-        "price": 2.27,
-        "change_pct": 20.11,
-        "volume": "1.88M",
-        "vol_num": 1879687,
-        "rvol": 22.5,
+        "price": 2.36,
+        "change_pct": 24.87,
+        "volume": "1.94M",
+        "vol_num": 1944706,
+        "rvol": 23.0,
         "float": "3.07M",
         "signal": "Unusual Volume",
         "signal_ar": "سيولة شاذة"
@@ -192,10 +180,10 @@
       {
         "symbol": "RDHL",
         "company": "Redhill Biopharma Ltd.",
-        "price": 0.3977,
-        "change_pct": 15.95,
-        "volume": "1.34M",
-        "vol_num": 1340220,
+        "price": 0.4037,
+        "change_pct": 17.7,
+        "volume": "1.35M",
+        "vol_num": 1345746,
         "rvol": 10.2,
         "float": "7.90M",
         "signal": "Unusual Volume",
@@ -228,10 +216,10 @@
       {
         "symbol": "TROO",
         "company": "TROOPS, Inc.",
-        "price": 0.92,
-        "change_pct": 58.62,
-        "volume": "5.51M",
-        "vol_num": 5514087,
+        "price": 0.934,
+        "change_pct": 61.03,
+        "volume": "5.52M",
+        "vol_num": 5515483,
         "rvol": 7.6,
         "float": "48.91M",
         "signal": "Unusual Volume",
@@ -274,6 +262,18 @@
         "signal_ar": "سيولة شاذة"
       },
       {
+        "symbol": "KULR",
+        "company": "KULR Technology Group, Inc.",
+        "price": 1.4,
+        "change_pct": 3.7,
+        "volume": "1.91M",
+        "vol_num": 1909725,
+        "rvol": 5.1,
+        "float": "42.66M",
+        "signal": "Unusual Volume",
+        "signal_ar": "سيولة شاذة"
+      },
+      {
         "symbol": "SORN",
         "company": "Soren Acquisition Corp.",
         "price": 10.21,
@@ -288,10 +288,10 @@
       {
         "symbol": "WIMI",
         "company": "WiMi Hologram Cloud Inc.",
-        "price": 2.74,
-        "change_pct": 4.57,
-        "volume": "2.10M",
-        "vol_num": 2101278,
+        "price": 2.69,
+        "change_pct": 2.67,
+        "volume": "2.11M",
+        "vol_num": 2111204,
         "rvol": 1.0,
         "float": "15.30M",
         "signal": "Overbought",
@@ -372,6 +372,18 @@
     ],
     "bearish": [
       {
+        "symbol": "ZDGE",
+        "company": "Zedge, Inc.",
+        "price": 2.22,
+        "change_pct": -26.25,
+        "volume": "6.13M",
+        "vol_num": 6128039,
+        "rvol": 53.0,
+        "float": "10.31M",
+        "signal": "Top Losers",
+        "signal_ar": "أكبر الخاسرين"
+      },
+      {
         "symbol": "TWAV",
         "company": "TaoWeave, Inc.",
         "price": 0.78,
@@ -380,18 +392,6 @@
         "vol_num": 36209,
         "rvol": 1.9,
         "float": "3.41M",
-        "signal": "Top Losers",
-        "signal_ar": "أكبر الخاسرين"
-      },
-      {
-        "symbol": "ZDGE",
-        "company": "Zedge, Inc.",
-        "price": 2.29,
-        "change_pct": -23.92,
-        "volume": "6.12M",
-        "vol_num": 6120592,
-        "rvol": 52.8,
-        "float": "10.31M",
         "signal": "Top Losers",
         "signal_ar": "أكبر الخاسرين"
       },
@@ -422,10 +422,10 @@
       {
         "symbol": "WFF",
         "company": "WF Holding Limited",
-        "price": 0.57,
-        "change_pct": -18.1,
-        "volume": "1.15M",
-        "vol_num": 1145169,
+        "price": 0.561,
+        "change_pct": -19.38,
+        "volume": "1.17M",
+        "vol_num": 1174645,
         "rvol": 16.9,
         "float": "3.85M",
         "signal": "Top Losers",
@@ -437,7 +437,7 @@
         "price": 1.9,
         "change_pct": -16.3,
         "volume": "1.06M",
-        "vol_num": 1058341,
+        "vol_num": 1060305,
         "rvol": 37.8,
         "float": "932.64M",
         "signal": "Top Losers",
@@ -446,10 +446,10 @@
       {
         "symbol": "EJH",
         "company": "E-Home Household Service Holdings Limited",
-        "price": 0.209,
-        "change_pct": -13.17,
-        "volume": "416K",
-        "vol_num": 416336,
+        "price": 0.2025,
+        "change_pct": -15.87,
+        "volume": "422K",
+        "vol_num": 421785,
         "rvol": 46.5,
         "float": "57.56M",
         "signal": "Top Losers",
@@ -458,10 +458,10 @@
       {
         "symbol": "FFTT",
         "company": "Masonglory Limited",
-        "price": 0.3772,
-        "change_pct": -12.22,
-        "volume": "391K",
-        "vol_num": 391369,
+        "price": 0.375,
+        "change_pct": -12.73,
+        "volume": "396K",
+        "vol_num": 396141,
         "rvol": 10.8,
         "float": "2.93M",
         "signal": "Top Losers",
@@ -530,10 +530,10 @@
       {
         "symbol": "WOOF",
         "company": "Petco Health and Wellness Company, Inc.",
-        "price": 1.35,
-        "change_pct": 0.75,
-        "volume": "1.24M",
-        "vol_num": 1241149,
+        "price": 1.342,
+        "change_pct": 0.12,
+        "volume": "1.25M",
+        "vol_num": 1246149,
         "rvol": 0.9,
         "float": "149.72M",
         "signal": "Oversold",
@@ -566,10 +566,10 @@
       {
         "symbol": "SDOT",
         "company": "Sadot Group Inc.",
-        "price": 1.15,
-        "change_pct": 0.88,
-        "volume": "76K",
-        "vol_num": 75600,
+        "price": 1.2,
+        "change_pct": 5.26,
+        "volume": "77K",
+        "vol_num": 76782,
         "rvol": 2.1,
         "float": "1.38M",
         "signal": "Oversold",
@@ -641,7 +641,7 @@
         "symbol": "GOOGL",
         "sector": "COMMUNICATION",
         "weight": 23,
-        "price": 282.84,
+        "price": 282.83,
         "change_pct": 0.12,
         "rvol": 1.73
       },
@@ -649,7 +649,7 @@
         "symbol": "META",
         "sector": "COMMUNICATION",
         "weight": 18,
-        "price": 712.75,
+        "price": 712.74,
         "change_pct": 0.04,
         "rvol": 1.27
       },
@@ -657,8 +657,8 @@
         "symbol": "NFLX",
         "sector": "COMMUNICATION",
         "weight": 9,
-        "price": 61.4,
-        "change_pct": -0.21,
+        "price": 61.46,
+        "change_pct": -0.12,
         "rvol": 2.14
       },
       {
@@ -689,16 +689,16 @@
         "symbol": "AMZN",
         "sector": "CONSUMER CYCLICAL",
         "weight": 23,
-        "price": 264.89,
-        "change_pct": 0.19,
+        "price": 265.05,
+        "change_pct": 0.25,
         "rvol": 2.4
       },
       {
         "symbol": "TSLA",
         "sector": "CONSUMER CYCLICAL",
         "weight": 16,
-        "price": 392.77,
-        "change_pct": -0.14,
+        "price": 392.95,
+        "change_pct": -0.1,
         "rvol": 1.51
       },
       {
@@ -730,7 +730,7 @@
         "sector": "CONSUMER DEFENSIVE",
         "weight": 12,
         "price": 121.85,
-        "change_pct": 0.05,
+        "change_pct": 0.06,
         "rvol": 3.34
       },
       {
@@ -753,8 +753,8 @@
         "symbol": "KO",
         "sector": "CONSUMER DEFENSIVE",
         "weight": 7,
-        "price": 93.42,
-        "change_pct": 0.04,
+        "price": 93.41,
+        "change_pct": 0.03,
         "rvol": 2.25
       },
       {
@@ -785,8 +785,8 @@
         "symbol": "BRK-B",
         "sector": "FINANCIAL",
         "weight": 16,
-        "price": 575.77,
-        "change_pct": -0.07,
+        "price": 575.85,
+        "change_pct": -0.06,
         "rvol": 5.44
       },
       {
@@ -817,8 +817,8 @@
         "symbol": "BAC",
         "sector": "FINANCIAL",
         "weight": 8,
-        "price": 46.65,
-        "change_pct": 0.2,
+        "price": 46.68,
+        "change_pct": 0.26,
         "rvol": 1.62
       },
       {
@@ -841,8 +841,8 @@
         "symbol": "LLY",
         "sector": "HEALTHCARE",
         "weight": 15,
-        "price": 1316.51,
-        "change_pct": 0.11,
+        "price": 1317.7,
+        "change_pct": 0.21,
         "rvol": 1.96
       },
       {
@@ -873,8 +873,8 @@
         "symbol": "MRK",
         "sector": "HEALTHCARE",
         "weight": 7,
-        "price": 136.36,
-        "change_pct": 0.25,
+        "price": 136.37,
+        "change_pct": 0.26,
         "rvol": 1.74
       },
       {
@@ -905,16 +905,16 @@
         "symbol": "RTX",
         "sector": "INDUSTRIALS",
         "weight": 6,
-        "price": 201.0,
-        "change_pct": -0.35,
+        "price": 201.1,
+        "change_pct": -0.3,
         "rvol": 2.1
       },
       {
         "symbol": "BA",
         "sector": "INDUSTRIALS",
         "weight": 5,
-        "price": 156.32,
-        "change_pct": -0.01,
+        "price": 156.22,
+        "change_pct": -0.08,
         "rvol": 1.52
       },
       {
@@ -953,15 +953,15 @@
         "symbol": "AAPL",
         "sector": "TECHNOLOGY",
         "weight": 35,
-        "price": 337.87,
-        "change_pct": 0.03,
+        "price": 337.98,
+        "change_pct": 0.07,
         "rvol": 3.46
       },
       {
         "symbol": "MSFT",
         "sector": "TECHNOLOGY",
         "weight": 33,
-        "price": 452.09,
+        "price": 452.12,
         "change_pct": -0.01,
         "rvol": 2.2
       },
@@ -977,24 +977,24 @@
         "symbol": "ORCL",
         "sector": "TECHNOLOGY",
         "weight": 10,
-        "price": 120.5,
-        "change_pct": 0.03,
+        "price": 120.48,
+        "change_pct": 0.02,
         "rvol": 0.91
       },
       {
         "symbol": "AMD",
         "sector": "TECHNOLOGY",
         "weight": 9,
-        "price": 512.41,
-        "change_pct": -0.08,
-        "rvol": 1.34
+        "price": 512.6,
+        "change_pct": -0.05,
+        "rvol": 1.35
       },
       {
         "symbol": "PLTR",
         "sector": "TECHNOLOGY",
         "weight": 8,
-        "price": 205.06,
-        "change_pct": 0.39,
+        "price": 204.97,
+        "change_pct": 0.35,
         "rvol": 2.52
       },
       {
@@ -1009,15 +1009,15 @@
         "symbol": "CSCO",
         "sector": "TECHNOLOGY",
         "weight": 7,
-        "price": 131.0,
-        "change_pct": 0.02,
+        "price": 130.6,
+        "change_pct": -0.28,
         "rvol": 2.68
       },
       {
         "symbol": "MU",
         "sector": "TECHNOLOGY",
         "weight": 6,
-        "price": 803.09,
+        "price": 803.1,
         "change_pct": -0.41,
         "rvol": 1.69
       },
@@ -1033,8 +1033,8 @@
         "symbol": "INTC",
         "sector": "TECHNOLOGY",
         "weight": 5,
-        "price": 58.47,
-        "change_pct": -0.57,
+        "price": 58.49,
+        "change_pct": -0.53,
         "rvol": 1.66
       },
       {
@@ -1078,7 +1078,7 @@
     {
       "symbol": "ZNB",
       "company": "Zeta Network Group",
-      "issue_price": 1.22,
+      "issue_price": 1.19,
       "float": "620K",
       "status": "⏳ في المزاد (تداول حتى الآن: 7K) — يترقى تلقائياً فور انطلاق السيولة"
     }
