@@ -153,7 +153,7 @@ MIN_DOLLAR_VOL_MOM_REG = 450_000.0   # حد أدنى $450K سيولة دولار
 
 # ضوابط بداية الزخم والانفجار مقابل التضخم المتأخر
 MAX_MOMENTUM_GAIN_PCT = 36.0         # سقف مسار الزخم التقليدي (مع أولوية قصوى لبداية الحركة +2.5% إلى +16%)
-MAX_EXPLOSION_GAIN_PCT = 85.0        # سقف رصد أسهم الانفجار وتدوير الفلوت المتمركزة في علم ضيق قرب VWAP
+MAX_EXPLOSION_GAIN_PCT = 145.0       # سقف رصد أسهم الانفجار وتدوير الفلوت المتمركزة في علم ضيق قرب VWAP (يلتقط أعلام +90%..+140% قبل الموجة الكبرى)
 MAX_INTRADAY_HIGH_SPIKE_PCT = 44.0
 MAX_DRAWDOWN_FROM_HIGH_PCT = 9.0     # استبعاد أي سهم تراجع > 9% من قمة الجلسة (تصريف خلفي)
 MAX_VWAP_EXTENSION_PCT = 8.5         # منع مطاردة الشموع الممتدة بعيداً عن VWAP (> 8.5%)
@@ -168,10 +168,11 @@ SEC_HEADERS = {
 }
 
 # إعدادات محرك جيميناي المزدوج: «اقتناص ولادة الموجة 1 + كمين الموجة 2 وعصر الشورت»
-AI_MAX_DAILY_TRADES = 6              # سقف يومي مرن مع تقييد التزامن بـ 3 صفقات مفتوحة وفاصل قناص 12 دقيقة
-AI_MAX_PRE_TRADES = 1
-AI_MAX_REG_TRADES = 5
-AI_MAX_AFTER_TRADES = 1
+AI_MAX_DAILY_TRADES = 999            # مقاعد دوّارة بلا سقف يومي جامد (التقييد بعدد الصفقات المفتوحة المتزامنة فقط + معيار A/A+)
+AI_MAX_PRE_TRADES = 999
+AI_MAX_REG_TRADES = 999
+AI_MAX_AFTER_TRADES = 999
+CIRCUIT_BREAKER_STOPS = 3            # بعد 3 وقوف خسارة في نفس الجلسة يرتفع المعيار تلقائياً إلى A+ فقط (>= 88) لحماية المحفظة
 AI_SIGNAL_COOLDOWN_SEC = 720
 AI_MIN_PRICE = 0.45
 AI_MAX_PRICE = 6.00                  # حصر قناص جيميناي في الأسهم السريعة الخفيفة القابلة للانفجار
@@ -257,15 +258,20 @@ def is_opening_bell_chaos(session_code, ny_mins=None):
     return 570 <= ny_mins < 580
 
 
-def get_session_trade_cap(session_code):
-    """السقف اليومي للصفقات المسجلة في كل فترة (مع حد أقصى 5 صفقات مفتوحة متزامنة في السوق الرسمي)"""
+def get_max_concurrent_open(session_code):
+    """الحد الأقصى للمقاعد المفتوحة في اللحظة نفسها (مقاعد دوّارة: كل صفقة تُغلق تفتح مقعدها فوراً لفرصة A/A+ جديدة)"""
     if session_code == "pre":
         return 2
     if session_code == "regular":
-        return 8
+        return 5
     if session_code == "after":
         return 1
     return 0
+
+
+def get_session_trade_cap(session_code):
+    """إلغاء السقف اليومي الإجمالي الجامد بعد اعتماد معيار النخبة (A و A+) والاكتفاء بالمقاعد المفتوحة الدوّارة"""
+    return 999 if session_code in ("pre", "regular", "after") else 0
 
 
 def get_ai_session_trade_cap(session_code):
@@ -3065,6 +3071,277 @@ def fetch_extended_hours_snapshot(valid_items, session_code):
 
 # ==================== IPOS, EARNINGS & NEWS ====================
 
+
+
+# ==================== LIVE FINVIZ SIGNALS & S&P 500 HEATMAP STREAM ====================
+
+SP500_HEATMAP_LEADERS = [
+    # TECHNOLOGY
+    ("NVDA", "TECHNOLOGY", 36), ("AAPL", "TECHNOLOGY", 35), ("MSFT", "TECHNOLOGY", 33),
+    ("AVGO", "TECHNOLOGY", 17), ("ORCL", "TECHNOLOGY", 10), ("AMD", "TECHNOLOGY", 9),
+    ("PLTR", "TECHNOLOGY", 8), ("CRM", "TECHNOLOGY", 8), ("CSCO", "TECHNOLOGY", 7),
+    ("MU", "TECHNOLOGY", 6), ("IBM", "TECHNOLOGY", 6), ("INTC", "TECHNOLOGY", 5),
+    # COMMUNICATION
+    ("GOOGL", "COMMUNICATION", 23), ("META", "COMMUNICATION", 18), ("NFLX", "COMMUNICATION", 9),
+    ("DIS", "COMMUNICATION", 6), ("TMUS", "COMMUNICATION", 6), ("VZ", "COMMUNICATION", 5),
+    # CONSUMER CYCLICAL
+    ("AMZN", "CONSUMER CYCLICAL", 23), ("TSLA", "CONSUMER CYCLICAL", 16),
+    ("HD", "CONSUMER CYCLICAL", 9), ("MCD", "CONSUMER CYCLICAL", 6), ("BKNG", "CONSUMER CYCLICAL", 5),
+    # FINANCIAL
+    ("BRK.B", "FINANCIAL", 16), ("JPM", "FINANCIAL", 14), ("V", "FINANCIAL", 11),
+    ("MA", "FINANCIAL", 10), ("BAC", "FINANCIAL", 8), ("GS", "FINANCIAL", 6), ("MS", "FINANCIAL", 6),
+    # HEALTHCARE
+    ("LLY", "HEALTHCARE", 15), ("UNH", "HEALTHCARE", 11), ("JNJ", "HEALTHCARE", 9),
+    ("ABBV", "HEALTHCARE", 8), ("MRK", "HEALTHCARE", 7), ("PFE", "HEALTHCARE", 5),
+    # INDUSTRIALS
+    ("GE", "INDUSTRIALS", 8), ("CAT", "INDUSTRIALS", 7), ("RTX", "INDUSTRIALS", 6),
+    ("BA", "INDUSTRIALS", 5), ("UBER", "INDUSTRIALS", 5),
+    # CONSUMER DEFENSIVE
+    ("WMT", "CONSUMER DEFENSIVE", 12), ("COST", "CONSUMER DEFENSIVE", 10),
+    ("PG", "CONSUMER DEFENSIVE", 9), ("KO", "CONSUMER DEFENSIVE", 7),
+    # ENERGY
+    ("XOM", "ENERGY", 11), ("CVX", "ENERGY", 8), ("COP", "ENERGY", 5),
+    # UTILITIES & REAL ESTATE
+    ("NEE", "UTILITIES", 6), ("SO", "UTILITIES", 5),
+    ("PLD", "REAL ESTATE", 6), ("AMT", "REAL ESTATE", 5),
+]
+
+SIGNAL_LABELS_AR = {
+    "Top Gainers": "أعلى الرابحين",
+    "New High": "قمة جديدة",
+    "Unusual Volume": "سيولة شاذة",
+    "Overbought": "تشبع شرائي",
+    "Top Losers": "أكبر الخاسرين",
+    "New Low": "قاع جديد",
+    "Oversold": "تشبع بيعي",
+}
+
+
+def _fetch_finviz_signal_rows(sig_code, sig_name, max_rows=10):
+    """سحب إشارات Finviz Elite الحية المباشرة (Top Gainers / New High / Overbought / Top Losers / New Low / Oversold)"""
+    if not FINVIZ_KEY:
+        return []
+    sort_col = "change" if sig_code in ("ta_toplosers", "ta_newlow", "ta_oversold") else "-change"
+    if sig_code == "ta_unusualvolume":
+        sort_col = "-volume"
+    rows = finviz_fetch_csv({"v": "111", "s": sig_code, "ft": "4", "o": sort_col}, timeout=9)
+    out = []
+    for r in (rows or [])[:max_rows]:
+        sym = _fv_pick(r, "Ticker", "Symbol").strip().upper()
+        if not is_clean_common_ticker(sym):
+            continue
+        prc = parse_num(_fv_pick(r, "Price"))
+        chg = parse_num(_fv_pick(r, "Change"))
+        vol = parse_finviz_large_num(_fv_pick(r, "Volume"), default_mult=1) or 0.0
+        mcap = parse_finviz_large_num(_fv_pick(r, "Market Cap"), default_mult=1e6)
+        if prc is None or prc <= 0:
+            continue
+        flt = FLOAT_CACHE.get(sym)
+        out.append({
+            "symbol": sym,
+            "company": _fv_pick(r, "Company") or sym,
+            "sector": _fv_pick(r, "Sector") or "",
+            "price": round_px(prc),
+            "change_pct": round(float(chg or 0.0), 2),
+            "volume": format_shares(vol),
+            "vol_num": round(float(vol)),
+            "float": format_shares(flt) if flt else "—",
+            "mcap": format_shares(mcap) if mcap else "—",
+            "signal": sig_name,
+            "signal_ar": SIGNAL_LABELS_AR.get(sig_name, sig_name),
+        })
+    return out
+
+
+def _fetch_tv_signal_fallback(scode):
+    """بث إشارات لحظي (0-Delay) يغطي البري-ماركت والأفتر-آورز ويعمل كمساند فوري لـ Finviz في السوق الرسمي"""
+    tv_h = dict(BROWSER_HEADERS)
+    tv_h["Content-Type"] = "application/json"
+    tv_h["Origin"] = "https://www.tradingview.com"
+    cols = [
+        "name", "description", "close", "change", "volume",
+        "relative_volume_10d_calc", "RSI", "float_shares_outstanding",
+        "premarket_close", "premarket_change", "premarket_volume",
+        "postmarket_close", "postmarket_change", "postmarket_volume"
+    ]
+    base_f = [
+        {"left": "type", "operation": "in_range", "right": ["stock", "dr"]},
+        {"left": "exchange", "operation": "in_range", "right": ["NASDAQ", "NYSE", "AMEX"]}
+    ]
+
+    if scode == "pre":
+        p_col, c_col, v_col = "premarket_close", "premarket_change", "premarket_volume"
+    elif scode == "after":
+        p_col, c_col, v_col = "postmarket_close", "postmarket_change", "postmarket_volume"
+    else:
+        p_col, c_col, v_col = "close", "change", "volume"
+
+    specs = [
+        ("Top Gainers", "bull", base_f + [{"left": p_col, "operation": "greater", "right": 0.15}, {"left": v_col, "operation": "greater", "right": 25000}], c_col, "desc", 12),
+        ("Unusual Volume", "bull", base_f + [{"left": p_col, "operation": "in_range", "right": [0.20, 15.0]}, {"left": c_col, "operation": "greater", "right": 2.0}, {"left": v_col, "operation": "greater", "right": 80000}], "relative_volume_10d_calc", "desc", 10),
+        ("Overbought", "bull", base_f + [{"left": p_col, "operation": "greater", "right": 0.30}, {"left": "RSI", "operation": "greater", "right": 76}, {"left": v_col, "operation": "greater", "right": 50000}], "RSI", "desc", 8),
+        ("Top Losers", "bear", base_f + [{"left": p_col, "operation": "greater", "right": 0.10}, {"left": v_col, "operation": "greater", "right": 25000}], c_col, "asc", 12),
+        ("Oversold", "bear", base_f + [{"left": p_col, "operation": "in_range", "right": [0.25, 10.0]}, {"left": "RSI", "operation": "in_range", "right": [8, 27]}, {"left": v_col, "operation": "greater", "right": 50000}], "RSI", "asc", 10),
+    ]
+
+    bull_out, bear_out = [], []
+    for sig_name, side, flt, s_col, s_dir, lim in specs:
+        try:
+            payload = {
+                "filter": flt,
+                "options": {"lang": "en"},
+                "markets": ["america"],
+                "symbols": {"query": {"types": ["stock", "dr"]}, "tickers": []},
+                "columns": cols,
+                "sort": {"sortBy": s_col, "sortOrder": s_dir},
+                "range": [0, lim]
+            }
+            r = requests.post(TV_SCAN_URL, json=payload, headers=tv_h, timeout=7)
+            if r.status_code != 200:
+                continue
+            for row in (r.json() or {}).get("data") or []:
+                d = row.get("d") or []
+                if len(d) < len(cols):
+                    continue
+                sym = str(d[0] or "").strip().upper()
+                if not is_clean_common_ticker(sym):
+                    continue
+                if scode == "pre":
+                    prc, chg, vol = parse_num(d[8]), parse_num(d[9]), parse_num(d[10])
+                elif scode == "after":
+                    prc, chg, vol = parse_num(d[11]), parse_num(d[12]), parse_num(d[13])
+                else:
+                    prc, chg, vol = parse_num(d[2]), parse_num(d[3]), parse_num(d[4])
+                if not prc or prc <= 0:
+                    continue
+                flt_sh = parse_num(d[7]) or FLOAT_CACHE.get(sym)
+                if flt_sh and flt_sh > 0:
+                    cache_real_float(sym, flt_sh, is_confirmed_free_float=True)
+                entry = {
+                    "symbol": sym,
+                    "company": str(d[1] or sym),
+                    "price": round_px(prc),
+                    "change_pct": round(float(chg or 0.0), 2),
+                    "volume": format_shares(vol or 0.0),
+                    "vol_num": round(float(vol or 0.0)),
+                    "rvol": round(float(parse_num(d[5]) or 1.0), 1),
+                    "float": format_shares(flt_sh) if flt_sh else "—",
+                    "signal": sig_name,
+                    "signal_ar": SIGNAL_LABELS_AR.get(sig_name, sig_name),
+                }
+                if side == "bull":
+                    bull_out.append(entry)
+                else:
+                    bear_out.append(entry)
+        except Exception:
+            continue
+    return bull_out, bear_out
+
+
+def fetch_sp500_live_heatmap(scode="regular"):
+    """سحب خريطة سيولة وأداء S&P 500 اللحظية (1-Day Performance + Relative Volume) في طلب واحد سريع (< 0.3 ثانية)"""
+    tv_h = dict(BROWSER_HEADERS)
+    tv_h["Content-Type"] = "application/json"
+    tv_h["Origin"] = "https://www.tradingview.com"
+
+    prefixed = []
+    meta_map = {}
+    for sym, sec, wt in SP500_HEATMAP_LEADERS:
+        meta_map[sym] = (sec, wt)
+        for ex in ("NASDAQ", "NYSE"):
+            prefixed.append(f"{ex}:{sym}")
+
+    cols = [
+        "name", "close", "change", "volume", "relative_volume_10d_calc",
+        "premarket_close", "premarket_change", "postmarket_close", "postmarket_change"
+    ]
+    tiles = []
+    seen = set()
+    try:
+        payload = {
+            "options": {"lang": "en"},
+            "markets": ["america"],
+            "symbols": {"tickers": prefixed, "query": {"types": []}},
+            "columns": cols,
+            "range": [0, 140]
+        }
+        r = requests.post(TV_SCAN_URL, json=payload, headers=tv_h, timeout=7)
+        if r.status_code == 200:
+            for item in (r.json() or {}).get("data") or []:
+                d = item.get("d") or []
+                if len(d) < len(cols):
+                    continue
+                sym = str(d[0] or "").strip().upper()
+                if sym in seen or sym not in meta_map:
+                    continue
+                seen.add(sym)
+                sec, wt = meta_map[sym]
+                reg_c, reg_chg = parse_num(d[1]), parse_num(d[2]) or 0.0
+                rv = parse_num(d[4]) or 1.0
+                if scode == "pre" and parse_num(d[5]):
+                    prc = parse_num(d[5])
+                    chg = parse_num(d[6]) if parse_num(d[6]) is not None else reg_chg
+                elif scode == "after" and parse_num(d[7]):
+                    prc = parse_num(d[7])
+                    chg = parse_num(d[8]) if parse_num(d[8]) is not None else reg_chg
+                else:
+                    prc, chg = reg_c, reg_chg
+                if not prc:
+                    continue
+                tiles.append({
+                    "symbol": sym.replace(".", "-"),
+                    "sector": sec,
+                    "weight": wt,
+                    "price": round(float(prc), 2),
+                    "change_pct": round(float(chg or 0.0), 2),
+                    "rvol": round(float(rv), 2),
+                })
+    except Exception as e:
+        print(f"[HEATMAP] TV error: {e}")
+
+    tiles.sort(key=lambda x: (x["sector"], -x["weight"]))
+    return tiles
+
+
+def fetch_live_market_pulse(session):
+    """تجميع بث معايير Finviz Elite الحية (Top Gainers / New High / Overbought / Unusual Vol / Losers / New Low / Oversold) + خريطة S&P 500"""
+    scode = session.get("code", "regular")
+    bull_rows = []
+    bear_rows = []
+
+    if scode in ("regular", "closed") and FINVIZ_KEY:
+        for s_code, s_lbl, cap_n in (
+            ("ta_topgainers", "Top Gainers", 10),
+            ("ta_newhigh", "New High", 9),
+            ("ta_unusualvolume", "Unusual Volume", 8),
+            ("ta_overbought", "Overbought", 6),
+        ):
+            bull_rows.extend(_fetch_finviz_signal_rows(s_code, s_lbl, max_rows=cap_n))
+        for s_code, s_lbl, cap_n in (
+            ("ta_toplosers", "Top Losers", 11),
+            ("ta_newlow", "New Low", 9),
+            ("ta_oversold", "Oversold", 8),
+        ):
+            bear_rows.extend(_fetch_finviz_signal_rows(s_code, s_lbl, max_rows=cap_n))
+
+    if not bull_rows or not bear_rows:
+        tv_bull, tv_bear = _fetch_tv_signal_fallback(scode)
+        if not bull_rows:
+            bull_rows = tv_bull
+        if not bear_rows:
+            bear_rows = tv_bear
+
+    heatmap = fetch_sp500_live_heatmap(scode)
+    return {
+        "updated_at": now_ksa().strftime("%I:%M:%S %p"),
+        "session_code": scode,
+        "source": "Finviz Elite + TradingView Live" if (FINVIZ_KEY and scode in ("regular", "closed")) else "TradingView Extended Live",
+        "bullish": bull_rows[:34],
+        "bearish": bear_rows[:30],
+        "heatmap": heatmap,
+    }
+
+
 def fetch_nasdaq_ipos():
     """سحب الاكتتابات والإدراجات الجديدة عبر Polygon / Massive IPOs API + Finviz Elite"""
     additions = []
@@ -4083,7 +4360,10 @@ def register_new_signals(history, qualified_stocks, today_str, session_code="reg
     ]
     sess_used = len(today_sess_entries)
     open_now_count = sum(1 for h in today_sess_entries if not h.get("closed"))
-    max_open_concurrent = 5 if session_code == "regular" else get_session_trade_cap(session_code)
+    stops_today_sess = sum(1 for h in today_sess_entries if "الوقف" in str(h.get("status") or ""))
+    circuit_breaker_aplus = (stops_today_sess >= CIRCUIT_BREAKER_STOPS)
+    req_min_grade_score = MIN_GRADE_A_PLUS_SCORE if circuit_breaker_aplus else MIN_GRADE_A_SCORE
+    max_open_concurrent = get_max_concurrent_open(session_code)
     sess_cap = get_session_trade_cap(session_code)
     now_ts = int(datetime.now(timezone.utc).timestamp())
     last_sig_ts = max([int(h.get("scanned_ts") or 0) for h in today_sess_entries], default=0)
@@ -4095,7 +4375,7 @@ def register_new_signals(history, qualified_stocks, today_str, session_code="reg
         if sess_used >= sess_cap or open_now_count >= max_open_concurrent:
             break
         s_score = float(s.get("score") or 0.0)
-        if s_score < MIN_GRADE_A_SCORE or str(s.get("grade") or "A") not in ("A", "A+"):
+        if s_score < req_min_grade_score or str(s.get("grade") or "A") not in ("A", "A+"):
             continue
         is_super_setup = bool(s_score >= MIN_GRADE_A_PLUS_SCORE or s.get("is_ipo_today") or s.get("is_explosion_squeeze"))
         # توزيع الرصاصات بذكاء عبر ساعات السوق بدل تفريغها في أول ثلث ساعة
@@ -5006,6 +5286,8 @@ def register_ai_signals(ai_history, ai_stocks, today_str, session_code="regular"
     sess_ai_entries = [h for h in today_ai_entries if h.get("session") == session_code]
     sess_ai_count = len(sess_ai_entries)
     open_ai_now = sum(1 for h in sess_ai_entries if not h.get("closed"))
+    ai_stops_sess = sum(1 for h in sess_ai_entries if "الوقف" in str(h.get("status") or ""))
+    req_ai_score = MIN_GRADE_A_PLUS_SCORE if ai_stops_sess >= 2 else MIN_GRADE_A_SCORE
     max_open_ai = 3 if session_code == "regular" else 1
     sess_ai_cap = get_ai_session_trade_cap(session_code)
     if today_count >= AI_MAX_DAILY_TRADES or sess_ai_count >= sess_ai_cap or open_ai_now >= max_open_ai:
@@ -5021,9 +5303,7 @@ def register_ai_signals(ai_history, ai_stocks, today_str, session_code="regular"
         if today_count >= AI_MAX_DAILY_TRADES or sess_ai_count >= sess_ai_cap or open_ai_now >= max_open_ai:
             break
         ai_sc_val = float(s.get("score") or 0.0)
-        if ai_sc_val < MIN_GRADE_A_SCORE:
-            continue
-        if sess_ai_count >= 3 and ai_sc_val < 85.0:
+        if ai_sc_val < req_ai_score:
             continue
         if added_ai_this_cycle >= 1 and ai_sc_val < 88.0:
             break
@@ -5753,10 +6033,8 @@ def fetch_ai_challenger_picks(session, prev_ai_stocks, ai_history, ny_today_str)
     closed_today_ai = {h["symbol"] for h in today_entries if h.get("closed")}
     open_today_ai = {h["symbol"]: h for h in today_entries if not h.get("closed")}
 
-    sess_cap = get_ai_session_trade_cap(scode)
-    rem_daily = max(0, AI_MAX_DAILY_TRADES - len(today_entries))
-    rem_sess = max(0, sess_cap - len(sess_entries))
-    remaining_bullets = min(rem_daily, rem_sess)
+    max_open_slots = 3 if scode in ("regular", "closed") else 1
+    remaining_bullets = max(0, max_open_slots - len(open_today_ai))
 
     kept_prev = []
     if prev_ai_stocks and scode != "closed":
@@ -5784,7 +6062,7 @@ def fetch_ai_challenger_picks(session, prev_ai_stocks, ai_history, ny_today_str)
 
     if scode != "closed" and remaining_bullets <= 0:
         print(f"[GEMINI SNIPER] Session/daily bullets full for {scode} ({ny_today_str}). Holding active picks.")
-        return translate_stock_news(kept_prev[:max(1, sess_cap)])
+        return translate_stock_news(kept_prev[:max_open_slots])
 
     valid_items = _LAST_UNIVERSE_CTX.get("valid_items") or {}
     ext_snap = _LAST_UNIVERSE_CTX.get("ext_snap") or {}
@@ -5792,7 +6070,7 @@ def fetch_ai_challenger_picks(session, prev_ai_stocks, ai_history, ny_today_str)
     single_mode = bool(_LAST_UNIVERSE_CTX.get("single_mode"))
 
     if not valid_items:
-        return translate_stock_news(kept_prev[:max(1, sess_cap)])
+        return translate_stock_news(kept_prev[:max_open_slots])
 
     pre_shortlist = []
     kept_syms = {x["symbol"] for x in kept_prev}
@@ -5858,7 +6136,7 @@ def fetch_ai_challenger_picks(session, prev_ai_stocks, ai_history, ny_today_str)
             continue
 
     ai_qualified.sort(key=lambda x: float(x.get("score") or 0.0), reverse=True)
-    cap_now = 3 if scode in ("regular", "closed") else max(1, sess_cap)
+    cap_now = max_open_slots
     slots_for_new = cap_now if scode == "closed" else min(remaining_bullets, max(0, cap_now - len(kept_prev)))
     combined_ai = kept_prev + ai_qualified[:slots_for_new]
     combined_ai.sort(key=lambda x: float(x.get("score") or 0.0), reverse=True)
@@ -5948,6 +6226,12 @@ def run_scan_cycle(include_slow_tabs=True, prev_data_override=None):
     ai_stocks = fetch_ai_challenger_picks(session, prev_ai_stocks, ai_history, ny_today_str)
     ai_history = register_ai_signals(ai_history, ai_stocks, today_str, session["code"])
 
+    try:
+        market_pulse = fetch_live_market_pulse(session)
+    except Exception as e:
+        print(f"[MARKET PULSE] Error: {e}")
+        market_pulse = old_data.get("market_pulse") or {"bullish": [], "bearish": [], "heatmap": []}
+
     if include_slow_tabs or not old_data.get("news"):
         news = fetch_market_news()
         ipos = fetch_nasdaq_ipos()
@@ -5957,11 +6241,20 @@ def run_scan_cycle(include_slow_tabs=True, prev_data_override=None):
         ipos = old_data.get("ipos", [])
         earnings = old_data.get("earnings", [])
 
+    stops_today_u = sum(
+        1 for h in history
+        if (h.get("ny_date") == ny_today_str or h.get("date") == today_str)
+        and h.get("session") == session["code"]
+        and "الوقف" in str(h.get("status") or "")
+    )
+
     output = {
         "date": today_str,
         "ny_date": ny_today_str,
         "updated_at": updated_str,
         "session": session["label"],
+        "circuit_breaker_aplus": bool(stops_today_u >= CIRCUIT_BREAKER_STOPS),
+        "market_pulse": market_pulse,
         "challenge_started_ts": challenge_started_ts,
         "challenge_started_at": challenge_started_at,
         "watched_tickers": sorted(_get_watched_debut_symbols()),

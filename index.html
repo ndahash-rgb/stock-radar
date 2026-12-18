@@ -1084,6 +1084,178 @@
       font-weight: 700;
       color: #f87171;
     }
+
+    /* ---------- LIVE MARKET SIGNALS & S&P 500 HEATMAP (بث السوق الحي) ---------- */
+    .live-market-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 1.08fr 1.34fr;
+      gap: 12px;
+      align-items: start;
+    }
+    @media (max-width: 1060px) {
+      .live-market-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .heatmap-panel-wrap {
+        grid-column: 1 / -1;
+      }
+    }
+    @media (max-width: 680px) {
+      .live-market-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .sig-panel {
+      background: #0b1220;
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+    .sig-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      background: var(--bg-card-2);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: #fff;
+    }
+    .sig-table-scroll {
+      overflow-x: auto;
+      max-height: 670px;
+      overflow-y: auto;
+    }
+    .sig-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.79rem;
+      direction: ltr;
+      text-align: left;
+    }
+    .sig-table th {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: #10192d;
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 7px 8px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+      white-space: nowrap;
+    }
+    .sig-table td {
+      padding: 6px 8px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .sig-table tr:hover td {
+      background: rgba(56, 189, 248, 0.08);
+    }
+    .sig-ticker-link {
+      color: #e2e8f0;
+      font-weight: 800;
+      text-decoration: none;
+      letter-spacing: 0.3px;
+    }
+    .sig-ticker-link:hover {
+      color: var(--cyan);
+      text-decoration: underline;
+    }
+    .sig-tag {
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: #60a5fa;
+    }
+    .sig-tag.oversold { color: #2dd4bf; }
+    .sig-tag.unusual { color: #d8b4fe; }
+    .sig-tag.overbought { color: #fbbf24; }
+    .sig-quick-btn {
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--cyan);
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .sig-quick-btn:hover {
+      background: rgba(56, 189, 248, 0.28);
+      color: #fff;
+    }
+    .sectors-heatmap-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      padding: 10px;
+      direction: ltr;
+    }
+    @media (max-width: 520px) {
+      .sectors-heatmap-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .sector-block {
+      background: #070b14;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 8px;
+      padding: 5px;
+    }
+    .sector-block.wide {
+      grid-column: 1 / -1;
+    }
+    .sector-block-title {
+      font-size: 0.66rem;
+      font-weight: 800;
+      color: #cbd5e1;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+      padding: 0 2px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .sector-tiles-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3px;
+    }
+    .hm-tile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 4px 6px;
+      border-radius: 4px;
+      text-decoration: none;
+      color: #fff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
+      transition: transform 0.1s ease, filter 0.12s ease;
+      border: 1px solid rgba(0, 0, 0, 0.25);
+    }
+    .hm-tile:hover {
+      transform: scale(1.03);
+      filter: brightness(1.14);
+      z-index: 3;
+    }
+    .hm-sym {
+      font-size: 0.76rem;
+      font-weight: 900;
+      line-height: 1.1;
+    }
+    .hm-val {
+      font-size: 0.67rem;
+      font-weight: 700;
+      opacity: 0.95;
+      margin-top: 1px;
+    }
+
   </style>
   <script defer src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 </head>
@@ -1145,6 +1317,7 @@
     <!-- Navigation Tabs -->
     <div class="tabs">
       <button type="button" class="tab-btn active" data-tab="radar">📡 الرادار <span id="cnt-radar" class="count">0</span></button>
+      <button type="button" class="tab-btn" data-tab="live">📺 بث السوق الحي <span id="cnt-live" class="count">LIVE</span></button>
       <button type="button" class="tab-btn" data-tab="perf">📊 مستوانا <span id="cnt-perf" class="count">0</span></button>
       <button type="button" class="tab-btn" data-tab="challenge">⚔️ التحدي <span id="cnt-challenge" class="count">VS</span></button>
       <button type="button" class="tab-btn" data-tab="ipos">🚀 إضافات ناسداك <span id="cnt-ipos" class="count">0</span></button>
@@ -1160,6 +1333,7 @@
           <button type="button" class="filter-btn" data-filter="pivot">🟢 ارتكاز (<span id="rf-pivot">0</span>)</button>
           <button type="button" class="filter-btn" data-filter="momentum">🟠 زخم (<span id="rf-mom">0</span>)</button>
           <button type="button" class="filter-btn" data-filter="spark">🟣 شرارة / طرح (<span id="rf-spark">0</span>)</button>
+          <button type="button" class="filter-btn" data-filter="aplus">🔥 نخبة A+ فقط (<span id="rf-aplus">0</span>)</button>
         </div>
 
         <form id="quickSearchForm" class="quick-search-form" autocomplete="off" novalidate>
@@ -1398,7 +1572,7 @@
                 <div class="fighter-name">🤖 جيميناي (ولادة الموجة 1 + كمين الموجة 2)</div>
                 <div class="fighter-sub">ولادة الموجة 1 + كمين الموجة 2 • وقف -4.5% • أهداف 15%/30%/60%</div>
               </div>
-              <span id="aiBulletsBadge" class="badge b-gemini">رصاصات اليوم: 0 / 6 (معيار A فقط)</span>
+              <span id="aiBulletsBadge" class="badge b-gemini">المقاعد المفتوحة: 0 / 3</span>
             </div>
             <div id="ch-ai-total-pnl" class="fighter-pnl" style="color:#e2e8f0;">$0</div>
             <div id="ch-ai-pnl-split" class="fighter-pnl-sub">المغلق: $0 • العائم: $0</div>
@@ -1438,7 +1612,7 @@
 
       <!-- قناصات جيميناي النشطة حالياً -->
       <div class="section-heading-bar">
-        <strong style="color:#fff;font-size:0.94rem;">🎯 رادار جيميناي النشط حالياً (معيار A/A+ فقط • حتى 3 مفتوحة متزامنة من 6 يومياً)</strong>
+        <strong style="color:#fff;font-size:0.94rem;">🎯 رادار جيميناي النشط حالياً (معيار A/A+ فقط • 3 مقاعد مفتوحة دوّارة بلا سقف يومي)</strong>
         <span style="font-size:0.77rem;color:var(--cyan);">زناد مزدوج بنبض 15د حي: ولادة الموجة 1 (فوليوم 5د 3.2x+) أو كمين الموجة 2 فوق VWAP</span>
       </div>
       <div id="aiRadarList" class="cards-grid" style="margin-bottom:18px;"></div>
@@ -1456,9 +1630,99 @@
       </div>
       <div id="aiHistList" class="perf-grouped-wrap"></div>
     </div>
+    <!-- TAB 7: LIVE FINVIZ MARKET SIGNALS & S&P 500 HEATMAP (بث السوق الحي) -->
+    <div id="tab-live" class="tab-panel">
+      <div class="controls-row" style="margin-bottom:10px;">
+        <div class="filters" id="livePriceScopeFilters">
+          <button type="button" class="filter-btn active" data-filter="all">🌐 كل السوق (Finviz الكامل)</button>
+          <button type="button" class="filter-btn" data-filter="smallcap">🎯 سمول-كاب فقط ($0.15 – $6.00)</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:0.78rem;color:var(--cyan);">
+          <span class="live-dot"></span>
+          <span id="livePulseMeta">بث نيويورك المباشر (Finviz Elite + TradingView)</span>
+        </div>
+      </div>
+
+      <div class="controls-row" style="margin-bottom:14px;">
+        <div class="filters" id="liveSignalFilters">
+          <button type="button" class="filter-btn active" data-filter="all">الكل</button>
+          <button type="button" class="filter-btn" data-filter="Top Gainers">🚀 Top Gainers</button>
+          <button type="button" class="filter-btn" data-filter="New High">📈 New High</button>
+          <button type="button" class="filter-btn" data-filter="Unusual Volume">🔥 Unusual Vol</button>
+          <button type="button" class="filter-btn" data-filter="Overbought">⚡ Overbought</button>
+          <button type="button" class="filter-btn" data-filter="Top Losers">📉 Top Losers</button>
+          <button type="button" class="filter-btn" data-filter="New Low">🔻 New Low</button>
+          <button type="button" class="filter-btn" data-filter="Oversold">🟢 Oversold (ارتكاز)</button>
+        </div>
+      </div>
+
+      <div class="live-market-grid">
+        <!-- العمود 1: الإشارات الإيجابية والزخم -->
+        <div class="sig-panel" id="bullSigPanel">
+          <div class="sig-panel-head">
+            <span>🟢 إشارات الصعود والسيولة (Top Gainers / New High / Overbought)</span>
+            <span id="cnt-bull-sig" class="badge b-pivot">0</span>
+          </div>
+          <div class="sig-table-scroll">
+            <table class="sig-table">
+              <thead>
+                <tr>
+                  <th>Ticker</th>
+                  <th>Last</th>
+                  <th>Change %</th>
+                  <th>Volume</th>
+                  <th>Signal</th>
+                  <th>فحص</th>
+                </tr>
+              </thead>
+              <tbody id="bullSigBody">
+                <tr><td colspan="6" style="text-align:center;color:var(--muted);padding:20px;direction:rtl;">جاري استقبال البث الحي من السيرفر...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- العمود 2: إشارات الهبوط والتشبع البيعي -->
+        <div class="sig-panel" id="bearSigPanel">
+          <div class="sig-panel-head">
+            <span>🔴 إشارات الهبوط والتشبع البيعي (Top Losers / New Low / Oversold)</span>
+            <span id="cnt-bear-sig" class="badge b-stop">0</span>
+          </div>
+          <div class="sig-table-scroll">
+            <table class="sig-table">
+              <thead>
+                <tr>
+                  <th>Ticker</th>
+                  <th>Last</th>
+                  <th>Change %</th>
+                  <th>Volume</th>
+                  <th>Signal</th>
+                  <th>فحص</th>
+                </tr>
+              </thead>
+              <tbody id="bearSigBody">
+                <tr><td colspan="6" style="text-align:center;color:var(--muted);padding:20px;direction:rtl;">جاري استقبال البث الحي من السيرفر...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- العمود 3: خريطة S&P 500 اللحظية (أداء يومي + سيولة نسبية) -->
+        <div class="sig-panel heatmap-panel-wrap">
+          <div class="sig-panel-head">
+            <span id="heatmapTitleLbl">🗺️ S&P 500 — الأداء اليومي (1-Day Performance)</span>
+            <div class="filters" id="heatmapModeFilters" style="gap:4px;">
+              <button type="button" class="filter-btn active" data-filter="perf" style="padding:3px 9px;font-size:0.73rem;">1-Day %</button>
+              <button type="button" class="filter-btn" data-filter="rvol" style="padding:3px 9px;font-size:0.73rem;">Rel Volume</button>
+            </div>
+          </div>
+          <div id="sp500HeatmapBox" class="sectors-heatmap-grid">
+            <div style="grid-column:1/-1;text-align:center;color:var(--muted);padding:24px;direction:rtl;">جاري تحميل خريطة سيولة S&P 500...</div>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
-
-
 
   <script>
     /* ==================== بوابة حماية الباسكود (1000-Round Salted SHA-256) ==================== */
@@ -1664,8 +1928,8 @@
       lastGhCachedPayload = null;
       try { sessionStorage.removeItem(AUTH_STORAGE_KEY); } catch (_) {}
       try { localStorage.removeItem(AUTH_STORAGE_KEY); } catch (_) {}
-      appData = { stocks: [], history: [], ai_stocks: [], ai_history: [], ipo_watch: [], ipos: [], earnings: [], news: [] };
-      ["radarList", "perfList", "aiRadarList", "aiHistList", "ipoList", "earnList", "newsList", "quickResultBody", "ipoWatchBar"].forEach(id => {
+      appData = { stocks: [], history: [], ai_stocks: [], ai_history: [], ipo_watch: [], market_pulse: { bullish: [], bearish: [], heatmap: [] }, ipos: [], earnings: [], news: [] };
+      ["radarList", "perfList", "aiRadarList", "aiHistList", "ipoList", "earnList", "newsList", "quickResultBody", "ipoWatchBar", "bullSigBody", "bearSigBody", "sp500HeatmapBox"].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.innerHTML = "";
       });
@@ -1682,8 +1946,8 @@
     const PERF_START_DATE = "2026-12-17";
     const JUST_UPDATED_FLAG = "radar_just_updated_v1";
 
-    let appData = { stocks: [], history: [], ai_stocks: [], ai_history: [], ipos: [], earnings: [], news: [] };
-    let activeFilters = { radar: "all", perf: "all", perfSession: "all", perfTrack: "all", winTier: "all", challengeScope: "since_start", aiHist: "all", ipo: "all", earn: "all", news: "all" };
+    let appData = { stocks: [], history: [], ai_stocks: [], ai_history: [], market_pulse: { bullish: [], bearish: [], heatmap: [] }, ipos: [], earnings: [], news: [] };
+    let activeFilters = { radar: "all", liveScope: "all", liveSig: "all", hmMode: "perf", perf: "all", perfSession: "all", perfTrack: "all", winTier: "all", challengeScope: "since_start", aiHist: "all", ipo: "all", earn: "all", news: "all" };
     let bannerHideTimer = null;
 
     function esc(s) {
@@ -1810,6 +2074,14 @@
         return d >= PERF_START_DATE;
       });
       clean.ipo_watch = Array.isArray(clean.ipo_watch) ? clean.ipo_watch : [];
+      const mp = clean.market_pulse && typeof clean.market_pulse === "object" ? clean.market_pulse : {};
+      clean.market_pulse = {
+        updated_at: mp.updated_at || "",
+        source: mp.source || "",
+        bullish: Array.isArray(mp.bullish) ? mp.bullish : [],
+        bearish: Array.isArray(mp.bearish) ? mp.bearish : [],
+        heatmap: Array.isArray(mp.heatmap) ? mp.heatmap : []
+      };
       clean.ipos = Array.isArray(clean.ipos) ? clean.ipos : [];
       clean.earnings = Array.isArray(clean.earnings) ? clean.earnings : [];
       clean.news = Array.isArray(clean.news) ? clean.news : [];
@@ -1909,6 +2181,7 @@
             (candidateData.stocks || []).map(s => `${s.symbol}:${s.price}:${s.status}:${s.grade || ""}`),
             (candidateData.ai_stocks || []).map(s => `${s.symbol}:${s.price}:${s.status}:${s.grade || ""}`),
             (candidateData.ipo_watch || []).map(w => `${w.symbol}:${w.status}`),
+            ((candidateData.market_pulse || {}).bullish || []).slice(0, 10).map(x => `${x.symbol}:${x.price}:${x.change_pct}`),
             (candidateData.history || []).map(h => `${h.symbol}:${h.current_price}:${h.change_pct}:${h.max_pct}:${h.stop}:${h.status}:${h.closed}:${h.grade || ""}`),
             (candidateData.ai_history || []).map(h => `${h.symbol}:${h.current_price}:${h.change_pct}:${h.max_pct}:${h.stop}:${h.status}:${h.closed}:${h.grade || ""}`)
           ]);
@@ -1992,6 +2265,7 @@
 
     function renderAll() {
       renderRadar();
+      renderLiveMarket();
       renderPerf();
       renderChallenge();
       renderIpos();
@@ -2012,6 +2286,7 @@
       const pivots = list.filter(s => s.track === "pivot");
       const moms = list.filter(s => s.track === "momentum");
       const sparks = list.filter(s => s.track === "spark");
+      const aplusList = list.filter(s => s.grade === "A+" || Number(s.score || 0) >= 88);
 
       document.getElementById("cnt-radar").textContent = list.length;
       document.getElementById("rf-all").textContent = list.length;
@@ -2019,6 +2294,8 @@
       document.getElementById("rf-mom").textContent = moms.length;
       const spkEl = document.getElementById("rf-spark");
       if (spkEl) spkEl.textContent = sparks.length;
+      const apEl = document.getElementById("rf-aplus");
+      if (apEl) apEl.textContent = aplusList.length;
 
       const watchBar = document.getElementById("ipoWatchBar");
       const ipoWatchItems = Array.isArray(appData.ipo_watch) ? appData.ipo_watch : [];
@@ -2050,7 +2327,9 @@
 
       const filtered = activeFilters.radar === "all"
         ? list
-        : list.filter(s => s.track === activeFilters.radar);
+        : (activeFilters.radar === "aplus"
+            ? list.filter(s => s.grade === "A+" || Number(s.score || 0) >= 88)
+            : list.filter(s => s.track === activeFilters.radar));
 
       const container = document.getElementById("radarList");
       if (!filtered.length) {
@@ -2127,6 +2406,171 @@
           </div>
         `;
       }).join("");
+    }
+
+
+
+    function jumpToQuickSearch(sym) {
+      if (!sym) return;
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === "radar"));
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === "tab-radar"));
+      const inp = document.getElementById("quickSearchInput");
+      if (inp) inp.value = sym;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      runQuickSearch(sym);
+    }
+
+    function getHeatmapTileBg(val, mode) {
+      if (mode === "rvol") {
+        const rv = Number(val || 1);
+        if (rv >= 2.5) return "#059669";
+        if (rv >= 1.6) return "#0d9488";
+        if (rv >= 1.1) return "#1e3a5f";
+        if (rv >= 0.75) return "#273248";
+        return "#3b2330";
+      }
+      const pct = Number(val || 0);
+      if (pct >= 3.0) return "#16a34a";
+      if (pct >= 1.5) return "#15803d";
+      if (pct >= 0.35) return "#166534";
+      if (pct > -0.35) return "#263142";
+      if (pct > -1.5) return "#991b1b";
+      if (pct > -3.0) return "#dc2626";
+      return "#ef4444";
+    }
+
+    function renderLiveMarket() {
+      const mp = appData.market_pulse || { bullish: [], bearish: [], heatmap: [] };
+      const bullRaw = Array.isArray(mp.bullish) ? mp.bullish : [];
+      const bearRaw = Array.isArray(mp.bearish) ? mp.bearish : [];
+      const hmRaw = Array.isArray(mp.heatmap) ? mp.heatmap : [];
+
+      const radarSyms = new Set((appData.stocks || []).map(s => String(s.symbol || "").toUpperCase()));
+      const aiSyms = new Set((appData.ai_stocks || []).map(s => String(s.symbol || "").toUpperCase()));
+
+      const filterRows = (rows) => rows.filter(r => {
+        const p = Number(r.price || 0);
+        if (activeFilters.liveScope === "smallcap" && (p < 0.15 || p > 6.0)) return false;
+        if (activeFilters.liveSig !== "all" && r.signal !== activeFilters.liveSig) return false;
+        return true;
+      });
+
+      const bullList = filterRows(bullRaw);
+      const bearList = filterRows(bearRaw);
+      const totalPulse = bullRaw.length + bearRaw.length;
+      const cntLiveEl = document.getElementById("cnt-live");
+      if (cntLiveEl) cntLiveEl.textContent = totalPulse > 0 ? totalPulse : "LIVE";
+
+      const metaEl = document.getElementById("livePulseMeta");
+      if (metaEl) {
+        const srcTxt = mp.source || "Finviz Elite + TradingView Live";
+        const upTxt = mp.updated_at ? ` • آخر نبضة: ${mp.updated_at}` : "";
+        metaEl.textContent = `${srcTxt}${upTxt}`;
+      }
+
+      const cntBullEl = document.getElementById("cnt-bull-sig");
+      const cntBearEl = document.getElementById("cnt-bear-sig");
+      if (cntBullEl) cntBullEl.textContent = bullList.length;
+      if (cntBearEl) cntBearEl.textContent = bearList.length;
+
+      const buildRowsHtml = (rows, emptyMsg) => {
+        if (!rows.length) {
+          return `<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:20px;direction:rtl;">${esc(emptyMsg)}</td></tr>`;
+        }
+        return rows.map(r => {
+          const sym = String(r.symbol || "").toUpperCase();
+          const chg = Number(r.change_pct || 0);
+          const chgColor = chg > 0 ? "#34d399" : (chg < 0 ? "#f87171" : "#cbd5e1");
+          const sigCls = r.signal === "Oversold" ? "oversold" : (r.signal === "Unusual Volume" ? "unusual" : (r.signal === "Overbought" ? "overbought" : ""));
+          const inRadar = radarSyms.has(sym)
+            ? `<span class="badge b-pivot" style="padding:1px 5px;font-size:0.65rem;margin-left:4px;">📡</span>`
+            : (aiSyms.has(sym) ? `<span class="badge b-gemini" style="padding:1px 5px;font-size:0.65rem;margin-left:4px;">🤖</span>` : "");
+          return `
+            <tr>
+              <td>
+                <a class="sig-ticker-link" href="https://www.tradingview.com/chart/?symbol=${encodeURIComponent(sym)}" target="_blank" rel="noopener" title="${esc(r.company || sym)}">${esc(sym)}</a>${inRadar}
+              </td>
+              <td style="color:#e2e8f0;font-weight:700;">${Number(r.price || 0) < 1 ? Number(r.price || 0).toFixed(3) : Number(r.price || 0).toFixed(2)}</td>
+              <td style="color:${chgColor};font-weight:800;">${chg > 0 ? "+" : ""}${chg.toFixed(2)}%</td>
+              <td style="color:#cbd5e1;">${esc(r.volume || "—")}</td>
+              <td><span class="sig-tag ${sigCls}" title="${esc(r.signal_ar || "")}">${esc(r.signal || "")}</span></td>
+              <td><button type="button" class="sig-quick-btn" data-qsym="${esc(sym)}" title="فحص فوري على معيار الرادار">⚡</button></td>
+            </tr>
+          `;
+        }).join("");
+      };
+
+      const bullBody = document.getElementById("bullSigBody");
+      const bearBody = document.getElementById("bearSigBody");
+      if (bullBody) {
+        bullBody.innerHTML = buildRowsHtml(
+          bullList,
+          bullRaw.length ? "لا توجد إشارات مطابقة لهذا الفلتر حالياً." : "بانتظار أول دفعة بث حي من سيرفر نيويورك خلال ثوانٍ..."
+        );
+      }
+      if (bearBody) {
+        bearBody.innerHTML = buildRowsHtml(
+          bearList,
+          bearRaw.length ? "لا توجد إشارات مطابقة لهذا الفلتر حالياً." : "بانتظار أول دفعة بث حي من سيرفر نيويورك خلال ثوانٍ..."
+        );
+      }
+
+      // رسم خريطة S&P 500 الحرارية (1-Day Performance أو Relative Volume)
+      const hmTitle = document.getElementById("heatmapTitleLbl");
+      if (hmTitle) {
+        hmTitle.textContent = activeFilters.hmMode === "rvol"
+          ? "🗺️ S&P 500 — السيولة النسبية (Relative Volume)"
+          : "🗺️ S&P 500 — الأداء اليومي (1-Day Performance)";
+      }
+      const hmBox = document.getElementById("sp500HeatmapBox");
+      if (hmBox) {
+        if (!hmRaw.length) {
+          hmBox.innerHTML = `<div style="grid-column:1/-1;text-align:center;color:var(--muted);padding:24px;direction:rtl;">ستظهر خريطة S&P 500 اللحظية تلقائياً مع أول نبضة من سيرفر نيويورك.</div>`;
+          return;
+        }
+        const sectorOrder = [
+          "TECHNOLOGY", "COMMUNICATION", "CONSUMER CYCLICAL", "FINANCIAL",
+          "HEALTHCARE", "INDUSTRIALS", "CONSUMER DEFENSIVE", "ENERGY",
+          "UTILITIES", "REAL ESTATE"
+        ];
+        const grouped = {};
+        hmRaw.forEach(t => {
+          const sec = t.sector || "OTHER";
+          if (!grouped[sec]) grouped[sec] = [];
+          grouped[sec].push(t);
+        });
+        hmBox.innerHTML = sectorOrder.filter(sec => grouped[sec] && grouped[sec].length).map(sec => {
+          const items = grouped[sec];
+          const isWide = (sec === "TECHNOLOGY");
+          const avgChg = items.reduce((s, x) => s + Number(x.change_pct || 0), 0) / items.length;
+          const secClr = avgChg >= 0 ? "#34d399" : "#f87171";
+          const tilesHtml = items.map(t => {
+            const wt = Math.max(5, Number(t.weight || 6));
+            const chg = Number(t.change_pct || 0);
+            const rv = Number(t.rvol || 1);
+            const bg = getHeatmapTileBg(activeFilters.hmMode === "rvol" ? rv : chg, activeFilters.hmMode);
+            const subTxt = activeFilters.hmMode === "rvol"
+              ? `${rv.toFixed(1)}x`
+              : `${chg >= 0 ? "+" : ""}${chg.toFixed(2)}%`;
+            const minW = wt >= 22 ? 78 : (wt >= 12 ? 60 : 46);
+            return `
+              <a class="hm-tile" style="flex:${wt} 1 ${minW}px;background:${bg};" href="https://www.tradingview.com/chart/?symbol=${encodeURIComponent(t.symbol)}" target="_blank" rel="noopener" title="${esc(t.symbol)}: $${t.price} (${chg >= 0 ? "+" : ""}${chg.toFixed(2)}% • RVOL ${rv.toFixed(1)}x)">
+                <span class="hm-sym">${esc(t.symbol)}</span>
+                <span class="hm-val">${subTxt}</span>
+              </a>
+            `;
+          }).join("");
+          return `
+            <div class="sector-block ${isWide ? "wide" : ""}">
+              <div class="sector-block-title">
+                <span>${esc(sec)}</span>
+                <span style="color:${secClr};">${avgChg >= 0 ? "+" : ""}${avgChg.toFixed(2)}%</span>
+              </div>
+              <div class="sector-tiles-wrap">${tilesHtml}</div>
+            </div>
+          `;
+        }).join("");
+      }
     }
 
     /* ---------- RENDER PERFORMANCE (مستوانا) ---------- */
@@ -2638,10 +3082,11 @@
 
       // عداد رصاصات جيميناي لليوم الحالي
       const nyToday = appData.ny_date || appData.date || "";
-      const aiTodayUsed = rawAiHist.filter(h => (h.ny_date || h.date) === nyToday).length;
+      const aiTodayAll = rawAiHist.filter(h => (h.ny_date || h.date) === nyToday);
+      const aiOpenNow = aiTodayAll.filter(h => !h.closed).length;
       const bulletsEl = document.getElementById("aiBulletsBadge");
       if (bulletsEl) {
-        bulletsEl.textContent = `رصاصات اليوم: ${Math.min(aiTodayUsed, 6)} / 6`;
+        bulletsEl.textContent = `مفتوح الآن: ${aiOpenNow} / 3 • اليوم: ${aiTodayAll.length}`;
       }
 
       // تحديث بطاقة المستخدم
@@ -2745,11 +3190,11 @@
       const aiRadarContainer = document.getElementById("aiRadarList");
       if (aiRadarContainer) {
         if (!aiStocks.length) {
-          const remBullets = Math.max(0, 6 - aiTodayUsed);
+          const openSeatsLeft = Math.max(0, 3 - aiOpenNow);
           aiRadarContainer.innerHTML = `
             <div class="empty-state" style="grid-column: 1 / -1;">
-              <strong>🔭 جيميناي في وضع الكمين (معيار النخبة A / A+ فقط)</strong><br/>
-              لم تكتمل شروط الزحام اللحظي لولادة الموجة 1 أو كمين الموجة 2 بدرجة A (≥ 82 نقطة) في هذه المسحة — (الرصاصات المتبقية اليوم: ${remBullets} من 6).
+              <strong>🔭 جيميناي في وضع الكمين (معيار النخبة A / A+ بلا سقف يومي)</strong><br/>
+              لم تكتمل شروط الزحام اللحظي لولادة الموجة 1 أو كمين الموجة 2 بدرجة A (≥ 82 نقطة) في هذه المسحة — (المقاعد المفتوحة الشاغرة الآن: ${openSeatsLeft} من 3).
             </div>
           `;
         } else {
@@ -3679,6 +4124,20 @@
     }
 
     bindFilters("radarFilters", "radar", renderRadar);
+    bindFilters("livePriceScopeFilters", "liveScope", renderLiveMarket);
+    bindFilters("liveSignalFilters", "liveSig", renderLiveMarket);
+    bindFilters("heatmapModeFilters", "hmMode", renderLiveMarket);
+
+    ["bullSigBody", "bearSigBody"].forEach(tbId => {
+      const tb = document.getElementById(tbId);
+      if (tb) {
+        tb.addEventListener("click", (e) => {
+          const btn = e.target.closest(".sig-quick-btn");
+          if (!btn) return;
+          jumpToQuickSearch(btn.getAttribute("data-qsym") || "");
+        });
+      }
+    });
     bindFilters("perfSessionFilters", "perfSession", renderPerf);
     bindFilters("perfTrackFilters", "perfTrack", renderPerf);
     bindFilters("perfFilters", "perf", () => {
