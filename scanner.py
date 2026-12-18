@@ -127,20 +127,21 @@ SEC_HEADERS = {
 
 # إعدادات استراتيجية جيميناي في التحدي: «كمين الموجة الثانية وعصر الشورت» (Second-Wave VWAP Reclaim & Short-Trap)
 AI_MAX_DAILY_TRADES = 3              # سقف صارم: 3 رصاصات قناصة كحد أقصى في اليوم الواحد (أو البقاء كاش)
-AI_MIN_PRICE = 0.80                  # تجنب ضوضاء أسهم السنتات الرخيصة والسبريد الواسع
-AI_MAX_PRICE = 12.0                  # سقف السعر لمرونة التضاعف السريع
-AI_MAX_FLOAT = 15_000_000            # فلوت حر مضغوط (< 15M) قابل لعصر الشورت في الموجة الثانية
+AI_MIN_PRICE = 0.55                  # تغطية أسهم السمول-كاب السريعة ($0.55+) مع استبعاد ضوضاء السنتات تحت $0.50
+AI_MAX_PRICE = 12.5                  # سقف السعر لمرونة التضاعف السريع
+AI_MAX_FLOAT = 20_000_000            # فلوت حر مضغوط (< 20M) قابل لعصر الشورت في الموجة الثانية
 AI_STOP_MULT = 0.955                 # وقف هيكلي ضيق (-4.5% = -$45 على $1,000) تحت قاع استرجاع الـ VWAP
 AI_BREAKEVEN_PCT = 5.0               # تأمين الصفقة على التعادل (0% خسارة) عند بلوغ +5%
 AI_TARGETS_MULT = (1.15, 1.30, 1.60) # سُلّم أرباح متحرك: +15% -> +30% -> +60%
-AI_MIN_SCORE = 68.0                  # الحد الأدنى الصارم لتفعيل كمين جيميناي (أقل منه = البقاء كاش)
+AI_MIN_SCORE = 60.0                  # عتبة متوازنة تسمح بإطلاق رصاصات القناص عند اكتمال الموجة الثانية دون تجميد مفرط
 
 FLOAT_CACHE = {}
 REAL_FLOAT_CONFIRMED = set()  # يميز الفلوت الحر الحقيقي عن إجمالي الأسهم القائمة (Outstanding)
 _INTRADAY_5M_CACHE = {}       # كاش لحظي لشموع الـ 5 دقائق داخل نفس المسحة لتسريع التنفيذ ومنع تكرار الطلبات
 _LAST_UNIVERSE_CTX = {}       # مشاركة بيانات المرشحين والأسعار اللحظية مع محرك جيميناي بدون استهلاك طلبات إضافية
 HARD_DISQUALIFIED_SYMS = set()  # الأسهم التي كسرت شروط الأمان في المسحة الحالية لمنع بقائها من المسحة السابقة
-IPO_TODAY_SYMS = set()          # رموز طروحات اليوم/أمس المباشرة (ipo_today) المعفاة من اشتراطات التاريخ الطويل
+IPO_TODAY_SYMS = set()          # رموز طروحات اليوم المؤكدة فعلياً (بدون تاريخ سابق > شمعتين)
+POLYGON_CONFIRMED_IPO_SYMS = set()  # الرموز المؤكدة رسمياً كطرح تاريخ اليوم من واجهة Polygon IPOs
 SEC_CIK_MAP = {}
 SEC_CIK_LOADED = False
 SEC_FILING_CACHE = {}
@@ -897,6 +898,66 @@ def enrich_with_intraday_vwap(stocks):
                         bonus_5m += 2.5
                     if green_vol_dom:
                         bonus_5m += 3.5
+
+                    # كاشف «شرارة الانطلاق المبكرة 5د» من القاعدة المملة + تدوير الفلوت السريع (لالتقاط الانفجار في أوله)
+                    all_active_5m = [b for b in bars if float(b.get("volume") or 0) > 0]
+                    ign_window = all_active_5m[-2:] if len(all_active_5m) >= 2 else all_active_5m
+                    quiet_base = all_active_5m[-12:-2] if len(all_active_5m) >= 6 else all_active_5m[:-1]
+                    green_ign_vols = [
+                        float(b["volume"]) for b in ign_window
+                        if float(b["close"]) >= float(b["open"]) * 0.998
+                    ]
+                    peak_ign_vol = max(green_ign_vols) if green_ign_vols else 0.0
+                    quiet_avg_vol = (sum(float(b["volume"]) for b in quiet_base) / len(quiet_base)) if quiet_base else 0.0
+                    vol_spike_5m = (peak_ign_vol / quiet_avg_vol) if quiet_avg_vol > 0 else 0.0
+
+                    boring_base_breakout = False
+                    if len(quiet_base) >= 4:
+                        q_hi = max(float(b["high"]) for b in quiet_base)
+                        q_lo = min(float(b["low"]) for b in quiet_base)
+                        q_rng_pct = ((q_hi - q_lo) / max(q_lo, 1e-6)) * 100.0
+                        if q_rng_pct <= 5.8 and live_prc >= q_hi * 1.002 and live_prc >= max(true_vwap, ema9_5m):
+                            boring_base_breakout = True
+
+                    f_num_s = parse_shares_str(s.get("float"))
+                    burst_15m_vol = sum(float(b["volume"]) for b in all_active_5m[-3:])
+                    rot_15m_pct = ((burst_15m_vol / f_num_s) * 100.0) if (f_num_s and f_num_s > 0) else 0.0
+
+                    has_5m_ignition = bool(
+                        not s["last_5m_dump"]
+                        and live_prc >= true_vwap * 0.995
+                        and (
+                            (vol_spike_5m >= 3.2 and peak_ign_vol >= 12_000)
+                            or (boring_base_breakout and vol_spike_5m >= 2.0 and peak_ign_vol >= 10_000)
+                            or (rot_15m_pct >= 1.8 and green_vol_dom)
+                        )
+                    )
+                    if has_5m_ignition:
+                        s["early_5m_ignition"] = True
+                        s["vol_spike_5m"] = round(max(vol_spike_5m, 2.0), 1)
+                        s["boring_base_breakout"] = boring_base_breakout
+                        s["rot_15m_pct"] = round(rot_15m_pct, 1)
+                        ign_bonus = 7.0
+                        if vol_spike_5m >= 5.0:
+                            ign_bonus += 4.0
+                        if boring_base_breakout:
+                            ign_bonus += 3.0
+                        if rot_15m_pct >= 2.0:
+                            ign_bonus += 2.5
+                        bonus_5m += ign_bonus
+
+                        if s.get("track") == "spark" and not s.get("is_ipo_today"):
+                            m_chg = re.search(r"\+(\d+)%", str(s.get("status") or ""))
+                            chg_str = f"+{m_chg.group(1)}%" if m_chg else ""
+                            tags_5m = [f"سيولة 5د {s['vol_spike_5m']}x"]
+                            if boring_base_breakout:
+                                tags_5m.append("اختراق قاعدة هادئة")
+                            if rot_15m_pct >= 1.8:
+                                tags_5m.append(f"تدوير {rot_15m_pct:.1f}%/15د")
+                            if chg_str:
+                                tags_5m.append(chg_str)
+                            s["status"] = f"🧨 شرارة انطلاق مبكرة ({' • '.join(tags_5m)})"
+
                     s["intraday_5m_bonus"] = bonus_5m
                     _recalc_momentum_levels_after_vwap(s, true_vwap)
                 else:
@@ -1554,37 +1615,47 @@ def fetch_tradingview_live_movers(session):
             "relative_volume_10d_calc", "desc", 70
         ))
 
-    # استعلام مخصص للمسار الثالث (شرارة السيولة المبكرة قبل الانفجار: فلوت مضغوط <= 10M وسعر من $0.15 إلى $5.00)
+    # استعلام مخصص للمسار الثالث (شرارة السيولة المبكرة من القاعدة الهادئة قبل الانفجار: فلوت <= 10M وسعر $0.15 - $5.00)
     if scode == "pre":
         queries.append((
             base_filters + [
                 {"left": "premarket_close", "operation": "in_range", "right": [MIN_PRICE_SPARK, MAX_PRICE_SPARK]},
                 {"left": "float_shares_outstanding", "operation": "in_range", "right": [10000, MAX_FLOAT_SPARK]},
-                {"left": "premarket_change", "operation": "in_range", "right": [1.8, 24.0]},
-                {"left": "premarket_volume", "operation": "greater", "right": 20000}
+                {"left": "premarket_change", "operation": "in_range", "right": [1.2, 24.0]},
+                {"left": "premarket_volume", "operation": "greater", "right": 15000}
             ],
-            "premarket_volume", "desc", 65
+            "premarket_volume", "desc", 75
         ))
     elif scode == "after":
         queries.append((
             base_filters + [
                 {"left": "postmarket_close", "operation": "in_range", "right": [MIN_PRICE_SPARK, MAX_PRICE_SPARK]},
                 {"left": "float_shares_outstanding", "operation": "in_range", "right": [10000, MAX_FLOAT_SPARK]},
-                {"left": "postmarket_change", "operation": "in_range", "right": [1.8, 24.0]},
-                {"left": "postmarket_volume", "operation": "greater", "right": 20000}
+                {"left": "postmarket_change", "operation": "in_range", "right": [1.2, 24.0]},
+                {"left": "postmarket_volume", "operation": "greater", "right": 15000}
             ],
-            "postmarket_volume", "desc", 65
+            "postmarket_volume", "desc", 75
         ))
     else:
         queries.append((
             base_filters + [
                 {"left": "close", "operation": "in_range", "right": [MIN_PRICE_SPARK, MAX_PRICE_SPARK]},
                 {"left": "float_shares_outstanding", "operation": "in_range", "right": [10000, MAX_FLOAT_SPARK]},
-                {"left": "change", "operation": "in_range", "right": [1.8, 24.0]},
-                {"left": "relative_volume_10d_calc", "operation": "greater", "right": 2.2},
-                {"left": "volume", "operation": "greater", "right": 50000}
+                {"left": "change", "operation": "in_range", "right": [1.2, 24.0]},
+                {"left": "relative_volume_10d_calc", "operation": "greater", "right": 1.25},
+                {"left": "volume", "operation": "greater", "right": 35000}
             ],
-            "relative_volume_10d_calc", "desc", 75
+            "relative_volume_10d_calc", "desc", 80
+        ))
+        # استعلام إضافي للفلوت الشحيح جداً (<= 7M) في بداية التحرك (+1.2% إلى +12%) حتى قبل اكتمال RVOL اليومي الكامل
+        queries.append((
+            base_filters + [
+                {"left": "close", "operation": "in_range", "right": [MIN_PRICE_SPARK, MAX_PRICE_SPARK]},
+                {"left": "float_shares_outstanding", "operation": "in_range", "right": [10000, 7000000]},
+                {"left": "change", "operation": "in_range", "right": [1.2, 14.0]},
+                {"left": "volume", "operation": "greater", "right": 40000}
+            ],
+            "volume", "desc", 50
         ))
 
     # استعلام شامل لمرشحي الارتكاز في كل الجلسات (البري-ماركت، السوق الرسمي، الأفتر-آورز)
@@ -1792,11 +1863,15 @@ def fetch_finviz_elite_candidates(session):
         })
         obj["unusual_vol_signal"] = True
 
-    for row in (ipo_today_rows or []):
+    # درع حماية ضد تجاهل Finviz لفلتر ipo_today عند عدم وجود طرح جديد (لا يمكن أن يتجاوز عدد طروحات اليوم الحقيقية 15 سهماً ولا يكون لها RSI 14 تاريخي)
+    valid_fv_ipo_rows = ipo_today_rows if (ipo_today_rows and len(ipo_today_rows) <= 15) else []
+    if ipo_today_rows and len(ipo_today_rows) > 15:
+        print(f"[FINVIZ IPO GUARD] Ignored broad fallback response ({len(ipo_today_rows)} rows) for ipo_today")
+
+    for row in valid_fv_ipo_rows:
         sym = _fv_pick(row, "Ticker", "Symbol").upper().strip()
         if not is_clean_common_ticker(sym):
             continue
-        IPO_TODAY_SYMS.add(sym)
         obj = by_sym.setdefault(sym, {
             "symbol": sym,
             "companyName": _fv_pick(row, "Company") or sym,
@@ -1807,7 +1882,9 @@ def fetch_finviz_elite_candidates(session):
             "chg": parse_num(_fv_pick(row, "Change")),
             "vol": parse_finviz_large_num(_fv_pick(row, "Volume"), default_mult=1) or 0.0
         })
-        obj["is_ipo_today"] = True
+        # السهم المطروح اليوم فعلياً لا يملك RSI (14) تاريخي في Finviz
+        if obj.get("rsi_fv") is None:
+            obj["fv_ipo_hint"] = True
 
     momentum_pool = {}
     pivot_pool = {}
@@ -1816,7 +1893,8 @@ def fetch_finviz_elite_candidates(session):
 
     for sym, d in by_sym.items():
         prc = d.get("price")
-        is_ipo_td = bool(d.get("is_ipo_today") or sym in IPO_TODAY_SYMS)
+        rsi_hint = d.get("rsi_fv")
+        is_ipo_td = bool(sym in POLYGON_CONFIRMED_IPO_SYMS or (d.get("fv_ipo_hint") and rsi_hint is None))
         is_uv_sig = bool(d.get("unusual_vol_signal") or sym in unusual_spark_syms)
         max_p_gate = MAX_PRICE_SPARK_IPO if is_ipo_td else MAX_PRICE_MOMENTUM
         if prc is None or prc < MIN_PRICE_SPARK or prc > max_p_gate:
@@ -1832,7 +1910,6 @@ def fetch_finviz_elite_candidates(session):
         vol = float(d.get("vol") or 0.0)
         flt = d.get("float_num")
         rvol = d.get("rvol_fv") or (3.2 if is_uv_sig else 0.0)
-        rsi_hint = d.get("rsi_fv")
 
         item = {
             "symbol": sym,
@@ -1848,30 +1925,37 @@ def fetch_finviz_elite_candidates(session):
             "rvol_fv": rvol if rvol > 0 else None,
             "rsi_fv": rsi_hint,
             "is_ipo_today": is_ipo_td,
+            "fv_ipo_hint": bool(d.get("fv_ipo_hint")),
             "unusual_vol_signal": is_uv_sig,
             "rt_confirmed": session["code"] == "regular"
         }
 
-        # أ) مرشحو مسار الشرارة والطرح (Track 3: Spark & IPO Today)
+        # أ) مرشحو مسار الشرارة والطرح (شاملاً المرشحين المبكرين ذوي الفلوت المضغوط <= 8M لفحص شرارة الـ 5 دقائق)
         if is_ipo_td and MIN_PRICE_MOMENTUM <= prc <= MAX_PRICE_SPARK_IPO and vol >= 20_000:
             obj_s = dict(item)
             obj_s["_rank"] = 45.0 + min(vol / 100_000, 25.0) + max(0.0, min(pct, 25.0))
             spark_pool[sym] = obj_s
         elif (
             MIN_PRICE_SPARK <= prc <= MAX_PRICE_SPARK
-            and 1.8 <= pct <= 24.0
-            and (is_uv_sig or rvol >= 2.2 or (prc < MIN_PRICE_MOMENTUM and vol >= 80_000))
-            and vol >= (20_000 if session["code"] in ("pre", "after") else 50_000)
+            and 1.2 <= pct <= 24.0
+            and (
+                is_uv_sig
+                or rvol >= 1.8
+                or (flt and flt <= 8_000_000 and vol >= (15_000 if session["code"] in ("pre", "after") else 35_000))
+                or (prc < MIN_PRICE_MOMENTUM and vol >= 65_000)
+            )
+            and vol >= (15_000 if session["code"] in ("pre", "after") else 35_000)
             and is_float_allowed("spark", flt, sym)
         ):
             obj_s = dict(item)
             uv_b = 15.0 if is_uv_sig else 0.0
-            flt_b = 10.0 if (flt and flt <= 5_000_000) else 5.0
-            obj_s["_rank"] = uv_b + flt_b + min(rvol * 4.0, 24.0) + min(vol / 200_000, 15.0)
+            flt_b = 12.0 if (flt and flt <= 5_000_000) else (7.0 if (flt and flt <= 8_500_000) else 3.0)
+            early_sweet = 8.0 if (1.5 <= pct <= 9.0) else 3.0
+            obj_s["_rank"] = uv_b + flt_b + early_sweet + min(rvol * 4.0, 24.0) + min(vol / 200_000, 15.0)
             spark_pool[sym] = obj_s
 
-        # ب) مرشحو مسار الزخم المعتاد ($0.40 - $15.0)
-        if (not is_ipo_td) and MIN_PRICE_MOMENTUM <= prc <= MAX_PRICE_MOMENTUM:
+        # ب) مرشحو مسار الزخم المعتاد ($0.40 - $15.0) — يعمل بكامل قوته دون حجب
+        if (sym not in POLYGON_CONFIRMED_IPO_SYMS) and MIN_PRICE_MOMENTUM <= prc <= MAX_PRICE_MOMENTUM:
             if 3.0 <= pct <= MAX_MOMENTUM_GAIN_PCT and (pct >= 5.0 or vol >= min_vol_mom or rvol >= 1.4):
                 if is_float_allowed("momentum", flt, sym):
                     obj_m = dict(item)
@@ -1880,7 +1964,7 @@ def fetch_finviz_elite_candidates(session):
                     momentum_pool[sym] = obj_m
 
         # ج) مرشحو مسار الارتكاز المعتاد ($0.40 - $10.0)
-        if (not is_ipo_td) and MIN_PRICE_PIVOT <= prc <= MAX_PRICE_PIVOT and -22.0 <= pct <= 3.5 and vol >= 5_000:
+        if (sym not in POLYGON_CONFIRMED_IPO_SYMS) and MIN_PRICE_PIVOT <= prc <= MAX_PRICE_PIVOT and -22.0 <= pct <= 3.5 and vol >= 5_000:
             if (rsi_hint is None or rsi_hint <= 43.0) and is_float_allowed("pivot", flt, sym):
                 obj_p = dict(item)
                 micro_bonus = 6.0 if (flt and flt <= 12_000_000) else 0.0
@@ -2013,6 +2097,7 @@ def fetch_polygon_today_ipos_live():
             if exch_mic and exch_mic not in ("XNAS", "XNYS", "XASE", "NASDAQ", "NYSE", "AMEX"):
                 continue
             IPO_TODAY_SYMS.add(sym)
+            POLYGON_CONFIRMED_IPO_SYMS.add(sym)
             issue_p = parse_num(item.get("final_issue_price") or item.get("lowest_offer_price"))
             offered = parse_num(item.get("max_shares_offered") or item.get("shares_outstanding"))
             found.append({
@@ -2056,7 +2141,7 @@ def get_candidate_list(session):
             combined[sym] = item
         else:
             existing = combined[sym]
-            for k in ("companyName", "sector", "industry", "marketCap", "float_num", "rvol_fv", "rsi_fv", "is_ipo_today", "unusual_vol_signal"):
+            for k in ("companyName", "sector", "industry", "marketCap", "float_num", "rvol_fv", "rsi_fv", "is_ipo_today", "fv_ipo_hint", "unusual_vol_signal"):
                 if item.get(k) and (not existing.get(k) or existing.get(k) == "غير محدد" or existing.get(k) == sym):
                     existing[k] = item[k]
             if session["code"] == "regular" and item.get("live_price"):
@@ -2672,16 +2757,20 @@ def compute_quality_score(s):
             if dollar_vol >= 400_000:
                 score += 5.0
         else:
-            # شرارة السيولة المبكرة قبل الانفجار (فلوت مضغوط + سيولة شاذة في أول التحرك)
+            # شرارة السيولة المبكرة قبل الانفجار (فلوت مضغوط + سيولة شاذة أو شرارة 5 دقائق من قاعدة هادئة)
             if f_num and f_num <= 3_500_000:
                 score += 6.0  # مكافأة إضافية للفلوت الشحيح جداً مثل OPTT
             if s.get("unusual_vol_signal"):
                 score += 7.0
+            if s.get("early_5m_ignition"):
+                score += 9.0
             if rvol >= 5.0:
                 score += 18.0
             elif rvol >= 3.0:
                 score += 14.0
             elif rvol >= 2.0:
+                score += 10.0
+            elif s.get("early_5m_ignition"):
                 score += 10.0
 
             m_sp = re.search(r"\+(\d+)%", status)
@@ -3668,6 +3757,7 @@ def update_history(history, qualified_stocks, today_str, session_code="regular")
 def fetch_candidates(session, incumbent_syms=None, history=None):
     HARD_DISQUALIFIED_SYMS.clear()
     IPO_TODAY_SYMS.clear()
+    POLYGON_CONFIRMED_IPO_SYMS.clear()
     inc_set = set(incumbent_syms or ())
     build_ticker_memory(history or [])
     refresh_iwm_regime(session["code"])
@@ -3756,9 +3846,17 @@ def fetch_candidates(session, incumbent_syms=None, history=None):
                 hist_vol = float(vol_s.iloc[-1]) if not vol_s.empty else 0.0
                 curr_vol = float(live_vol if (live_vol and live_vol > hist_vol) else hist_vol)
 
-            is_ipo_today = bool(item.get("is_ipo_today") or sym in IPO_TODAY_SYMS or (0 < bars_count <= 2))
+            # التحقق الصارم من طرح اليوم الحقيقي: أي سهم يملك >= 3 شموع يومية أو يملك RSI 14 تاريخي يستحيل أن يكون طرح اليوم!
+            has_established_history = (bars_count >= 3) or (item.get("rsi_fv") is not None)
+            is_ipo_today = (not has_established_history) and bool(
+                sym in POLYGON_CONFIRMED_IPO_SYMS
+                or item.get("fv_ipo_hint")
+                or (1 <= bars_count <= 2)
+            )
             if is_ipo_today:
                 IPO_TODAY_SYMS.add(sym)
+            else:
+                IPO_TODAY_SYMS.discard(sym)
             is_uv_sig = bool(item.get("unusual_vol_signal"))
 
             max_price_gate = MAX_PRICE_SPARK_IPO if is_ipo_today else MAX_PRICE_MOMENTUM
@@ -3856,12 +3954,15 @@ def fetch_candidates(session, incumbent_syms=None, history=None):
                     lbl_m = "بداية زخم من القاع" if price < ma20 else "زخم نشط"
                     status = f"{lbl_m}{ipo_tag} (+{day_change_pct:.0f}%)"
 
-            # 2. مسار الارتكاز المعتاد ($0.40 - $10.0 فقط)
+            # 2. مسار الارتكاز المعتاد ($0.40 - $10.0 فقط — مع حد أدنى للسيولة يمنع صفقات الـ 100 سهم الوهمية في البري-ماركت)
+            min_piv_vol = 2_000 if session["code"] in ("pre", "after") else 12_000
+            piv_liq_ok = (curr_vol >= min_piv_vol) and (dollar_vol >= 2_500 or avg_dollar_vol10 >= 35_000)
             is_waterfall_knife = (day_change_pct <= -12.0 and "ارتداد أخضر" not in candle_signals and "ذيل سفلي / مطرقة" not in candle_signals)
             if (
                 track is None
                 and not is_recent_ipo
                 and not is_waterfall_knife
+                and piv_liq_ok
                 and day_change_pct <= 8.0
                 and MIN_PRICE_PIVOT <= price <= MAX_PRICE_PIVOT
                 and rsi is not None
@@ -3885,24 +3986,31 @@ def fetch_candidates(session, incumbent_syms=None, history=None):
                     track = "pivot"
                     status = f"ارتكاز مرن / إعادة اختبار{tag}"
 
-            # 3. المسار الثالث (شق ب: شرارة السيولة الشاذة المبكرة قبل الانفجار على فلوت مضغوط < 10M وسعر $0.15 - $5.00 مثل OPTT)
-            min_spk_vol = 25_000 if session["code"] in ("pre", "after") else 60_000
-            min_spk_rvol = 2.0 if session["code"] in ("pre", "after") else 2.5
-            max_spk_chg = 24.0 if price < MIN_PRICE_MOMENTUM else max(8.5, session["min_spike_pct"] + 1.5)
+            # 3. المسار الثالث (شق ب: شرارة السيولة المبكرة + مرشحو شرارة الـ 5 دقائق من القاعدة المملة قبل الانفجار على فلوت < 10M)
+            min_spk_vol = 18_000 if session["code"] in ("pre", "after") else 40_000
+            min_spk_rvol = 1.8 if session["code"] in ("pre", "after") else 2.3
+            max_spk_chg = 24.0 if price < MIN_PRICE_MOMENTUM else max(11.0, session["min_spike_pct"] + 3.0)
+            hint_flt = item.get("float_num") or FLOAT_CACHE.get(sym)
+            needs_5m_confirm = False
             if (
                 track is None
                 and not already_flew
                 and MIN_PRICE_SPARK <= price <= MAX_PRICE_SPARK
-                and 1.8 <= day_change_pct <= max_spk_chg
+                and 1.2 <= day_change_pct <= max_spk_chg
                 and curr_vol >= min_spk_vol
                 and spk_dvol_ok
-                and (is_uv_sig or rvol >= min_spk_rvol)
                 and above_open
                 and price >= vwap * 0.988
             ):
-                track = "spark"
-                rvol_lbl = f" • RVOL {rvol:.1f}x" if rvol >= 2.0 else ""
-                status = f"⚡ شرارة سيولة مبكرة (+{day_change_pct:.0f}%{rvol_lbl})"
+                if is_uv_sig or rvol >= min_spk_rvol:
+                    track = "spark"
+                    rvol_lbl = f" • RVOL {rvol:.1f}x" if rvol >= 1.8 else ""
+                    status = f"⚡ شرارة سيولة مبكرة (+{day_change_pct:.0f}%{rvol_lbl})"
+                elif (hint_flt is None or hint_flt <= MAX_FLOAT_SPARK) and rvol >= 1.15:
+                    # يدخل الفحص المعمّق لشموع الـ 5 دقائق: يُقبل فقط إذا أثبت انفجار فوليوم 5د أو اختراق قاعدة مملة!
+                    track = "spark"
+                    needs_5m_confirm = True
+                    status = f"⚡ مرشح شرارة مبكرة (+{day_change_pct:.0f}%)"
 
             if track is None:
                 continue
@@ -3946,7 +4054,7 @@ def fetch_candidates(session, incumbent_syms=None, history=None):
                 "prev_close_ref": prev_close,
                 "dollar_vol": dollar_vol, "avg_dollar_vol10": avg_dollar_vol10,
                 "track": track, "status": status, "session": session["code"],
-                "is_ipo_today": is_ipo_today, "unusual_vol_signal": is_uv_sig,
+                "is_ipo_today": is_ipo_today, "unusual_vol_signal": is_uv_sig, "needs_5m_confirm": needs_5m_confirm,
                 "power_hour": bool(is_power_hour and track in ("momentum", "spark")),
                 "has_catalyst": has_cat, "room_pct": room_pct,
                 "rsi": round(float(rsi), 1) if rsi is not None else "—",
@@ -3965,11 +4073,16 @@ def fetch_candidates(session, incumbent_syms=None, history=None):
         except Exception:
             continue
 
-    pool = pre_rank_pool(stocks, max_mom=16, max_piv=12, max_spk=10, incumbent_syms=inc_set)
+    pool = pre_rank_pool(stocks, max_mom=16, max_piv=12, max_spk=16, incumbent_syms=inc_set)
     pool = enrich_with_intraday_vwap(pool)
 
     filtered_pool = []
     for s in pool:
+        # إذا كان مرشح الشرارة المبكرة مشروطاً بتأكيد شموع الـ 5 دقائق ولم يثبت انفجار فوليوم 5د نستبعده فوراً
+        if s.get("track") == "spark" and s.get("needs_5m_confirm") and not s.get("early_5m_ignition"):
+            HARD_DISQUALIFIED_SYMS.add(s["symbol"])
+            continue
+
         # المحور 1ب: فحص إفصاحات SEC EDGAR المباشرة لكشف الطروحات الصامتة (مع إعفاء طرح اليوم من ملفات الاكتتاب نفسه)
         sec_form = check_sec_silent_dilution(s["symbol"], is_ipo_today=bool(s.get("is_ipo_today")))
         if sec_form:
@@ -4017,7 +4130,7 @@ def fetch_candidates(session, incumbent_syms=None, history=None):
         # تحديث نسبة المساحة المفتوحة بعد تحديث الدخول على VWAP اللحظي
         s["room_pct"] = calc_overhead_room_pct(s.get("entry") or s["price"], s.get("r1"), s.get("breakdown_head"), s.get("ma20"), s["track"])
 
-        for _k in ("prev_close_ref", "overextended_or_broken", "last_5m_dump", "active_5m_knife", "thin_single_candle_fakeout", "active_5m_bars", "avg_dollar_vol10"):
+        for _k in ("prev_close_ref", "overextended_or_broken", "last_5m_dump", "active_5m_knife", "thin_single_candle_fakeout", "active_5m_bars", "avg_dollar_vol10", "needs_5m_confirm"):
             s.pop(_k, None)
         if s.get("rsi") is None:
             s["rsi"] = "—"
@@ -4365,20 +4478,38 @@ def update_ai_history(ai_history, ai_stocks, today_str, session_code="regular"):
     return ai_history
 
 
+def _calc_session_pace_rvol(curr_vol, avg_v10, rvol_hint, scode):
+    """معايرة السيولة النسبية (Pace-Adjusted RVOL) حسب وقت الجلسة حتى لا يُظلم البري-ماركت وأول ساعة من السوق"""
+    ny_now = datetime.now(NY_TZ)
+    ny_mins = ny_now.hour * 60 + ny_now.minute
+    if scode == "pre":
+        day_frac = max(0.08, min(0.25, (ny_mins - 240) / 1320.0))
+    elif scode == "after":
+        day_frac = 0.18
+    elif scode == "regular":
+        day_frac = max(0.18, min(1.0, (ny_mins - 570) / 390.0))
+    else:
+        day_frac = 1.0
+    expected_vol = max((avg_v10 or 0.0) * day_frac, 1.0)
+    pace_rv = (curr_vol / expected_vol) if avg_v10 and avg_v10 > 0 else float(rvol_hint or 1.8)
+    raw_rv = (curr_vol / avg_v10) if avg_v10 and avg_v10 > 0 else 0.0
+    return max(pace_rv, raw_rv, float(rvol_hint or 0.0))
+
+
 def evaluate_ai_second_wave_candidate(sym, item, price, prev_close, day_change_pct, curr_vol, rvol, df, session):
-    """تقييم سهم واحد وفق قواعد استراتيجية جيميناي الأربع: موجة أولى قوية + تهدئة جافة للـ VWAP + شورت مضغوط + شمعة استرجاع"""
+    """تقييم سهم واحد وفق قواعد استراتيجية جيميناي الأربع: موجة أولى قوية + تهدئة/علم ضيق فوق VWAP + شورت مضغوط + شمعة استرجاع"""
     scode = session["code"]
     if price < AI_MIN_PRICE or price > AI_MAX_PRICE:
         return None
-    if day_change_pct < 5.0 or day_change_pct > 36.0:
+    if day_change_pct < 4.0 or day_change_pct > 38.0:
         return None
 
     dollar_vol = round(price * curr_vol, 2)
-    min_dvol = 500_000.0 if scode in ("regular", "closed") else 120_000.0
+    min_dvol = 180_000.0 if scode in ("regular", "closed") else 40_000.0
     if dollar_vol < min_dvol:
         return None
 
-    min_rv = 2.6 if scode in ("regular", "closed") else 2.0
+    min_rv = 1.75 if scode in ("regular", "closed") else 1.45
     if rvol < min_rv:
         return None
 
@@ -4386,7 +4517,7 @@ def evaluate_ai_second_wave_candidate(sym, item, price, prev_close, day_change_p
     if float_num is not None:
         if sym.upper() in REAL_FLOAT_CONFIRMED and float_num > AI_MAX_FLOAT:
             return None
-        if sym.upper() not in REAL_FLOAT_CONFIRMED and float_num > 25_000_000:
+        if sym.upper() not in REAL_FLOAT_CONFIRMED and float_num > 35_000_000:
             return None
 
     if check_sec_silent_dilution(sym) is not None:
@@ -4405,7 +4536,7 @@ def evaluate_ai_second_wave_candidate(sym, item, price, prev_close, day_change_p
         today_bars = [b for b in bars if b["dt_ny"].strftime("%Y-%m-%d") == last_day]
 
     active_bars = [b for b in today_bars if float(b.get("volume") or 0) > 0]
-    min_bars_req = 4 if scode in ("regular", "closed") else 3
+    min_bars_req = 3 if scode in ("regular", "closed") else 2
     if len(active_bars) < min_bars_req or len(today_bars) < 3:
         return None
 
@@ -4431,40 +4562,43 @@ def evaluate_ai_second_wave_candidate(sym, item, price, prev_close, day_change_p
     closes_5m = [float(b["close"]) for b in today_bars[:-1]] + [float(price)]
     ema9_5m = round_px(float(pd.Series(closes_5m).ewm(span=9, adjust=False).mean().iloc[-1]))
     rsi_val = calc_rsi(pd.Series(closes_5m), 14) if len(closes_5m) > 15 else item.get("rsi_fv")
-    if rsi_val is not None and float(rsi_val) > 74.0:
+    if rsi_val is not None and float(rsi_val) > 76.0:
         return None
 
     vwap_prev = vwap_series[-4] if len(vwap_series) >= 4 else vwap_series[0]
-    vwap_rising = (true_vwap >= vwap_prev * 0.998)
+    vwap_rising = (true_vwap >= vwap_prev * 0.996)
 
-    # 1) تحديد قمة الموجة الأولى (Wave 1 Peak) بدقة من الشموع السابقة للشمعة الحالية
+    # 1) تحديد قمة الموجة الأولى (Wave 1 Peak) بدقة (ولو اخترقت الشمعة الحالية القمة للتو نأخذ القمة السابقة لها)
     prior_bars = today_bars[:-1]
-    peak_idx = max(range(len(prior_bars)), key=lambda idx: float(prior_bars[idx]["high"]))
-    wave1_high = float(prior_bars[peak_idx]["high"])
+    search_bars = prior_bars[:-1] if (len(prior_bars) >= 3 and float(prior_bars[-1]["high"]) == max(float(x["high"]) for x in prior_bars)) else prior_bars
+    if not search_bars:
+        search_bars = prior_bars
+    peak_idx = max(range(len(search_bars)), key=lambda idx: float(search_bars[idx]["high"]))
+    wave1_high = float(search_bars[peak_idx]["high"])
     wave1_low = min(float(b["low"]) for b in today_bars[:peak_idx + 1])
     ref_prev = prev_close if (prev_close and prev_close > 0) else float(today_bars[0]["open"] or price)
     wave1_spike_pct = (((wave1_high - ref_prev) / ref_prev) * 100.0) if ref_prev > 0 else day_change_pct
-    min_w1 = 10.5 if scode in ("regular", "closed") else 7.5
-    if wave1_spike_pct < min_w1 or wave1_spike_pct > 46.0:
+    min_w1 = 7.5 if scode in ("regular", "closed") else 5.5
+    if wave1_spike_pct < min_w1 or wave1_spike_pct > 48.0:
         return None
 
-    # 2) قياس التهدئة (Pullback Trap) حصرياً من الشموع التي تلت قمة الموجة الأولى
+    # 2) قياس التهدئة / العلم السعري (Pullback / Bull Flag) من الشموع التي تلت قمة الموجة الأولى
     post_peak_bars = today_bars[peak_idx + 1:]
     if not post_peak_bars:
         return None
     pullback_low = min(float(b["low"]) for b in post_peak_bars)
     pullback_pct = (((wave1_high - pullback_low) / wave1_high) * 100.0) if wave1_high > 0 else 0.0
     wave1_mid = (wave1_low + wave1_high) * 0.50
-    if pullback_pct < 2.2 or pullback_pct > 13.5:
+    if pullback_pct < 1.3 or pullback_pct > 15.0:
         return None
-    if pullback_low < wave1_mid * 0.98 or pullback_low <= wave1_low * 1.01:
+    if pullback_low < wave1_mid * 0.965 or pullback_low <= wave1_low * 1.005:
         return None
 
     # 3) زناد استرجاع الـ VWAP + EMA9 بشمعة بناءة وقاع صاعد
     dist_vwap_pct = ((price - true_vwap) / true_vwap) * 100.0
-    if dist_vwap_pct < -0.3 or dist_vwap_pct > 8.5:
+    if dist_vwap_pct < -0.8 or dist_vwap_pct > 9.8:
         return None
-    if price < ema9_5m * 0.996 or not vwap_rising:
+    if price < ema9_5m * 0.992 or not vwap_rising:
         return None
 
     last_b = today_bars[-1]
@@ -4476,7 +4610,7 @@ def evaluate_ai_second_wave_candidate(sym, item, price, prev_close, day_change_p
     upper_wick = (b_high - max(b_open, b_close)) / b_rng
 
     if scode != "closed":
-        if b_close < b_open * 0.997 or price < b_open * 0.997 or upper_wick >= 0.56:
+        if b_close < b_open * 0.993 or price < b_open * 0.993 or upper_wick >= 0.62:
             return None
 
     # 4) مقارنة سيولة شموع البيع بعد القمة مقابل شموع الدفع الخضراء في الموجة الأولى (Volume Dry-Up)
@@ -4487,7 +4621,7 @@ def evaluate_ai_second_wave_candidate(sym, item, price, prev_close, day_change_p
     avg_g = (sum(impulse_g_vols) / len(impulse_g_vols)) if impulse_g_vols else 1.0
     avg_r = (sum(pullback_r_vols) / len(pullback_r_vols)) if pullback_r_vols else (avg_g * 0.35)
     vol_ratio = (avg_r / avg_g) if avg_g > 0 else 1.0
-    if vol_ratio > 0.80:
+    if vol_ratio > 0.92:
         return None
 
     # 5) بيانات الشورت والأخبار والمقاومة العلوية
@@ -4694,25 +4828,23 @@ def fetch_ai_challenger_picks(session, prev_ai_stocks, ai_history, ny_today_str)
 
         if price < AI_MIN_PRICE or price > AI_MAX_PRICE:
             continue
-        if day_chg < 5.0 or day_chg > 36.0:
+        if day_chg < 4.0 or day_chg > 38.0:
             continue
         dvol = price * curr_vol
-        min_dv = 500_000.0 if scode in ("regular", "closed") else 120_000.0
+        min_dv = 180_000.0 if scode in ("regular", "closed") else 40_000.0
         if dvol < min_dv:
             continue
         avg_v10 = float(vol_s.tail(10).mean()) if len(vol_s) >= 3 else curr_vol
-        rv = (curr_vol / avg_v10) if avg_v10 > 0 else float(item.get("rvol_fv") or 1.5)
-        if item.get("rvol_fv") and float(item["rvol_fv"]) > rv:
-            rv = float(item["rvol_fv"])
-        if rv < (2.6 if scode in ("regular", "closed") else 2.0):
+        rv = _calc_session_pace_rvol(curr_vol, avg_v10, item.get("rvol_fv"), scode)
+        if rv < (1.75 if scode in ("regular", "closed") else 1.45):
             continue
 
-        rank_hint = rv * 4.0 + min(dvol / 250_000.0, 25.0)
+        rank_hint = min(rv, 15.0) * 3.5 + min(dvol / 200_000.0, 25.0)
         pre_shortlist.append((rank_hint, sym, item, price, prev_close, day_chg, curr_vol, rv, df))
 
     pre_shortlist.sort(key=lambda x: x[0], reverse=True)
     ai_qualified = []
-    for _, sym, item, price, prev_close, day_chg, curr_vol, rv, df in pre_shortlist[:12]:
+    for _, sym, item, price, prev_close, day_chg, curr_vol, rv, df in pre_shortlist[:24]:
         try:
             cand = evaluate_ai_second_wave_candidate(sym, item, price, prev_close, day_chg, curr_vol, rv, df, session)
             if cand:

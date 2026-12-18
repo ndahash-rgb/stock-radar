@@ -1629,6 +1629,7 @@
                   <span class="sym">${esc(s.symbol)}</span>
                   <span class="badge ${tMeta.cls}">${tMeta.icon}</span>
                   ${s.confidence_pct ? `<span class="badge b-conf">${esc(s.confidence_pct)}%</span>` : ""}
+                  ${s.early_5m_ignition ? `<span class="badge b-spark">🧨 انطلاق 5د (${esc(s.vol_spike_5m || "3.5")}x)</span>` : ""}
                   ${s.has_catalyst ? `<span class="badge b-pos">📰 محفز إيجابي</span>` : ""}
                   ${s.former_runner ? `<span class="badge b-mom">🔥 Runner +${esc(s.max_spike || "")}%</span>` : ""}
                 </div>
