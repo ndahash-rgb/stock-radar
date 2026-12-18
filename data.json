@@ -1,7 +1,7 @@
 {
   "date": "2026-12-18",
   "ny_date": "2026-12-17",
-  "updated_at": "2026-12-18 | 02:45 AM بتوقيت السعودية (أفتر-آورز (After-Hours))",
+  "updated_at": "2026-12-18 | 03:35 AM بتوقيت السعودية (أفتر-آورز (After-Hours))",
   "session": "أفتر-آورز (After-Hours)",
   "challenge_started_ts": 1797529267,
   "challenge_started_at": "2026-12-17 | 08:41 PM بتوقيت السعودية",
@@ -39,7 +39,7 @@
       "target20": 1.866,
       "target30": 2.022,
       "sector": "Commercial Services",
-      "scanned_at": "02:46 AM",
+      "scanned_at": "03:35 AM",
       "news": [
         {
           "title": "تعلن شركة iSpecimen عن إغلاق طرح عام بقيمة 5 ملايين دولار أمريكي للأسهم العادية والمذكرات الممولة مسبقًا",
@@ -110,7 +110,7 @@
       "target20": 1.867,
       "target30": 2.023,
       "sector": "Technology Services",
-      "scanned_at": "02:46 AM",
+      "scanned_at": "03:35 AM",
       "news": [
         {
           "title": "تطلق OpenReel تقنية OpenReel AI لتحويل التسجيلات الموجودة إلى فيديو نهائي خاص بالعلامة التجارية",
@@ -141,9 +141,80 @@
       "forecast": "توقع ارتداد فني نحو $1.867 (+20%) ومقاومة $2.5 (مساحة مفتوحة +61% قبل أول مقاومة)، بشرط تماسك الطلب قرب $1.556 وعدم كسر وقف $1.432. (⚠️ سيولة جافة - استخدم أمر محدد Limit)"
     },
     {
+      "symbol": "GTE",
+      "name": "Gran Tierra Energy Inc.",
+      "price": 10.15,
+      "dollar_vol": 673767.15,
+      "track": "spark",
+      "status": "🚀 طرح اليوم سيولة حية (+7%)",
+      "session": "after",
+      "is_ipo_today": true,
+      "unusual_vol_signal": false,
+      "power_hour": false,
+      "has_catalyst": true,
+      "room_pct": 12.2,
+      "rsi": 65.9,
+      "ma20": 9.324,
+      "vwap": 9.478,
+      "rvol": 2.01,
+      "macd_bullish": true,
+      "red_flag": false,
+      "float": "34.42M",
+      "volume": "66K",
+      "float_rotation": 0.0,
+      "r1": 11.16,
+      "breakdown_head": 11.16,
+      "former_runner": true,
+      "max_spike": 69.0,
+      "ce_exchange": "nyseamerican",
+      "entry": 9.947,
+      "stop": 9.35,
+      "target10": 11.936,
+      "target20": 14.92,
+      "target30": 19.894,
+      "sector": "Energy Minerals",
+      "scanned_at": "03:35 AM",
+      "news": [
+        {
+          "title": "تعلن شركة Gran Tierra Energy Inc. عن عزمها بدء عرض مناقصة هولندية معدلة بقيمة 80 مليون دولار",
+          "title_en": "Gran Tierra Energy Inc. Announces Intention to Commence $80 Million Modified Dutch Auction Tender Offer",
+          "sentiment": "positive",
+          "publisher": "GlobeNewswire Inc.",
+          "published_at": "2026-12-18 | 02:31 AM",
+          "link": "https://www.globenewswire.com/news-release/2026/12/17/3424136/0/en/gran-tierra-energy-inc-announces-intention-to-commence-80-million-modified-dutch-auction-tender-offer.html"
+        },
+        {
+          "title": "تعلن شركة Gran Tierra Energy Inc. عن تعيينات قيادية وحجم مناسب من الإدارة العامة والإدارية لتسليم محفظة النمو الخاصة بها في كندا وأذربيجان",
+          "title_en": "Gran Tierra Energy Inc. Announces Leadership Appointments and Right-Sized G&A to Deliver Its Canada and Azerbaijan Growth Portfolio",
+          "sentiment": "positive",
+          "publisher": "GlobeNewswire Inc.",
+          "published_at": "2026-12-17 | 02:15 AM",
+          "link": "https://www.globenewswire.com/news-release/2026/12/16/3423205/0/en/gran-tierra-energy-inc-announces-leadership-appointments-and-right-sized-g-a-to-deliver-its-canada-and-azerbaijan-growth-portfolio.html"
+        },
+        {
+          "title": "هل يراهن متداولو الخيارات على تحرك كبير في أسهم Gran Tierra Energy؟",
+          "title_en": "Are Options Traders Betting on a Big Move in Gran Tierra Energy Stock?",
+          "sentiment": "negative",
+          "publisher": "Zacks Investment Research",
+          "published_at": "2026-11-06 | 04:46 PM",
+          "link": "https://www.zacks.com/stock/news/3025512/are-options-traders-betting-on-a-big-move-in-gran-tierra-energy-stock?cid=CS-ZC-FT-tale_of_the_tape|options-3025512"
+        }
+      ],
+      "short_avail": "1.80M",
+      "short_avail_num": 1800000,
+      "borrow_fee": "0.4%",
+      "borrow_fee_num": 0.4,
+      "score": 76.0,
+      "ema9_5m": 9.959,
+      "intraday_5m_bonus": 8.0,
+      "confidence_pct": 80,
+      "confidence_grade": "A (طرح جديد قوي)",
+      "forecast": "طرح جديد بسيولة حية مدعوماً بمحفز خبري إيجابي؛ سُلّم أهداف مفتوح يبدأ من $11.936 (+20%) ثم $14.92 (+50%) وحتى $19.894 (+100%) بوقف متحرك، بشرط الثبات أعلى VWAP ($9.478) ووقف مبدئي عند $9.35 (-6%)."
+    },
+    {
       "symbol": "QMCO",
       "name": "Quantum Corp",
-      "price": 18.06,
+      "price": 18.18,
       "dollar_vol": 2401200.0,
       "track": "spark",
       "status": "🚀 طرح اليوم سيولة حية",
@@ -155,7 +226,7 @@
       "room_pct": 9.1,
       "rsi": 87.4,
       "ma20": 14.305,
-      "vwap": 17.856,
+      "vwap": 17.857,
       "rvol": 1.39,
       "macd_bullish": true,
       "red_flag": false,
@@ -167,11 +238,11 @@
       "former_runner": true,
       "max_spike": 66.0,
       "ce_exchange": "nasdaq",
-      "entry": 17.856,
-      "stop": 16.785,
-      "target10": 21.427,
-      "target20": 26.784,
-      "target30": 35.712,
+      "entry": 17.907,
+      "stop": 16.833,
+      "target10": 21.488,
+      "target20": 26.861,
+      "target30": 35.814,
       "sector": "Computer Hardware",
       "scanned_at": "02:01 AM",
       "news": [
@@ -205,85 +276,38 @@
       "borrow_fee": "0.8%",
       "borrow_fee_num": 0.8,
       "score": 72.5,
-      "ema9_5m": 18.309,
+      "ema9_5m": 18.297,
       "intraday_5m_bonus": 2.5,
       "confidence_pct": 78,
       "confidence_grade": "A (طرح جديد قوي)",
-      "forecast": "طرح جديد بسيولة حية مدعوماً بمحفز خبري إيجابي؛ سُلّم أهداف مفتوح يبدأ من $21.427 (+20%) ثم $26.784 (+50%) وحتى $35.712 (+100%) بوقف متحرك، بشرط الثبات أعلى VWAP ($17.856) ووقف مبدئي عند $16.785 (-6%)."
-    },
-    {
-      "symbol": "RDHL",
-      "name": "Redhill Biopharma Ltd.",
-      "price": 0.4,
-      "dollar_vol": 26528.0,
-      "track": "spark",
-      "status": "🚀 طرح اليوم سيولة حية (+6%)",
-      "session": "after",
-      "is_ipo_today": true,
-      "unusual_vol_signal": false,
-      "power_hour": false,
-      "has_catalyst": false,
-      "room_pct": 9.1,
-      "rsi": 55.4,
-      "ma20": 0.3952,
-      "vwap": 0.386,
-      "rvol": 0.32,
-      "macd_bullish": false,
-      "red_flag": false,
-      "float": "7.90M",
-      "volume": "66K",
-      "float_rotation": 0.01,
-      "r1": 0.43,
-      "breakdown_head": 0.43,
-      "former_runner": true,
-      "max_spike": 142.0,
-      "ce_exchange": "nasdaq",
-      "entry": 0.394,
-      "stop": 0.3704,
-      "target10": 0.4728,
-      "target20": 0.591,
-      "target30": 0.788,
-      "sector": "Health Technology",
-      "scanned_at": "02:46 AM",
-      "news": [
-        {
-          "title": "سوق الالتهابات الفطرية غير السلية سيُظهر نموًا بمعدل نمو سنوي مركب قدره 12.6٪ خلال فترة التوقعات (2026-2036)، مدفوعًا بارتفاع عبء المرض والعلاجات الناشئة | DelveInsight",
-          "title_en": "Nontuberculous Mycobacterial Infections Market to Showcase Growth at a CAGR of 12.6% During the Forecast Period (2026–2036), Driven by Rising Disease Burden and Emerging Therapies | DelveInsight",
-          "sentiment": "positive",
-          "publisher": "GlobeNewswire Inc.",
-          "published_at": "2026-08-31 | 08:00 PM",
-          "link": "https://www.globenewswire.com/news-release/2026/08/31/3353611/0/en/nontuberculous-mycobacterial-infections-market-to-showcase-growth-at-a-cagr-of-12-6-during-the-forecast-period-2026-2036-driven-by-rising-disease-burden-and-emerging-therapies-delv.html"
-        },
-        {
-          "title": "تتلقى شركة RedHill Biopharma إخطارًا بقرار موظفي Nasdaq",
-          "title_en": "RedHill Biopharma Receives Nasdaq Staff Determination Notification",
-          "sentiment": "neutral",
-          "publisher": "Benzinga",
-          "published_at": "2025-10-22 | 11:50 PM",
-          "link": "https://www.benzinga.com/pressreleases/25/10/n48367881/redhill-biopharma-receives-nasdaq-staff-determination-notification"
-        },
-        {
-          "title": "مؤشر ناسداك يتجه للأسفل؛ الخطوط الجوية الأمريكية تعلن عن أرباح متفائلة",
-          "title_en": "Nasdaq Edges Lower; American Airlines Posts Upbeat Earnings",
-          "sentiment": "neutral",
-          "publisher": "Benzinga",
-          "published_at": "2024-01-25 | 11:18 PM",
-          "link": "https://www.benzinga.com/news/earnings/24/01/36789093/nasdaq-edges-lower-american-airlines-posts-upbeat-earnings"
-        }
-      ],
-      "short_avail": "500K",
-      "short_avail_num": 500000,
-      "borrow_fee": "29.1%",
-      "borrow_fee_num": 29.1,
-      "score": 66.5,
-      "ema9_5m": 0.398,
-      "intraday_5m_bonus": 4.5,
-      "confidence_pct": 76,
-      "confidence_grade": "B (طرح جديد نشط)",
-      "forecast": "طرح جديد بسيولة حية؛ سُلّم أهداف مفتوح يبدأ من $0.4728 (+20%) ثم $0.591 (+50%) وحتى $0.788 (+100%) بوقف متحرك، بشرط الثبات أعلى VWAP ($0.386) ووقف مبدئي عند $0.3704 (-6%)."
+      "forecast": "طرح جديد بسيولة حية مدعوماً بمحفز خبري إيجابي؛ سُلّم أهداف مفتوح يبدأ من $21.488 (+20%) ثم $26.861 (+50%) وحتى $35.814 (+100%) بوقف متحرك، بشرط الثبات أعلى VWAP ($17.857) ووقف مبدئي عند $16.833 (-6%)."
     }
   ],
   "history": [
+    {
+      "symbol": "GTE",
+      "track": "spark",
+      "session": "after",
+      "session_label": "أفتر-آورز",
+      "date": "2026-12-18",
+      "ny_date": "2026-12-17",
+      "scanned_at": "03:35 AM",
+      "scanned_ts": 1797554168,
+      "signal_price": 10.15,
+      "entry": 9.947,
+      "ref_price": 10.15,
+      "filled_at_entry": false,
+      "be_armed": false,
+      "stop": 9.541,
+      "target10": 12.18,
+      "target20": 15.225,
+      "target30": 20.3,
+      "current_price": 10.15,
+      "change_pct": 0.0,
+      "max_pct": 0.0,
+      "status": "نشط",
+      "closed": false
+    },
     {
       "symbol": "RDHL",
       "track": "spark",
@@ -295,15 +319,15 @@
       "scanned_ts": 1797551195,
       "signal_price": 0.4,
       "entry": 0.394,
-      "ref_price": 0.4,
-      "filled_at_entry": false,
+      "ref_price": 0.394,
+      "filled_at_entry": true,
       "be_armed": false,
-      "stop": 0.376,
-      "target10": 0.48,
-      "target20": 0.6,
-      "target30": 0.8,
-      "current_price": 0.4,
-      "change_pct": 0.0,
+      "stop": 0.3704,
+      "target10": 0.4728,
+      "target20": 0.591,
+      "target30": 0.788,
+      "current_price": 0.377,
+      "change_pct": -4.3,
       "max_pct": 0.0,
       "status": "نشط",
       "closed": false
@@ -350,11 +374,11 @@
       "target10": 1.141,
       "target20": 1.244,
       "target30": 1.348,
-      "current_price": 1.07,
-      "change_pct": 3.2,
+      "current_price": 1.037,
+      "change_pct": 0.0,
       "max_pct": 6.1,
-      "status": "نشط (مؤمّن)",
-      "closed": false
+      "status": "محايد (تأمين الدخول)",
+      "closed": true
     },
     {
       "symbol": "QMCO",
@@ -374,8 +398,8 @@
       "target10": 21.859,
       "target20": 27.324,
       "target30": 36.432,
-      "current_price": 18.06,
-      "change_pct": -0.9,
+      "current_price": 18.18,
+      "change_pct": -0.2,
       "max_pct": 3.6,
       "status": "نشط",
       "closed": false
@@ -422,8 +446,8 @@
       "target10": 1.188,
       "target20": 1.296,
       "target30": 1.404,
-      "current_price": 1.062,
-      "change_pct": -1.7,
+      "current_price": 1.06,
+      "change_pct": -1.9,
       "max_pct": 0.9,
       "status": "نشط",
       "closed": false
@@ -472,7 +496,7 @@
       "target30": 1.332,
       "current_price": 0.73,
       "change_pct": 9.6,
-      "max_pct": 17.3,
+      "max_pct": 19.1,
       "status": "نشط (مؤمّن)",
       "closed": false
     },
@@ -494,8 +518,8 @@
       "target10": 3.362,
       "target20": 4.203,
       "target30": 5.604,
-      "current_price": 2.77,
-      "change_pct": -1.1,
+      "current_price": 2.745,
+      "change_pct": -2.0,
       "max_pct": 1.0,
       "status": "نشط",
       "closed": false
@@ -518,8 +542,8 @@
       "target10": 2.801,
       "target20": 3.501,
       "target30": 4.668,
-      "current_price": 2.395,
-      "change_pct": 2.6,
+      "current_price": 2.24,
+      "change_pct": -4.0,
       "max_pct": 4.5,
       "status": "نشط",
       "closed": false
@@ -542,8 +566,8 @@
       "target10": 6.202,
       "target20": 7.752,
       "target30": 10.336,
-      "current_price": 5.021,
-      "change_pct": -2.8,
+      "current_price": 5.03,
+      "change_pct": -2.7,
       "max_pct": 2.7,
       "status": "نشط",
       "closed": false
@@ -649,6 +673,123 @@
     }
   ],
   "news": [
+    {
+      "symbol": "PTLO",
+      "title": "انخفاض أسهم PTLO - تذكر Robbins LLP المستثمرين بأنهم قد يكونون مؤهلين لقيادة الدعوى الجماعية ضد شركة Portillo's Inc.",
+      "title_en": "PTLO Stock Drop – Robbins LLP Reminds Investors They May Be Eligible to Lead the Class Action Lawsuit Against Portillo's Inc.",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-18 | 02:53 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/17/3424141/32719/en/ptlo-stock-drop-robbins-llp-reminds-investors-they-may-be-eligible-to-lead-the-class-action-lawsuit-against-portillo-s-inc.html"
+    },
+    {
+      "symbol": "OPI",
+      "title": "خصائص المكاتب: 3 نقاط رئيسية للمستثمرين على المدى الطويل",
+      "title_en": "Office Properties: 3 Key Takeaways for Long-Term Investors",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-18 | 02:50 AM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/17/office-properties-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "AXP",
+      "title": "أمريكان إكسبريس مقابل ماستركارد: ما هو السهم الأفضل للشراء لعام 2027؟",
+      "title_en": "American Express vs. Mastercard: Which Stock Is a Better Buy for 2027?",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-18 | 02:45 AM",
+      "link": "https://www.fool.com/coverage/better-buy/2026/12/17/american-express-vs-mastercard-which-stock-is-a-better-buy-for-2027/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "ORCL",
+      "title": "التنبؤ: حتى بعد الارتفاع، لدى Oracle Stock القدرة على المضاعفة بحلول نهاية عام 2027",
+      "title_en": "Prediction: Even After Rally, Oracle Stock Has the Potential to Double by the End of 2027",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-18 | 02:45 AM",
+      "link": "https://www.fool.com/investing/2026/12/17/prediction-even-after-rally-oracle-stock-has-the-potential-to-double-by-the-end-of-2027/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "RCAT",
+      "title": "روزن، مستشار المستثمرين المهرة، يشجع المستثمرين في شركة Red Cat Holdings, Inc. على الحصول على المشورة قبل الموعد النهائي المهم في الدعوى الجماعية للأوراق المالية - RCAT",
+      "title_en": "ROSEN, SKILLED INVESTOR COUNSEL, Encourages Red Cat Holdings, Inc. Investors to Secure Counsel Before Important Deadline in Securities Class Action - RCAT",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-18 | 02:43 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/17/3424139/673/en/rosen-skilled-investor-counsel-encourages-red-cat-holdings-inc-investors-to-secure-counsel-before-important-deadline-in-securities-class-action-rcat.html"
+    },
+    {
+      "symbol": "SER",
+      "title": "شركة Serina Therapeutics تعلن عن نتائج إيجابية غير معماة من أول مجموعتين من الجرعة الواحدة للدراسة التسجيلية لـ SER-252 في مرض باركنسون المتقدم",
+      "title_en": "Serina Therapeutics Reports Positive Unblinded Results from First Two Single-Dose Cohorts of SER-252 Registrational Study in Advanced Parkinson’s Disease",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-18 | 02:40 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/17/3424137/0/en/serina-therapeutics-reports-positive-unblinded-results-from-first-two-single-dose-cohorts-of-ser-252-registrational-study-in-advanced-parkinson-s-disease.html"
+    },
+    {
+      "symbol": "GTE",
+      "title": "تعلن شركة Gran Tierra Energy Inc. عن عزمها بدء عرض مناقصة هولندية معدلة بقيمة 80 مليون دولار",
+      "title_en": "Gran Tierra Energy Inc. Announces Intention to Commence $80 Million Modified Dutch Auction Tender Offer",
+      "sentiment": "positive",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-18 | 02:31 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/17/3424136/0/en/gran-tierra-energy-inc-announces-intention-to-commence-80-million-modified-dutch-auction-tender-offer.html"
+    },
+    {
+      "symbol": "TLRY",
+      "title": "هل يجب عليك شراء مخزون القنب قبل عام 2027؟ ها هي وجهة نظري الصادقة.",
+      "title_en": "Should You Buy Cannabis Stocks Before 2027? Here's My Honest Take.",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-18 | 02:30 AM",
+      "link": "https://www.fool.com/investing/2026/12/17/should-you-buy-cannabis-stocks-before-2027-heres-my-honest-take/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "RYN",
+      "title": "رايونير: 3 نقاط رئيسية للمستثمرين على المدى الطويل",
+      "title_en": "Rayonier: 3 Key Takeaways for Long-Term Investors",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-18 | 02:20 AM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/17/rayonier-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "WOLF",
+      "title": "لماذا ارتفع سهم Wolfspeed اليوم",
+      "title_en": "Why Wolfspeed Stock Is Up Today",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-18 | 02:20 AM",
+      "link": "https://www.fool.com/investing/2026/12/17/why-wolfspeed-stock-just-jumped/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "PTLO",
+      "title": "موعد نهائي مهم لشركة PTLO: روزن، مستشار المستثمرين العالميين، يشجع مستثمري شركة Portillo’s Inc. على الحصول على المشورة قبل الموعد النهائي المهم في دعوى جماعية للأوراق المالية – PTLO",
+      "title_en": "PTLO IMPORTANT DEADLINE: ROSEN, GLOBAL INVESTOR COUNSEL, Encourages Portillo’s Inc. Investors to Secure Counsel Before Important Deadline in Securities Class Action – PTLO",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-18 | 02:14 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/17/3424133/673/en/ptlo-important-deadline-rosen-global-investor-counsel-encourages-portillo-s-inc-investors-to-secure-counsel-before-important-deadline-in-securities-class-action-ptlo.html"
+    },
+    {
+      "symbol": "ALB",
+      "title": "تنبيه ألبيمارل: براغر إيجل وسكواير، بي سي. تقوم بالتحقيق في شركة ألبيمارل نيابة عن المساهمين في ألبيمارل وتشجع المستثمرين على الاتصال بالشركة - ALB",
+      "title_en": "ALBEMARLE ALERT: Bragar Eagel & Squire, P.C. is Investigating Albemarle Corporation on Behalf of Albemarle Stockholders and Encourages Investors to Contact the Firm - ALB",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-18 | 02:14 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/17/3424134/0/en/albemarle-alert-bragar-eagel-squire-p-c-is-investigating-albemarle-corporation-on-behalf-of-albemarle-stockholders-and-encourages-investors-to-contact-the-firm-alb.html"
+    },
+    {
+      "symbol": "OI",
+      "title": "براغر إيجل وسكواير، بي.سي. تذكر مستثمري شركة O-I Glass, Inc. بالدعوى الجماعية المعلقة مع تحديد الموعد النهائي للمدعي الرئيسي في 28 ديسمبر 2026 - OI",
+      "title_en": "Bragar Eagel & Squire, P.C. Reminds O-I Glass, Inc. Investors of the Pending Class Action Lawsuit With a Lead Plaintiff Deadline of December 28, 2026 - OI",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-18 | 02:13 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/17/3424132/0/en/bragar-eagel-squire-p-c-reminds-o-i-glass-inc-investors-of-the-pending-class-action-lawsuit-with-a-lead-plaintiff-deadline-of-december-28-2026-oi.html"
+    },
     {
       "symbol": "IRS",
       "title": "IRSA: 3 نقاط رئيسية للمستثمرين على المدى الطويل",
@@ -756,123 +897,6 @@
       "publisher": "The Motley Fool",
       "published_at": "2026-12-18 | 01:34 AM",
       "link": "https://www.fool.com/coverage/stock-market-today/2026/12/17/stock-market-today-dec-17-stocks-surge-as-nvidia-jumps-nearly-12-is-wall-street-s-ai-sell-off-over/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "NET",
-      "title": "قدم توماس سيفرت، الرئيس التنفيذي لشركة Cloudflare، أخبارًا رائعة لشركة Intel وAMD وArm",
-      "title_en": "Cloudflare CEO Thomas Seifert Just Delivered Great News for Intel, AMD, and Arm",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-18 | 01:24 AM",
-      "link": "https://www.fool.com/investing/2026/12/17/cloudflare-just-delivered-great-news-for-intel-amd-and-arm/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "NVDA",
-      "title": "التنبؤ: سوف تبلغ قيمة أسهم Nvidia هذا المبلغ بحلول نهاية عام 2027",
-      "title_en": "Prediction: Nvidia Stock Will Be Worth This Much by the End of 2027",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-18 | 01:24 AM",
-      "link": "https://www.fool.com/investing/2026/12/17/prediction-nvidia-stock-will-be-worth-this-much-by-the-end-of-2027/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "CRSP",
-      "title": "أنفقت كاثي وود ما يقرب من 7 ملايين دولار على سهمين لتعديل الجينات في يوم واحد. هذا هو الذي سأشتريه",
-      "title_en": "Cathie Wood Spent Nearly $7 Million on 2 Gene-Editing Stocks in a Single Day. Here's the One I'd Buy",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-18 | 01:15 AM",
-      "link": "https://www.fool.com/investing/2026/12/17/cathie-wood-spent-nearly-7-million-on-2-gene-editing-stocks-in-a-single-day-heres-the-one-id-buy/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "GIS",
-      "title": "تتسارع تقلبات السوق مع اقتراب العام من نهايته. 3 أسهم استهلاكية لديها ما يلزم لمواجهة العاصفة",
-      "title_en": "Market Volatility Is Accelerating as the Year Nears a Close. 3 Consumer Stocks That Have What It Takes to Weather the Storm.",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-18 | 01:15 AM",
-      "link": "https://www.fool.com/investing/2026/12/17/market-volatility-is-accelerating-as-the-year-nears-a-close-3-consumer-stocks-that-have-what-it-takes-to-weather-the-storm/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "SOBO",
-      "title": "شركة South Bow تستحوذ على حصة الـ 50% المتبقية في نظام خطوط أنابيب Grand Rapids",
-      "title_en": "South Bow to Acquire Remaining 50% Interest in Grand Rapids Pipeline System",
-      "sentiment": "positive",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-18 | 01:00 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/17/3424098/0/en/south-bow-to-acquire-remaining-50-interest-in-grand-rapids-pipeline-system.html"
-    },
-    {
-      "symbol": "SVICY",
-      "title": "شركة StorageVault تستحوذ على أصول تخزين بقيمة 58 مليون دولار أمريكي، وسعر فائدة ثابت على ديون بقيمة 212 مليون دولار أمريكي وتمنح خيارات الأسهم",
-      "title_en": "StorageVault to Acquire $58 Million of Storage Assets, Fixed Interest Rate on $212 Million of Debt and Grants Stock Options",
-      "sentiment": "positive",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-18 | 01:00 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/17/3424099/0/en/storagevault-to-acquire-58-million-of-storage-assets-fixed-interest-rate-on-212-million-of-debt-and-grants-stock-options.html"
-    },
-    {
-      "symbol": "EMBC",
-      "title": "إمبيكتا تشارك في مؤتمر جي بي مورغان 2027 للرعاية الصحية",
-      "title_en": "Embecta to Participate at the J.P. Morgan 2027 Healthcare Conference",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-18 | 01:00 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/17/3424095/0/en/embecta-to-participate-at-the-j-p-morgan-2027-healthcare-conference.html"
-    },
-    {
-      "symbol": "FIGR",
-      "title": "بيانات وأرقام أغورا تصنع تاريخًا في تمويل السيارات من خلال التوريق الأول في الصناعة لقروض السيارات المرمزة",
-      "title_en": "Agora Data and Figure Make Automotive Finance History with Industry's First Securitization of Tokenized Auto Loans",
-      "sentiment": "positive",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-18 | 12:59 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/17/3424094/0/en/agora-data-and-figure-make-automotive-finance-history-with-industry-s-first-securitization-of-tokenized-auto-loans.html"
-    },
-    {
-      "symbol": "NVDA",
-      "title": "هناك طريقة واحدة فقط لاستعادة Nvidia إلى 5 تريليون دولار. لا علاقة لها بالذكاء الاصطناعي.",
-      "title_en": "There’s Only 1 Way Nvidia Gets Back to $5 Trillion. It Has Little to Do With AI.",
-      "sentiment": "negative",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-18 | 12:55 AM",
-      "link": "https://www.fool.com/investing/2026/12/17/there-s-only-1-way-nvidia-gets-back-to-usd5-trillion-it-has-little-to-do-with-ai/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "FCF",
-      "title": "تعلن شركة First Commonwealth عن برنامج إضافي لإعادة شراء الأسهم",
-      "title_en": "First Commonwealth Announces Additional Share Repurchase Program",
-      "sentiment": "positive",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-18 | 12:54 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/17/3424092/0/en/first-commonwealth-announces-additional-share-repurchase-program.html"
-    },
-    {
-      "symbol": "BDRX",
-      "title": "تغيير نسبة ADR",
-      "title_en": "ADR Ratio Change",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-18 | 12:48 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/17/3424091/0/en/adr-ratio-change.html"
-    },
-    {
-      "symbol": "SHOP",
-      "title": "تعلن شركة Arca عن مشروع بارز لإزالة الكربون لبناء صناعة التكنولوجيا النظيفة القادمة في كندا",
-      "title_en": "Arca announces landmark carbon removal project to build Canada's next clean technology industry",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-18 | 12:47 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/17/3424090/0/en/arca-announces-landmark-carbon-removal-project-to-build-canada-s-next-clean-technology-industry.html"
-    },
-    {
-      "symbol": "NVDA",
-      "title": "سوق الأسهم اليوم، 17 ديسمبر: نفيديا تقفز على الطلب المتجدد على شرائح الذكاء الاصطناعي قبل أرباح ميكرون",
-      "title_en": "Stock Market Today, Dec. 17: Nvidia Jumps on Renewed AI-Chip Demand Ahead of Micron Earnings",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-18 | 12:46 AM",
-      "link": "https://www.fool.com/coverage/stock-market-today/2026/12/17/stock-market-today-dec-17-nvidia-jumps-on-renewed-ai-chip-demand-ahead-of-micron-earnings/?source=iedfolrf0000001"
     }
   ],
   "ipos": [
@@ -914,7 +938,7 @@
       "date": "2026-12-18",
       "priceRange": "السعر الحالي: $1.62",
       "exchange": "إدراج جديد",
-      "float": "660K"
+      "float": "740K"
     },
     {
       "symbol": "OCC",
