@@ -1,7 +1,7 @@
 {
   "date": "2026-12-18",
   "ny_date": "2026-12-18",
-  "updated_at": "2026-12-18 | 07:35 PM بتوقيت السعودية (السوق الرسمي (Regular) • بث لحظي ⚡)",
+  "updated_at": "2026-12-18 | 07:37 PM بتوقيت السعودية (السوق الرسمي (Regular))",
   "session": "السوق الرسمي (Regular)",
   "challenge_started_ts": 1797601763,
   "challenge_started_at": "2026-12-18 | 04:49 PM بتوقيت السعودية",
@@ -9,82 +9,7 @@
     "SMJF"
   ],
   "ipo_watch": [],
-  "stocks": [
-    {
-      "symbol": "ACET",
-      "name": "Adicet Bio, Inc.",
-      "price": 1.59,
-      "dollar_vol": 350127.54,
-      "track": "pivot",
-      "status": "ارتكاز وايكوف كلاسيكي (ارتداد أخضر + جفاف بيع سابق + تباطؤ MACD)",
-      "session": "regular",
-      "is_ipo_today": false,
-      "is_explosion_squeeze": false,
-      "unusual_vol_signal": true,
-      "power_hour": false,
-      "has_catalyst": false,
-      "room_pct": 25.2,
-      "rsi": 23.6,
-      "ma20": 2.092,
-      "vwap": 1.586,
-      "rvol": 2.01,
-      "macd_bullish": true,
-      "red_flag": false,
-      "float": "8.22M",
-      "volume": "220K",
-      "float_rotation": 0.03,
-      "r1": 1.92,
-      "breakdown_head": 1.92,
-      "former_runner": false,
-      "max_spike": 17.0,
-      "ce_exchange": "nasdaq",
-      "entry": 1.534,
-      "stop": 1.411,
-      "target10": 1.841,
-      "target20": 2.071,
-      "target30": 2.454,
-      "sector": "Health Technology",
-      "scanned_at": "07:36 PM",
-      "news": [
-        {
-          "title": "أصبح مشهد التجارب السريرية لالتهاب الكلية الذئبي مكتظًا بشكل متزايد بأكثر من 30 شركة أدوية | DelveInsight",
-          "title_en": "Lupus Nephritis Clinical Trial Landscape Becomes Increasingly Crowded with 30+ Pharma Companies | DelveInsight",
-          "sentiment": "positive",
-          "publisher": "GlobeNewswire Inc.",
-          "published_at": "2026-06-10 | 08:00 PM",
-          "link": "https://www.globenewswire.com/news-release/2026/06/10/3310002/0/en/Lupus-Nephritis-Clinical-Trial-Landscape-Becomes-Increasingly-Crowded-with-30-Pharma-Companies-DelveInsight.html"
-        },
-        {
-          "title": "جونسون آند جونسون تروج لنتائج مشجعة للعلاج التجريبي لمرض الذئبة",
-          "title_en": "Johnson & Johnson Touts Encouraging Results For Experimental Lupus Treatment",
-          "sentiment": "neutral",
-          "publisher": "Benzinga",
-          "published_at": "2026-01-06 | 09:42 PM",
-          "link": "https://www.benzinga.com/news/health-care/26/01/49734879/johnson-johnson-touts-results-for-experimental-lupus-treatment?utm_source=benzinga_taxonomy&utm_medium=rss_feed_free&utm_content=taxonomy_rss&utm_campaign=channel"
-        },
-        {
-          "title": "المكتب الملكي لسمو الشيخ أحمد بن فيصل القاسمي وACET ($ ACT) يقودان الابتكار في مجال الدفع بتقنية Blockchain في مبادرة الإمارات العربية المتحدة البالغة قيمتها 3.9 مليار دولار أمريكي",
-          "title_en": "The Royal Office of H.H. Sheikh Ahmed Bin Faisal Al-Qassimi and ACET ($ACT) Drive Blockchain Payment Innovation in UAE’s $3.9 Billion USD Initiative",
-          "sentiment": "positive",
-          "publisher": "GlobeNewswire Inc.",
-          "published_at": "2025-03-25 | 09:39 AM",
-          "link": "https://www.globenewswire.com/news-release/2025/03/25/3048419/0/en/The-Royal-Office-of-H-H-Sheikh-Ahmed-Bin-Faisal-Al-Qassimi-and-ACET-ACT-Drive-Blockchain-Payment-Innovation-in-UAE-s-3-9-Billion-USD-Initiative.html"
-        }
-      ],
-      "short_avail": "850K",
-      "short_avail_num": 850000,
-      "borrow_fee": "0.4%",
-      "borrow_fee_num": 0.4,
-      "score": 93.5,
-      "ema9_5m": 1.58,
-      "intraday_open_5m": 1.51,
-      "wyckoff_reclaim_5m": true,
-      "intraday_5m_bonus": 9.5,
-      "confidence_pct": 87,
-      "confidence_grade": "A+ (ارتكاز مكتمل)",
-      "forecast": "ارتكاز وايكوف حي بعد استرجاع المشترين للـ VWAP؛ يستهدف $1.841 (+20%) ثم $2.071 (+35%) و$2.454 (+60%) ومقاومة $1.92 (مساحة مفتوحة +25% قبل أول مقاومة)، بشرط تماسك الطلب قرب $1.534 وعدم كسر وقف $1.411."
-    }
-  ],
+  "stocks": [],
   "history": [
     {
       "symbol": "PARA",
@@ -105,11 +30,11 @@
       "target10": 2.533,
       "target20": 3.167,
       "target30": 4.222,
-      "current_price": 2.16,
-      "change_pct": 2.3,
+      "current_price": 2.111,
+      "change_pct": 0.0,
       "max_pct": 12.7,
-      "status": "نشط (مؤمّن)",
-      "closed": false
+      "status": "محايد (تأمين الدخول)",
+      "closed": true
     },
     {
       "symbol": "HKPD",
@@ -155,8 +80,8 @@
       "target10": 4.23,
       "target20": 5.287,
       "target30": 7.05,
-      "current_price": 3.91,
-      "change_pct": 10.9,
+      "current_price": 3.89,
+      "change_pct": 10.4,
       "max_pct": 12.1,
       "status": "نشط (مؤمّن)",
       "closed": false
@@ -205,8 +130,8 @@
       "target10": 0.606,
       "target20": 0.682,
       "target30": 0.808,
-      "current_price": 0.53,
-      "change_pct": 5.0,
+      "current_price": 0.52,
+      "change_pct": 3.0,
       "max_pct": 10.9,
       "status": "نشط (مؤمّن)",
       "closed": false
@@ -230,8 +155,8 @@
       "target10": 1.897,
       "target20": 2.372,
       "target30": 3.162,
-      "current_price": 1.56,
-      "change_pct": -1.3,
+      "current_price": 1.57,
+      "change_pct": -0.7,
       "max_pct": 3.1,
       "status": "نشط",
       "closed": false
@@ -522,31 +447,31 @@
       "symbol": "JUNS",
       "company": "Jupiter Neurosciences Inc",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $3.84",
+      "priceRange": "السعر الحالي: $4.00",
       "exchange": "إدراج جديد",
       "float": "910K"
-    },
-    {
-      "symbol": "OMSW",
-      "company": "Ohmyswift Ltd",
-      "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $1.00",
-      "exchange": "إدراج جديد",
-      "float": "2.11M"
     },
     {
       "symbol": "BGLC",
       "company": "BioNexus Gene Lab Corp",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $1.06",
+      "priceRange": "السعر الحالي: $1.39",
       "exchange": "إدراج جديد",
       "float": "1.85M"
+    },
+    {
+      "symbol": "OMSW",
+      "company": "Ohmyswift Ltd",
+      "date": "2026-12-18",
+      "priceRange": "السعر الحالي: $1.02",
+      "exchange": "إدراج جديد",
+      "float": "2.11M"
     },
     {
       "symbol": "BDRX",
       "company": "Biodexa Pharmaceuticals Plc ADR",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $1.73",
+      "priceRange": "السعر الحالي: $1.76",
       "exchange": "إدراج جديد",
       "float": "932.64M"
     },
@@ -554,7 +479,7 @@
       "symbol": "TKLF",
       "company": "Tokyo Lifestyle Co Ltd ADR",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $2.39",
+      "priceRange": "السعر الحالي: $2.48",
       "exchange": "إدراج جديد",
       "float": "4.00M"
     },
@@ -562,9 +487,17 @@
       "symbol": "WFF",
       "company": "WF Holding Ltd",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $0.81",
+      "priceRange": "السعر الحالي: $0.80",
       "exchange": "إدراج جديد",
       "float": "3.85M"
+    },
+    {
+      "symbol": "EUDA",
+      "company": "Euda Health Holdings Limited",
+      "date": "2026-12-18",
+      "priceRange": "السعر الحالي: $3.41",
+      "exchange": "إدراج جديد",
+      "float": "1.76M"
     },
     {
       "symbol": "CNEY",
@@ -575,44 +508,28 @@
       "float": "7.57M"
     },
     {
-      "symbol": "EUDA",
-      "company": "Euda Health Holdings Limited",
+      "symbol": "CGTL",
+      "company": "Creative Global Technology Holdings Ltd",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $3.22",
+      "priceRange": "السعر الحالي: $2.04",
       "exchange": "إدراج جديد",
-      "float": "1.76M"
+      "float": "1.10M"
     },
     {
       "symbol": "MOBX",
       "company": "Mobix Labs Inc",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $1.49",
+      "priceRange": "السعر الحالي: $1.50",
       "exchange": "إدراج جديد",
       "float": "21.30M"
-    },
-    {
-      "symbol": "CGTL",
-      "company": "Creative Global Technology Holdings Ltd",
-      "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $2.00",
-      "exchange": "إدراج جديد",
-      "float": "1.10M"
     },
     {
       "symbol": "AZI",
       "company": "Autozi Internet Technology (Global) Ltd",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $5.57",
+      "priceRange": "السعر الحالي: $5.50",
       "exchange": "إدراج جديد",
       "float": "1.12M"
-    },
-    {
-      "symbol": "PARA",
-      "company": "Parabolic Technologies Inc",
-      "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $2.23",
-      "exchange": "إدراج جديد",
-      "float": "2.06M"
     },
     {
       "symbol": "AIFC",
@@ -623,98 +540,106 @@
       "float": "139.24M"
     },
     {
-      "symbol": "EBON",
-      "company": "Ebang International Holdings Inc",
+      "symbol": "ALTI",
+      "company": "AlTi Global Inc",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $1.24",
+      "priceRange": "السعر الحالي: $2.02",
       "exchange": "إدراج جديد",
-      "float": "4.69M"
+      "float": "77.84M"
     },
     {
-      "symbol": "ATER",
-      "company": "Aterian Inc",
+      "symbol": "PARA",
+      "company": "Parabolic Technologies Inc",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $3.41",
+      "priceRange": "السعر الحالي: $2.15",
       "exchange": "إدراج جديد",
-      "float": "198.08M"
+      "float": "430K"
     },
     {
-      "symbol": "INHD",
-      "company": "Inno Holdings Inc",
+      "symbol": "SNTI",
+      "company": "Senti Biosciences Holdings Inc",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $1.84",
+      "priceRange": "السعر الحالي: $2.34",
       "exchange": "إدراج جديد",
-      "float": "3.07M"
+      "float": "2.60M"
     },
     {
-      "symbol": "PODC",
-      "company": "PodcastOne Inc",
+      "symbol": "AACG",
+      "company": "ATA Creativity Global ADR",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $1.98",
+      "priceRange": "السعر الحالي: $0.60",
       "exchange": "إدراج جديد",
-      "float": "6.38M"
+      "float": "8.84M"
     },
     {
-      "symbol": "FTNT",
-      "company": "Fortinet Inc",
+      "symbol": "SUIG",
+      "company": "Sui Group Holdings Ltd",
       "date": "2026-12-18",
-      "priceRange": "أبرز تحرك Nasdaq-100 (8.88%)",
-      "exchange": "Nasdaq-100",
-      "float": "604.07M"
+      "priceRange": "السعر الحالي: $0.58",
+      "exchange": "إدراج جديد",
+      "float": "62.67M"
     },
     {
       "symbol": "CRWD",
       "company": "Crowdstrike Holdings Inc",
       "date": "2026-12-18",
-      "priceRange": "أبرز تحرك Nasdaq-100 (8.54%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (7.95%)",
       "exchange": "Nasdaq-100",
       "float": "1.01B"
     },
     {
-      "symbol": "PANW",
-      "company": "Palo Alto Networks Inc",
+      "symbol": "FTNT",
+      "company": "Fortinet Inc",
       "date": "2026-12-18",
-      "priceRange": "أبرز تحرك Nasdaq-100 (7.44%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (7.87%)",
       "exchange": "Nasdaq-100",
-      "float": "811.98M"
+      "float": "604.07M"
     },
     {
       "symbol": "APP",
       "company": "Applovin Corp",
       "date": "2026-12-18",
-      "priceRange": "أبرز تحرك Nasdaq-100 (6.67%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (6.88%)",
       "exchange": "Nasdaq-100",
       "float": "272.87M"
     },
     {
-      "symbol": "PLTR",
-      "company": "Palantir Technologies Inc",
+      "symbol": "PANW",
+      "company": "Palo Alto Networks Inc",
       "date": "2026-12-18",
-      "priceRange": "أبرز تحرك Nasdaq-100 (5.35%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (6.52%)",
       "exchange": "Nasdaq-100",
-      "float": "2.22B"
-    },
-    {
-      "symbol": "CRWV",
-      "company": "CoreWeave Inc",
-      "date": "2026-12-18",
-      "priceRange": "أبرز تحرك Nasdaq-100 (4.92%)",
-      "exchange": "Nasdaq-100",
-      "float": "390.78M"
+      "float": "811.98M"
     },
     {
       "symbol": "CSCO",
       "company": "Cisco Systems Inc",
       "date": "2026-12-18",
-      "priceRange": "أبرز تحرك Nasdaq-100 (4.57%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (5.31%)",
       "exchange": "Nasdaq-100",
       "float": "3.58B"
+    },
+    {
+      "symbol": "PLTR",
+      "company": "Palantir Technologies Inc",
+      "date": "2026-12-18",
+      "priceRange": "أبرز تحرك Nasdaq-100 (5.17%)",
+      "exchange": "Nasdaq-100",
+      "float": "2.22B"
+    },
+    {
+      "symbol": "CMCSA",
+      "company": "Comcast Corp",
+      "date": "2026-12-18",
+      "priceRange": "أبرز تحرك Nasdaq-100 (4.74%)",
+      "exchange": "Nasdaq-100",
+      "float": "3.50B"
     },
     {
       "symbol": "AXON",
       "company": "Axon Enterprise Inc",
       "date": "2026-12-18",
-      "priceRange": "أبرز تحرك Nasdaq-100 (4.33%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (4.50%)",
       "exchange": "Nasdaq-100",
       "float": "77.85M"
     }
