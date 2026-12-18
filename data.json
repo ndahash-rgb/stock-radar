@@ -1,14 +1,22 @@
 {
   "date": "2026-12-18",
   "ny_date": "2026-12-18",
-  "updated_at": "2026-12-18 | 05:52 PM بتوقيت السعودية (السوق الرسمي (Regular) • بث لحظي ⚡)",
+  "updated_at": "2026-12-18 | 05:54 PM بتوقيت السعودية (السوق الرسمي (Regular) • بث لحظي ⚡)",
   "session": "السوق الرسمي (Regular)",
   "challenge_started_ts": 1797601763,
   "challenge_started_at": "2026-12-18 | 04:49 PM بتوقيت السعودية",
   "watched_tickers": [
     "SMJF"
   ],
-  "ipo_watch": [],
+  "ipo_watch": [
+    {
+      "symbol": "SNTI",
+      "company": "Senti Biosciences Holdings Inc",
+      "issue_price": 2.07,
+      "float": "2.60M",
+      "status": "⏳ في المزاد (تداول حتى الآن: 17K) — يترقى تلقائياً فور انطلاق السيولة"
+    }
+  ],
   "stocks": [],
   "history": [
     {
@@ -22,17 +30,17 @@
       "scanned_ts": 1797605438,
       "signal_price": 1.17,
       "entry": 1.156,
-      "ref_price": 1.17,
-      "filled_at_entry": false,
+      "ref_price": 1.156,
+      "filled_at_entry": true,
       "be_armed": false,
       "hw_armed": false,
-      "stop": 1.1,
-      "target10": 1.404,
-      "target20": 1.755,
-      "target30": 2.34,
-      "current_price": 1.17,
-      "change_pct": 0.0,
-      "max_pct": 0.9,
+      "stop": 1.087,
+      "target10": 1.387,
+      "target20": 1.734,
+      "target30": 2.312,
+      "current_price": 1.16,
+      "change_pct": 0.3,
+      "max_pct": 1.2,
       "status": "نشط",
       "closed": false
     },
@@ -57,7 +65,7 @@
       "target30": 0.808,
       "current_price": 0.51,
       "change_pct": 1.0,
-      "max_pct": 1.0,
+      "max_pct": 1.6,
       "status": "نشط",
       "closed": false
     },
@@ -80,8 +88,8 @@
       "target10": 1.897,
       "target20": 2.372,
       "target30": 3.162,
-      "current_price": 1.59,
-      "change_pct": 0.6,
+      "current_price": 1.55,
+      "change_pct": -2.0,
       "max_pct": 3.1,
       "status": "نشط",
       "closed": false
