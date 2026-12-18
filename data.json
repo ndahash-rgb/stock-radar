@@ -1,7 +1,7 @@
 {
   "date": "2026-12-18",
   "ny_date": "2026-12-18",
-  "updated_at": "2026-12-18 | 08:03:37 PM بتوقيت السعودية (السوق الرسمي (Regular) • بث لحظي ⚡)",
+  "updated_at": "2026-12-18 | 08:04:35 PM بتوقيت السعودية (السوق الرسمي (Regular))",
   "session": "السوق الرسمي (Regular)",
   "challenge_started_ts": 1797601763,
   "challenge_started_at": "2026-12-18 | 04:49 PM بتوقيت السعودية",
@@ -14,7 +14,7 @@
       "symbol": "ACET",
       "name": "Adicet Bio, Inc.",
       "price": 1.58,
-      "dollar_vol": 366409.9,
+      "dollar_vol": 371309.48,
       "track": "pivot",
       "status": "ارتكاز وايكوف كلاسيكي (ارتداد أخضر + جفاف بيع سابق + تباطؤ MACD)",
       "session": "regular",
@@ -27,11 +27,11 @@
       "rsi": 23.2,
       "ma20": 2.092,
       "vwap": 1.585,
-      "rvol": 1.72,
+      "rvol": 1.73,
       "macd_bullish": true,
       "red_flag": false,
       "float": "8.22M",
-      "volume": "232K",
+      "volume": "235K",
       "float_rotation": 0.03,
       "r1": 1.92,
       "breakdown_head": 1.92,
@@ -44,7 +44,7 @@
       "target20": 2.059,
       "target30": 2.44,
       "sector": "Health Technology",
-      "scanned_at": "08:04 PM",
+      "scanned_at": "08:05 PM",
       "news": [
         {
           "title": "أصبح مشهد التجارب السريرية لالتهاب الكلية الذئبي مكتظًا بشكل متزايد بأكثر من 30 شركة أدوية | DelveInsight",
@@ -76,7 +76,7 @@
       "borrow_fee": "0.4%",
       "borrow_fee_num": 0.4,
       "score": 93.5,
-      "ema9_5m": 1.576,
+      "ema9_5m": 1.577,
       "intraday_open_5m": 1.51,
       "wyckoff_reclaim_5m": true,
       "intraday_5m_bonus": 9.5,
@@ -156,9 +156,9 @@
       "target10": 4.23,
       "target20": 5.287,
       "target30": 7.05,
-      "current_price": 4.06,
-      "change_pct": 15.2,
-      "max_pct": 15.7,
+      "current_price": 4.1,
+      "change_pct": 16.3,
+      "max_pct": 16.6,
       "status": "نشط (ربح محجوز +7.5%)",
       "closed": false
     },
@@ -292,6 +292,60 @@
     }
   ],
   "news": [
+    {
+      "symbol": "COST",
+      "title": "دفعت كوستكو للتو أكبر أرباح خاصة لها على الإطلاق. التاريخ يقول ما فعله السهم بعد آخر 3.",
+      "title_en": "Costco Just Paid Its Biggest Special Dividend Ever. History Says What the Stock Did After the Last 3.",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-18 | 07:45 PM",
+      "link": "https://www.fool.com/investing/2026/12/18/costco-just-paid-its-biggest-special-dividend-ever-history-says-what-the-stock-did-after-the-last-3/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "NVDA",
+      "title": "هل يمكن لهذه الحروف الأربعة أن تدمر نفيديا؟ تلميح: إنهم لا يتعلقون بجنسن هوانغ.",
+      "title_en": "Could These 4 Letters Destroy Nvidia? Hint: They're Not About Jensen Huang.",
+      "sentiment": "negative",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-18 | 07:44 PM",
+      "link": "https://www.fool.com/investing/2026/12/18/4-letters-destroy-nvidia-hint-not-about-jensen-huang-asic/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "CVI",
+      "title": "طاقة CVR: 3 نصائح رئيسية للمستثمرين على المدى الطويل",
+      "title_en": "CVR Energy: 3 Key Takeaways for Long-Term Investors",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-18 | 07:35 PM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/18/cvr-energy-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "CMPS",
+      "title": "لماذا قفز سهم Compass Pathways هذا الأسبوع، والحدث الأول الذي يقرر ما سيأتي بعد ذلك",
+      "title_en": "Why Compass Pathways Stock Jumped This Week, and the 1 Event That Decides What Comes Next",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-18 | 07:24 PM",
+      "link": "https://www.fool.com/coverage/market-movers/2026/12/18/why-compass-pathways-stock-jumped-this-week-and-the-1-event-that-decides-what-comes-next/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "XELB",
+      "title": "مخزون العلامات التجارية Xcel: 3 نصائح رئيسية يجب على المستثمرين معرفتها",
+      "title_en": "Xcel Brands Stock: 3 Key Takeaways Investors Should Know",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-18 | 07:10 PM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/18/xcel-brands-stock-3-key-takeaways-investors-should-know/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "CRGY",
+      "title": "طاقة الهلال: 3 نصائح أساسية للمستثمرين على المدى الطويل",
+      "title_en": "Crescent Energy: 3 Key Takeaways for Long-Term Investors",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-18 | 07:05 PM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/18/crescent-energy-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
     {
       "symbol": "NKE",
       "title": "انخفضت إيرادات شركة Nike في الصين بنسبة 29% وانخفضت الملابس الرياضية بنسبة 16%. هذا هو المكان الذي يقف فيه التحول في Nike.",
@@ -462,60 +516,6 @@
       "publisher": "The Motley Fool",
       "published_at": "2026-12-18 | 05:33 PM",
       "link": "https://www.fool.com/investing/2026/12/18/should-you-buy-amd-stock-after-china-said-the-u-s-is-willing-to-export-more-chips/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "ALAB",
-      "title": "لماذا ارتفع سهم Astera Labs هذا الأسبوع",
-      "title_en": "Why Astera Labs Stock Soared This Week",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-18 | 05:16 PM",
-      "link": "https://www.fool.com/coverage/market-movers/2026/12/18/why-astera-labs-stock-soared-this-week/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "VOO",
-      "title": "إن امتلاك آلاف الأسهم لا يجعلك بالضرورة متنوعًا. هذه هي المشكلة (و3 أفكار لصناديق الاستثمار المتداولة لإصلاحها).",
-      "title_en": "Owning Thousands of Stocks Doesn't Necessarily Make You Diversified. Here's the Problem (and 3 ETF Ideas That Fix It).",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-18 | 05:15 PM",
-      "link": "https://www.fool.com/investing/2026/12/18/owning-thousands-stocks-doesnt-make-you-diversified-heres-problem/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "OCC",
-      "title": "3 أشياء يجب معرفتها حول السؤال الرابع حول الكابلات الضوئية",
-      "title_en": "3 Things to Know About Optical Cable's Q4",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-18 | 05:08 PM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/18/optical-cable-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "WOLF",
-      "title": "لماذا ارتفع سهم Wolfspeed هذا الأسبوع، ولماذا أنتظر",
-      "title_en": "Why Wolfspeed Stock Soared This Week, and Why I'd Wait",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-18 | 05:04 PM",
-      "link": "https://www.fool.com/coverage/market-movers/2026/12/18/why-wolfspeed-stock-soared-this-week-and-why-i-d-wait/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "FANDY",
-      "title": "تعلن شركة Savitar Enterprises عن استثمار بقيمة 45 مليون دولار أمريكي من RMB Capitalworks لتوسيع نطاق نظام التشغيل المعتمد على الذكاء الاصطناعي الخاص بالطاقة والمرافق",
-      "title_en": "Savitar Enterprises Announces US$45 Million Investment from RMB Capitalworks to Scale Its AI-Native Operating System for Energy and Utilities",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-18 | 05:00 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/18/3424367/0/en/savitar-enterprises-announces-us-45-million-investment-from-rmb-capitalworks-to-scale-its-ai-native-operating-system-for-energy-and-utilities.html"
-    },
-    {
-      "symbol": "AIQD",
-      "title": "إعلان أرباح شركة Financial 15 Split Corp الشهري للفئة أ والأسهم الممتازة",
-      "title_en": "Financial 15 Split Corp. Monthly Dividend Declaration for Class A & Preferred Share",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-18 | 05:00 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/18/3424372/0/en/financial-15-split-corp-monthly-dividend-declaration-for-class-a-preferred-share.html"
     }
   ],
   "ipos": [
@@ -523,31 +523,31 @@
       "symbol": "JUNS",
       "company": "Jupiter Neurosciences Inc",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $3.96",
+      "priceRange": "السعر الحالي: $3.97",
       "exchange": "إدراج جديد",
       "float": "910K"
-    },
-    {
-      "symbol": "BGLC",
-      "company": "BioNexus Gene Lab Corp",
-      "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $1.35",
-      "exchange": "إدراج جديد",
-      "float": "1.85M"
     },
     {
       "symbol": "OMSW",
       "company": "Ohmyswift Ltd",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $1.00",
+      "priceRange": "السعر الحالي: $1.13",
       "exchange": "إدراج جديد",
       "float": "2.11M"
+    },
+    {
+      "symbol": "BGLC",
+      "company": "BioNexus Gene Lab Corp",
+      "date": "2026-12-18",
+      "priceRange": "السعر الحالي: $1.13",
+      "exchange": "إدراج جديد",
+      "float": "1.85M"
     },
     {
       "symbol": "BDRX",
       "company": "Biodexa Pharmaceuticals Plc ADR",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $1.74",
+      "priceRange": "السعر الحالي: $1.75",
       "exchange": "إدراج جديد",
       "float": "932.64M"
     },
@@ -555,9 +555,25 @@
       "symbol": "TKLF",
       "company": "Tokyo Lifestyle Co Ltd ADR",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $2.50",
+      "priceRange": "السعر الحالي: $2.41",
       "exchange": "إدراج جديد",
       "float": "4.00M"
+    },
+    {
+      "symbol": "AZI",
+      "company": "Autozi Internet Technology (Global) Ltd",
+      "date": "2026-12-18",
+      "priceRange": "السعر الحالي: $6.52",
+      "exchange": "إدراج جديد",
+      "float": "1.12M"
+    },
+    {
+      "symbol": "CGTL",
+      "company": "Creative Global Technology Holdings Ltd",
+      "date": "2026-12-18",
+      "priceRange": "السعر الحالي: $2.27",
+      "exchange": "إدراج جديد",
+      "float": "1.10M"
     },
     {
       "symbol": "WFF",
@@ -571,7 +587,7 @@
       "symbol": "EUDA",
       "company": "Euda Health Holdings Limited",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $3.38",
+      "priceRange": "السعر الحالي: $3.42",
       "exchange": "إدراج جديد",
       "float": "1.76M"
     },
@@ -584,34 +600,34 @@
       "float": "7.57M"
     },
     {
-      "symbol": "CGTL",
-      "company": "Creative Global Technology Holdings Ltd",
-      "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $2.04",
-      "exchange": "إدراج جديد",
-      "float": "1.10M"
-    },
-    {
       "symbol": "MOBX",
       "company": "Mobix Labs Inc",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $1.48",
+      "priceRange": "السعر الحالي: $1.51",
       "exchange": "إدراج جديد",
       "float": "21.30M"
     },
     {
-      "symbol": "AZI",
-      "company": "Autozi Internet Technology (Global) Ltd",
+      "symbol": "PARA",
+      "company": "Parabolic Technologies Inc",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $5.51",
+      "priceRange": "السعر الحالي: $2.27",
       "exchange": "إدراج جديد",
-      "float": "1.12M"
+      "float": "430K"
+    },
+    {
+      "symbol": "SNTI",
+      "company": "Senti Biosciences Holdings Inc",
+      "date": "2026-12-18",
+      "priceRange": "السعر الحالي: $2.49",
+      "exchange": "إدراج جديد",
+      "float": "2.60M"
     },
     {
       "symbol": "AIFC",
       "company": "AI Financial Corp",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $2.62",
+      "priceRange": "السعر الحالي: $2.63",
       "exchange": "إدراج جديد",
       "float": "139.24M"
     },
@@ -619,47 +635,31 @@
       "symbol": "ALTI",
       "company": "AlTi Global Inc",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $2.08",
+      "priceRange": "السعر الحالي: $2.07",
       "exchange": "إدراج جديد",
       "float": "77.84M"
+    },
+    {
+      "symbol": "INHD",
+      "company": "Inno Holdings Inc",
+      "date": "2026-12-18",
+      "priceRange": "السعر الحالي: $1.93",
+      "exchange": "إدراج جديد",
+      "float": "3.07M"
     },
     {
       "symbol": "AACG",
       "company": "ATA Creativity Global ADR",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $0.63",
+      "priceRange": "السعر الحالي: $0.61",
       "exchange": "إدراج جديد",
       "float": "8.84M"
-    },
-    {
-      "symbol": "PARA",
-      "company": "Parabolic Technologies Inc",
-      "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $2.19",
-      "exchange": "إدراج جديد",
-      "float": "430K"
-    },
-    {
-      "symbol": "TRVG",
-      "company": "Trivago NV ADR",
-      "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $4.69",
-      "exchange": "إدراج جديد",
-      "float": "23.15M"
-    },
-    {
-      "symbol": "SUIG",
-      "company": "Sui Group Holdings Ltd",
-      "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $0.59",
-      "exchange": "إدراج جديد",
-      "float": "62.67M"
     },
     {
       "symbol": "FTNT",
       "company": "Fortinet Inc",
       "date": "2026-12-18",
-      "priceRange": "أبرز تحرك Nasdaq-100 (7.96%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (7.09%)",
       "exchange": "Nasdaq-100",
       "float": "604.07M"
     },
@@ -667,7 +667,7 @@
       "symbol": "CRWD",
       "company": "Crowdstrike Holdings Inc",
       "date": "2026-12-18",
-      "priceRange": "أبرز تحرك Nasdaq-100 (7.74%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (6.97%)",
       "exchange": "Nasdaq-100",
       "float": "1.01B"
     },
@@ -675,15 +675,23 @@
       "symbol": "APP",
       "company": "Applovin Corp",
       "date": "2026-12-18",
-      "priceRange": "أبرز تحرك Nasdaq-100 (6.80%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (5.96%)",
       "exchange": "Nasdaq-100",
       "float": "272.87M"
+    },
+    {
+      "symbol": "AXON",
+      "company": "Axon Enterprise Inc",
+      "date": "2026-12-18",
+      "priceRange": "أبرز تحرك Nasdaq-100 (5.77%)",
+      "exchange": "Nasdaq-100",
+      "float": "77.85M"
     },
     {
       "symbol": "PANW",
       "company": "Palo Alto Networks Inc",
       "date": "2026-12-18",
-      "priceRange": "أبرز تحرك Nasdaq-100 (6.35%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (5.69%)",
       "exchange": "Nasdaq-100",
       "float": "811.98M"
     },
@@ -691,33 +699,25 @@
       "symbol": "CSCO",
       "company": "Cisco Systems Inc",
       "date": "2026-12-18",
-      "priceRange": "أبرز تحرك Nasdaq-100 (5.30%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (5.44%)",
       "exchange": "Nasdaq-100",
       "float": "3.58B"
+    },
+    {
+      "symbol": "CRWV",
+      "company": "CoreWeave Inc",
+      "date": "2026-12-18",
+      "priceRange": "أبرز تحرك Nasdaq-100 (5.31%)",
+      "exchange": "Nasdaq-100",
+      "float": "390.78M"
     },
     {
       "symbol": "PLTR",
       "company": "Palantir Technologies Inc",
       "date": "2026-12-18",
-      "priceRange": "أبرز تحرك Nasdaq-100 (5.18%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (5.12%)",
       "exchange": "Nasdaq-100",
       "float": "2.22B"
-    },
-    {
-      "symbol": "CMCSA",
-      "company": "Comcast Corp",
-      "date": "2026-12-18",
-      "priceRange": "أبرز تحرك Nasdaq-100 (4.76%)",
-      "exchange": "Nasdaq-100",
-      "float": "3.50B"
-    },
-    {
-      "symbol": "AXON",
-      "company": "Axon Enterprise Inc",
-      "date": "2026-12-18",
-      "priceRange": "أبرز تحرك Nasdaq-100 (4.67%)",
-      "exchange": "Nasdaq-100",
-      "float": "77.85M"
     }
   ],
   "earnings": []
