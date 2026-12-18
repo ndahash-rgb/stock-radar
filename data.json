@@ -1,7 +1,7 @@
 {
   "date": "2026-12-18",
   "ny_date": "2026-12-18",
-  "updated_at": "2026-12-18 | 06:33 PM بتوقيت السعودية (السوق الرسمي (Regular) • بث لحظي ⚡)",
+  "updated_at": "2026-12-18 | 06:34 PM بتوقيت السعودية (السوق الرسمي (Regular) • بث لحظي ⚡)",
   "session": "السوق الرسمي (Regular)",
   "challenge_started_ts": 1797601763,
   "challenge_started_at": "2026-12-18 | 04:49 PM بتوقيت السعودية",
@@ -14,99 +14,17 @@
       "company": "Senti Biosciences Holdings Inc",
       "issue_price": 2.07,
       "float": "2.60M",
-      "status": "⏳ في المزاد (تداول حتى الآن: 26K) — يترقى تلقائياً فور انطلاق السيولة"
+      "status": "⏳ في المزاد (تداول حتى الآن: 27K) — يترقى تلقائياً فور انطلاق السيولة"
     },
     {
       "symbol": "COOT",
       "company": "Australian Oilseeds Holdings Limited",
-      "issue_price": 0.9,
+      "issue_price": 0.89,
       "float": "440K",
-      "status": "🔥 بدأ التداول الحي الآن عند $0.9 (127K)"
+      "status": "🔥 بدأ التداول الحي الآن عند $0.89 (127K)"
     }
   ],
-  "stocks": [
-    {
-      "symbol": "DDC",
-      "name": "DDC Enterprise Ltd",
-      "price": 1.08,
-      "dollar_vol": 214434.0,
-      "track": "spark",
-      "status": "🧨 ولادة انفجار مبكر (فوليوم 5د 107.9x • تدوير 3.8%/15د • +6%)",
-      "session": "regular",
-      "is_ipo_today": false,
-      "is_explosion_squeeze": false,
-      "unusual_vol_signal": false,
-      "power_hour": false,
-      "has_catalyst": false,
-      "room_pct": 5.7,
-      "rsi": 48.3,
-      "ma20": 1.098,
-      "vwap": 1.044,
-      "rvol": 3.65,
-      "macd_bullish": false,
-      "red_flag": false,
-      "float": "3.53M",
-      "volume": "199K",
-      "float_rotation": 0.06,
-      "r1": 1.128,
-      "breakdown_head": 1.321,
-      "former_runner": true,
-      "max_spike": 114.0,
-      "ce_exchange": "nasdaq",
-      "entry": 1.067,
-      "stop": 1.003,
-      "target10": 1.28,
-      "target20": 1.6,
-      "target30": 2.134,
-      "sector": "Packaged Foods",
-      "scanned_at": "06:33 PM",
-      "news": [
-        {
-          "title": "DDC Enterprise (DDC) نص مكالمة أرباح الربع الثالث من عام 2026",
-          "title_en": "DDC Enterprise (DDC) Q3 2026 Earnings Call Transcript",
-          "sentiment": "positive",
-          "publisher": "The Motley Fool",
-          "published_at": "2026-12-04 | 05:09 PM",
-          "link": "https://www.fool.com/earnings/call-transcripts/2026/12/04/ddc-enterprise-ddc-q3-2026-earnings-call-transcript/?source=iedfolrf0000001"
-        },
-        {
-          "title": "DayDayCook تعين مالك صادق، أحد رواد صناعة الأغذية والمشروبات، في منصب الرئيس التنفيذي للعمليات",
-          "title_en": "DayDayCook Names Food and Beverage Industry Stalwart Malik Sadiq as Chief Operating Officer",
-          "sentiment": "neutral",
-          "publisher": "GlobeNewswire Inc.",
-          "published_at": "2024-06-19 | 04:11 AM",
-          "link": "https://www.globenewswire.com/news-release/2024/06/19/2900885/0/en/DayDayCook-Names-Food-and-Beverage-Industry-Stalwart-Malik-Sadiq-as-Chief-Operating-Officer.html"
-        },
-        {
-          "title": "التحليل الفني لتجار أسهم بيني، 3 نصائح أساسية",
-          "title_en": "Technical Analysis for Penny Stocks Traders, 3 Key Tips",
-          "sentiment": "neutral",
-          "publisher": "PennyStocks",
-          "published_at": "2024-06-13 | 01:24 PM",
-          "link": "https://pennystocks.com/featured/2024/06/13/technical-analysis-for-penny-stocks-traders-3-key-tips/"
-        }
-      ],
-      "short_avail": "750K",
-      "short_avail_num": 750000,
-      "borrow_fee": "9.4%",
-      "borrow_fee_num": 9.4,
-      "score": 100.0,
-      "pulse_15m_vol": 134434,
-      "pulse_15m_dvol": 145188.72,
-      "ema9_5m": 1.035,
-      "intraday_open_5m": 0.998,
-      "near_hod_5m": false,
-      "green_vol_dom_5m": true,
-      "early_5m_ignition": true,
-      "vol_spike_5m": 107.9,
-      "boring_base_breakout": false,
-      "rot_15m_pct": 3.8,
-      "intraday_5m_bonus": 23.5,
-      "confidence_pct": 90,
-      "confidence_grade": "A+ (شرارة انفجارية)",
-      "forecast": "شرارة سيولة شاذة على فلوت مضغوط؛ تستهدف $1.28 (+20%) ثم تلاحق $1.6 (+50%) و$2.134 (+100%) بوقف رابح متحرك، مع التزام بوقف $1.003 (-6%) تحت VWAP ($1.044)."
-    }
-  ],
+  "stocks": [],
   "history": [
     {
       "symbol": "CABO",
