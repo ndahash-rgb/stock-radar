@@ -1,7 +1,7 @@
 {
   "date": "2026-12-18",
   "ny_date": "2026-12-18",
-  "updated_at": "2026-12-18 | 08:15:56 PM بتوقيت السعودية (السوق الرسمي (Regular) • بث لحظي ⚡)",
+  "updated_at": "2026-12-18 | 08:16:56 PM بتوقيت السعودية (السوق الرسمي (Regular) • بث لحظي ⚡)",
   "session": "السوق الرسمي (Regular)",
   "challenge_started_ts": 1797601763,
   "challenge_started_at": "2026-12-18 | 04:49 PM بتوقيت السعودية",
@@ -14,7 +14,7 @@
       "symbol": "ACET",
       "name": "Adicet Bio, Inc.",
       "price": 1.58,
-      "dollar_vol": 384232.3,
+      "dollar_vol": 384390.3,
       "track": "pivot",
       "status": "ارتكاز وايكوف كلاسيكي (ارتداد أخضر + جفاف بيع سابق + تباطؤ MACD)",
       "session": "regular",
@@ -27,7 +27,7 @@
       "rsi": 23.2,
       "ma20": 2.092,
       "vwap": 1.585,
-      "rvol": 1.67,
+      "rvol": 1.66,
       "macd_bullish": true,
       "red_flag": false,
       "float": "8.22M",
@@ -44,7 +44,7 @@
       "target20": 2.059,
       "target30": 2.44,
       "sector": "Health Technology",
-      "scanned_at": "08:16 PM",
+      "scanned_at": "08:17 PM",
       "news": [
         {
           "title": "أصبح مشهد التجارب السريرية لالتهاب الكلية الذئبي مكتظًا بشكل متزايد بأكثر من 30 شركة أدوية | DelveInsight",
