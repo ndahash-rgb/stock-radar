@@ -1,7 +1,7 @@
 {
   "date": "2026-12-18",
   "ny_date": "2026-12-18",
-  "updated_at": "2026-12-18 | 06:22 PM بتوقيت السعودية (السوق الرسمي (Regular) • بث لحظي ⚡)",
+  "updated_at": "2026-12-18 | 06:23 PM بتوقيت السعودية (السوق الرسمي (Regular))",
   "session": "السوق الرسمي (Regular)",
   "challenge_started_ts": 1797601763,
   "challenge_started_at": "2026-12-18 | 04:49 PM بتوقيت السعودية",
@@ -22,7 +22,7 @@
       "symbol": "BESS",
       "name": "Bimergen Energy Corp",
       "price": 2.2,
-      "dollar_vol": 135150.4,
+      "dollar_vol": 135201.0,
       "track": "spark",
       "status": "🧨 ولادة انفجار مبكر (فوليوم 5د 10.3x • اختراق قاعدة هادئة • +4%)",
       "session": "regular",
@@ -35,7 +35,7 @@
       "rsi": 46.1,
       "ma20": 2.202,
       "vwap": 2.075,
-      "rvol": 5.29,
+      "rvol": 5.19,
       "macd_bullish": true,
       "red_flag": false,
       "float": "3.97M",
@@ -52,7 +52,7 @@
       "target20": 3.24,
       "target30": 4.32,
       "sector": "Utilities - Renewable",
-      "scanned_at": "06:22 PM",
+      "scanned_at": "06:23 PM",
       "news": [
         {
           "title": "تقديم عرض تقديمي في مؤتمر النمو الناشئ 98، اليوم الأول في 9 ديسمبر؛ سجل للبث المباشر",
@@ -112,9 +112,9 @@
       "target10": 4.23,
       "target20": 5.287,
       "target30": 7.05,
-      "current_price": 3.7,
-      "change_pct": 5.0,
-      "max_pct": 6.1,
+      "current_price": 3.72,
+      "change_pct": 5.5,
+      "max_pct": 6.7,
       "status": "نشط",
       "closed": false
     },
@@ -187,8 +187,8 @@
       "target10": 1.897,
       "target20": 2.372,
       "target30": 3.162,
-      "current_price": 1.59,
-      "change_pct": 0.6,
+      "current_price": 1.6,
+      "change_pct": 1.2,
       "max_pct": 3.1,
       "status": "نشط",
       "closed": false
@@ -248,6 +248,15 @@
     }
   ],
   "news": [
+    {
+      "symbol": "SEOAY",
+      "title": "سوق الورق في أوروبا سيصل إلى 90.08 مليون طن بحلول عام 2031 مع تسارع الطلب على التغليف المستدام - تحليل الاتجاه والاستراتيجية (2026-2031)",
+      "title_en": "Europe Paper Market to Reach 90.08 Million Tonnes by 2031 as Sustainable Packaging Demand Accelerates - Trend and Strategy Analysis (2026-2031)",
+      "sentiment": "positive",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-18 | 05:57 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/18/3424485/28124/en/europe-paper-market-to-reach-90-08-million-tonnes-by-2031-as-sustainable-packaging-demand-accelerates-trend-and-strategy-analysis-2026-2031.html"
+    },
     {
       "symbol": "VOO",
       "title": "3 دروس في الاستثمار أتمنى لو كنت قد تعلمتها قبل 10 سنوات",
@@ -463,15 +472,6 @@
       "publisher": "GlobeNewswire Inc.",
       "published_at": "2026-12-18 | 04:00 PM",
       "link": "https://www.globenewswire.com/news-release/2026/12/18/3424311/0/en/gbank-financial-holdings-highlights-gaming-payments-milestone-following-boltbetz-launch-at-terrible-s-gaming.html"
-    },
-    {
-      "symbol": "BN",
-      "title": "تعلن شركة Brookfield Property Partners عن بدء المزايدة العادية لجهة الإصدار لشراء الوحدات المفضلة",
-      "title_en": "Brookfield Property Partners Announces Commencement of Normal Course Issuer Bid to Purchase Preferred Units",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-18 | 04:00 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/18/3424314/0/en/brookfield-property-partners-announces-commencement-of-normal-course-issuer-bid-to-purchase-preferred-units.html"
     }
   ],
   "ipos": [
@@ -479,7 +479,7 @@
       "symbol": "JUNS",
       "company": "Jupiter Neurosciences Inc",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $3.02",
+      "priceRange": "السعر الحالي: $3.05",
       "exchange": "إدراج جديد",
       "float": "910K"
     },
@@ -487,7 +487,7 @@
       "symbol": "OMSW",
       "company": "Ohmyswift Ltd",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $1.02",
+      "priceRange": "السعر الحالي: $0.96",
       "exchange": "إدراج جديد",
       "float": "2.11M"
     },
@@ -495,33 +495,33 @@
       "symbol": "BDRX",
       "company": "Biodexa Pharmaceuticals Plc ADR",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $1.81",
+      "priceRange": "السعر الحالي: $1.65",
       "exchange": "إدراج جديد",
       "float": "932.64M"
-    },
-    {
-      "symbol": "WFF",
-      "company": "WF Holding Ltd",
-      "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $0.89",
-      "exchange": "إدراج جديد",
-      "float": "3.85M"
     },
     {
       "symbol": "TKLF",
       "company": "Tokyo Lifestyle Co Ltd ADR",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $2.31",
+      "priceRange": "السعر الحالي: $2.29",
       "exchange": "إدراج جديد",
       "float": "4.00M"
     },
     {
-      "symbol": "CGTL",
-      "company": "Creative Global Technology Holdings Ltd",
+      "symbol": "WFF",
+      "company": "WF Holding Ltd",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $2.28",
+      "priceRange": "السعر الحالي: $0.81",
       "exchange": "إدراج جديد",
-      "float": "1.10M"
+      "float": "3.85M"
+    },
+    {
+      "symbol": "MOBX",
+      "company": "Mobix Labs Inc",
+      "date": "2026-12-18",
+      "priceRange": "السعر الحالي: $1.61",
+      "exchange": "إدراج جديد",
+      "float": "21.30M"
     },
     {
       "symbol": "CNEY",
@@ -532,68 +532,52 @@
       "float": "7.57M"
     },
     {
+      "symbol": "BGLC",
+      "company": "BioNexus Gene Lab Corp",
+      "date": "2026-12-18",
+      "priceRange": "السعر الحالي: $0.83",
+      "exchange": "إدراج جديد",
+      "float": "1.85M"
+    },
+    {
       "symbol": "GMHS",
       "company": "Gamehaus Holdings Inc",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $7.18",
+      "priceRange": "السعر الحالي: $6.57",
       "exchange": "إدراج جديد",
       "float": "1.67M"
     },
     {
-      "symbol": "MOBX",
-      "company": "Mobix Labs Inc",
+      "symbol": "CGTL",
+      "company": "Creative Global Technology Holdings Ltd",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $1.51",
+      "priceRange": "السعر الحالي: $1.88",
       "exchange": "إدراج جديد",
-      "float": "21.30M"
+      "float": "1.10M"
     },
     {
-      "symbol": "AZI",
-      "company": "Autozi Internet Technology (Global) Ltd",
+      "symbol": "WBUY",
+      "company": "Webuy Global Ltd",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $5.10",
+      "priceRange": "السعر الحالي: $0.55",
       "exchange": "إدراج جديد",
-      "float": "1.12M"
+      "float": "2.54M"
     },
     {
       "symbol": "GSIW",
       "company": "Garden Stage Ltd",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $12.74",
+      "priceRange": "السعر الحالي: $12.68",
       "exchange": "إدراج جديد",
       "float": "1.46M"
     },
     {
-      "symbol": "PRLD",
-      "company": "Prelude Therapeutics Inc",
+      "symbol": "EUDA",
+      "company": "Euda Health Holdings Limited",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $5.14",
+      "priceRange": "السعر الحالي: $2.81",
       "exchange": "إدراج جديد",
-      "float": "44.91M"
-    },
-    {
-      "symbol": "NAII",
-      "company": "Natural Alternatives International Inc",
-      "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $1.16",
-      "exchange": "إدراج جديد",
-      "float": "5.14M"
-    },
-    {
-      "symbol": "BGLC",
-      "company": "BioNexus Gene Lab Corp",
-      "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $0.71",
-      "exchange": "إدراج جديد",
-      "float": "1.85M"
-    },
-    {
-      "symbol": "SNTI",
-      "company": "Senti Biosciences Holdings Inc",
-      "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $2.26",
-      "exchange": "إدراج جديد",
-      "float": "2.60M"
+      "float": "1.76M"
     },
     {
       "symbol": "DGXX",
@@ -604,76 +588,92 @@
       "float": "90.66M"
     },
     {
-      "symbol": "EUDA",
-      "company": "Euda Health Holdings Limited",
+      "symbol": "NAII",
+      "company": "Natural Alternatives International Inc",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $2.76",
+      "priceRange": "السعر الحالي: $1.14",
       "exchange": "إدراج جديد",
-      "float": "1.76M"
+      "float": "5.14M"
     },
     {
-      "symbol": "EFOI",
-      "company": "Energy Focus Inc",
+      "symbol": "FLNT",
+      "company": "Fluent Inc",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $2.73",
+      "priceRange": "السعر الحالي: $3.64",
       "exchange": "إدراج جديد",
-      "float": "3.29M"
+      "float": "15.49M"
     },
     {
-      "symbol": "PANW",
-      "company": "Palo Alto Networks Inc",
+      "symbol": "AKTX",
+      "company": "Akari Therapeutics Plc ADR",
       "date": "2026-12-18",
-      "priceRange": "أبرز تحرك Nasdaq-100 (6.01%)",
-      "exchange": "Nasdaq-100",
-      "float": "811.98M"
+      "priceRange": "السعر الحالي: $8.88",
+      "exchange": "إدراج جديد",
+      "float": "2.28M"
     },
     {
       "symbol": "FTNT",
       "company": "Fortinet Inc",
       "date": "2026-12-18",
-      "priceRange": "أبرز تحرك Nasdaq-100 (5.68%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (8.07%)",
       "exchange": "Nasdaq-100",
       "float": "604.07M"
-    },
-    {
-      "symbol": "APP",
-      "company": "Applovin Corp",
-      "date": "2026-12-18",
-      "priceRange": "أبرز تحرك Nasdaq-100 (5.50%)",
-      "exchange": "Nasdaq-100",
-      "float": "272.87M"
     },
     {
       "symbol": "CRWD",
       "company": "Crowdstrike Holdings Inc",
       "date": "2026-12-18",
-      "priceRange": "أبرز تحرك Nasdaq-100 (5.41%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (7.87%)",
       "exchange": "Nasdaq-100",
       "float": "1.01B"
+    },
+    {
+      "symbol": "APP",
+      "company": "Applovin Corp",
+      "date": "2026-12-18",
+      "priceRange": "أبرز تحرك Nasdaq-100 (6.87%)",
+      "exchange": "Nasdaq-100",
+      "float": "272.87M"
+    },
+    {
+      "symbol": "PANW",
+      "company": "Palo Alto Networks Inc",
+      "date": "2026-12-18",
+      "priceRange": "أبرز تحرك Nasdaq-100 (6.76%)",
+      "exchange": "Nasdaq-100",
+      "float": "811.98M"
     },
     {
       "symbol": "PLTR",
       "company": "Palantir Technologies Inc",
       "date": "2026-12-18",
-      "priceRange": "أبرز تحرك Nasdaq-100 (4.99%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (5.41%)",
       "exchange": "Nasdaq-100",
       "float": "2.22B"
     },
     {
-      "symbol": "AXON",
-      "company": "Axon Enterprise Inc",
+      "symbol": "CSCO",
+      "company": "Cisco Systems Inc",
       "date": "2026-12-18",
-      "priceRange": "أبرز تحرك Nasdaq-100 (3.90%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (3.96%)",
       "exchange": "Nasdaq-100",
-      "float": "77.85M"
+      "float": "3.58B"
     },
     {
       "symbol": "TMUS",
       "company": "T-Mobile US Inc",
       "date": "2026-12-18",
-      "priceRange": "أبرز تحرك Nasdaq-100 (3.68%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (3.67%)",
       "exchange": "Nasdaq-100",
       "float": "455.03M"
+    },
+    {
+      "symbol": "CRWV",
+      "company": "CoreWeave Inc",
+      "date": "2026-12-18",
+      "priceRange": "أبرز تحرك Nasdaq-100 (3.50%)",
+      "exchange": "Nasdaq-100",
+      "float": "390.78M"
     }
   ],
   "earnings": []
