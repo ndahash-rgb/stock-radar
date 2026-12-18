@@ -1,14 +1,22 @@
 {
   "date": "2026-12-18",
   "ny_date": "2026-12-18",
-  "updated_at": "2026-12-18 | 06:19 PM بتوقيت السعودية (السوق الرسمي (Regular) • بث لحظي ⚡)",
+  "updated_at": "2026-12-18 | 06:20 PM بتوقيت السعودية (السوق الرسمي (Regular) • بث لحظي ⚡)",
   "session": "السوق الرسمي (Regular)",
   "challenge_started_ts": 1797601763,
   "challenge_started_at": "2026-12-18 | 04:49 PM بتوقيت السعودية",
   "watched_tickers": [
     "SMJF"
   ],
-  "ipo_watch": [],
+  "ipo_watch": [
+    {
+      "symbol": "SNTI",
+      "company": "Senti Biosciences Holdings Inc",
+      "issue_price": 2.07,
+      "float": "2.60M",
+      "status": "⏳ في المزاد (تداول حتى الآن: 26K) — يترقى تلقائياً فور انطلاق السيولة"
+    }
+  ],
   "stocks": [
     {
       "symbol": "BESS",
@@ -16,7 +24,7 @@
       "price": 2.2,
       "dollar_vol": 135150.4,
       "track": "spark",
-      "status": "🧨 ولادة انفجار مبكر (فوليوم 5د 10.3x • اختراق قاعدة هادئة • +4%)",
+      "status": "🧨 ولادة انفجار مبكر (فوليوم 5د 9.4x • اختراق قاعدة هادئة • +4%)",
       "session": "regular",
       "is_ipo_today": false,
       "is_explosion_squeeze": false,
@@ -26,8 +34,8 @@
       "room_pct": 6.5,
       "rsi": 46.1,
       "ma20": 2.202,
-      "vwap": 2.103,
-      "rvol": 5.61,
+      "vwap": 2.072,
+      "rvol": 5.5,
       "macd_bullish": true,
       "red_flag": false,
       "float": "3.97M",
@@ -44,7 +52,7 @@
       "target20": 3.24,
       "target30": 4.32,
       "sector": "Utilities - Renewable",
-      "scanned_at": "06:19 PM",
+      "scanned_at": "06:20 PM",
       "news": [
         {
           "title": "تقديم عرض تقديمي في مؤتمر النمو الناشئ 98، اليوم الأول في 9 ديسمبر؛ سجل للبث المباشر",
@@ -68,20 +76,20 @@
       "borrow_fee": "1.6%",
       "borrow_fee_num": 1.6,
       "score": 100.0,
-      "pulse_15m_vol": 47707,
-      "pulse_15m_dvol": 104955.4,
-      "ema9_5m": 2.129,
+      "pulse_15m_vol": 45133,
+      "pulse_15m_dvol": 99292.6,
+      "ema9_5m": 2.123,
       "intraday_open_5m": 2.135,
       "near_hod_5m": true,
       "green_vol_dom_5m": false,
       "early_5m_ignition": true,
-      "vol_spike_5m": 10.3,
+      "vol_spike_5m": 9.4,
       "boring_base_breakout": true,
       "rot_15m_pct": 1.0,
-      "intraday_5m_bonus": 27.5,
+      "intraday_5m_bonus": 22.0,
       "confidence_pct": 90,
       "confidence_grade": "A+ (شرارة انفجارية)",
-      "forecast": "شرارة سيولة شاذة على فلوت مضغوط؛ تستهدف $2.592 (+20%) ثم تلاحق $3.24 (+50%) و$4.32 (+100%) بوقف رابح متحرك، مع التزام بوقف $2.03 (-6%) تحت VWAP ($2.103)."
+      "forecast": "شرارة سيولة شاذة على فلوت مضغوط؛ تستهدف $2.592 (+20%) ثم تلاحق $3.24 (+50%) و$4.32 (+100%) بوقف رابح متحرك، مع التزام بوقف $2.03 (-6%) تحت VWAP ($2.072)."
     }
   ],
   "history": [
@@ -104,8 +112,8 @@
       "target10": 4.23,
       "target20": 5.287,
       "target30": 7.05,
-      "current_price": 3.52,
-      "change_pct": -0.1,
+      "current_price": 3.54,
+      "change_pct": 0.4,
       "max_pct": 1.8,
       "status": "نشط",
       "closed": false
@@ -179,8 +187,8 @@
       "target10": 1.897,
       "target20": 2.372,
       "target30": 3.162,
-      "current_price": 1.58,
-      "change_pct": -0.1,
+      "current_price": 1.59,
+      "change_pct": 0.6,
       "max_pct": 3.1,
       "status": "نشط",
       "closed": false
