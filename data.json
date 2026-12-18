@@ -1,22 +1,14 @@
 {
   "date": "2026-12-18",
   "ny_date": "2026-12-18",
-  "updated_at": "2026-12-18 | 05:54 PM بتوقيت السعودية (السوق الرسمي (Regular) • بث لحظي ⚡)",
+  "updated_at": "2026-12-18 | 05:56 PM بتوقيت السعودية (السوق الرسمي (Regular) • بث لحظي ⚡)",
   "session": "السوق الرسمي (Regular)",
   "challenge_started_ts": 1797601763,
   "challenge_started_at": "2026-12-18 | 04:49 PM بتوقيت السعودية",
   "watched_tickers": [
     "SMJF"
   ],
-  "ipo_watch": [
-    {
-      "symbol": "SNTI",
-      "company": "Senti Biosciences Holdings Inc",
-      "issue_price": 2.07,
-      "float": "2.60M",
-      "status": "⏳ في المزاد (تداول حتى الآن: 17K) — يترقى تلقائياً فور انطلاق السيولة"
-    }
-  ],
+  "ipo_watch": [],
   "stocks": [],
   "history": [
     {
