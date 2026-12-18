@@ -1,7 +1,7 @@
 {
   "date": "2026-12-18",
   "ny_date": "2026-12-18",
-  "updated_at": "2026-12-18 | 06:00 PM بتوقيت السعودية (السوق الرسمي (Regular) • بث لحظي ⚡)",
+  "updated_at": "2026-12-18 | 06:01 PM بتوقيت السعودية (السوق الرسمي (Regular))",
   "session": "السوق الرسمي (Regular)",
   "challenge_started_ts": 1797601763,
   "challenge_started_at": "2026-12-18 | 04:49 PM بتوقيت السعودية",
@@ -57,7 +57,7 @@
       "target30": 0.808,
       "current_price": 0.51,
       "change_pct": 1.0,
-      "max_pct": 1.6,
+      "max_pct": 2.6,
       "status": "نشط",
       "closed": false
     },
@@ -141,6 +141,69 @@
     }
   ],
   "news": [
+    {
+      "symbol": "VOO",
+      "title": "3 دروس في الاستثمار أتمنى لو كنت قد تعلمتها قبل 10 سنوات",
+      "title_en": "3 Investing Lessons I Wish I'd Learned 10 Years Ago",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-18 | 05:45 PM",
+      "link": "https://www.fool.com/investing/2026/12/18/3-investing-lessons-i-wish-i-d-learned-10-years-ago/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "NVDA",
+      "title": "علّمتني Nvidia أن أحب البيع",
+      "title_en": "Nvidia Taught Me to Love Selling",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-18 | 05:35 PM",
+      "link": "https://www.fool.com/investing/2026/12/18/nvidia-taught-me-to-love-selling/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "AMD",
+      "title": "هل يجب عليك شراء أسهم AMD بعد أن قالت الصين إن الولايات المتحدة مستعدة لتصدير المزيد من الرقائق؟",
+      "title_en": "Should You Buy AMD Stock After China Said the U.S. Is Willing to Export More Chips?",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-18 | 05:33 PM",
+      "link": "https://www.fool.com/investing/2026/12/18/should-you-buy-amd-stock-after-china-said-the-u-s-is-willing-to-export-more-chips/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "ALAB",
+      "title": "لماذا ارتفع سهم Astera Labs هذا الأسبوع",
+      "title_en": "Why Astera Labs Stock Soared This Week",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-18 | 05:16 PM",
+      "link": "https://www.fool.com/coverage/market-movers/2026/12/18/why-astera-labs-stock-soared-this-week/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "VOO",
+      "title": "إن امتلاك آلاف الأسهم لا يجعلك بالضرورة متنوعًا. هذه هي المشكلة (و3 أفكار لصناديق الاستثمار المتداولة لإصلاحها).",
+      "title_en": "Owning Thousands of Stocks Doesn't Necessarily Make You Diversified. Here's the Problem (and 3 ETF Ideas That Fix It).",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-18 | 05:15 PM",
+      "link": "https://www.fool.com/investing/2026/12/18/owning-thousands-stocks-doesnt-make-you-diversified-heres-problem/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "OCC",
+      "title": "3 أشياء يجب معرفتها عن الأرباح الفصلية للربع الرابع لشركة Optical Cable",
+      "title_en": "3 Things to Know About Optical Cable's Q4",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-18 | 05:08 PM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/18/optical-cable-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "WOLF",
+      "title": "لماذا ارتفع سهم Wolfspeed هذا الأسبوع، ولماذا سأنتظر",
+      "title_en": "Why Wolfspeed Stock Soared This Week, and Why I'd Wait",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-18 | 05:04 PM",
+      "link": "https://www.fool.com/coverage/market-movers/2026/12/18/why-wolfspeed-stock-soared-this-week-and-why-i-d-wait/?source=iedfolrf0000001"
+    },
     {
       "symbol": "FANDY",
       "title": "تعلن شركة Savitar Enterprises عن استثمار بقيمة 45 مليون دولار أمريكي من RMB Capitalworks لتوسيع نطاق نظام التشغيل المعتمد على الذكاء الاصطناعي الخاص بالطاقة والمرافق",
@@ -302,69 +365,6 @@
       "publisher": "GlobeNewswire Inc.",
       "published_at": "2026-12-18 | 04:00 PM",
       "link": "https://www.globenewswire.com/news-release/2026/12/18/3424314/0/en/brookfield-property-partners-announces-commencement-of-normal-course-issuer-bid-to-purchase-preferred-units.html"
-    },
-    {
-      "symbol": "BRK.A",
-      "title": "إذا حدث انهيار في سوق الأسهم في عام 2027، فهذه هي الخطوة الأولى التي حث وارن بافيت كل مستثمر على القيام بها",
-      "title_en": "If a Stock Market Crash Hits in 2027, This Is the No. 1 Move Warren Buffett Urged Every Investor to Make",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-18 | 03:45 PM",
-      "link": "https://www.fool.com/investing/2026/12/18/if-stock-market-crash-hits-2027-move-warren-buffett-urged-every-investor-to-make/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "MELI",
-      "title": "انخفض مؤشر MercadoLibre بأكثر من 35% عن أعلى مستوى له. يقول التاريخ أن هذا هو وقت الشراء.",
-      "title_en": "MercadoLibre Is Down More Than 35% From Its High. History Says This Is When to Buy.",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-18 | 03:36 PM",
-      "link": "https://www.fool.com/investing/2026/12/18/mercadolibre-is-down-more-than-35-from-its-high-history-says-this-is-when-to-buy/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "NVDA",
-      "title": "تقوم شركة SpaceX بشراء شرائح Nvidia فقط لمراكز البيانات الخاصة بها. إليك ما يعنيه ذلك بالنسبة لسهم Nvidia.",
-      "title_en": "SpaceX Is Buying Only Nvidia Chips for Its Data Centers. Here's What That Means for Nvidia Stock.",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-18 | 03:33 PM",
-      "link": "https://www.fool.com/investing/2026/12/18/spacex-is-buying-only-nvidia-chips-for-its-data-centers-here-s-what-that-means-for-nvidia-stock/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "COIN",
-      "title": "أخبار الإفطار: هل حان الوقت لتجميد بيتكوين الخاصة بساتوشي؟",
-      "title_en": "Breakfast News: Time to Freeze Satoshi’s Bitcoin?",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-18 | 03:30 PM",
-      "link": "https://www.fool.com/investing/breakfast-news/2026/12/18/breakfast-news/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "PEP",
-      "title": "لو كنت في العشرينات من عمري، كنت سأبني محفظة حول أسهم النمو الثلاثة هذه",
-      "title_en": "If I Were in My 20s, I'd Build a Portfolio Around These 3 Growth Stocks",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-18 | 03:10 PM",
-      "link": "https://www.fool.com/investing/2026/12/18/if-i-were-in-my-20s-id-build-a-portfolio-around-these-3-growth-stocks/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "NVDA",
-      "title": "التنبؤ: هذا ما يجب أن يحدث لكي يصبح سهم Nvidia مكافئًا في عام 2027",
-      "title_en": "Prediction: This Is What Has to Happen For Nvidia Stock to Go Parabolic in 2027",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-18 | 03:10 PM",
-      "link": "https://www.fool.com/investing/2026/12/18/prediction-this-is-what-has-to-happen-for-nvidia-stock-to-go-parabolic-in-2027/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "CAT",
-      "title": "كاتربيلر مقابل إيتون: أي شركة صناعية عملاقة تتمتع باتجاه أفضل للإيرادات؟",
-      "title_en": "Caterpillar vs. Eaton: Which Industrial Giant Is Enjoying the Better Revenue Trend?",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-18 | 03:10 PM",
-      "link": "https://www.fool.com/coverage/charts/2026/12/18/caterpillar-vs-eaton-which-industrial-giant-is-enjoying-the-better-revenue-trend/?source=iedfolrf0000001"
     }
   ],
   "ipos": [
@@ -372,7 +372,7 @@
       "symbol": "JUNS",
       "company": "Jupiter Neurosciences Inc",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $2.91",
+      "priceRange": "السعر الحالي: $3.02",
       "exchange": "إدراج جديد",
       "float": "910K"
     },
@@ -380,7 +380,7 @@
       "symbol": "OMSW",
       "company": "Ohmyswift Ltd",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $1.04",
+      "priceRange": "السعر الحالي: $1.02",
       "exchange": "إدراج جديد",
       "float": "2.11M"
     },
@@ -388,7 +388,7 @@
       "symbol": "BDRX",
       "company": "Biodexa Pharmaceuticals Plc ADR",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $1.91",
+      "priceRange": "السعر الحالي: $1.81",
       "exchange": "إدراج جديد",
       "float": "932.64M"
     },
@@ -396,7 +396,7 @@
       "symbol": "WFF",
       "company": "WF Holding Ltd",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $0.95",
+      "priceRange": "السعر الحالي: $0.89",
       "exchange": "إدراج جديد",
       "float": "3.85M"
     },
@@ -409,6 +409,14 @@
       "float": "4.00M"
     },
     {
+      "symbol": "CGTL",
+      "company": "Creative Global Technology Holdings Ltd",
+      "date": "2026-12-18",
+      "priceRange": "السعر الحالي: $2.28",
+      "exchange": "إدراج جديد",
+      "float": "1.10M"
+    },
+    {
       "symbol": "CNEY",
       "company": "CN Energy Group Inc",
       "date": "2026-12-18",
@@ -417,52 +425,44 @@
       "float": "7.57M"
     },
     {
-      "symbol": "WBUY",
-      "company": "Webuy Global Ltd",
+      "symbol": "GMHS",
+      "company": "Gamehaus Holdings Inc",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $0.61",
+      "priceRange": "السعر الحالي: $7.18",
       "exchange": "إدراج جديد",
-      "float": "2.54M"
-    },
-    {
-      "symbol": "CGTL",
-      "company": "Creative Global Technology Holdings Ltd",
-      "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $1.87",
-      "exchange": "إدراج جديد",
-      "float": "1.10M"
+      "float": "1.67M"
     },
     {
       "symbol": "MOBX",
       "company": "Mobix Labs Inc",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $1.38",
+      "priceRange": "السعر الحالي: $1.51",
       "exchange": "إدراج جديد",
       "float": "21.30M"
     },
     {
-      "symbol": "BRLS",
-      "company": "Borealis Foods Inc",
+      "symbol": "AZI",
+      "company": "Autozi Internet Technology (Global) Ltd",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $0.85",
+      "priceRange": "السعر الحالي: $5.10",
       "exchange": "إدراج جديد",
-      "float": "6.47M"
-    },
-    {
-      "symbol": "DGXX",
-      "company": "Digi Power X Inc",
-      "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $2.55",
-      "exchange": "إدراج جديد",
-      "float": "90.66M"
+      "float": "1.12M"
     },
     {
       "symbol": "GSIW",
       "company": "Garden Stage Ltd",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $12.76",
+      "priceRange": "السعر الحالي: $12.74",
       "exchange": "إدراج جديد",
       "float": "1.46M"
+    },
+    {
+      "symbol": "PRLD",
+      "company": "Prelude Therapeutics Inc",
+      "date": "2026-12-18",
+      "priceRange": "السعر الحالي: $5.14",
+      "exchange": "إدراج جديد",
+      "float": "44.91M"
     },
     {
       "symbol": "NAII",
@@ -473,42 +473,42 @@
       "float": "5.14M"
     },
     {
-      "symbol": "RDHL",
-      "company": "Redhill Biopharma Ltd ADR",
+      "symbol": "BGLC",
+      "company": "BioNexus Gene Lab Corp",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $0.46",
+      "priceRange": "السعر الحالي: $0.71",
       "exchange": "إدراج جديد",
-      "float": "7.90M"
+      "float": "1.85M"
+    },
+    {
+      "symbol": "SNTI",
+      "company": "Senti Biosciences Holdings Inc",
+      "date": "2026-12-18",
+      "priceRange": "السعر الحالي: $2.26",
+      "exchange": "إدراج جديد",
+      "float": "2.60M"
+    },
+    {
+      "symbol": "DGXX",
+      "company": "Digi Power X Inc",
+      "date": "2026-12-18",
+      "priceRange": "السعر الحالي: $2.46",
+      "exchange": "إدراج جديد",
+      "float": "90.66M"
     },
     {
       "symbol": "EUDA",
       "company": "Euda Health Holdings Limited",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $2.79",
+      "priceRange": "السعر الحالي: $2.76",
       "exchange": "إدراج جديد",
       "float": "1.76M"
-    },
-    {
-      "symbol": "HTCR",
-      "company": "HeartCore Enterprises Inc",
-      "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $1.28",
-      "exchange": "إدراج جديد",
-      "float": "630K"
-    },
-    {
-      "symbol": "AZI",
-      "company": "Autozi Internet Technology (Global) Ltd",
-      "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $4.80",
-      "exchange": "إدراج جديد",
-      "float": "1.12M"
     },
     {
       "symbol": "EFOI",
       "company": "Energy Focus Inc",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $2.69",
+      "priceRange": "السعر الحالي: $2.73",
       "exchange": "إدراج جديد",
       "float": "3.29M"
     },
@@ -516,55 +516,55 @@
       "symbol": "PANW",
       "company": "Palo Alto Networks Inc",
       "date": "2026-12-18",
-      "priceRange": "أبرز تحرك Nasdaq-100 (5.95%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (6.01%)",
       "exchange": "Nasdaq-100",
       "float": "811.98M"
-    },
-    {
-      "symbol": "CRWD",
-      "company": "Crowdstrike Holdings Inc",
-      "date": "2026-12-18",
-      "priceRange": "أبرز تحرك Nasdaq-100 (5.76%)",
-      "exchange": "Nasdaq-100",
-      "float": "1.01B"
     },
     {
       "symbol": "FTNT",
       "company": "Fortinet Inc",
       "date": "2026-12-18",
-      "priceRange": "أبرز تحرك Nasdaq-100 (5.29%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (5.68%)",
       "exchange": "Nasdaq-100",
       "float": "604.07M"
     },
     {
-      "symbol": "CRWV",
-      "company": "CoreWeave Inc",
+      "symbol": "APP",
+      "company": "Applovin Corp",
       "date": "2026-12-18",
-      "priceRange": "أبرز تحرك Nasdaq-100 (4.98%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (5.50%)",
       "exchange": "Nasdaq-100",
-      "float": "390.78M"
+      "float": "272.87M"
+    },
+    {
+      "symbol": "CRWD",
+      "company": "Crowdstrike Holdings Inc",
+      "date": "2026-12-18",
+      "priceRange": "أبرز تحرك Nasdaq-100 (5.41%)",
+      "exchange": "Nasdaq-100",
+      "float": "1.01B"
+    },
+    {
+      "symbol": "PLTR",
+      "company": "Palantir Technologies Inc",
+      "date": "2026-12-18",
+      "priceRange": "أبرز تحرك Nasdaq-100 (4.99%)",
+      "exchange": "Nasdaq-100",
+      "float": "2.22B"
     },
     {
       "symbol": "AXON",
       "company": "Axon Enterprise Inc",
       "date": "2026-12-18",
-      "priceRange": "أبرز تحرك Nasdaq-100 (3.95%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (3.90%)",
       "exchange": "Nasdaq-100",
       "float": "77.85M"
-    },
-    {
-      "symbol": "NBIS",
-      "company": "Nebius Group NV",
-      "date": "2026-12-18",
-      "priceRange": "أبرز تحرك Nasdaq-100 (3.61%)",
-      "exchange": "Nasdaq-100",
-      "float": "216.44M"
     },
     {
       "symbol": "TMUS",
       "company": "T-Mobile US Inc",
       "date": "2026-12-18",
-      "priceRange": "أبرز تحرك Nasdaq-100 (2.56%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (3.68%)",
       "exchange": "Nasdaq-100",
       "float": "455.03M"
     }
