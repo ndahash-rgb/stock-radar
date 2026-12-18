@@ -1,15 +1,86 @@
 {
   "date": "2026-12-18",
   "ny_date": "2026-12-18",
-  "updated_at": "2026-12-18 | 12:44 PM بتوقيت السعودية (بري-ماركت (Pre-Market))",
+  "updated_at": "2026-12-18 | 01:18 PM بتوقيت السعودية (بري-ماركت (Pre-Market))",
   "session": "بري-ماركت (Pre-Market)",
   "challenge_started_ts": 1797529267,
   "challenge_started_at": "2026-12-17 | 08:41 PM بتوقيت السعودية",
   "stocks": [
     {
+      "symbol": "YMAT",
+      "name": "J-Star Holding Co., Ltd.",
+      "price": 1.6,
+      "dollar_vol": 13745.6,
+      "track": "pivot",
+      "status": "تطرف بيعي حاد (شمعة دوجي + جفاف سيولة + تباطؤ MACD)",
+      "session": "pre",
+      "is_ipo_today": false,
+      "unusual_vol_signal": false,
+      "power_hour": false,
+      "has_catalyst": true,
+      "room_pct": 44.5,
+      "rsi": 11.7,
+      "ma20": 5.296,
+      "vwap": 1.579,
+      "rvol": 0.5,
+      "macd_bullish": true,
+      "red_flag": false,
+      "float": "1.78M",
+      "volume": "9K",
+      "float_rotation": 0.0,
+      "r1": 2.22,
+      "breakdown_head": 2.22,
+      "former_runner": true,
+      "max_spike": 248.0,
+      "ce_exchange": "nasdaq",
+      "entry": 1.536,
+      "stop": 1.413,
+      "target10": 1.69,
+      "target20": 1.843,
+      "target30": 1.997,
+      "sector": "Producer Manufacturing",
+      "scanned_at": "01:19 PM",
+      "news": [
+        {
+          "title": "شركة جي ستار القابضة المحدودة تستعيد التزامها بالحد الأدنى لمتطلبات الأسهم العامة في بورصة ناسداك",
+          "title_en": "J-Star Holding Co., Ltd. Regains Compliance with Nasdaq Minimum Publicly Held Shares Requirement",
+          "sentiment": "positive",
+          "publisher": "GlobeNewswire Inc.",
+          "published_at": "2026-12-17 | 01:00 AM",
+          "link": "https://www.globenewswire.com/news-release/2026/12/16/3423172/0/en/j-star-holding-co-ltd-regains-compliance-with-nasdaq-minimum-publicly-held-shares-requirement.html"
+        },
+        {
+          "title": "شركة J-Star Holding Co., Ltd. تتلقى إشعار ناسداك بخصوص الحد الأدنى من النقص في الأسهم العامة",
+          "title_en": "J-Star Holding Co., Ltd. Receives Nasdaq Notification Regarding Minimum Publicly Held Shares Deficiency",
+          "sentiment": "negative",
+          "publisher": "GlobeNewswire Inc.",
+          "published_at": "2026-12-12 | 01:00 AM",
+          "link": "https://www.globenewswire.com/news-release/2026/12/11/3420263/0/en/j-star-holding-co-ltd-receives-nasdaq-notification-regarding-minimum-publicly-held-shares-deficiency.html"
+        },
+        {
+          "title": "تعلن شركة J-Star Holding Co., Ltd عن تاريخ سريان توحيد أسهم 1 مقابل 10",
+          "title_en": "J-Star Holding Co., Ltd Announces Effective Date of 1-for-10 Share Consolidation",
+          "sentiment": "neutral",
+          "publisher": "GlobeNewswire Inc.",
+          "published_at": "2026-12-03 | 05:00 PM",
+          "link": "https://www.globenewswire.com/news-release/2026/12/03/3414767/0/en/j-star-holding-co-ltd-announces-effective-date-of-1-for-10-share-consolidation.html"
+        }
+      ],
+      "short_avail": "2K",
+      "short_avail_num": 2000,
+      "borrow_fee": "395.1%",
+      "borrow_fee_num": 395.1,
+      "score": 100.0,
+      "ema9_5m": 1.589,
+      "intraday_5m_bonus": 7.0,
+      "confidence_pct": 90,
+      "confidence_grade": "A+ (ارتكاز مكتمل)",
+      "forecast": "توقع ارتداد فني مدعوماً بمحفز خبري إيجابي نحو $1.843 (+20%) ومقاومة $2.22 (مساحة مفتوحة +44% قبل أول مقاومة)، بشرط تماسك الطلب قرب $1.536 وعدم كسر وقف $1.413. (⚠️ سيولة جافة - استخدم أمر محدد Limit)"
+    },
+    {
       "symbol": "PRZO",
       "name": "ParaZero Technologies Ltd.",
-      "price": 1.99,
+      "price": 2.09,
       "dollar_vol": 102745.69,
       "track": "pivot",
       "status": "تطرف بيعي حاد (شمعة دوجي + جفاف سيولة + تباطؤ MACD)",
@@ -21,7 +92,7 @@
       "room_pct": 59.2,
       "rsi": 19.3,
       "ma20": 5.462,
-      "vwap": 1.96,
+      "vwap": 2.079,
       "rvol": 0.95,
       "macd_bullish": true,
       "red_flag": false,
@@ -71,7 +142,7 @@
       "borrow_fee": "3.9%",
       "borrow_fee_num": 3.9,
       "score": 96.0,
-      "ema9_5m": 1.971,
+      "ema9_5m": 2.09,
       "intraday_5m_bonus": 7.0,
       "confidence_pct": 88,
       "confidence_grade": "A+ (ارتكاز مكتمل)",
@@ -122,148 +193,6 @@
       "confidence_pct": 88,
       "confidence_grade": "A+ (ارتكاز مكتمل)",
       "forecast": "توقع ارتداد فني نحو $2.972 (+20%) ومقاومة $3.148 (مساحة مفتوحة +27% قبل أول مقاومة)، بشرط تماسك الطلب قرب $2.477 وعدم كسر وقف $2.279."
-    },
-    {
-      "symbol": "RBNE",
-      "name": "Robin Energy Ltd.",
-      "price": 1.06,
-      "dollar_vol": 119.78,
-      "track": "pivot",
-      "status": "تطرف بيعي حاد (ذيل سفلي / مطرقة + جفاف سيولة + تباطؤ MACD)",
-      "session": "pre",
-      "is_ipo_today": true,
-      "unusual_vol_signal": false,
-      "power_hour": false,
-      "has_catalyst": false,
-      "room_pct": 14.8,
-      "rsi": 7.0,
-      "ma20": 1.615,
-      "vwap": 1.056,
-      "rvol": 0.44,
-      "macd_bullish": true,
-      "red_flag": false,
-      "float": "1.30M",
-      "volume": "113",
-      "float_rotation": 0.0,
-      "r1": 1.169,
-      "breakdown_head": 1.23,
-      "former_runner": true,
-      "max_spike": 196.0,
-      "ce_exchange": "nasdaq",
-      "entry": 1.018,
-      "stop": 0.937,
-      "target10": 1.12,
-      "target20": 1.222,
-      "target30": 1.323,
-      "sector": "Transportation",
-      "scanned_at": "12:44 PM",
-      "news": [
-        {
-          "title": "تضيف شركة Robin Energy تعرضًا لقطاع ناقلات النفط العملاقة",
-          "title_en": "Robin Energy Adds Exposure to the VLCC Segment",
-          "sentiment": "positive",
-          "publisher": "GlobeNewswire Inc.",
-          "published_at": "2026-10-09 | 04:00 PM",
-          "link": "https://www.globenewswire.com/news-release/2026/10/09/3378100/0/en/robin-energy-adds-exposure-to-the-vlcc-segment.html"
-        },
-        {
-          "title": "يتجه سهم Robin Energy (RBNE) - وهذا هو سبب ارتفاعه بنسبة 18٪ تقريبًا بين عشية وضحاها",
-          "title_en": "Robin Energy (RBNE) Stock Is Trending — Here's Why It Spiked Nearly 18% Overnight",
-          "sentiment": "positive",
-          "publisher": "Benzinga",
-          "published_at": "2026-06-11 | 09:12 AM",
-          "link": "https://www.benzinga.com/markets/equities/26/06/53133447/robin-energy-rbne-stock-is-trending-heres-why-it-spiked-nearly-18-overnight?utm_source=benzinga_taxonomy&utm_medium=rss_feed_free&utm_content=taxonomy_rss&utm_campaign=channel"
-        },
-        {
-          "title": "تعلن شركة Robin Energy Ltd. عن الاستحواذ على سفينتها الثالثة",
-          "title_en": "Robin Energy Ltd. Announces the Acquisition of its Third Vessel",
-          "sentiment": "positive",
-          "publisher": "Benzinga",
-          "published_at": "2025-09-16 | 04:15 PM",
-          "link": "https://www.benzinga.com/pressreleases/25/09/g47689918/robin-energy-ltd-announces-the-acquisition-of-its-third-vessel"
-        }
-      ],
-      "short_avail": "1K",
-      "short_avail_num": 1000,
-      "borrow_fee": "72.2%",
-      "borrow_fee_num": 72.2,
-      "score": 90.0,
-      "ema9_5m": 1.061,
-      "intraday_5m_bonus": 7.0,
-      "confidence_pct": 86,
-      "confidence_grade": "A+ (ارتكاز مكتمل)",
-      "forecast": "توقع ارتداد فني نحو $1.222 (+20%) ومقاومة $1.169 (مساحة مفتوحة +15% قبل أول مقاومة)، بشرط تماسك الطلب قرب $1.018 وعدم كسر وقف $0.937. (⚠️ سيولة جافة - استخدم أمر محدد Limit)"
-    },
-    {
-      "symbol": "FCHL",
-      "name": "Fitness Champs Holdings Limited",
-      "price": 0.57,
-      "dollar_vol": 45773.28,
-      "track": "spark",
-      "status": "🚀 طرح اليوم سيولة حية (+2%)",
-      "session": "pre",
-      "is_ipo_today": true,
-      "unusual_vol_signal": false,
-      "power_hour": false,
-      "has_catalyst": false,
-      "room_pct": 18.9,
-      "rsi": 7.4,
-      "ma20": 1.991,
-      "vwap": 0.57,
-      "rvol": 0.14,
-      "macd_bullish": true,
-      "red_flag": false,
-      "float": "1.30M",
-      "volume": "80K",
-      "float_rotation": 0.06,
-      "r1": 0.678,
-      "breakdown_head": 0.678,
-      "former_runner": true,
-      "max_spike": 69.0,
-      "ce_exchange": "nasdaq",
-      "entry": 0.57,
-      "stop": 0.536,
-      "target10": 0.684,
-      "target20": 0.855,
-      "target30": 1.14,
-      "sector": "Commercial Services",
-      "scanned_at": "12:44 PM",
-      "news": [
-        {
-          "title": "ستقوم FCHL بتوحيد الأسهم في 3 ديسمبر 2026",
-          "title_en": "FCHL to Effect Share Consolidations on December 3, 2026",
-          "sentiment": "neutral",
-          "publisher": "GlobeNewswire Inc.",
-          "published_at": "2026-12-02 | 10:29 PM",
-          "link": "https://www.globenewswire.com/news-release/2026/12/02/3414297/0/en/fchl-to-effect-share-consolidations-on-december-3-2026.html"
-        },
-        {
-          "title": "وقعت شركة Fitness Champs Holdings Limited مذكرة تفاهم مع شركة Origin of Motion International Limited (Herix Global Performance) لاستكشاف مسابقات ومعسكرات وفعاليات السباحة الدولية",
-          "title_en": "Fitness Champs Holdings Limited Signs Memorandum of Understanding with Origin of Motion International Limited (Herix Global Performance) to Explore International Swimming Competitions, Camps and Events",
-          "sentiment": "positive",
-          "publisher": "GlobeNewswire Inc.",
-          "published_at": "2026-11-25 | 02:00 PM",
-          "link": "https://www.globenewswire.com/news-release/2026/11/25/3410073/0/en/fitness-champs-holdings-limited-signs-memorandum-of-understanding-with-origin-of-motion-international-limited-herix-global-performance-to-explore-international-swimming-competition.html"
-        },
-        {
-          "title": "تعلن شركة Univest Securities, LLC عن إغلاق طرح عام بقيمة 5.0 مليون دولار أمريكي لشركة Client Fitness Champs Holdings Limited (NASDAQ: FCHL)",
-          "title_en": "Univest Securities, LLC Announces Closing of $5.0 Million Public Offering for its Client Fitness Champs Holdings Limited (NASDAQ: FCHL)",
-          "sentiment": "positive",
-          "publisher": "GlobeNewswire Inc.",
-          "published_at": "2026-11-21 | 01:30 AM",
-          "link": "https://www.globenewswire.com/news-release/2026/11/20/3407860/0/en/univest-securities-llc-announces-closing-of-5-0-million-public-offering-for-its-client-fitness-champs-holdings-limited-nasdaq-fchl.html"
-        }
-      ],
-      "short_avail": "10K",
-      "short_avail_num": 10000,
-      "borrow_fee": "116.7%",
-      "borrow_fee_num": 116.7,
-      "score": 79.0,
-      "ema9_5m": 0.567,
-      "intraday_5m_bonus": 6.0,
-      "confidence_pct": 81,
-      "confidence_grade": "A (طرح جديد قوي)",
-      "forecast": "طرح جديد بسيولة حية؛ سُلّم أهداف مفتوح يبدأ من $0.684 (+20%) ثم $0.855 (+50%) وحتى $1.14 (+100%) بوقف متحرك، بشرط الثبات أعلى VWAP ($0.57) ووقف مبدئي عند $0.536 (-6%)."
     },
     {
       "symbol": "GPRK",
@@ -329,15 +258,138 @@
       "short_avail_num": 250000,
       "borrow_fee": "14.3%",
       "borrow_fee_num": 14.3,
-      "score": 67.5,
+      "score": 78.5,
       "ema9_5m": 7.535,
-      "intraday_5m_bonus": 3.5,
-      "confidence_pct": 76,
-      "confidence_grade": "B (طرح جديد نشط)",
-      "forecast": "طرح جديد بسيولة حية؛ سُلّم أهداف مفتوح يبدأ من $9.024 (+20%) ثم $11.28 (+50%) وحتى $15.04 (+100%) بوقف متحرك، بشرط الثبات أعلى VWAP ($7.539) ووقف مبدئي عند $7.069 (-6%)."
+      "intraday_5m_bonus": 14.5,
+      "confidence_pct": 81,
+      "confidence_grade": "A (طرح جديد قوي)",
+      "forecast": "طرح جديد بسيولة حية؛ سُلّم أهداف مفتوح يبدأ من $9.024 (+20%) ثم $11.28 (+50%) وحتى $15.04 (+100%) بوقف متحرك، بشرط الثبات أعلى VWAP ($7.539) ووقف مبدئي عند $7.069 (-6%).",
+      "early_5m_ignition": true,
+      "vol_spike_5m": 13.6,
+      "boring_base_breakout": false,
+      "rot_15m_pct": 0.4
+    },
+    {
+      "symbol": "DGNX",
+      "name": "Diginex Limited",
+      "price": 5.09,
+      "dollar_vol": 256551.27,
+      "track": "momentum",
+      "status": "بداية انطلاقة زخم (+17%)",
+      "session": "pre",
+      "is_ipo_today": false,
+      "unusual_vol_signal": false,
+      "power_hour": false,
+      "has_catalyst": false,
+      "room_pct": 24.5,
+      "rsi": 17.1,
+      "ma20": 9.658,
+      "vwap": 4.734,
+      "rvol": 1.59,
+      "macd_bullish": false,
+      "red_flag": false,
+      "float": "29.28M",
+      "volume": "50K",
+      "float_rotation": 0.05,
+      "r1": 6.21,
+      "breakdown_head": null,
+      "former_runner": true,
+      "max_spike": 113.0,
+      "ce_exchange": "nasdaq",
+      "entry": 4.988,
+      "stop": 4.689,
+      "target10": 5.487,
+      "target20": 5.986,
+      "target30": 6.484,
+      "sector": "Technology Services",
+      "scanned_at": "01:19 PM",
+      "news": [
+        {
+          "title": "تعلن شركة Diginex Limited عن توحيد أسهمها العادية بنسبة 10 مقابل 1 وتغيير CUSIP",
+          "title_en": "Diginex Limited Announces a 10 for 1 Share Consolidation of its Ordinary Shares and change of CUSIP",
+          "sentiment": "neutral",
+          "publisher": "GlobeNewswire Inc.",
+          "published_at": "2026-12-10 | 02:00 PM",
+          "link": "https://www.globenewswire.com/news-release/2026/12/10/3418913/0/en/diginex-limited-announces-a-10-for-1-share-consolidation-of-its-ordinary-shares-and-change-of-cusip.html"
+        },
+        {
+          "title": "تعلن شركة Diginex عن تمديد تاريخ التوقف الطويل للحصول على النتائج المقترحة وتعقد اجتماعًا عامًا غير عادي",
+          "title_en": "Diginex Announces Extension of Long Stop Date for Proposed Acquisition of Resulticks and Convenes Extraordinary General Meeting",
+          "sentiment": "neutral",
+          "publisher": "GlobeNewswire Inc.",
+          "published_at": "2026-11-07 | 10:07 PM",
+          "link": "https://www.globenewswire.com/news-release/2026/11/07/3397979/0/en/diginex-announces-extension-of-long-stop-date-for-proposed-acquisition-of-resulticks-and-convenes-extraordinary-general-meeting.html"
+        },
+        {
+          "title": "تعلن Diginex عن تقدم التمويل والتمديد النهائي لتاريخ التوقف الطويل للحصول المقترح على النتائج",
+          "title_en": "Diginex Announces Funding Progress and Final Extension of Long-Stop Date for Proposed Acquisition of Resulticks",
+          "sentiment": "neutral",
+          "publisher": "GlobeNewswire Inc.",
+          "published_at": "2026-07-06 | 03:00 PM",
+          "link": "https://www.globenewswire.com/news-release/2026/07/06/3322360/0/en/Diginex-Announces-Funding-Progress-and-Final-Extension-of-Long-Stop-Date-for-Proposed-Acquisition-of-Resulticks.html"
+        }
+      ],
+      "short_avail": "3K",
+      "short_avail_num": 3000,
+      "borrow_fee": "36.2%",
+      "borrow_fee_num": 36.2,
+      "score": 74.5,
+      "ema9_5m": 5.064,
+      "intraday_5m_bonus": 4.5,
+      "confidence_pct": 79,
+      "confidence_grade": "A (زخم قوي)",
+      "forecast": "توقع استمرار الموجة نحو هدف $5.986 (+20%) (مساحة مفتوحة +24% قبل أول مقاومة)، بشرط الثبات أعلى VWAP ($4.734) بوقف رشيق عند $4.689 (-6%)."
     }
   ],
   "history": [
+    {
+      "symbol": "DGNX",
+      "track": "momentum",
+      "session": "pre",
+      "session_label": "بري-ماركت",
+      "date": "2026-12-18",
+      "ny_date": "2026-12-18",
+      "scanned_at": "01:19 PM",
+      "scanned_ts": 1797589173,
+      "signal_price": 5.09,
+      "entry": 4.988,
+      "ref_price": 5.09,
+      "filled_at_entry": false,
+      "be_armed": false,
+      "stop": 4.785,
+      "target10": 5.599,
+      "target20": 6.108,
+      "target30": 6.617,
+      "current_price": 5.09,
+      "change_pct": 0.0,
+      "max_pct": 0.0,
+      "status": "نشط",
+      "closed": false
+    },
+    {
+      "symbol": "YMAT",
+      "track": "pivot",
+      "session": "pre",
+      "session_label": "بري-ماركت",
+      "date": "2026-12-18",
+      "ny_date": "2026-12-18",
+      "scanned_at": "01:19 PM",
+      "scanned_ts": 1797589173,
+      "signal_price": 1.6,
+      "entry": 1.536,
+      "ref_price": 1.6,
+      "filled_at_entry": false,
+      "be_armed": false,
+      "stop": 1.472,
+      "target10": 1.76,
+      "target20": 1.92,
+      "target30": 2.08,
+      "current_price": 1.6,
+      "change_pct": 0.0,
+      "max_pct": 0.0,
+      "status": "نشط",
+      "closed": false
+    },
     {
       "symbol": "GPRK",
       "track": "spark",
@@ -380,8 +432,8 @@
       "target10": 0.684,
       "target20": 0.855,
       "target30": 1.14,
-      "current_price": 0.57,
-      "change_pct": 0.0,
+      "current_price": 0.54,
+      "change_pct": -5.3,
       "max_pct": 0.0,
       "status": "نشط",
       "closed": false
@@ -404,9 +456,9 @@
       "target10": 1.166,
       "target20": 1.272,
       "target30": 1.378,
-      "current_price": 1.06,
-      "change_pct": 0.0,
-      "max_pct": 0.0,
+      "current_price": 1.063,
+      "change_pct": 0.3,
+      "max_pct": 0.3,
       "status": "نشط",
       "closed": false
     },
@@ -452,9 +504,9 @@
       "target10": 2.189,
       "target20": 2.388,
       "target30": 2.587,
-      "current_price": 1.99,
-      "change_pct": 0.0,
-      "max_pct": 0.0,
+      "current_price": 2.09,
+      "change_pct": 5.0,
+      "max_pct": 5.0,
       "status": "نشط",
       "closed": false
     },
@@ -596,8 +648,8 @@
       "target10": 1.782,
       "target20": 1.944,
       "target30": 2.106,
-      "current_price": 1.69,
-      "change_pct": 4.3,
+      "current_price": 1.639,
+      "change_pct": 1.2,
       "max_pct": 4.3,
       "status": "نشط",
       "closed": false
@@ -620,8 +672,8 @@
       "target10": 1.188,
       "target20": 1.296,
       "target30": 1.404,
-      "current_price": 1.06,
-      "change_pct": -1.9,
+      "current_price": 1.063,
+      "change_pct": -1.6,
       "max_pct": 0.9,
       "status": "نشط",
       "closed": false
@@ -848,6 +900,105 @@
   ],
   "news": [
     {
+      "symbol": "HERE",
+      "title": "هنا تعلن النتائج المالية غير المدققة للربع الأول من السنة المالية 2027",
+      "title_en": "Here Announces Unaudited Financial Results for the First Quarter of Fiscal Year 2027",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-18 | 01:00 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/18/3424220/0/en/here-announces-unaudited-financial-results-for-the-first-quarter-of-fiscal-year-2027.html"
+    },
+    {
+      "symbol": "PLD",
+      "title": "شركة Dimensional Fund Advisors Ltd.: النموذج 8.3 - BODYCOTE PLC - الأسهم العادية",
+      "title_en": "Dimensional Fund Advisors Ltd. : Form 8.3 - BODYCOTE PLC - Ordinary Shares",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-18 | 12:54 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/18/3424217/0/en/dimensional-fund-advisors-ltd-form-8-3-bodycote-plc-ordinary-shares.html"
+    },
+    {
+      "symbol": "ORCL",
+      "title": "انخفض سهم Oracle بنسبة 38% في عام 2026. هل هو شراء لعام 2027؟",
+      "title_en": "Oracle Stock Is Down by 38% in 2026. Is It a Buy for 2027?",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-18 | 12:46 PM",
+      "link": "https://www.fool.com/investing/2026/12/18/oracle-stock-is-down-by-38-in-2026-is-it-a-buy-for-2027/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "UBER",
+      "title": "WeRide تكشف عن أول سيارة أجرة روبوتية يتم إنتاجها بكميات كبيرة في العالم ذات محرك باليد اليمنى، مما يوسع نطاق وصولها إلى السوق العالمية",
+      "title_en": "WeRide Unveils the World's First Mass-Produced Right-Hand-Drive Robotaxi, Expanding its Global Market Reach",
+      "sentiment": "positive",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-18 | 12:41 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/18/3424214/0/en/weride-unveils-the-world-s-first-mass-produced-right-hand-drive-robotaxi-expanding-its-global-market-reach.html"
+    },
+    {
+      "symbol": "XGPU",
+      "title": "3 أشياء يجب معرفتها عن الربع الثالث لشركة Reliance Global",
+      "title_en": "3 Things to Know About Reliance Global's Q3",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-18 | 12:38 PM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/18/reliance-global-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "PRSO",
+      "title": "3 أشياء يجب معرفتها عن سؤال Peraso Q3",
+      "title_en": "3 Things to Know About Peraso's Q3",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-18 | 12:38 PM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/18/peraso-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "FDS",
+      "title": "إذا حدث الركود في عام 2027، يقول التاريخ أن المستثمرين الصبورين يتمتعون بميزة كبيرة",
+      "title_en": "If a Recession Hits in 2027, History Says Patient Investors Have a Major Advantage",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-18 | 12:30 PM",
+      "link": "https://www.fool.com/investing/2026/12/18/if-recession-in-2027-history-patient-investors-major-advantage/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "ANT",
+      "title": "إن الأنثروبيك تستحق بالفعل أكثر من جميع الشركات المدرجة في مؤشر ستاندرد آند بورز 500، باستثناء 7 منها. هل فات الأوان لشراء السهم؟",
+      "title_en": "Anthropic Is Already Worth More Than All but 7 Companies in the S&P 500. Is It Too Late to Buy the Stock?",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-18 | 12:30 PM",
+      "link": "https://www.fool.com/investing/2026/12/18/anthropic-is-already-worth-more-than-all-but-7-companies-in-the-s-and-p-500-is-it-too-late-to-buy-the-stock/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "TSLA",
+      "title": "تجاوز أسطول سيارات Tesla Robotaxi للتو 1500 سيارة. وإليك كم هو مطلوب لتبرير سعر السهم.",
+      "title_en": "Tesla's Robotaxi Fleet Just Passed 1,500 Cars. Here's How Many It Needs to Justify the Stock Price.",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-18 | 12:30 PM",
+      "link": "https://www.fool.com/investing/2026/12/18/tesla-robotaxi-fleet-passed-1500-cars-how-many-needs-justify-stock-price/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "VOO",
+      "title": "هل تريد خسارة المال في سوق الأسهم عام 2027؟ قم بهذه التحركات الثلاثة التي تقتل الثروة",
+      "title_en": "Want to Lose Money in the Stock Market in 2027? Make These 3 Wealth-Killing Moves",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-18 | 12:15 PM",
+      "link": "https://www.fool.com/investing/2026/12/18/want-to-lose-money-in-the-stock-market-in-2027-make-these-3-wealth-killing-moves/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "AVGO",
+      "title": "ليس نفيديا. ليس الأبجدية. هذا هو سهم الذكاء الاصطناعي الذي سأشتريه بمبلغ 5000 دولار قبل عام 2027.",
+      "title_en": "Not Nvidia. Not Alphabet. This Is the AI Stock I'd Buy With $5,000 Before 2027.",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-18 | 12:06 PM",
+      "link": "https://www.fool.com/investing/2026/12/18/not-nvidia-not-alphabet-ai-stock-buy-with-usd5000-before-2027-broadcom/?source=iedfolrf0000001"
+    },
+    {
       "symbol": "UPS",
       "title": "هذا هو المكان الذي أعتقد أن مخزون UPS سينتهي فيه عام 2027",
       "title_en": "Here's Where I Think UPS Stock Finishes 2027",
@@ -876,7 +1027,7 @@
     },
     {
       "symbol": "PLD",
-      "title": "شركة Dimensional Fund Advisors Ltd.: النموذج 8.3 - شركة MELROSE INDUSTRIES PLC - الأسهم العادية",
+      "title": "شركة Dimensional Fund Advisors Ltd.: نموذج 8.3 - شركة MELROSE INDUSTRIES PLC - الأسهم العادية",
       "title_en": "Dimensional Fund Advisors Ltd. : Form 8.3 - MELROSE INDUSTRIES PLC - Ordinary Shares",
       "sentiment": "neutral",
       "publisher": "GlobeNewswire Inc.",
@@ -972,105 +1123,6 @@
       "publisher": "GlobeNewswire Inc.",
       "published_at": "2026-12-18 | 09:46 AM",
       "link": "https://www.globenewswire.com/news-release/2026/12/18/3424180/0/en/completion-and-closing-of-the-reinsurance-transactions-relating-to-postal-life-insurance-policies-and-of-the-investment-in-a-reinsurance-vehicle-established-by-scor.html"
-    },
-    {
-      "symbol": "NEXNY",
-      "title": "تعلن شركة Nexans عن مراجعة هيكل التمويل من أجل الاستحواذ على شركة Viakable، وتسعى Xignux إلى العمل من أجل Nexans",
-      "title_en": "Nexans annonce une structure de financement révisée pour l’acquisition de Viakable, Xignux deviendra actionnaire de Nexans",
-      "sentiment": "positive",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-18 | 09:38 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/18/3424178/0/fr/nexans-annonce-une-structure-de-financement-r%C3%A9vis%C3%A9e-pour-l-acquisition-de-viakable-xignux-deviendra-actionnaire-de-nexans.html"
-    },
-    {
-      "symbol": "NEXNY",
-      "title": "تعلن شركة Nexans عن هيكل تمويل منقح لعملية الاستحواذ على Viakable، وستصبح Xignux أحد المساهمين في Nexans",
-      "title_en": "Nexans announces revised financing structure for the Viakable acquisition, Xignux to become a shareholder in Nexans",
-      "sentiment": "positive",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-18 | 09:38 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/18/3424178/0/en/nexans-announces-revised-financing-structure-for-the-viakable-acquisition-xignux-to-become-a-shareholder-in-nexans.html"
-    },
-    {
-      "symbol": "REGN",
-      "title": "بيان صحفي: تمت الموافقة على دوبيكسنت من سانوفي وريجينيرون كأول دواء بيولوجي في اليابان لعلاج الأطفال الصغار المصابين بالشرى التلقائي المزمن",
-      "title_en": "Press Release: Sanofi and Regeneron’s Dupixent approved as the first biologic medicine in Japan to treat young children with chronic spontaneous urticaria",
-      "sentiment": "positive",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-18 | 09:00 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/18/3424171/0/en/press-release-sanofi-and-regeneron-s-dupixent-approved-as-the-first-biologic-medicine-in-japan-to-treat-young-children-with-chronic-spontaneous-urticaria.html"
-    },
-    {
-      "symbol": "REGN",
-      "title": "بيان صحفي: وافقت شركة Dupixent de Sanofi وRegeneron على أن يكونا أول دواء بيولوجي في اليابان لتأهيل الأطفال الصغار الذين يصابون بمرض الشرى المزمن العفوي",
-      "title_en": "Communiqué de presse : Dupixent de Sanofi et Regeneron approuvé comme premier médicament biologique au Japon pour traiter les jeunes enfants atteints d’urticaire chronique spontanée",
-      "sentiment": "positive",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-18 | 09:00 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/18/3424171/0/fr/communiqu%C3%A9-de-presse-dupixent-de-sanofi-et-regeneron-approuv%C3%A9-comme-premier-m%C3%A9dicament-biologique-au-japon-pour-traiter-les-jeunes-enfants-atteints-d-urticaire-chronique-spontan%C3%A9e.html"
-    },
-    {
-      "symbol": "NVDA",
-      "title": "هل يستحق سهم Nvidia البيع مقابل خسارة ضريبية قبل نهاية العام؟",
-      "title_en": "Is Nvidia Stock Worth Selling for a Tax Loss Before the Year Ends?",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-18 | 08:04 AM",
-      "link": "https://www.fool.com/investing/2026/12/18/is-nvidia-stock-worth-selling-for-a-tax-loss-before-the-year-ends/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "NVDA",
-      "title": "الحروب وارتفاع أسعار الفائدة الفيدرالية و3 تقارير وظائف سلبية لم تستطع إيقاف تقديرات أرباح مؤشر S&P 500 من الارتفاع",
-      "title_en": "Wars, Fed Hikes, and 3 Negative Jobs Reports Couldn't Stop S&P 500 Earnings Estimates From Rising",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-18 | 07:30 AM",
-      "link": "https://www.fool.com/investing/2026/12/17/wars-fed-hikes-and-3-negative-jobs-reports-couldn-t-stop-s-and-p-500-earnings-estimates-from-rising/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "MU",
-      "title": "ميكرون انخفض على الأرباح. هل يجب عليك شراء الانخفاض؟",
-      "title_en": "Micron Is Down on Earnings. Should You Buy the Dip?",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-18 | 07:18 AM",
-      "link": "https://www.fool.com/investing/2026/12/17/micron-is-down-on-earnings-should-you-buy-the-dip/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "PRLD",
-      "title": "تعلن شركة Prelude Therapeutics عن تسعير طرح عام بقيمة 35.0 مليون دولار أمريكي",
-      "title_en": "Prelude Therapeutics Announces Pricing of $35.0 Million Public Offering",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-18 | 06:51 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/18/3424165/0/en/prelude-therapeutics-announces-pricing-of-35-0-million-public-offering.html"
-    },
-    {
-      "symbol": "VOO",
-      "title": "إذا كنت قد استثمرت 1000 دولار في صندوق S&P 500 ETF قبل 10 سنوات، فستحصل على هذا المبلغ اليوم",
-      "title_en": "If You'd Invested $1,000 in an S&P 500 ETF 10 Years Ago, You'd Have This Much Today",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-18 | 06:30 AM",
-      "link": "https://www.fool.com/investing/2026/12/17/if-you-d-invested-usd1-000-in-an-s-and-p-500-etf-10-years-ago-you-d-have-this-much-today/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "GFF",
-      "title": "خلاصة أرباح غريفون: 3 نصائح رئيسية لمستثمري الشراء والاحتفاظ",
-      "title_en": "Griffon Earnings Recap: 3 Key Takeaways for Buy-and-Hold Investors",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-18 | 06:24 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/17/griffon-earnings-recap-3-key-takeaways-for-buy-and-hold-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "NVDA",
-      "title": "التوقع: استثمار بقيمة 5000 دولار في Nvidia الآن سيكون ذا قيمة كبيرة بحلول نهاية عام 2027",
-      "title_en": "Prediction: A $5,000 Investment in Nvidia Now Will Be Worth This Much by the End of 2027",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-18 | 06:24 AM",
-      "link": "https://www.fool.com/investing/2026/12/17/prediction-a-usd5-000-investment-in-nvidia-now-will-be-worth-this-much-by-the-end-of-2027/?source=iedfolrf0000001"
     }
   ],
   "ipos": [
@@ -1078,33 +1130,25 @@
       "symbol": "BDRX",
       "company": "Biodexa Pharmaceuticals Plc ADR",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $2.16",
+      "priceRange": "السعر الحالي: $2.40",
       "exchange": "إدراج جديد",
       "float": "932.64M"
-    },
-    {
-      "symbol": "CGTL",
-      "company": "Creative Global Technology Holdings Ltd",
-      "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $2.02",
-      "exchange": "إدراج جديد",
-      "float": "1.10M"
     },
     {
       "symbol": "CNEY",
       "company": "CN Energy Group Inc",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $3.73",
+      "priceRange": "السعر الحالي: $3.78",
       "exchange": "إدراج جديد",
-      "float": "11.78M"
+      "float": "7.57M"
     },
     {
-      "symbol": "RDHL",
-      "company": "Redhill Biopharma Ltd ADR",
+      "symbol": "CGTL",
+      "company": "Creative Global Technology Holdings Ltd",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $0.48",
+      "priceRange": "السعر الحالي: $1.98",
       "exchange": "إدراج جديد",
-      "float": "7.90M"
+      "float": "1.10M"
     },
     {
       "symbol": "SRTM",
@@ -1115,12 +1159,68 @@
       "float": "430K"
     },
     {
+      "symbol": "ACRS",
+      "company": "Aclaris Therapeutics Inc",
+      "date": "2026-12-18",
+      "priceRange": "السعر الحالي: $4.83",
+      "exchange": "إدراج جديد",
+      "float": "119.67M"
+    },
+    {
+      "symbol": "RYM",
+      "company": "RYTHM Inc",
+      "date": "2026-12-18",
+      "priceRange": "السعر الحالي: $12.99",
+      "exchange": "إدراج جديد",
+      "float": "1.31M"
+    },
+    {
+      "symbol": "HOLO",
+      "company": "MicroCloud Hologram Inc",
+      "date": "2026-12-18",
+      "priceRange": "السعر الحالي: $1.38",
+      "exchange": "إدراج جديد",
+      "float": "22.30M"
+    },
+    {
+      "symbol": "AIRE",
+      "company": "reAlpha Tech Corp",
+      "date": "2026-12-18",
+      "priceRange": "السعر الحالي: $0.24",
+      "exchange": "إدراج جديد",
+      "float": "5.42M"
+    },
+    {
+      "symbol": "YSXT",
+      "company": "Ysx Tech Co Ltd",
+      "date": "2026-12-18",
+      "priceRange": "السعر الحالي: $1.02",
+      "exchange": "إدراج جديد",
+      "float": "13.41M"
+    },
+    {
+      "symbol": "RDHL",
+      "company": "Redhill Biopharma Ltd ADR",
+      "date": "2026-12-18",
+      "priceRange": "السعر الحالي: $0.42",
+      "exchange": "إدراج جديد",
+      "float": "7.90M"
+    },
+    {
       "symbol": "MTCH",
       "company": "Match Group Inc",
       "date": "2026-12-18",
       "priceRange": "السعر الحالي: $46.00",
       "exchange": "إدراج جديد",
       "float": "227.51M"
+    },
+    {
+      "symbol": "BVC",
+      "company": "BitVentures Ltd",
+      "date": "2026-12-18",
+      "priceRange": "السعر الحالي: $5.29",
+      "exchange": "إدراج جديد",
+      "float": "2.65M"
     },
     {
       "symbol": "WOK",
@@ -1131,28 +1231,12 @@
       "float": "4.42M"
     },
     {
-      "symbol": "HOLO",
-      "company": "MicroCloud Hologram Inc",
+      "symbol": "TROO",
+      "company": "TROOPS Inc",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $1.32",
+      "priceRange": "السعر الحالي: $3.83",
       "exchange": "إدراج جديد",
-      "float": "22.30M"
-    },
-    {
-      "symbol": "ZBAO",
-      "company": "Zhibao Technology Inc",
-      "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $0.15",
-      "exchange": "إدراج جديد",
-      "float": "4.55M"
-    },
-    {
-      "symbol": "DBGI",
-      "company": "Digital Brands Group Inc",
-      "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $0.13",
-      "exchange": "إدراج جديد",
-      "float": "11.63M"
+      "float": "48.91M"
     },
     {
       "symbol": "NIVF",
@@ -1163,74 +1247,50 @@
       "float": "5.92M"
     },
     {
-      "symbol": "BVC",
-      "company": "BitVentures Ltd",
+      "symbol": "ZBAO",
+      "company": "Zhibao Technology Inc",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $5.21",
+      "priceRange": "السعر الحالي: $0.15",
       "exchange": "إدراج جديد",
-      "float": "2.65M"
+      "float": "4.55M"
     },
     {
-      "symbol": "PLUT",
-      "company": "Plutus Financial Group Ltd",
+      "symbol": "SAEN",
+      "company": "Genenta Science SpA ADR",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $0.65",
+      "priceRange": "السعر الحالي: $0.40",
       "exchange": "إدراج جديد",
-      "float": "3.65M"
+      "float": "23.43M"
     },
     {
-      "symbol": "LOOP",
-      "company": "Loop Industries Inc",
+      "symbol": "KXIN",
+      "company": "Kaixin Holdings",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $0.14",
+      "priceRange": "السعر الحالي: $4.62",
       "exchange": "إدراج جديد",
-      "float": "23.57M"
-    },
-    {
-      "symbol": "AQST",
-      "company": "Aquestive Therapeutics Inc",
-      "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $4.34",
-      "exchange": "إدراج جديد",
-      "float": "110.03M"
-    },
-    {
-      "symbol": "BNAI",
-      "company": "Brand Engagement Network Inc",
-      "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $17.08",
-      "exchange": "إدراج جديد",
-      "float": "5.22M"
-    },
-    {
-      "symbol": "TROO",
-      "company": "TROOPS Inc",
-      "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $3.70",
-      "exchange": "إدراج جديد",
-      "float": "48.91M"
-    },
-    {
-      "symbol": "JDZG",
-      "company": "Jiade Ltd",
-      "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $1.29",
-      "exchange": "إدراج جديد",
-      "float": "4.15M"
+      "float": "42.13M"
     },
     {
       "symbol": "MRNA",
       "company": "Moderna Inc",
       "date": "2026-12-18",
-      "priceRange": "أبرز تحرك Nasdaq-100 (1.84%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (2.21%)",
       "exchange": "Nasdaq-100",
       "float": "363.34M"
+    },
+    {
+      "symbol": "PCAR",
+      "company": "Paccar Inc",
+      "date": "2026-12-18",
+      "priceRange": "أبرز تحرك Nasdaq-100 (1.81%)",
+      "exchange": "Nasdaq-100",
+      "float": "516.21M"
     },
     {
       "symbol": "CRWD",
       "company": "Crowdstrike Holdings Inc",
       "date": "2026-12-18",
-      "priceRange": "أبرز تحرك Nasdaq-100 (1.67%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (1.62%)",
       "exchange": "Nasdaq-100",
       "float": "1.01B"
     },
@@ -1238,7 +1298,7 @@
       "symbol": "PANW",
       "company": "Palo Alto Networks Inc",
       "date": "2026-12-18",
-      "priceRange": "أبرز تحرك Nasdaq-100 (1.64%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (1.57%)",
       "exchange": "Nasdaq-100",
       "float": "811.98M"
     },
@@ -1246,7 +1306,7 @@
       "symbol": "REGN",
       "company": "Regeneron Pharmaceuticals Inc",
       "date": "2026-12-18",
-      "priceRange": "أبرز تحرك Nasdaq-100 (1.55%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (1.23%)",
       "exchange": "Nasdaq-100",
       "float": "96.23M"
     },
@@ -1254,17 +1314,9 @@
       "symbol": "CMCSA",
       "company": "Comcast Corp",
       "date": "2026-12-18",
-      "priceRange": "أبرز تحرك Nasdaq-100 (1.29%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (1.21%)",
       "exchange": "Nasdaq-100",
       "float": "3.50B"
-    },
-    {
-      "symbol": "MSFT",
-      "company": "Microsoft Corp",
-      "date": "2026-12-18",
-      "priceRange": "أبرز تحرك Nasdaq-100 (1.04%)",
-      "exchange": "Nasdaq-100",
-      "float": "7.42B"
     },
     {
       "symbol": "COST",
