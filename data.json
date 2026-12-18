@@ -1,7 +1,7 @@
 {
   "date": "2026-12-18",
   "ny_date": "2026-12-18",
-  "updated_at": "2026-12-18 | 08:32:57 PM بتوقيت السعودية (السوق الرسمي (Regular) • بث لحظي ⚡)",
+  "updated_at": "2026-12-18 | 08:33:53 PM بتوقيت السعودية (السوق الرسمي (Regular) • نبض لحظي ⚡)",
   "session": "السوق الرسمي (Regular)",
   "circuit_breaker_aplus": false,
   "market_pulse": {
@@ -1301,8 +1301,8 @@
       "target10": 4.23,
       "target20": 5.287,
       "target30": 7.05,
-      "current_price": 4.16,
-      "change_pct": 18.0,
+      "current_price": 4.17,
+      "change_pct": 18.3,
       "max_pct": 18.3,
       "status": "نشط (ربح محجوز +7.5%)",
       "closed": false
@@ -1351,8 +1351,8 @@
       "target10": 0.606,
       "target20": 0.682,
       "target30": 0.808,
-      "current_price": 0.55,
-      "change_pct": 8.9,
+      "current_price": 0.54,
+      "change_pct": 6.9,
       "max_pct": 10.9,
       "status": "نشط (مؤمّن)",
       "closed": false
