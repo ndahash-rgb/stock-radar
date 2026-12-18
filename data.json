@@ -1,7 +1,7 @@
 {
   "date": "2026-12-18",
   "ny_date": "2026-12-18",
-  "updated_at": "2026-12-18 | 09:07:11 PM بتوقيت السعودية (السوق الرسمي (Regular) • بث لحظي ⚡)",
+  "updated_at": "2026-12-18 | 09:08:08 PM بتوقيت السعودية (السوق الرسمي (Regular) • نبض لحظي ⚡)",
   "session": "السوق الرسمي (Regular)",
   "circuit_breaker_aplus": false,
   "market_pulse": {
@@ -1234,7 +1234,7 @@
     {
       "symbol": "CABO",
       "name": "Cable One, Inc.",
-      "price": 3.95,
+      "price": 3.86,
       "dollar_vol": 22668220.5,
       "track": "spark",
       "status": "💥 انفجار وتدوير فلوت 122% (+57%)",
@@ -1252,7 +1252,7 @@
       "macd_bullish": true,
       "red_flag": false,
       "float": "4.87M",
-      "volume": "5.74M",
+      "volume": "5.76M",
       "float_rotation": 1.22,
       "r1": 4.7,
       "breakdown_head": 4.9,
@@ -1378,8 +1378,8 @@
       "target10": 4.23,
       "target20": 5.287,
       "target30": 7.05,
-      "current_price": 3.96,
-      "change_pct": 12.3,
+      "current_price": 3.86,
+      "change_pct": 9.5,
       "max_pct": 19.1,
       "status": "نشط (ربح محجوز +7.5%)",
       "closed": false
