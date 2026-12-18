@@ -1,11 +1,11 @@
 {
   "date": "2026-12-19",
   "ny_date": "2026-12-18",
-  "updated_at": "2026-12-19 | 12:08:42 AM بتوقيت السعودية (أفتر-آورز (After-Hours) • بث لحظي ⚡)",
+  "updated_at": "2026-12-19 | 12:10:39 AM بتوقيت السعودية (أفتر-آورز (After-Hours) • بث لحظي ⚡)",
   "session": "أفتر-آورز (After-Hours)",
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "12:09:10 AM",
+    "updated_at": "12:11:07 AM",
     "session_code": "after",
     "source": "TradingView Extended Live",
     "bullish": [],
@@ -15,417 +15,417 @@
         "symbol": "GOOGL",
         "sector": "COMMUNICATION",
         "weight": 23,
-        "price": 282.78,
-        "change_pct": 1.02,
-        "rvol": 0.74
+        "price": 282.41,
+        "change_pct": 0.89,
+        "rvol": 0.76
       },
       {
         "symbol": "META",
         "sector": "COMMUNICATION",
         "weight": 18,
-        "price": 711.8,
-        "change_pct": 1.14,
-        "rvol": 0.65
+        "price": 710.69,
+        "change_pct": 0.98,
+        "rvol": 0.66
       },
       {
         "symbol": "NFLX",
         "sector": "COMMUNICATION",
         "weight": 9,
-        "price": 61.56,
-        "change_pct": 1.79,
-        "rvol": 0.72
+        "price": 61.42,
+        "change_pct": 1.56,
+        "rvol": 0.73
       },
       {
         "symbol": "DIS",
         "sector": "COMMUNICATION",
         "weight": 6,
-        "price": 128.92,
-        "change_pct": 2.02,
-        "rvol": 0.77
+        "price": 128.84,
+        "change_pct": 1.95,
+        "rvol": 0.78
       },
       {
         "symbol": "TMUS",
         "sector": "COMMUNICATION",
         "weight": 6,
-        "price": 164.06,
-        "change_pct": 4.85,
-        "rvol": 0.99
+        "price": 164.55,
+        "change_pct": 5.16,
+        "rvol": 1.02
       },
       {
         "symbol": "VZ",
         "sector": "COMMUNICATION",
         "weight": 5,
-        "price": 49.77,
-        "change_pct": 2.68,
-        "rvol": 0.9
+        "price": 49.81,
+        "change_pct": 2.77,
+        "rvol": 0.93
       },
       {
         "symbol": "AMZN",
         "sector": "CONSUMER CYCLICAL",
         "weight": 23,
-        "price": 265.3,
-        "change_pct": 2.26,
-        "rvol": 1.06
+        "price": 264.42,
+        "change_pct": 1.92,
+        "rvol": 1.08
       },
       {
         "symbol": "TSLA",
         "sector": "CONSUMER CYCLICAL",
         "weight": 16,
-        "price": 389.92,
-        "change_pct": 3.69,
-        "rvol": 0.88
+        "price": 393.1,
+        "change_pct": 4.54,
+        "rvol": 0.9
       },
       {
         "symbol": "HD",
         "sector": "CONSUMER CYCLICAL",
         "weight": 9,
-        "price": 332.62,
-        "change_pct": 0.76,
-        "rvol": 0.77
+        "price": 332.47,
+        "change_pct": 0.71,
+        "rvol": 0.78
       },
       {
         "symbol": "MCD",
         "sector": "CONSUMER CYCLICAL",
         "weight": 6,
-        "price": 282.7,
+        "price": 282.69,
         "change_pct": 1.08,
-        "rvol": 0.74
+        "rvol": 0.75
       },
       {
         "symbol": "BKNG",
         "sector": "CONSUMER CYCLICAL",
         "weight": 5,
-        "price": 153.36,
-        "change_pct": 3.47,
-        "rvol": 0.99
+        "price": 152.86,
+        "change_pct": 3.14,
+        "rvol": 1.02
       },
       {
         "symbol": "WMT",
         "sector": "CONSUMER DEFENSIVE",
         "weight": 12,
-        "price": 121.78,
-        "change_pct": 1.38,
-        "rvol": 0.79
+        "price": 121.66,
+        "change_pct": 1.28,
+        "rvol": 0.8
       },
       {
         "symbol": "COST",
         "sector": "CONSUMER DEFENSIVE",
         "weight": 10,
-        "price": 1037.83,
-        "change_pct": 1.78,
-        "rvol": 0.72
+        "price": 1040.95,
+        "change_pct": 2.08,
+        "rvol": 0.75
       },
       {
         "symbol": "PG",
         "sector": "CONSUMER DEFENSIVE",
         "weight": 9,
-        "price": 174.36,
+        "price": 174.35,
         "change_pct": 1.43,
-        "rvol": 0.87
+        "rvol": 0.88
       },
       {
         "symbol": "KO",
         "sector": "CONSUMER DEFENSIVE",
         "weight": 7,
-        "price": 93.44,
-        "change_pct": 0.7,
-        "rvol": 0.69
+        "price": 93.27,
+        "change_pct": 0.52,
+        "rvol": 0.7
       },
       {
         "symbol": "XOM",
         "sector": "ENERGY",
         "weight": 11,
-        "price": 154.1,
-        "change_pct": 2.64,
-        "rvol": 0.94
+        "price": 153.89,
+        "change_pct": 2.5,
+        "rvol": 0.96
       },
       {
         "symbol": "CVX",
         "sector": "ENERGY",
         "weight": 8,
-        "price": 200.99,
-        "change_pct": 2.16,
-        "rvol": 0.86
+        "price": 200.67,
+        "change_pct": 2.0,
+        "rvol": 0.88
       },
       {
         "symbol": "COP",
         "sector": "ENERGY",
         "weight": 5,
-        "price": 129.63,
-        "change_pct": 2.01,
-        "rvol": 0.77
+        "price": 129.58,
+        "change_pct": 1.98,
+        "rvol": 0.78
       },
       {
         "symbol": "BRK-B",
         "sector": "FINANCIAL",
         "weight": 16,
-        "price": 578.16,
-        "change_pct": 2.04,
-        "rvol": 1.13
+        "price": 576.93,
+        "change_pct": 1.82,
+        "rvol": 1.16
       },
       {
         "symbol": "JPM",
         "sector": "FINANCIAL",
         "weight": 14,
-        "price": 304.45,
+        "price": 304.46,
         "change_pct": 1.18,
-        "rvol": 0.66
+        "rvol": 0.67
       },
       {
         "symbol": "V",
         "sector": "FINANCIAL",
         "weight": 11,
-        "price": 428.34,
-        "change_pct": 1.11,
+        "price": 428.58,
+        "change_pct": 1.17,
         "rvol": 0.78
       },
       {
         "symbol": "MA",
         "sector": "FINANCIAL",
         "weight": 10,
-        "price": 653.67,
-        "change_pct": 1.22,
-        "rvol": 0.95
+        "price": 654.81,
+        "change_pct": 1.4,
+        "rvol": 0.97
       },
       {
         "symbol": "BAC",
         "sector": "FINANCIAL",
         "weight": 8,
-        "price": 46.55,
-        "change_pct": 0.97,
-        "rvol": 0.69
+        "price": 46.52,
+        "change_pct": 0.89,
+        "rvol": 0.7
       },
       {
         "symbol": "GS",
         "sector": "FINANCIAL",
         "weight": 6,
-        "price": 823.09,
-        "change_pct": 1.05,
-        "rvol": 0.9
+        "price": 824.08,
+        "change_pct": 1.17,
+        "rvol": 0.92
       },
       {
         "symbol": "MS",
         "sector": "FINANCIAL",
         "weight": 6,
-        "price": 168.58,
-        "change_pct": 0.46,
-        "rvol": 0.75
+        "price": 168.32,
+        "change_pct": 0.31,
+        "rvol": 0.76
       },
       {
         "symbol": "LLY",
         "sector": "HEALTHCARE",
         "weight": 15,
-        "price": 1316.17,
-        "change_pct": -0.67,
-        "rvol": 1.02
+        "price": 1315.63,
+        "change_pct": -0.71,
+        "rvol": 1.04
       },
       {
         "symbol": "UNH",
         "sector": "HEALTHCARE",
         "weight": 11,
-        "price": 347.52,
-        "change_pct": -0.47,
-        "rvol": 0.61
+        "price": 347.64,
+        "change_pct": -0.43,
+        "rvol": 0.62
       },
       {
         "symbol": "JNJ",
         "sector": "HEALTHCARE",
         "weight": 9,
-        "price": 255.5,
-        "change_pct": 1.02,
-        "rvol": 0.73
+        "price": 254.43,
+        "change_pct": 0.6,
+        "rvol": 0.75
       },
       {
         "symbol": "ABBV",
         "sector": "HEALTHCARE",
         "weight": 8,
-        "price": 286.11,
-        "change_pct": 0.43,
-        "rvol": 0.65
+        "price": 285.11,
+        "change_pct": 0.08,
+        "rvol": 0.66
       },
       {
         "symbol": "MRK",
         "sector": "HEALTHCARE",
         "weight": 7,
-        "price": 136.49,
-        "change_pct": -1.02,
-        "rvol": 0.89
+        "price": 136.07,
+        "change_pct": -1.32,
+        "rvol": 0.9
       },
       {
         "symbol": "PFE",
         "sector": "HEALTHCARE",
         "weight": 5,
-        "price": 25.82,
-        "change_pct": -0.71,
-        "rvol": 0.86
+        "price": 25.8,
+        "change_pct": -0.83,
+        "rvol": 0.88
       },
       {
         "symbol": "GE",
         "sector": "INDUSTRIALS",
         "weight": 8,
-        "price": 338.74,
-        "change_pct": 2.08,
-        "rvol": 0.54
+        "price": 338.99,
+        "change_pct": 2.15,
+        "rvol": 0.55
       },
       {
         "symbol": "CAT",
         "sector": "INDUSTRIALS",
         "weight": 7,
-        "price": 573.89,
-        "change_pct": 0.75,
-        "rvol": 0.8
+        "price": 572.55,
+        "change_pct": 0.51,
+        "rvol": 0.82
       },
       {
         "symbol": "RTX",
         "sector": "INDUSTRIALS",
         "weight": 6,
-        "price": 201.04,
-        "change_pct": 2.27,
-        "rvol": 0.74
+        "price": 201.42,
+        "change_pct": 2.46,
+        "rvol": 0.75
       },
       {
         "symbol": "BA",
         "sector": "INDUSTRIALS",
         "weight": 5,
-        "price": 156.34,
-        "change_pct": 2.72,
-        "rvol": 0.79
+        "price": 156.4,
+        "change_pct": 2.76,
+        "rvol": 0.81
       },
       {
         "symbol": "UBER",
         "sector": "INDUSTRIALS",
         "weight": 5,
-        "price": 59.72,
-        "change_pct": 1.34,
+        "price": 59.81,
+        "change_pct": 1.49,
         "rvol": 0.57
       },
       {
         "symbol": "PLD",
         "sector": "REAL ESTATE",
         "weight": 6,
-        "price": 129.26,
-        "change_pct": 0.16,
-        "rvol": 0.86
+        "price": 129.1,
+        "change_pct": 0.03,
+        "rvol": 0.87
       },
       {
         "symbol": "AMT",
         "sector": "REAL ESTATE",
         "weight": 5,
-        "price": 198.63,
-        "change_pct": 1.28,
-        "rvol": 0.79
+        "price": 198.62,
+        "change_pct": 1.27,
+        "rvol": 0.81
       },
       {
         "symbol": "NVDA",
         "sector": "TECHNOLOGY",
         "weight": 36,
-        "price": 140.35,
-        "change_pct": 1.87,
-        "rvol": 0.76
+        "price": 141.08,
+        "change_pct": 2.4,
+        "rvol": 0.77
       },
       {
         "symbol": "AAPL",
         "sector": "TECHNOLOGY",
         "weight": 35,
-        "price": 337.08,
-        "change_pct": 2.54,
-        "rvol": 1.39
+        "price": 336.7,
+        "change_pct": 2.42,
+        "rvol": 1.41
       },
       {
         "symbol": "MSFT",
         "sector": "TECHNOLOGY",
         "weight": 33,
-        "price": 451.68,
-        "change_pct": 2.84,
-        "rvol": 0.85
+        "price": 451.83,
+        "change_pct": 2.88,
+        "rvol": 0.86
       },
       {
         "symbol": "AVGO",
         "sector": "TECHNOLOGY",
         "weight": 17,
-        "price": 392.42,
-        "change_pct": 0.87,
-        "rvol": 0.7
+        "price": 390.68,
+        "change_pct": 0.42,
+        "rvol": 0.72
       },
       {
         "symbol": "ORCL",
         "sector": "TECHNOLOGY",
         "weight": 10,
-        "price": 120.38,
-        "change_pct": 0.31,
-        "rvol": 0.51
+        "price": 120.42,
+        "change_pct": 0.34,
+        "rvol": 0.52
       },
       {
         "symbol": "AMD",
         "sector": "TECHNOLOGY",
         "weight": 9,
-        "price": 511.8,
-        "change_pct": 0.91,
-        "rvol": 0.86
+        "price": 511.43,
+        "change_pct": 0.84,
+        "rvol": 0.87
       },
       {
         "symbol": "PLTR",
         "sector": "TECHNOLOGY",
         "weight": 8,
-        "price": 203.37,
-        "change_pct": 4.4,
-        "rvol": 1.43
+        "price": 204.06,
+        "change_pct": 4.75,
+        "rvol": 1.45
       },
       {
         "symbol": "CRM",
         "sector": "TECHNOLOGY",
         "weight": 8,
-        "price": 157.82,
-        "change_pct": -0.89,
-        "rvol": 0.78
+        "price": 157.8,
+        "change_pct": -0.91,
+        "rvol": 0.79
       },
       {
         "symbol": "CSCO",
         "sector": "TECHNOLOGY",
         "weight": 7,
-        "price": 130.74,
-        "change_pct": 4.41,
-        "rvol": 0.93
+        "price": 130.88,
+        "change_pct": 4.52,
+        "rvol": 0.95
       },
       {
         "symbol": "MU",
         "sector": "TECHNOLOGY",
         "weight": 6,
-        "price": 803.46,
-        "change_pct": -6.55,
-        "rvol": 1.31
+        "price": 809.17,
+        "change_pct": -5.89,
+        "rvol": 1.33
       },
       {
         "symbol": "IBM",
         "sector": "TECHNOLOGY",
         "weight": 6,
-        "price": 280.74,
-        "change_pct": 3.66,
-        "rvol": 0.68
+        "price": 279.61,
+        "change_pct": 3.25,
+        "rvol": 0.7
       },
       {
         "symbol": "INTC",
         "sector": "TECHNOLOGY",
         "weight": 5,
-        "price": 58.6,
-        "change_pct": 0.02,
-        "rvol": 0.77
+        "price": 58.66,
+        "change_pct": 0.11,
+        "rvol": 0.81
       },
       {
         "symbol": "NEE",
         "sector": "UTILITIES",
         "weight": 6,
-        "price": 82.13,
-        "change_pct": 0.98,
-        "rvol": 0.72
+        "price": 82.11,
+        "change_pct": 0.97,
+        "rvol": 0.73
       },
       {
         "symbol": "SO",
         "sector": "UTILITIES",
         "weight": 5,
-        "price": 91.88,
-        "change_pct": 0.2,
-        "rvol": 0.65
+        "price": 91.82,
+        "change_pct": 0.13,
+        "rvol": 0.66
       }
     ]
   },
@@ -452,14 +452,14 @@
     {
       "symbol": "COOT",
       "company": "Australian Oilseeds Holdings Limited",
-      "issue_price": 1.12,
+      "issue_price": 1.13,
       "float": "440K",
       "status": "⏳ في المزاد (تداول حتى الآن: 0) — يترقى تلقائياً فور انطلاق السيولة"
     },
     {
       "symbol": "WFF",
       "company": "WF Holding Ltd",
-      "issue_price": 0.637,
+      "issue_price": 0.631,
       "float": "3.85M",
       "status": "⏳ في المزاد (تداول حتى الآن: 0) — يترقى تلقائياً فور انطلاق السيولة"
     },
@@ -644,8 +644,8 @@
       "target10": 1.897,
       "target20": 2.372,
       "target30": 3.162,
-      "current_price": 1.595,
-      "change_pct": 0.9,
+      "current_price": 1.58,
+      "change_pct": -0.1,
       "max_pct": 3.1,
       "status": "نشط",
       "closed": false
