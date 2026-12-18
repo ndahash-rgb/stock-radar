@@ -1,7 +1,7 @@
 {
   "date": "2026-12-18",
   "ny_date": "2026-12-18",
-  "updated_at": "2026-12-18 | 06:49 PM بتوقيت السعودية (السوق الرسمي (Regular) • بث لحظي ⚡)",
+  "updated_at": "2026-12-18 | 06:50 PM بتوقيت السعودية (السوق الرسمي (Regular) • بث لحظي ⚡)",
   "session": "السوق الرسمي (Regular)",
   "challenge_started_ts": 1797601763,
   "challenge_started_at": "2026-12-18 | 04:49 PM بتوقيت السعودية",
@@ -12,94 +12,12 @@
     {
       "symbol": "COOT",
       "company": "Australian Oilseeds Holdings Limited",
-      "issue_price": 1.05,
+      "issue_price": 1.07,
       "float": "440K",
-      "status": "🔥 بدأ التداول الحي الآن عند $1.05 (269K)"
+      "status": "🔥 بدأ التداول الحي الآن عند $1.07 (271K)"
     }
   ],
-  "stocks": [
-    {
-      "symbol": "BIRD",
-      "name": "Smartbird, Inc.",
-      "price": 1.03,
-      "dollar_vol": 156995.69,
-      "track": "spark",
-      "status": "🧨 ولادة انفجار مبكر (فوليوم 5د 12.7x • +7%)",
-      "session": "regular",
-      "is_ipo_today": false,
-      "is_explosion_squeeze": false,
-      "unusual_vol_signal": true,
-      "power_hour": false,
-      "has_catalyst": false,
-      "room_pct": 15.2,
-      "rsi": 40.7,
-      "ma20": 1.05,
-      "vwap": 1.005,
-      "rvol": 3.51,
-      "macd_bullish": true,
-      "red_flag": false,
-      "float": "8.32M",
-      "volume": "152K",
-      "float_rotation": 0.02,
-      "r1": 1.173,
-      "breakdown_head": 1.173,
-      "former_runner": true,
-      "max_spike": 38.0,
-      "ce_exchange": "nasdaq",
-      "entry": 1.018,
-      "stop": 0.957,
-      "target10": 1.222,
-      "target20": 1.527,
-      "target30": 2.036,
-      "sector": "Technology Services",
-      "scanned_at": "06:49 PM",
-      "news": [
-        {
-          "title": "التفاحة بعد الطبخ، وكل الطيور بعد الأحذية...",
-          "title_en": "Apple After Cook, And Allbirds After Shoes...",
-          "sentiment": "negative",
-          "publisher": "Benzinga",
-          "published_at": "2026-04-27 | 09:14 PM",
-          "link": "https://www.benzinga.com/Opinion/26/04/52074663/apple-after-cook-and-allbirds-after-shoes?utm_source=benzinga_taxonomy&utm_medium=rss_feed_free&utm_content=taxonomy_rss&utm_campaign=channel"
-        },
-        {
-          "title": "شيئان يجب معرفتهما حول Allbirds المحورية في الذكاء الاصطناعي",
-          "title_en": "2 Things to Know About the Allbirds Pivot Into AI",
-          "sentiment": "negative",
-          "publisher": "The Motley Fool",
-          "published_at": "2026-04-19 | 01:17 AM",
-          "link": "https://www.fool.com/investing/2026/04/18/2-things-to-know-about-the-allbirds-pivot-into-ai/?source=iedfolrf0000001"
-        },
-        {
-          "title": "أسهم Allbirds ترتفع بنسبة 670% مع تحولها من الأحذية الرياضية إلى الذكاء الاصطناعي",
-          "title_en": "Allbirds Stock Soars 670% On Sneaker To AI Pivot",
-          "sentiment": "neutral",
-          "publisher": "Benzinga",
-          "published_at": "2026-04-15 | 09:01 PM",
-          "link": "https://www.benzinga.com/trading-ideas/movers/26/04/51840719/allbirds-stock-soars-670-on-sneaker-to-ai-pivot?utm_source=benzinga_taxonomy&utm_medium=rss_feed_free&utm_content=taxonomy_rss&utm_campaign=channel"
-        }
-      ],
-      "short_avail": "600K",
-      "short_avail_num": 600000,
-      "borrow_fee": "13.9%",
-      "borrow_fee_num": 13.9,
-      "score": 100.0,
-      "pulse_15m_vol": 65377,
-      "pulse_15m_dvol": 67338.57,
-      "ema9_5m": 1.005,
-      "intraday_open_5m": 0.978,
-      "near_hod_5m": true,
-      "green_vol_dom_5m": false,
-      "early_5m_ignition": true,
-      "vol_spike_5m": 12.7,
-      "boring_base_breakout": false,
-      "rot_15m_pct": 0.5,
-      "intraday_5m_bonus": 23.5,
-      "confidence_pct": 90,
-      "confidence_grade": "A+ (شرارة انفجارية)",
-      "forecast": "شرارة سيولة شاذة على فلوت مضغوط (مساحة مفتوحة +15% قبل أول مقاومة)؛ تستهدف $1.222 (+20%) ثم تلاحق $1.527 (+50%) و$2.036 (+100%) بوقف رابح متحرك، مع التزام بوقف $0.957 (-6%) تحت VWAP ($1.005)."
-    }
-  ],
+  "stocks": [],
   "history": [
     {
       "symbol": "CABO",
@@ -120,8 +38,8 @@
       "target10": 4.23,
       "target20": 5.287,
       "target30": 7.05,
-      "current_price": 3.42,
-      "change_pct": -3.0,
+      "current_price": 3.5,
+      "change_pct": -0.7,
       "max_pct": 6.7,
       "status": "نشط",
       "closed": false
