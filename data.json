@@ -1,101 +1,15 @@
 {
   "date": "2026-12-18",
   "ny_date": "2026-12-18",
-  "updated_at": "2026-12-18 | 06:41 PM بتوقيت السعودية (السوق الرسمي (Regular) • بث لحظي ⚡)",
+  "updated_at": "2026-12-18 | 06:42 PM بتوقيت السعودية (السوق الرسمي (Regular) • بث لحظي ⚡)",
   "session": "السوق الرسمي (Regular)",
   "challenge_started_ts": 1797601763,
   "challenge_started_at": "2026-12-18 | 04:49 PM بتوقيت السعودية",
   "watched_tickers": [
     "SMJF"
   ],
-  "ipo_watch": [
-    {
-      "symbol": "SNTI",
-      "company": "Senti Biosciences Holdings Inc",
-      "issue_price": 2.07,
-      "float": "2.60M",
-      "status": "⏳ في المزاد (تداول حتى الآن: 27K) — يترقى تلقائياً فور انطلاق السيولة"
-    }
-  ],
-  "stocks": [
-    {
-      "symbol": "BIRD",
-      "name": "Smartbird, Inc.",
-      "price": 1.0,
-      "dollar_vol": 118709.0,
-      "track": "spark",
-      "status": "⚡ شرارة سيولة مبكرة (+3% • RVOL 3.1x)",
-      "session": "regular",
-      "is_ipo_today": false,
-      "is_explosion_squeeze": false,
-      "unusual_vol_signal": true,
-      "power_hour": false,
-      "has_catalyst": false,
-      "room_pct": 6.2,
-      "rsi": 38.5,
-      "ma20": 1.048,
-      "vwap": 0.998,
-      "rvol": 3.1,
-      "macd_bullish": true,
-      "red_flag": false,
-      "float": "8.32M",
-      "volume": "119K",
-      "float_rotation": 0.02,
-      "r1": 1.06,
-      "breakdown_head": 1.173,
-      "former_runner": true,
-      "max_spike": 38.0,
-      "ce_exchange": "nasdaq",
-      "entry": 0.998,
-      "stop": 0.938,
-      "target10": 1.198,
-      "target20": 1.497,
-      "target30": 1.996,
-      "sector": "Technology Services",
-      "scanned_at": "06:41 PM",
-      "news": [
-        {
-          "title": "التفاحة بعد الطبخ، وكل الطيور بعد الأحذية...",
-          "title_en": "Apple After Cook, And Allbirds After Shoes...",
-          "sentiment": "negative",
-          "publisher": "Benzinga",
-          "published_at": "2026-04-27 | 09:14 PM",
-          "link": "https://www.benzinga.com/Opinion/26/04/52074663/apple-after-cook-and-allbirds-after-shoes?utm_source=benzinga_taxonomy&utm_medium=rss_feed_free&utm_content=taxonomy_rss&utm_campaign=channel"
-        },
-        {
-          "title": "شيئان يجب معرفتهما حول Allbirds المحورية في الذكاء الاصطناعي",
-          "title_en": "2 Things to Know About the Allbirds Pivot Into AI",
-          "sentiment": "negative",
-          "publisher": "The Motley Fool",
-          "published_at": "2026-04-19 | 01:17 AM",
-          "link": "https://www.fool.com/investing/2026/04/18/2-things-to-know-about-the-allbirds-pivot-into-ai/?source=iedfolrf0000001"
-        },
-        {
-          "title": "أسهم Allbirds ترتفع بنسبة 670% مع تحولها من الأحذية الرياضية إلى الذكاء الاصطناعي",
-          "title_en": "Allbirds Stock Soars 670% On Sneaker To AI Pivot",
-          "sentiment": "neutral",
-          "publisher": "Benzinga",
-          "published_at": "2026-04-15 | 09:01 PM",
-          "link": "https://www.benzinga.com/trading-ideas/movers/26/04/51840719/allbirds-stock-soars-670-on-sneaker-to-ai-pivot?utm_source=benzinga_taxonomy&utm_medium=rss_feed_free&utm_content=taxonomy_rss&utm_campaign=channel"
-        }
-      ],
-      "short_avail": "600K",
-      "short_avail_num": 600000,
-      "borrow_fee": "13.9%",
-      "borrow_fee_num": 13.9,
-      "score": 80.0,
-      "pulse_15m_vol": 56685,
-      "pulse_15m_dvol": 56684.77,
-      "ema9_5m": 0.995,
-      "intraday_open_5m": 0.978,
-      "near_hod_5m": true,
-      "green_vol_dom_5m": false,
-      "intraday_5m_bonus": 3.0,
-      "confidence_pct": 82,
-      "confidence_grade": "A (شرارة سيولة قوية)",
-      "forecast": "شرارة سيولة شاذة على فلوت مضغوط؛ تستهدف $1.198 (+20%) ثم تلاحق $1.497 (+50%) و$1.996 (+100%) بوقف رابح متحرك، مع التزام بوقف $0.938 (-6%) تحت VWAP ($0.998)."
-    }
-  ],
+  "ipo_watch": [],
+  "stocks": [],
   "history": [
     {
       "symbol": "CABO",
