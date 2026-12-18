@@ -1,7 +1,7 @@
 {
   "date": "2026-12-18",
   "ny_date": "2026-12-18",
-  "updated_at": "2026-12-18 | 05:44 PM بتوقيت السعودية (السوق الرسمي (Regular) • بث لحظي ⚡)",
+  "updated_at": "2026-12-18 | 05:45 PM بتوقيت السعودية (السوق الرسمي (Regular) • بث لحظي ⚡)",
   "session": "السوق الرسمي (Regular)",
   "challenge_started_ts": 1797601763,
   "challenge_started_at": "2026-12-18 | 04:49 PM بتوقيت السعودية",
@@ -10,98 +10,14 @@
   ],
   "ipo_watch": [
     {
-      "symbol": "DCX",
-      "company": "Digital Currency X Technology Inc",
-      "issue_price": 0.7,
-      "float": "820K",
-      "status": "🔥 بدأ التداول الحي الآن عند $0.7 (587K)"
-    },
-    {
       "symbol": "SNTI",
       "company": "Senti Biosciences Holdings Inc",
-      "issue_price": 2.0,
+      "issue_price": 1.94,
       "float": "2.60M",
       "status": "⏳ في المزاد (تداول حتى الآن: 10K) — يترقى تلقائياً فور انطلاق السيولة"
     }
   ],
-  "stocks": [
-    {
-      "symbol": "NAMM",
-      "name": "Namib Minerals",
-      "price": 0.505,
-      "dollar_vol": 187836.27,
-      "track": "pivot",
-      "status": "ارتكاز LPS / إعادة اختبار (ارتداد أخضر)",
-      "session": "regular",
-      "is_ipo_today": false,
-      "is_explosion_squeeze": false,
-      "unusual_vol_signal": false,
-      "power_hour": false,
-      "has_catalyst": false,
-      "room_pct": 20.0,
-      "rsi": 32.3,
-      "ma20": 0.605,
-      "vwap": 0.4986,
-      "rvol": 20.14,
-      "macd_bullish": false,
-      "red_flag": false,
-      "float": "6.87M",
-      "volume": "372K",
-      "float_rotation": 0.05,
-      "r1": 0.585,
-      "breakdown_head": 0.585,
-      "former_runner": true,
-      "max_spike": 62.0,
-      "ce_exchange": "nasdaq",
-      "entry": 0.4873,
-      "stop": 0.4483,
-      "target10": 0.585,
-      "target20": 0.658,
-      "target30": 0.78,
-      "sector": "Non-Energy Minerals",
-      "scanned_at": "05:44 PM",
-      "news": [
-        {
-          "title": "ناميب تسرّع إنتاج منجم ريدوينغ",
-          "title_en": "Namib Accelerates Redwing Mine Production",
-          "sentiment": "positive",
-          "publisher": "GlobeNewswire Inc.",
-          "published_at": "2026-11-04 | 02:36 AM",
-          "link": "https://www.globenewswire.com/news-release/2026/11/03/3394963/0/en/namib-accelerates-redwing-mine-production.html"
-        },
-        {
-          "title": "شركة Namib Minerals توقع ورقة شروط إرشادية بقيمة 30 مليون دولار أمريكي لبرنامج Ecobank لبرنامج Redwing للقابلية المصرفية",
-          "title_en": "Namib Minerals Signs Indicative US$30 Million Ecobank Term Sheet for Redwing Bankability Programme",
-          "sentiment": "positive",
-          "publisher": "GlobeNewswire Inc.",
-          "published_at": "2026-10-23 | 02:33 AM",
-          "link": "https://www.globenewswire.com/news-release/2026/10/22/3386997/0/en/namib-minerals-signs-indicative-us-30-million-ecobank-term-sheet-for-redwing-bankability-programme.html"
-        },
-        {
-          "title": "حصلت شركة Namib Minerals على تسهيل قرض لأجل بقيمة 6.5 مليون دولار أمريكي لتمويل تعريف الموارد والقابلية المصرفية جزئيًا",
-          "title_en": "Namib Minerals Secures US$6.5 Million Term Loan Facility to Partially Fund Resource Definition and Bankability",
-          "sentiment": "positive",
-          "publisher": "GlobeNewswire Inc.",
-          "published_at": "2026-09-30 | 02:26 AM",
-          "link": "https://www.globenewswire.com/news-release/2026/09/29/3371466/0/en/namib-minerals-secures-us-6-5-million-term-loan-facility-to-partially-fund-resource-definition-and-bankability.html"
-        }
-      ],
-      "short_avail": "1.80M",
-      "short_avail_num": 1800000,
-      "borrow_fee": "67.2%",
-      "borrow_fee_num": 67.2,
-      "score": 79.5,
-      "pulse_15m_vol": 50245,
-      "pulse_15m_dvol": 25373.72,
-      "ema9_5m": 0.4996,
-      "intraday_open_5m": 0.504,
-      "wyckoff_reclaim_5m": true,
-      "intraday_5m_bonus": 9.5,
-      "confidence_pct": 81,
-      "confidence_grade": "A (ارتكاز قوي)",
-      "forecast": "ارتكاز وايكوف حي بعد استرجاع المشترين للـ VWAP؛ يستهدف $0.585 (+20%) ثم $0.658 (+35%) و$0.78 (+60%) ومقاومة $0.585 (مساحة مفتوحة +20% قبل أول مقاومة)، بشرط تماسك الطلب قرب $0.4873 وعدم كسر وقف $0.4483."
-    }
-  ],
+  "stocks": [],
   "history": [
     {
       "symbol": "NAMM",
