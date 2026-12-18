@@ -932,6 +932,19 @@
       font-size: 0.78rem;
     }
 
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 8px #10b981;
+      display: inline-block;
+      animation: radarPulse 1.8s infinite ease-in-out;
+    }
+    @keyframes radarPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.82); }
+    }
   </style>
   <script defer src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 </head>
@@ -945,8 +958,10 @@
           <div id="updatedAt" class="updated-at">جاري التحميل...</div>
         </div>
         <div class="header-actions">
-          <button id="scanNowBtn" type="button" class="btn btn-primary">⚡ مسح السوق الآن</button>
-          <button id="settingsBtn" type="button" class="btn btn-ghost" title="إعدادات GitHub">⚙️</button>
+          <span id="liveStreamBadge" class="badge b-pivot" style="padding:8px 12px;font-size:0.82rem;gap:7px;">
+            <span class="live-dot"></span> بث نيويورك المباشر (تلقائي)
+          </span>
+          <button id="refreshNowBtn" type="button" class="btn btn-cyan">🔄 تحديث الآن</button>
         </div>
       </div>
       <div id="scanBanner" class="scan-banner">
@@ -1271,23 +1286,7 @@
     </div>
   </div>
 
-  <!-- GitHub PAT Modal -->
-  <div id="patModal" class="modal-backdrop">
-    <div class="modal-box">
-      <h3>🔑 ربط زر «مسح السوق الآن» بـ GitHub</h3>
-      <p>
-        لتشغيل السكانر يدوياً من هذه الشاشة، الصق <strong>Fine-grained Personal Access Token</strong>
-        من GitHub بصلاحية <code>Actions: Read and write</code> على مستودع <code>stock-radar</code> فقط.<br/>
-        يُحفظ المفتاح في متصفحك فقط (<code>localStorage</code>) ولا يُرفع أبداً على الإنترنت.
-      </p>
-      <input id="patInput" type="password" class="modal-input" placeholder="github_pat_..." autocomplete="off" />
-      <div class="modal-actions">
-        <button id="deletePatBtn" type="button" class="btn btn-danger">🗑️ حذف المفتاح</button>
-        <button id="cancelPatBtn" type="button" class="btn btn-ghost">إلغاء</button>
-        <button id="savePatBtn" type="button" class="btn btn-primary">💾 حفظ وتشغيل</button>
-      </div>
-    </div>
-  </div>
+
 
   <script>
     const REPO_OWNER = "ndahash-rgb";
@@ -1373,18 +1372,21 @@
       }
     }
 
-    /* ---------- LOAD DATA.JSON (قراءة فورية بدون كاش من GitHub API ثم المسار المحلي) ---------- */
+    /* ---------- LOAD DATA.JSON (بث تلقائي مباشر من سيرفر نيويورك بدون الحاجة لأي مفتاح في المتصفح) ---------- */
+    // تنظيف أي مفتاح GitHub قديم مخزن مسبقاً في المتصفح لمنع أخطاء 401 نهائياً
+    clearPat();
+    let lastPayloadFingerprint = "";
+    let isRefreshingData = false;
+
     async function fetchFreshGitHubApiData() {
-      const pat = getSavedPat();
       const headers = {
         "Accept": "application/vnd.github+json",
         "X-GitHub-Api-Version": "2022-11-28"
       };
-      if (pat) headers["Authorization"] = `Bearer ${pat}`;
       const res = await fetchWithTimeout(
         `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/data.json?ref=main&_=${Date.now()}`,
         { headers, cache: "no-store" },
-        10000
+        9000
       );
       if (!res.ok) throw new Error("gh-contents " + res.status);
       const payload = await res.json();
@@ -1459,56 +1461,78 @@
       }
     }
 
-    async function loadData() {
+    async function loadData(options = {}) {
+      const { manual = false, silent = false } = options;
+      if (isRefreshingData) return;
+      isRefreshingData = true;
+
       const updatedEl = document.getElementById("updatedAt");
-      const justUpdated = (() => {
-        try { return sessionStorage.getItem(JUST_UPDATED_FLAG) === "1"; } catch (_) { return false; }
-      })();
-      if (justUpdated) {
-        try { sessionStorage.removeItem(JUST_UPDATED_FLAG); } catch (_) {}
+      const refreshBtn = document.getElementById("refreshNowBtn");
+      if (manual && refreshBtn) {
+        refreshBtn.disabled = true;
+        refreshBtn.textContent = "⏳ جاري الجلب...";
       }
 
-      let loaded = false;
+      let candidateData = null;
 
-      if (justUpdated || getSavedPat()) {
-        try {
-          const fresh = await fetchFreshGitHubApiData();
-          if (fresh && (Array.isArray(fresh.stocks) || Array.isArray(fresh.history))) {
-            appData = normalizeAppData(fresh);
-            updatedEl.textContent = appData.updated_at || ("تم التحديث • " + new Date().toLocaleTimeString("ar-SA"));
-            renderAll();
-            loaded = true;
-          }
-        } catch (_) {}
-      }
-
-      if (!loaded) {
-        const sources = [
-          `data.json?t=${Date.now()}&r=${Math.random().toString(36).slice(2)}`,
-          `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/main/data.json?t=${Date.now()}`
-        ];
-        for (const src of sources) {
+      try {
+        // عند الضغط اليدوي نجلب من GitHub Contents API أولاً (تحديث فوري 0 ثانية بدون كاش CDN)
+        if (manual) {
           try {
-            const res = await fetchWithTimeout(src, { cache: "no-store" }, 10000);
-            if (!res.ok) continue;
-            const parsed = await res.json();
-            if (parsed && (Array.isArray(parsed.stocks) || Array.isArray(parsed.history))) {
-              appData = normalizeAppData(parsed);
-              updatedEl.textContent = appData.updated_at || ("تم التحديث • " + new Date().toLocaleTimeString("ar-SA"));
-              renderAll();
-              loaded = true;
-              break;
+            const apiFresh = await fetchFreshGitHubApiData();
+            if (apiFresh && (Array.isArray(apiFresh.stocks) || Array.isArray(apiFresh.history))) {
+              candidateData = apiFresh;
             }
           } catch (_) {}
         }
-      }
 
-      if (!loaded) {
-        updatedEl.textContent = "⚠️ تعذر جلب أحدث نسخة الآن — أعد المحاولة";
-      } else {
-        translateRemainingNewsInBrowser();
-        if (justUpdated) {
-          showBanner("✅ تم تحديث الأسهم", "success", 9500);
+        // للتحديث التلقائي المستمر كل 25 ثانية (أو كاحتياطي سريع بدون استهلاك حد GitHub API)
+        if (!candidateData) {
+          const sources = [
+            `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/main/data.json?t=${Date.now()}&r=${Math.random().toString(36).slice(2)}`,
+            `data.json?t=${Date.now()}&r=${Math.random().toString(36).slice(2)}`
+          ];
+          for (const src of sources) {
+            try {
+              const res = await fetchWithTimeout(src, { cache: "no-store" }, 9000);
+              if (!res.ok) continue;
+              const parsed = await res.json();
+              if (parsed && (Array.isArray(parsed.stocks) || Array.isArray(parsed.history))) {
+                candidateData = parsed;
+                break;
+              }
+            } catch (_) {}
+          }
+        }
+
+        if (candidateData) {
+          const fp = JSON.stringify([
+            candidateData.updated_at || "",
+            (candidateData.stocks || []).map(s => `${s.symbol}:${s.price}:${s.status}`),
+            (candidateData.ai_stocks || []).map(s => `${s.symbol}:${s.price}:${s.status}`),
+            (candidateData.ipo_watch || []).map(w => `${w.symbol}:${w.status}`),
+            (candidateData.history || []).length,
+            (candidateData.ai_history || []).length
+          ]);
+          const hasChanged = (fp !== lastPayloadFingerprint);
+          lastPayloadFingerprint = fp;
+          appData = normalizeAppData(candidateData);
+          updatedEl.textContent = appData.updated_at || ("تم التحديث • " + new Date().toLocaleTimeString("ar-SA"));
+          if (hasChanged || !silent) {
+            renderAll();
+            translateRemainingNewsInBrowser();
+          }
+          if (manual) {
+            showBanner("✅ تم جلب أحدث لقطة من سيرفر نيويورك المباشر", "success", 3500);
+          }
+        } else if (!silent) {
+          updatedEl.textContent = "⚠️ تعذر جلب أحدث نسخة الآن — أعد المحاولة";
+        }
+      } finally {
+        isRefreshingData = false;
+        if (refreshBtn) {
+          refreshBtn.disabled = false;
+          refreshBtn.textContent = "🔄 تحديث الآن";
         }
       }
     }
@@ -3232,128 +3256,6 @@
       }
     }
 
-    async function triggerGitHubScan() {
-      const pat = getSavedPat();
-      if (!pat) {
-        openPatModal();
-        return;
-      }
-
-      const btn = document.getElementById("scanNowBtn");
-      btn.disabled = true;
-      showBanner("⏳ جاري إرسال أمر المسح إلى GitHub Actions...");
-
-      const headers = {
-        "Authorization": `Bearer ${pat}`,
-        "Accept": "application/vnd.github+json",
-        "X-GitHub-Api-Version": "2022-11-28"
-      };
-
-      try {
-        const wfRes = await fetchWithTimeout(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/actions/workflows`, { headers }, 10000);
-        if (!wfRes.ok) throw new Error("فشل التحقق من المفتاح (كود " + wfRes.status + ")");
-        const wfData = await wfRes.json();
-        const workflows = (wfData.workflows || []).filter(w => w.state === "active");
-        const targetWf = workflows.find(w => /scan|radar|main/i.test(w.path || w.name)) || workflows[0];
-        if (!targetWf) throw new Error("لم يتم العثور على Workflow فعّال في المستودع");
-
-        let prevRunId = 0;
-        try {
-          const prevRes = await fetchWithTimeout(
-            `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/actions/workflows/${targetWf.id}/runs?per_page=1`,
-            { headers, cache: "no-store" },
-            8000
-          );
-          if (prevRes.ok) {
-            const prevData = await prevRes.json();
-            if (prevData.workflow_runs && prevData.workflow_runs[0]) {
-              prevRunId = Number(prevData.workflow_runs[0].id || 0);
-            }
-          }
-        } catch (_) {}
-
-        const dispatchStartedAt = Date.now() - 5000;
-        const dispRes = await fetchWithTimeout(
-          `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/actions/workflows/${targetWf.id}/dispatches`,
-          { method: "POST", headers: { ...headers, "Content-Type": "application/json" }, body: JSON.stringify({ ref: "main" }) },
-          10000
-        );
-        if (dispRes.status !== 204 && !dispRes.ok) throw new Error("تعذر تشغيل المسح (كود " + dispRes.status + ")");
-
-        showBanner("🚀 تم إرسال أمر المسح إلى GitHub Actions... بانتظار بدء التشغيلة الجديدة.");
-        pollWorkflowStatus(targetWf.id, headers, prevRunId, dispatchStartedAt);
-      } catch (e) {
-        showBanner("❌ " + (e.message || "حدث خطأ أثناء تشغيل المسح"));
-        btn.disabled = false;
-      }
-    }
-
-    async function pollWorkflowStatus(workflowId, headers, prevRunId = 0, dispatchStartedAt = 0) {
-      const btn = document.getElementById("scanNowBtn");
-      let attempts = 0;
-      let trackedRunId = 0;
-      const poll = async () => {
-        attempts++;
-        try {
-          const r = await fetchWithTimeout(
-            `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/actions/workflows/${workflowId}/runs?per_page=5`,
-            { headers, cache: "no-store" },
-            10000
-          );
-          if (r.ok) {
-            const d = await r.json();
-            const runs = d.workflow_runs || [];
-            let run = null;
-            if (trackedRunId) {
-              run = runs.find(x => Number(x.id) === trackedRunId) || null;
-            } else {
-              run = runs.find(x => {
-                const idOk = prevRunId > 0 ? Number(x.id) > prevRunId : true;
-                const timeOk = dispatchStartedAt > 0 ? Date.parse(x.created_at || "") >= dispatchStartedAt : true;
-                return prevRunId > 0 ? idOk : timeOk;
-              }) || null;
-              if (run) trackedRunId = Number(run.id);
-            }
-
-            if (!run) {
-              showBanner("⏳ بانتظار تسجيل تشغيلة المسح الجديدة في GitHub Actions...");
-            } else if (run.status === "completed") {
-              if (run.conclusion === "success") {
-                showBanner("✅ اكتمل المسح بنجاح! جاري تحديث الصفحة لعرض الأسهم الجديدة...", "success");
-                try { sessionStorage.setItem(JUST_UPDATED_FLAG, "1"); } catch (_) {}
-                setTimeout(() => {
-                  window.location.reload();
-                }, 1600);
-              } else {
-                showBanner(`⚠️ انتهى التشغيل بحالة: ${run.conclusion}`);
-                btn.disabled = false;
-              }
-              return;
-            } else {
-              showBanner(`⏳ السكانر يعمل الآن (${run.status === "in_progress" ? "قيد التنفيذ" : "في الانتظار"})...`);
-            }
-          }
-        } catch (_) {}
-        if (attempts < 35) setTimeout(poll, 6000);
-        else {
-          showBanner("⌛ استغرق المسح وقتاً أطول من المعتاد — سيتم تحديث الصفحة الآن.");
-          try { sessionStorage.setItem(JUST_UPDATED_FLAG, "1"); } catch (_) {}
-          setTimeout(() => { window.location.reload(); }, 2000);
-        }
-      };
-      setTimeout(poll, 4500);
-    }
-
-    /* ---------- MODAL & EVENTS ---------- */
-    function openPatModal() {
-      document.getElementById("patInput").value = getSavedPat();
-      document.getElementById("patModal").classList.add("show");
-    }
-
-    function closePatModal() {
-      document.getElementById("patModal").classList.remove("show");
-    }
-
     document.querySelectorAll(".tab-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
@@ -3455,29 +3357,28 @@
       document.getElementById("quickResultBox").classList.remove("show");
     });
 
-    document.getElementById("scanNowBtn").addEventListener("click", triggerGitHubScan);
-    document.getElementById("settingsBtn").addEventListener("click", openPatModal);
+    document.getElementById("refreshNowBtn").addEventListener("click", () => {
+      loadData({ manual: true, silent: false });
+    });
     document.getElementById("closeBannerBtn").addEventListener("click", () => {
       document.getElementById("scanBanner").classList.remove("show");
     });
 
-    document.getElementById("cancelPatBtn").addEventListener("click", closePatModal);
-    document.getElementById("deletePatBtn").addEventListener("click", () => {
-      clearPat();
-      document.getElementById("patInput").value = "";
-      closePatModal();
-      showBanner("🗑️ تم حذف المفتاح من هذا المتصفح.");
-    });
-    document.getElementById("savePatBtn").addEventListener("click", () => {
-      const val = document.getElementById("patInput").value.trim();
-      if (!val) return;
-      savePat(val);
-      closePatModal();
-      triggerGitHubScan();
+    // تحديث تلقائي صامت كل 25 ثانية طالما التبويب مفتوح لعرض صفقات سيرفر نيويورك فور وصولها
+    setInterval(() => {
+      if (document.visibilityState === "visible") {
+        loadData({ manual: false, silent: true });
+      }
+    }, 25000);
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") {
+        loadData({ manual: false, silent: true });
+      }
     });
 
     renderRecentSearches();
-    loadData();
+    loadData({ manual: false, silent: false });
   </script>
 </body>
 </html>
