@@ -1,7 +1,7 @@
 {
   "date": "2026-12-18",
   "ny_date": "2026-12-18",
-  "updated_at": "2026-12-18 | 08:09:49 PM بتوقيت السعودية (السوق الرسمي (Regular) • نبض لحظي ⚡)",
+  "updated_at": "2026-12-18 | 08:09:56 PM بتوقيت السعودية (السوق الرسمي (Regular) • بث لحظي ⚡)",
   "session": "السوق الرسمي (Regular)",
   "challenge_started_ts": 1797601763,
   "challenge_started_at": "2026-12-18 | 04:49 PM بتوقيت السعودية",
@@ -27,7 +27,7 @@
       "rsi": 23.2,
       "ma20": 2.092,
       "vwap": 1.585,
-      "rvol": 1.7,
+      "rvol": 1.69,
       "macd_bullish": true,
       "red_flag": false,
       "float": "8.22M",
@@ -44,7 +44,7 @@
       "target20": 2.059,
       "target30": 2.44,
       "sector": "Health Technology",
-      "scanned_at": "08:09 PM",
+      "scanned_at": "08:10 PM",
       "news": [
         {
           "title": "أصبح مشهد التجارب السريرية لالتهاب الكلية الذئبي مكتظًا بشكل متزايد بأكثر من 30 شركة أدوية | DelveInsight",
