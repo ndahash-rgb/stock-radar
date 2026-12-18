@@ -1,7 +1,7 @@
 {
   "date": "2026-12-18",
   "ny_date": "2026-12-18",
-  "updated_at": "2026-12-18 | 09:13:30 PM بتوقيت السعودية (السوق الرسمي (Regular) • بث لحظي ⚡)",
+  "updated_at": "2026-12-18 | 09:14:28 PM بتوقيت السعودية (السوق الرسمي (Regular) • نبض لحظي ⚡)",
   "session": "السوق الرسمي (Regular)",
   "circuit_breaker_aplus": false,
   "market_pulse": {
@@ -1242,7 +1242,7 @@
     {
       "symbol": "WFF",
       "name": "WF Holding Ltd",
-      "price": 0.95,
+      "price": 0.94,
       "dollar_vol": 74847773.5,
       "track": "spark",
       "status": "🚀 طرح اليوم سيولة حية (+83%)",
@@ -1260,7 +1260,7 @@
       "macd_bullish": false,
       "red_flag": false,
       "float": "1.60M",
-      "volume": "78.79M",
+      "volume": "79.10M",
       "float_rotation": 20.46,
       "r1": 1.121,
       "breakdown_head": null,
@@ -1405,8 +1405,8 @@
       "target10": 1.14,
       "target20": 1.425,
       "target30": 1.9,
-      "current_price": 0.96,
-      "change_pct": 1.1,
+      "current_price": 0.94,
+      "change_pct": -1.1,
       "max_pct": 1.1,
       "status": "نشط",
       "closed": false
@@ -1480,8 +1480,8 @@
       "target10": 4.23,
       "target20": 5.287,
       "target30": 7.05,
-      "current_price": 3.87,
-      "change_pct": 9.8,
+      "current_price": 3.88,
+      "change_pct": 10.1,
       "max_pct": 19.1,
       "status": "نشط (ربح محجوز +7.5%)",
       "closed": false
