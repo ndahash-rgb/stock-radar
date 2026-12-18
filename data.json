@@ -1,7 +1,7 @@
 {
   "date": "2026-12-18",
   "ny_date": "2026-12-18",
-  "updated_at": "2026-12-18 | 07:37 PM بتوقيت السعودية (السوق الرسمي (Regular))",
+  "updated_at": "2026-12-18 | 07:41:02 PM بتوقيت السعودية (السوق الرسمي (Regular))",
   "session": "السوق الرسمي (Regular)",
   "challenge_started_ts": 1797601763,
   "challenge_started_at": "2026-12-18 | 04:49 PM بتوقيت السعودية",
@@ -9,7 +9,159 @@
     "SMJF"
   ],
   "ipo_watch": [],
-  "stocks": [],
+  "stocks": [
+    {
+      "symbol": "ACET",
+      "name": "Adicet Bio, Inc.",
+      "price": 1.59,
+      "dollar_vol": 363578.94,
+      "track": "pivot",
+      "status": "ارتكاز وايكوف كلاسيكي (ارتداد أخضر + جفاف بيع سابق + تباطؤ MACD)",
+      "session": "regular",
+      "is_ipo_today": false,
+      "is_explosion_squeeze": false,
+      "unusual_vol_signal": true,
+      "power_hour": false,
+      "has_catalyst": false,
+      "room_pct": 25.2,
+      "rsi": 23.6,
+      "ma20": 2.092,
+      "vwap": 1.586,
+      "rvol": 2.0,
+      "macd_bullish": true,
+      "red_flag": false,
+      "float": "8.22M",
+      "volume": "229K",
+      "float_rotation": 0.03,
+      "r1": 1.92,
+      "breakdown_head": 1.92,
+      "former_runner": false,
+      "max_spike": 17.0,
+      "ce_exchange": "nasdaq",
+      "entry": 1.534,
+      "stop": 1.411,
+      "target10": 1.841,
+      "target20": 2.071,
+      "target30": 2.454,
+      "sector": "Health Technology",
+      "scanned_at": "07:41 PM",
+      "news": [
+        {
+          "title": "أصبح مشهد التجارب السريرية لالتهاب الكلية الذئبي مكتظًا بشكل متزايد بأكثر من 30 شركة أدوية | DelveInsight",
+          "title_en": "Lupus Nephritis Clinical Trial Landscape Becomes Increasingly Crowded with 30+ Pharma Companies | DelveInsight",
+          "sentiment": "positive",
+          "publisher": "GlobeNewswire Inc.",
+          "published_at": "2026-06-10 | 08:00 PM",
+          "link": "https://www.globenewswire.com/news-release/2026/06/10/3310002/0/en/Lupus-Nephritis-Clinical-Trial-Landscape-Becomes-Increasingly-Crowded-with-30-Pharma-Companies-DelveInsight.html"
+        },
+        {
+          "title": "جونسون آند جونسون تروج لنتائج مشجعة للعلاج التجريبي لمرض الذئبة",
+          "title_en": "Johnson & Johnson Touts Encouraging Results For Experimental Lupus Treatment",
+          "sentiment": "neutral",
+          "publisher": "Benzinga",
+          "published_at": "2026-01-06 | 09:42 PM",
+          "link": "https://www.benzinga.com/news/health-care/26/01/49734879/johnson-johnson-touts-results-for-experimental-lupus-treatment?utm_source=benzinga_taxonomy&utm_medium=rss_feed_free&utm_content=taxonomy_rss&utm_campaign=channel"
+        },
+        {
+          "title": "المكتب الملكي لسمو الشيخ أحمد بن فيصل القاسمي وACET ($ ACT) يقودان الابتكار في مجال الدفع بتقنية Blockchain في مبادرة الإمارات العربية المتحدة البالغة قيمتها 3.9 مليار دولار أمريكي",
+          "title_en": "The Royal Office of H.H. Sheikh Ahmed Bin Faisal Al-Qassimi and ACET ($ACT) Drive Blockchain Payment Innovation in UAE’s $3.9 Billion USD Initiative",
+          "sentiment": "positive",
+          "publisher": "GlobeNewswire Inc.",
+          "published_at": "2025-03-25 | 09:39 AM",
+          "link": "https://www.globenewswire.com/news-release/2025/03/25/3048419/0/en/The-Royal-Office-of-H-H-Sheikh-Ahmed-Bin-Faisal-Al-Qassimi-and-ACET-ACT-Drive-Blockchain-Payment-Innovation-in-UAE-s-3-9-Billion-USD-Initiative.html"
+        }
+      ],
+      "short_avail": "850K",
+      "short_avail_num": 850000,
+      "borrow_fee": "0.4%",
+      "borrow_fee_num": 0.4,
+      "score": 93.5,
+      "ema9_5m": 1.581,
+      "intraday_open_5m": 1.51,
+      "wyckoff_reclaim_5m": true,
+      "intraday_5m_bonus": 9.5,
+      "grade": "A+",
+      "confidence_pct": 87,
+      "confidence_grade": "A+ (ارتكاز مكتمل)",
+      "forecast": "ارتكاز وايكوف حي بعد استرجاع المشترين للـ VWAP؛ يستهدف $1.841 (+20%) ثم $2.071 (+35%) و$2.454 (+60%) ومقاومة $1.92 (مساحة مفتوحة +25% قبل أول مقاومة)، بشرط تماسك الطلب قرب $1.534 وعدم كسر وقف $1.411."
+    },
+    {
+      "symbol": "CABO",
+      "name": "Cable One, Inc.",
+      "price": 3.81,
+      "dollar_vol": 15151162.23,
+      "track": "spark",
+      "status": "💥 انفجار وتدوير فلوت 84% (+52%)",
+      "session": "regular",
+      "is_ipo_today": false,
+      "is_explosion_squeeze": true,
+      "unusual_vol_signal": true,
+      "power_hour": false,
+      "has_catalyst": false,
+      "room_pct": 25.6,
+      "rsi": 53.1,
+      "ma20": 2.45,
+      "vwap": 3.547,
+      "rvol": 1.62,
+      "macd_bullish": true,
+      "red_flag": false,
+      "float": "4.87M",
+      "volume": "3.98M",
+      "float_rotation": 0.84,
+      "r1": 4.7,
+      "breakdown_head": 4.9,
+      "former_runner": true,
+      "max_spike": 220.0,
+      "ce_exchange": "nasdaq",
+      "entry": 3.741,
+      "stop": 3.517,
+      "target10": 4.489,
+      "target20": 5.612,
+      "target30": 7.482,
+      "sector": "Consumer Services",
+      "scanned_at": "07:41 PM",
+      "news": [
+        {
+          "title": "يصدر CoBank بيانًا بشأن الدعاوى القضائية المستمرة مع Cable One",
+          "title_en": "CoBank issues statement regarding ongoing litigation with Cable One",
+          "sentiment": "negative",
+          "publisher": "GlobeNewswire Inc.",
+          "published_at": "2026-12-12 | 03:38 AM",
+          "link": "https://www.globenewswire.com/news-release/2026/12/12/3420286/0/en/cobank-issues-statement-regarding-ongoing-litigation-with-cable-one.html"
+        },
+        {
+          "title": "تعلن Cable One (CABO) عن خسارة في الربع الثالث وتخطئ في تقديرات الإيرادات",
+          "title_en": "Cable One (CABO) Reports Q3 Loss, Misses Revenue Estimates",
+          "sentiment": "negative",
+          "publisher": "Zacks Investment Research",
+          "published_at": "2026-11-06 | 03:00 AM",
+          "link": "https://www.zacks.com/stock/news/3025118/cable-one-cabo-reports-q3-loss-misses-revenue-estimates?cid=CS-ZC-FT-fundamental_analysis|yseop_template_4-3025118"
+        },
+        {
+          "title": "شركة كابل ون (CABO) تعلن عن أرباح الربع الثالث: ما الذي تشير إليه المقاييس الرئيسية",
+          "title_en": "Cable One (CABO) Reports Q3 Earnings: What Key Metrics Have to Say",
+          "sentiment": "negative",
+          "publisher": "Zacks Investment Research",
+          "published_at": "2026-11-06 | 03:00 AM",
+          "link": "https://www.zacks.com/stock/news/3025150/cable-one-cabo-reports-q3-earnings-what-key-metrics-have-to-say?cid=CS-ZC-FT-fundamental_analysis|nfm-3025150"
+        }
+      ],
+      "short_avail": "100K",
+      "short_avail_num": 100000,
+      "borrow_fee": "161.5%",
+      "borrow_fee_num": 161.5,
+      "score": 88.5,
+      "ema9_5m": 3.775,
+      "intraday_open_5m": 2.598,
+      "near_hod_5m": false,
+      "green_vol_dom_5m": true,
+      "intraday_5m_bonus": 9.5,
+      "grade": "A+",
+      "confidence_pct": 85,
+      "confidence_grade": "A+ (شرارة انفجارية)",
+      "forecast": "شرارة سيولة شاذة على فلوت مضغوط (مساحة مفتوحة +26% قبل أول مقاومة)؛ تستهدف $4.489 (+20%) ثم تلاحق $5.612 (+50%) و$7.482 (+100%) بوقف رابح متحرك، مع التزام بوقف $3.517 (-6%) تحت VWAP ($3.547)."
+    }
+  ],
   "history": [
     {
       "symbol": "PARA",
@@ -49,16 +201,16 @@
       "entry": 1.206,
       "ref_price": 1.25,
       "filled_at_entry": false,
-      "be_armed": false,
+      "be_armed": true,
       "hw_armed": false,
-      "stop": 1.15,
+      "stop": 1.25,
       "target10": 1.5,
       "target20": 1.688,
       "target30": 2.0,
-      "current_price": 1.33,
-      "change_pct": 6.4,
-      "max_pct": 6.4,
-      "status": "نشط",
+      "current_price": 1.37,
+      "change_pct": 9.6,
+      "max_pct": 9.6,
+      "status": "نشط (مؤمّن)",
       "closed": false
     },
     {
@@ -80,8 +232,8 @@
       "target10": 4.23,
       "target20": 5.287,
       "target30": 7.05,
-      "current_price": 3.89,
-      "change_pct": 10.4,
+      "current_price": 3.81,
+      "change_pct": 8.1,
       "max_pct": 12.1,
       "status": "نشط (مؤمّن)",
       "closed": false
@@ -155,8 +307,8 @@
       "target10": 1.897,
       "target20": 2.372,
       "target30": 3.162,
-      "current_price": 1.57,
-      "change_pct": -0.7,
+      "current_price": 1.59,
+      "change_pct": 0.6,
       "max_pct": 3.1,
       "status": "نشط",
       "closed": false
@@ -281,7 +433,7 @@
     },
     {
       "symbol": "ELVR",
-      "title": "توفر شركة Elevra Lithium تحديثًا لدراسة تحديد نطاق Moblan",
+      "title": "تقدم Elevra Lithium تحديثًا لدراسة النطاق في موبلان",
       "title_en": "Elevra Lithium Provides Moblan Scoping Study Update",
       "sentiment": "neutral",
       "publisher": "GlobeNewswire Inc.",
@@ -299,7 +451,7 @@
     },
     {
       "symbol": "MP",
-      "title": "انخفضت المواد MP بنسبة 60% والأرض النادرة في الولايات المتحدة بنسبة 80%. سهم واحد فقط هو الشراء.",
+      "title": "انخفض سهم MP Materials بنسبة 60% وانخفض سهم USA Rare Earth بنسبة 80%. سهم واحد فقط يستحق الشراء.",
       "title_en": "MP Materials Is Down 60% and USA Rare Earth Is Down 80%. Only 1 Stock Is a Buy.",
       "sentiment": "positive",
       "publisher": "The Motley Fool",
@@ -317,7 +469,7 @@
     },
     {
       "symbol": "NEE",
-      "title": "أفضل 3 أسهم للطاقة المتجددة للشراء في عام 2027 والاحتفاظ بها لعقود من الزمن",
+      "title": "أفضل 3 أسهم في مجال الطاقة المتجددة للشراء في عام 2027 والاحتفاظ بها لعقود",
       "title_en": "The Best 3 Renewable Energy Stocks to Buy in 2027 and Hold for Decades",
       "sentiment": "positive",
       "publisher": "The Motley Fool",
@@ -335,7 +487,7 @@
     },
     {
       "symbol": "SPCX",
-      "title": "التنبؤ: 2 من أسهم الذكاء الاصطناعي ستكون قيمتها أكبر من SpaceX بحلول نهاية عام 2027",
+      "title": "توقّع: سهمان من أسهم الذكاء الاصطناعي ستكون قيمتهما أعلى من قيمة سهم سبيس إكس بحلول نهاية عام 2027",
       "title_en": "Prediction: 2 AI Stocks That Will Be Worth More Than SpaceX by the End of 2027",
       "sentiment": "negative",
       "publisher": "The Motley Fool",
@@ -362,7 +514,7 @@
     },
     {
       "symbol": "VOO",
-      "title": "3 دروس في الاستثمار أتمنى لو تعلمتها منذ 10 سنوات",
+      "title": "3 دروس في الاستثمار أتمنى لو كنت قد تعلمتها قبل 10 سنوات",
       "title_en": "3 Investing Lessons I Wish I'd Learned 10 Years Ago",
       "sentiment": "positive",
       "publisher": "The Motley Fool",
@@ -447,7 +599,7 @@
       "symbol": "JUNS",
       "company": "Jupiter Neurosciences Inc",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $4.00",
+      "priceRange": "السعر الحالي: $3.96",
       "exchange": "إدراج جديد",
       "float": "910K"
     },
@@ -455,7 +607,7 @@
       "symbol": "BGLC",
       "company": "BioNexus Gene Lab Corp",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $1.39",
+      "priceRange": "السعر الحالي: $1.35",
       "exchange": "إدراج جديد",
       "float": "1.85M"
     },
@@ -463,7 +615,7 @@
       "symbol": "OMSW",
       "company": "Ohmyswift Ltd",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $1.02",
+      "priceRange": "السعر الحالي: $1.00",
       "exchange": "إدراج جديد",
       "float": "2.11M"
     },
@@ -471,7 +623,7 @@
       "symbol": "BDRX",
       "company": "Biodexa Pharmaceuticals Plc ADR",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $1.76",
+      "priceRange": "السعر الحالي: $1.74",
       "exchange": "إدراج جديد",
       "float": "932.64M"
     },
@@ -479,7 +631,7 @@
       "symbol": "TKLF",
       "company": "Tokyo Lifestyle Co Ltd ADR",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $2.48",
+      "priceRange": "السعر الحالي: $2.50",
       "exchange": "إدراج جديد",
       "float": "4.00M"
     },
@@ -495,7 +647,7 @@
       "symbol": "EUDA",
       "company": "Euda Health Holdings Limited",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $3.41",
+      "priceRange": "السعر الحالي: $3.38",
       "exchange": "إدراج جديد",
       "float": "1.76M"
     },
@@ -519,7 +671,7 @@
       "symbol": "MOBX",
       "company": "Mobix Labs Inc",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $1.50",
+      "priceRange": "السعر الحالي: $1.48",
       "exchange": "إدراج جديد",
       "float": "21.30M"
     },
@@ -527,7 +679,7 @@
       "symbol": "AZI",
       "company": "Autozi Internet Technology (Global) Ltd",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $5.50",
+      "priceRange": "السعر الحالي: $5.51",
       "exchange": "إدراج جديد",
       "float": "1.12M"
     },
@@ -535,7 +687,7 @@
       "symbol": "AIFC",
       "company": "AI Financial Corp",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $2.59",
+      "priceRange": "السعر الحالي: $2.62",
       "exchange": "إدراج جديد",
       "float": "139.24M"
     },
@@ -543,63 +695,63 @@
       "symbol": "ALTI",
       "company": "AlTi Global Inc",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $2.02",
+      "priceRange": "السعر الحالي: $2.08",
       "exchange": "إدراج جديد",
       "float": "77.84M"
-    },
-    {
-      "symbol": "PARA",
-      "company": "Parabolic Technologies Inc",
-      "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $2.15",
-      "exchange": "إدراج جديد",
-      "float": "430K"
-    },
-    {
-      "symbol": "SNTI",
-      "company": "Senti Biosciences Holdings Inc",
-      "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $2.34",
-      "exchange": "إدراج جديد",
-      "float": "2.60M"
     },
     {
       "symbol": "AACG",
       "company": "ATA Creativity Global ADR",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $0.60",
+      "priceRange": "السعر الحالي: $0.63",
       "exchange": "إدراج جديد",
       "float": "8.84M"
+    },
+    {
+      "symbol": "PARA",
+      "company": "Parabolic Technologies Inc",
+      "date": "2026-12-18",
+      "priceRange": "السعر الحالي: $2.19",
+      "exchange": "إدراج جديد",
+      "float": "430K"
+    },
+    {
+      "symbol": "TRVG",
+      "company": "Trivago NV ADR",
+      "date": "2026-12-18",
+      "priceRange": "السعر الحالي: $4.69",
+      "exchange": "إدراج جديد",
+      "float": "23.15M"
     },
     {
       "symbol": "SUIG",
       "company": "Sui Group Holdings Ltd",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $0.58",
+      "priceRange": "السعر الحالي: $0.59",
       "exchange": "إدراج جديد",
       "float": "62.67M"
-    },
-    {
-      "symbol": "CRWD",
-      "company": "Crowdstrike Holdings Inc",
-      "date": "2026-12-18",
-      "priceRange": "أبرز تحرك Nasdaq-100 (7.95%)",
-      "exchange": "Nasdaq-100",
-      "float": "1.01B"
     },
     {
       "symbol": "FTNT",
       "company": "Fortinet Inc",
       "date": "2026-12-18",
-      "priceRange": "أبرز تحرك Nasdaq-100 (7.87%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (7.96%)",
       "exchange": "Nasdaq-100",
       "float": "604.07M"
+    },
+    {
+      "symbol": "CRWD",
+      "company": "Crowdstrike Holdings Inc",
+      "date": "2026-12-18",
+      "priceRange": "أبرز تحرك Nasdaq-100 (7.74%)",
+      "exchange": "Nasdaq-100",
+      "float": "1.01B"
     },
     {
       "symbol": "APP",
       "company": "Applovin Corp",
       "date": "2026-12-18",
-      "priceRange": "أبرز تحرك Nasdaq-100 (6.88%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (6.80%)",
       "exchange": "Nasdaq-100",
       "float": "272.87M"
     },
@@ -607,7 +759,7 @@
       "symbol": "PANW",
       "company": "Palo Alto Networks Inc",
       "date": "2026-12-18",
-      "priceRange": "أبرز تحرك Nasdaq-100 (6.52%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (6.35%)",
       "exchange": "Nasdaq-100",
       "float": "811.98M"
     },
@@ -615,7 +767,7 @@
       "symbol": "CSCO",
       "company": "Cisco Systems Inc",
       "date": "2026-12-18",
-      "priceRange": "أبرز تحرك Nasdaq-100 (5.31%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (5.30%)",
       "exchange": "Nasdaq-100",
       "float": "3.58B"
     },
@@ -623,7 +775,7 @@
       "symbol": "PLTR",
       "company": "Palantir Technologies Inc",
       "date": "2026-12-18",
-      "priceRange": "أبرز تحرك Nasdaq-100 (5.17%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (5.18%)",
       "exchange": "Nasdaq-100",
       "float": "2.22B"
     },
@@ -631,7 +783,7 @@
       "symbol": "CMCSA",
       "company": "Comcast Corp",
       "date": "2026-12-18",
-      "priceRange": "أبرز تحرك Nasdaq-100 (4.74%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (4.76%)",
       "exchange": "Nasdaq-100",
       "float": "3.50B"
     },
@@ -639,7 +791,7 @@
       "symbol": "AXON",
       "company": "Axon Enterprise Inc",
       "date": "2026-12-18",
-      "priceRange": "أبرز تحرك Nasdaq-100 (4.50%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (4.67%)",
       "exchange": "Nasdaq-100",
       "float": "77.85M"
     }
