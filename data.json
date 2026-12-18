@@ -1,7 +1,7 @@
 {
   "date": "2026-12-18",
   "ny_date": "2026-12-18",
-  "updated_at": "2026-12-18 | 06:17 PM بتوقيت السعودية (السوق الرسمي (Regular) • بث لحظي ⚡)",
+  "updated_at": "2026-12-18 | 06:18 PM بتوقيت السعودية (السوق الرسمي (Regular) • بث لحظي ⚡)",
   "session": "السوق الرسمي (Regular)",
   "challenge_started_ts": 1797601763,
   "challenge_started_at": "2026-12-18 | 04:49 PM بتوقيت السعودية",
@@ -9,6 +9,13 @@
     "SMJF"
   ],
   "ipo_watch": [
+    {
+      "symbol": "RUBI",
+      "company": "Rubico Inc",
+      "issue_price": 2.02,
+      "float": "110K",
+      "status": "🔥 بدأ التداول الحي الآن عند $2.02 (66K)"
+    },
     {
       "symbol": "SNTI",
       "company": "Senti Biosciences Holdings Inc",
@@ -35,7 +42,7 @@
       "rsi": 46.1,
       "ma20": 2.202,
       "vwap": 2.103,
-      "rvol": 5.85,
+      "rvol": 5.73,
       "macd_bullish": true,
       "red_flag": false,
       "float": "3.97M",
@@ -52,7 +59,7 @@
       "target20": 3.24,
       "target30": 4.32,
       "sector": "Utilities - Renewable",
-      "scanned_at": "06:17 PM",
+      "scanned_at": "06:18 PM",
       "news": [
         {
           "title": "تقديم عرض تقديمي في مؤتمر النمو الناشئ 98، اليوم الأول في 9 ديسمبر؛ سجل للبث المباشر",
@@ -112,8 +119,8 @@
       "target10": 4.23,
       "target20": 5.287,
       "target30": 7.05,
-      "current_price": 3.52,
-      "change_pct": -0.1,
+      "current_price": 3.53,
+      "change_pct": 0.1,
       "max_pct": 1.8,
       "status": "نشط",
       "closed": false
