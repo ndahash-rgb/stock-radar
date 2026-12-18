@@ -1,7 +1,7 @@
 {
   "date": "2026-12-18",
   "ny_date": "2026-12-18",
-  "updated_at": "2026-12-18 | 08:52:31 PM بتوقيت السعودية (السوق الرسمي (Regular) • بث لحظي ⚡)",
+  "updated_at": "2026-12-18 | 08:53:27 PM بتوقيت السعودية (السوق الرسمي (Regular) • نبض لحظي ⚡)",
   "session": "السوق الرسمي (Regular)",
   "circuit_breaker_aplus": false,
   "market_pulse": {
@@ -1234,7 +1234,7 @@
     {
       "symbol": "ACET",
       "name": "Adicet Bio, Inc.",
-      "price": 1.58,
+      "price": 1.57,
       "dollar_vol": 389354.66,
       "track": "pivot",
       "status": "ارتكاز وايكوف كلاسيكي (ارتداد أخضر + جفاف بيع سابق + تباطؤ MACD)",
@@ -1452,8 +1452,8 @@
       "target10": 1.897,
       "target20": 2.372,
       "target30": 3.162,
-      "current_price": 1.58,
-      "change_pct": -0.1,
+      "current_price": 1.57,
+      "change_pct": -0.7,
       "max_pct": 3.1,
       "status": "نشط",
       "closed": false
