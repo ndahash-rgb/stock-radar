@@ -1,8 +1,1229 @@
 {
   "date": "2026-12-18",
   "ny_date": "2026-12-18",
-  "updated_at": "2026-12-18 | 08:22:48 PM بتوقيت السعودية (السوق الرسمي (Regular) • نبض لحظي ⚡)",
+  "updated_at": "2026-12-18 | 08:23:34 PM بتوقيت السعودية (السوق الرسمي (Regular))",
   "session": "السوق الرسمي (Regular)",
+  "circuit_breaker_aplus": false,
+  "market_pulse": {
+    "updated_at": "08:24:21 PM",
+    "session_code": "regular",
+    "source": "Finviz Elite + TradingView Live",
+    "bullish": [
+      {
+        "symbol": "JUNS",
+        "company": "Jupiter Neurosciences Inc",
+        "sector": "Healthcare",
+        "price": 3.8,
+        "change_pct": 279.12,
+        "volume": "91.00M",
+        "vol_num": 90998292,
+        "float": "910K",
+        "mcap": "5.00M",
+        "signal": "Top Gainers",
+        "signal_ar": "أعلى الرابحين"
+      },
+      {
+        "symbol": "OMSW",
+        "company": "Ohmyswift Ltd",
+        "sector": "Communication Services",
+        "price": 1.0,
+        "change_pct": 92.01,
+        "volume": "234.98M",
+        "vol_num": 234979173,
+        "float": "2.11M",
+        "mcap": "2.13M",
+        "signal": "Top Gainers",
+        "signal_ar": "أعلى الرابحين"
+      },
+      {
+        "symbol": "CGTL",
+        "company": "Creative Global Technology Holdings Ltd",
+        "sector": "Consumer Cyclical",
+        "price": 2.32,
+        "change_pct": 58.9,
+        "volume": "11.13M",
+        "vol_num": 11126274,
+        "float": "1.10M",
+        "mcap": "3.99M",
+        "signal": "Top Gainers",
+        "signal_ar": "أعلى الرابحين"
+      },
+      {
+        "symbol": "CABO",
+        "company": "Cable One Inc",
+        "sector": "Communication Services",
+        "price": 3.98,
+        "change_pct": 58.76,
+        "volume": "4.93M",
+        "vol_num": 4934118,
+        "float": "4.87M",
+        "mcap": "22.64M",
+        "signal": "Top Gainers",
+        "signal_ar": "أعلى الرابحين"
+      },
+      {
+        "symbol": "TKLF",
+        "company": "Tokyo Lifestyle Co Ltd ADR",
+        "sector": "Consumer Cyclical",
+        "price": 2.3,
+        "change_pct": 58.62,
+        "volume": "49.26M",
+        "vol_num": 49260260,
+        "float": "4.00M",
+        "mcap": "9.73M",
+        "signal": "Top Gainers",
+        "signal_ar": "أعلى الرابحين"
+      },
+      {
+        "symbol": "AZI",
+        "company": "Autozi Internet Technology (Global) Ltd",
+        "sector": "Consumer Cyclical",
+        "price": 6.4,
+        "change_pct": 57.06,
+        "volume": "325K",
+        "vol_num": 325069,
+        "float": "1.12M",
+        "mcap": "8.64M",
+        "signal": "Top Gainers",
+        "signal_ar": "أعلى الرابحين"
+      },
+      {
+        "symbol": "EUDA",
+        "company": "Euda Health Holdings Limited",
+        "sector": "Real Estate",
+        "price": 3.55,
+        "change_pct": 53.68,
+        "volume": "393K",
+        "vol_num": 393067,
+        "float": "1.76M",
+        "mcap": "10.63M",
+        "signal": "Top Gainers",
+        "signal_ar": "أعلى الرابحين"
+      },
+      {
+        "symbol": "LIS",
+        "company": "LIS Technologies Inc",
+        "sector": "Energy",
+        "price": 13.81,
+        "change_pct": 52.99,
+        "volume": "905K",
+        "vol_num": 905015,
+        "float": "3.10M",
+        "mcap": "—",
+        "signal": "Top Gainers",
+        "signal_ar": "أعلى الرابحين"
+      },
+      {
+        "symbol": "CNEY",
+        "company": "CN Energy Group Inc",
+        "sector": "Basic Materials",
+        "price": 4.0,
+        "change_pct": 43.86,
+        "volume": "3.68M",
+        "vol_num": 3684607,
+        "float": "7.57M",
+        "mcap": "32.81M",
+        "signal": "Top Gainers",
+        "signal_ar": "أعلى الرابحين"
+      },
+      {
+        "symbol": "MOBX",
+        "company": "Mobix Labs Inc",
+        "sector": "Technology",
+        "price": 1.49,
+        "change_pct": 37.95,
+        "volume": "21.51M",
+        "vol_num": 21506636,
+        "float": "2.14M",
+        "mcap": "5.04M",
+        "signal": "Top Gainers",
+        "signal_ar": "أعلى الرابحين"
+      },
+      {
+        "symbol": "LIS",
+        "company": "LIS Technologies Inc",
+        "sector": "Energy",
+        "price": 13.98,
+        "change_pct": 54.8,
+        "volume": "905K",
+        "vol_num": 905015,
+        "float": "3.10M",
+        "mcap": "—",
+        "signal": "New High",
+        "signal_ar": "قمة جديدة"
+      },
+      {
+        "symbol": "CNEY",
+        "company": "CN Energy Group Inc",
+        "sector": "Basic Materials",
+        "price": 4.0,
+        "change_pct": 43.86,
+        "volume": "3.68M",
+        "vol_num": 3684607,
+        "float": "7.57M",
+        "mcap": "32.81M",
+        "signal": "New High",
+        "signal_ar": "قمة جديدة"
+      },
+      {
+        "symbol": "ATER",
+        "company": "Aterian Inc",
+        "sector": "Consumer Cyclical",
+        "price": 3.39,
+        "change_pct": 22.93,
+        "volume": "1.42M",
+        "vol_num": 1424449,
+        "float": "198.08M",
+        "mcap": "888.57M",
+        "signal": "New High",
+        "signal_ar": "قمة جديدة"
+      },
+      {
+        "symbol": "GCL",
+        "company": "GCL Global Holdings Ltd",
+        "sector": "Communication Services",
+        "price": 1.88,
+        "change_pct": 16.05,
+        "volume": "213K",
+        "vol_num": 212972,
+        "float": "22.76M",
+        "mcap": "244.66M",
+        "signal": "New High",
+        "signal_ar": "قمة جديدة"
+      },
+      {
+        "symbol": "BB",
+        "company": "BlackBerry Ltd",
+        "sector": "Technology",
+        "price": 13.41,
+        "change_pct": 14.56,
+        "volume": "36.54M",
+        "vol_num": 36537637,
+        "float": "—",
+        "mcap": "7.88B",
+        "signal": "New High",
+        "signal_ar": "قمة جديدة"
+      },
+      {
+        "symbol": "TLS",
+        "company": "Telos Corp",
+        "sector": "Technology",
+        "price": 12.01,
+        "change_pct": 10.49,
+        "volume": "637K",
+        "vol_num": 637002,
+        "float": "51.67M",
+        "mcap": "883.13M",
+        "signal": "New High",
+        "signal_ar": "قمة جديدة"
+      },
+      {
+        "symbol": "NTSK",
+        "company": "Netskope Inc",
+        "sector": "Technology",
+        "price": 39.49,
+        "change_pct": 9.57,
+        "volume": "8.27M",
+        "vol_num": 8270623,
+        "float": "—",
+        "mcap": "16.45B",
+        "signal": "New High",
+        "signal_ar": "قمة جديدة"
+      },
+      {
+        "symbol": "RDWR",
+        "company": "Radware",
+        "sector": "Technology",
+        "price": 49.06,
+        "change_pct": 9.51,
+        "volume": "485K",
+        "vol_num": 484877,
+        "float": "—",
+        "mcap": "2.06B",
+        "signal": "New High",
+        "signal_ar": "قمة جديدة"
+      },
+      {
+        "symbol": "ATEN",
+        "company": "A10 Networks Inc",
+        "sector": "Technology",
+        "price": 44.35,
+        "change_pct": 9.47,
+        "volume": "1.63M",
+        "vol_num": 1628499,
+        "float": "—",
+        "mcap": "3.42B",
+        "signal": "New High",
+        "signal_ar": "قمة جديدة"
+      },
+      {
+        "symbol": "NIVF",
+        "company": "NewGen Global Ltd",
+        "sector": "Healthcare",
+        "price": 0.02,
+        "change_pct": -8.82,
+        "volume": "349.76M",
+        "vol_num": 349762972,
+        "float": "1.23M",
+        "mcap": "10K",
+        "signal": "Unusual Volume",
+        "signal_ar": "سيولة شاذة"
+      },
+      {
+        "symbol": "OMSW",
+        "company": "Ohmyswift Ltd",
+        "sector": "Communication Services",
+        "price": 1.01,
+        "change_pct": 93.01,
+        "volume": "234.98M",
+        "vol_num": 234984041,
+        "float": "2.11M",
+        "mcap": "2.14M",
+        "signal": "Unusual Volume",
+        "signal_ar": "سيولة شاذة"
+      },
+      {
+        "symbol": "CDT",
+        "company": "CDT Equity Inc",
+        "sector": "Healthcare",
+        "price": 0.02,
+        "change_pct": -15.64,
+        "volume": "165.70M",
+        "vol_num": 165697477,
+        "float": "70K",
+        "mcap": "30K",
+        "signal": "Unusual Volume",
+        "signal_ar": "سيولة شاذة"
+      },
+      {
+        "symbol": "SRTM",
+        "company": "Stratum Holdings Corp",
+        "sector": "Real Estate",
+        "price": 0.09,
+        "change_pct": 9.48,
+        "volume": "128.27M",
+        "vol_num": 128273449,
+        "float": "430K",
+        "mcap": "840K",
+        "signal": "Unusual Volume",
+        "signal_ar": "سيولة شاذة"
+      },
+      {
+        "symbol": "TE",
+        "company": "T1 Energy Inc",
+        "sector": "Industrials",
+        "price": 0.67,
+        "change_pct": -13.8,
+        "volume": "123.14M",
+        "vol_num": 123141839,
+        "float": "255.16M",
+        "mcap": "201.59M",
+        "signal": "Unusual Volume",
+        "signal_ar": "سيولة شاذة"
+      },
+      {
+        "symbol": "JUNS",
+        "company": "Jupiter Neurosciences Inc",
+        "sector": "Healthcare",
+        "price": 3.79,
+        "change_pct": 278.69,
+        "volume": "91.00M",
+        "vol_num": 91000643,
+        "float": "910K",
+        "mcap": "5.00M",
+        "signal": "Unusual Volume",
+        "signal_ar": "سيولة شاذة"
+      },
+      {
+        "symbol": "BGLC",
+        "company": "BioNexus Gene Lab Corp",
+        "sector": "Basic Materials",
+        "price": 1.37,
+        "change_pct": 136.41,
+        "volume": "75.82M",
+        "vol_num": 75815017,
+        "float": "1.85M",
+        "mcap": "4.78M",
+        "signal": "Unusual Volume",
+        "signal_ar": "سيولة شاذة"
+      },
+      {
+        "symbol": "WFF",
+        "company": "WF Holding Ltd",
+        "sector": "Industrials",
+        "price": 0.81,
+        "change_pct": 55.48,
+        "volume": "72.84M",
+        "vol_num": 72841697,
+        "float": "3.85M",
+        "mcap": "480K",
+        "signal": "Unusual Volume",
+        "signal_ar": "سيولة شاذة"
+      },
+      {
+        "symbol": "CNEY",
+        "company": "CN Energy Group Inc",
+        "sector": "Basic Materials",
+        "price": 4.0,
+        "change_pct": 43.86,
+        "volume": "3.68M",
+        "vol_num": 3684607,
+        "float": "7.57M",
+        "mcap": "32.81M",
+        "signal": "Overbought",
+        "signal_ar": "تشبع شرائي"
+      },
+      {
+        "symbol": "ATER",
+        "company": "Aterian Inc",
+        "sector": "Consumer Cyclical",
+        "price": 3.39,
+        "change_pct": 22.93,
+        "volume": "1.42M",
+        "vol_num": 1424449,
+        "float": "198.08M",
+        "mcap": "888.57M",
+        "signal": "Overbought",
+        "signal_ar": "تشبع شرائي"
+      },
+      {
+        "symbol": "IQMX",
+        "company": "IQM Quantum Computers Oyj ADR",
+        "sector": "Technology",
+        "price": 14.84,
+        "change_pct": 10.49,
+        "volume": "2.29M",
+        "vol_num": 2292925,
+        "float": "—",
+        "mcap": "2.81B",
+        "signal": "Overbought",
+        "signal_ar": "تشبع شرائي"
+      },
+      {
+        "symbol": "TLS",
+        "company": "Telos Corp",
+        "sector": "Technology",
+        "price": 12.01,
+        "change_pct": 10.49,
+        "volume": "637K",
+        "vol_num": 637002,
+        "float": "51.67M",
+        "mcap": "883.13M",
+        "signal": "Overbought",
+        "signal_ar": "تشبع شرائي"
+      },
+      {
+        "symbol": "WIMI",
+        "company": "Wimi Hologram Cloud Inc",
+        "sector": "Communication Services",
+        "price": 2.52,
+        "change_pct": 10.04,
+        "volume": "15.27M",
+        "vol_num": 15268424,
+        "float": "15.30M",
+        "mcap": "46.34M",
+        "signal": "Overbought",
+        "signal_ar": "تشبع شرائي"
+      },
+      {
+        "symbol": "FENC",
+        "company": "Fennec Pharmaceuticals Inc",
+        "sector": "Healthcare",
+        "price": 18.23,
+        "change_pct": 2.85,
+        "volume": "469K",
+        "vol_num": 468908,
+        "float": "30.30M",
+        "mcap": "643.44M",
+        "signal": "Overbought",
+        "signal_ar": "تشبع شرائي"
+      }
+    ],
+    "bearish": [
+      {
+        "symbol": "FFTT",
+        "company": "Masonglory Ltd",
+        "sector": "Industrials",
+        "price": 0.54,
+        "change_pct": -92.71,
+        "volume": "4.63M",
+        "vol_num": 4625801,
+        "float": "2.93M",
+        "mcap": "2.26M",
+        "signal": "Top Losers",
+        "signal_ar": "أكبر الخاسرين"
+      },
+      {
+        "symbol": "HCAI",
+        "company": "Huachen AI Parking Management Technology Holding Co Ltd",
+        "sector": "Industrials",
+        "price": 0.41,
+        "change_pct": -86.56,
+        "volume": "309K",
+        "vol_num": 308602,
+        "float": "30K",
+        "mcap": "220K",
+        "signal": "Top Losers",
+        "signal_ar": "أكبر الخاسرين"
+      },
+      {
+        "symbol": "NBTX",
+        "company": "Nanobiotix ADR",
+        "sector": "Healthcare",
+        "price": 20.08,
+        "change_pct": -37.95,
+        "volume": "376K",
+        "vol_num": 376447,
+        "float": "—",
+        "mcap": "1.02B",
+        "signal": "Top Losers",
+        "signal_ar": "أكبر الخاسرين"
+      },
+      {
+        "symbol": "MODD",
+        "company": "Modular Medical Inc",
+        "sector": "Healthcare",
+        "price": 0.9,
+        "change_pct": -33.33,
+        "volume": "200K",
+        "vol_num": 199682,
+        "float": "9.03M",
+        "mcap": "8.76M",
+        "signal": "Top Losers",
+        "signal_ar": "أكبر الخاسرين"
+      },
+      {
+        "symbol": "AEI",
+        "company": "Alset Inc",
+        "sector": "Real Estate",
+        "price": 1.35,
+        "change_pct": -32.84,
+        "volume": "29K",
+        "vol_num": 28972,
+        "float": "740K",
+        "mcap": "10.50M",
+        "signal": "Top Losers",
+        "signal_ar": "أكبر الخاسرين"
+      },
+      {
+        "symbol": "DPU",
+        "company": "Nexpu Ltd",
+        "sector": "Financial",
+        "price": 13.16,
+        "change_pct": -28.87,
+        "volume": "13K",
+        "vol_num": 13227,
+        "float": "50K",
+        "mcap": "11.43M",
+        "signal": "Top Losers",
+        "signal_ar": "أكبر الخاسرين"
+      },
+      {
+        "symbol": "PMAX",
+        "company": "Powell Max Ltd",
+        "sector": "Financial",
+        "price": 1.08,
+        "change_pct": -27.49,
+        "volume": "269K",
+        "vol_num": 269127,
+        "float": "290K",
+        "mcap": "530K",
+        "signal": "Top Losers",
+        "signal_ar": "أكبر الخاسرين"
+      },
+      {
+        "symbol": "INDP",
+        "company": "Indaptus Therapeutics Inc",
+        "sector": "Healthcare",
+        "price": 4.2,
+        "change_pct": -23.59,
+        "volume": "669K",
+        "vol_num": 669347,
+        "float": "7.22M",
+        "mcap": "644.36M",
+        "signal": "Top Losers",
+        "signal_ar": "أكبر الخاسرين"
+      },
+      {
+        "symbol": "YMAT",
+        "company": "J-Star Holding Co Ltd",
+        "sector": "Basic Materials",
+        "price": 1.3,
+        "change_pct": -22.62,
+        "volume": "362K",
+        "vol_num": 361542,
+        "float": "310K",
+        "mcap": "810K",
+        "signal": "Top Losers",
+        "signal_ar": "أكبر الخاسرين"
+      },
+      {
+        "symbol": "RPGL",
+        "company": "Republic Power Group Ltd",
+        "sector": "Technology",
+        "price": 33.77,
+        "change_pct": -21.48,
+        "volume": "10K",
+        "vol_num": 10163,
+        "float": "—",
+        "mcap": "237.94M",
+        "signal": "Top Losers",
+        "signal_ar": "أكبر الخاسرين"
+      },
+      {
+        "symbol": "TROO",
+        "company": "TROOPS Inc",
+        "sector": "Financial",
+        "price": 2.75,
+        "change_pct": -21.28,
+        "volume": "5.99M",
+        "vol_num": 5992295,
+        "float": "48.91M",
+        "mcap": "336.08M",
+        "signal": "Top Losers",
+        "signal_ar": "أكبر الخاسرين"
+      },
+      {
+        "symbol": "FFTT",
+        "company": "Masonglory Ltd",
+        "sector": "Industrials",
+        "price": 0.54,
+        "change_pct": -92.71,
+        "volume": "4.63M",
+        "vol_num": 4625801,
+        "float": "2.93M",
+        "mcap": "2.26M",
+        "signal": "New Low",
+        "signal_ar": "قاع جديد"
+      },
+      {
+        "symbol": "HCAI",
+        "company": "Huachen AI Parking Management Technology Holding Co Ltd",
+        "sector": "Industrials",
+        "price": 0.41,
+        "change_pct": -86.56,
+        "volume": "309K",
+        "vol_num": 308602,
+        "float": "30K",
+        "mcap": "220K",
+        "signal": "New Low",
+        "signal_ar": "قاع جديد"
+      },
+      {
+        "symbol": "EJH",
+        "company": "E-Home Household Service Holdings Ltd",
+        "sector": "Consumer Cyclical",
+        "price": 0.2,
+        "change_pct": -71.24,
+        "volume": "16.51M",
+        "vol_num": 16506061,
+        "float": "57.56M",
+        "mcap": "15.02M",
+        "signal": "New Low",
+        "signal_ar": "قاع جديد"
+      },
+      {
+        "symbol": "MODD",
+        "company": "Modular Medical Inc",
+        "sector": "Healthcare",
+        "price": 0.9,
+        "change_pct": -33.33,
+        "volume": "200K",
+        "vol_num": 199682,
+        "float": "9.03M",
+        "mcap": "8.76M",
+        "signal": "New Low",
+        "signal_ar": "قاع جديد"
+      },
+      {
+        "symbol": "AEI",
+        "company": "Alset Inc",
+        "sector": "Real Estate",
+        "price": 1.35,
+        "change_pct": -32.84,
+        "volume": "29K",
+        "vol_num": 28972,
+        "float": "740K",
+        "mcap": "10.50M",
+        "signal": "New Low",
+        "signal_ar": "قاع جديد"
+      },
+      {
+        "symbol": "DPU",
+        "company": "Nexpu Ltd",
+        "sector": "Financial",
+        "price": 13.16,
+        "change_pct": -28.87,
+        "volume": "13K",
+        "vol_num": 13227,
+        "float": "50K",
+        "mcap": "11.43M",
+        "signal": "New Low",
+        "signal_ar": "قاع جديد"
+      },
+      {
+        "symbol": "INAB",
+        "company": "IN8bio Inc",
+        "sector": "Healthcare",
+        "price": 0.28,
+        "change_pct": -23.52,
+        "volume": "1.28M",
+        "vol_num": 1279059,
+        "float": "10.01M",
+        "mcap": "3.03M",
+        "signal": "New Low",
+        "signal_ar": "قاع جديد"
+      },
+      {
+        "symbol": "RIME",
+        "company": "Algorhythm Holdings Inc",
+        "sector": "Technology",
+        "price": 0.12,
+        "change_pct": -23.5,
+        "volume": "3.43M",
+        "vol_num": 3429617,
+        "float": "2.41M",
+        "mcap": "500K",
+        "signal": "New Low",
+        "signal_ar": "قاع جديد"
+      },
+      {
+        "symbol": "FRGT",
+        "company": "Freight Technologies Inc",
+        "sector": "Technology",
+        "price": 0.23,
+        "change_pct": -23.34,
+        "volume": "3.69M",
+        "vol_num": 3690657,
+        "float": "30K",
+        "mcap": "440K",
+        "signal": "New Low",
+        "signal_ar": "قاع جديد"
+      },
+      {
+        "symbol": "EJH",
+        "company": "E-Home Household Service Holdings Ltd",
+        "sector": "Consumer Cyclical",
+        "price": 0.2,
+        "change_pct": -71.24,
+        "volume": "16.51M",
+        "vol_num": 16506061,
+        "float": "57.56M",
+        "mcap": "15.02M",
+        "signal": "Oversold",
+        "signal_ar": "تشبع بيعي"
+      },
+      {
+        "symbol": "INAB",
+        "company": "IN8bio Inc",
+        "sector": "Healthcare",
+        "price": 0.28,
+        "change_pct": -23.52,
+        "volume": "1.28M",
+        "vol_num": 1279059,
+        "float": "10.01M",
+        "mcap": "3.03M",
+        "signal": "Oversold",
+        "signal_ar": "تشبع بيعي"
+      },
+      {
+        "symbol": "OWLS",
+        "company": "OBOOK Holdings Inc",
+        "sector": "Technology",
+        "price": 0.59,
+        "change_pct": -18.02,
+        "volume": "92K",
+        "vol_num": 92173,
+        "float": "17.05M",
+        "mcap": "52.50M",
+        "signal": "Oversold",
+        "signal_ar": "تشبع بيعي"
+      },
+      {
+        "symbol": "BXBL",
+        "company": "BOXABL Inc",
+        "sector": "Consumer Cyclical",
+        "price": 0.52,
+        "change_pct": -17.52,
+        "volume": "509K",
+        "vol_num": 509005,
+        "float": "6.72M",
+        "mcap": "124.74M",
+        "signal": "Oversold",
+        "signal_ar": "تشبع بيعي"
+      },
+      {
+        "symbol": "CDT",
+        "company": "CDT Equity Inc",
+        "sector": "Healthcare",
+        "price": 0.02,
+        "change_pct": -15.64,
+        "volume": "165.70M",
+        "vol_num": 165697477,
+        "float": "70K",
+        "mcap": "30K",
+        "signal": "Oversold",
+        "signal_ar": "تشبع بيعي"
+      },
+      {
+        "symbol": "FBLG",
+        "company": "FibroBiologics Inc",
+        "sector": "Healthcare",
+        "price": 0.04,
+        "change_pct": -14.25,
+        "volume": "41.87M",
+        "vol_num": 41868152,
+        "float": "7.49M",
+        "mcap": "330K",
+        "signal": "Oversold",
+        "signal_ar": "تشبع بيعي"
+      },
+      {
+        "symbol": "MIRA",
+        "company": "Mira Pharmaceuticals Inc",
+        "sector": "Healthcare",
+        "price": 0.09,
+        "change_pct": -12.88,
+        "volume": "3.69M",
+        "vol_num": 3694883,
+        "float": "38.69M",
+        "mcap": "3.83M",
+        "signal": "Oversold",
+        "signal_ar": "تشبع بيعي"
+      },
+      {
+        "symbol": "DAVI",
+        "company": "Davion Healthcare Plc",
+        "sector": "Healthcare",
+        "price": 0.34,
+        "change_pct": -11.62,
+        "volume": "150K",
+        "vol_num": 149610,
+        "float": "13.48M",
+        "mcap": "8.62M",
+        "signal": "Oversold",
+        "signal_ar": "تشبع بيعي"
+      }
+    ],
+    "heatmap": [
+      {
+        "symbol": "GOOGL",
+        "sector": "COMMUNICATION",
+        "weight": 23,
+        "price": 281.51,
+        "change_pct": 0.57,
+        "rvol": 0.47
+      },
+      {
+        "symbol": "META",
+        "sector": "COMMUNICATION",
+        "weight": 18,
+        "price": 713.07,
+        "change_pct": 1.32,
+        "rvol": 0.39
+      },
+      {
+        "symbol": "NFLX",
+        "sector": "COMMUNICATION",
+        "weight": 9,
+        "price": 61.96,
+        "change_pct": 2.45,
+        "rvol": 0.41
+      },
+      {
+        "symbol": "DIS",
+        "sector": "COMMUNICATION",
+        "weight": 6,
+        "price": 129.2,
+        "change_pct": 2.24,
+        "rvol": 0.41
+      },
+      {
+        "symbol": "TMUS",
+        "sector": "COMMUNICATION",
+        "weight": 6,
+        "price": 162.97,
+        "change_pct": 4.15,
+        "rvol": 0.48
+      },
+      {
+        "symbol": "VZ",
+        "sector": "COMMUNICATION",
+        "weight": 5,
+        "price": 49.51,
+        "change_pct": 2.14,
+        "rvol": 0.42
+      },
+      {
+        "symbol": "AMZN",
+        "sector": "CONSUMER CYCLICAL",
+        "weight": 23,
+        "price": 265.93,
+        "change_pct": 2.51,
+        "rvol": 0.7
+      },
+      {
+        "symbol": "TSLA",
+        "sector": "CONSUMER CYCLICAL",
+        "weight": 16,
+        "price": 391.53,
+        "change_pct": 4.12,
+        "rvol": 0.61
+      },
+      {
+        "symbol": "HD",
+        "sector": "CONSUMER CYCLICAL",
+        "weight": 9,
+        "price": 333.56,
+        "change_pct": 1.05,
+        "rvol": 0.43
+      },
+      {
+        "symbol": "MCD",
+        "sector": "CONSUMER CYCLICAL",
+        "weight": 6,
+        "price": 284.26,
+        "change_pct": 1.64,
+        "rvol": 0.44
+      },
+      {
+        "symbol": "BKNG",
+        "sector": "CONSUMER CYCLICAL",
+        "weight": 5,
+        "price": 152.57,
+        "change_pct": 2.94,
+        "rvol": 0.52
+      },
+      {
+        "symbol": "WMT",
+        "sector": "CONSUMER DEFENSIVE",
+        "weight": 12,
+        "price": 122.35,
+        "change_pct": 1.86,
+        "rvol": 0.5
+      },
+      {
+        "symbol": "COST",
+        "sector": "CONSUMER DEFENSIVE",
+        "weight": 10,
+        "price": 1040.68,
+        "change_pct": 2.06,
+        "rvol": 0.43
+      },
+      {
+        "symbol": "PG",
+        "sector": "CONSUMER DEFENSIVE",
+        "weight": 9,
+        "price": 174.86,
+        "change_pct": 1.72,
+        "rvol": 0.51
+      },
+      {
+        "symbol": "KO",
+        "sector": "CONSUMER DEFENSIVE",
+        "weight": 7,
+        "price": 93.96,
+        "change_pct": 1.26,
+        "rvol": 0.41
+      },
+      {
+        "symbol": "XOM",
+        "sector": "ENERGY",
+        "weight": 11,
+        "price": 154.02,
+        "change_pct": 2.59,
+        "rvol": 0.55
+      },
+      {
+        "symbol": "CVX",
+        "sector": "ENERGY",
+        "weight": 8,
+        "price": 200.36,
+        "change_pct": 1.84,
+        "rvol": 0.53
+      },
+      {
+        "symbol": "COP",
+        "sector": "ENERGY",
+        "weight": 5,
+        "price": 129.61,
+        "change_pct": 2.0,
+        "rvol": 0.41
+      },
+      {
+        "symbol": "BRK-B",
+        "sector": "FINANCIAL",
+        "weight": 16,
+        "price": 575.92,
+        "change_pct": 1.64,
+        "rvol": 0.61
+      },
+      {
+        "symbol": "JPM",
+        "sector": "FINANCIAL",
+        "weight": 14,
+        "price": 306.06,
+        "change_pct": 1.72,
+        "rvol": 0.4
+      },
+      {
+        "symbol": "V",
+        "sector": "FINANCIAL",
+        "weight": 11,
+        "price": 430.82,
+        "change_pct": 1.69,
+        "rvol": 0.46
+      },
+      {
+        "symbol": "MA",
+        "sector": "FINANCIAL",
+        "weight": 10,
+        "price": 659.33,
+        "change_pct": 2.1,
+        "rvol": 0.46
+      },
+      {
+        "symbol": "BAC",
+        "sector": "FINANCIAL",
+        "weight": 8,
+        "price": 46.85,
+        "change_pct": 1.62,
+        "rvol": 0.36
+      },
+      {
+        "symbol": "GS",
+        "sector": "FINANCIAL",
+        "weight": 6,
+        "price": 827.42,
+        "change_pct": 1.59,
+        "rvol": 0.56
+      },
+      {
+        "symbol": "MS",
+        "sector": "FINANCIAL",
+        "weight": 6,
+        "price": 169.92,
+        "change_pct": 1.26,
+        "rvol": 0.36
+      },
+      {
+        "symbol": "LLY",
+        "sector": "HEALTHCARE",
+        "weight": 15,
+        "price": 1311.13,
+        "change_pct": -1.05,
+        "rvol": 0.7
+      },
+      {
+        "symbol": "UNH",
+        "sector": "HEALTHCARE",
+        "weight": 11,
+        "price": 349.96,
+        "change_pct": 0.23,
+        "rvol": 0.35
+      },
+      {
+        "symbol": "JNJ",
+        "sector": "HEALTHCARE",
+        "weight": 9,
+        "price": 254.36,
+        "change_pct": 0.57,
+        "rvol": 0.47
+      },
+      {
+        "symbol": "ABBV",
+        "sector": "HEALTHCARE",
+        "weight": 8,
+        "price": 286.61,
+        "change_pct": 0.61,
+        "rvol": 0.4
+      },
+      {
+        "symbol": "MRK",
+        "sector": "HEALTHCARE",
+        "weight": 7,
+        "price": 137.25,
+        "change_pct": -0.47,
+        "rvol": 0.6
+      },
+      {
+        "symbol": "PFE",
+        "sector": "HEALTHCARE",
+        "weight": 5,
+        "price": 25.75,
+        "change_pct": -0.98,
+        "rvol": 0.45
+      },
+      {
+        "symbol": "GE",
+        "sector": "INDUSTRIALS",
+        "weight": 8,
+        "price": 338.0,
+        "change_pct": 1.85,
+        "rvol": 0.31
+      },
+      {
+        "symbol": "CAT",
+        "sector": "INDUSTRIALS",
+        "weight": 7,
+        "price": 577.0,
+        "change_pct": 1.29,
+        "rvol": 0.46
+      },
+      {
+        "symbol": "RTX",
+        "sector": "INDUSTRIALS",
+        "weight": 6,
+        "price": 202.43,
+        "change_pct": 2.97,
+        "rvol": 0.46
+      },
+      {
+        "symbol": "BA",
+        "sector": "INDUSTRIALS",
+        "weight": 5,
+        "price": 155.97,
+        "change_pct": 2.48,
+        "rvol": 0.39
+      },
+      {
+        "symbol": "UBER",
+        "sector": "INDUSTRIALS",
+        "weight": 5,
+        "price": 60.03,
+        "change_pct": 1.87,
+        "rvol": 0.28
+      },
+      {
+        "symbol": "PLD",
+        "sector": "REAL ESTATE",
+        "weight": 6,
+        "price": 130.42,
+        "change_pct": 1.06,
+        "rvol": 0.57
+      },
+      {
+        "symbol": "AMT",
+        "sector": "REAL ESTATE",
+        "weight": 5,
+        "price": 199.22,
+        "change_pct": 1.58,
+        "rvol": 0.49
+      },
+      {
+        "symbol": "NVDA",
+        "sector": "TECHNOLOGY",
+        "weight": 36,
+        "price": 138.71,
+        "change_pct": 0.68,
+        "rvol": 0.48
+      },
+      {
+        "symbol": "AAPL",
+        "sector": "TECHNOLOGY",
+        "weight": 35,
+        "price": 337.59,
+        "change_pct": 2.7,
+        "rvol": 0.82
+      },
+      {
+        "symbol": "MSFT",
+        "sector": "TECHNOLOGY",
+        "weight": 33,
+        "price": 449.04,
+        "change_pct": 2.24,
+        "rvol": 0.53
+      },
+      {
+        "symbol": "AVGO",
+        "sector": "TECHNOLOGY",
+        "weight": 17,
+        "price": 392.38,
+        "change_pct": 0.86,
+        "rvol": 0.38
+      },
+      {
+        "symbol": "ORCL",
+        "sector": "TECHNOLOGY",
+        "weight": 10,
+        "price": 120.67,
+        "change_pct": 0.55,
+        "rvol": 0.31
+      },
+      {
+        "symbol": "AMD",
+        "sector": "TECHNOLOGY",
+        "weight": 9,
+        "price": 512.4,
+        "change_pct": 1.03,
+        "rvol": 0.54
+      },
+      {
+        "symbol": "PLTR",
+        "sector": "TECHNOLOGY",
+        "weight": 8,
+        "price": 204.46,
+        "change_pct": 4.96,
+        "rvol": 0.97
+      },
+      {
+        "symbol": "CRM",
+        "sector": "TECHNOLOGY",
+        "weight": 8,
+        "price": 157.94,
+        "change_pct": -0.81,
+        "rvol": 0.4
+      },
+      {
+        "symbol": "CSCO",
+        "sector": "TECHNOLOGY",
+        "weight": 7,
+        "price": 131.96,
+        "change_pct": 5.38,
+        "rvol": 0.5
+      },
+      {
+        "symbol": "MU",
+        "sector": "TECHNOLOGY",
+        "weight": 6,
+        "price": 792.41,
+        "change_pct": -7.84,
+        "rvol": 0.8
+      },
+      {
+        "symbol": "IBM",
+        "sector": "TECHNOLOGY",
+        "weight": 6,
+        "price": 280.64,
+        "change_pct": 3.63,
+        "rvol": 0.38
+      },
+      {
+        "symbol": "INTC",
+        "sector": "TECHNOLOGY",
+        "weight": 5,
+        "price": 58.06,
+        "change_pct": -0.9,
+        "rvol": 0.5
+      },
+      {
+        "symbol": "NEE",
+        "sector": "UTILITIES",
+        "weight": 6,
+        "price": 82.39,
+        "change_pct": 1.3,
+        "rvol": 0.45
+      },
+      {
+        "symbol": "SO",
+        "sector": "UTILITIES",
+        "weight": 5,
+        "price": 92.12,
+        "change_pct": 0.46,
+        "rvol": 0.38
+      }
+    ]
+  },
   "challenge_started_ts": 1797601763,
   "challenge_started_at": "2026-12-18 | 04:49 PM بتوقيت السعودية",
   "watched_tickers": [
@@ -14,7 +1235,7 @@
       "symbol": "ACET",
       "name": "Adicet Bio, Inc.",
       "price": 1.58,
-      "dollar_vol": 384943.3,
+      "dollar_vol": 385417.3,
       "track": "pivot",
       "status": "ارتكاز وايكوف كلاسيكي (ارتداد أخضر + جفاف بيع سابق + تباطؤ MACD)",
       "session": "regular",
@@ -27,7 +1248,7 @@
       "rsi": 23.2,
       "ma20": 2.092,
       "vwap": 1.585,
-      "rvol": 1.62,
+      "rvol": 1.6,
       "macd_bullish": true,
       "red_flag": false,
       "float": "8.22M",
@@ -44,7 +1265,7 @@
       "target20": 2.059,
       "target30": 2.44,
       "sector": "Health Technology",
-      "scanned_at": "08:22 PM",
+      "scanned_at": "08:24 PM",
       "news": [
         {
           "title": "أصبح مشهد التجارب السريرية لالتهاب الكلية الذئبي مكتظًا بشكل متزايد بأكثر من 30 شركة أدوية | DelveInsight",
@@ -293,6 +1514,42 @@
   ],
   "news": [
     {
+      "symbol": "FMCC",
+      "title": "توسع مخزون المساكن بأكثر من 14 بالمائة في جميع أنحاء نيويورك في نوفمبر",
+      "title_en": "Housing inventory expands more than 14 percent across New York in November",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-18 | 08:00 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/18/3424575/0/en/housing-inventory-expands-more-than-14-percent-across-new-york-in-november.html"
+    },
+    {
+      "symbol": "RNMBY",
+      "title": "ALSTOM SA: تعمل شركة ألستوم على تطوير تحولها الصناعي من خلال الاتفاق على مستقبل موقعها في مدينة كاسل",
+      "title_en": "ALSTOM S.A: Alstom advances its industrial transformation through agreement on the future of its Kassel site",
+      "sentiment": "positive",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-18 | 08:00 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/18/3424581/0/en/alstom-s-a-alstom-advances-its-industrial-transformation-through-agreement-on-the-future-of-its-kassel-site.html"
+    },
+    {
+      "symbol": "KBCSY",
+      "title": "KBC Groep: نتائج زيادة رأس المال لشركة KBC Groep NV من أجل الأفراد وتنمية قدراتهم على تحقيق الشفافية",
+      "title_en": "KBC Groep: Resultaat van de kapitaalverhoging van  KBC Groep NV voor het personeel en gevolgen  in het kader van de transparantiewetgeving",
+      "sentiment": "positive",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-18 | 08:00 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/18/3424579/0/nl/kbc-groep-resultaat-van-de-kapitaalverhoging-van-kbc-groep-nv-voor-het-personeel-en-gevolgen-in-het-kader-van-de-transparantiewetgeving.html"
+    },
+    {
+      "symbol": "FMC",
+      "title": "تنبيه للمساهمين: تعلن شركة Bronstein Gewirtz & Grossman, LLC عن دعوى جماعية ضد شركة FMC (رمزها في بورصة نيويورك: FMC) — نشجع المستثمرين الذين تكبدوا خسائر على الاتصال بالشركة",
+      "title_en": "SHAREHOLDER ALERT: Bronstein Gewirtz & Grossman, LLC Announces Class Action Against FMC Corporation (NYSE: FMC) — Investors Who Suffered Losses Are Encouraged to Contact the Firm",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-18 | 08:00 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/18/3424574/9788/en/shareholder-alert-bronstein-gewirtz-grossman-llc-announces-class-action-against-fmc-corporation-nyse-fmc-investors-who-suffered-losses-are-encouraged-to-contact-the-firm.html"
+    },
+    {
       "symbol": "COST",
       "title": "دفعت كوستكو للتو أكبر أرباح خاصة لها على الإطلاق. التاريخ يقول ما فعله السهم بعد آخر 3.",
       "title_en": "Costco Just Paid Its Biggest Special Dividend Ever. History Says What the Stock Did After the Last 3.",
@@ -411,7 +1668,7 @@
     },
     {
       "symbol": "ELVR",
-      "title": "تقدم Elevra Lithium تحديثًا لدراسة النطاق في موبلان",
+      "title": "توفر شركة Elevra Lithium تحديثًا لدراسة تحديد نطاق Moblan",
       "title_en": "Elevra Lithium Provides Moblan Scoping Study Update",
       "sentiment": "neutral",
       "publisher": "GlobeNewswire Inc.",
@@ -429,7 +1686,7 @@
     },
     {
       "symbol": "MP",
-      "title": "انخفض سهم MP Materials بنسبة 60% وانخفض سهم USA Rare Earth بنسبة 80%. سهم واحد فقط يستحق الشراء.",
+      "title": "انخفضت المواد MP بنسبة 60% والأرض النادرة في الولايات المتحدة بنسبة 80%. سهم واحد فقط هو الشراء.",
       "title_en": "MP Materials Is Down 60% and USA Rare Earth Is Down 80%. Only 1 Stock Is a Buy.",
       "sentiment": "positive",
       "publisher": "The Motley Fool",
@@ -447,7 +1704,7 @@
     },
     {
       "symbol": "NEE",
-      "title": "أفضل 3 أسهم في مجال الطاقة المتجددة للشراء في عام 2027 والاحتفاظ بها لعقود",
+      "title": "أفضل 3 أسهم للطاقة المتجددة للشراء في عام 2027 والاحتفاظ بها لعقود من الزمن",
       "title_en": "The Best 3 Renewable Energy Stocks to Buy in 2027 and Hold for Decades",
       "sentiment": "positive",
       "publisher": "The Motley Fool",
@@ -465,7 +1722,7 @@
     },
     {
       "symbol": "SPCX",
-      "title": "توقّع: سهمان من أسهم الذكاء الاصطناعي ستكون قيمتهما أعلى من قيمة سهم سبيس إكس بحلول نهاية عام 2027",
+      "title": "التنبؤ: 2 من أسهم الذكاء الاصطناعي ستكون قيمتها أكبر من SpaceX بحلول نهاية عام 2027",
       "title_en": "Prediction: 2 AI Stocks That Will Be Worth More Than SpaceX by the End of 2027",
       "sentiment": "negative",
       "publisher": "The Motley Fool",
@@ -480,42 +1737,6 @@
       "publisher": "The Motley Fool",
       "published_at": "2026-12-18 | 06:15 PM",
       "link": "https://www.fool.com/investing/2026/12/18/moderna-skyrocketed-in-2026-here-s-my-prediction-for-2027/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "SEOAY",
-      "title": "سوق الورق في أوروبا سيصل إلى 90.08 مليون طن بحلول عام 2031 مع تسارع الطلب على التغليف المستدام - تحليل الاتجاه والاستراتيجية (2026-2031)",
-      "title_en": "Europe Paper Market to Reach 90.08 Million Tonnes by 2031 as Sustainable Packaging Demand Accelerates - Trend and Strategy Analysis (2026-2031)",
-      "sentiment": "positive",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-18 | 05:57 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/18/3424485/28124/en/europe-paper-market-to-reach-90-08-million-tonnes-by-2031-as-sustainable-packaging-demand-accelerates-trend-and-strategy-analysis-2026-2031.html"
-    },
-    {
-      "symbol": "VOO",
-      "title": "3 دروس في الاستثمار أتمنى لو كنت قد تعلمتها قبل 10 سنوات",
-      "title_en": "3 Investing Lessons I Wish I'd Learned 10 Years Ago",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-18 | 05:45 PM",
-      "link": "https://www.fool.com/investing/2026/12/18/3-investing-lessons-i-wish-i-d-learned-10-years-ago/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "NVDA",
-      "title": "علمتني نفيديا أن أحب البيع",
-      "title_en": "Nvidia Taught Me to Love Selling",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-18 | 05:35 PM",
-      "link": "https://www.fool.com/investing/2026/12/18/nvidia-taught-me-to-love-selling/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "AMD",
-      "title": "هل يجب عليك شراء أسهم AMD بعد أن قالت الصين إن الولايات المتحدة مستعدة لتصدير المزيد من الرقائق؟",
-      "title_en": "Should You Buy AMD Stock After China Said the U.S. Is Willing to Export More Chips?",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-18 | 05:33 PM",
-      "link": "https://www.fool.com/investing/2026/12/18/should-you-buy-amd-stock-after-china-said-the-u-s-is-willing-to-export-more-chips/?source=iedfolrf0000001"
     }
   ],
   "ipos": [
@@ -523,25 +1744,25 @@
       "symbol": "JUNS",
       "company": "Jupiter Neurosciences Inc",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $3.97",
+      "priceRange": "السعر الحالي: $3.79",
       "exchange": "إدراج جديد",
       "float": "910K"
-    },
-    {
-      "symbol": "OMSW",
-      "company": "Ohmyswift Ltd",
-      "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $1.13",
-      "exchange": "إدراج جديد",
-      "float": "2.11M"
     },
     {
       "symbol": "BGLC",
       "company": "BioNexus Gene Lab Corp",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $1.13",
+      "priceRange": "السعر الحالي: $1.37",
       "exchange": "إدراج جديد",
       "float": "1.85M"
+    },
+    {
+      "symbol": "OMSW",
+      "company": "Ohmyswift Ltd",
+      "date": "2026-12-18",
+      "priceRange": "السعر الحالي: $1.02",
+      "exchange": "إدراج جديد",
+      "float": "2.11M"
     },
     {
       "symbol": "BDRX",
@@ -552,44 +1773,44 @@
       "float": "932.64M"
     },
     {
-      "symbol": "TKLF",
-      "company": "Tokyo Lifestyle Co Ltd ADR",
-      "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $2.41",
-      "exchange": "إدراج جديد",
-      "float": "4.00M"
-    },
-    {
-      "symbol": "AZI",
-      "company": "Autozi Internet Technology (Global) Ltd",
-      "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $6.52",
-      "exchange": "إدراج جديد",
-      "float": "1.12M"
-    },
-    {
       "symbol": "CGTL",
       "company": "Creative Global Technology Holdings Ltd",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $2.27",
+      "priceRange": "السعر الحالي: $2.33",
       "exchange": "إدراج جديد",
       "float": "1.10M"
     },
     {
-      "symbol": "WFF",
-      "company": "WF Holding Ltd",
+      "symbol": "TKLF",
+      "company": "Tokyo Lifestyle Co Ltd ADR",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $0.80",
+      "priceRange": "السعر الحالي: $2.30",
       "exchange": "إدراج جديد",
-      "float": "3.85M"
+      "float": "4.00M"
     },
     {
       "symbol": "EUDA",
       "company": "Euda Health Holdings Limited",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $3.42",
+      "priceRange": "السعر الحالي: $3.60",
       "exchange": "إدراج جديد",
       "float": "1.76M"
+    },
+    {
+      "symbol": "WFF",
+      "company": "WF Holding Ltd",
+      "date": "2026-12-18",
+      "priceRange": "السعر الحالي: $0.81",
+      "exchange": "إدراج جديد",
+      "float": "3.85M"
+    },
+    {
+      "symbol": "AZI",
+      "company": "Autozi Internet Technology (Global) Ltd",
+      "date": "2026-12-18",
+      "priceRange": "السعر الحالي: $6.00",
+      "exchange": "إدراج جديد",
+      "float": "1.12M"
     },
     {
       "symbol": "CNEY",
@@ -603,23 +1824,15 @@
       "symbol": "MOBX",
       "company": "Mobix Labs Inc",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $1.51",
+      "priceRange": "السعر الحالي: $1.48",
       "exchange": "إدراج جديد",
       "float": "21.30M"
-    },
-    {
-      "symbol": "PARA",
-      "company": "Parabolic Technologies Inc",
-      "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $2.27",
-      "exchange": "إدراج جديد",
-      "float": "430K"
     },
     {
       "symbol": "SNTI",
       "company": "Senti Biosciences Holdings Inc",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $2.49",
+      "priceRange": "السعر الحالي: $2.53",
       "exchange": "إدراج جديد",
       "float": "2.60M"
     },
@@ -627,15 +1840,23 @@
       "symbol": "AIFC",
       "company": "AI Financial Corp",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $2.63",
+      "priceRange": "السعر الحالي: $2.66",
       "exchange": "إدراج جديد",
       "float": "139.24M"
+    },
+    {
+      "symbol": "PARA",
+      "company": "Parabolic Technologies Inc",
+      "date": "2026-12-18",
+      "priceRange": "السعر الحالي: $2.23",
+      "exchange": "إدراج جديد",
+      "float": "430K"
     },
     {
       "symbol": "ALTI",
       "company": "AlTi Global Inc",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $2.07",
+      "priceRange": "السعر الحالي: $2.05",
       "exchange": "إدراج جديد",
       "float": "77.84M"
     },
@@ -643,7 +1864,7 @@
       "symbol": "INHD",
       "company": "Inno Holdings Inc",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $1.93",
+      "priceRange": "السعر الحالي: $1.94",
       "exchange": "إدراج جديد",
       "float": "3.07M"
     },
@@ -656,18 +1877,10 @@
       "float": "8.84M"
     },
     {
-      "symbol": "FTNT",
-      "company": "Fortinet Inc",
-      "date": "2026-12-18",
-      "priceRange": "أبرز تحرك Nasdaq-100 (7.09%)",
-      "exchange": "Nasdaq-100",
-      "float": "604.07M"
-    },
-    {
       "symbol": "CRWD",
       "company": "Crowdstrike Holdings Inc",
       "date": "2026-12-18",
-      "priceRange": "أبرز تحرك Nasdaq-100 (6.97%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (6.94%)",
       "exchange": "Nasdaq-100",
       "float": "1.01B"
     },
@@ -675,49 +1888,57 @@
       "symbol": "APP",
       "company": "Applovin Corp",
       "date": "2026-12-18",
-      "priceRange": "أبرز تحرك Nasdaq-100 (5.96%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (6.89%)",
       "exchange": "Nasdaq-100",
       "float": "272.87M"
     },
     {
-      "symbol": "AXON",
-      "company": "Axon Enterprise Inc",
+      "symbol": "FTNT",
+      "company": "Fortinet Inc",
       "date": "2026-12-18",
-      "priceRange": "أبرز تحرك Nasdaq-100 (5.77%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (6.77%)",
       "exchange": "Nasdaq-100",
-      "float": "77.85M"
-    },
-    {
-      "symbol": "PANW",
-      "company": "Palo Alto Networks Inc",
-      "date": "2026-12-18",
-      "priceRange": "أبرز تحرك Nasdaq-100 (5.69%)",
-      "exchange": "Nasdaq-100",
-      "float": "811.98M"
+      "float": "604.07M"
     },
     {
       "symbol": "CSCO",
       "company": "Cisco Systems Inc",
       "date": "2026-12-18",
-      "priceRange": "أبرز تحرك Nasdaq-100 (5.44%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (5.60%)",
       "exchange": "Nasdaq-100",
       "float": "3.58B"
     },
     {
-      "symbol": "CRWV",
-      "company": "CoreWeave Inc",
+      "symbol": "PANW",
+      "company": "Palo Alto Networks Inc",
       "date": "2026-12-18",
-      "priceRange": "أبرز تحرك Nasdaq-100 (5.31%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (5.57%)",
       "exchange": "Nasdaq-100",
-      "float": "390.78M"
+      "float": "811.98M"
+    },
+    {
+      "symbol": "AXON",
+      "company": "Axon Enterprise Inc",
+      "date": "2026-12-18",
+      "priceRange": "أبرز تحرك Nasdaq-100 (5.26%)",
+      "exchange": "Nasdaq-100",
+      "float": "77.85M"
     },
     {
       "symbol": "PLTR",
       "company": "Palantir Technologies Inc",
       "date": "2026-12-18",
-      "priceRange": "أبرز تحرك Nasdaq-100 (5.12%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (5.08%)",
       "exchange": "Nasdaq-100",
       "float": "2.22B"
+    },
+    {
+      "symbol": "CRWV",
+      "company": "CoreWeave Inc",
+      "date": "2026-12-18",
+      "priceRange": "أبرز تحرك Nasdaq-100 (4.85%)",
+      "exchange": "Nasdaq-100",
+      "float": "390.78M"
     }
   ],
   "earnings": []
