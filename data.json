@@ -1,14 +1,22 @@
 {
   "date": "2026-12-18",
   "ny_date": "2026-12-18",
-  "updated_at": "2026-12-18 | 06:07 PM بتوقيت السعودية (السوق الرسمي (Regular) • بث لحظي ⚡)",
+  "updated_at": "2026-12-18 | 06:09 PM بتوقيت السعودية (السوق الرسمي (Regular) • نبض لحظي ⚡)",
   "session": "السوق الرسمي (Regular)",
   "challenge_started_ts": 1797601763,
   "challenge_started_at": "2026-12-18 | 04:49 PM بتوقيت السعودية",
   "watched_tickers": [
     "SMJF"
   ],
-  "ipo_watch": [],
+  "ipo_watch": [
+    {
+      "symbol": "SNTI",
+      "company": "Senti Biosciences Holdings Inc",
+      "issue_price": 2.14,
+      "float": "2.60M",
+      "status": "⏳ في المزاد (تداول حتى الآن: 22K) — يترقى تلقائياً فور انطلاق السيولة"
+    }
+  ],
   "stocks": [],
   "history": [
     {
@@ -30,11 +38,11 @@
       "target10": 1.387,
       "target20": 1.734,
       "target30": 2.312,
-      "current_price": 1.13,
-      "change_pct": -2.2,
+      "current_price": 1.07,
+      "change_pct": -7.4,
       "max_pct": 2.1,
-      "status": "نشط",
-      "closed": false
+      "status": "ضرب الوقف",
+      "closed": true
     },
     {
       "symbol": "NAMM",
