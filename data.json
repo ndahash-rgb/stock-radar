@@ -1,7 +1,7 @@
 {
   "date": "2026-12-18",
   "ny_date": "2026-12-18",
-  "updated_at": "2026-12-18 | 08:13:56 PM بتوقيت السعودية (السوق الرسمي (Regular) • بث لحظي ⚡)",
+  "updated_at": "2026-12-18 | 08:14:47 PM بتوقيت السعودية (السوق الرسمي (Regular) • نبض لحظي ⚡)",
   "session": "السوق الرسمي (Regular)",
   "challenge_started_ts": 1797601763,
   "challenge_started_at": "2026-12-18 | 04:49 PM بتوقيت السعودية",
@@ -31,7 +31,7 @@
       "macd_bullish": true,
       "red_flag": false,
       "float": "8.22M",
-      "volume": "241K",
+      "volume": "243K",
       "float_rotation": 0.03,
       "r1": 1.92,
       "breakdown_head": 1.92,
@@ -156,8 +156,8 @@
       "target10": 4.23,
       "target20": 5.287,
       "target30": 7.05,
-      "current_price": 4.04,
-      "change_pct": 14.6,
+      "current_price": 4.05,
+      "change_pct": 14.9,
       "max_pct": 17.7,
       "status": "نشط (ربح محجوز +7.5%)",
       "closed": false
