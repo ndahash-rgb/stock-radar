@@ -1,7 +1,7 @@
 {
   "date": "2026-12-18",
   "ny_date": "2026-12-18",
-  "updated_at": "2026-12-18 | 06:50 PM بتوقيت السعودية (السوق الرسمي (Regular) • بث لحظي ⚡)",
+  "updated_at": "2026-12-18 | 06:52 PM بتوقيت السعودية (السوق الرسمي (Regular))",
   "session": "السوق الرسمي (Regular)",
   "challenge_started_ts": 1797601763,
   "challenge_started_at": "2026-12-18 | 04:49 PM بتوقيت السعودية",
@@ -12,9 +12,16 @@
     {
       "symbol": "COOT",
       "company": "Australian Oilseeds Holdings Limited",
-      "issue_price": 1.07,
+      "issue_price": 1.11,
       "float": "440K",
-      "status": "🔥 بدأ التداول الحي الآن عند $1.07 (271K)"
+      "status": "🔥 بدأ التداول الحي الآن عند $1.11 (364K)"
+    },
+    {
+      "symbol": "SNTI",
+      "company": "Senti Biosciences Holdings Inc",
+      "issue_price": 2.07,
+      "float": "2.60M",
+      "status": "⏳ في المزاد (تداول حتى الآن: 28K) — يترقى تلقائياً فور انطلاق السيولة"
     }
   ],
   "stocks": [],
@@ -38,8 +45,8 @@
       "target10": 4.23,
       "target20": 5.287,
       "target30": 7.05,
-      "current_price": 3.5,
-      "change_pct": -0.7,
+      "current_price": 3.49,
+      "change_pct": -1.0,
       "max_pct": 6.7,
       "status": "نشط",
       "closed": false
@@ -113,8 +120,8 @@
       "target10": 1.897,
       "target20": 2.372,
       "target30": 3.162,
-      "current_price": 1.58,
-      "change_pct": -0.1,
+      "current_price": 1.57,
+      "change_pct": -0.7,
       "max_pct": 3.1,
       "status": "نشط",
       "closed": false
@@ -185,7 +192,7 @@
     },
     {
       "symbol": "VOO",
-      "title": "3 دروس في الاستثمار أتمنى لو كنت قد تعلمتها قبل 10 سنوات",
+      "title": "3 دروس في الاستثمار أتمنى لو تعلمتها منذ 10 سنوات",
       "title_en": "3 Investing Lessons I Wish I'd Learned 10 Years Ago",
       "sentiment": "positive",
       "publisher": "The Motley Fool",
@@ -194,7 +201,7 @@
     },
     {
       "symbol": "NVDA",
-      "title": "علّمتني Nvidia أن أحب البيع",
+      "title": "علمتني نفيديا أن أحب البيع",
       "title_en": "Nvidia Taught Me to Love Selling",
       "sentiment": "neutral",
       "publisher": "The Motley Fool",
@@ -230,7 +237,7 @@
     },
     {
       "symbol": "OCC",
-      "title": "3 أشياء يجب معرفتها عن الأرباح الفصلية للربع الرابع لشركة Optical Cable",
+      "title": "3 أشياء يجب معرفتها حول السؤال الرابع حول الكابلات الضوئية",
       "title_en": "3 Things to Know About Optical Cable's Q4",
       "sentiment": "positive",
       "publisher": "The Motley Fool",
@@ -239,7 +246,7 @@
     },
     {
       "symbol": "WOLF",
-      "title": "لماذا ارتفع سهم Wolfspeed هذا الأسبوع، ولماذا سأنتظر",
+      "title": "لماذا ارتفع سهم Wolfspeed هذا الأسبوع، ولماذا أنتظر",
       "title_en": "Why Wolfspeed Stock Soared This Week, and Why I'd Wait",
       "sentiment": "neutral",
       "publisher": "The Motley Fool",
@@ -320,7 +327,7 @@
     },
     {
       "symbol": "OGI",
-      "title": "3 أشياء يجب معرفتها عن الربع الرابع من أورغانيغرام",
+      "title": "3 أشياء يجب معرفتها حول سؤال Organigram Q4",
       "title_en": "3 Things to Know About Organigram's Q4",
       "sentiment": "neutral",
       "publisher": "The Motley Fool",
@@ -356,7 +363,7 @@
     },
     {
       "symbol": "TLRY",
-      "title": "ستستحوذ Tilray Brands على أعمال Carlsberg الكندية، لتصبح رابع أكبر شركة تخمير في كندا وتزيد من أعمالها العالمية في مجال المشروبات إلى أكثر من 500 مليون دولار أمريكي من الإيرادات السنوية المتوقعة في 25 دولة وأربع قارات",
+      "title": "Tilray Brands تستحوذ على الأعمال الكندية لشركة Carlsberg، لتصبح رابع أكبر شركة لصناعة البيرة في كندا وتنمي أعمالها العالمية في مجال المشروبات إلى أكثر من 500 مليون دولار أمريكي من الإيرادات السنوية المتوقعة في 25 دولة وأربع قارات",
       "title_en": "Tilray Brands to Acquire Carlsberg’s Canadian Business, Becoming Canada's Fourth-Largest Brewer and Growing Its Global Beverage Business to Over US$500 Million in Expected Annualized Revenue Across 25 Countries and Four Continents",
       "sentiment": "positive",
       "publisher": "GlobeNewswire Inc.",
@@ -365,7 +372,7 @@
     },
     {
       "symbol": "DASTY",
-      "title": "تم تصنيف Medidata كشركة رائدة في تقييم PEAK Matrix® لمنصات البيانات والتحليلات السريرية (D&A) في مجال علوم الحياة لعام 2026 وحصلت على لقب \"الأداء النجمي\" في تقييم PEAK Matrix® لمنتجات تسجيل البيانات الإلكترونية (EDC) في مجال علوم الحياة لعام 2026",
+      "title": "تم تسمية Medidata كشركة رائدة في منصات البيانات والتحليلات السريرية لعلوم الحياة (D&A) لعام 2026 التابعة لمجموعة Everest Group PEAK Matrix® وحصلت على تصنيف \"Star Performance\" في منتجات التقاط البيانات الإلكترونية لعلوم الحياة (EDC) لعام 2026 PEAK Matrix® Assessment®",
       "title_en": "Medidata Named a Leader in Everest Group’s 2026 Life Sciences Clinical Data & Analytics (D&A) Platforms PEAK Matrix® and Earns “Star Performer” Designation in 2026 Life Sciences Electronic Data Capture (EDC) Products PEAK Matrix® Assessment®",
       "sentiment": "neutral",
       "publisher": "GlobeNewswire Inc.",
@@ -405,7 +412,7 @@
       "symbol": "JUNS",
       "company": "Jupiter Neurosciences Inc",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $4.17",
+      "priceRange": "السعر الحالي: $4.02",
       "exchange": "إدراج جديد",
       "float": "910K"
     },
@@ -421,7 +428,7 @@
       "symbol": "BDRX",
       "company": "Biodexa Pharmaceuticals Plc ADR",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $1.73",
+      "priceRange": "السعر الحالي: $1.69",
       "exchange": "إدراج جديد",
       "float": "932.64M"
     },
@@ -429,7 +436,7 @@
       "symbol": "TKLF",
       "company": "Tokyo Lifestyle Co Ltd ADR",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $2.35",
+      "priceRange": "السعر الحالي: $2.40",
       "exchange": "إدراج جديد",
       "float": "4.00M"
     },
@@ -437,7 +444,7 @@
       "symbol": "WFF",
       "company": "WF Holding Ltd",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $0.79",
+      "priceRange": "السعر الحالي: $0.78",
       "exchange": "إدراج جديد",
       "float": "3.85M"
     },
@@ -450,20 +457,28 @@
       "float": "7.57M"
     },
     {
-      "symbol": "CGTL",
-      "company": "Creative Global Technology Holdings Ltd",
-      "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $2.03",
-      "exchange": "إدراج جديد",
-      "float": "1.10M"
-    },
-    {
       "symbol": "BGLC",
       "company": "BioNexus Gene Lab Corp",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $0.80",
+      "priceRange": "السعر الحالي: $0.81",
       "exchange": "إدراج جديد",
       "float": "1.85M"
+    },
+    {
+      "symbol": "EUDA",
+      "company": "Euda Health Holdings Limited",
+      "date": "2026-12-18",
+      "priceRange": "السعر الحالي: $3.20",
+      "exchange": "إدراج جديد",
+      "float": "1.76M"
+    },
+    {
+      "symbol": "CGTL",
+      "company": "Creative Global Technology Holdings Ltd",
+      "date": "2026-12-18",
+      "priceRange": "السعر الحالي: $2.02",
+      "exchange": "إدراج جديد",
+      "float": "1.10M"
     },
     {
       "symbol": "MOBX",
@@ -474,74 +489,66 @@
       "float": "21.30M"
     },
     {
-      "symbol": "EUDA",
-      "company": "Euda Health Holdings Limited",
+      "symbol": "ZNB",
+      "company": "Zeta Network Group",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $2.90",
+      "priceRange": "السعر الحالي: $1.53",
       "exchange": "إدراج جديد",
-      "float": "1.76M"
+      "float": "620K"
+    },
+    {
+      "symbol": "ALPS",
+      "company": "ALPS Group Inc",
+      "date": "2026-12-18",
+      "priceRange": "السعر الحالي: $1.50",
+      "exchange": "إدراج جديد",
+      "float": "9.69M"
+    },
+    {
+      "symbol": "AZI",
+      "company": "Autozi Internet Technology (Global) Ltd",
+      "date": "2026-12-18",
+      "priceRange": "السعر الحالي: $5.22",
+      "exchange": "إدراج جديد",
+      "float": "1.12M"
     },
     {
       "symbol": "ATER",
       "company": "Aterian Inc",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $3.45",
+      "priceRange": "السعر الحالي: $3.48",
       "exchange": "إدراج جديد",
       "float": "198.08M"
+    },
+    {
+      "symbol": "GSIW",
+      "company": "Garden Stage Ltd",
+      "date": "2026-12-18",
+      "priceRange": "السعر الحالي: $12.89",
+      "exchange": "إدراج جديد",
+      "float": "1.46M"
     },
     {
       "symbol": "WBUY",
       "company": "Webuy Global Ltd",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $0.55",
+      "priceRange": "السعر الحالي: $0.54",
       "exchange": "إدراج جديد",
       "float": "2.54M"
     },
     {
-      "symbol": "GRSD",
-      "company": "Grandstand Ltd",
+      "symbol": "PARA",
+      "company": "Parabolic Technologies Inc",
       "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $0.34",
+      "priceRange": "السعر الحالي: $2.05",
       "exchange": "إدراج جديد",
-      "float": "20.51M"
-    },
-    {
-      "symbol": "NMRA",
-      "company": "Neumora Therapeutics Inc",
-      "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $0.25",
-      "exchange": "إدراج جديد",
-      "float": "79.62M"
-    },
-    {
-      "symbol": "ZNB",
-      "company": "Zeta Network Group",
-      "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $1.38",
-      "exchange": "إدراج جديد",
-      "float": "620K"
-    },
-    {
-      "symbol": "COOT",
-      "company": "Australian Oilseeds Holdings Limited",
-      "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $1.10",
-      "exchange": "إدراج جديد",
-      "float": "49.30M"
-    },
-    {
-      "symbol": "AIFC",
-      "company": "AI Financial Corp",
-      "date": "2026-12-18",
-      "priceRange": "السعر الحالي: $2.37",
-      "exchange": "إدراج جديد",
-      "float": "139.24M"
+      "float": "430K"
     },
     {
       "symbol": "FTNT",
       "company": "Fortinet Inc",
       "date": "2026-12-18",
-      "priceRange": "أبرز تحرك Nasdaq-100 (8.60%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (8.97%)",
       "exchange": "Nasdaq-100",
       "float": "604.07M"
     },
@@ -549,7 +556,7 @@
       "symbol": "CRWD",
       "company": "Crowdstrike Holdings Inc",
       "date": "2026-12-18",
-      "priceRange": "أبرز تحرك Nasdaq-100 (8.45%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (8.92%)",
       "exchange": "Nasdaq-100",
       "float": "1.01B"
     },
@@ -557,7 +564,7 @@
       "symbol": "PANW",
       "company": "Palo Alto Networks Inc",
       "date": "2026-12-18",
-      "priceRange": "أبرز تحرك Nasdaq-100 (7.77%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (7.86%)",
       "exchange": "Nasdaq-100",
       "float": "811.98M"
     },
@@ -565,7 +572,7 @@
       "symbol": "APP",
       "company": "Applovin Corp",
       "date": "2026-12-18",
-      "priceRange": "أبرز تحرك Nasdaq-100 (6.61%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (6.69%)",
       "exchange": "Nasdaq-100",
       "float": "272.87M"
     },
@@ -573,7 +580,7 @@
       "symbol": "PLTR",
       "company": "Palantir Technologies Inc",
       "date": "2026-12-18",
-      "priceRange": "أبرز تحرك Nasdaq-100 (5.19%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (5.25%)",
       "exchange": "Nasdaq-100",
       "float": "2.22B"
     },
@@ -581,7 +588,7 @@
       "symbol": "CRWV",
       "company": "CoreWeave Inc",
       "date": "2026-12-18",
-      "priceRange": "أبرز تحرك Nasdaq-100 (4.47%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (4.50%)",
       "exchange": "Nasdaq-100",
       "float": "390.78M"
     },
@@ -597,7 +604,7 @@
       "symbol": "TMUS",
       "company": "T-Mobile US Inc",
       "date": "2026-12-18",
-      "priceRange": "أبرز تحرك Nasdaq-100 (3.65%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (3.74%)",
       "exchange": "Nasdaq-100",
       "float": "455.03M"
     }
