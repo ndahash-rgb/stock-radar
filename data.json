@@ -1,7 +1,7 @@
 {
   "date": "2026-12-18",
   "ny_date": "2026-12-18",
-  "updated_at": "2026-12-18 | 06:34 PM بتوقيت السعودية (السوق الرسمي (Regular) • بث لحظي ⚡)",
+  "updated_at": "2026-12-18 | 06:36 PM بتوقيت السعودية (السوق الرسمي (Regular) • بث لحظي ⚡)",
   "session": "السوق الرسمي (Regular)",
   "challenge_started_ts": 1797601763,
   "challenge_started_at": "2026-12-18 | 04:49 PM بتوقيت السعودية",
@@ -21,7 +21,7 @@
       "company": "Australian Oilseeds Holdings Limited",
       "issue_price": 0.89,
       "float": "440K",
-      "status": "🔥 بدأ التداول الحي الآن عند $0.89 (127K)"
+      "status": "🔥 بدأ التداول الحي الآن عند $0.89 (131K)"
     }
   ],
   "stocks": [],
@@ -45,8 +45,8 @@
       "target10": 4.23,
       "target20": 5.287,
       "target30": 7.05,
-      "current_price": 3.59,
-      "change_pct": 1.8,
+      "current_price": 3.5,
+      "change_pct": -0.7,
       "max_pct": 6.7,
       "status": "نشط",
       "closed": false
