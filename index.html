@@ -1569,8 +1569,8 @@
           <div id="fighterAiCard" class="fighter-card gemini-side">
             <div class="fighter-head">
               <div>
-                <div class="fighter-name">🤖 جيميناي (ولادة الموجة 1 + كمين الموجة 2)</div>
-                <div class="fighter-sub">ولادة الموجة 1 + كمين الموجة 2 • وقف -4.5% • أهداف 15%/30%/60%</div>
+                <div class="fighter-name">🤖 جيميناي v4.5 (موجة 1 + كمين موجة 2 + تدوير فلوت)</div>
+                <div class="fighter-sub">وقف مرن (-6% تحت $1.50 / -4.5% فوقه) • أهداف 15%/30%/60% • طرد بارد 45د</div>
               </div>
               <span id="aiBulletsBadge" class="badge b-gemini">المقاعد المفتوحة: 0 / 3</span>
             </div>
@@ -1613,7 +1613,7 @@
       <!-- قناصات جيميناي النشطة حالياً -->
       <div class="section-heading-bar">
         <strong style="color:#fff;font-size:0.94rem;">🎯 رادار جيميناي النشط حالياً (معيار A/A+ فقط • 3 مقاعد مفتوحة دوّارة بلا سقف يومي)</strong>
-        <span style="font-size:0.77rem;color:var(--cyan);">زناد مزدوج بنبض 15د حي: ولادة الموجة 1 (فوليوم 5د 3.2x+) أو كمين الموجة 2 فوق VWAP</span>
+        <span style="font-size:0.77rem;color:var(--cyan);">v4.5 بثلاثة زنادات حية: ولادة الموجة 1 (2.8x+) • كمين الموجة 2 • علم تدوير الفلوت فوق VWAP</span>
       </div>
       <div id="aiRadarList" class="cards-grid" style="margin-bottom:18px;"></div>
 
@@ -1625,7 +1625,7 @@
           <button type="button" class="filter-btn" data-filter="wins">🏆 النجاح (<span id="ahf-wins">0</span>)</button>
           <button type="button" class="filter-btn" data-filter="neutral">🛡️ تعادل/محايد (<span id="ahf-neu">0</span>)</button>
           <button type="button" class="filter-btn" data-filter="active">🔵 نشط (<span id="ahf-act">0</span>)</button>
-          <button type="button" class="filter-btn" data-filter="stop">🛑 وقف -4.5% (<span id="ahf-stop">0</span>)</button>
+          <button type="button" class="filter-btn" data-filter="stop">🛑 ضرب الوقف (<span id="ahf-stop">0</span>)</button>
         </div>
       </div>
       <div id="aiHistList" class="perf-grouped-wrap"></div>
@@ -2276,7 +2276,7 @@
     function getTrackMeta(track) {
       if (track === "pivot") return { cls: "b-pivot", icon: "🟢 ارتكاز", plain: "ارتكاز" };
       if (track === "spark") return { cls: "b-spark", icon: "🟣 شرارة / طرح", plain: "شرارة / طرح" };
-      if (track === "gemini") return { cls: "b-gemini", icon: "🤖 كمين الموجة 2", plain: "كمين جيميناي" };
+      if (track === "gemini") return { cls: "b-gemini", icon: "🤖 قناص جيميناي", plain: "قناص جيميناي" };
       return { cls: "b-mom", icon: "🟠 زخم", plain: "زخم" };
     }
 
@@ -2621,7 +2621,7 @@
         const pct = ((stp - ref) / ref) * 100;
         if (pct >= -20 && pct <= -2) return Number(pct.toFixed(1));
       }
-      if (h.track === "gemini") return -4.5;
+      if (h.track === "gemini") return (ref > 0 && ref < 1.50) ? -6.0 : -4.5;
       return (h.track === "momentum" || h.track === "spark") ? -6.0 : -8.0;
     }
 
@@ -2705,7 +2705,7 @@
       const stRaw = String(h.status || "");
       const neutralTxt = stRaw.includes("تأمين")
         ? "🛡️ محايد (تأمين الدخول 0%)"
-        : (stRaw.includes("المدة") ? "⚪ محايد (انتهت المدة)" : "⚪ محايد (انتهى اليوم)");
+        : (stRaw.includes("مقعد بارد") ? `⏱️ ${stRaw}` : (stRaw.includes("المدة") ? "⚪ محايد (انتهت المدة)" : "⚪ محايد (انتهى اليوم)"));
       const activeTxt = stRaw.includes("ربح محجوز") ? `💰 ${stRaw}` : ((h.be_armed || stRaw.includes("مؤمّن")) ? "🛡️ نشط (مؤمّن عند الدخول)" : "🔵 نشط");
       const badgeMap = isGemini ? {
         t30: ["b-t30", "🔥 حقق هدف 60%"],
@@ -3217,7 +3217,7 @@
                   <div>
                     <div class="sym-row">
                       <span class="sym">${esc(s.symbol)}</span>
-                      <span class="badge b-gemini">${s.early_5m_ignition ? "🚀 ولادة الموجة 1" : "🎯 كمين الموجة 2"}</span>
+                      <span class="badge b-gemini">${s.trigger_mode === "squeeze_flag" ? "💥 علم تدوير الفلوت" : (s.early_5m_ignition ? "🚀 ولادة الموجة 1" : "🎯 كمين الموجة 2")}</span>
                       ${s.grade ? `<span class="badge b-wins">🏅 ${esc(s.grade)}</span>` : ""}
                       ${s.confidence_pct ? `<span class="badge b-conf">${esc(s.confidence_pct)}%</span>` : ""}
                       ${s.short_squeeze ? `<span class="badge b-stop">🔥 شورت مضغوط</span>` : ""}
@@ -3244,7 +3244,7 @@
 
                 <div class="levels-grid">
                   <div class="lvl-box"><span class="lbl">الدخول</span><span class="val" style="color:#38bdf8;">${fmtPrice(s.entry)}</span></div>
-                  <div class="lvl-box"><span class="lbl">وقف -4.5%</span><span class="val" style="color:#f87171;">${fmtPrice(s.stop)}</span></div>
+                  <div class="lvl-box"><span class="lbl">وقف ${esc(s.stop_pct_label || (Number(s.entry || s.price || 0) < 1.5 ? "-6.0%" : "-4.5%"))}</span><span class="val" style="color:#f87171;">${fmtPrice(s.stop)}</span></div>
                   <div class="lvl-box"><span class="lbl">+15%</span><span class="val" style="color:#2dd4bf;">${fmtPrice(t15)}</span></div>
                   <div class="lvl-box"><span class="lbl">+30%</span><span class="val" style="color:#34d399;">${fmtPrice(t30)}</span></div>
                   <div class="lvl-box"><span class="lbl">+60%</span><span class="val" style="color:#d8b4fe;">${fmtPrice(t60)}</span></div>
@@ -3471,7 +3471,7 @@
           "الإجمالي الصافي ($)": Number(uCh.totalPnl.toFixed(2))
         },
         {
-          "المتنافس": "جيميناي (ولادة الموجة 1 + كمين الموجة 2)",
+          "المتنافس": "جيميناي v4.5 (موجة 1 + موجة 2 + تدوير فلوت)",
           "إجمالي الصفقات": aCh.total,
           "الرابح": aCh.wins,
           "ضرب الوقف": aCh.stops,
@@ -3495,11 +3495,11 @@
             "وقت الرصد": h.scanned_at || "",
             "فترة السوق": h.session_label || getTradeSessionPlain(h),
             "الرمز": h.symbol || "",
-            "الاستراتيجية": "قناص جيميناي المزدوج (موجة 1 + موجة 2)",
+            "الاستراتيجية": "قناص جيميناي v4.5 (موجة 1 + موجة 2 + تدوير فلوت)",
             "الحالة": h.status || "",
             "سعر الإشارة": h.signal_price ?? "",
             "سعر الدخول": h.entry ?? "",
-            "الوقف (-4.5% / متحرك)": h.stop ?? "",
+            "الوقف (-6% / -4.5% / متحرك)": h.stop ?? "",
             "هدف +15%": h.target10 ?? "",
             "هدف +30%": h.target20 ?? "",
             "هدف +60%": h.target30 ?? "",

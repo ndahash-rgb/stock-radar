@@ -300,8 +300,9 @@ def format_new_signal_alert(s, is_ai=False):
     sym = _esc_tg(s.get("symbol", ""))
     trk = s.get("track", "")
     if is_ai or trk == "gemini":
-        mode_lbl = "ولادة الموجة 1 🚀" if s.get("early_5m_ignition") else "كمين الموجة 2 🎯"
-        header = f"🤖 <b>قناص جيميناي ({mode_lbl}) — {sym}</b>"
+        t_mode = s.get("trigger_mode") or ("wave1" if s.get("early_5m_ignition") else "wave2")
+        mode_lbl = "ولادة الموجة 1 🚀" if t_mode == "wave1" else ("علم تدوير الفلوت 💥" if t_mode == "squeeze_flag" else "كمين الموجة 2 🎯")
+        header = f"🤖 <b>قناص جيميناي v4.5 ({mode_lbl}) — {sym}</b>"
         t_labels = ("+15%", "+30%", "+60%")
     elif trk == "spark":
         if s.get("is_ipo_today"):
@@ -353,7 +354,7 @@ def format_status_milestone_alert(h, is_ai=False):
     curr = h.get("current_price", "—")
     max_p = h.get("max_pct", 0)
     who = "🤖 جيميناي" if is_ai else "👤 رادارك"
-    icon = "🏆" if "حقق هدف" in st else ("💰" if ("حجز ربح" in st or "ربح محجوز" in st) else "🛑")
+    icon = "🏆" if "حقق هدف" in st else ("💰" if ("حجز ربح" in st or "ربح محجوز" in st) else ("⏱️" if "مقعد بارد" in st else "🛑"))
     return (
         f"{icon} <b>تحديث صفقة ({who}) — {sym}</b>\n"
         f"الحالة الجديدة: <b>{st}</b>\n"
@@ -406,7 +407,7 @@ def diff_and_notify(prev_data, new_data):
                 continue
             old_st = old_st_map[(sym, d_k)]
             new_st = str(h.get("status") or "")
-            if new_st != old_st and any(tag in new_st for tag in ("حقق هدف", "حجز ربح", "ضرب الوقف")):
+            if new_st != old_st and any(tag in new_st for tag in ("حقق هدف", "حجز ربح", "ضرب الوقف", "مقعد بارد")):
                 changed = True
                 if claim_alert_once(f"MILE_{tag_side}:{d_k}:{sym}:{new_st}"):
                     send_telegram_message(format_status_milestone_alert(h, is_ai=is_ai_flag))
@@ -729,7 +730,7 @@ def run_fast_hot_pulse(curr_data, session):
             hw_lock = scanner.AI_HALFWAY_PROFIT_PCT
             fl1_pct = scanner.AI_TRAIL_FLOOR_T1_PCT
             fl2_pct = scanner.AI_TRAIL_FLOOR_T2_PCT
-            stop_m = scanner.AI_STOP_MULT
+            stop_m = scanner.get_ai_stop_mult(base)
             l1, l2, l3 = "حقق هدف 15%", "حقق هدف 30%", "حقق هدف 60%"
         elif is_spk:
             be_pct = scanner.BREAKEVEN_TRIGGER_PCT
@@ -804,8 +805,21 @@ def run_fast_hot_pulse(curr_data, session):
             else:
                 h["status"] = "نشط (مؤمّن)"
         elif tick <= orig_stop:
+            h["current_price"] = orig_stop
+            h["change_pct"] = round(((orig_stop - base) / base) * 100.0, 1)
             h["status"] = "ضرب الوقف"
             h["stop"] = orig_stop
+            h["closed"] = True
+        elif (
+            is_ai
+            and scode == "regular"
+            and not h.get("be_armed")
+            and h.get("scanned_ts")
+            and ((now_t - float(h.get("scanned_ts") or now_t)) / 60.0) >= scanner.AI_STALE_EVICT_MINS
+            and max_p < scanner.AI_STALE_MAX_PEAK_PCT
+            and pct_now <= scanner.AI_STALE_EXIT_CHG_PCT
+        ):
+            h["status"] = f"محايد (إخلاء مقعد بارد {pct_now:+.1f}%)"
             h["closed"] = True
 
         if str(h.get("status") or "") != old_status:
