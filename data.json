@@ -1,18 +1,18 @@
 {
-  "acct_engine_version": "v4.8",
+  "acct_engine_version": "v4.9",
   "date": "2026-12-19",
   "ny_date": "2026-12-19",
-  "updated_at": "2026-12-19 | 07:50:56 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "updated_at": "2026-12-19 | 08:09:13 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "07:51:58 PM",
+    "updated_at": "08:10:05 PM",
     "session_code": "closed",
     "source": "Finviz Elite + TradingView Live",
     "bullish": [
       {
         "symbol": "JUNS",
-        "exchange": "",
+        "exchange": "NASDAQ",
         "company": "Jupiter Neurosciences Inc",
         "sector": "Healthcare",
         "price": 3.2,
@@ -54,7 +54,7 @@
       },
       {
         "symbol": "NWCL",
-        "exchange": "",
+        "exchange": "NASDAQ",
         "company": "Newcleo plc",
         "sector": "Industrials",
         "price": 3.55,
@@ -68,7 +68,7 @@
       },
       {
         "symbol": "LIS",
-        "exchange": "",
+        "exchange": "NASDAQ",
         "company": "LIS Technologies Inc",
         "sector": "Energy",
         "price": 13.98,
@@ -124,7 +124,7 @@
       },
       {
         "symbol": "AIFC",
-        "exchange": "",
+        "exchange": "NASDAQ",
         "company": "AI Financial Corp",
         "sector": "Technology",
         "price": 2.86,
@@ -138,7 +138,7 @@
       },
       {
         "symbol": "NTH",
-        "exchange": "",
+        "exchange": "NYSE",
         "company": "Nth Cycle Holdings Inc",
         "sector": "Basic Materials",
         "price": 3.27,
@@ -152,7 +152,7 @@
       },
       {
         "symbol": "LIS",
-        "exchange": "",
+        "exchange": "NASDAQ",
         "company": "LIS Technologies Inc",
         "sector": "Energy",
         "price": 13.98,
@@ -180,7 +180,7 @@
       },
       {
         "symbol": "ZJYL",
-        "exchange": "",
+        "exchange": "NASDAQ",
         "company": "Jin Medical International Ltd",
         "sector": "Healthcare",
         "price": 5.85,
@@ -194,7 +194,7 @@
       },
       {
         "symbol": "GSHR",
-        "exchange": "",
+        "exchange": "NASDAQ",
         "company": "Gesher Acquisition Corp II",
         "sector": "Financial",
         "price": 15.0,
@@ -250,14 +250,14 @@
       },
       {
         "symbol": "ANT",
-        "exchange": "",
+        "exchange": "NASDAQ",
         "company": "Anthropic PBC",
         "sector": "Technology",
         "price": 155.07,
         "change_pct": 12.78,
         "volume": "565.76M",
         "vol_num": 565759254,
-        "float": "—",
+        "float": "7.58B",
         "mcap": "2.07M",
         "signal": "New High",
         "signal_ar": "قمة جديدة"
@@ -278,7 +278,7 @@
       },
       {
         "symbol": "NIVF",
-        "exchange": "",
+        "exchange": "NASDAQ",
         "company": "NewGen Global Ltd",
         "sector": "Healthcare",
         "price": 0.02,
@@ -320,7 +320,7 @@
       },
       {
         "symbol": "CDT",
-        "exchange": "",
+        "exchange": "NASDAQ",
         "company": "CDT Equity Inc",
         "sector": "Healthcare",
         "price": 0.02,
@@ -355,14 +355,14 @@
         "change_pct": -1.47,
         "volume": "136.74M",
         "vol_num": 136737146,
-        "float": "—",
+        "float": "525.91M",
         "mcap": "30.20B",
         "signal": "Unusual Volume",
         "signal_ar": "سيولة شاذة"
       },
       {
         "symbol": "JUNS",
-        "exchange": "",
+        "exchange": "NASDAQ",
         "company": "Jupiter Neurosciences Inc",
         "sector": "Healthcare",
         "price": 3.2,
@@ -404,7 +404,7 @@
       },
       {
         "symbol": "GSHR",
-        "exchange": "",
+        "exchange": "NASDAQ",
         "company": "Gesher Acquisition Corp II",
         "sector": "Financial",
         "price": 15.0,
@@ -476,7 +476,7 @@
     "bearish": [
       {
         "symbol": "HCAI",
-        "exchange": "",
+        "exchange": "NASDAQ",
         "company": "Huachen AI Parking Management Technology Holding Co Ltd",
         "sector": "Industrials",
         "price": 0.16,
@@ -616,7 +616,7 @@
       },
       {
         "symbol": "YMAT",
-        "exchange": "",
+        "exchange": "NASDAQ",
         "company": "J-Star Holding Co Ltd",
         "sector": "Basic Materials",
         "price": 1.25,
@@ -630,7 +630,7 @@
       },
       {
         "symbol": "HCAI",
-        "exchange": "",
+        "exchange": "NASDAQ",
         "company": "Huachen AI Parking Management Technology Holding Co Ltd",
         "sector": "Industrials",
         "price": 0.16,
@@ -798,7 +798,7 @@
       },
       {
         "symbol": "AXG",
-        "exchange": "",
+        "exchange": "NASDAQ",
         "company": "Solowin Holdings",
         "sector": "Financial",
         "price": 0.56,
@@ -854,7 +854,7 @@
       },
       {
         "symbol": "CDT",
-        "exchange": "",
+        "exchange": "NASDAQ",
         "company": "CDT Equity Inc",
         "sector": "Healthcare",
         "price": 0.02,
@@ -1381,6 +1381,9 @@
       "float": "4.56M",
       "volume": "679K",
       "float_rotation": 0.15,
+      "float_vel_1m_pct": 0.0,
+      "float_vel_3m_pct": 0.0,
+      "velocity_ignition_1m": false,
       "r1": 1.244,
       "breakdown_head": null,
       "former_runner": true,
@@ -1392,7 +1395,7 @@
       "target20": 1.377,
       "target30": 1.632,
       "sector": "Process Industries",
-      "scanned_at": "07:51 PM",
+      "scanned_at": "08:09 PM",
       "news": [
         {
           "title": "ارتفعت شركة Connexa Sports Technologies بنسبة 32% بعد ساعات العمل في استثمار بقيمة 100 مليون دولار في سلسلة الكتل وإعادة تسمية العلامة التجارية إلى AiRWA",
@@ -1461,6 +1464,9 @@
       "float": "2.41M",
       "volume": "443K",
       "float_rotation": 0.19,
+      "float_vel_1m_pct": 0.0,
+      "float_vel_3m_pct": 0.0,
+      "velocity_ignition_1m": false,
       "r1": 5.76,
       "breakdown_head": 5.76,
       "former_runner": true,
@@ -1472,7 +1478,7 @@
       "target20": 6.932,
       "target30": 8.216,
       "sector": "Health Technology",
-      "scanned_at": "07:51 PM",
+      "scanned_at": "08:09 PM",
       "news": [],
       "short_avail": "150K",
       "short_avail_num": 150000,
@@ -1516,6 +1522,9 @@
       "float": "3.58M",
       "volume": "701K",
       "float_rotation": 0.13,
+      "float_vel_1m_pct": 0.0,
+      "float_vel_3m_pct": 0.0,
+      "velocity_ignition_1m": false,
       "r1": 3.3,
       "breakdown_head": null,
       "former_runner": true,
@@ -1527,7 +1536,7 @@
       "target20": 4.077,
       "target30": 4.832,
       "sector": "Retail Trade",
-      "scanned_at": "07:51 PM",
+      "scanned_at": "08:09 PM",
       "news": [
         {
           "title": "أصبحت طاقة الشبكة بمثابة عنق الزجاجة لمراكز بيانات الذكاء الاصطناعي",
@@ -1580,6 +1589,9 @@
       "float": "2.67M",
       "volume": "106K",
       "float_rotation": 0.04,
+      "float_vel_1m_pct": 0.0,
+      "float_vel_3m_pct": 0.0,
+      "velocity_ignition_1m": false,
       "r1": 0.84,
       "breakdown_head": 0.84,
       "former_runner": true,
@@ -1591,7 +1603,7 @@
       "target20": 0.757,
       "target30": 0.898,
       "sector": "Health Technology",
-      "scanned_at": "07:51 PM",
+      "scanned_at": "08:09 PM",
       "news": [
         {
           "title": "شركة Purple Biotech ستقدم بيانات ما قبل السريرية جديدة من منصة CAPTN-3 للأجسام المضادة ثلاثية النوعية في المؤتمر السنوي للجمعية الأوروبية لعلم الأورام الطبية والأورام المناعية (ESMO-IO) لعام 2025",
@@ -1659,6 +1671,9 @@
       "float": "1.27M",
       "volume": "98K",
       "float_rotation": 0.08,
+      "float_vel_1m_pct": 0.0,
+      "float_vel_3m_pct": 0.0,
+      "velocity_ignition_1m": false,
       "r1": 0.678,
       "breakdown_head": 0.678,
       "former_runner": true,
@@ -1670,7 +1685,7 @@
       "target20": 0.801,
       "target30": 0.949,
       "sector": "Commercial Services",
-      "scanned_at": "07:51 PM",
+      "scanned_at": "08:09 PM",
       "news": [
         {
           "title": "ستقوم FCHL بتوحيد الأسهم في 3 ديسمبر 2026",
@@ -1742,6 +1757,8 @@
       "volume": "767K",
       "dollar_vol": 2998070.7,
       "float_rotation": 0.46,
+      "float_vel_1m_pct": 0.0,
+      "float_vel_3m_pct": 0.0,
       "former_runner": true,
       "max_spike": 112.0,
       "ce_exchange": "nasdaq",
@@ -1755,7 +1772,7 @@
       "confidence_grade": "A+ (علم انفجار وتدوير فلوت)",
       "forecast": "يدور السهم فلوته الشحيح بسرعة عالية (46% اليوم) متماسكاً في علم ضيق قرب EMA9 ($3.853) وVWAP ($3.465) وقرب قمة الجلسة؛ يستهدف اختراق الموجة التالية نحو $4.497 (+15%) ثم $5.083 (+30%) و$6.256 (+60%) بوقف $3.734 (-4.5%).",
       "sector": "Health Services",
-      "scanned_at": "07:51 PM",
+      "scanned_at": "08:09 PM",
       "news": [
         {
           "title": "شركة EUDA Health التابعة لشركة Melana International تفوز بجوائز SME100 لعام 2026 في سنغافورة",
@@ -1790,8 +1807,8 @@
   ],
   "ai_history": [],
   "gemini_reference": {
-    "engine_version": "Gemini Triple-Sniper v4.8",
-    "updated_at": "2026-12-19 | 07:50:56 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+    "engine_version": "Gemini Triple-Sniper v4.9",
+    "updated_at": "2026-12-19 | 08:09:13 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -1803,6 +1820,10 @@
       "crowd_5m_dvol_reg": 28000.0,
       "crowd_15m_dvol_reg": 65000.0,
       "batch_5m_prefetched_tickers": 54,
+      "indexed_floats_count": 2978,
+      "confirmed_floats_count": 2816,
+      "tape_ring_tracked_tickers": 0,
+      "daily_bars_cached_tickers": 260,
       "feeds_configured": {
         "finviz_elite": true,
         "polygon_starter": true,
@@ -1815,7 +1836,7 @@
     "funnel": {
       "universe_total": 260,
       "in_price_and_gain_window": 181,
-      "passed_liquidity_and_rvol": 42,
+      "passed_liquidity_and_rvol": 45,
       "ai_shortlist_evaluated": 42,
       "qualified_count": 1,
       "selected_count": 1,
@@ -1824,11 +1845,12 @@
       "rejected_by_reason": {
         "price_out_of_range": 22,
         "gain_out_of_range": 57,
-        "float_missing_or_high": 50,
-        "low_rvol": 54,
-        "low_dollar_vol": 42,
-        "pattern_not_matched": 15,
-        "vwap_or_ema9": 19
+        "float_missing_or_high": 49,
+        "low_rvol": 57,
+        "low_dollar_vol": 37,
+        "outside_top42_rank": 3,
+        "pattern_not_matched": 14,
+        "vwap_or_ema9": 20
       }
     },
     "market_benchmark": [
@@ -1841,6 +1863,8 @@
         "dollar_vol": 102461119,
         "rvol": 38.21,
         "float": "932.64M",
+        "float_vel_1m_pct": 0.0,
+        "float_vel_3m_pct": 0.0,
         "user_radar_decision": "— غير مختار",
         "gemini_decision": "❌ الأسهم المقدرة 932.64M تتجاوز 25.00M"
       },
@@ -1853,6 +1877,8 @@
         "dollar_vol": 118054607,
         "rvol": 2149.74,
         "float": "1.85M",
+        "float_vel_1m_pct": 0.0,
+        "float_vel_3m_pct": 0.0,
         "user_radar_decision": "— غير مختار",
         "gemini_decision": "❌ لم يكتمل نموذج موجة1 (قفزة 5د 2.1x) أو تهدئة موجة2 (تراجع 33.7%) أو علم تدوير (5604%)"
       },
@@ -1865,6 +1891,8 @@
         "dollar_vol": 2998071,
         "rvol": 2.89,
         "float": "1.76M",
+        "float_vel_1m_pct": 0.0,
+        "float_vel_3m_pct": 0.0,
         "user_radar_decision": "— غير مختار",
         "gemini_decision": "✅ مختار (squeeze_flag • 100.0)"
       },
@@ -1877,6 +1905,8 @@
         "dollar_vol": 119184562,
         "rvol": 5832.59,
         "float": "4.00M",
+        "float_vel_1m_pct": 0.0,
+        "float_vel_3m_pct": 0.0,
         "user_radar_decision": "— غير مختار",
         "gemini_decision": "❌ السعر تحت الـ VWAP (-9.2%)"
       },
@@ -1889,6 +1919,8 @@
         "dollar_vol": 31545623,
         "rvol": 4.89,
         "float": "4.72M",
+        "float_vel_1m_pct": 0.0,
+        "float_vel_3m_pct": 0.0,
         "user_radar_decision": "— غير مختار",
         "gemini_decision": "❌ لم يكتمل نموذج موجة1 (قفزة 5د 1.4x) أو تهدئة موجة2 (تراجع 19.0%) أو علم تدوير (171%)"
       },
@@ -1901,6 +1933,8 @@
         "dollar_vol": 22389301,
         "rvol": 55.07,
         "float": "10.31M",
+        "float_vel_1m_pct": 0.0,
+        "float_vel_3m_pct": 0.0,
         "user_radar_decision": "— غير مختار",
         "gemini_decision": "❌ ممتد بعيداً عن VWAP (+34.1%) وEMA9 (+32.0%)"
       },
@@ -1913,6 +1947,8 @@
         "dollar_vol": 844627,
         "rvol": 6.48,
         "float": "3.50M",
+        "float_vel_1m_pct": 0.0,
+        "float_vel_3m_pct": 0.0,
         "user_radar_decision": "— غير مختار",
         "gemini_decision": "❌ الفلوت المؤكد 139.24M يتجاوز 12.00M"
       },
@@ -1925,6 +1961,8 @@
         "dollar_vol": 14738428,
         "rvol": 0.54,
         "float": "7.57M",
+        "float_vel_1m_pct": 0.0,
+        "float_vel_3m_pct": 0.0,
         "user_radar_decision": "— غير مختار",
         "gemini_decision": "❌ سيولة نسبية ضعيفة (RVOL 0.5x < 1.9x)"
       },
@@ -1937,6 +1975,8 @@
         "dollar_vol": 38929986,
         "rvol": 7.16,
         "float": "2.14M",
+        "float_vel_1m_pct": 0.0,
+        "float_vel_3m_pct": 0.0,
         "user_radar_decision": "— غير مختار",
         "gemini_decision": "❌ الفلوت المؤكد 21.30M يتجاوز 12.00M"
       },
@@ -1949,6 +1989,8 @@
         "dollar_vol": 25949152,
         "rvol": 9.37,
         "float": "1.10M",
+        "float_vel_1m_pct": 0.0,
+        "float_vel_3m_pct": 0.0,
         "user_radar_decision": "— غير مختار",
         "gemini_decision": "❌ السعر تحت الـ VWAP (-3.4%)"
       },
@@ -1961,6 +2003,8 @@
         "dollar_vol": 580710,
         "rvol": 7.63,
         "float": "1.15M",
+        "float_vel_1m_pct": 0.0,
+        "float_vel_3m_pct": 0.0,
         "user_radar_decision": "— غير مختار",
         "gemini_decision": "❌ الفلوت المؤكد 21.67M يتجاوز 12.00M"
       },
@@ -1973,6 +2017,8 @@
         "dollar_vol": 3096885,
         "rvol": 3.67,
         "float": "430K",
+        "float_vel_1m_pct": 0.0,
+        "float_vel_3m_pct": 0.0,
         "user_radar_decision": "— غير مختار",
         "gemini_decision": "❌ لم يكتمل نموذج موجة1 (قفزة 5د 0.3x) أو تهدئة موجة2 (تراجع 0.0%) أو علم تدوير (67%)"
       }
@@ -2031,6 +2077,76 @@
     ]
   },
   "news": [
+    {
+      "symbol": "MU",
+      "exchange": "NASDAQ",
+      "title": "3 أشياء يجب أن يعرفها المستثمرون عن الربع الأول من ميكرون",
+      "title_en": "3 Things Investors Should Know About Micron's Q1",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 07:42 PM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/19/micron-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "CSPI",
+      "exchange": "",
+      "title": "3 أشياء يجب معرفتها حول السؤال الرابع لـ CSP",
+      "title_en": "3 Things to Know About CSP's Q4",
+      "sentiment": "negative",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 07:41 PM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/19/csp-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "JOBY",
+      "exchange": "",
+      "title": "تمتلك شركة Joby Aviation مبلغ 2.2 مليار دولار نقدًا وسعر السهم أقل من 4 دولارات. هل هو الرهان الأكثر أمانًا في سيارات الأجرة الطائرة؟",
+      "title_en": "Joby Aviation Has $2.2 Billion in Cash and a Stock Price Under $4. Is It the Safest Bet in Flying Taxis?",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 07:30 PM",
+      "link": "https://www.fool.com/investing/2026/12/19/joby-aviation-22-billion-cash-stock-price-safest-bet-in-flying-taxis/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "NIO",
+      "exchange": "",
+      "title": "أرخص سيارة كهربائية من Nio تفعل شيئًا غير متوقع - وهذه أخبار جيدة",
+      "title_en": "Nio's Cheapest Electric Vehicle Is Doing Something Unexpected -- and It’s Good News",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 07:30 PM",
+      "link": "https://www.fool.com/investing/2026/12/19/nios-cheapest-electric-vehicle-is-doing-something-unexpected-and-its-good-news/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "SNDK",
+      "exchange": "",
+      "title": "هل سيتم شراء أسهم Sandisk بعد ما قاله ميكرون للتو عن سوق الفلاش؟",
+      "title_en": "Is Sandisk Stock a Buy After What Micron Just Said About the Flash Market?",
+      "sentiment": "negative",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 07:21 PM",
+      "link": "https://www.fool.com/investing/2026/12/19/is-sandisk-stock-a-buy-after-what-micron-just-said-about-the-flash-market/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "KO",
+      "exchange": "NYSE",
+      "title": "تشير قاعدة الاستثمار الأكثر خالدة لوارن بافيت مباشرة إلى هذه الأسهم الثلاثة",
+      "title_en": "Warren Buffett's Most Timeless Investing Rule Points Straight to These 3 Stocks",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 07:15 PM",
+      "link": "https://www.fool.com/investing/2026/12/19/warren-buffetts-most-timeless-investing-rule-points-straight-to-these-3-stocks/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "TRNS",
+      "exchange": "",
+      "title": "Transcat: 3 نقاط رئيسية للمستثمرين على المدى الطويل",
+      "title_en": "Transcat: 3 Key Takeaways for Long-Term Investors",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 07:04 PM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/19/transcat-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
     {
       "symbol": "AMD",
       "exchange": "NASDAQ",
@@ -2193,7 +2309,7 @@
     },
     {
       "symbol": "ANT",
-      "exchange": "",
+      "exchange": "NASDAQ",
       "title": "إليك ما يمكن أن تبلغ قيمته استثمارًا بقيمة 6500 دولار في الأسهم البشرية على مدار الـ 18 شهرًا القادمة، وفقًا لوول ستريت",
       "title_en": "Here's What a $6,500 Investment in Anthropic Stock Could Be Worth Over the Next 18 Months, According to Wall Street",
       "sentiment": "neutral",
@@ -2210,76 +2326,6 @@
       "publisher": "The Motley Fool",
       "published_at": "2026-12-19 | 04:30 PM",
       "link": "https://www.fool.com/coverage/better-buy/2026/12/19/caterpillar-or-eaton-here-s-where-i-d-invest-usd10-000-today/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "RIVN",
-      "exchange": "",
-      "title": "ريفيان تلحق بشركة تيسلا بشكل أسرع مما قد تعتقد",
-      "title_en": "Rivian Is Catching Up to Tesla Faster Than You Might Think",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 04:30 PM",
-      "link": "https://www.fool.com/investing/2026/12/19/rivian-catching-up-to-tesla-faster-than-you-might-think/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "AMZN",
-      "exchange": "NASDAQ",
-      "title": "3 أسهم سأكون سعيدًا بشرائها في عام 2027 والاحتفاظ بها حتى عام 2032",
-      "title_en": "3 Stocks I'd Be Happy to Buy in 2027 and Hold Until 2032",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 04:11 PM",
-      "link": "https://www.fool.com/investing/2026/12/19/3-stocks-i-d-be-happy-to-buy-in-2027-and-hold-until-2032/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "BA",
-      "exchange": "NYSE",
-      "title": "هل تستطيع أسهم بوينغ التعافي من انتكاستها الأخيرة؟",
-      "title_en": "Can Boeing Stock Recover From Its Latest Setback?",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 03:50 PM",
-      "link": "https://www.fool.com/investing/2026/12/19/can-boeing-stock-recover-from-its-latest-setback/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "VOO",
-      "exchange": "",
-      "title": "التنبؤ: سيرتفع مؤشر S&P 500 بنسبة 19.2% في عام 2027، وفقًا لتسعة بنوك في وول ستريت",
-      "title_en": "Prediction: The S&P 500 Will Rise by 19.2% in 2027, According to 9 Wall Street Banks",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 03:31 PM",
-      "link": "https://www.fool.com/investing/2026/12/19/prediction-sp-500-rise-19-percent-2027-according-wall-street-banks/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "SCHD",
-      "exchange": "",
-      "title": "لقد اشتريت للتو المزيد من SCHD. هذا هو المكان الذي أعتقد أنه سيكون بحلول عام 2035.",
-      "title_en": "I Just Bought More SCHD. Here's Where I Think It Will Be by 2035.",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 03:31 PM",
-      "link": "https://www.fool.com/investing/2026/12/19/i-just-bought-more-schd-here-s-where-i-think-it-will-be-by-2035/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "NVDA",
-      "exchange": "NASDAQ",
-      "title": "لماذا لا تزال شركة بيركشاير لا تمتلك شركة Nvidia، وما قاله الرئيس التنفيذي جريج أبيل بدلاً من ذلك",
-      "title_en": "Why Berkshire Still Doesn't Own Nvidia, and What CEO Greg Abel Said Instead",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 03:30 PM",
-      "link": "https://www.fool.com/investing/2026/12/19/why-berkshire-still-doesn-t-own-nvidia-and-what-ceo-greg-abel-said-instead/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "AMD",
-      "exchange": "NASDAQ",
-      "title": "أخبار الإفطار: مبارزة حمقى على AMD",
-      "title_en": "Breakfast News: Two Fools Duel Over AMD",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 03:30 PM",
-      "link": "https://www.fool.com/investing/breakfast-news/2026/12/19/breakfast-news/?source=iedfolrf0000001"
     }
   ],
   "ipos": [
