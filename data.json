@@ -2,11 +2,11 @@
   "acct_engine_version": "v4.9",
   "date": "2026-12-19",
   "ny_date": "2026-12-19",
-  "updated_at": "2026-12-19 | 08:26:42 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+  "updated_at": "2026-12-19 | 08:42:28 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "08:27:27 PM",
+    "updated_at": "08:43:12 PM",
     "session_code": "closed",
     "source": "Finviz Elite + TradingView Live",
     "bullish": [
@@ -1395,7 +1395,7 @@
       "target20": 1.377,
       "target30": 1.632,
       "sector": "Process Industries",
-      "scanned_at": "08:27 PM",
+      "scanned_at": "08:42 PM",
       "news": [
         {
           "title": "ارتفعت شركة Connexa Sports Technologies بنسبة 32% بعد ساعات العمل في استثمار بقيمة 100 مليون دولار في سلسلة الكتل وإعادة تسمية العلامة التجارية إلى AiRWA",
@@ -1478,7 +1478,7 @@
       "target20": 6.932,
       "target30": 8.216,
       "sector": "Health Technology",
-      "scanned_at": "08:27 PM",
+      "scanned_at": "08:42 PM",
       "news": [],
       "short_avail": "150K",
       "short_avail_num": 150000,
@@ -1536,7 +1536,7 @@
       "target20": 4.077,
       "target30": 4.832,
       "sector": "Retail Trade",
-      "scanned_at": "08:27 PM",
+      "scanned_at": "08:42 PM",
       "news": [
         {
           "title": "أصبحت طاقة الشبكة بمثابة عنق الزجاجة لمراكز بيانات الذكاء الاصطناعي",
@@ -1603,7 +1603,7 @@
       "target20": 0.757,
       "target30": 0.898,
       "sector": "Health Technology",
-      "scanned_at": "08:27 PM",
+      "scanned_at": "08:42 PM",
       "news": [
         {
           "title": "شركة Purple Biotech ستقدم بيانات ما قبل السريرية جديدة من منصة CAPTN-3 للأجسام المضادة ثلاثية النوعية في المؤتمر السنوي للجمعية الأوروبية لعلم الأورام الطبية والأورام المناعية (ESMO-IO) لعام 2025",
@@ -1685,7 +1685,7 @@
       "target20": 0.801,
       "target30": 0.949,
       "sector": "Commercial Services",
-      "scanned_at": "08:27 PM",
+      "scanned_at": "08:42 PM",
       "news": [
         {
           "title": "ستقوم FCHL بتوحيد الأسهم في 3 ديسمبر 2026",
@@ -1772,7 +1772,7 @@
       "confidence_grade": "A+ (علم انفجار وتدوير فلوت)",
       "forecast": "يدور السهم فلوته الشحيح بسرعة عالية (46% اليوم) متماسكاً في علم ضيق قرب EMA9 ($3.853) وVWAP ($3.465) وقرب قمة الجلسة؛ يستهدف اختراق الموجة التالية نحو $4.497 (+15%) ثم $5.083 (+30%) و$6.256 (+60%) بوقف $3.734 (-4.5%).",
       "sector": "Health Services",
-      "scanned_at": "08:27 PM",
+      "scanned_at": "08:43 PM",
       "news": [
         {
           "title": "شركة EUDA Health التابعة لشركة Melana International تفوز بجوائز SME100 لعام 2026 في سنغافورة",
@@ -1808,7 +1808,7 @@
   "ai_history": [],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v4.9",
-    "updated_at": "2026-12-19 | 08:26:42 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+    "updated_at": "2026-12-19 | 08:42:28 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
