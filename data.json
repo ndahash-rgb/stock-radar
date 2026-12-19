@@ -1,1 +1,709 @@
-{"acct_engine_version":"v5.2","clean_reset_id":"week_2026-12-21","date":"2026-12-19","ny_date":"2026-12-19","updated_at":"2026-12-19 | 09:26:17 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • سجل مصفّر لبداية الأسبوع)","updated_ts":1797704777,"stale_warn_after_sec":240,"session_code":"closed","session":"السوق مغلق (إعداد للجلسة القادمة)","source_health":{"finviz_elite":{"status":"idle","ok":0,"err":0,"last_error":""},"polygon":{"status":"idle","ok":0,"err":0,"last_error":""},"yahoo_yf":{"status":"idle","ok":0,"err":0,"last_error":""},"sec_edgar":{"status":"idle","ok":0,"err":0,"last_error":""},"ibkr_ftp":{"status":"idle","ok":0,"err":0,"last_error":""},"tradingview":{"status":"idle","ok":0,"err":0,"last_error":""},"translator":{"status":"idle","ok":0,"err":0,"last_error":""}},"circuit_breaker_aplus":false,"market_pulse":{"updated_at":"09:26:17 PM","session_code":"closed","source":"تم تصفير السجل — يبدأ الرصد الحي الاثنين 2026-12-21 (12:00 ظهراً بتوقيت السعودية)","bullish":[],"bearish":[],"heatmap":[]},"challenge_started_ts":1797704777,"challenge_started_at":"الاثنين 2026-12-21 | 12:00 PM بتوقيت السعودية (انطلاقة v5.2 النظيفة)","watched_tickers":[],"ipo_watch":[],"upgrade_alerts":[],"stocks":[],"history":[],"ai_stocks":[],"ai_history":[],"gemini_reference":{"engine_version":"Gemini Triple-Sniper v5.2","updated_at":"2026-12-19 | 09:26:17 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • سجل مصفّر لبداية الأسبوع)","session_code":"closed","calibration_meta":{"price_window":"$0.35 - $5.50","confirmed_float_max":"12.00M","unconfirmed_float_max":"25.00M","ai_base_score":42.0,"ai_min_score_reg":75.0,"ai_min_score_pre":78.0,"crowd_5m_dvol_reg":28000.0,"crowd_15m_dvol_reg":65000.0,"batch_5m_prefetched_tickers":0,"indexed_floats_count":0,"confirmed_floats_count":0,"tape_ring_tracked_tickers":0,"daily_bars_cached_tickers":0,"feeds_configured":{"finviz_elite":false,"polygon_starter":false,"tradingview_connected":false,"tradingview_modes":[]}},"source_health":{"finviz_elite":{"status":"idle","ok":0,"err":0,"last_error":""},"polygon":{"status":"idle","ok":0,"err":0,"last_error":""},"yahoo_yf":{"status":"idle","ok":0,"err":0,"last_error":""},"sec_edgar":{"status":"idle","ok":0,"err":0,"last_error":""},"ibkr_ftp":{"status":"idle","ok":0,"err":0,"last_error":""},"tradingview":{"status":"idle","ok":0,"err":0,"last_error":""},"translator":{"status":"idle","ok":0,"err":0,"last_error":""}},"edge_telemetry":{"log_file":"logs/candidates_2026-12-21.jsonl","total_tracked_today":0,"naive_top_rvol_now":null,"cohorts":[],"score_buckets":[],"filter_audit":[]},"funnel":{"universe_total":0,"in_price_and_gain_window":0,"passed_liquidity_and_rvol":0,"ai_shortlist_evaluated":0,"qualified_count":0,"selected_count":0,"open_seats_before_scan":0,"rotations_used_session":0,"rejected_by_reason":{}},"market_benchmark":[],"near_misses":[]},"news":[],"ipos":[],"earnings":[]}
+{
+  "acct_engine_version": "v5.2",
+  "date": "2026-12-19",
+  "ny_date": "2026-12-19",
+  "updated_at": "2026-12-19 | 09:31:13 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "updated_ts": 1797705183,
+  "stale_warn_after_sec": 240,
+  "session_code": "closed",
+  "session": "السوق مغلق (إعداد للجلسة القادمة)",
+  "source_health": {
+    "finviz_elite": {
+      "status": "ok",
+      "ok": 6,
+      "err": 0,
+      "last_error": ""
+    },
+    "polygon": {
+      "status": "ok",
+      "ok": 27,
+      "err": 0,
+      "last_error": ""
+    },
+    "yahoo_yf": {
+      "status": "idle",
+      "ok": 0,
+      "err": 0,
+      "last_error": ""
+    },
+    "sec_edgar": {
+      "status": "idle",
+      "ok": 0,
+      "err": 0,
+      "last_error": ""
+    },
+    "ibkr_ftp": {
+      "status": "idle",
+      "ok": 0,
+      "err": 0,
+      "last_error": ""
+    },
+    "tradingview": {
+      "status": "idle",
+      "ok": 0,
+      "err": 0,
+      "last_error": ""
+    },
+    "translator": {
+      "status": "idle",
+      "ok": 0,
+      "err": 0,
+      "last_error": ""
+    }
+  },
+  "circuit_breaker_aplus": false,
+  "market_pulse": {
+    "updated_at": "09:31:13 PM",
+    "session_code": "closed",
+    "source": "بانتظار افتتاح الاثنين 2026-12-21",
+    "bullish": [],
+    "bearish": [],
+    "heatmap": []
+  },
+  "challenge_started_ts": 1797704777,
+  "challenge_started_at": "الاثنين 2026-12-21 | 12:00 PM بتوقيت السعودية (انطلاقة v5.2 النظيفة)",
+  "watched_tickers": [],
+  "ipo_watch": [],
+  "upgrade_alerts": [],
+  "stocks": [],
+  "history": [],
+  "ai_stocks": [],
+  "ai_history": [],
+  "gemini_reference": {
+    "engine_version": "Gemini Triple-Sniper v5.2",
+    "updated_at": "2026-12-19 | 09:31:13 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+    "session_code": "closed",
+    "calibration_meta": {
+      "price_window": "$0.35 - $5.50",
+      "confirmed_float_max": "12.00M",
+      "unconfirmed_float_max": "25.00M",
+      "ai_base_score": 42.0,
+      "ai_min_score_reg": 75.0,
+      "ai_min_score_pre": 78.0,
+      "crowd_5m_dvol_reg": 28000.0,
+      "crowd_15m_dvol_reg": 65000.0,
+      "batch_5m_prefetched_tickers": 0,
+      "indexed_floats_count": 25,
+      "confirmed_floats_count": 24,
+      "tape_ring_tracked_tickers": 0,
+      "daily_bars_cached_tickers": 0,
+      "feeds_configured": {
+        "finviz_elite": true,
+        "polygon_starter": true,
+        "tradingview_connected": false,
+        "tradingview_modes": []
+      }
+    },
+    "source_health": {
+      "finviz_elite": {
+        "status": "ok",
+        "ok": 6,
+        "err": 0,
+        "last_error": ""
+      },
+      "polygon": {
+        "status": "ok",
+        "ok": 27,
+        "err": 0,
+        "last_error": ""
+      },
+      "yahoo_yf": {
+        "status": "idle",
+        "ok": 0,
+        "err": 0,
+        "last_error": ""
+      },
+      "sec_edgar": {
+        "status": "idle",
+        "ok": 0,
+        "err": 0,
+        "last_error": ""
+      },
+      "ibkr_ftp": {
+        "status": "idle",
+        "ok": 0,
+        "err": 0,
+        "last_error": ""
+      },
+      "tradingview": {
+        "status": "idle",
+        "ok": 0,
+        "err": 0,
+        "last_error": ""
+      },
+      "translator": {
+        "status": "idle",
+        "ok": 0,
+        "err": 0,
+        "last_error": ""
+      }
+    },
+    "edge_telemetry": {
+      "log_file": "logs/candidates_2026-12-19.jsonl",
+      "total_tracked_today": 0,
+      "naive_top_rvol_now": null,
+      "cohorts": [
+        {
+          "cohort": "🎯 مختارات مساراتك",
+          "count": 0,
+          "n_15m": 0,
+          "avg_15m": null,
+          "n_30m": 0,
+          "avg_30m": null,
+          "n_60m": 0,
+          "avg_60m": null
+        },
+        {
+          "cohort": "🤖 مختارات قناص جيميناي",
+          "count": 0,
+          "n_15m": 0,
+          "avg_15m": null,
+          "n_30m": 0,
+          "avg_30m": null,
+          "n_60m": 0,
+          "avg_60m": null
+        },
+        {
+          "cohort": "⚡ مرجع أعلى RVOL البسيط",
+          "count": 0,
+          "n_15m": 0,
+          "avg_15m": null,
+          "n_30m": 0,
+          "avg_30m": null,
+          "n_60m": 0,
+          "avg_60m": null
+        },
+        {
+          "cohort": "🛡️ المرفوضون بالفلاتر",
+          "count": 0,
+          "n_15m": 0,
+          "avg_15m": null,
+          "n_30m": 0,
+          "avg_30m": null,
+          "n_60m": 0,
+          "avg_60m": null
+        }
+      ],
+      "score_buckets": [
+        {
+          "bucket": "75 – 79.9 (A أساسي)",
+          "closed_trades": 0,
+          "win_rate_pct": null,
+          "avg_trade_pct": null,
+          "fwd_30m_n": 0,
+          "avg_30m_pct": null
+        },
+        {
+          "bucket": "80 – 84.9 (A قوي)",
+          "closed_trades": 0,
+          "win_rate_pct": null,
+          "avg_trade_pct": null,
+          "fwd_30m_n": 0,
+          "avg_30m_pct": null
+        },
+        {
+          "bucket": "85+ (درجة النخبة A+)",
+          "closed_trades": 0,
+          "win_rate_pct": null,
+          "avg_trade_pct": null,
+          "fwd_30m_n": 0,
+          "avg_30m_pct": null
+        }
+      ],
+      "filter_audit": []
+    },
+    "funnel": {
+      "universe_total": 0,
+      "in_price_and_gain_window": 0,
+      "passed_liquidity_and_rvol": 0,
+      "ai_shortlist_evaluated": 0,
+      "qualified_count": 0,
+      "selected_count": 0,
+      "open_seats_before_scan": 0,
+      "rotations_used_session": 0,
+      "rejected_by_reason": {}
+    },
+    "market_benchmark": [],
+    "near_misses": []
+  },
+  "news": [
+    {
+      "symbol": "BIRK",
+      "exchange": "",
+      "title": "وصل سهم بيركنستوك إلى مستوى قياسي منخفض. هل هذه هي فرصة الشراء التي كان المستثمرون ينتظرونها؟",
+      "title_en": "Birkenstock Stock Just Hit a Record Low. Is This the Buying Opportunity Investors Have Been Waiting For?",
+      "sentiment": "negative",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 08:45 PM",
+      "link": "https://www.fool.com/investing/2026/12/19/birkenstock-stock-just-hit-a-record-low-is-this-the-buying-opportunity-investors-have-been-waiting-for/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "RZLV",
+      "exchange": "",
+      "title": "تحدد Rezolve Ai خطة من خمس نقاط للنمو المربح في عام 2027",
+      "title_en": "Rezolve Ai Sets Out Five-Point Plan for Profitable Growth in 2027",
+      "sentiment": "positive",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-19 | 08:34 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/19/3424783/0/en/rezolve-ai-sets-out-five-point-plan-for-profitable-growth-in-2027.html"
+    },
+    {
+      "symbol": "NVDA",
+      "exchange": "",
+      "title": "هل سهم إنفيديا صفقة رابحة بسعر 137 دولارًا قبل عام 2027؟ إليك ما يقوله التقييم.",
+      "title_en": "Is Nvidia Stock a Steal at $137 Before 2027? Here's What the Valuation Says.",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 08:33 PM",
+      "link": "https://www.fool.com/investing/2026/12/19/is-nvidia-stock-a-steal-at-usd137-before-2027-here-s-what-the-valuation-says/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "VXUS",
+      "exchange": "",
+      "title": "هل يجب عليك شراء Vanguard Total International Stock ETF (VXUS) في ديسمبر بمبلغ 2000 دولار؟",
+      "title_en": "Should You Buy Vanguard Total International Stock ETF (VXUS) in December With $2,000?",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 08:15 PM",
+      "link": "https://www.fool.com/investing/2026/12/19/should-you-buy-vanguard-total-international-stock-etf-vxus-in-december-with-usd2-000/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "GOOG",
+      "exchange": "",
+      "title": "تمتلك شركة بيركشاير هاثاواي شركة SpaceX بقيمة 700 مليون دولار، لكن الأمر ليس كما تعتقد",
+      "title_en": "Berkshire Hathaway Owns $700 Million of SpaceX -- but It's Not What You Think",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 08:15 PM",
+      "link": "https://www.fool.com/investing/2026/12/19/berkshire-hathaway-owns-usd700-million-of-spacex-but-it-s-not-what-you-think/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "MU",
+      "exchange": "",
+      "title": "3 أشياء يجب أن يعرفها المستثمرون عن الربع الأول من ميكرون",
+      "title_en": "3 Things Investors Should Know About Micron's Q1",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 07:42 PM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/19/micron-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "CSPI",
+      "exchange": "",
+      "title": "3 أشياء يجب معرفتها عن الربع الرابع من برنامج CSP",
+      "title_en": "3 Things to Know About CSP's Q4",
+      "sentiment": "negative",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 07:41 PM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/19/csp-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "JOBY",
+      "exchange": "",
+      "title": "تمتلك شركة جوبي أفييشن 2.2 مليار دولار نقدًا وسعر سهم أقل من 4 دولارات. هل هذا هو الرهان الأكثر أمانًا في مجال سيارات الأجرة الطائرة؟",
+      "title_en": "Joby Aviation Has $2.2 Billion in Cash and a Stock Price Under $4. Is It the Safest Bet in Flying Taxis?",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 07:30 PM",
+      "link": "https://www.fool.com/investing/2026/12/19/joby-aviation-22-billion-cash-stock-price-safest-bet-in-flying-taxis/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "NIO",
+      "exchange": "",
+      "title": "أرخص سيارة كهربائية من Nio تفعل شيئًا غير متوقع - وهذه أخبار جيدة",
+      "title_en": "Nio's Cheapest Electric Vehicle Is Doing Something Unexpected -- and It’s Good News",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 07:30 PM",
+      "link": "https://www.fool.com/investing/2026/12/19/nios-cheapest-electric-vehicle-is-doing-something-unexpected-and-its-good-news/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "SNDK",
+      "exchange": "",
+      "title": "هل سهم سانديسك مناسب للشراء بعد ما قالته ميكرون للتو عن سوق الذاكرة الوميضية؟",
+      "title_en": "Is Sandisk Stock a Buy After What Micron Just Said About the Flash Market?",
+      "sentiment": "negative",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 07:21 PM",
+      "link": "https://www.fool.com/investing/2026/12/19/is-sandisk-stock-a-buy-after-what-micron-just-said-about-the-flash-market/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "KO",
+      "exchange": "",
+      "title": "تشير قاعدة الاستثمار الأكثر خالدة لوارن بافيت مباشرة إلى هذه الأسهم الثلاثة",
+      "title_en": "Warren Buffett's Most Timeless Investing Rule Points Straight to These 3 Stocks",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 07:15 PM",
+      "link": "https://www.fool.com/investing/2026/12/19/warren-buffetts-most-timeless-investing-rule-points-straight-to-these-3-stocks/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "TRNS",
+      "exchange": "",
+      "title": "Transcat: 3 نقاط رئيسية للمستثمرين على المدى الطويل",
+      "title_en": "Transcat: 3 Key Takeaways for Long-Term Investors",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 07:04 PM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/19/transcat-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "AMD",
+      "exchange": "",
+      "title": "أفضل الأسهم التي سيتم مضاعفة قيمتها لعام 2027",
+      "title_en": "The Top Stocks to Double Up on for 2027",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 06:50 PM",
+      "link": "https://www.fool.com/investing/2026/12/19/the-top-stocks-to-double-up-on-for-2027-amd-mrvl/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "ATRC",
+      "exchange": "",
+      "title": "أتريكور: 3 نقاط رئيسية للمستثمرين على المدى الطويل",
+      "title_en": "AtriCure: 3 Key Takeaways for Long-Term Investors",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 06:45 PM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/19/atricure-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "ORCL",
+      "exchange": "",
+      "title": "انخفض سهم أوراكل بنسبة 50% هذا العام، ولكن الآن قد يكون أفضل وقت للشراء",
+      "title_en": "Oracle Is Down by 50% This Year, but Now Might Be the Best Time to Buy",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 06:40 PM",
+      "link": "https://www.fool.com/investing/2026/12/19/oracle-is-down-by-50-this-year-but-now-might-be-the-best-time-to-buy/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "BRK.A",
+      "exchange": "",
+      "title": "إذا كان انهيار سوق الأسهم وشيكًا، فهذا ما كان سيفعله وارن بافيت الراحل الآن",
+      "title_en": "If a Stock Market Crash Is Coming, This Is What the Late Warren Buffett Would Do Right Now",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 06:40 PM",
+      "link": "https://www.fool.com/investing/2026/12/19/if-stock-market-crash-coming-what-late-warren-buffett-would-do-right-now/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "HOOD",
+      "exchange": "",
+      "title": "إذا كان وول ستريت على حق، فإليك ما ستكون عليه قيمة سهم روبينهود في نهاية عام 2027",
+      "title_en": "If Wall Street Is Right, Here's What Robinhood Stock Will Be Worth at the End of 2027",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 06:27 PM",
+      "link": "https://www.fool.com/investing/2026/12/19/if-wall-street-is-right-here-s-what-robinhood-stock-will-be-worth-at-the-end-of-2027/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "MIRM",
+      "exchange": "",
+      "title": "ميروم: 3 نقاط رئيسية للمستثمرين على المدى الطويل",
+      "title_en": "Mirum: 3 Key Takeaways for Long-Term Investors",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 06:25 PM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/19/mirum-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "ETR",
+      "exchange": "",
+      "title": "لقد حذرت أكبر شبكة كهرباء في أمريكا للتو من انقطاع التيار الكهربائي في عام 2027: يتم دفع 3 أسهم أرباح لإبقاء الأضواء مضاءة",
+      "title_en": "America's Biggest Power Grid Just Warned of 2027 AI Blackouts: 3 Dividend Stocks Getting Paid to Keep the Lights On",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 06:13 PM",
+      "link": "https://www.fool.com/investing/2026/12/19/america-s-biggest-power-grid-just-warned-of-2027-ai-blackouts-3-dividend-stocks-getting-paid-to-keep-the-lights-on/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "WGO",
+      "exchange": "",
+      "title": "3 أشياء يجب معرفتها عن الربع الأول من وينيباغو",
+      "title_en": "3 Things to Know About Winnebago's Q1",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 06:08 PM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/19/winnebago-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "AVO",
+      "exchange": "",
+      "title": "3 أشياء يجب معرفتها حول السؤال الرابع من Mission Produce",
+      "title_en": "3 Things to Know About Mission Produce's Q4",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 06:08 PM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/19/mission-produce-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "DNLI",
+      "exchange": "",
+      "title": "دينالي ثيرابيوتيكس: 3 نصائح أساسية للمستثمرين على المدى الطويل",
+      "title_en": "Denali Therapeutics: 3 Key Takeaways for Long-Term Investors",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 05:55 PM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/19/denali-therapeutics-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "VYM",
+      "exchange": "",
+      "title": "هل تفكر في الاستثمار في صندوق استثمار متداول لمؤشر S&P 500؟ قد يكون هذا البديل رهانًا أكثر أمانًا في الوقت الحالي.",
+      "title_en": "Investing in an S&P 500 ETF? This Alternative Could Be a Safer Bet Right Now.",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 05:45 PM",
+      "link": "https://www.fool.com/investing/2026/12/19/investing-in-an-sp-500-etf-this-alternative-could-be-a-safer-bet-right-now/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "NVDA",
+      "exchange": "",
+      "title": "تشهد إنفيديا أسوأ عام لها منذ عام 2022. يخبرنا التاريخ بما سيحدث بعد ذلك.",
+      "title_en": "Nvidia Is Having Its Worst Year Since 2022. History Says This Is What Happens Next.",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 05:30 PM",
+      "link": "https://www.fool.com/investing/2026/12/19/nvidia-is-having-its-worst-year-since-2022-history-says-this-is-what-happens-next/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "RARE",
+      "exchange": "",
+      "title": "Ultragenyx: 3 نصائح أساسية للمستثمرين على المدى الطويل",
+      "title_en": "Ultragenyx: 3 Key Takeaways for Long-Term Investors",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 05:30 PM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/19/ultragenyx-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    }
+  ],
+  "ipos": [
+    {
+      "symbol": "JUNS",
+      "company": "Jupiter Neurosciences Inc",
+      "date": "2026-12-19",
+      "priceRange": "السعر الحالي: $3.20",
+      "exchange": "إدراج جديد",
+      "tv_exchange": "NASDAQ",
+      "float": "735K"
+    },
+    {
+      "symbol": "BDRX",
+      "company": "Biodexa Pharmaceuticals Plc ADR",
+      "date": "2026-12-19",
+      "priceRange": "السعر الحالي: $2.27",
+      "exchange": "إدراج جديد",
+      "tv_exchange": "NASDAQ",
+      "float": "932.64M"
+    },
+    {
+      "symbol": "BGLC",
+      "company": "BioNexus Gene Lab Corp",
+      "date": "2026-12-19",
+      "priceRange": "السعر الحالي: $1.14",
+      "exchange": "إدراج جديد",
+      "tv_exchange": "NASDAQ",
+      "float": "1.85M"
+    },
+    {
+      "symbol": "EUDA",
+      "company": "Euda Health Holdings Limited",
+      "date": "2026-12-19",
+      "priceRange": "السعر الحالي: $3.91",
+      "exchange": "إدراج جديد",
+      "tv_exchange": "NASDAQ",
+      "float": "1.67M"
+    },
+    {
+      "symbol": "NWCL",
+      "company": "Newcleo plc",
+      "date": "2026-12-19",
+      "priceRange": "السعر الحالي: $3.55",
+      "exchange": "إدراج جديد",
+      "tv_exchange": "NASDAQ",
+      "float": "231.00M"
+    },
+    {
+      "symbol": "TKLF",
+      "company": "Tokyo Lifestyle Co Ltd ADR",
+      "date": "2026-12-19",
+      "priceRange": "السعر الحالي: $2.20",
+      "exchange": "إدراج جديد",
+      "tv_exchange": "NASDAQ",
+      "float": "4.00M"
+    },
+    {
+      "symbol": "AIFC",
+      "company": "AI Financial Corp",
+      "date": "2026-12-19",
+      "priceRange": "السعر الحالي: $2.86",
+      "exchange": "إدراج جديد",
+      "tv_exchange": "NASDAQ",
+      "float": "139.24M"
+    },
+    {
+      "symbol": "CNEY",
+      "company": "CN Energy Group Inc",
+      "date": "2026-12-19",
+      "priceRange": "السعر الحالي: $4.00",
+      "exchange": "إدراج جديد",
+      "tv_exchange": "NASDAQ",
+      "float": "11.78M"
+    },
+    {
+      "symbol": "MOBX",
+      "company": "Mobix Labs Inc",
+      "date": "2026-12-19",
+      "priceRange": "السعر الحالي: $1.55",
+      "exchange": "إدراج جديد",
+      "tv_exchange": "NASDAQ",
+      "float": "21.30M"
+    },
+    {
+      "symbol": "BGDE",
+      "company": "Big Digital Energy Inc",
+      "date": "2026-12-19",
+      "priceRange": "السعر الحالي: $2.81",
+      "exchange": "إدراج جديد",
+      "tv_exchange": "NASDAQ",
+      "float": "3.14M"
+    },
+    {
+      "symbol": "CGTL",
+      "company": "Creative Global Technology Holdings Ltd",
+      "date": "2026-12-19",
+      "priceRange": "السعر الحالي: $2.08",
+      "exchange": "إدراج جديد",
+      "tv_exchange": "NASDAQ",
+      "float": "1.10M"
+    },
+    {
+      "symbol": "FXHO",
+      "company": "UTime Ltd",
+      "date": "2026-12-19",
+      "priceRange": "السعر الحالي: $7.18",
+      "exchange": "إدراج جديد",
+      "tv_exchange": "NASDAQ",
+      "float": "25.28M"
+    },
+    {
+      "symbol": "ARAI",
+      "company": "Arrive AI Inc",
+      "date": "2026-12-19",
+      "priceRange": "السعر الحالي: $2.03",
+      "exchange": "إدراج جديد",
+      "tv_exchange": "NASDAQ",
+      "float": "21.67M"
+    },
+    {
+      "symbol": "ZJYL",
+      "company": "Jin Medical International Ltd",
+      "date": "2026-12-19",
+      "priceRange": "السعر الحالي: $5.85",
+      "exchange": "إدراج جديد",
+      "tv_exchange": "NASDAQ",
+      "float": "123.31M"
+    },
+    {
+      "symbol": "GSHR",
+      "company": "Gesher Acquisition Corp II",
+      "date": "2026-12-19",
+      "priceRange": "السعر الحالي: $15.00",
+      "exchange": "إدراج جديد",
+      "tv_exchange": "NASDAQ",
+      "float": "14.54M"
+    },
+    {
+      "symbol": "PARA",
+      "company": "Parabolic Technologies Inc",
+      "date": "2026-12-19",
+      "priceRange": "السعر الحالي: $2.26",
+      "exchange": "إدراج جديد",
+      "tv_exchange": "NASDAQ",
+      "float": "2.06M"
+    },
+    {
+      "symbol": "TRVG",
+      "company": "Trivago NV ADR",
+      "date": "2026-12-19",
+      "priceRange": "السعر الحالي: $5.08",
+      "exchange": "إدراج جديد",
+      "tv_exchange": "NASDAQ",
+      "float": "23.15M"
+    },
+    {
+      "symbol": "APP",
+      "company": "Applovin Corp",
+      "date": "2026-12-19",
+      "priceRange": "أبرز تحرك Nasdaq-100 (9.25%)",
+      "exchange": "Nasdaq-100",
+      "tv_exchange": "NASDAQ",
+      "float": "272.87M"
+    },
+    {
+      "symbol": "CRWV",
+      "company": "CoreWeave Inc",
+      "date": "2026-12-19",
+      "priceRange": "أبرز تحرك Nasdaq-100 (7.56%)",
+      "exchange": "Nasdaq-100",
+      "tv_exchange": "NASDAQ",
+      "float": "390.78M"
+    },
+    {
+      "symbol": "AXON",
+      "company": "Axon Enterprise Inc",
+      "date": "2026-12-19",
+      "priceRange": "أبرز تحرك Nasdaq-100 (6.32%)",
+      "exchange": "Nasdaq-100",
+      "tv_exchange": "NASDAQ",
+      "float": "77.85M"
+    },
+    {
+      "symbol": "CRWD",
+      "company": "Crowdstrike Holdings Inc",
+      "date": "2026-12-19",
+      "priceRange": "أبرز تحرك Nasdaq-100 (5.82%)",
+      "exchange": "Nasdaq-100",
+      "tv_exchange": "NASDAQ",
+      "float": "1.01B"
+    },
+    {
+      "symbol": "FTNT",
+      "company": "Fortinet Inc",
+      "date": "2026-12-19",
+      "priceRange": "أبرز تحرك Nasdaq-100 (5.76%)",
+      "exchange": "Nasdaq-100",
+      "tv_exchange": "NASDAQ",
+      "float": "604.07M"
+    },
+    {
+      "symbol": "RKLB",
+      "company": "Rocket Lab Corp",
+      "date": "2026-12-19",
+      "priceRange": "أبرز تحرك Nasdaq-100 (5.60%)",
+      "exchange": "Nasdaq-100",
+      "tv_exchange": "NASDAQ",
+      "float": "555.51M"
+    },
+    {
+      "symbol": "TMUS",
+      "company": "T-Mobile US Inc",
+      "date": "2026-12-19",
+      "priceRange": "أبرز تحرك Nasdaq-100 (5.42%)",
+      "exchange": "Nasdaq-100",
+      "tv_exchange": "NASDAQ",
+      "float": "455.03M"
+    },
+    {
+      "symbol": "PLTR",
+      "company": "Palantir Technologies Inc",
+      "date": "2026-12-19",
+      "priceRange": "أبرز تحرك Nasdaq-100 (4.86%)",
+      "exchange": "Nasdaq-100",
+      "tv_exchange": "NASDAQ",
+      "float": "2.22B"
+    }
+  ],
+  "earnings": []
+}
