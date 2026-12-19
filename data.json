@@ -1,11 +1,11 @@
 {
   "date": "2026-12-19",
   "ny_date": "2026-12-19",
-  "updated_at": "2026-12-19 | 12:12:39 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+  "updated_at": "2026-12-19 | 12:28:22 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "12:13:22 PM",
+    "updated_at": "12:29:04 PM",
     "session_code": "closed",
     "source": "Finviz Elite + TradingView Live",
     "bullish": [
@@ -1265,7 +1265,7 @@
       "target20": 1.361,
       "target30": 1.613,
       "sector": "Process Industries",
-      "scanned_at": "12:13 PM",
+      "scanned_at": "12:28 PM",
       "news": [
         {
           "title": "ارتفعت شركة Connexa Sports Technologies بنسبة 32% بعد ساعات العمل في استثمار بقيمة 100 مليون دولار في سلسلة الكتل وإعادة تسمية العلامة التجارية إلى AiRWA",
@@ -1341,7 +1341,7 @@
       "target20": 0.73,
       "target30": 0.866,
       "sector": "Health Technology",
-      "scanned_at": "12:13 PM",
+      "scanned_at": "12:28 PM",
       "news": [
         {
           "title": "شركة Purple Biotech ستقدم بيانات ما قبل السريرية جديدة من منصة CAPTN-3 للأجسام المضادة ثلاثية النوعية في المؤتمر السنوي للجمعية الأوروبية لعلم الأورام الطبية والأورام المناعية (ESMO-IO) لعام 2025",
@@ -1416,7 +1416,7 @@
       "target20": 6.909,
       "target30": 8.189,
       "sector": "Health Technology",
-      "scanned_at": "12:13 PM",
+      "scanned_at": "12:28 PM",
       "news": [],
       "short_avail": "150K",
       "short_avail_num": 150000,
@@ -1467,7 +1467,7 @@
       "target20": 1.328,
       "target30": 1.574,
       "sector": "Industrial Services",
-      "scanned_at": "12:13 PM",
+      "scanned_at": "12:28 PM",
       "news": [
         {
           "title": "شركة أجروز توقع اتفاقية تعاون أولية بقيمة 300 ألف دولار أمريكي مع شركة هارفيست هايف لنشر الذكاء الاصطناعي الزراعي والروبوتات في ماليزيا",
@@ -1542,7 +1542,7 @@
       "target20": 3.015,
       "target30": 3.573,
       "sector": "Technology Services",
-      "scanned_at": "12:13 PM",
+      "scanned_at": "12:28 PM",
       "news": [
         {
           "title": "تطلق OpenReel تقنية OpenReel AI لتحويل التسجيلات الموجودة إلى فيديو نهائي خاص بالعلامة التجارية",
@@ -1811,6 +1811,24 @@
   ],
   "news": [
     {
+      "symbol": "PFE",
+      "title": "أعلنت شركة فايزر للتو عن أخبار فظيعة. هذا هو السبب في أنني ما زلت متفائلًا بشأن السهم",
+      "title_en": "Pfizer Just Announced Terrible News. Here's Why I'm Still Bullish on the Stock",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 11:30 AM",
+      "link": "https://www.fool.com/investing/2026/12/19/pfizer-just-announced-terrible-news-here-s-why-i-m-still-bullish-on-the-stock/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "O",
+      "title": "كم عدد أسهم دخل العقارات التي ستحتاجها لكسب 1000 دولار شهريًا؟",
+      "title_en": "How Many Shares of Realty Income Would You Need to Earn $1,000 a Month?",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 11:30 AM",
+      "link": "https://www.fool.com/investing/2026/12/19/how-many-shares-of-realty-income-would-you-need-to-earn-usd1-000-a-month/?source=iedfolrf0000001"
+    },
+    {
       "symbol": "BOUYY",
       "title": "Orange: الاستحواذ على SFR: Bouygues Telecom وFree-iliad Group وOrange يوقعون اتفاقية ملزمة مع Altice France واتفاقية جماعية مع النقابات العمالية",
       "title_en": "Orange: Acquisition of SFR: Bouygues Telecom, Free-iliad Group and Orange sign a binding agreement with Altice France and a collective agreement with trade unions",
@@ -2016,24 +2034,6 @@
       "publisher": "The Motley Fool",
       "published_at": "2026-12-19 | 04:46 AM",
       "link": "https://www.fool.com/investing/2026/12/18/prediction-this-is-what-a-usd1-000-investment-in-nvidia-stock-will-be-worth-by-2030/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "VTS",
-      "title": "طاقة فيتيس: 3 نصائح أساسية للمستثمرين على المدى الطويل",
-      "title_en": "Vitesse Energy: 3 Key Takeaways for Long-Term Investors",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 04:30 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/18/vitesse-energy-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "TGT",
-      "title": "يرتفع المخزون المستهدف بنسبة 66% تقريبًا في عام 2026. هذا هو السعر الذي أعتقد أنه شراء به.",
-      "title_en": "Target Stock Is Up About 66% in 2026. Here's the Price at Which I Think It's a Buy.",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 04:23 AM",
-      "link": "https://www.fool.com/investing/2026/12/18/target-stock-is-up-about-66-in-2026-here-s-the-price-at-which-i-think-it-s-a-buy/?source=iedfolrf0000001"
     }
   ],
   "ipos": [
