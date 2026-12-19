@@ -1,21 +1,21 @@
 {
   "date": "2026-12-19",
   "ny_date": "2026-12-18",
-  "updated_at": "2026-12-19 | 03:15:40 AM بتوقيت السعودية (أفتر-آورز (After-Hours) • بث لحظي ⚡)",
+  "updated_at": "2026-12-19 | 03:16:39 AM بتوقيت السعودية (أفتر-آورز (After-Hours))",
   "session": "أفتر-آورز (After-Hours)",
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "03:16:08 AM",
+    "updated_at": "03:17:07 AM",
     "session_code": "after",
     "source": "TradingView Extended Live",
     "bullish": [
       {
         "symbol": "TROO",
         "company": "TROOPS, Inc.",
-        "price": 0.866,
-        "change_pct": 49.31,
-        "volume": "5.90M",
-        "vol_num": 5897424,
+        "price": 0.876,
+        "change_pct": 51.0,
+        "volume": "5.91M",
+        "vol_num": 5906124,
         "rvol": 7.9,
         "float": "48.91M",
         "signal": "Top Gainers",
@@ -24,10 +24,10 @@
       {
         "symbol": "ATPC",
         "company": "Agape ATP Corporation",
-        "price": 1.8,
-        "change_pct": 48.76,
+        "price": 1.78,
+        "change_pct": 47.11,
         "volume": "8.33M",
-        "vol_num": 8325678,
+        "vol_num": 8328710,
         "rvol": 2.4,
         "float": "475K",
         "signal": "Top Gainers",
@@ -46,25 +46,25 @@
         "signal_ar": "أعلى الرابحين"
       },
       {
-        "symbol": "PWCM",
-        "company": "PowerCompute, Inc.",
-        "price": 0.3821,
-        "change_pct": 19.33,
-        "volume": "44K",
-        "vol_num": 44447,
-        "rvol": 1.4,
-        "float": "2.51M",
+        "symbol": "LVWR",
+        "company": "LiveWire Group, Inc.",
+        "price": 0.244,
+        "change_pct": 19.78,
+        "volume": "5.59M",
+        "vol_num": 5593125,
+        "rvol": 0.6,
+        "float": "10.94M",
         "signal": "Top Gainers",
         "signal_ar": "أعلى الرابحين"
       },
       {
         "symbol": "RNAZ",
         "company": "TransCode Therapeutics, Inc.",
-        "price": 1.477,
-        "change_pct": 18.15,
-        "volume": "35K",
-        "vol_num": 34990,
-        "rvol": 2.5,
+        "price": 1.48,
+        "change_pct": 18.4,
+        "volume": "44K",
+        "vol_num": 43984,
+        "rvol": 2.7,
         "float": "16.34M",
         "signal": "Top Gainers",
         "signal_ar": "أعلى الرابحين"
@@ -82,26 +82,26 @@
         "signal_ar": "أعلى الرابحين"
       },
       {
-        "symbol": "LVWR",
-        "company": "LiveWire Group, Inc.",
-        "price": 0.2365,
-        "change_pct": 16.1,
-        "volume": "5.52M",
-        "vol_num": 5522158,
-        "rvol": 0.6,
-        "float": "10.94M",
-        "signal": "Top Gainers",
-        "signal_ar": "أعلى الرابحين"
-      },
-      {
         "symbol": "CHGG",
         "company": "Chegg, Inc.",
         "price": 0.55,
         "change_pct": 15.75,
         "volume": "1.58M",
-        "vol_num": 1581743,
+        "vol_num": 1582716,
         "rvol": 3.5,
         "float": "96.02M",
+        "signal": "Top Gainers",
+        "signal_ar": "أعلى الرابحين"
+      },
+      {
+        "symbol": "PWCM",
+        "company": "PowerCompute, Inc.",
+        "price": 0.3666,
+        "change_pct": 14.49,
+        "volume": "45K",
+        "vol_num": 44547,
+        "rvol": 1.4,
+        "float": "2.51M",
         "signal": "Top Gainers",
         "signal_ar": "أعلى الرابحين"
       },
@@ -154,18 +154,6 @@
         "signal_ar": "أعلى الرابحين"
       },
       {
-        "symbol": "OMSW",
-        "company": "Ohmyswift Limited",
-        "price": 0.59,
-        "change_pct": 2.09,
-        "volume": "4.73M",
-        "vol_num": 4729745,
-        "rvol": 48.0,
-        "float": "2.11M",
-        "signal": "Unusual Volume",
-        "signal_ar": "سيولة شاذة"
-      },
-      {
         "symbol": "INHD",
         "company": "Inno Holdings Inc.",
         "price": 1.96,
@@ -192,10 +180,10 @@
       {
         "symbol": "RDHL",
         "company": "Redhill Biopharma Ltd.",
-        "price": 0.3586,
-        "change_pct": 4.55,
+        "price": 0.3565,
+        "change_pct": 3.94,
         "volume": "1.65M",
-        "vol_num": 1648860,
+        "vol_num": 1649604,
         "rvol": 10.2,
         "float": "7.90M",
         "signal": "Unusual Volume",
@@ -206,8 +194,8 @@
         "company": "Creative Global Technology Holdings Limited",
         "price": 2.15,
         "change_pct": 3.37,
-        "volume": "111K",
-        "vol_num": 111036,
+        "volume": "112K",
+        "vol_num": 111819,
         "rvol": 9.3,
         "float": "1.10M",
         "signal": "Unusual Volume",
@@ -240,10 +228,10 @@
       {
         "symbol": "TROO",
         "company": "TROOPS, Inc.",
-        "price": 0.866,
-        "change_pct": 49.31,
-        "volume": "5.90M",
-        "vol_num": 5897424,
+        "price": 0.876,
+        "change_pct": 51.0,
+        "volume": "5.91M",
+        "vol_num": 5906124,
         "rvol": 7.9,
         "float": "48.91M",
         "signal": "Unusual Volume",
@@ -270,6 +258,18 @@
         "vol_num": 2251921,
         "rvol": 6.5,
         "float": "224.88M",
+        "signal": "Unusual Volume",
+        "signal_ar": "سيولة شاذة"
+      },
+      {
+        "symbol": "SPRO",
+        "company": "Spero Therapeutics, Inc.",
+        "price": 0.98,
+        "change_pct": 10.04,
+        "volume": "1.73M",
+        "vol_num": 1727267,
+        "rvol": 6.1,
+        "float": "43.00M",
         "signal": "Unusual Volume",
         "signal_ar": "سيولة شاذة"
       },
@@ -374,10 +374,10 @@
       {
         "symbol": "ZDGE",
         "company": "Zedge, Inc.",
-        "price": 2.09,
-        "change_pct": -30.56,
+        "price": 2.08,
+        "change_pct": -30.9,
         "volume": "6.35M",
-        "vol_num": 6346230,
+        "vol_num": 6346574,
         "rvol": 54.8,
         "float": "10.31M",
         "signal": "Top Losers",
@@ -388,8 +388,8 @@
         "company": "Jupiter Neurosciences, Inc.",
         "price": 2.34,
         "change_pct": -26.88,
-        "volume": "7.69M",
-        "vol_num": 7686420,
+        "volume": "7.71M",
+        "vol_num": 7714562,
         "rvol": 29.0,
         "float": "909K",
         "signal": "Top Losers",
@@ -446,10 +446,10 @@
       {
         "symbol": "BDRX",
         "company": "Biodexa Pharmaceuticals plc",
-        "price": 1.86,
-        "change_pct": -18.06,
+        "price": 1.84,
+        "change_pct": -18.94,
         "volume": "1.33M",
-        "vol_num": 1325699,
+        "vol_num": 1327669,
         "rvol": 38.0,
         "float": "932.64M",
         "signal": "Top Losers",
@@ -460,8 +460,8 @@
         "company": "Serina Therapeutics, Inc.",
         "price": 1.62,
         "change_pct": -17.35,
-        "volume": "299K",
-        "vol_num": 299174,
+        "volume": "300K",
+        "vol_num": 299862,
         "rvol": 31.6,
         "float": "12.97M",
         "signal": "Top Losers",
@@ -470,10 +470,10 @@
       {
         "symbol": "WFF",
         "company": "WF Holding Limited",
-        "price": 0.59,
-        "change_pct": -15.29,
+        "price": 0.582,
+        "change_pct": -16.44,
         "volume": "1.76M",
-        "vol_num": 1761963,
+        "vol_num": 1764388,
         "rvol": 17.0,
         "float": "3.85M",
         "signal": "Top Losers",
@@ -482,12 +482,24 @@
       {
         "symbol": "HCAI",
         "company": "Huachen AI Parking Management Technology Holding Co., Ltd.",
-        "price": 0.1334,
-        "change_pct": -14.49,
-        "volume": "3.14M",
-        "vol_num": 3135712,
+        "price": 0.1333,
+        "change_pct": -14.55,
+        "volume": "3.16M",
+        "vol_num": 3160380,
         "rvol": 5.1,
         "float": "30K",
+        "signal": "Top Losers",
+        "signal_ar": "أكبر الخاسرين"
+      },
+      {
+        "symbol": "DXST",
+        "company": "Decent Holding Inc.",
+        "price": 0.879,
+        "change_pct": -13.01,
+        "volume": "28K",
+        "vol_num": 27859,
+        "rvol": 4.5,
+        "float": "1.22M",
         "signal": "Top Losers",
         "signal_ar": "أكبر الخاسرين"
       },
@@ -500,18 +512,6 @@
         "vol_num": 759276,
         "rvol": 2.5,
         "float": "35.38M",
-        "signal": "Top Losers",
-        "signal_ar": "أكبر الخاسرين"
-      },
-      {
-        "symbol": "DXST",
-        "company": "Decent Holding Inc.",
-        "price": 0.9,
-        "change_pct": -10.86,
-        "volume": "28K",
-        "vol_num": 27747,
-        "rvol": 4.5,
-        "float": "1.22M",
         "signal": "Top Losers",
         "signal_ar": "أكبر الخاسرين"
       },
@@ -533,7 +533,7 @@
         "price": 1.36,
         "change_pct": 1.49,
         "volume": "1.28M",
-        "vol_num": 1280914,
+        "vol_num": 1281214,
         "rvol": 0.9,
         "float": "149.72M",
         "signal": "Oversold",
@@ -629,7 +629,7 @@
         "price": 4.85,
         "change_pct": 0.82,
         "volume": "2.17M",
-        "vol_num": 2165360,
+        "vol_num": 2165565,
         "rvol": 0.8,
         "float": "145.63M",
         "signal": "Oversold",
@@ -641,24 +641,24 @@
         "symbol": "GOOGL",
         "sector": "COMMUNICATION",
         "weight": 23,
-        "price": 283.85,
-        "change_pct": 0.48,
+        "price": 284.1,
+        "change_pct": 0.57,
         "rvol": 1.79
       },
       {
         "symbol": "META",
         "sector": "COMMUNICATION",
         "weight": 18,
-        "price": 713.31,
-        "change_pct": 0.12,
+        "price": 713.23,
+        "change_pct": 0.11,
         "rvol": 1.27
       },
       {
         "symbol": "NFLX",
         "sector": "COMMUNICATION",
         "weight": 9,
-        "price": 61.67,
-        "change_pct": 0.23,
+        "price": 61.65,
+        "change_pct": 0.2,
         "rvol": 2.16
       },
       {
@@ -689,16 +689,16 @@
         "symbol": "AMZN",
         "sector": "CONSUMER CYCLICAL",
         "weight": 23,
-        "price": 265.9,
-        "change_pct": 0.57,
+        "price": 265.94,
+        "change_pct": 0.59,
         "rvol": 2.41
       },
       {
         "symbol": "TSLA",
         "sector": "CONSUMER CYCLICAL",
         "weight": 16,
-        "price": 392.46,
-        "change_pct": -0.22,
+        "price": 392.3,
+        "change_pct": -0.26,
         "rvol": 1.51
       },
       {
@@ -945,8 +945,8 @@
         "symbol": "NVDA",
         "sector": "TECHNOLOGY",
         "weight": 36,
-        "price": 141.33,
-        "change_pct": 0.08,
+        "price": 141.29,
+        "change_pct": 0.05,
         "rvol": 1.29
       },
       {
@@ -961,31 +961,31 @@
         "symbol": "MSFT",
         "sector": "TECHNOLOGY",
         "weight": 33,
-        "price": 453.5,
-        "change_pct": 0.3,
+        "price": 453.37,
+        "change_pct": 0.27,
         "rvol": 2.23
       },
       {
         "symbol": "AVGO",
         "sector": "TECHNOLOGY",
         "weight": 17,
-        "price": 390.35,
-        "change_pct": -0.18,
+        "price": 390.5,
+        "change_pct": -0.14,
         "rvol": 2.65
       },
       {
         "symbol": "ORCL",
         "sector": "TECHNOLOGY",
         "weight": 10,
-        "price": 120.68,
-        "change_pct": 0.18,
+        "price": 120.74,
+        "change_pct": 0.23,
         "rvol": 0.91
       },
       {
         "symbol": "AMD",
         "sector": "TECHNOLOGY",
         "weight": 9,
-        "price": 513.36,
+        "price": 513.37,
         "change_pct": 0.1,
         "rvol": 1.35
       },
@@ -993,8 +993,8 @@
         "symbol": "PLTR",
         "sector": "TECHNOLOGY",
         "weight": 8,
-        "price": 204.82,
-        "change_pct": 0.27,
+        "price": 205.0,
+        "change_pct": 0.36,
         "rvol": 2.53
       },
       {
@@ -1009,15 +1009,15 @@
         "symbol": "CSCO",
         "sector": "TECHNOLOGY",
         "weight": 7,
-        "price": 130.95,
-        "change_pct": -0.02,
+        "price": 130.8,
+        "change_pct": -0.13,
         "rvol": 2.79
       },
       {
         "symbol": "MU",
         "sector": "TECHNOLOGY",
         "weight": 6,
-        "price": 803.0,
+        "price": 803.01,
         "change_pct": -0.42,
         "rvol": 1.69
       },
@@ -1033,8 +1033,8 @@
         "symbol": "INTC",
         "sector": "TECHNOLOGY",
         "weight": 5,
-        "price": 58.66,
-        "change_pct": -0.24,
+        "price": 58.65,
+        "change_pct": -0.26,
         "rvol": 1.66
       },
       {
@@ -1311,6 +1311,105 @@
   ],
   "news": [
     {
+      "symbol": "RVTY",
+      "title": "التجديد: 3 نقاط رئيسية للمستثمرين على المدى الطويل",
+      "title_en": "Revvity: 3 Key Takeaways for Long-Term Investors",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 02:50 AM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/18/revvity-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "NVEC",
+      "title": "أخبار مستثمري شركة NVE: إذا تعرضت لخسائر في شركة NVE Corporation (NASDAQ: NVEC)، فنحن نشجعك على الاتصال بمكتب Rosen للمحاماة بخصوص حقوقك",
+      "title_en": "NVE Corporation Investor News: If You Have Suffered Losses in NVE Corporation (NASDAQ: NVEC), You Are Encouraged to Contact The Rosen Law Firm About Your Rights",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-19 | 02:42 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/18/3424756/673/en/nve-corporation-investor-news-if-you-have-suffered-losses-in-nve-corporation-nasdaq-nvec-you-are-encouraged-to-contact-the-rosen-law-firm-about-your-rights.html"
+    },
+    {
+      "symbol": "QNT",
+      "title": "لماذا برزت الأسهم الكمومية يوم الجمعة",
+      "title_en": "Why Quantinuum Stock Popped on Friday",
+      "sentiment": "negative",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 02:41 AM",
+      "link": "https://www.fool.com/investing/2026/12/18/why-quantinuum-stock-popped-on-friday/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "T",
+      "title": "AT&T مقابل Verizon Communications: ما هو السهم الأفضل للشراء لعام 2027؟",
+      "title_en": "AT&T vs. Verizon Communications: Which Stock Is a Better Buy for 2027?",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 02:30 AM",
+      "link": "https://www.fool.com/coverage/better-buy/2026/12/18/att-vs-verizon-communications-which-stock-is-a-better-buy-for-2027/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "SHC",
+      "title": "Sotera Health: 3 نصائح أساسية للمستثمرين على المدى الطويل",
+      "title_en": "Sotera Health: 3 Key Takeaways for Long-Term Investors",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 02:30 AM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/18/sotera-health-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "QBTS",
+      "title": "لماذا ظهرت أسهم D-Wave الكمومية اليوم",
+      "title_en": "Why D-Wave Quantum Stock Popped Today",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 02:29 AM",
+      "link": "https://www.fool.com/investing/2026/12/18/why-d-wave-quantum-stock-popped-today/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "B",
+      "title": "تقدم شركة Barrick التقرير الفني لمشروع Fourmile",
+      "title_en": "Barrick Files Technical Report for Fourmile Project",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-19 | 02:18 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/18/3424755/0/en/barrick-files-technical-report-for-fourmile-project.html"
+    },
+    {
+      "symbol": "AVGO",
+      "title": "إليك كم ستكون قيمة الأسهم البشرية بحلول نهاية عام 2027، وفقًا لمحللي وول ستريت",
+      "title_en": "Here's How Much Anthropic Stock Will Be Worth by Year-End 2027, According to Wall Street Analysts",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 02:17 AM",
+      "link": "https://www.fool.com/investing/2026/12/18/heres-how-much-anthropic-stock-will-be-worth-by-year-end-2027-according-to-wall-street-analysts/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "AVGO",
+      "title": "هل يجب عليك بيع أسهم Broadcom بعد ارتفاع بنسبة 20% منذ تقرير أرباحها؟",
+      "title_en": "Should You Sell Broadcom Stock After a 20% Rally Since Its Earnings Report?",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 02:17 AM",
+      "link": "https://www.fool.com/investing/2026/12/18/should-you-sell-broadcom-stock-after-a-20-rally-since-its-earnings-report/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "NOW",
+      "title": "روزن، مستشار المستثمرين المهرة، يشجع مستثمري شركة ServiceNow, Inc. على الحصول على المشورة قبل الموعد النهائي المهم في الدعوى الجماعية للأوراق المالية - الآن",
+      "title_en": "ROSEN, SKILLED INVESTOR COUNSEL, Encourages ServiceNow, Inc. Investors to Secure Counsel Before Important Deadline in Securities Class Action - NOW",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-19 | 02:11 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/18/3424753/673/en/rosen-skilled-investor-counsel-encourages-servicenow-inc-investors-to-secure-counsel-before-important-deadline-in-securities-class-action-now.html"
+    },
+    {
+      "symbol": "AAPL",
+      "title": "يمكن لجهاز iPhone الأحدث من Apple أن يبدأ دورة ترقية كبيرة. هل سيتم شراء السهم قبل عام 2027؟",
+      "title_en": "Apple's Newest iPhone Could Kick Off a Big Upgrade Cycle. Is the Stock a Buy Before 2027?",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 02:10 AM",
+      "link": "https://www.fool.com/investing/2026/12/18/apples-newest-iphone-could-kick-off-a-big-upgrade-cycle-is-the-stock-a-buy-before-2027/?source=iedfolrf0000001"
+    },
+    {
       "symbol": "IHT",
       "title": "IHT إيرادات الربع الأول من السنة المالية ودخل ما قبل الاستهلاك",
       "title_en": "IHT FISCAL FIRST THREE QUARTER REVENUES AND PRE-DEPRECIATION INCOME JUMP",
@@ -1435,105 +1534,6 @@
       "publisher": "The Motley Fool",
       "published_at": "2026-12-19 | 01:05 AM",
       "link": "https://www.fool.com/earnings/takeaways/2026/12/18/marathon-petroleum-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "AVGO",
-      "title": "سوق الأسهم اليوم، 18 ديسمبر: أسهم Broadcom تتجاهل إنكار Elon Musk لـ SpaceX وبيع أرباح Micron",
-      "title_en": "Stock Market Today, Dec. 18: Broadcom Stock Shrugs Off Elon Musk's SpaceX Denial and Micron's Earnings Sell-Off",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 01:03 AM",
-      "link": "https://www.fool.com/coverage/stock-market-today/2026/12/18/stock-market-today-dec-18-broadcom-stock-shrugs-off-elon-musk-s-spacex-denial-and-micron-s-earnings-sell-off/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "OBMT",
-      "title": "تعلن شركة Opportunity Bancorp عن تقاعد الرئيس التنفيذي لورا إف كلارك والتخطيط لخلافة القيادة",
-      "title_en": "Opportunity Bancorp Announces Chief Executive Officer Laura F. Clark Retirement and Planned Leadership Succession",
-      "sentiment": "positive",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-19 | 01:00 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/18/3424742/13070/en/opportunity-bancorp-announces-chief-executive-officer-laura-f-clark-retirement-and-planned-leadership-succession.html"
-    },
-    {
-      "symbol": "JSM",
-      "title": "تعلن Navient عن سلطة إعادة شراء أسهم إضافية بقيمة 100 مليون دولار",
-      "title_en": "Navient announces additional $100 million share repurchase authority",
-      "sentiment": "positive",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-19 | 01:00 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/18/3424739/30821/en/navient-announces-additional-100-million-share-repurchase-authority.html"
-    },
-    {
-      "symbol": "HEPS",
-      "title": "تعلن Hepsiburada عن نيتها شطب أسهم الإيداع الأمريكية من بورصة ناسداك وإلغاء التسجيل لدى هيئة الأوراق المالية والبورصات",
-      "title_en": "Hepsiburada Announces Intent to Delist American Depositary Shares from NASDAQ and Deregister with the SEC",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-19 | 01:00 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/18/3424738/0/en/hepsiburada-announces-intent-to-delist-american-depositary-shares-from-nasdaq-and-deregister-with-the-sec.html"
-    },
-    {
-      "symbol": "AAPL",
-      "title": "سوق الأسهم اليوم، 18 ديسمبر: شركة Apple تنهض بسبب اتفاقية توريد شرائح الذاكرة Micron",
-      "title_en": "Stock Market Today, Dec. 18: Apple Rises on Micron Memory Chip Supply Agreement",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 12:55 AM",
-      "link": "https://www.fool.com/coverage/stock-market-today/2026/12/18/stock-market-today-dec-18-apple-rises-on-micron-memory-chip-supply-agreement/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "GOOG",
-      "title": "من المتوقع أن ينمو سوق الأجهزة القابلة للارتداء للشركات والأجهزة الصناعية من 12.55 مليار دولار (2025) إلى 44.14 مليار دولار بحلول عام 2035، مع تحديد ملامح Google وMicrosoft وRealWear و6 لاعبين رئيسيين آخرين",
-      "title_en": "B2B Enterprise and Industrial Wearables Market Forecast to Grow from $12.55 Billion (2025) to $44.14 Billion by 2035, Profiling Google, Microsoft, RealWear & 6 Other Key Players",
-      "sentiment": "positive",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-19 | 12:50 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/18/3424736/28124/en/b2b-enterprise-and-industrial-wearables-market-forecast-to-grow-from-12-55-billion-2025-to-44-14-billion-by-2035-profiling-google-microsoft-realwear-6-other-key-players.html"
-    },
-    {
-      "symbol": "WHR",
-      "title": "من المتوقع أن ينمو سوق الأجهزة المنزلية في أمريكا الشمالية من 86.40 مليار دولار (2025) إلى 127.89 مليار دولار بحلول عام 2035، تحديد مواصفات Whirlpool وGE Appliances وElectrolux و6 لاعبين رئيسيين آخرين",
-      "title_en": "North America Home Appliances Market Forecast to Grow from $86.40 Billion (2025) to $127.89 Billion by 2035, Profiling Whirlpool, GE Appliances, Electrolux & 6 Other Key Players",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-19 | 12:48 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/18/3424734/28124/en/north-america-home-appliances-market-forecast-to-grow-from-86-40-billion-2025-to-127-89-billion-by-2035-profiling-whirlpool-ge-appliances-electrolux-6-other-key-players.html"
-    },
-    {
-      "symbol": "MU",
-      "title": "سوق الأسهم اليوم، 18 ديسمبر: سهم ميكرون يجد مكانته بعد انخفاض أرباح ما بعد الأرباح على الرغم من النتائج القياسية",
-      "title_en": "Stock Market Today, Dec. 18: Micron Stock Finds Its Footing After Post-Earnings Plunge Despite Record Results",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 12:46 AM",
-      "link": "https://www.fool.com/coverage/stock-market-today/2026/12/18/stock-market-today-dec-18-micron-stock-finds-its-footing-after-post-earnings-plunge-despite-record-results/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "NKE",
-      "title": "سوق الأسهم اليوم، 18 ديسمبر: تراجع شركة Nike مع استمرار انخفاض الإيرادات وعائدات السهم",
-      "title_en": "Stock Market Today, Dec. 18: Nike Falls as Revenue and EPS Continue to Slide",
-      "sentiment": "negative",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 12:46 AM",
-      "link": "https://www.fool.com/coverage/stock-market-today/2026/12/18/stock-market-today-dec-18-nike-falls-as-revenue-and-eps-continue-to-slide/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "BCC",
-      "title": "Boise Cascade: 3 نقاط رئيسية للمستثمرين على المدى الطويل",
-      "title_en": "Boise Cascade: 3 Key Takeaways for Long-Term Investors",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 12:45 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/18/boise-cascade-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "CMG",
-      "title": "3 أسهم للمطاعم يجب مراقبتها في عام 2027",
-      "title_en": "3 Restaurant Stocks to Watch in 2027",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 12:45 AM",
-      "link": "https://www.fool.com/investing/2026/12/18/3-restaurant-stocks-to-watch-in-2027/?source=iedfolrf0000001"
     }
   ],
   "ipos": [
