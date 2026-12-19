@@ -2,21 +2,21 @@
   "acct_engine_version": "v5.2",
   "date": "2026-12-20",
   "ny_date": "2026-12-19",
-  "updated_at": "2026-12-20 | 01:58:39 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
-  "updated_ts": 1797721119,
+  "updated_at": "2026-12-20 | 02:13:39 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "updated_ts": 1797722102,
   "stale_warn_after_sec": 240,
   "session_code": "closed",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "source_health": {
     "finviz_elite": {
-      "status": "idle",
-      "ok": 0,
+      "status": "ok",
+      "ok": 3,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
-      "status": "idle",
-      "ok": 0,
+      "status": "ok",
+      "ok": 3,
       "err": 0,
       "last_error": ""
     },
@@ -53,7 +53,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "01:58:39 AM",
+    "updated_at": "02:13:39 AM",
     "session_code": "closed",
     "source": "بانتظار افتتاح الاثنين 2026-12-21",
     "bullish": [],
@@ -71,7 +71,7 @@
   "ai_history": [],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.2",
-    "updated_at": "2026-12-20 | 01:58:39 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+    "updated_at": "2026-12-20 | 02:13:39 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -96,14 +96,14 @@
     },
     "source_health": {
       "finviz_elite": {
-        "status": "idle",
-        "ok": 0,
+        "status": "ok",
+        "ok": 3,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
-        "status": "idle",
-        "ok": 0,
+        "status": "ok",
+        "ok": 3,
         "err": 0,
         "last_error": ""
       },
@@ -227,6 +227,66 @@
     "near_misses": []
   },
   "news": [
+    {
+      "symbol": "YSS",
+      "exchange": "",
+      "title": "3 نقاط رئيسية يجب أن يعرفها المستثمرون عن أسهم شركة York Space Systems",
+      "title_en": "3 Key Takeaways Investors Should Know About York Space Systems Stock",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 01:52 AM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/19/3-key-takeaways-investors-should-know-about-york-space-systems-stock/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "NVDA",
+      "exchange": "",
+      "title": "أفضل مخزون الذكاء الاصطناعي لعام 2027: Nvidia vs. Anthropic",
+      "title_en": "Better AI Stock for 2027: Nvidia vs. Anthropic",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 01:45 AM",
+      "link": "https://www.fool.com/investing/2026/12/19/better-ai-stock-for-2027-nvidia-vs-anthropic/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "SSRM",
+      "exchange": "",
+      "title": "تعدين SSR: 3 نصائح رئيسية للمستثمرين على المدى الطويل",
+      "title_en": "SSR Mining: 3 Key Takeaways for Long-Term Investors",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 01:30 AM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/19/ssr-mining-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "AXP",
+      "exchange": "",
+      "title": "إليك ما يمكن أن يصل إلى 5000 دولار أمريكي من أسهم أمريكان إكسبريس خلال 10 سنوات",
+      "title_en": "Here's What $5,000 in American Express Stock Could Grow Into in 10 Years",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 01:23 AM",
+      "link": "https://www.fool.com/investing/2026/12/19/here-s-what-usd5-000-in-american-express-stock-could-grow-into-in-10-years/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "MCD",
+      "exchange": "",
+      "title": "دفعت ماكدونالدز أرباحها الأولى بصفتها ملك توزيع الأرباح. هل سيتم شراء السهم قبل عام 2027؟",
+      "title_en": "McDonald's Paid Its First Dividend as a Dividend King. Is the Stock a Buy Before 2027?",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 01:15 AM",
+      "link": "https://www.fool.com/investing/2026/12/19/mcdonald-s-paid-its-first-dividend-as-a-dividend-king-is-the-stock-a-buy-before-2027/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "RCAT",
+      "exchange": "",
+      "title": "عرض الشراء العام الطوعي المقدم من SMOT Acquisition GmbH إلى المساهمين في Steyr Motors AG - تم الوصول إلى الحد الأدنى للقبول",
+      "title_en": "Voluntary public purchase offer by SMOT Acquisition GmbH to the shareholders of Steyr Motors AG – Minimum Acceptance Threshold reached",
+      "sentiment": "positive",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-20 | 01:02 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/19/3424790/0/en/voluntary-public-purchase-offer-by-smot-acquisition-gmbh-to-the-shareholders-of-steyr-motors-ag-minimum-acceptance-threshold-reached.html"
+    },
     {
       "symbol": "FFAI",
       "exchange": "",
@@ -406,66 +466,6 @@
       "publisher": "The Motley Fool",
       "published_at": "2026-12-19 | 09:53 PM",
       "link": "https://www.fool.com/investing/2026/12/19/should-you-sell-bloom-energy-stock-after-this-week-s-jump/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "TGT",
-      "exchange": "",
-      "title": "قامت شركة Target برفع أرباحها لأكثر من 50 عامًا. هل الدفع آمن؟",
-      "title_en": "Target Has Raised Its Dividend for More Than 50 Years. Is Its Payout Safe?",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 09:45 PM",
-      "link": "https://www.fool.com/investing/2026/12/19/target-has-raised-its-dividend-for-more-than-50-years-is-its-payout-safe/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "ANT",
-      "exchange": "NASDAQ",
-      "title": "التنبؤ: استثمار بقيمة 10,000 دولار أمريكي في الأعمال الإنسانية التي يتم تصنيعها الآن سيكون يستحق هذا المبلغ الكبير بحلول نهاية عام 2027",
-      "title_en": "Prediction: A $10,000 Investment in Anthropic Made Now Will Be Worth This Much by the End of 2027",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 09:45 PM",
-      "link": "https://www.fool.com/investing/2026/12/19/predict-usd10000-investment-anthropic-worth-this-much-by-end-2027/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "SRXH",
-      "exchange": "",
-      "title": "روزن، المستشار العالمي الأعلى تصنيفًا، يشجع مستثمري شركة SRX Global Inc. f/k/a SRx Health Solutions, Inc. على الحصول على المشورة قبل الموعد النهائي المهم في دعوى فئة الأوراق المالية - SRXH",
-      "title_en": "ROSEN, TOP RANKED GLOBAL COUNSEL, Encourages SRX Global Inc. f/k/a SRx Health Solutions, Inc. Investors to Secure Counsel Before Important Deadline in Securities Class Action - SRXH",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-19 | 09:37 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/19/3424785/673/en/rosen-top-ranked-global-counsel-encourages-srx-global-inc-f-k-a-srx-health-solutions-inc-investors-to-secure-counsel-before-important-deadline-in-securities-class-action-srxh.html"
-    },
-    {
-      "symbol": "ORCL",
-      "exchange": "",
-      "title": "انهارت أسهم شركة Oracle في عام 2026. هل هي عملية شراء لعام 2027؟",
-      "title_en": "Oracle's Stock Collapsed in 2026. Is It a Buy for 2027?",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 09:33 PM",
-      "link": "https://www.fool.com/investing/2026/12/19/oracle-s-stock-collapsed-in-2026-is-it-a-buy-for-2027/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "INNV",
-      "exchange": "",
-      "title": "InnovAge: 3 نقاط رئيسية للمستثمرين على المدى الطويل",
-      "title_en": "InnovAge: 3 Key Takeaways for Long-Term Investors",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 09:20 PM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/19/innovage-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "KO",
-      "exchange": "",
-      "title": "حصل مؤشر S&P 500 وداو جونز على تصحيح مفاجئ خلال العطلة. فيما يلي 3 أسهم ممتازة مصممة لأوقات مثل هذه.",
-      "title_en": "The S&P 500 and Dow Just Had a Surprise Holiday Correction. Here Are 3 Blue Chip Stocks Built for Times Like These.",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 09:20 PM",
-      "link": "https://www.fool.com/investing/2026/12/19/the-s-and-p-500-and-dow-just-had-a-surprise-holiday-correction-here-are-3-blue-chip-stocks-built-for-times-like-these/?source=iedfolrf0000001"
     }
   ],
   "ipos": [
