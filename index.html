@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>رادار الارتكاز والزخم — النخبة v4.9</title>
+  <title>رادار الارتكاز والزخم — النخبة v5.1</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
@@ -352,9 +352,90 @@
     .upg-title { font-size: 0.9rem; font-weight: 900; color: #fcd34d; margin-bottom: 4px; }
     .upg-desc { font-size: 0.82rem; color: var(--txt-sub); }
     .upg-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    /* Passcode Vault Overlay */
+    body.vault-locked .container {
+      filter: blur(14px); pointer-events: none; user-select: none; max-height: 100vh; overflow: hidden;
+    }
+    #vault-lock-screen {
+      position: fixed; inset: 0; z-index: 20000;
+      background: radial-gradient(circle at top, rgba(15, 23, 42, 0.96), rgba(2, 6, 23, 0.98));
+      backdrop-filter: blur(14px);
+      display: flex; align-items: center; justify-content: center; padding: 18px;
+    }
+    #vault-lock-screen.unlocked { display: none; }
+    .vault-card {
+      width: 100%; max-width: 400px; background: var(--bg-card);
+      border: 1px solid var(--border-strong); border-radius: 20px; padding: 26px 24px;
+      text-align: center; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75);
+    }
+    .vault-icon {
+      width: 56px; height: 56px; margin: 0 auto 12px; border-radius: 16px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(99, 102, 241, 0.22));
+      border: 1px solid var(--border-strong); display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem;
+    }
+    .vault-pin-input {
+      width: 100%; text-align: center; letter-spacing: 10px; font-size: 1.5rem; font-weight: 900;
+      padding: 11px 14px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--bg-main); color: #fff; font-family: inherit; margin-top: 12px;
+    }
+    .vault-pin-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18); }
+    .vault-err { color: #fca5a5; font-size: 0.81rem; font-weight: 700; min-height: 20px; margin-top: 8px; }
+    @keyframes vaultShake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+    .vault-shake { animation: vaultShake 0.36s ease; }
+
+    /* Hybrid Targets & 1m Smart Exit Advisory */
+    .hybrid-strip {
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.62), rgba(15, 23, 42, 0.82));
+      border: 1px dashed rgba(56, 189, 248, 0.32); border-radius: 11px; padding: 8px 10px;
+      display: flex; flex-direction: column; gap: 6px; font-size: 0.76rem;
+    }
+    .hybrid-head {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;
+      color: #bae6fd; font-weight: 800;
+    }
+    .hybrid-pills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; text-align: center; }
+    @media (max-width: 460px) { .hybrid-pills { grid-template-columns: 1fr; } }
+    .hyb-cell {
+      background: rgba(2, 6, 23, 0.52); border: 1px solid rgba(148, 163, 184, 0.14);
+      border-radius: 8px; padding: 4px 6px;
+    }
+    .hyb-tag { display: block; font-size: 0.68rem; color: var(--txt-muted); }
+    .hyb-val { font-weight: 800; color: #e0f2fe; }
+
+    .smart-exit-alert {
+      border-radius: 10px; padding: 8px 11px; font-size: 0.79rem;
+      display: flex; flex-direction: column; gap: 2px;
+    }
+    .se-profit { background: rgba(245, 158, 11, 0.16); border: 1px solid rgba(251, 191, 36, 0.48); color: #fde68a; }
+    .se-warn { background: rgba(249, 115, 22, 0.16); border: 1px solid rgba(249, 115, 22, 0.48); color: #fed7aa; }
+    .se-danger { background: rgba(239, 68, 68, 0.17); border: 1px solid rgba(239, 68, 68, 0.5); color: #fecaca; }
+    .se-ok-pill {
+      font-size: 0.72rem; font-weight: 800; color: #86efac;
+      background: rgba(34, 197, 94, 0.14); border: 1px solid rgba(34, 197, 94, 0.32);
+      padding: 1px 8px; border-radius: 999px;
+    }
   </style>
 </head>
-<body>
+<body class="vault-locked">
+  <div id="vault-lock-screen" role="dialog" aria-modal="true">
+    <form class="vault-card" id="vault-unlock-form" autocomplete="off">
+      <div class="vault-icon">🔐</div>
+      <h2 style="margin:0;font-size:1.22rem;font-weight:900;">بوابة رادار الارتكاز والزخم</h2>
+      <div style="font-size:0.82rem;color:var(--txt-muted);margin-top:4px;">أدخل رمز الدخول السري (يقبل الأرقام العربية والإنجليزية)</div>
+      <input type="password" inputmode="numeric" id="vault-pin-field" class="vault-pin-input" placeholder="••••" maxlength="8" autofocus />
+      <label style="display:flex;align-items:center;justify-content:center;gap:7px;margin-top:12px;font-size:0.81rem;color:var(--txt-sub);cursor:pointer;">
+        <input type="checkbox" id="vault-remember-30d" checked />
+        <span>تذكر هذا الجهاز لمدة 30 يوماً</span>
+      </label>
+      <div class="vault-err" id="vault-err-msg"></div>
+      <button type="submit" class="btn btn-primary" id="vault-submit-btn" style="width:100%;justify-content:center;padding:10px;margin-top:4px;font-size:0.92rem;">فتح الرادار</button>
+    </form>
+  </div>
   <div id="toast-banner"></div>
 
   <div class="container">
@@ -362,7 +443,7 @@
       <div class="brand-wrap">
         <h1 class="brand-title">
           <span>📡 رادار الارتكاز والزخم</span>
-          <span class="version-pill">النخبة v4.9 • 60s Float-Velocity</span>
+          <span class="version-pill">النخبة v5.1 • المحاسبة المدققة</span>
         </h1>
         <div class="meta-strip">
           <span><span class="live-dot"></span> التحديث: <b id="lbl-updated">جاري الاتصال...</b></span>
@@ -375,6 +456,7 @@
         <button type="button" class="btn btn-primary" id="btn-manual-scan">⚡ مسح السوق الآن</button>
         <button type="button" class="btn" id="btn-refresh-now">🔄 تحديث البيانات</button>
         <button type="button" class="btn" id="btn-open-settings" title="إعدادات GitHub للمسح اليدوي">⚙️</button>
+        <button type="button" class="btn" id="btn-lock-now" title="قفل فوري للواجهة">🔒 قفل</button>
       </div>
     </header>
 
@@ -422,7 +504,7 @@
 
     <section class="tab-panel" id="tab-gemini">
       <div class="filter-bar">
-        <div style="font-weight:800;font-size:0.9rem;color:#e9d5ff;">⚔️ التحدي المباشر: مسارات ناصر الثلاثة ضد قناص جيميناي v4.9 ($1,000 لكل صفقة مغلقة)</div>
+        <div style="font-weight:800;font-size:0.9rem;color:#e9d5ff;">⚔️ التحدي المباشر: مسارات ناصر الثلاثة ضد قناص جيميناي v5.1 ($1,000 لكل صفقة مغلقة)</div>
         <div class="pill-group" id="duel-scope-filters">
           <button type="button" class="filter-pill active" data-scope="all">منذ بداية التحدي</button>
           <button type="button" class="filter-pill" data-scope="today">جلسة اليوم فقط</button>
@@ -451,9 +533,9 @@
           <button type="button" class="filter-pill" data-book="both">🔗 المدمج (الكل)</button>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-          <label class="slip-toggle" title="يخصم تقدير سبريد وانزلاق ذهاباً وإياباً: 0.8% تحت $1، و0.5% بين $1-$3، و0.3% فوق $3">
-            <input type="checkbox" id="chk-slippage" />
-            <span>خصم السبريد والانزلاق التقديري</span>
+          <label class="slip-toggle" title="مفعّل افتراضياً: يخصم تقدير سبريد وانزلاق وعمولة ذهاباً وإياباً: 1.6% تحت $1، و0.9% بين $1-$3، و0.5% فوق $3">
+            <input type="checkbox" id="chk-slippage" checked />
+            <span>شامل السبريد والانزلاق الواقعي (1.6% / 0.9% / 0.5%)</span>
           </label>
           <select class="select-ctrl" id="perf-track-select">
             <option value="all">كل الاستراتيجيات</option>
@@ -489,6 +571,7 @@
         </div>
       </div>
 
+      <div class="forecast-box" style="margin-bottom:12px;border-right-color:#f59e0b;">⚖️ <b>معيار المحاسبة المتحفظة v5.1 (ابتداءً من الاثنين 2026-12-21):</b> يحتسب فجوات الوقف بالسعر الفعلي <code>min(open, stop)</code>، ويغلق صفقات السوق الرسمي عند جرس الإغلاق (4:00م NY)، ويخصم السبريد والانزلاق افتراضياً، ويقسم نسبة النجاح على كامل الصفقات المغلقة — اعتبر المرحلة الأولى تقييماً ورقياً حتى اكتمال عينة كافية لكل مسار.</div>
       <div id="perf-kpis" class="kpi-grid"></div>
       <div id="perf-table-container" class="table-box"></div>
     </section>
@@ -587,6 +670,126 @@
   <script>
   (function () {
     const TRADE_SIZE_USD = 1000;
+    const VAULT_SALT = 'sr_nasser_vault_k9x4m7p2_salt';
+    const VAULT_HASH = '2c90ead1d1a9d996eba6250306fd06bd1dfb29f3bf4d450c0d2e1cdca3f93005';
+    const VAULT_STORAGE_KEY = '__sr_v50_vault_auth';
+    let vaultUnlockedMem = false;
+
+    function normalizeDigitsToAscii(str) {
+      return String(str || '').trim().replace(/[\u0660-\u0669\u06F0-\u06F9]/g, function (ch) {
+        const code = ch.charCodeAt(0);
+        return String(code >= 0x06F0 ? (code - 0x06F0) : (code - 0x0660));
+      });
+    }
+
+    function pureJsSha256Hex(asciiStr) {
+      const K = [
+        0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+        0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+        0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+        0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+        0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+        0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+        0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+        0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+      ];
+      let H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+      const enc = new TextEncoder().encode(asciiStr);
+      const bitLen = enc.length * 8;
+      const padLen = ((enc.length + 9 + 63) >> 6) << 6;
+      const buf = new Uint8Array(padLen);
+      buf.set(enc);
+      buf[enc.length] = 0x80;
+      const dv = new DataView(buf.buffer);
+      dv.setUint32(padLen - 8, Math.floor(bitLen / 0x100000000), false);
+      dv.setUint32(padLen - 4, bitLen >>> 0, false);
+      const rotr = function (x, n) { return (x >>> n) | (x << (32 - n)); };
+      const w = new Uint32Array(64);
+      for (let off = 0; off < padLen; off += 64) {
+        for (let i = 0; i < 16; i++) w[i] = dv.getUint32(off + i * 4, false);
+        for (let i = 16; i < 64; i++) {
+          const s0 = rotr(w[i - 15], 7) ^ rotr(w[i - 15], 18) ^ (w[i - 15] >>> 3);
+          const s1 = rotr(w[i - 2], 17) ^ rotr(w[i - 2], 19) ^ (w[i - 2] >>> 10);
+          w[i] = (w[i - 16] + s0 + w[i - 7] + s1) >>> 0;
+        }
+        let a = H[0], b = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+        for (let i = 0; i < 64; i++) {
+          const S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+          const ch = (e & f) ^ ((~e) & g);
+          const t1 = (h + S1 + ch + K[i] + w[i]) >>> 0;
+          const S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+          const maj = (a & b) ^ (a & c) ^ (b & c);
+          const t2 = (S0 + maj) >>> 0;
+          h = g; g = f; f = e; e = (d + t1) >>> 0; d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+        }
+        H = [(H[0]+a)>>>0,(H[1]+b)>>>0,(H[2]+c)>>>0,(H[3]+d)>>>0,(H[4]+e)>>>0,(H[5]+f)>>>0,(H[6]+g)>>>0,(H[7]+h)>>>0];
+      }
+      return H.map(function (x) { return x.toString(16).padStart(8, '0'); }).join('');
+    }
+
+    async function sha256SingleHex(str) {
+      if (window.crypto && window.crypto.subtle) {
+        const bytes = new TextEncoder().encode(str);
+        const digest = await window.crypto.subtle.digest('SHA-256', bytes);
+        return Array.from(new Uint8Array(digest)).map(function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+      }
+      return pureJsSha256Hex(str);
+    }
+
+    async function computeSaltedPinHash1000(rawPin) {
+      const norm = normalizeDigitsToAscii(rawPin);
+      if (!norm) return '';
+      let h = await sha256SingleHex(VAULT_SALT + ':' + norm);
+      for (let i = 0; i < 999; i++) {
+        h = await sha256SingleHex(h + ':' + VAULT_SALT);
+      }
+      return h;
+    }
+
+    function checkStoredVaultSession() {
+      if (vaultUnlockedMem) return true;
+      try {
+        const sTok = sessionStorage.getItem(VAULT_STORAGE_KEY);
+        if (sTok === VAULT_HASH) {
+          vaultUnlockedMem = true;
+          return true;
+        }
+        const rawLocal = localStorage.getItem(VAULT_STORAGE_KEY);
+        if (rawLocal) {
+          const parsed = JSON.parse(rawLocal);
+          if (parsed && parsed.h === VAULT_HASH && Number(parsed.exp || 0) > Date.now()) {
+            vaultUnlockedMem = true;
+            return true;
+          }
+          localStorage.removeItem(VAULT_STORAGE_KEY);
+        }
+      } catch (e) {}
+      return false;
+    }
+
+    function setVaultUiState(unlocked) {
+      const overlay = document.getElementById('vault-lock-screen');
+      if (unlocked) {
+        document.body.classList.remove('vault-locked');
+        if (overlay) overlay.classList.add('unlocked');
+      } else {
+        document.body.classList.add('vault-locked');
+        if (overlay) overlay.classList.remove('unlocked');
+        const inp = document.getElementById('vault-pin-field');
+        if (inp) { inp.value = ''; setTimeout(function () { inp.focus(); }, 60); }
+      }
+    }
+
+    function lockVaultNow() {
+      vaultUnlockedMem = false;
+      try {
+        sessionStorage.removeItem(VAULT_STORAGE_KEY);
+        localStorage.removeItem(VAULT_STORAGE_KEY);
+      } catch (e) {}
+      setVaultUiState(false);
+      showToast('🔒 تم قفل الرادار فوراً');
+    }
+
     const REFRESH_INTERVAL_SEC = 45;
     const SCOPED_TOKEN_KEY = '__stock_radar_v47_pat';
     const SCOPED_REPO_KEY = '__stock_radar_v47_repo';
@@ -624,7 +827,7 @@
     };
 
     const CLEAN_PERF_START = '2026-12-21';
-    const ACCEPTED_ACCT_VERS = { 'v4.8': true, 'v4.9': true };
+    const ACCEPTED_ACCT_VERS = { 'v5.1': true };
     let appData = null;
     let lastGithubEtag = '';
     let ghRateLimitResetMs = 0;
@@ -635,7 +838,7 @@
     let perfOutcome = 'all';
     let pulseSigFilter = 'all';
     let newsSentFilter = 'all';
-    let applySlippage = sessionStorage.getItem('__sr_slip') === '1';
+    let applySlippage = sessionStorage.getItem('__sr_slip') !== '0';
 
     function esc(v) {
       return String(v ?? '—')
@@ -752,6 +955,7 @@
     }
 
     async function fetchRadarData(silent, preferGithubApi) {
+      if (!checkStoredVaultSession()) return null;
       let loaded = null;
       const token = getStoredToken();
       const repo = getStoredRepo();
@@ -807,15 +1011,16 @@
     function estimateSlippagePct(h) {
       if (!applySlippage) return 0.0;
       const px = Number(h.ref_price || h.entry || h.signal_price || 1.5);
-      if (px > 0 && px < 1.0) return 0.8;
-      if (px <= 3.0) return 0.5;
-      return 0.3;
+      // سبريد وانزلاق وعمولة واقعية ذهاباً وإياباً لأسهم السمول والمايكرو-كاب
+      if (px > 0 && px < 1.0) return 1.6;
+      if (px <= 3.0) return 0.9;
+      return 0.5;
     }
 
     function effectiveChangePct(h) {
       const raw = Number(h.change_pct || 0);
-      if (!h.closed && !applySlippage) return raw;
-      return raw - estimateSlippagePct(h);
+      if (!h.closed) return raw;
+      return Number((raw - estimateSlippagePct(h)).toFixed(3));
     }
 
     function classifyHistoryOutcome(h) {
@@ -825,13 +1030,14 @@
       const trk = String(h.track || '');
       const eff = effectiveChangePct(h);
 
-      if (st.indexOf('الوقف') !== -1) return 'stop';
-      if (st.indexOf('حجز ربح') !== -1) return eff < -0.2 ? 'soft_loss' : 'lock';
-      if (st.indexOf('محايد') !== -1 || st.indexOf('تدوير مقعد') !== -1) {
-        if (eff <= -0.2) return 'soft_loss';
-        if (eff >= 0.4) return 'lock';
+      // أي صفقة صافي نتيجتها سالبة (< 0) تُصنّف خسارة بصدق تام حتى لو كانت هدفاً انقلب بفجوة أو سبريد
+      if (eff < 0) {
+        return st.indexOf('الوقف') !== -1 ? 'stop' : 'soft_loss';
+      }
+      if (eff === 0) {
         return 'neutral';
       }
+
       if (st.indexOf('حقق هدف') !== -1) {
         if (trk === 'gemini') {
           if (st.indexOf('60%') !== -1) return 't3';
@@ -847,7 +1053,7 @@
           return 't1';
         }
       }
-      return eff <= -0.2 ? 'soft_loss' : 'neutral';
+      return 'lock';
     }
 
     function friendlyStatusLabel(h) {
@@ -858,8 +1064,8 @@
       if (out === 't2') return '🥈 الهدف الثاني (' + raw.replace('حقق هدف ', '') + ')';
       if (out === 't3') return '🥉 الهدف الثالث (' + raw.replace('حقق هدف ', '') + ')';
       if (out === 'lock') return '🔒 ' + raw;
-      if (out === 'stop') return '🛑 ضرب الوقف';
-      if (out === 'soft_loss') return '🔻 إغلاق زمني سالب';
+      if (out === 'stop') return '🛑 ' + raw;
+      if (out === 'soft_loss') return '🔻 إغلاق سالب (' + raw + ')';
       return '⚖️ ' + raw;
     }
 
@@ -875,40 +1081,59 @@
       let total = 0, closed = 0, active = 0, wins = 0, losses = 0;
       let t1 = 0, t2 = 0, t3 = 0, locks = 0, neutrals = 0, stops = 0, softLosses = 0;
       let grossProfitUsd = 0, grossLossUsd = 0, netClosedUsd = 0, closedPctSum = 0;
+      const chronClosedPnl = [];
 
-      (list || []).forEach(function (h) {
+      const ordered = (list || []).slice().sort(function (a, b) {
+        return Number(a.scanned_ts || 0) - Number(b.scanned_ts || 0);
+      });
+
+      ordered.forEach(function (h) {
         total++;
-        const out = classifyHistoryOutcome(h);
-        if (out === 'active') {
+        if (!h.closed) {
           active++;
           return;
         }
         closed++;
+        const out = classifyHistoryOutcome(h);
         const effPct = effectiveChangePct(h);
         const pnlUsd = (effPct / 100.0) * TRADE_SIZE_USD;
         netClosedUsd += pnlUsd;
         closedPctSum += effPct;
+        chronClosedPnl.push(pnlUsd);
 
-        if (pnlUsd > 0) grossProfitUsd += pnlUsd;
-        else if (pnlUsd < 0) grossLossUsd += Math.abs(pnlUsd);
-
-        if (out === 't1') { t1++; wins++; }
-        else if (out === 't2') { t2++; wins++; }
-        else if (out === 't3') { t3++; wins++; }
-        else if (out === 'lock') { locks++; wins++; }
-        else if (out === 'stop') { stops++; losses++; }
-        else if (out === 'soft_loss') { softLosses++; losses++; }
-        else {
-          if (effPct <= -0.2) { softLosses++; losses++; }
-          else if (effPct >= 0.2) { wins++; }
-          else { neutrals++; }
+        // محاسبة حاسمة: كل ربح > 0 فوز، وكل خسارة < 0 خسارة (صفر استثناء للخسائر الصغيرة!)، و0.00% تعادل يدخل في المقام الكلي
+        if (effPct > 0) {
+          wins++;
+          grossProfitUsd += pnlUsd;
+          if (out === 't1') t1++;
+          else if (out === 't2') t2++;
+          else if (out === 't3') t3++;
+          else locks++;
+        } else if (effPct < 0) {
+          losses++;
+          grossLossUsd += Math.abs(pnlUsd);
+          if (out === 'stop') stops++;
+          else softLosses++;
+        } else {
+          neutrals++;
         }
       });
 
-      const decided = wins + losses;
-      const winRate = decided > 0 ? ((wins / decided) * 100).toFixed(1) : '0.0';
+      // حساب أقصى تراجع تراكمي للمحفظة (Max Drawdown $)
+      let runningEq = 0, peakEq = 0, maxDdUsd = 0;
+      chronClosedPnl.forEach(function (p) {
+        runningEq += p;
+        if (runningEq > peakEq) peakEq = runningEq;
+        const dd = peakEq - runningEq;
+        if (dd > maxDdUsd) maxDdUsd = dd;
+      });
+
+      // نسبة النجاح الصادقة = عدد الصفقات الرابحة ÷ إجمالي الصفقات المغلقة بالكامل
+      const winRate = closed > 0 ? ((wins / closed) * 100).toFixed(1) : '0.0';
       const expectancyPct = closed > 0 ? (closedPctSum / closed).toFixed(2) : '0.00';
       const expectancyUsd = closed > 0 ? Math.round(netClosedUsd / closed) : 0;
+      const avgWinUsd = wins > 0 ? Math.round(grossProfitUsd / wins) : 0;
+      const avgLossUsd = losses > 0 ? Math.round(grossLossUsd / losses) : 0;
       const profitFactor = grossLossUsd > 0
         ? (grossProfitUsd / grossLossUsd).toFixed(2)
         : (grossProfitUsd > 0 ? '∞' : '0.00');
@@ -922,6 +1147,9 @@
         netUsd: Math.round(netClosedUsd),
         expectancyPct: expectancyPct,
         expectancyUsd: expectancyUsd,
+        avgWinUsd: avgWinUsd,
+        avgLossUsd: avgLossUsd,
+        maxDdUsd: Math.round(maxDdUsd),
         profitFactor: profitFactor
       };
     }
@@ -930,6 +1158,38 @@
       if (s.track === 'gemini') return ['الهدف 1 (+15%)', 'الهدف 2 (+30%)', 'الهدف 3 (+60%)'];
       if (s.track === 'spark') return ['الهدف 1 (+20%)', 'الهدف 2 (+50%)', 'الهدف 3 (+100%)'];
       return ['الهدف 1 (+20%)', 'الهدف 2 (+35%)', 'الهدف 3 (+60%)'];
+    }
+
+    function renderSmartExitBanner(se) {
+      if (!se || !se.severity || se.severity === 'ok') return '';
+      const cls = se.severity === 'profit' ? 'se-profit' : (se.severity === 'danger' ? 'se-danger' : 'se-warn');
+      return (
+        '<div class="smart-exit-alert ' + cls + '">' +
+          '<strong>' + esc(se.badge) + ' <span style="font-weight:500;font-size:0.72rem;opacity:0.85;">(تنبيه استرشادي — لا يغلق مستوانا آلياً)</span></strong>' +
+          '<span>' + esc(se.message || '') + '</span>' +
+        '</div>'
+      );
+    }
+
+    function renderHybridTargetsStrip(s) {
+      const hyb = s.hybrid_targets;
+      if (!hyb || !hyb.t1) return '';
+      const walls = [];
+      if (hyb.r1) walls.push('مقاومة r1: ' + fmtPx(hyb.r1));
+      if (hyb.psych_wall) walls.push('نفسي: ' + fmtPx(hyb.psych_wall));
+      return (
+        '<div class="hybrid-strip">' +
+          '<div class="hybrid-head">' +
+            '<span>🎯 مرشد الأهداف الهجينة والحواجز (استرشادي)</span>' +
+            '<span class="txt-muted" style="font-weight:700;font-size:0.72rem;">' + esc(walls.join(' • ')) + '</span>' +
+          '</div>' +
+          '<div class="hybrid-pills">' +
+            '<div class="hyb-cell"><span class="hyb-tag">هـ1 (' + esc(hyb.t1_tag || 'حاجز قريب') + ')</span><span class="hyb-val">' + fmtPx(hyb.t1) + ' <span class="txt-green">(+' + esc(hyb.t1_pct) + '%)</span></span></div>' +
+            '<div class="hyb-cell"><span class="hyb-tag">هـ2 (' + esc(hyb.t2_tag || 'فيبو/R') + ')</span><span class="hyb-val">' + fmtPx(hyb.t2) + ' <span class="txt-green">(+' + esc(hyb.t2_pct) + '%)</span></span></div>' +
+            '<div class="hyb-cell"><span class="hyb-tag">هـ3 (' + esc(hyb.t3_tag || 'فيبو 1.618') + ')</span><span class="hyb-val">' + fmtPx(hyb.t3) + ' <span class="txt-amber">(+' + esc(hyb.t3_pct) + '%)</span></span></div>' +
+          '</div>' +
+        '</div>'
+      );
     }
 
     function renderStockCard(s) {
@@ -973,13 +1233,17 @@
             '</div>' +
             '<div class="price-box">' +
               '<div class="live-price">' + fmtPx(s.price) + '</div>' +
-              '<div class="score-line">التقييم: ' + esc(s.score) + '/100</div>' +
+              '<div class="score-line">نقاط المطابقة: ' + esc(s.score) + '/100</div>' +
             '</div>' +
           '</div>' +
           '<div class="status-ribbon">' +
             '<span>' + esc(s.status || '') + '</span>' +
-            (s.scanned_at ? '<span class="txt-muted" style="font-size:0.74rem;">⏱ ' + esc(s.scanned_at) + '</span>' : '') +
+            '<span style="display:inline-flex;align-items:center;gap:6px;">' +
+              ((s.smart_exit_1m && s.smart_exit_1m.severity === 'ok') ? '<span class="se-ok-pill">' + esc(s.smart_exit_1m.badge) + '</span>' : '') +
+              (s.scanned_at ? '<span class="txt-muted" style="font-size:0.74rem;">⏱ ' + esc(s.scanned_at) + '</span>' : '') +
+            '</span>' +
           '</div>' +
+          renderSmartExitBanner(s.smart_exit_1m) +
           '<div class="plan-grid">' +
             '<div class="plan-cell"><span class="plan-lbl">سعر الدخول</span><span class="plan-val val-entry">' + fmtPx(s.entry) + '</span></div>' +
             '<div class="plan-cell"><span class="plan-lbl">' + stopLbl + '</span><span class="plan-val val-stop">' + fmtPx(s.stop) + '</span></div>' +
@@ -987,6 +1251,7 @@
             '<div class="plan-cell"><span class="plan-lbl">' + tLabels[1] + '</span><span class="plan-val val-t2">' + fmtPx(s.target20) + '</span></div>' +
             '<div class="plan-cell"><span class="plan-lbl">' + tLabels[2] + '</span><span class="plan-val val-t3">' + fmtPx(s.target30) + '</span></div>' +
           '</div>' +
+          renderHybridTargetsStrip(s) +
           '<div class="metrics-grid">' +
             '<div class="metric-item"><span class="m-k">VWAP</span><span class="m-v">' + fmtPx(s.vwap) + '</span></div>' +
             '<div class="metric-item"><span class="m-k">EMA9 (5د)</span><span class="m-v">' + fmtPx(s.ema9_5m || s.ma20) + '</span></div>' +
@@ -1107,7 +1372,7 @@
 
       document.getElementById('challenge-scoreboard').innerHTML =
         duelCardHtml('🎯 مسارات ناصر الثلاثة', 'duel-user', uSt) +
-        duelCardHtml('🤖 قناص جيميناي الثلاثي v4.9', 'duel-ai', aSt);
+        duelCardHtml('🤖 قناص جيميناي الثلاثي v5.1', 'duel-ai', aSt);
 
       const box = document.getElementById('gemini-cards-container');
       box.innerHTML = aiStocks.length
@@ -1131,7 +1396,7 @@
       const cntEl = document.getElementById('cnt-gref');
       if (!ref) {
         cntEl.textContent = '—';
-        body.innerHTML = '<div class="empty-state">بانتظار أول مسحة من <b>scanner.py (v4.9)</b> لتوليد السجل المرجعي التشخيصي.</div>';
+        body.innerHTML = '<div class="empty-state">بانتظار أول مسحة من <b>scanner.py (v5.1)</b> لتوليد السجل المرجعي التشخيصي.</div>';
         return;
       }
 
@@ -1142,7 +1407,7 @@
 
       const rejEntries = Object.entries(fn.rejected_by_reason || {}).sort(function (a, b) { return b[1] - a[1]; });
       let html = '<div class="meta-pills-bar">';
-      html += '<span class="meta-pill">المحرّك: <b>' + esc(ref.engine_version || 'v4.9') + '</b></span>';
+      html += '<span class="meta-pill">المحرّك: <b>' + esc(ref.engine_version || 'v5.1') + '</b></span>';
       html += '<span class="meta-pill">Finviz Elite: <b>' + (feeds.finviz_elite ? '🟢 متصل' : '⚪ غير مفعل') + '</b></span>';
       html += '<span class="meta-pill">Polygon Starter: <b>' + (feeds.polygon_starter ? '🟢 متصل (تأخير شموع 15د)' : '⚪ غير مفعل') + '</b></span>';
       html += '<span class="meta-pill">TradingView: <b>' + esc(formatTvFeedBadge(feeds)) + '</b></span>';
@@ -1277,12 +1542,14 @@
       const expCls = Number(st.expectancyPct) >= 0 ? 'txt-green' : 'txt-red';
 
       document.getElementById('perf-kpis').innerHTML =
-        '<div class="kpi-card"><div class="kpi-lbl">صافي الصفقات المغلقة ($1,000)</div><div class="kpi-val ' + pnlCls + '">' + pnlStr + '</div></div>' +
-        '<div class="kpi-card"><div class="kpi-lbl">نسبة النجاح الحقيقية</div><div class="kpi-val txt-cyan">' + st.winRate + '% <span style="font-size:0.75rem;color:var(--txt-muted)">(' + st.wins + 'ر / ' + st.losses + 'خ)</span></div></div>' +
+        '<div class="kpi-card"><div class="kpi-lbl">صافي المغلق ($1,000/صفقة)</div><div class="kpi-val ' + pnlCls + '">' + pnlStr + '</div></div>' +
+        '<div class="kpi-card"><div class="kpi-lbl">نسبة النجاح (من كل المغلق)</div><div class="kpi-val txt-cyan">' + st.winRate + '% <span style="font-size:0.74rem;color:var(--txt-muted)">(' + st.wins + 'ر / ' + st.losses + 'خ / ' + st.neutrals + 'ت)</span></div></div>' +
         '<div class="kpi-card"><div class="kpi-lbl">معامل الربح (Profit Factor)</div><div class="kpi-val txt-amber">' + st.profitFactor + '</div></div>' +
-        '<div class="kpi-card"><div class="kpi-lbl">متوسط العائد للصفقة</div><div class="kpi-val ' + expCls + '">' + fmtSignedPct(st.expectancyPct, 2) + ' (' + (st.expectancyUsd >= 0 ? '+$' : '-$') + Math.abs(st.expectancyUsd) + ')</div></div>' +
-        '<div class="kpi-card"><div class="kpi-lbl">🥇 هـ1 / 🥈 هـ2 / 🥉 هـ3 / 🔒 حجز</div><div class="kpi-val txt-green">' + st.t1 + ' / ' + st.t2 + ' / ' + st.t3 + ' / ' + st.locks + '</div></div>' +
-        '<div class="kpi-card"><div class="kpi-lbl">🛑 وقف / 🔻 زمني سالب / 🟢 نشط</div><div class="kpi-val txt-red">' + st.stops + ' / ' + st.softLosses + ' <span class="txt-amber">(' + st.active + ')</span></div></div>';
+        '<div class="kpi-card"><div class="kpi-lbl">متوسط الصفقة (Expectancy)</div><div class="kpi-val ' + expCls + '">' + fmtSignedPct(st.expectancyPct, 2) + ' (' + (st.expectancyUsd >= 0 ? '+$' : '-$') + Math.abs(st.expectancyUsd) + ')</div></div>' +
+        '<div class="kpi-card"><div class="kpi-lbl">متوسط الربح / الخسارة</div><div class="kpi-val"><span class="txt-green">+$' + st.avgWinUsd + '</span> <span class="txt-muted">/</span> <span class="txt-red">-$' + st.avgLossUsd + '</span></div></div>' +
+        '<div class="kpi-card"><div class="kpi-lbl">أقصى تراجع (Max DD)</div><div class="kpi-val txt-red">-$' + st.maxDdUsd + '</div></div>' +
+        '<div class="kpi-card"><div class="kpi-lbl">🥇 هـ1 / 🥈 هـ2 / 🥉 هـ3 / 🔒 ربح</div><div class="kpi-val txt-green">' + st.t1 + ' / ' + st.t2 + ' / ' + st.t3 + ' / ' + st.locks + '</div></div>' +
+        '<div class="kpi-card"><div class="kpi-lbl">🛑 وقف / 🔻 إغلاق سالب / 🟢 نشط</div><div class="kpi-val txt-red">' + st.stops + ' / ' + st.softLosses + ' <span class="txt-amber">(' + st.active + ')</span></div></div>';
 
       const box = document.getElementById('perf-table-container');
       if (!rows.length) {
@@ -1362,7 +1629,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'stock-radar-v4.9-performance-' + (appData.ny_date || 'export') + '.csv';
+      a.download = 'stock-radar-v5.1-performance-' + (appData.ny_date || 'export') + '.csv';
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -1732,11 +1999,59 @@
       }
     });
 
+    async function attemptVaultUnlock(rawVal, silentIfWrong) {
+      const errEl = document.getElementById('vault-err-msg');
+      const cardEl = document.querySelector('.vault-card');
+      const digest = await computeSaltedPinHash1000(rawVal);
+      if (digest === VAULT_HASH) {
+        vaultUnlockedMem = true;
+        const remember30 = document.getElementById('vault-remember-30d').checked;
+        try {
+          if (remember30) {
+            localStorage.setItem(VAULT_STORAGE_KEY, JSON.stringify({ h: VAULT_HASH, exp: Date.now() + 30 * 86400 * 1000 }));
+          } else {
+            sessionStorage.setItem(VAULT_STORAGE_KEY, VAULT_HASH);
+          }
+        } catch (e) {}
+        if (errEl) errEl.textContent = '';
+        setVaultUiState(true);
+        fetchRadarData(false, Boolean(getStoredToken()));
+        return true;
+      }
+      if (!silentIfWrong) {
+        if (errEl) errEl.textContent = '❌ الرمز السري غير صحيح';
+        if (cardEl) {
+          cardEl.classList.remove('vault-shake');
+          void cardEl.offsetWidth;
+          cardEl.classList.add('vault-shake');
+        }
+      }
+      return false;
+    }
+
+    document.getElementById('vault-unlock-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      attemptVaultUnlock(document.getElementById('vault-pin-field').value, false);
+    });
+    document.getElementById('vault-pin-field').addEventListener('input', function (e) {
+      const norm = normalizeDigitsToAscii(e.target.value);
+      document.getElementById('vault-err-msg').textContent = '';
+      if (norm.length === 4) {
+        attemptVaultUnlock(norm, true);
+      }
+    });
+    document.getElementById('btn-lock-now').addEventListener('click', lockVaultNow);
+
     renderRecentSearches();
-    fetchRadarData(true, false);
+    if (checkStoredVaultSession()) {
+      setVaultUiState(true);
+      fetchRadarData(true, false);
+    } else {
+      setVaultUiState(false);
+    }
 
     setInterval(function () {
-      if (document.hidden) return;
+      if (document.hidden || !checkStoredVaultSession()) return;
       countdown--;
       if (countdown <= 0) {
         countdown = REFRESH_INTERVAL_SEC;
