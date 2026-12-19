@@ -1,11 +1,11 @@
 {
   "date": "2026-12-19",
   "ny_date": "2026-12-18",
-  "updated_at": "2026-12-19 | 04:00:45 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+  "updated_at": "2026-12-19 | 04:16:42 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "04:01:42 AM",
+    "updated_at": "04:17:25 AM",
     "session_code": "closed",
     "source": "Finviz Elite + TradingView Live",
     "bullish": [
@@ -868,7 +868,7 @@
         "weight": 16,
         "price": 393.33,
         "change_pct": 4.6,
-        "rvol": 1.51
+        "rvol": 1.52
       },
       {
         "symbol": "HD",
@@ -1084,7 +1084,7 @@
         "weight": 5,
         "price": 156.34,
         "change_pct": 2.72,
-        "rvol": 1.52
+        "rvol": 1.53
       },
       {
         "symbol": "UBER",
@@ -1188,7 +1188,7 @@
         "weight": 6,
         "price": 806.37,
         "change_pct": -6.22,
-        "rvol": 1.69
+        "rvol": 1.7
       },
       {
         "symbol": "IBM",
@@ -1265,7 +1265,7 @@
       "target20": 1.361,
       "target30": 1.613,
       "sector": "Process Industries",
-      "scanned_at": "04:01 AM",
+      "scanned_at": "04:17 AM",
       "news": [
         {
           "title": "ارتفعت شركة Connexa Sports Technologies بنسبة 32% بعد ساعات العمل في استثمار بقيمة 100 مليون دولار في سلسلة الكتل وإعادة تسمية العلامة التجارية إلى AiRWA",
@@ -1341,7 +1341,7 @@
       "target20": 6.909,
       "target30": 8.189,
       "sector": "Health Technology",
-      "scanned_at": "04:01 AM",
+      "scanned_at": "04:17 AM",
       "news": [],
       "short_avail": "150K",
       "short_avail_num": 150000,
@@ -1392,7 +1392,7 @@
       "target20": 2.606,
       "target30": 3.088,
       "sector": "Health Technology",
-      "scanned_at": "04:01 AM",
+      "scanned_at": "04:17 AM",
       "news": [
         {
           "title": "دخل دواء ثالث للسرطان للتو إلى العيادة في شركة تقل قيمتها عن 20 مليون دولار",
@@ -1437,7 +1437,7 @@
       "symbol": "INDO",
       "name": "Indonesia Energy Corporation Limited",
       "price": 1.56,
-      "dollar_vol": 185473.08,
+      "dollar_vol": 185783.52,
       "track": "pivot",
       "status": "ارتكاز وايكوف كلاسيكي (ارتداد أخضر + جفاف بيع سابق + تباطؤ MACD)",
       "session": "closed",
@@ -1467,7 +1467,7 @@
       "target20": 2.032,
       "target30": 2.408,
       "sector": "Energy Minerals",
-      "scanned_at": "04:01 AM",
+      "scanned_at": "04:17 AM",
       "news": [
         {
           "title": "إندونيسيا للطاقة ستعرض في مؤتمر Planet MicroCap يوم الأربعاء 17 يونيو 2026",
@@ -1542,7 +1542,7 @@
       "target20": 4.077,
       "target30": 4.832,
       "sector": "Retail Trade",
-      "scanned_at": "04:01 AM",
+      "scanned_at": "04:17 AM",
       "news": [
         {
           "title": "أصبحت طاقة الشبكة بمثابة عنق الزجاجة لمراكز بيانات الذكاء الاصطناعي",
@@ -1803,6 +1803,60 @@
   ],
   "news": [
     {
+      "symbol": "NIPG",
+      "title": "تعلن مجموعة NIP عن تعيين مديرين جدد",
+      "title_en": "NIP Group Announces Appointment of New Directors",
+      "sentiment": "positive",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-19 | 04:00 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/19/3424762/0/en/nip-group-announces-appointment-of-new-directors.html"
+    },
+    {
+      "symbol": "OTTW",
+      "title": "تعلن شركة OTTAWA BANCORP, INC. عن توزيع أرباح خاصة فيما يتعلق بالاندماج المقترح مع PONTIAC BANCORP, INC.",
+      "title_en": "OTTAWA BANCORP, INC. DECLARES SPECIAL DIVIDEND IN CONNECTION WITH PROPOSED MERGER WITH PONTIAC BANCORP, INC.",
+      "sentiment": "positive",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-19 | 03:58 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/19/3424761/0/en/ottawa-bancorp-inc-declares-special-dividend-in-connection-with-proposed-merger-with-pontiac-bancorp-inc.html"
+    },
+    {
+      "symbol": "RYTM",
+      "title": "شركة ريذم فارماسيوتيكالز: 3 نصائح أساسية للمستثمرين على المدى الطويل",
+      "title_en": "Rhythm Pharmaceuticals: 3 Key Takeaways for Long-Term Investors",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 03:40 AM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/18/rhythm-pharmaceuticals-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "NVDA",
+      "title": "إذا كنت قد استثمرت 10000 دولار في أسهم Nvidia منذ 20 عامًا، فإليك المبلغ الذي كنت ستحصل عليه اليوم",
+      "title_en": "If You Had Invested $10,000 in Nvidia Stock 20 Years Ago, Here's How Much You'd Have Today",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 03:33 AM",
+      "link": "https://www.fool.com/investing/2026/12/18/if-you-had-invested-usd10-000-in-nvidia-stock-20-years-ago-here-s-how-much-you-d-have-today/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "ANT",
+      "title": "تنضم Anthropic إلى مؤشر Nasdaq-100 في 21 ديسمبر/كانون الأول. هذا هو الثمن الذي سأدفعه.",
+      "title_en": "Anthropic Joins the Nasdaq-100 on Dec. 21. Here's the Price I'd Pay.",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 03:32 AM",
+      "link": "https://www.fool.com/investing/2026/12/18/anthropic-joins-the-nasdaq-100-on-dec-21-here-s-the-price-i-d-pay/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "XPRO",
+      "title": "Expro: 3 نصائح أساسية للمستثمرين على المدى الطويل",
+      "title_en": "Expro: 3 Key Takeaways for Long-Term Investors",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 03:15 AM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/18/expro-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
       "symbol": "RVTY",
       "title": "التجديد: 3 نقاط رئيسية للمستثمرين على المدى الطويل",
       "title_en": "Revvity: 3 Key Takeaways for Long-Term Investors",
@@ -1972,60 +2026,6 @@
       "publisher": "GlobeNewswire Inc.",
       "published_at": "2026-12-19 | 01:19 AM",
       "link": "https://www.globenewswire.com/news-release/2026/12/18/3424747/673/en/rosen-top-ranked-global-counsel-encourages-trip-com-group-limited-investors-to-secure-counsel-before-important-deadline-in-securities-class-action-tcom.html"
-    },
-    {
-      "symbol": "CME",
-      "title": "CME مقابل Interactive Brokers Group: ما هو السهم الأفضل للشراء لعام 2027؟",
-      "title_en": "CME vs. Interactive Brokers Group: Which Stock Is a Better Buy for 2027?",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 01:18 AM",
-      "link": "https://www.fool.com/coverage/better-buy/2026/12/18/cme-vs-interactive-brokers-group-which-stock-is-a-better-buy-for-2027/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "NKE",
-      "title": "انخفض سهم مؤشر داو جونز الشهير هذا مرة أخرى بعد انخفاض المبيعات بنسبة 11% - مما دفع عائده إلى ما يزيد عن 5%. هل أرباحها آمنة لعام 2027؟",
-      "title_en": "This Iconic Dow Stock Just Slid Again After an 11% Sales Drop -- Pushing Its Yield Past 5%. Is Its Dividend Safe for 2027?",
-      "sentiment": "negative",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 01:18 AM",
-      "link": "https://www.fool.com/investing/2026/12/18/this-iconic-dow-stock-just-slid-again-after-an-11-sales-drop-pushing-its-yield-past-5-is-its-dividend-safe-for-2027/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "MU",
-      "title": "الغرض من الاستثمارات الإعلان عن التوزيعات الإضافية لشهر ديسمبر 2026",
-      "title_en": "Investissements Purpose annonce des distributions supplémentaires de décembre 2026",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-19 | 01:15 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/18/3424746/0/fr/investissements-purpose-annonce-des-distributions-suppl%C3%A9mentaires-de-d%C3%A9cembre-2026.html"
-    },
-    {
-      "symbol": "IOVA",
-      "title": "تقارير Iovance Biotherapeutics عن المنح التحفيزية بموجب قاعدة الإدراج في بورصة ناسداك رقم 5635(ج)(4)",
-      "title_en": "Iovance Biotherapeutics Reports Inducement Grants under NASDAQ Listing Rule 5635(c)(4)",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-19 | 01:15 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/18/3424745/0/en/iovance-biotherapeutics-reports-inducement-grants-under-nasdaq-listing-rule-5635-c-4.html"
-    },
-    {
-      "symbol": "NCLH",
-      "title": "سوق الأسهم اليوم، 18 ديسمبر: ارتفعت الأسهم مرة أخرى مع استعادة مؤشر S&P 500 مستوى 7,300 نقطة. هل يمكن أن يستمر التجمع؟",
-      "title_en": "Stock Market Today, Dec. 18: Stocks Surge Again as S&P 500 Reclaims 7,300. Can the Rally Continue?",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 01:13 AM",
-      "link": "https://www.fool.com/coverage/stock-market-today/2026/12/18/stock-market-today-dec-18-stocks-surge-again-as-s-and-p-500-reclaims-7-300-can-the-rally-continue/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "MPC",
-      "title": "ماراثون بتروليوم: 3 نصائح أساسية للمستثمرين على المدى الطويل",
-      "title_en": "Marathon Petroleum: 3 Key Takeaways for Long-Term Investors",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 01:05 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/18/marathon-petroleum-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
     }
   ],
   "ipos": [
@@ -2035,7 +2035,7 @@
       "date": "2026-12-19",
       "priceRange": "السعر الحالي: $3.20",
       "exchange": "إدراج جديد",
-      "float": "909K"
+      "float": "910K"
     },
     {
       "symbol": "BDRX",
@@ -2059,7 +2059,7 @@
       "date": "2026-12-19",
       "priceRange": "السعر الحالي: $3.91",
       "exchange": "إدراج جديد",
-      "float": "1.76M"
+      "float": "1.67M"
     },
     {
       "symbol": "NWCL",
@@ -2091,7 +2091,7 @@
       "date": "2026-12-19",
       "priceRange": "السعر الحالي: $4.00",
       "exchange": "إدراج جديد",
-      "float": "7.57M"
+      "float": "11.78M"
     },
     {
       "symbol": "MOBX",
@@ -2155,7 +2155,7 @@
       "date": "2026-12-19",
       "priceRange": "السعر الحالي: $2.26",
       "exchange": "إدراج جديد",
-      "float": "430K"
+      "float": "2.06M"
     },
     {
       "symbol": "TRVG",
