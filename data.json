@@ -1,11 +1,11 @@
 {
   "date": "2026-12-19",
   "ny_date": "2026-12-18",
-  "updated_at": "2026-12-19 | 04:49:35 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "updated_at": "2026-12-19 | 05:06:35 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "04:50:18 AM",
+    "updated_at": "05:07:21 AM",
     "session_code": "closed",
     "source": "Finviz Elite + TradingView Live",
     "bullish": [
@@ -1265,7 +1265,7 @@
       "target20": 1.361,
       "target30": 1.613,
       "sector": "Process Industries",
-      "scanned_at": "04:49 AM",
+      "scanned_at": "05:07 AM",
       "news": [
         {
           "title": "ارتفعت شركة Connexa Sports Technologies بنسبة 32% بعد ساعات العمل في استثمار بقيمة 100 مليون دولار في سلسلة الكتل وإعادة تسمية العلامة التجارية إلى AiRWA",
@@ -1341,7 +1341,7 @@
       "target20": 6.909,
       "target30": 8.189,
       "sector": "Health Technology",
-      "scanned_at": "04:49 AM",
+      "scanned_at": "05:07 AM",
       "news": [],
       "short_avail": "150K",
       "short_avail_num": 150000,
@@ -1392,7 +1392,7 @@
       "target20": 2.606,
       "target30": 3.088,
       "sector": "Health Technology",
-      "scanned_at": "04:49 AM",
+      "scanned_at": "05:07 AM",
       "news": [
         {
           "title": "دخل دواء ثالث للسرطان للتو إلى العيادة في شركة تقل قيمتها عن 20 مليون دولار",
@@ -1419,10 +1419,10 @@
           "link": "https://www.globenewswire.com/news-release/2025/12/15/3205623/0/en/THE-VISIBILITY-INDEX-5-Companies-Solving-the-Invisible-Crisis.html"
         }
       ],
-      "short_avail": "3K",
-      "short_avail_num": 3000,
-      "borrow_fee": "82.8%",
-      "borrow_fee_num": 82.8,
+      "short_avail": "0",
+      "short_avail_num": 0,
+      "borrow_fee": "—",
+      "borrow_fee_num": null,
       "score": 87.0,
       "ema9_5m": 2.013,
       "intraday_open_5m": 1.98,
@@ -1467,7 +1467,7 @@
       "target20": 2.032,
       "target30": 2.408,
       "sector": "Energy Minerals",
-      "scanned_at": "04:49 AM",
+      "scanned_at": "05:07 AM",
       "news": [
         {
           "title": "إندونيسيا للطاقة ستعرض في مؤتمر Planet MicroCap يوم الأربعاء 17 يونيو 2026",
@@ -1494,8 +1494,8 @@
           "link": "https://www.globenewswire.com/news-release/2025/04/04/3056007/28124/en/US-Textile-and-Clothing-Import-Trends-Report-2025-Record-Highs-and-Evolving-Market-Dynamics.html"
         }
       ],
-      "short_avail": "500K",
-      "short_avail_num": 500000,
+      "short_avail": "450K",
+      "short_avail_num": 450000,
       "borrow_fee": "4.3%",
       "borrow_fee_num": 4.3,
       "score": 83.5,
@@ -1542,7 +1542,7 @@
       "target20": 4.077,
       "target30": 4.832,
       "sector": "Retail Trade",
-      "scanned_at": "04:49 AM",
+      "scanned_at": "05:07 AM",
       "news": [
         {
           "title": "أصبحت طاقة الشبكة بمثابة عنق الزجاجة لمراكز بيانات الذكاء الاصطناعي",
