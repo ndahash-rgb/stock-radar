@@ -2,21 +2,21 @@
   "acct_engine_version": "v5.2",
   "date": "2026-12-19",
   "ny_date": "2026-12-19",
-  "updated_at": "2026-12-19 | 10:50:45 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
-  "updated_ts": 1797709845,
+  "updated_at": "2026-12-19 | 11:05:45 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "updated_ts": 1797710828,
   "stale_warn_after_sec": 240,
   "session_code": "closed",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "source_health": {
     "finviz_elite": {
-      "status": "idle",
-      "ok": 0,
+      "status": "ok",
+      "ok": 3,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
-      "status": "idle",
-      "ok": 0,
+      "status": "ok",
+      "ok": 3,
       "err": 0,
       "last_error": ""
     },
@@ -53,7 +53,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "10:50:45 PM",
+    "updated_at": "11:05:45 PM",
     "session_code": "closed",
     "source": "بانتظار افتتاح الاثنين 2026-12-21",
     "bullish": [],
@@ -71,7 +71,7 @@
   "ai_history": [],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.2",
-    "updated_at": "2026-12-19 | 10:50:45 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+    "updated_at": "2026-12-19 | 11:05:45 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -96,14 +96,14 @@
     },
     "source_health": {
       "finviz_elite": {
-        "status": "idle",
-        "ok": 0,
+        "status": "ok",
+        "ok": 3,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
-        "status": "idle",
-        "ok": 0,
+        "status": "ok",
+        "ok": 3,
         "err": 0,
         "last_error": ""
       },
@@ -227,6 +227,96 @@
     "near_misses": []
   },
   "news": [
+    {
+      "symbol": "CORT",
+      "exchange": "",
+      "title": "كورسيبت: 3 نصائح أساسية للمستثمرين على المدى الطويل",
+      "title_en": "Corcept: 3 Key Takeaways for Long-Term Investors",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 10:45 PM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/19/corcept-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "KO",
+      "exchange": "",
+      "title": "لقد نجت أسهم شركة كوكا كولا من كل حوادث الانهيار منذ عام 1919. وإليك كيف صمدت في آخر 3 حوادث.",
+      "title_en": "Coca-Cola Stock Has Survived Every Crash Since 1919. Here's How It Held Up in the Last 3.",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 10:45 PM",
+      "link": "https://www.fool.com/investing/2026/12/19/coca-cola-stock-has-survived-every-crash-since-1919-here-s-how-it-held-up-in-the-last-3/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "ROC",
+      "exchange": "",
+      "title": "3 رؤى أساسية يجب على المستثمرين معرفتها حول أسهم الحوسبة ذات المرتبة الأولى",
+      "title_en": "3 Key Insights Investors Should Know About Rank One Computing Stock",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 10:41 PM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/19/3-key-insights-investors-should-know-about-rank-one-computing-stock/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "JBL",
+      "exchange": "",
+      "title": "لماذا ارتفع سهم جابيل بنسبة 34.3% هذا الأسبوع؟",
+      "title_en": "Why Jabil Stock Surged 34.3% This Week",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 10:33 PM",
+      "link": "https://www.fool.com/coverage/market-movers/2026/12/19/why-jabil-stock-surged-34-3-this-week/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "NFLX",
+      "exchange": "",
+      "title": "قامت Netflix للتو برهان بقيمة 4 مليارات دولار. وإليك لماذا يمكن أن تؤتي ثمارها وقتًا طويلاً",
+      "title_en": "Netflix Just Made a $4 Billion Bet. Here's Why It Could Pay Off Big Time",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 10:30 PM",
+      "link": "https://www.fool.com/investing/2026/12/19/netflix-just-made-a-usd4-billion-bet-here-s-why-it-could-pay-off-big-time/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "FOA",
+      "exchange": "",
+      "title": "تمويل أمريكا: 3 وجبات رئيسية للمستثمرين على المدى الطويل",
+      "title_en": "Finance of America: 3 Key Takeaways for Long-Term Investors",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 10:20 PM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/19/finance-of-america-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "MGNI",
+      "exchange": "",
+      "title": "Magnite vs. Pinterest: إليك مخزون الوسائط الذي يجب شراؤه لعام 2027",
+      "title_en": "Magnite vs. Pinterest: Here's the Media Stock to Buy for 2027",
+      "sentiment": "negative",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 10:11 PM",
+      "link": "https://www.fool.com/coverage/better-buy/2026/12/19/magnite-vs-pinterest-here-s-the-media-stock-to-buy-for-2027/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "NKE",
+      "exchange": "",
+      "title": "قبل 32 عامًا، أوضح وارن بافيت سبب عدم شراء أسهم شركة Nike. ولا يزال هذا المنطق قائما حتى اليوم.",
+      "title_en": "32 Years Ago, Warren Buffett Explained Why He Wouldn't Buy Nike Stock. That Logic Still Holds Today.",
+      "sentiment": "negative",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 10:02 PM",
+      "link": "https://www.fool.com/investing/2026/12/19/32-years-ago-warren-buffett-explained-why-he-wouldn-t-buy-nike-stock-that-logic-still-holds-today/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "AMZN",
+      "exchange": "",
+      "title": "إذا كنت قد استثمرت 10000 دولار في أسهم أمازون قبل 20 عامًا، فإليك المبلغ الذي كنت ستحصل عليه اليوم",
+      "title_en": "If You Had Invested $10,000 in Amazon Stock 20 Years Ago, Here's How Much You'd Have Today",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 10:02 PM",
+      "link": "https://www.fool.com/investing/2026/12/19/if-invested-usd10000-amazon-stock-20-years-ago-how-much-today/?source=iedfolrf0000001"
+    },
     {
       "symbol": "XYZ",
       "exchange": "",
@@ -386,96 +476,6 @@
       "publisher": "The Motley Fool",
       "published_at": "2026-12-19 | 08:15 PM",
       "link": "https://www.fool.com/investing/2026/12/19/berkshire-hathaway-owns-usd700-million-of-spacex-but-it-s-not-what-you-think/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "MU",
-      "exchange": "",
-      "title": "3 أشياء يجب أن يعرفها المستثمرون عن الربع الأول من ميكرون",
-      "title_en": "3 Things Investors Should Know About Micron's Q1",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 07:42 PM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/19/micron-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "CSPI",
-      "exchange": "",
-      "title": "3 أشياء يجب معرفتها عن الربع الرابع من برنامج CSP",
-      "title_en": "3 Things to Know About CSP's Q4",
-      "sentiment": "negative",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 07:41 PM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/19/csp-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "JOBY",
-      "exchange": "",
-      "title": "تمتلك شركة جوبي أفييشن 2.2 مليار دولار نقدًا وسعر سهم أقل من 4 دولارات. هل هذا هو الرهان الأكثر أمانًا في مجال سيارات الأجرة الطائرة؟",
-      "title_en": "Joby Aviation Has $2.2 Billion in Cash and a Stock Price Under $4. Is It the Safest Bet in Flying Taxis?",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 07:30 PM",
-      "link": "https://www.fool.com/investing/2026/12/19/joby-aviation-22-billion-cash-stock-price-safest-bet-in-flying-taxis/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "NIO",
-      "exchange": "",
-      "title": "أرخص سيارة كهربائية من Nio تفعل شيئًا غير متوقع - وهذه أخبار جيدة",
-      "title_en": "Nio's Cheapest Electric Vehicle Is Doing Something Unexpected -- and It’s Good News",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 07:30 PM",
-      "link": "https://www.fool.com/investing/2026/12/19/nios-cheapest-electric-vehicle-is-doing-something-unexpected-and-its-good-news/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "SNDK",
-      "exchange": "",
-      "title": "هل سهم سانديسك مناسب للشراء بعد ما قالته ميكرون للتو عن سوق الذاكرة الوميضية؟",
-      "title_en": "Is Sandisk Stock a Buy After What Micron Just Said About the Flash Market?",
-      "sentiment": "negative",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 07:21 PM",
-      "link": "https://www.fool.com/investing/2026/12/19/is-sandisk-stock-a-buy-after-what-micron-just-said-about-the-flash-market/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "KO",
-      "exchange": "",
-      "title": "تشير قاعدة الاستثمار الأكثر خالدة لوارن بافيت مباشرة إلى هذه الأسهم الثلاثة",
-      "title_en": "Warren Buffett's Most Timeless Investing Rule Points Straight to These 3 Stocks",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 07:15 PM",
-      "link": "https://www.fool.com/investing/2026/12/19/warren-buffetts-most-timeless-investing-rule-points-straight-to-these-3-stocks/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "TRNS",
-      "exchange": "",
-      "title": "Transcat: 3 نقاط رئيسية للمستثمرين على المدى الطويل",
-      "title_en": "Transcat: 3 Key Takeaways for Long-Term Investors",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 07:04 PM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/19/transcat-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "AMD",
-      "exchange": "",
-      "title": "أفضل الأسهم التي سيتم مضاعفة قيمتها لعام 2027",
-      "title_en": "The Top Stocks to Double Up on for 2027",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 06:50 PM",
-      "link": "https://www.fool.com/investing/2026/12/19/the-top-stocks-to-double-up-on-for-2027-amd-mrvl/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "ATRC",
-      "exchange": "",
-      "title": "أتريكور: 3 نقاط رئيسية للمستثمرين على المدى الطويل",
-      "title_en": "AtriCure: 3 Key Takeaways for Long-Term Investors",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 06:45 PM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/19/atricure-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
     }
   ],
   "ipos": [
