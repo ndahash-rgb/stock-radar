@@ -1086,6 +1086,13 @@
 
       if (loaded && typeof loaded === 'object') {
         consecutiveFetchErrors = 0;
+        if (loaded.clean_reset_id && localStorage.getItem('__sr_last_reset_id') !== String(loaded.clean_reset_id)) {
+          localStorage.setItem('__sr_last_reset_id', String(loaded.clean_reset_id));
+          localStorage.removeItem('__sr_v47_recent5');
+          localStorage.removeItem('stock_radar_recent5');
+          localStorage.removeItem(EXEC_JOURNAL_KEY);
+          renderRecentSearches();
+        }
         const prevUpd = appData ? appData.updated_at : null;
         appData = loaded;
         renderAll();
@@ -1526,7 +1533,7 @@
       const box = document.getElementById('radar-cards-container');
       box.innerHTML = filtered.length
         ? filtered.map(renderStockCard).join('')
-        : '<div class="empty-state" style="grid-column:1/-1;">لا توجد أسهم مطابقة لمعيار النخبة (A / A+) في هذا المسار خلال المسحة الحالية.</div>';
+        : (appData.session_code === 'closed' ? '<div class="empty-state" style="grid-column:1/-1;">🧹 تم تصفير جميع أسهم ونتائج الأسبوع الماضي — يبدأ الرصد اللحظي النظيف مع افتتاح بري-ماركت الاثنين <b>2026-12-21 الساعة 12:00 ظهراً بتوقيت السعودية</b>.</div>' : '<div class="empty-state" style="grid-column:1/-1;">لا توجد أسهم مطابقة لمعيار النخبة (A / A+) في هذا المسار خلال المسحة الحالية.</div>');
     }
 
     function renderGeminiTab() {

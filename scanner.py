@@ -7,6 +7,7 @@ import time
 import json
 import html
 import shutil
+import sqlite3
 import ftplib
 import threading
 from concurrent.futures import ThreadPoolExecutor
@@ -212,7 +213,7 @@ def get_ai_stop_mult(ref_price):
     """تحديد معامل الوقف المرن لقناص جيميناي v4.5 حسب الشريحة السعرية (-6.0% تحت $1.50 و-4.5% من $1.50 فأعلى)"""
     return AI_STOP_MULT_LOW_PX if (0 < float(ref_price or 0.0) < 1.50) else AI_STOP_MULT_STD
 
-DEFAULT_WATCHED_DEBUTS = {"SMJF"}    # رموز الطروحات الجديدة تحت المراقبة المباشرة لفك المزاد
+DEFAULT_WATCHED_DEBUTS = set()       # تصفير رموز المراقبة المسبقة لبداية أسبوع نظيفة (تُقرأ من WATCH_TICKERS عند الحاجة)
 
 FLOAT_CACHE = {}
 REAL_FLOAT_CONFIRMED = set()
@@ -4238,7 +4239,8 @@ def fetch_extended_hours_snapshot(valid_items, session_code):
 
                         if session_code == "pre":
                             pre_df = sub[today_mask & (mins_arr < 570)]
-                            prev_reg = sub[(~today_mask) & (mins_arr >= 570) & (mins_arr <= 960)]
+                            prev_reg_closes = pd.Series([get_ny_market_schedule(ts)["reg_close_mins"] for ts in sub.index], index=sub.index)
+                            prev_reg = sub[(~today_mask) & (mins_arr >= 570) & (mins_arr <= prev_reg_closes)]
                             ref_df = prev_reg if not prev_reg.empty else sub[~today_mask]
                             if pre_df.empty or ref_df.empty:
                                 continue
@@ -4256,7 +4258,8 @@ def fetch_extended_hours_snapshot(valid_items, session_code):
                             ext_vol = float(after_df["Volume"].fillna(0).sum())
                         else:
                             reg_df = sub[today_mask & (mins_arr >= 570) & (mins_arr < today_reg_close)]
-                            prev_reg = sub[(~today_mask) & (mins_arr >= 570) & (mins_arr <= 960)]
+                            prev_reg_closes = pd.Series([get_ny_market_schedule(ts)["reg_close_mins"] for ts in sub.index], index=sub.index)
+                            prev_reg = sub[(~today_mask) & (mins_arr >= 570) & (mins_arr <= prev_reg_closes)]
                             if reg_df.empty:
                                 continue
                             last_price = float(reg_df["Close"].iloc[-1])
@@ -8202,73 +8205,105 @@ def run_scan_cycle(include_slow_tabs=True, prev_data_override=None):
         challenge_started_ts = int(datetime.now(timezone.utc).timestamp()) - 10
         challenge_started_at = f"{t_ksa.strftime('%Y-%m-%d | %I:%M %p')} بتوقيت السعودية (بداية محاسبة {CURRENT_ACCT_VERSION} النظيفة)"
 
-    history = update_history(old_data.get("history", []), [], today_str, session["code"])
-    ai_history = update_ai_history(old_data.get("ai_history", []), [], today_str, session["code"])
+    ny_now_cycle = datetime.now(NY_TZ)
+    ny_mins_cycle = ny_now_cycle.hour * 60 + ny_now_cycle.minute
+    is_pre_launch_window = (ny_today_str < PERF_START_DATE) or (ny_today_str == PERF_START_DATE and ny_mins_cycle < 240)
 
-    closed_today_syms = {
-        h["symbol"] for h in history
-        if h.get("closed") and (h.get("ny_date") == ny_today_str or h.get("date") == today_str)
-    }
+    history = [] if is_pre_launch_window else update_history(old_data.get("history", []), [], today_str, session["code"])
+    ai_history = [] if is_pre_launch_window else update_ai_history(old_data.get("ai_history", []), [], today_str, session["code"])
 
-    prev_stocks = []
-    incumbent_syms = set()
-    if old_ny_date == ny_today_str and session["code"] != "closed":
-        for x in old_data.get("stocks", []):
-            sym = x.get("symbol")
-            if not sym or sym in closed_today_syms:
-                continue
-            if x.get("track") == "pivot" and session.get("max_pivot", 0) <= 0:
-                continue
-            if x.get("track") in ("momentum", "spark") and x.get("session") != session["code"]:
-                continue
-            prev_stocks.append(x)
-            incumbent_syms.add(sym)
-        # ضمان عدم اختفاء الصفقات المفتوحة حالياً في مستوانا من شاشة الرادار بسبب رمشة مسحة واحدة
-        for h_open in history:
-            sym_o = h_open.get("symbol")
-            if (
-                sym_o
-                and not h_open.get("closed")
-                and (h_open.get("ny_date") == ny_today_str or h_open.get("date") == today_str)
-                and sym_o not in incumbent_syms
-                and sym_o not in closed_today_syms
-            ):
-                if h_open.get("track") == "pivot" and session.get("max_pivot", 0) <= 0:
-                    continue
-                if h_open.get("track") in ("momentum", "spark") and h_open.get("session") != session["code"]:
-                    continue
-                incumbent_syms.add(sym_o)
-
-    new_stocks = [
-        s for s in fetch_candidates(session, incumbent_syms=incumbent_syms, history=history)
-        if s["symbol"] not in closed_today_syms
-    ]
-
-    if prev_stocks:
-        stocks = merge_daily_stocks(prev_stocks, new_stocks, session, incumbent_syms=incumbent_syms)
+    if is_pre_launch_window or session["code"] == "closed":
+        # السوق مغلق أو قبل انطلاقة الاثنين 2026-12-21 (12:00 ظهراً بتوقيت السعودية): عدم عرض أي أسهم قديمة من الأسبوع الماضي
+        TODAY_IPO_WATCH_LIST.clear()
+        stocks = []
+        ai_stocks = []
+        upgrade_alerts = []
+        _LAST_GEMINI_REFERENCE.update({
+            "engine_version": "Gemini Triple-Sniper v5.2",
+            "funnel": {
+                "universe_total": 0,
+                "in_price_and_gain_window": 0,
+                "passed_liquidity_and_rvol": 0,
+                "ai_shortlist_evaluated": 0,
+                "qualified_count": 0,
+                "selected_count": 0,
+                "open_seats_before_scan": 0,
+                "rotations_used_session": 0,
+                "rejected_by_reason": {}
+            },
+            "decision_ledger": {},
+            "reason_code_ledger": {},
+            "score_ledger": {},
+            "universe_rows": [],
+            "near_misses": []
+        })
     else:
-        stocks = new_stocks
+        closed_today_syms = {
+            h["symbol"] for h in history
+            if h.get("closed") and (h.get("ny_date") == ny_today_str or h.get("date") == today_str)
+        }
 
-    valid_final = [s for s in stocks if s["symbol"] not in closed_today_syms]
-    stocks = pin_user_open_seats_and_fill(valid_final, prev_stocks, history, session, ny_today_str)
-    stocks = translate_stock_news(stocks)
-    history = register_new_signals(history, stocks, today_str, session["code"])
-    stocks = sync_cards_with_open_history(stocks, history)
-    daily_ctx_df = _LAST_UNIVERSE_CTX.get("batch_df")
-    stocks = enrich_final_cards_advisories(stocks, history, session, batch_df_daily=daily_ctx_df)
-    upgrade_alerts = build_user_upgrade_bench_alerts(_LAST_USER_QUALIFIED_POOL, history, session, ny_today_str)
+        prev_stocks = []
+        incumbent_syms = set()
+        if old_ny_date == ny_today_str:
+            for x in old_data.get("stocks", []):
+                sym = x.get("symbol")
+                if not sym or sym in closed_today_syms:
+                    continue
+                if x.get("track") == "pivot" and session.get("max_pivot", 0) <= 0:
+                    continue
+                if x.get("track") in ("momentum", "spark") and x.get("session") != session["code"]:
+                    continue
+                prev_stocks.append(x)
+                incumbent_syms.add(sym)
+            for h_open in history:
+                sym_o = h_open.get("symbol")
+                if (
+                    sym_o
+                    and not h_open.get("closed")
+                    and (h_open.get("ny_date") == ny_today_str or h_open.get("date") == today_str)
+                    and sym_o not in incumbent_syms
+                    and sym_o not in closed_today_syms
+                ):
+                    if h_open.get("track") == "pivot" and session.get("max_pivot", 0) <= 0:
+                        continue
+                    if h_open.get("track") in ("momentum", "spark") and h_open.get("session") != session["code"]:
+                        continue
+                    incumbent_syms.add(sym_o)
 
-    prev_ai_stocks = old_data.get("ai_stocks", []) if (old_ny_date == ny_today_str and session["code"] != "closed") else []
-    ai_stocks = fetch_ai_challenger_picks(session, prev_ai_stocks, ai_history, ny_today_str)
-    ai_history = register_ai_signals(ai_history, ai_stocks, today_str, session["code"])
-    ai_stocks = sync_cards_with_open_history(ai_stocks, ai_history)
-    ai_stocks = enrich_final_cards_advisories(ai_stocks, ai_history, session, batch_df_daily=daily_ctx_df)
+        new_stocks = [
+            s for s in fetch_candidates(session, incumbent_syms=incumbent_syms, history=history)
+            if s["symbol"] not in closed_today_syms
+        ]
 
-    try:
-        market_pulse = fetch_live_market_pulse(session)
-    except Exception as e:
-        print(f"[MARKET PULSE] Error: {e}")
-        market_pulse = old_data.get("market_pulse") or {"bullish": [], "bearish": [], "heatmap": []}
+        if prev_stocks:
+            stocks = merge_daily_stocks(prev_stocks, new_stocks, session, incumbent_syms=incumbent_syms)
+        else:
+            stocks = new_stocks
+
+        valid_final = [s for s in stocks if s["symbol"] not in closed_today_syms]
+        stocks = pin_user_open_seats_and_fill(valid_final, prev_stocks, history, session, ny_today_str)
+        stocks = translate_stock_news(stocks)
+        history = register_new_signals(history, stocks, today_str, session["code"])
+        stocks = sync_cards_with_open_history(stocks, history)
+        daily_ctx_df = _LAST_UNIVERSE_CTX.get("batch_df")
+        stocks = enrich_final_cards_advisories(stocks, history, session, batch_df_daily=daily_ctx_df)
+        upgrade_alerts = build_user_upgrade_bench_alerts(_LAST_USER_QUALIFIED_POOL, history, session, ny_today_str)
+
+        prev_ai_stocks = old_data.get("ai_stocks", []) if old_ny_date == ny_today_str else []
+        ai_stocks = fetch_ai_challenger_picks(session, prev_ai_stocks, ai_history, ny_today_str)
+        ai_history = register_ai_signals(ai_history, ai_stocks, today_str, session["code"])
+        ai_stocks = sync_cards_with_open_history(ai_stocks, ai_history)
+        ai_stocks = enrich_final_cards_advisories(ai_stocks, ai_history, session, batch_df_daily=daily_ctx_df)
+
+    if is_pre_launch_window:
+        market_pulse = {"updated_at": t_ksa.strftime("%I:%M:%S %p"), "session_code": "closed", "source": "بانتظار افتتاح الاثنين 2026-12-21", "bullish": [], "bearish": [], "heatmap": []}
+    else:
+        try:
+            market_pulse = fetch_live_market_pulse(session)
+        except Exception as e:
+            print(f"[MARKET PULSE] Error: {e}")
+            market_pulse = old_data.get("market_pulse") or {"bullish": [], "bearish": [], "heatmap": []}
 
     if include_slow_tabs or not old_data.get("news"):
         news = fetch_market_news()
@@ -8365,13 +8400,156 @@ def run_builtin_self_tests():
     st3 = {"peak_price": 1.00, "trough_price": 1.00, "hit_t3": False, "hit_t2": False, "hit_t1": False, "hw_armed": False, "be_armed": False, "closed_reason": None, "exit_px": None}
     assert _step_price_bar(1.00, 1.08, 0.985, 1.08, lv, st3, allow_tier_arming=False) is False
     assert st3["be_armed"] is False and st3["trough_price"] == 0.985
-    print("✅ [SELF-TEST] All v5.2 accounting, gap-slippage & MAE self-tests passed!")
+    # 4. التحقق الآلي من نصف يوم الخميس 24 ديسمبر 2026 وعطلة الجمعة 25 ديسمبر 2026
+    s_thu_reg = get_market_session(datetime(2026, 12, 24, 12, 30, tzinfo=NY_TZ))
+    s_thu_ah = get_market_session(datetime(2026, 12, 24, 13, 5, tzinfo=NY_TZ))
+    s_thu_closed = get_market_session(datetime(2026, 12, 24, 17, 5, tzinfo=NY_TZ))
+    s_fri_hol = get_market_session(datetime(2026, 12, 25, 11, 0, tzinfo=NY_TZ))
+    assert s_thu_reg["code"] == "regular" and s_thu_reg["schedule"]["reg_close_mins"] == 780
+    assert is_dead_zone_for_new_intraday("regular", 12 * 60 + 40, ny_dt=datetime(2026, 12, 24, 12, 40, tzinfo=NY_TZ)) is True
+    assert s_thu_ah["code"] == "after" and s_thu_closed["code"] == "closed" and s_fri_hol["code"] == "closed"
+    print("✅ [SELF-TEST] All v5.2 accounting, gap-slippage, MAE & Thu Dec 24 early-close (1:00 PM NY / 9:00 PM KSA) tests passed!")
     return True
+
+
+def build_clean_slate_payload():
+    """بناء ملف data.json مصفّر بالكامل لبداية أسبوع التداول الجديد (2026-12-21) بدون أي بقايا من الأسبوع الماضي"""
+    t_ksa = now_ksa()
+    today_str = t_ksa.strftime("%Y-%m-%d")
+    ny_now = datetime.now(NY_TZ)
+    ny_today_str = ny_now.strftime("%Y-%m-%d")
+    session = get_market_session(ny_now)
+    now_epoch_ts = int(datetime.now(timezone.utc).timestamp())
+    updated_str = f"{t_ksa.strftime('%Y-%m-%d | %I:%M:%S %p')} بتوقيت السعودية ({session['label']} • سجل مصفّر لبداية الأسبوع)"
+
+    _LAST_GEMINI_REFERENCE.clear()
+    _LAST_GEMINI_REFERENCE.update({
+        "engine_version": "Gemini Triple-Sniper v5.2",
+        "funnel": {
+            "universe_total": 0,
+            "in_price_and_gain_window": 0,
+            "passed_liquidity_and_rvol": 0,
+            "ai_shortlist_evaluated": 0,
+            "qualified_count": 0,
+            "selected_count": 0,
+            "open_seats_before_scan": 0,
+            "rotations_used_session": 0,
+            "rejected_by_reason": {}
+        },
+        "decision_ledger": {},
+        "reason_code_ledger": {},
+        "score_ledger": {},
+        "universe_rows": [],
+        "near_misses": []
+    })
+    reset_source_health()
+    empty_edge = {
+        "log_file": f"logs/candidates_{PERF_START_DATE}.jsonl",
+        "total_tracked_today": 0,
+        "naive_top_rvol_now": None,
+        "cohorts": [],
+        "score_buckets": [],
+        "filter_audit": []
+    }
+    return {
+        "acct_engine_version": CURRENT_ACCT_VERSION,
+        "clean_reset_id": f"week_{PERF_START_DATE}",
+        "date": today_str,
+        "ny_date": ny_today_str,
+        "updated_at": updated_str,
+        "updated_ts": now_epoch_ts,
+        "stale_warn_after_sec": STALE_DATA_WARN_SEC,
+        "session_code": session["code"],
+        "session": session["label"],
+        "source_health": get_source_health_summary(),
+        "circuit_breaker_aplus": False,
+        "market_pulse": {
+            "updated_at": t_ksa.strftime("%I:%M:%S %p"),
+            "session_code": session["code"],
+            "source": f"تم تصفير السجل — يبدأ الرصد الحي الاثنين {PERF_START_DATE} (12:00 ظهراً بتوقيت السعودية)",
+            "bullish": [],
+            "bearish": [],
+            "heatmap": []
+        },
+        "challenge_started_ts": now_epoch_ts,
+        "challenge_started_at": f"الاثنين {PERF_START_DATE} | 12:00 PM بتوقيت السعودية (انطلاقة {CURRENT_ACCT_VERSION} النظيفة)",
+        "watched_tickers": [],
+        "ipo_watch": [],
+        "upgrade_alerts": [],
+        "stocks": [],
+        "history": [],
+        "ai_stocks": [],
+        "ai_history": [],
+        "gemini_reference": build_gemini_reference_report(session, [], [], updated_str, edge_telemetry=empty_edge),
+        "news": [],
+        "ipos": [],
+        "earnings": []
+    }
+
+
+def reset_all_for_new_week(work_dir="."):
+    """مسح شامل لنتائج وأسهم الأسبوع الماضي من data.json و daily_cache.json و logs/ وقاعدة بيانات السيرفر radar.db"""
+    base_dir = os.path.abspath(work_dir or ".")
+    # 1. مسح جداول SQLite في radar.db إن وجدت على السيرفر
+    for db_name in ("radar.db", "state.db", "stock_radar.db"):
+        db_path = os.path.join(base_dir, db_name)
+        if os.path.exists(db_path):
+            try:
+                conn = sqlite3.connect(db_path, timeout=10)
+                cur = conn.cursor()
+                tables = [
+                    r[0] for r in cur.execute(
+                        "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'"
+                    ).fetchall()
+                ]
+                for tbl in tables:
+                    cur.execute(f'DELETE FROM "{tbl}"')
+                conn.commit()
+                cur.execute("VACUUM")
+                conn.close()
+                print(f"🧹 [RESET] Cleared SQLite database {db_name} tables: {tables}")
+            except Exception as e:
+                print(f"⚠️ [RESET] SQLite cleanup fallback on {db_name}: {e}")
+                for ext in ("", "-wal", "-shm"):
+                    try:
+                        if os.path.exists(db_path + ext):
+                            os.remove(db_path + ext)
+                    except Exception:
+                        pass
+
+    # 2. مسح ملفات الكاش والنسخ الاحتياطية وسجلات الأسبوع الماضي
+    for fname in ("data.json.bak", "data.json.tmp", DAILY_CACHE_FILE, f"{DAILY_CACHE_FILE}.tmp"):
+        fpath = os.path.join(base_dir, fname)
+        if os.path.exists(fpath):
+            try:
+                os.remove(fpath)
+                print(f"🧹 [RESET] Removed {fname}")
+            except Exception:
+                pass
+
+    logs_p = os.path.join(base_dir, LOGS_DIR)
+    if os.path.isdir(logs_p):
+        for lf in os.listdir(logs_p):
+            try:
+                os.remove(os.path.join(logs_p, lf))
+            except Exception:
+                pass
+        print(f"🧹 [RESET] Cleared {LOGS_DIR}/ directory")
+
+    # 3. كتابة ملف data.json النظيف المصفّر ذرياً
+    clean_payload = build_clean_slate_payload()
+    data_p = os.path.join(base_dir, "data.json")
+    atomic_write_json(data_p, clean_payload, make_backup=False)
+    print(f"✅ [RESET] Wrote 100% clean zeroed data.json (PERF_START_DATE={PERF_START_DATE}, Early-Close Thu 2026-12-24 @ 1:00 PM NY / 9:00 PM KSA verified!)")
+    return clean_payload
 
 
 if __name__ == "__main__":
     import sys as _sys
-    if "--self-test" in _sys.argv:
+    if "--reset-clean" in _sys.argv:
+        run_builtin_self_tests()
+        reset_all_for_new_week(".")
+    elif "--self-test" in _sys.argv:
         run_builtin_self_tests()
     else:
         run_scan_cycle(include_slow_tabs=True)
