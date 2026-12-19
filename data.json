@@ -2,11 +2,11 @@
   "acct_engine_version": "v5.1",
   "date": "2026-12-19",
   "ny_date": "2026-12-19",
-  "updated_at": "2026-12-19 | 08:51:38 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "updated_at": "2026-12-19 | 09:09:13 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "08:52:35 PM",
+    "updated_at": "09:10:05 PM",
     "session_code": "closed",
     "source": "Finviz Elite + TradingView Live",
     "bullish": [
@@ -1395,7 +1395,7 @@
       "target20": 1.377,
       "target30": 1.632,
       "sector": "Process Industries",
-      "scanned_at": "08:52 PM",
+      "scanned_at": "09:09 PM",
       "news": [
         {
           "title": "ارتفعت شركة Connexa Sports Technologies بنسبة 32% بعد ساعات العمل في استثمار بقيمة 100 مليون دولار في سلسلة الكتل وإعادة تسمية العلامة التجارية إلى AiRWA",
@@ -1406,20 +1406,20 @@
           "link": "https://www.benzinga.com/markets/equities/25/10/48117303/connexa-sports-technologies-surges-32-after-hours-on-100m-blockchain-investment-and-rebranding-t"
         },
         {
-          "title": "مساهمو Connexa يوافقون على صفقة الاستحواذ على إدارة مؤسسة Yuanyu",
-          "title_en": "Connexa Shareholders Approve Transaction to Acquire Yuanyu Enterprise Management",
+          "title": "توقع شركة Connexa Sports Technologies Inc. عقدًا مع Inca Digital لتعزيز إطار الأمان لتبادل aiRWA",
+          "title_en": "Connexa Sports Technologies Inc. Signs Contract with Inca Digital to Strengthen Security Framework for aiRWA Exchange",
           "sentiment": "positive",
           "publisher": "GlobeNewswire Inc.",
-          "published_at": "2024-05-17 | 07:01 PM",
-          "link": "https://www.globenewswire.com/news-release/2024/05/17/2884376/0/en/Connexa-Shareholders-Approve-Transaction-to-Acquire-Yuanyu-Enterprise-Management.html"
+          "published_at": "2025-09-24 | 03:00 PM",
+          "link": "https://www.globenewswire.com/news-release/2025/09/24/3155385/0/en/Connexa-Sports-Technologies-Inc-Signs-Contract-with-Inca-Digital-to-Strengthen-Security-Framework-for-aiRWA-Exchange.html"
         },
         {
-          "title": "مساهمو Connexa يوافقون على صفقة الاستحواذ على إدارة مؤسسة Yuanyu ومقرها هونج كونج",
-          "title_en": "Connexa Shareholders Approve Transaction to Acquire Hong Kong Based Yuanyu Enterprise Management",
+          "title": "Connexa وJuCoin توقعان اتفاقية بقيمة 500 مليون دولار لإطلاق بورصة عملات مشفرة جديدة تركز على RWA",
+          "title_en": "Connexa and JuCoin Sign $500 million Agreement to Launch a New Cryptocurrency Exchange focused on RWA",
           "sentiment": "positive",
           "publisher": "GlobeNewswire Inc.",
-          "published_at": "2024-05-17 | 04:00 PM",
-          "link": "https://www.globenewswire.com/news-release/2024/05/17/2884235/0/en/Connexa-Shareholders-Approve-Transaction-to-Acquire-Hong-Kong-Based-Yuanyu-Enterprise-Management.html"
+          "published_at": "2025-08-25 | 03:00 PM",
+          "link": "https://www.globenewswire.com/news-release/2025/08/25/3138429/0/en/Connexa-and-JuCoin-Sign-500-million-Agreement-to-Launch-a-New-Cryptocurrency-Exchange-focused-on-RWA.html"
         }
       ],
       "short_avail": "100K",
@@ -1493,7 +1493,7 @@
       "target20": 6.932,
       "target30": 8.216,
       "sector": "Health Technology",
-      "scanned_at": "08:52 PM",
+      "scanned_at": "09:09 PM",
       "news": [],
       "short_avail": "150K",
       "short_avail_num": 150000,
@@ -1566,7 +1566,7 @@
       "target20": 4.077,
       "target30": 4.832,
       "sector": "Retail Trade",
-      "scanned_at": "08:52 PM",
+      "scanned_at": "09:09 PM",
       "news": [
         {
           "title": "أصبحت طاقة الشبكة بمثابة عنق الزجاجة لمراكز بيانات الذكاء الاصطناعي",
@@ -1648,8 +1648,24 @@
       "target20": 0.757,
       "target30": 0.898,
       "sector": "Health Technology",
-      "scanned_at": "08:52 PM",
+      "scanned_at": "09:09 PM",
       "news": [
+        {
+          "title": "شركة Purple Biotech ستقدم بيانات ما قبل السريرية جديدة من منصة CAPTN-3 للأجسام المضادة ثلاثية النوعية في المؤتمر السنوي للجمعية الأوروبية لعلم الأورام الطبية والأورام المناعية (ESMO-IO) لعام 2025",
+          "title_en": "Purple Biotech to Present New Preclinical Data from its CAPTN-3 Tri-Specific Antibody Platform at the European Society of Medical Oncology Immuno-Oncology (ESMO-IO) 2025 Annual Congress",
+          "sentiment": "positive",
+          "publisher": "GlobeNewswire Inc.",
+          "published_at": "2025-12-04 | 03:00 PM",
+          "link": "https://www.globenewswire.com/news-release/2025/12/04/3199632/0/en/Purple-Biotech-to-Present-New-Preclinical-Data-from-its-CAPTN-3-Tri-Specific-Antibody-Platform-at-the-European-Society-of-Medical-Oncology-Immuno-Oncology-ESMO-IO-2025-Annual-Congr.html"
+        },
+        {
+          "title": "تعلن شركة Purple Biotech عن استلام إشعار الحد الأدنى لسعر العطاء في بورصة ناسداك",
+          "title_en": "Purple Biotech Announces Receipt of Nasdaq Minimum Bid Price Notification",
+          "sentiment": "negative",
+          "publisher": "GlobeNewswire Inc.",
+          "published_at": "2025-10-20 | 11:00 PM",
+          "link": "https://www.globenewswire.com/news-release/2025/10/20/3169741/0/en/Purple-Biotech-Announces-Receipt-of-Nasdaq-Minimum-Bid-Price-Notification.html"
+        },
         {
           "title": "تعلن شركة Purple Biotech عن إغلاق ما يصل إلى 18 مليون دولار أمريكي من الطرح العام بقيمة 6 ملايين دولار أمريكي مقدمًا مع ما يصل إلى 12 مليون دولار أمريكي إضافية من إجمالي العائدات الإجمالية المحتملة عند ممارسة الضمانات قصيرة الأجل بالكامل",
           "title_en": "Purple Biotech Announces Closing of Up To $18 Million Public Offering $6 million upfront with up to an additional $12 million of potential aggregate gross proceeds upon the exercise in full of short-term warrants",
@@ -1657,22 +1673,6 @@
           "publisher": "GlobeNewswire Inc.",
           "published_at": "2025-09-05 | 11:00 PM",
           "link": "https://www.globenewswire.com/news-release/2025/09/05/3145474/0/en/Purple-Biotech-Announces-Closing-of-Up-To-18-Million-Public-Offering-6-million-upfront-with-up-to-an-additional-12-million-of-potential-aggregate-gross-proceeds-upon-the-exercise-i.html"
-        },
-        {
-          "title": "الرئيس التنفيذي لشركة Purple Biotech يصدر خطابًا إلى المساهمين يسلط الضوء على التقدم المحرز في خطوط الأنابيب والمعالم السريرية التي تم تحقيقها في النصف الأول من عام 2025",
-          "title_en": "Purple Biotech CEO Issues Letter to Shareholders Highlighting Pipeline Progress and Clinical Milestones Achieved in First Half of 2025",
-          "sentiment": "positive",
-          "publisher": "GlobeNewswire Inc.",
-          "published_at": "2025-07-23 | 02:00 PM",
-          "link": "https://www.globenewswire.com/news-release/2025/07/23/3120090/0/en/Purple-Biotech-CEO-Issues-Letter-to-Shareholders-Highlighting-Pipeline-Progress-and-Clinical-Milestones-Achieved-in-First-Half-of-2025.html"
-        },
-        {
-          "title": "تقدم شركة Purple Biotech NT219 في المرحلة الثانية من تجربة سرطان الرأس والرقبة",
-          "title_en": "Purple Biotech Advances NT219 into Phase 2 Head and Neck Cancer Trial",
-          "sentiment": "positive",
-          "publisher": "GlobeNewswire Inc.",
-          "published_at": "2025-02-18 | 03:00 PM",
-          "link": "https://www.globenewswire.com/news-release/2025/02/18/3027637/0/en/Purple-Biotech-Advances-NT219-into-Phase-2-Head-and-Neck-Cancer-Trial.html"
         }
       ],
       "short_avail": "350K",
@@ -1745,8 +1745,16 @@
       "target20": 0.801,
       "target30": 0.949,
       "sector": "Commercial Services",
-      "scanned_at": "08:52 PM",
+      "scanned_at": "09:09 PM",
       "news": [
+        {
+          "title": "ستقوم FCHL بتوحيد الأسهم في 3 ديسمبر 2026",
+          "title_en": "FCHL to Effect Share Consolidations on December 3, 2026",
+          "sentiment": "neutral",
+          "publisher": "GlobeNewswire Inc.",
+          "published_at": "2026-12-02 | 10:29 PM",
+          "link": "https://www.globenewswire.com/news-release/2026/12/02/3414297/0/en/fchl-to-effect-share-consolidations-on-december-3-2026.html"
+        },
         {
           "title": "وقعت شركة Fitness Champs Holdings Limited مذكرة تفاهم مع شركة Origin of Motion International Limited (Herix Global Performance) لاستكشاف مسابقات ومعسكرات وفعاليات السباحة الدولية",
           "title_en": "Fitness Champs Holdings Limited Signs Memorandum of Understanding with Origin of Motion International Limited (Herix Global Performance) to Explore International Swimming Competitions, Camps and Events",
@@ -1762,14 +1770,6 @@
           "publisher": "GlobeNewswire Inc.",
           "published_at": "2026-11-21 | 01:30 AM",
           "link": "https://www.globenewswire.com/news-release/2026/11/20/3407860/0/en/univest-securities-llc-announces-closing-of-5-0-million-public-offering-for-its-client-fitness-champs-holdings-limited-nasdaq-fchl.html"
-        },
-        {
-          "title": "تحث شركة Bronstein, Gewirtz & Grossman LLC مستثمري شركة Fitness Champs Holdings Ltd. على التصرف: تم رفع دعوى جماعية تزعم حدوث ضرر للمستثمرين",
-          "title_en": "Bronstein, Gewirtz & Grossman LLC Urges Fitness Champs Holdings Ltd. Investors to Act: Class Action Filed Alleging Investor Harm",
-          "sentiment": "negative",
-          "publisher": "GlobeNewswire Inc.",
-          "published_at": "2026-06-15 | 07:00 PM",
-          "link": "https://www.globenewswire.com/news-release/2026/06/15/3311981/9788/en/Bronstein-Gewirtz-Grossman-LLC-Urges-Fitness-Champs-Holdings-Ltd-Investors-to-Act-Class-Action-Filed-Alleging-Investor-Harm.html"
         }
       ],
       "short_avail": "30K",
@@ -1848,7 +1848,7 @@
       "confidence_grade": "A+ (علم انفجار وتدوير فلوت)",
       "forecast": "يدور السهم فلوته الشحيح بسرعة عالية (46% اليوم) متماسكاً في علم ضيق قرب EMA9 ($3.853) وVWAP ($3.465) وقرب قمة الجلسة؛ يستهدف اختراق الموجة التالية نحو $4.497 (+15%) ثم $5.083 (+30%) و$6.256 (+60%) بوقف $3.734 (-4.5%).",
       "sector": "Health Services",
-      "scanned_at": "08:52 PM",
+      "scanned_at": "09:09 PM",
       "news": [
         {
           "title": "شركة EUDA Health التابعة لشركة Melana International تفوز بجوائز SME100 لعام 2026 في سنغافورة",
@@ -1859,20 +1859,20 @@
           "link": "https://www.globenewswire.com/news-release/2026/08/26/3351149/0/en/euda-health-subsidiary-melana-international-wins-sme100-awards-2026-singapore.html"
         },
         {
+          "title": "EUDA تسلط الضوء على موافقة Shenzhen Inno بموجب برنامج البحث والتطوير للصناعة الرئيسية في Shenzhen لتطوير العلاج بالخلايا TCR-T",
+          "title_en": "EUDA Highlights Shenzhen Inno’s Approval Under Shenzhen Key Industry R&D Program for TCR-T Cell Therapy Development",
+          "sentiment": "positive",
+          "publisher": "GlobeNewswire Inc.",
+          "published_at": "2026-04-28 | 01:00 PM",
+          "link": "https://www.globenewswire.com/news-release/2026/04/28/3282348/0/en/EUDA-Highlights-Shenzhen-Inno-s-Approval-Under-Shenzhen-Key-Industry-R-D-Program-for-TCR-T-Cell-Therapy-Development.html"
+        },
+        {
           "title": "تلقت شركة EUDA Health Holdings Limited إشعارًا من ناسداك بأنها فشلت في الحفاظ على الحد الأدنى من القيمة السوقية لأوراقها المالية المدرجة",
           "title_en": "EUDA Health Holdings Limited Has Received Notice from Nasdaq that it has Failed to Maintain a Minimum Market Value of its Listed Securities",
           "sentiment": "negative",
           "publisher": "GlobeNewswire Inc.",
           "published_at": "2026-04-27 | 01:00 PM",
           "link": "https://www.globenewswire.com/news-release/2026/04/27/3281390/0/en/EUDA-Health-Holdings-Limited-Has-Received-Notice-from-Nasdaq-that-it-has-Failed-to-Maintain-a-Minimum-Market-Value-of-its-Listed-Securities.html"
-        },
-        {
-          "title": "شركة EUDA Health Holdings Limited تكمل عملية الاستحواذ على شركة CK Health Plus Sdn Bhd، وتتوسع في البيع المباشر لمنتجات الصحة الشاملة في جنوب شرق آسيا",
-          "title_en": "EUDA Health Holdings Limited Completes Acquisition of CK Health Plus Sdn Bhd, Expanding into Direct Selling Holistic Wellness Products in Southeast Asia",
-          "sentiment": "positive",
-          "publisher": "GlobeNewswire Inc.",
-          "published_at": "2024-05-08 | 03:44 PM",
-          "link": "https://www.globenewswire.com/news-release/2024/05/08/2877834/0/en/EUDA-Health-Holdings-Limited-Completes-Acquisition-of-CK-Health-Plus-Sdn-Bhd-Expanding-into-Direct-Selling-Holistic-Wellness-Products-in-Southeast-Asia.html"
         }
       ],
       "short_avail": "30K",
@@ -1900,7 +1900,7 @@
   "ai_history": [],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.1",
-    "updated_at": "2026-12-19 | 08:51:38 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+    "updated_at": "2026-12-19 | 09:09:13 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
