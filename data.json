@@ -1,11 +1,11 @@
 {
   "date": "2026-12-19",
   "ny_date": "2026-12-19",
-  "updated_at": "2026-12-19 | 12:45:22 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+  "updated_at": "2026-12-19 | 01:01:28 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "12:46:28 PM",
+    "updated_at": "01:02:10 PM",
     "session_code": "closed",
     "source": "Finviz Elite + TradingView Live",
     "bullish": [
@@ -1265,7 +1265,7 @@
       "target20": 1.361,
       "target30": 1.613,
       "sector": "Process Industries",
-      "scanned_at": "12:46 PM",
+      "scanned_at": "01:01 PM",
       "news": [
         {
           "title": "ارتفعت شركة Connexa Sports Technologies بنسبة 32% بعد ساعات العمل في استثمار بقيمة 100 مليون دولار في سلسلة الكتل وإعادة تسمية العلامة التجارية إلى AiRWA",
@@ -1341,7 +1341,7 @@
       "target20": 0.772,
       "target30": 0.915,
       "sector": "Commercial Services",
-      "scanned_at": "12:46 PM",
+      "scanned_at": "01:01 PM",
       "news": [
         {
           "title": "ستقوم FCHL بتوحيد الأسهم في 3 ديسمبر 2026",
@@ -1416,7 +1416,7 @@
       "target20": 0.73,
       "target30": 0.866,
       "sector": "Health Technology",
-      "scanned_at": "12:46 PM",
+      "scanned_at": "01:01 PM",
       "news": [
         {
           "title": "شركة Purple Biotech ستقدم بيانات ما قبل السريرية جديدة من منصة CAPTN-3 للأجسام المضادة ثلاثية النوعية في المؤتمر السنوي للجمعية الأوروبية لعلم الأورام الطبية والأورام المناعية (ESMO-IO) لعام 2025",
@@ -1491,7 +1491,7 @@
       "target20": 6.909,
       "target30": 8.189,
       "sector": "Health Technology",
-      "scanned_at": "12:46 PM",
+      "scanned_at": "01:01 PM",
       "news": [],
       "short_avail": "150K",
       "short_avail_num": 150000,
@@ -1542,7 +1542,7 @@
       "target20": 3.015,
       "target30": 3.573,
       "sector": "Technology Services",
-      "scanned_at": "12:46 PM",
+      "scanned_at": "01:01 PM",
       "news": [
         {
           "title": "تطلق OpenReel تقنية OpenReel AI لتحويل التسجيلات الموجودة إلى فيديو نهائي خاص بالعلامة التجارية",
@@ -1811,6 +1811,96 @@
   ],
   "news": [
     {
+      "symbol": "AMZN",
+      "title": "يمتلك ملياردير شركة Palantir Peter Thiel نسبة 62% من محفظته مقسمة بين أسهم شركة Mega-Cap AI وصندوق مؤشر AI",
+      "title_en": "Palantir Billionaire Peter Thiel Has 62% of His Portfolio Split Between a Mega-Cap AI Stock and an AI Index Fund",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 12:57 PM",
+      "link": "https://www.fool.com/investing/2026/12/19/peter-thiel-portfolio-split-mega-cap-ai-stock-index-fund/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "NVDA",
+      "title": "سوق الأوراق المالية يفعل شيئًا لم يشهده سوى مرتين خلال 155 عامًا. يشير التاريخ إلى أن هذا قد يأتي بعد ذلك.",
+      "title_en": "The Stock Market Is Doing Something Only Witnessed 2 Times in 155 Years. History Suggests This Could Come Next.",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 12:50 PM",
+      "link": "https://www.fool.com/investing/2026/12/19/the-stock-market-is-doing-something-only-witnessed-2-times-in-155-years-history-suggests-this-could-come-next/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "BB",
+      "title": "3 أشياء يجب معرفتها عن هاتف BlackBerry Q3",
+      "title_en": "3 Things to Know About BlackBerry's Q3",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 12:49 PM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/19/blackberry-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "ARQQ",
+      "title": "3 أشياء يجب معرفتها عن السنة المالية 2026 لشركة Arqit",
+      "title_en": "3 Things to Know About Arqit's Fiscal 2026",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 12:48 PM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/19/arqit-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "YALA",
+      "title": "3 أشياء يجب معرفتها عن الربع الثالث من Yalla",
+      "title_en": "3 Things to Know About Yalla's Q3",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 12:48 PM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/19/yalla-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "API",
+      "title": "3 أشياء يجب معرفتها عن السؤال الثالث في Agora",
+      "title_en": "3 Things to Know About Agora's Q3",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 12:38 PM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/19/agora-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "WKHS",
+      "title": "3 أشياء يجب معرفتها حول السؤال الثالث لمجموعة Workhorse Group",
+      "title_en": "3 Things to Know About Workhorse Group's Q3",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 12:37 PM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/19/workhorse-group-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "SPCX",
+      "title": "تنبؤ: SpaceX سيكون السهم الأكثر مشاهدة في عام 2027، وإيلون ماسك ليس سوى جزء من السبب",
+      "title_en": "Prediction: SpaceX Will Be the Most-Watched Stock of 2027, and Elon Musk Is Only Part of the Reason",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 12:17 PM",
+      "link": "https://www.fool.com/investing/2026/12/19/prediction-spacex-will-be-the-most-watched-stock-of-2027-and-elon-musk-is-only-part-of-the-reason/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "O",
+      "title": "مخزون دخل العقارات خلال 5 سنوات: هذا هو السعر الذي أتوقعه",
+      "title_en": "Realty Income Stock in 5 Years: Here's the Price I Expect",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 12:17 PM",
+      "link": "https://www.fool.com/investing/2026/12/19/realty-income-stock-in-5-years-here-s-the-price-i-expect/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "BRK.A",
+      "title": "وجه وارن بافيت تحذيره الأخير إلى وول ستريت في عام 2026. وإليك ما يشير إليه ذلك لعام 2027.",
+      "title_en": "Warren Buffett Delivered His Final Warning to Wall Street in 2026. Here’s What That Signals for 2027.",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 12:10 PM",
+      "link": "https://www.fool.com/investing/2026/12/19/warren-buffett-delivered-his-final-warning-to-wall-street-in-2026-here-s-what-that-signals-for-2027/?source=iedfolrf0000001"
+    },
+    {
       "symbol": "PFE",
       "title": "أعلنت شركة فايزر للتو عن أخبار فظيعة. هذا هو السبب في أنني ما زلت متفائلًا بشأن السهم",
       "title_en": "Pfizer Just Announced Terrible News. Here's Why I'm Still Bullish on the Stock",
@@ -1944,96 +2034,6 @@
       "publisher": "The Motley Fool",
       "published_at": "2026-12-19 | 07:30 AM",
       "link": "https://www.fool.com/investing/2026/12/18/3-monster-stocks-to-hold-for-the-next-20-years/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "DRI",
-      "title": "مكالمة أرباح داردن للربع الثاني من عام 2027: ما يجب معرفته",
-      "title_en": "Darden's Q2 2027 Earnings Call: What to Know",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 06:49 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/18/darden-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "SWKS",
-      "title": "3 أشياء يجب أن يعرفها المستثمرون عن مكالمة أرباح سكاي وركس",
-      "title_en": "3 Things Investors Should Know About Skyworks' Earnings Call",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 06:42 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/18/skyworks-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "IBIT",
-      "title": "لقد انتهت حكومة الولايات المتحدة للتو من وضع قاعدة تسمح بالعملات المشفرة في خطط التقاعد. إليك ما يحتاج مستثمرو العملات المشفرة إلى معرفته.",
-      "title_en": "The US Government Just Finalized a Rule Allowing Crypto in Retirement Plans. Here's What Crypto Investors Need to Know.",
-      "sentiment": "negative",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 06:30 AM",
-      "link": "https://www.fool.com/investing/2026/12/18/the-us-government-just-finalized-a-rule-allowing-crypto-in-retirement-plans-heres-what-crypto-investors-need-to-know/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "HSY",
-      "title": "هيرشي أم بيبسيكو: ما هو السهم الأفضل للشراء لعام 2027؟",
-      "title_en": "Hershey vs. PepsiCo: Which Stock Is a Better Buy for 2027?",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 06:30 AM",
-      "link": "https://www.fool.com/coverage/better-buy/2026/12/18/hershey-vs-pepsico-which-stock-is-a-better-buy-for-2027/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "PLOW",
-      "title": "دوغلاس دايناميكس: 3 نقاط رئيسية للمستثمرين على المدى الطويل",
-      "title_en": "Douglas Dynamics: 3 Key Takeaways for Long-Term Investors",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 06:25 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/18/douglas-dynamics-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "HNI",
-      "title": "3 أشياء يجب على المستثمرين معرفتها عن أرباح HNI",
-      "title_en": "3 Things for Investors to Know About HNI's Earnings",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 06:16 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/18/hni-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "TSLA",
-      "title": "ليس سيارات الأجرة الآلية. وليس الطاقة. العمل الذي يقول إيلون ماسك إنه سيشكل 80% من إيرادات تسلا ليس لديه أي عميل يدفع مقابل خدماته حتى الآن.",
-      "title_en": "Not Robotaxis. Not Energy. The Business Elon Musk Says Will Be 80% of Tesla's Revenue Doesn't Have a Single Paying Customer Yet.",
-      "sentiment": "negative",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 06:15 AM",
-      "link": "https://www.fool.com/investing/2026/12/18/not-robotaxis-not-energy-the-business-elon-musk-says-will-be-80-of-teslas-revenue-doesnt-have-a-single-paying-customer-yet/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "KNF",
-      "title": "نهر السكين: 3 نصائح رئيسية للمستثمرين على المدى الطويل",
-      "title_en": "Knife River: 3 Key Takeaways for Long-Term Investors",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 06:04 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/18/knife-river-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "AAPL",
-      "title": "العلم الأحمر الرئيسي لمستثمري Apple في عام 2027",
-      "title_en": "1 Major Red Flag for Apple Investors in 2027",
-      "sentiment": "negative",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 05:40 AM",
-      "link": "https://www.fool.com/investing/2026/12/18/1-major-red-flag-for-apple-investors-in-2027/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "NVDA",
-      "title": "التنبؤ: هذا هو المبلغ الذي سيحققه استثمار بقيمة 1000 دولار في أسهم Nvidia بحلول عام 2030",
-      "title_en": "Prediction: This Is What a $1,000 Investment in Nvidia Stock Will Be Worth by 2030",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 04:46 AM",
-      "link": "https://www.fool.com/investing/2026/12/18/prediction-this-is-what-a-usd1-000-investment-in-nvidia-stock-will-be-worth-by-2030/?source=iedfolrf0000001"
     }
   ],
   "ipos": [
