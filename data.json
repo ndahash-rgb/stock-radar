@@ -1,12 +1,59 @@
 {
-  "acct_engine_version": "v5.1",
+  "acct_engine_version": "v5.2",
   "date": "2026-12-19",
   "ny_date": "2026-12-19",
-  "updated_at": "2026-12-19 | 09:09:13 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+  "updated_at": "2026-12-19 | 09:16:33 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "updated_ts": 1797704342,
+  "stale_warn_after_sec": 240,
+  "session_code": "closed",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
+  "source_health": {
+    "finviz_elite": {
+      "status": "ok",
+      "ok": 19,
+      "err": 0,
+      "last_error": ""
+    },
+    "polygon": {
+      "status": "ok",
+      "ok": 140,
+      "err": 0,
+      "last_error": ""
+    },
+    "yahoo_yf": {
+      "status": "ok",
+      "ok": 4,
+      "err": 0,
+      "last_error": ""
+    },
+    "sec_edgar": {
+      "status": "idle",
+      "ok": 0,
+      "err": 0,
+      "last_error": ""
+    },
+    "ibkr_ftp": {
+      "status": "idle",
+      "ok": 0,
+      "err": 0,
+      "last_error": ""
+    },
+    "tradingview": {
+      "status": "ok",
+      "ok": 14,
+      "err": 0,
+      "last_error": ""
+    },
+    "translator": {
+      "status": "idle",
+      "ok": 0,
+      "err": 0,
+      "last_error": ""
+    }
+  },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "09:10:05 PM",
+    "updated_at": "09:17:25 PM",
     "session_code": "closed",
     "source": "Finviz Elite + TradingView Live",
     "bullish": [
@@ -1395,7 +1442,7 @@
       "target20": 1.377,
       "target30": 1.632,
       "sector": "Process Industries",
-      "scanned_at": "09:09 PM",
+      "scanned_at": "09:16 PM",
       "news": [
         {
           "title": "ارتفعت شركة Connexa Sports Technologies بنسبة 32% بعد ساعات العمل في استثمار بقيمة 100 مليون دولار في سلسلة الكتل وإعادة تسمية العلامة التجارية إلى AiRWA",
@@ -1493,7 +1540,7 @@
       "target20": 6.932,
       "target30": 8.216,
       "sector": "Health Technology",
-      "scanned_at": "09:09 PM",
+      "scanned_at": "09:16 PM",
       "news": [],
       "short_avail": "150K",
       "short_avail_num": 150000,
@@ -1566,7 +1613,7 @@
       "target20": 4.077,
       "target30": 4.832,
       "sector": "Retail Trade",
-      "scanned_at": "09:09 PM",
+      "scanned_at": "09:16 PM",
       "news": [
         {
           "title": "أصبحت طاقة الشبكة بمثابة عنق الزجاجة لمراكز بيانات الذكاء الاصطناعي",
@@ -1648,7 +1695,7 @@
       "target20": 0.757,
       "target30": 0.898,
       "sector": "Health Technology",
-      "scanned_at": "09:09 PM",
+      "scanned_at": "09:16 PM",
       "news": [
         {
           "title": "شركة Purple Biotech ستقدم بيانات ما قبل السريرية جديدة من منصة CAPTN-3 للأجسام المضادة ثلاثية النوعية في المؤتمر السنوي للجمعية الأوروبية لعلم الأورام الطبية والأورام المناعية (ESMO-IO) لعام 2025",
@@ -1745,7 +1792,7 @@
       "target20": 0.801,
       "target30": 0.949,
       "sector": "Commercial Services",
-      "scanned_at": "09:09 PM",
+      "scanned_at": "09:16 PM",
       "news": [
         {
           "title": "ستقوم FCHL بتوحيد الأسهم في 3 ديسمبر 2026",
@@ -1848,7 +1895,7 @@
       "confidence_grade": "A+ (علم انفجار وتدوير فلوت)",
       "forecast": "يدور السهم فلوته الشحيح بسرعة عالية (46% اليوم) متماسكاً في علم ضيق قرب EMA9 ($3.853) وVWAP ($3.465) وقرب قمة الجلسة؛ يستهدف اختراق الموجة التالية نحو $4.497 (+15%) ثم $5.083 (+30%) و$6.256 (+60%) بوقف $3.734 (-4.5%).",
       "sector": "Health Services",
-      "scanned_at": "09:09 PM",
+      "scanned_at": "09:17 PM",
       "news": [
         {
           "title": "شركة EUDA Health التابعة لشركة Melana International تفوز بجوائز SME100 لعام 2026 في سنغافورة",
@@ -1899,8 +1946,8 @@
   ],
   "ai_history": [],
   "gemini_reference": {
-    "engine_version": "Gemini Triple-Sniper v5.1",
-    "updated_at": "2026-12-19 | 09:09:13 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+    "engine_version": "Gemini Triple-Sniper v5.2",
+    "updated_at": "2026-12-19 | 09:16:33 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -1924,6 +1971,124 @@
           "delayed_streaming_900"
         ]
       }
+    },
+    "source_health": {
+      "finviz_elite": {
+        "status": "ok",
+        "ok": 19,
+        "err": 0,
+        "last_error": ""
+      },
+      "polygon": {
+        "status": "ok",
+        "ok": 140,
+        "err": 0,
+        "last_error": ""
+      },
+      "yahoo_yf": {
+        "status": "ok",
+        "ok": 4,
+        "err": 0,
+        "last_error": ""
+      },
+      "sec_edgar": {
+        "status": "idle",
+        "ok": 0,
+        "err": 0,
+        "last_error": ""
+      },
+      "ibkr_ftp": {
+        "status": "idle",
+        "ok": 0,
+        "err": 0,
+        "last_error": ""
+      },
+      "tradingview": {
+        "status": "ok",
+        "ok": 14,
+        "err": 0,
+        "last_error": ""
+      },
+      "translator": {
+        "status": "idle",
+        "ok": 0,
+        "err": 0,
+        "last_error": ""
+      }
+    },
+    "edge_telemetry": {
+      "log_file": "logs/candidates_2026-12-19.jsonl",
+      "total_tracked_today": 0,
+      "naive_top_rvol_now": null,
+      "cohorts": [
+        {
+          "cohort": "🎯 مختارات مساراتك",
+          "count": 0,
+          "n_15m": 0,
+          "avg_15m": null,
+          "n_30m": 0,
+          "avg_30m": null,
+          "n_60m": 0,
+          "avg_60m": null
+        },
+        {
+          "cohort": "🤖 مختارات قناص جيميناي",
+          "count": 0,
+          "n_15m": 0,
+          "avg_15m": null,
+          "n_30m": 0,
+          "avg_30m": null,
+          "n_60m": 0,
+          "avg_60m": null
+        },
+        {
+          "cohort": "⚡ مرجع أعلى RVOL البسيط",
+          "count": 0,
+          "n_15m": 0,
+          "avg_15m": null,
+          "n_30m": 0,
+          "avg_30m": null,
+          "n_60m": 0,
+          "avg_60m": null
+        },
+        {
+          "cohort": "🛡️ المرفوضون بالفلاتر",
+          "count": 0,
+          "n_15m": 0,
+          "avg_15m": null,
+          "n_30m": 0,
+          "avg_30m": null,
+          "n_60m": 0,
+          "avg_60m": null
+        }
+      ],
+      "score_buckets": [
+        {
+          "bucket": "75 – 79.9 (A أساسي)",
+          "closed_trades": 0,
+          "win_rate_pct": null,
+          "avg_trade_pct": null,
+          "fwd_30m_n": 0,
+          "avg_30m_pct": null
+        },
+        {
+          "bucket": "80 – 84.9 (A قوي)",
+          "closed_trades": 0,
+          "win_rate_pct": null,
+          "avg_trade_pct": null,
+          "fwd_30m_n": 0,
+          "avg_30m_pct": null
+        },
+        {
+          "bucket": "85+ (درجة النخبة A+)",
+          "closed_trades": 0,
+          "win_rate_pct": null,
+          "avg_trade_pct": null,
+          "fwd_30m_n": 0,
+          "avg_30m_pct": null
+        }
+      ],
+      "filter_audit": []
     },
     "funnel": {
       "universe_total": 260,
@@ -2170,6 +2335,56 @@
   },
   "news": [
     {
+      "symbol": "BIRK",
+      "exchange": "",
+      "title": "وصل سهم بيركنستوك إلى مستوى قياسي منخفض. هل هذه هي فرصة الشراء التي كان المستثمرون ينتظرونها؟",
+      "title_en": "Birkenstock Stock Just Hit a Record Low. Is This the Buying Opportunity Investors Have Been Waiting For?",
+      "sentiment": "negative",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 08:45 PM",
+      "link": "https://www.fool.com/investing/2026/12/19/birkenstock-stock-just-hit-a-record-low-is-this-the-buying-opportunity-investors-have-been-waiting-for/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "RZLV",
+      "exchange": "NASDAQ",
+      "title": "تحدد Rezolve Ai خطة من خمس نقاط للنمو المربح في عام 2027",
+      "title_en": "Rezolve Ai Sets Out Five-Point Plan for Profitable Growth in 2027",
+      "sentiment": "positive",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-19 | 08:34 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/19/3424783/0/en/rezolve-ai-sets-out-five-point-plan-for-profitable-growth-in-2027.html"
+    },
+    {
+      "symbol": "NVDA",
+      "exchange": "NASDAQ",
+      "title": "هل سهم Nvidia يسرق بسعر 137 دولارًا قبل عام 2027؟ إليك ما يقوله التقييم.",
+      "title_en": "Is Nvidia Stock a Steal at $137 Before 2027? Here's What the Valuation Says.",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 08:33 PM",
+      "link": "https://www.fool.com/investing/2026/12/19/is-nvidia-stock-a-steal-at-usd137-before-2027-here-s-what-the-valuation-says/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "VXUS",
+      "exchange": "",
+      "title": "هل يجب عليك شراء Vanguard Total International Stock ETF (VXUS) في ديسمبر بمبلغ 2000 دولار؟",
+      "title_en": "Should You Buy Vanguard Total International Stock ETF (VXUS) in December With $2,000?",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 08:15 PM",
+      "link": "https://www.fool.com/investing/2026/12/19/should-you-buy-vanguard-total-international-stock-etf-vxus-in-december-with-usd2-000/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "GOOG",
+      "exchange": "",
+      "title": "تمتلك شركة بيركشاير هاثاواي شركة SpaceX بقيمة 700 مليون دولار، لكن الأمر ليس كما تعتقد",
+      "title_en": "Berkshire Hathaway Owns $700 Million of SpaceX -- but It's Not What You Think",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 08:15 PM",
+      "link": "https://www.fool.com/investing/2026/12/19/berkshire-hathaway-owns-usd700-million-of-spacex-but-it-s-not-what-you-think/?source=iedfolrf0000001"
+    },
+    {
       "symbol": "MU",
       "exchange": "NASDAQ",
       "title": "3 أشياء يجب أن يعرفها المستثمرون عن الربع الأول من ميكرون",
@@ -2180,9 +2395,19 @@
       "link": "https://www.fool.com/earnings/takeaways/2026/12/19/micron-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
     },
     {
+      "symbol": "CSPI",
+      "exchange": "NASDAQ",
+      "title": "3 أشياء يجب معرفتها حول السؤال الرابع لـ CSP",
+      "title_en": "3 Things to Know About CSP's Q4",
+      "sentiment": "negative",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 07:41 PM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/19/csp-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
       "symbol": "JOBY",
       "exchange": "",
-      "title": "تمتلك شركة جوبي للطيران 2.2 مليار دولار نقدًا وسعر سهم أقل من 4 دولارات. هل هذا هو الرهان الأكثر أمانًا في مجال سيارات الأجرة الطائرة؟",
+      "title": "تمتلك شركة Joby Aviation مبلغ 2.2 مليار دولار نقدًا وسعر السهم أقل من 4 دولارات. هل هو الرهان الأكثر أمانًا في سيارات الأجرة الطائرة؟",
       "title_en": "Joby Aviation Has $2.2 Billion in Cash and a Stock Price Under $4. Is It the Safest Bet in Flying Taxis?",
       "sentiment": "neutral",
       "publisher": "The Motley Fool",
@@ -2192,7 +2417,7 @@
     {
       "symbol": "NIO",
       "exchange": "",
-      "title": "السيارة الكهربائية الأرخص من نيو تفعل شيئًا غير متوقع -- وهذه أخبار جيدة",
+      "title": "أرخص سيارة كهربائية من Nio تفعل شيئًا غير متوقع - وهذه أخبار جيدة",
       "title_en": "Nio's Cheapest Electric Vehicle Is Doing Something Unexpected -- and It’s Good News",
       "sentiment": "positive",
       "publisher": "The Motley Fool",
@@ -2210,9 +2435,19 @@
       "link": "https://www.fool.com/investing/2026/12/19/is-sandisk-stock-a-buy-after-what-micron-just-said-about-the-flash-market/?source=iedfolrf0000001"
     },
     {
+      "symbol": "KO",
+      "exchange": "NYSE",
+      "title": "تشير قاعدة الاستثمار الأكثر خالدة لوارن بافيت مباشرة إلى هذه الأسهم الثلاثة",
+      "title_en": "Warren Buffett's Most Timeless Investing Rule Points Straight to These 3 Stocks",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 07:15 PM",
+      "link": "https://www.fool.com/investing/2026/12/19/warren-buffetts-most-timeless-investing-rule-points-straight-to-these-3-stocks/?source=iedfolrf0000001"
+    },
+    {
       "symbol": "TRNS",
       "exchange": "",
-      "title": "ترانسكات: 3 نقاط رئيسية للمستثمرين على المدى الطويل",
+      "title": "Transcat: 3 نقاط رئيسية للمستثمرين على المدى الطويل",
       "title_en": "Transcat: 3 Key Takeaways for Long-Term Investors",
       "sentiment": "positive",
       "publisher": "The Motley Fool",
@@ -2270,6 +2505,16 @@
       "link": "https://www.fool.com/investing/2026/12/19/if-wall-street-is-right-here-s-what-robinhood-stock-will-be-worth-at-the-end-of-2027/?source=iedfolrf0000001"
     },
     {
+      "symbol": "MIRM",
+      "exchange": "",
+      "title": "ميروم: 3 نقاط رئيسية للمستثمرين على المدى الطويل",
+      "title_en": "Mirum: 3 Key Takeaways for Long-Term Investors",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 06:25 PM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/19/mirum-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
       "symbol": "ETR",
       "exchange": "",
       "title": "لقد حذرت أكبر شبكة كهرباء في أمريكا للتو من انقطاع التيار الكهربائي في عام 2027: يتم دفع 3 أسهم أرباح لإبقاء الأضواء مضاءة",
@@ -2292,7 +2537,7 @@
     {
       "symbol": "AVO",
       "exchange": "NASDAQ",
-      "title": "3 أشياء يجب معرفتها عن الربع الرابع من Mission Produce",
+      "title": "3 أشياء يجب معرفتها حول السؤال الرابع من Mission Produce",
       "title_en": "3 Things to Know About Mission Produce's Q4",
       "sentiment": "neutral",
       "publisher": "The Motley Fool",
@@ -2302,7 +2547,7 @@
     {
       "symbol": "DNLI",
       "exchange": "",
-      "title": "دينالي ثيرابيوتيكس: 3 نقاط رئيسية للمستثمرين على المدى الطويل",
+      "title": "دينالي ثيرابيوتيكس: 3 نصائح أساسية للمستثمرين على المدى الطويل",
       "title_en": "Denali Therapeutics: 3 Key Takeaways for Long-Term Investors",
       "sentiment": "positive",
       "publisher": "The Motley Fool",
@@ -2338,86 +2583,6 @@
       "publisher": "The Motley Fool",
       "published_at": "2026-12-19 | 05:30 PM",
       "link": "https://www.fool.com/earnings/takeaways/2026/12/19/ultragenyx-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "BRK.A",
-      "exchange": "",
-      "title": "حقق فيلم وارن بافيت \"American Tailwind\" زيادة في الإنتاجية بنسبة 4.9%",
-      "title_en": "Warren Buffett's \"American Tailwind\" Just Got a 4.9% Productivity Boost",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 05:15 PM",
-      "link": "https://www.fool.com/investing/2026/12/19/warren-buffett-s-american-tailwind-just-got-a-4-9-productivity-boost/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "NVDA",
-      "exchange": "NASDAQ",
-      "title": "الموعد النهائي لـ NVDA: شركة ROSEN، أول شركة لتقديم الطلبات، تشجع مستثمري شركة NVIDIA الذين تزيد خسائرهم عن 100 ألف دولار أمريكي على الحصول على استشارة قبل الموعد النهائي المهم في دعوى فئة الأوراق المالية التي رفعتها الشركة لأول مرة - NVDA",
-      "title_en": "NVDA DEADLINE: ROSEN, THE FIRST FILING FIRM, Encourages NVIDIA Corporation Investors with Losses in Excess of $100K to Secure Counsel Before Important Deadline in Securities Class Action First Filed by the Firm - NVDA",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-19 | 04:43 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/19/3424778/673/en/nvda-deadline-rosen-the-first-filing-firm-encourages-nvidia-corporation-investors-with-losses-in-excess-of-100k-to-secure-counsel-before-important-deadline-in-securities-class-acti.html"
-    },
-    {
-      "symbol": "RIVN",
-      "exchange": "",
-      "title": "ريفيان تلحق بشركة تيسلا بشكل أسرع مما قد تعتقد",
-      "title_en": "Rivian Is Catching Up to Tesla Faster Than You Might Think",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 04:30 PM",
-      "link": "https://www.fool.com/investing/2026/12/19/rivian-catching-up-to-tesla-faster-than-you-might-think/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "AMZN",
-      "exchange": "NASDAQ",
-      "title": "3 أسهم سأكون سعيدًا بشرائها في عام 2027 والاحتفاظ بها حتى عام 2032",
-      "title_en": "3 Stocks I'd Be Happy to Buy in 2027 and Hold Until 2032",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 04:11 PM",
-      "link": "https://www.fool.com/investing/2026/12/19/3-stocks-i-d-be-happy-to-buy-in-2027-and-hold-until-2032/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "BA",
-      "exchange": "NYSE",
-      "title": "هل تستطيع أسهم بوينغ التعافي من انتكاستها الأخيرة؟",
-      "title_en": "Can Boeing Stock Recover From Its Latest Setback?",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 03:50 PM",
-      "link": "https://www.fool.com/investing/2026/12/19/can-boeing-stock-recover-from-its-latest-setback/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "VOO",
-      "exchange": "",
-      "title": "التنبؤ: سيرتفع مؤشر S&P 500 بنسبة 19.2% في عام 2027، وفقًا لتسعة بنوك في وول ستريت",
-      "title_en": "Prediction: The S&P 500 Will Rise by 19.2% in 2027, According to 9 Wall Street Banks",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 03:31 PM",
-      "link": "https://www.fool.com/investing/2026/12/19/prediction-sp-500-rise-19-percent-2027-according-wall-street-banks/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "SCHD",
-      "exchange": "",
-      "title": "لقد اشتريت للتو المزيد من SCHD. هذا هو المكان الذي أعتقد أنه سيكون بحلول عام 2035.",
-      "title_en": "I Just Bought More SCHD. Here's Where I Think It Will Be by 2035.",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 03:31 PM",
-      "link": "https://www.fool.com/investing/2026/12/19/i-just-bought-more-schd-here-s-where-i-think-it-will-be-by-2035/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "NVDA",
-      "exchange": "NASDAQ",
-      "title": "لماذا لا تزال شركة بيركشاير لا تمتلك شركة Nvidia، وما قاله الرئيس التنفيذي جريج أبيل بدلاً من ذلك",
-      "title_en": "Why Berkshire Still Doesn't Own Nvidia, and What CEO Greg Abel Said Instead",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 03:30 PM",
-      "link": "https://www.fool.com/investing/2026/12/19/why-berkshire-still-doesn-t-own-nvidia-and-what-ceo-greg-abel-said-instead/?source=iedfolrf0000001"
     }
   ],
   "ipos": [
