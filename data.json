@@ -1,11 +1,11 @@
 {
   "date": "2026-12-19",
   "ny_date": "2026-12-19",
-  "updated_at": "2026-12-19 | 02:56:52 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+  "updated_at": "2026-12-19 | 03:12:34 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "02:57:34 PM",
+    "updated_at": "03:13:16 PM",
     "session_code": "closed",
     "source": "Finviz Elite + TradingView Live",
     "bullish": [
@@ -1265,7 +1265,7 @@
       "target20": 1.361,
       "target30": 1.613,
       "sector": "Process Industries",
-      "scanned_at": "02:57 PM",
+      "scanned_at": "03:12 PM",
       "news": [
         {
           "title": "ارتفعت شركة Connexa Sports Technologies بنسبة 32% بعد ساعات العمل في استثمار بقيمة 100 مليون دولار في سلسلة الكتل وإعادة تسمية العلامة التجارية إلى AiRWA",
@@ -1341,7 +1341,7 @@
       "target20": 0.772,
       "target30": 0.915,
       "sector": "Commercial Services",
-      "scanned_at": "02:57 PM",
+      "scanned_at": "03:12 PM",
       "news": [
         {
           "title": "ستقوم FCHL بتوحيد الأسهم في 3 ديسمبر 2026",
@@ -1416,7 +1416,7 @@
       "target20": 0.73,
       "target30": 0.866,
       "sector": "Health Technology",
-      "scanned_at": "02:57 PM",
+      "scanned_at": "03:12 PM",
       "news": [
         {
           "title": "شركة Purple Biotech ستقدم بيانات ما قبل السريرية جديدة من منصة CAPTN-3 للأجسام المضادة ثلاثية النوعية في المؤتمر السنوي للجمعية الأوروبية لعلم الأورام الطبية والأورام المناعية (ESMO-IO) لعام 2025",
@@ -1491,7 +1491,7 @@
       "target20": 6.909,
       "target30": 8.189,
       "sector": "Health Technology",
-      "scanned_at": "02:57 PM",
+      "scanned_at": "03:12 PM",
       "news": [],
       "short_avail": "150K",
       "short_avail_num": 150000,
@@ -1542,7 +1542,7 @@
       "target20": 3.015,
       "target30": 3.573,
       "sector": "Technology Services",
-      "scanned_at": "02:57 PM",
+      "scanned_at": "03:12 PM",
       "news": [
         {
           "title": "تطلق OpenReel تقنية OpenReel AI لتحويل التسجيلات الموجودة إلى فيديو نهائي خاص بالعلامة التجارية",
@@ -1811,6 +1811,42 @@
   ],
   "news": [
     {
+      "symbol": "NKE",
+      "title": "أرباح Nike السنوية البالغة 1.64 دولار تتجاوز توقعات أرباح العام بأكمله. هل يمكن للمستثمرين الاعتماد على عائد 4.9٪ في عام 2027؟",
+      "title_en": "Nike's $1.64 Annual Dividend Exceeds Its Full-Year Earnings Forecast. Can Investors Count on the 4.9% Yield in 2027?",
+      "sentiment": "negative",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 02:48 PM",
+      "link": "https://www.fool.com/investing/2026/12/19/nike-s-usd1-64-annual-dividend-exceeds-its-full-year-earnings-forecast-can-investors-count-on-the-4-9-yield-in-2027/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "SNDK",
+      "title": "انهار سهم Sandisk بنسبة 70٪ من أعلى مستوياته في يونيو. إليك سبب الشراء قبل عام 2027",
+      "title_en": "Sandisk Stock Collapsed 70% From Its June Highs. Here's Why It's a Buy Before 2027",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 02:48 PM",
+      "link": "https://www.fool.com/investing/2026/12/19/sandisk-stock-collapsed-70-from-its-june-highs-here-s-why-it-s-a-buy-before-2027/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "AAPL",
+      "title": "51% من محفظة بيركشاير هاثاواي البالغة 304 مليار دولار موجودة في 3 أسهم فقط",
+      "title_en": "51% of Berkshire Hathaway's $304 Billion Portfolio Is in Just 3 Stocks",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 02:36 PM",
+      "link": "https://www.fool.com/investing/2026/12/19/51-of-berkshire-hathaway-s-usd304-billion-portfolio-is-in-just-3-stocks/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "AVGO",
+      "title": "Broadcom انخفض بنسبة 28٪ عن أعلى مستوى له. هل هو شراء لعام 2027؟",
+      "title_en": "Broadcom Is Down 28% From Its High. Is It a Buy for 2027?",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 02:15 PM",
+      "link": "https://www.fool.com/investing/2026/12/19/broadcom-is-down-28-from-its-high-is-it-a-buy-for-2027/?source=iedfolrf0000001"
+    },
+    {
       "symbol": "ACHR",
       "title": "أين ستكون شركة آرتشر للطيران خلال 3 سنوات؟",
       "title_en": "Where Will Archer Aviation Be in 3 Years?",
@@ -1998,42 +2034,6 @@
       "publisher": "The Motley Fool",
       "published_at": "2026-12-19 | 10:30 AM",
       "link": "https://www.fool.com/investing/2026/12/19/spacex-32-billion-in-new-debt-comes-with-a-costly-surprise/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "MBGL",
-      "title": "3 رؤى رئيسية يجب على المستثمرين معرفتها حول أسهم Mobility العالمية",
-      "title_en": "3 Key Insights Investors Should Know About Mobility Global Stock",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 10:20 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/19/3-key-insights-investors-should-know-about-mobility-global-stock/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "NKE",
-      "title": "نايكي تكسب أقل مما تدفعه من أرباح. إليك ما أعتقد أنه يحدث للدفع.",
-      "title_en": "Nike Is Earning Less Than It Pays in Dividends. Here's What I Think Happens to the Payout.",
-      "sentiment": "negative",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 10:11 AM",
-      "link": "https://www.fool.com/investing/2026/12/19/nike-is-earning-less-than-it-pays-in-dividends-here-s-what-i-think-happens-to-the-payout/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "MU",
-      "title": "ما الذي سيقوله وارن بافيت عن عمليات بيع أرباح ميكرون (تلميح: إنه أمر صعودي)",
-      "title_en": "What Warren Buffett Would Say About the Micron Earnings Sell-Off (Hint: It's Bullish)",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 09:30 AM",
-      "link": "https://www.fool.com/investing/2026/12/19/what-warren-buffett-would-say-about-the-micron-earnings-sell-off-hint-it-s-bullish/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "AAPL",
-      "title": "تطلق Vesper تطبيق Remote Desktop لنظام التشغيل Mac الذي يتحكم في Claude Code و Codex من جهاز iPhone",
-      "title_en": "Vesper Launches Remote Desktop App for Mac That Controls Claude Code and Codex From an iPhone",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-19 | 09:27 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/19/3424767/0/en/vesper-launches-remote-desktop-app-for-mac-that-controls-claude-code-and-codex-from-an-iphone.html"
     }
   ],
   "ipos": [
