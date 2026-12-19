@@ -2,21 +2,21 @@
   "acct_engine_version": "v5.2",
   "date": "2026-12-19",
   "ny_date": "2026-12-19",
-  "updated_at": "2026-12-19 | 09:48:03 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
-  "updated_ts": 1797706083,
+  "updated_at": "2026-12-19 | 10:03:03 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "updated_ts": 1797707068,
   "stale_warn_after_sec": 240,
   "session_code": "closed",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "source_health": {
     "finviz_elite": {
-      "status": "idle",
-      "ok": 0,
+      "status": "ok",
+      "ok": 3,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
-      "status": "idle",
-      "ok": 0,
+      "status": "ok",
+      "ok": 3,
       "err": 0,
       "last_error": ""
     },
@@ -53,7 +53,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "09:48:03 PM",
+    "updated_at": "10:03:03 PM",
     "session_code": "closed",
     "source": "بانتظار افتتاح الاثنين 2026-12-21",
     "bullish": [],
@@ -71,7 +71,7 @@
   "ai_history": [],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.2",
-    "updated_at": "2026-12-19 | 09:48:03 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+    "updated_at": "2026-12-19 | 10:03:03 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -96,14 +96,14 @@
     },
     "source_health": {
       "finviz_elite": {
-        "status": "idle",
-        "ok": 0,
+        "status": "ok",
+        "ok": 3,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
-        "status": "idle",
-        "ok": 0,
+        "status": "ok",
+        "ok": 3,
         "err": 0,
         "last_error": ""
       },
@@ -227,6 +227,116 @@
     "near_misses": []
   },
   "news": [
+    {
+      "symbol": "XYZ",
+      "exchange": "",
+      "title": "الكتلة: 3 نقاط رئيسية للمستثمرين على المدى الطويل",
+      "title_en": "Block: 3 Key Takeaways for Long-Term Investors",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 09:53 PM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/19/block-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "BE",
+      "exchange": "",
+      "title": "هل يجب عليك بيع أسهم Bloom Energy بعد قفزة هذا الأسبوع؟",
+      "title_en": "Should You Sell Bloom Energy Stock After This Week's Jump?",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 09:53 PM",
+      "link": "https://www.fool.com/investing/2026/12/19/should-you-sell-bloom-energy-stock-after-this-week-s-jump/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "TGT",
+      "exchange": "",
+      "title": "قامت شركة Target برفع أرباحها لأكثر من 50 عامًا. هل الدفع آمن؟",
+      "title_en": "Target Has Raised Its Dividend for More Than 50 Years. Is Its Payout Safe?",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 09:45 PM",
+      "link": "https://www.fool.com/investing/2026/12/19/target-has-raised-its-dividend-for-more-than-50-years-is-its-payout-safe/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "ANT",
+      "exchange": "NASDAQ",
+      "title": "التنبؤ: استثمار بقيمة 10,000 دولار أمريكي في الأعمال الإنسانية التي يتم تصنيعها الآن سيكون يستحق هذا المبلغ الكبير بحلول نهاية عام 2027",
+      "title_en": "Prediction: A $10,000 Investment in Anthropic Made Now Will Be Worth This Much by the End of 2027",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 09:45 PM",
+      "link": "https://www.fool.com/investing/2026/12/19/predict-usd10000-investment-anthropic-worth-this-much-by-end-2027/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "SRXH",
+      "exchange": "",
+      "title": "روزن، المستشار العالمي الأعلى تصنيفًا، يشجع مستثمري شركة SRX Global Inc. f/k/a SRx Health Solutions, Inc. على الحصول على المشورة قبل الموعد النهائي المهم في دعوى فئة الأوراق المالية - SRXH",
+      "title_en": "ROSEN, TOP RANKED GLOBAL COUNSEL, Encourages SRX Global Inc. f/k/a SRx Health Solutions, Inc. Investors to Secure Counsel Before Important Deadline in Securities Class Action - SRXH",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-19 | 09:37 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/19/3424785/673/en/rosen-top-ranked-global-counsel-encourages-srx-global-inc-f-k-a-srx-health-solutions-inc-investors-to-secure-counsel-before-important-deadline-in-securities-class-action-srxh.html"
+    },
+    {
+      "symbol": "ORCL",
+      "exchange": "",
+      "title": "انهارت أسهم شركة Oracle في عام 2026. هل هي عملية شراء لعام 2027؟",
+      "title_en": "Oracle's Stock Collapsed in 2026. Is It a Buy for 2027?",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 09:33 PM",
+      "link": "https://www.fool.com/investing/2026/12/19/oracle-s-stock-collapsed-in-2026-is-it-a-buy-for-2027/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "INNV",
+      "exchange": "",
+      "title": "InnovAge: 3 نقاط رئيسية للمستثمرين على المدى الطويل",
+      "title_en": "InnovAge: 3 Key Takeaways for Long-Term Investors",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 09:20 PM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/19/innovage-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "KO",
+      "exchange": "",
+      "title": "حصل مؤشر S&P 500 وداو جونز على تصحيح مفاجئ خلال العطلة. فيما يلي 3 أسهم ممتازة مصممة لأوقات مثل هذه.",
+      "title_en": "The S&P 500 and Dow Just Had a Surprise Holiday Correction. Here Are 3 Blue Chip Stocks Built for Times Like These.",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 09:20 PM",
+      "link": "https://www.fool.com/investing/2026/12/19/the-s-and-p-500-and-dow-just-had-a-surprise-holiday-correction-here-are-3-blue-chip-stocks-built-for-times-like-these/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "AAPL",
+      "exchange": "",
+      "title": "ThinkCareBelieve: الأسبوع المائة لإدارة ترامب: السلام والازدهار والمرحلة العالمية الجديدة في مجموعة العشرين دورال",
+      "title_en": "ThinkCareBelieve: Week 100 of the Trump Administration: Peace, Prosperity, and a New World Stage at the Doral G20",
+      "sentiment": "positive",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-19 | 09:17 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/19/3424784/0/en/thinkcarebelieve-week-100-of-the-trump-administration-peace-prosperity-and-a-new-world-stage-at-the-doral-g20.html"
+    },
+    {
+      "symbol": "QNT",
+      "exchange": "",
+      "title": "هل يعتبر Quantinuum شراءًا بأكثر من 50 دولارًا للسهم؟",
+      "title_en": "Is Quantinuum a Buy at Over $50 a Share?",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 09:05 PM",
+      "link": "https://www.fool.com/investing/2026/12/19/is-quantinuum-a-buy-at-over-usd50-a-share/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "NVDA",
+      "exchange": "",
+      "title": "التوقع: الآن هو الوقت المناسب لشراء أسهم Nvidia عند الانخفاض",
+      "title_en": "Prediction: Now Is the Time to Buy Nvidia Stock on the Dip",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 09:05 PM",
+      "link": "https://www.fool.com/investing/2026/12/19/prediction-now-is-the-time-to-buy-nvidia-stock-on-the-dip/?source=iedfolrf0000001"
+    },
     {
       "symbol": "BIRK",
       "exchange": "",
@@ -366,116 +476,6 @@
       "publisher": "The Motley Fool",
       "published_at": "2026-12-19 | 06:45 PM",
       "link": "https://www.fool.com/earnings/takeaways/2026/12/19/atricure-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "ORCL",
-      "exchange": "",
-      "title": "انخفض سهم أوراكل بنسبة 50% هذا العام، ولكن الآن قد يكون أفضل وقت للشراء",
-      "title_en": "Oracle Is Down by 50% This Year, but Now Might Be the Best Time to Buy",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 06:40 PM",
-      "link": "https://www.fool.com/investing/2026/12/19/oracle-is-down-by-50-this-year-but-now-might-be-the-best-time-to-buy/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "BRK.A",
-      "exchange": "",
-      "title": "إذا كان انهيار سوق الأسهم وشيكًا، فهذا ما كان سيفعله وارن بافيت الراحل الآن",
-      "title_en": "If a Stock Market Crash Is Coming, This Is What the Late Warren Buffett Would Do Right Now",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 06:40 PM",
-      "link": "https://www.fool.com/investing/2026/12/19/if-stock-market-crash-coming-what-late-warren-buffett-would-do-right-now/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "HOOD",
-      "exchange": "",
-      "title": "إذا كان وول ستريت على حق، فإليك ما ستكون عليه قيمة سهم روبينهود في نهاية عام 2027",
-      "title_en": "If Wall Street Is Right, Here's What Robinhood Stock Will Be Worth at the End of 2027",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 06:27 PM",
-      "link": "https://www.fool.com/investing/2026/12/19/if-wall-street-is-right-here-s-what-robinhood-stock-will-be-worth-at-the-end-of-2027/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "MIRM",
-      "exchange": "",
-      "title": "ميروم: 3 نقاط رئيسية للمستثمرين على المدى الطويل",
-      "title_en": "Mirum: 3 Key Takeaways for Long-Term Investors",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 06:25 PM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/19/mirum-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "ETR",
-      "exchange": "",
-      "title": "لقد حذرت أكبر شبكة كهرباء في أمريكا للتو من انقطاع التيار الكهربائي في عام 2027: يتم دفع 3 أسهم أرباح لإبقاء الأضواء مضاءة",
-      "title_en": "America's Biggest Power Grid Just Warned of 2027 AI Blackouts: 3 Dividend Stocks Getting Paid to Keep the Lights On",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 06:13 PM",
-      "link": "https://www.fool.com/investing/2026/12/19/america-s-biggest-power-grid-just-warned-of-2027-ai-blackouts-3-dividend-stocks-getting-paid-to-keep-the-lights-on/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "WGO",
-      "exchange": "",
-      "title": "3 أشياء يجب معرفتها عن الربع الأول من وينيباغو",
-      "title_en": "3 Things to Know About Winnebago's Q1",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 06:08 PM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/19/winnebago-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "AVO",
-      "exchange": "",
-      "title": "3 أشياء يجب معرفتها حول السؤال الرابع من Mission Produce",
-      "title_en": "3 Things to Know About Mission Produce's Q4",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 06:08 PM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/19/mission-produce-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "DNLI",
-      "exchange": "",
-      "title": "دينالي ثيرابيوتيكس: 3 نصائح أساسية للمستثمرين على المدى الطويل",
-      "title_en": "Denali Therapeutics: 3 Key Takeaways for Long-Term Investors",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 05:55 PM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/19/denali-therapeutics-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "VYM",
-      "exchange": "",
-      "title": "هل تفكر في الاستثمار في صندوق استثمار متداول لمؤشر S&P 500؟ قد يكون هذا البديل رهانًا أكثر أمانًا في الوقت الحالي.",
-      "title_en": "Investing in an S&P 500 ETF? This Alternative Could Be a Safer Bet Right Now.",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 05:45 PM",
-      "link": "https://www.fool.com/investing/2026/12/19/investing-in-an-sp-500-etf-this-alternative-could-be-a-safer-bet-right-now/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "NVDA",
-      "exchange": "",
-      "title": "تشهد إنفيديا أسوأ عام لها منذ عام 2022. يخبرنا التاريخ بما سيحدث بعد ذلك.",
-      "title_en": "Nvidia Is Having Its Worst Year Since 2022. History Says This Is What Happens Next.",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 05:30 PM",
-      "link": "https://www.fool.com/investing/2026/12/19/nvidia-is-having-its-worst-year-since-2022-history-says-this-is-what-happens-next/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "RARE",
-      "exchange": "",
-      "title": "Ultragenyx: 3 نصائح أساسية للمستثمرين على المدى الطويل",
-      "title_en": "Ultragenyx: 3 Key Takeaways for Long-Term Investors",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 05:30 PM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/19/ultragenyx-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
     }
   ],
   "ipos": [
