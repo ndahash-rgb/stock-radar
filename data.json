@@ -1,12 +1,12 @@
 {
-  "acct_engine_version": "v4.9",
+  "acct_engine_version": "v5.1",
   "date": "2026-12-19",
   "ny_date": "2026-12-19",
-  "updated_at": "2026-12-19 | 08:42:28 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "updated_at": "2026-12-19 | 08:51:38 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "08:43:12 PM",
+    "updated_at": "08:52:35 PM",
     "session_code": "closed",
     "source": "Finviz Elite + TradingView Live",
     "bullish": [
@@ -208,7 +208,7 @@
       },
       {
         "symbol": "SORN",
-        "exchange": "",
+        "exchange": "NASDAQ",
         "company": "Soren Acquisition Corp",
         "sector": "Financial",
         "price": 12.99,
@@ -222,7 +222,7 @@
       },
       {
         "symbol": "GCL",
-        "exchange": "",
+        "exchange": "NASDAQ",
         "company": "GCL Global Holdings Ltd",
         "sector": "Communication Services",
         "price": 1.89,
@@ -236,7 +236,7 @@
       },
       {
         "symbol": "BGIN",
-        "exchange": "",
+        "exchange": "NASDAQ",
         "company": "Bgin Blockchain Ltd",
         "sector": "Technology",
         "price": 6.93,
@@ -264,7 +264,7 @@
       },
       {
         "symbol": "ATER",
-        "exchange": "",
+        "exchange": "NASDAQ",
         "company": "Aterian Inc",
         "sector": "Consumer Cyclical",
         "price": 3.11,
@@ -334,7 +334,7 @@
       },
       {
         "symbol": "SRTM",
-        "exchange": "",
+        "exchange": "NASDAQ",
         "company": "Stratum Holdings Corp",
         "sector": "Real Estate",
         "price": 0.08,
@@ -376,7 +376,7 @@
       },
       {
         "symbol": "LAES",
-        "exchange": "",
+        "exchange": "NASDAQ",
         "company": "SEALSQ Corp",
         "sector": "Technology",
         "price": 3.26,
@@ -418,7 +418,7 @@
       },
       {
         "symbol": "JLHL",
-        "exchange": "",
+        "exchange": "NASDAQ",
         "company": "Julong Holding Ltd",
         "sector": "Industrials",
         "price": 14.37,
@@ -432,7 +432,7 @@
       },
       {
         "symbol": "SORN",
-        "exchange": "",
+        "exchange": "NASDAQ",
         "company": "Soren Acquisition Corp",
         "sector": "Financial",
         "price": 12.99,
@@ -504,7 +504,7 @@
       },
       {
         "symbol": "TROO",
-        "exchange": "",
+        "exchange": "NASDAQ",
         "company": "TROOPS Inc",
         "sector": "Financial",
         "price": 0.58,
@@ -518,7 +518,7 @@
       },
       {
         "symbol": "MODD",
-        "exchange": "",
+        "exchange": "NASDAQ",
         "company": "Modular Medical Inc",
         "sector": "Healthcare",
         "price": 0.73,
@@ -532,7 +532,7 @@
       },
       {
         "symbol": "NBTX",
-        "exchange": "",
+        "exchange": "NASDAQ",
         "company": "Nanobiotix ADR",
         "sector": "Healthcare",
         "price": 19.7,
@@ -546,7 +546,7 @@
       },
       {
         "symbol": "AEI",
-        "exchange": "",
+        "exchange": "NASDAQ",
         "company": "Alset Inc",
         "sector": "Real Estate",
         "price": 1.33,
@@ -560,7 +560,7 @@
       },
       {
         "symbol": "BVC",
-        "exchange": "",
+        "exchange": "NASDAQ",
         "company": "BitVentures Ltd",
         "sector": "Technology",
         "price": 3.31,
@@ -588,7 +588,7 @@
       },
       {
         "symbol": "MENS",
-        "exchange": "",
+        "exchange": "NASDAQ",
         "company": "Jyong Biotech Ltd",
         "sector": "Healthcare",
         "price": 1.44,
@@ -602,7 +602,7 @@
       },
       {
         "symbol": "IZM",
-        "exchange": "",
+        "exchange": "NASDAQ",
         "company": "Iczoom Group Inc",
         "sector": "Technology",
         "price": 1.45,
@@ -658,7 +658,7 @@
       },
       {
         "symbol": "TROO",
-        "exchange": "",
+        "exchange": "NASDAQ",
         "company": "TROOPS Inc",
         "sector": "Financial",
         "price": 0.58,
@@ -672,7 +672,7 @@
       },
       {
         "symbol": "EJH",
-        "exchange": "",
+        "exchange": "NASDAQ",
         "company": "E-Home Household Service Holdings Ltd",
         "sector": "Consumer Cyclical",
         "price": 0.24,
@@ -686,7 +686,7 @@
       },
       {
         "symbol": "MODD",
-        "exchange": "",
+        "exchange": "NASDAQ",
         "company": "Modular Medical Inc",
         "sector": "Healthcare",
         "price": 0.73,
@@ -700,7 +700,7 @@
       },
       {
         "symbol": "NBTX",
-        "exchange": "",
+        "exchange": "NASDAQ",
         "company": "Nanobiotix ADR",
         "sector": "Healthcare",
         "price": 19.7,
@@ -714,7 +714,7 @@
       },
       {
         "symbol": "CSTE",
-        "exchange": "",
+        "exchange": "NASDAQ",
         "company": "Caesarstone Ltd",
         "sector": "Industrials",
         "price": 0.14,
@@ -728,7 +728,7 @@
       },
       {
         "symbol": "AEI",
-        "exchange": "",
+        "exchange": "NASDAQ",
         "company": "Alset Inc",
         "sector": "Real Estate",
         "price": 1.33,
@@ -742,7 +742,7 @@
       },
       {
         "symbol": "INAB",
-        "exchange": "",
+        "exchange": "NASDAQ",
         "company": "IN8bio Inc",
         "sector": "Healthcare",
         "price": 0.25,
@@ -756,7 +756,7 @@
       },
       {
         "symbol": "INAB",
-        "exchange": "",
+        "exchange": "NASDAQ",
         "company": "IN8bio Inc",
         "sector": "Healthcare",
         "price": 0.25,
@@ -784,7 +784,7 @@
       },
       {
         "symbol": "DAVI",
-        "exchange": "",
+        "exchange": "NASDAQ",
         "company": "Davion Healthcare Plc",
         "sector": "Healthcare",
         "price": 0.3,
@@ -826,7 +826,7 @@
       },
       {
         "symbol": "MIRA",
-        "exchange": "",
+        "exchange": "NASDAQ",
         "company": "Mira Pharmaceuticals Inc",
         "sector": "Healthcare",
         "price": 0.09,
@@ -840,7 +840,7 @@
       },
       {
         "symbol": "CLRB",
-        "exchange": "",
+        "exchange": "NASDAQ",
         "company": "Cellectar Biosciences Inc",
         "sector": "Healthcare",
         "price": 0.5,
@@ -1338,8 +1338,8 @@
       }
     ]
   },
-  "challenge_started_ts": 1797699046,
-  "challenge_started_at": "2026-12-19 | 07:50 PM بتوقيت السعودية (بداية محاسبة v4.8 النظيفة)",
+  "challenge_started_ts": 1797702688,
+  "challenge_started_at": "2026-12-19 | 08:51 PM بتوقيت السعودية (بداية محاسبة v5.1 النظيفة)",
   "watched_tickers": [
     "SMJF"
   ],
@@ -1395,7 +1395,7 @@
       "target20": 1.377,
       "target30": 1.632,
       "sector": "Process Industries",
-      "scanned_at": "08:42 PM",
+      "scanned_at": "08:52 PM",
       "news": [
         {
           "title": "ارتفعت شركة Connexa Sports Technologies بنسبة 32% بعد ساعات العمل في استثمار بقيمة 100 مليون دولار في سلسلة الكتل وإعادة تسمية العلامة التجارية إلى AiRWA",
@@ -1406,20 +1406,20 @@
           "link": "https://www.benzinga.com/markets/equities/25/10/48117303/connexa-sports-technologies-surges-32-after-hours-on-100m-blockchain-investment-and-rebranding-t"
         },
         {
-          "title": "توقع شركة Connexa Sports Technologies Inc. عقدًا مع Inca Digital لتعزيز إطار الأمان لتبادل aiRWA",
-          "title_en": "Connexa Sports Technologies Inc. Signs Contract with Inca Digital to Strengthen Security Framework for aiRWA Exchange",
+          "title": "مساهمو Connexa يوافقون على صفقة الاستحواذ على إدارة مؤسسة Yuanyu",
+          "title_en": "Connexa Shareholders Approve Transaction to Acquire Yuanyu Enterprise Management",
           "sentiment": "positive",
           "publisher": "GlobeNewswire Inc.",
-          "published_at": "2025-09-24 | 03:00 PM",
-          "link": "https://www.globenewswire.com/news-release/2025/09/24/3155385/0/en/Connexa-Sports-Technologies-Inc-Signs-Contract-with-Inca-Digital-to-Strengthen-Security-Framework-for-aiRWA-Exchange.html"
+          "published_at": "2024-05-17 | 07:01 PM",
+          "link": "https://www.globenewswire.com/news-release/2024/05/17/2884376/0/en/Connexa-Shareholders-Approve-Transaction-to-Acquire-Yuanyu-Enterprise-Management.html"
         },
         {
-          "title": "Connexa وJuCoin توقعان اتفاقية بقيمة 500 مليون دولار لإطلاق بورصة عملات مشفرة جديدة تركز على RWA",
-          "title_en": "Connexa and JuCoin Sign $500 million Agreement to Launch a New Cryptocurrency Exchange focused on RWA",
+          "title": "مساهمو Connexa يوافقون على صفقة الاستحواذ على إدارة مؤسسة Yuanyu ومقرها هونج كونج",
+          "title_en": "Connexa Shareholders Approve Transaction to Acquire Hong Kong Based Yuanyu Enterprise Management",
           "sentiment": "positive",
           "publisher": "GlobeNewswire Inc.",
-          "published_at": "2025-08-25 | 03:00 PM",
-          "link": "https://www.globenewswire.com/news-release/2025/08/25/3138429/0/en/Connexa-and-JuCoin-Sign-500-million-Agreement-to-Launch-a-New-Cryptocurrency-Exchange-focused-on-RWA.html"
+          "published_at": "2024-05-17 | 04:00 PM",
+          "link": "https://www.globenewswire.com/news-release/2024/05/17/2884235/0/en/Connexa-Shareholders-Approve-Transaction-to-Acquire-Hong-Kong-Based-Yuanyu-Enterprise-Management.html"
         }
       ],
       "short_avail": "100K",
@@ -1433,9 +1433,24 @@
       "green_vol_dom_5m": false,
       "intraday_5m_bonus": 7.5,
       "grade": "A+",
-      "confidence_pct": 89,
       "confidence_grade": "A+ (زخم قيادي)",
-      "forecast": "بداية موجة زخم حية بنبض شريط متسارع؛ تستهدف $1.224 (+20%) ثم تلاحق $1.377 (+35%) و$1.632 (+60%) بوقف رابح متحرك (مساحة مفتوحة +22% قبل أول مقاومة)، بشرط الثبات أعلى VWAP ($0.997) بوقف رشيق عند $0.959 (-6%)."
+      "forecast": "بداية موجة زخم حية بنبض شريط متسارع؛ تستهدف $1.224 (+20%) ثم تلاحق $1.377 (+35%) و$1.632 (+60%) بوقف رابح متحرك (مساحة مفتوحة +22% قبل أول مقاومة)، بشرط الثبات أعلى VWAP ($0.997) بوقف رشيق عند $0.959 (-6%).",
+      "hybrid_targets": {
+        "t1": 1.234,
+        "t1_pct": 21.0,
+        "t1_tag": "مقاومة $1.244",
+        "t2": 1.488,
+        "t2_pct": 45.9,
+        "t2_tag": "حاجز $1.5",
+        "t3": 1.667,
+        "t3_pct": 63.4,
+        "t3_tag": "امتداد موجي",
+        "r1": 1.244,
+        "psych_wall": 1.25,
+        "r2_multiple": 1.142,
+        "fib_1618": 1.285
+      },
+      "smart_exit_1m": null
     },
     {
       "symbol": "AZR",
@@ -1478,7 +1493,7 @@
       "target20": 6.932,
       "target30": 8.216,
       "sector": "Health Technology",
-      "scanned_at": "08:42 PM",
+      "scanned_at": "08:52 PM",
       "news": [],
       "short_avail": "150K",
       "short_avail_num": 150000,
@@ -1491,9 +1506,24 @@
       "green_vol_dom_5m": true,
       "intraday_5m_bonus": 7.0,
       "grade": "A+",
-      "confidence_pct": 85,
       "confidence_grade": "A+ (زخم قيادي)",
-      "forecast": "بداية موجة زخم حية بنبض شريط متسارع؛ تستهدف $6.162 (+20%) ثم تلاحق $6.932 (+35%) و$8.216 (+60%) بوقف رابح متحرك (مساحة مفتوحة +12% قبل أول مقاومة)، بشرط الثبات أعلى VWAP ($5.118) بوقف رشيق عند $4.827 (-6%)."
+      "forecast": "بداية موجة زخم حية بنبض شريط متسارع؛ تستهدف $6.162 (+20%) ثم تلاحق $6.932 (+35%) و$8.216 (+60%) بوقف رابح متحرك (مساحة مفتوحة +12% قبل أول مقاومة)، بشرط الثبات أعلى VWAP ($5.118) بوقف رشيق عند $4.827 (-6%).",
+      "hybrid_targets": {
+        "t1": 5.456,
+        "t1_pct": 6.3,
+        "t1_tag": "قبل نفسي $5.5",
+        "t2": 5.952,
+        "t2_pct": 15.9,
+        "t2_tag": "حاجز $6",
+        "t3": 7.959,
+        "t3_pct": 55.0,
+        "t3_tag": "امتداد موجي",
+        "r1": 5.76,
+        "psych_wall": 5.5,
+        "r2_multiple": 5.751,
+        "fib_1618": 6.47
+      },
+      "smart_exit_1m": null
     },
     {
       "symbol": "HOST",
@@ -1536,7 +1566,7 @@
       "target20": 4.077,
       "target30": 4.832,
       "sector": "Retail Trade",
-      "scanned_at": "08:42 PM",
+      "scanned_at": "08:52 PM",
       "news": [
         {
           "title": "أصبحت طاقة الشبكة بمثابة عنق الزجاجة لمراكز بيانات الذكاء الاصطناعي",
@@ -1558,9 +1588,24 @@
       "green_vol_dom_5m": true,
       "intraday_5m_bonus": 4.0,
       "grade": "A",
-      "confidence_pct": 82,
       "confidence_grade": "A (زخم قوي)",
-      "forecast": "بداية موجة زخم حية بنبض شريط متسارع؛ تستهدف $3.624 (+20%) ثم تلاحق $4.077 (+35%) و$4.832 (+60%) بوقف رابح متحرك، بشرط الثبات أعلى VWAP ($3.028) بوقف رشيق عند $2.839 (-6%)."
+      "forecast": "بداية موجة زخم حية بنبض شريط متسارع؛ تستهدف $3.624 (+20%) ثم تلاحق $4.077 (+35%) و$4.832 (+60%) بوقف رابح متحرك، بشرط الثبات أعلى VWAP ($3.028) بوقف رشيق عند $2.839 (-6%).",
+      "hybrid_targets": {
+        "t1": 3.274,
+        "t1_pct": 8.4,
+        "t1_tag": "مقاومة $3.3",
+        "t2": 3.545,
+        "t2_pct": 17.4,
+        "t2_tag": "فيبو 1.272",
+        "t3": 4.681,
+        "t3_pct": 55.0,
+        "t3_tag": "امتداد موجي",
+        "r1": 3.3,
+        "psych_wall": 3.5,
+        "r2_multiple": 3.382,
+        "fib_1618": 3.856
+      },
+      "smart_exit_1m": null
     },
     {
       "symbol": "PPBT",
@@ -1603,24 +1648,8 @@
       "target20": 0.757,
       "target30": 0.898,
       "sector": "Health Technology",
-      "scanned_at": "08:42 PM",
+      "scanned_at": "08:52 PM",
       "news": [
-        {
-          "title": "شركة Purple Biotech ستقدم بيانات ما قبل السريرية جديدة من منصة CAPTN-3 للأجسام المضادة ثلاثية النوعية في المؤتمر السنوي للجمعية الأوروبية لعلم الأورام الطبية والأورام المناعية (ESMO-IO) لعام 2025",
-          "title_en": "Purple Biotech to Present New Preclinical Data from its CAPTN-3 Tri-Specific Antibody Platform at the European Society of Medical Oncology Immuno-Oncology (ESMO-IO) 2025 Annual Congress",
-          "sentiment": "positive",
-          "publisher": "GlobeNewswire Inc.",
-          "published_at": "2025-12-04 | 03:00 PM",
-          "link": "https://www.globenewswire.com/news-release/2025/12/04/3199632/0/en/Purple-Biotech-to-Present-New-Preclinical-Data-from-its-CAPTN-3-Tri-Specific-Antibody-Platform-at-the-European-Society-of-Medical-Oncology-Immuno-Oncology-ESMO-IO-2025-Annual-Congr.html"
-        },
-        {
-          "title": "تعلن شركة Purple Biotech عن استلام إشعار الحد الأدنى لسعر العطاء في بورصة ناسداك",
-          "title_en": "Purple Biotech Announces Receipt of Nasdaq Minimum Bid Price Notification",
-          "sentiment": "negative",
-          "publisher": "GlobeNewswire Inc.",
-          "published_at": "2025-10-20 | 11:00 PM",
-          "link": "https://www.globenewswire.com/news-release/2025/10/20/3169741/0/en/Purple-Biotech-Announces-Receipt-of-Nasdaq-Minimum-Bid-Price-Notification.html"
-        },
         {
           "title": "تعلن شركة Purple Biotech عن إغلاق ما يصل إلى 18 مليون دولار أمريكي من الطرح العام بقيمة 6 ملايين دولار أمريكي مقدمًا مع ما يصل إلى 12 مليون دولار أمريكي إضافية من إجمالي العائدات الإجمالية المحتملة عند ممارسة الضمانات قصيرة الأجل بالكامل",
           "title_en": "Purple Biotech Announces Closing of Up To $18 Million Public Offering $6 million upfront with up to an additional $12 million of potential aggregate gross proceeds upon the exercise in full of short-term warrants",
@@ -1628,6 +1657,22 @@
           "publisher": "GlobeNewswire Inc.",
           "published_at": "2025-09-05 | 11:00 PM",
           "link": "https://www.globenewswire.com/news-release/2025/09/05/3145474/0/en/Purple-Biotech-Announces-Closing-of-Up-To-18-Million-Public-Offering-6-million-upfront-with-up-to-an-additional-12-million-of-potential-aggregate-gross-proceeds-upon-the-exercise-i.html"
+        },
+        {
+          "title": "الرئيس التنفيذي لشركة Purple Biotech يصدر خطابًا إلى المساهمين يسلط الضوء على التقدم المحرز في خطوط الأنابيب والمعالم السريرية التي تم تحقيقها في النصف الأول من عام 2025",
+          "title_en": "Purple Biotech CEO Issues Letter to Shareholders Highlighting Pipeline Progress and Clinical Milestones Achieved in First Half of 2025",
+          "sentiment": "positive",
+          "publisher": "GlobeNewswire Inc.",
+          "published_at": "2025-07-23 | 02:00 PM",
+          "link": "https://www.globenewswire.com/news-release/2025/07/23/3120090/0/en/Purple-Biotech-CEO-Issues-Letter-to-Shareholders-Highlighting-Pipeline-Progress-and-Clinical-Milestones-Achieved-in-First-Half-of-2025.html"
+        },
+        {
+          "title": "تقدم شركة Purple Biotech NT219 في المرحلة الثانية من تجربة سرطان الرأس والرقبة",
+          "title_en": "Purple Biotech Advances NT219 into Phase 2 Head and Neck Cancer Trial",
+          "sentiment": "positive",
+          "publisher": "GlobeNewswire Inc.",
+          "published_at": "2025-02-18 | 03:00 PM",
+          "link": "https://www.globenewswire.com/news-release/2025/02/18/3027637/0/en/Purple-Biotech-Advances-NT219-into-Phase-2-Head-and-Neck-Cancer-Trial.html"
         }
       ],
       "short_avail": "350K",
@@ -1640,9 +1685,24 @@
       "wyckoff_reclaim_5m": false,
       "intraday_5m_bonus": 0.0,
       "grade": "A",
-      "confidence_pct": 82,
       "confidence_grade": "A (ارتكاز قوي)",
-      "forecast": "ارتكاز وايكوف حي بعد استرجاع المشترين للـ VWAP؛ يستهدف $0.673 (+20%) ثم $0.757 (+35%) و$0.898 (+60%) ومقاومة $0.84 (مساحة مفتوحة +50% قبل أول مقاومة)، بشرط تماسك الطلب قرب $0.561 وعدم كسر وقف $0.516."
+      "forecast": "ارتكاز وايكوف حي بعد استرجاع المشترين للـ VWAP؛ يستهدف $0.673 (+20%) ثم $0.757 (+35%) و$0.898 (+60%) ومقاومة $0.84 (مساحة مفتوحة +50% قبل أول مقاومة)، بشرط تماسك الطلب قرب $0.561 وعدم كسر وقف $0.516.",
+      "hybrid_targets": {
+        "t1": 0.595,
+        "t1_pct": 6.1,
+        "t1_tag": "قبل نفسي $0.6",
+        "t2": 0.719,
+        "t2_pct": 28.2,
+        "t2_tag": "مضاعف 3.5R",
+        "t3": 0.939,
+        "t3_pct": 67.4,
+        "t3_tag": "فيبو 1.618",
+        "r1": 0.84,
+        "psych_wall": 0.6,
+        "r2_multiple": 0.651,
+        "fib_1618": 0.939
+      },
+      "smart_exit_1m": null
     },
     {
       "symbol": "FCHL",
@@ -1685,16 +1745,8 @@
       "target20": 0.801,
       "target30": 0.949,
       "sector": "Commercial Services",
-      "scanned_at": "08:42 PM",
+      "scanned_at": "08:52 PM",
       "news": [
-        {
-          "title": "ستقوم FCHL بتوحيد الأسهم في 3 ديسمبر 2026",
-          "title_en": "FCHL to Effect Share Consolidations on December 3, 2026",
-          "sentiment": "neutral",
-          "publisher": "GlobeNewswire Inc.",
-          "published_at": "2026-12-02 | 10:29 PM",
-          "link": "https://www.globenewswire.com/news-release/2026/12/02/3414297/0/en/fchl-to-effect-share-consolidations-on-december-3-2026.html"
-        },
         {
           "title": "وقعت شركة Fitness Champs Holdings Limited مذكرة تفاهم مع شركة Origin of Motion International Limited (Herix Global Performance) لاستكشاف مسابقات ومعسكرات وفعاليات السباحة الدولية",
           "title_en": "Fitness Champs Holdings Limited Signs Memorandum of Understanding with Origin of Motion International Limited (Herix Global Performance) to Explore International Swimming Competitions, Camps and Events",
@@ -1710,6 +1762,14 @@
           "publisher": "GlobeNewswire Inc.",
           "published_at": "2026-11-21 | 01:30 AM",
           "link": "https://www.globenewswire.com/news-release/2026/11/20/3407860/0/en/univest-securities-llc-announces-closing-of-5-0-million-public-offering-for-its-client-fitness-champs-holdings-limited-nasdaq-fchl.html"
+        },
+        {
+          "title": "تحث شركة Bronstein, Gewirtz & Grossman LLC مستثمري شركة Fitness Champs Holdings Ltd. على التصرف: تم رفع دعوى جماعية تزعم حدوث ضرر للمستثمرين",
+          "title_en": "Bronstein, Gewirtz & Grossman LLC Urges Fitness Champs Holdings Ltd. Investors to Act: Class Action Filed Alleging Investor Harm",
+          "sentiment": "negative",
+          "publisher": "GlobeNewswire Inc.",
+          "published_at": "2026-06-15 | 07:00 PM",
+          "link": "https://www.globenewswire.com/news-release/2026/06/15/3311981/9788/en/Bronstein-Gewirtz-Grossman-LLC-Urges-Fitness-Champs-Holdings-Ltd-Investors-to-Act-Class-Action-Filed-Alleging-Investor-Harm.html"
         }
       ],
       "short_avail": "30K",
@@ -1722,9 +1782,24 @@
       "wyckoff_reclaim_5m": false,
       "intraday_5m_bonus": 0.0,
       "grade": "A",
-      "confidence_pct": 81,
       "confidence_grade": "A (ارتكاز قوي)",
-      "forecast": "ارتكاز وايكوف حي بعد استرجاع المشترين للـ VWAP؛ يستهدف $0.712 (+20%) ثم $0.801 (+35%) و$0.949 (+60%) ومقاومة $0.678 (مساحة مفتوحة +14% قبل أول مقاومة)، بشرط تماسك الطلب قرب $0.593 وعدم كسر وقف $0.546."
+      "forecast": "ارتكاز وايكوف حي بعد استرجاع المشترين للـ VWAP؛ يستهدف $0.712 (+20%) ثم $0.801 (+35%) و$0.949 (+60%) ومقاومة $0.678 (مساحة مفتوحة +14% قبل أول مقاومة)، بشرط تماسك الطلب قرب $0.593 وعدم كسر وقف $0.546.",
+      "hybrid_targets": {
+        "t1": 0.673,
+        "t1_pct": 13.5,
+        "t1_tag": "مقاومة $0.678 + 2R",
+        "t2": 0.757,
+        "t2_pct": 27.7,
+        "t2_tag": "مضاعف 3.5R",
+        "t3": 0.919,
+        "t3_pct": 55.0,
+        "t3_tag": "امتداد موجي",
+        "r1": 0.678,
+        "psych_wall": 0.75,
+        "r2_multiple": 0.687,
+        "fib_1618": 0.747
+      },
+      "smart_exit_1m": null
     }
   ],
   "history": [],
@@ -1748,6 +1823,8 @@
       "short_squeeze": true,
       "has_catalyst": false,
       "room_pct": 9.9,
+      "r1": 4.299,
+      "breakdown_head": 4.299,
       "rsi": 37.7,
       "ma20": 4.425,
       "vwap": 3.465,
@@ -1768,11 +1845,10 @@
       "target20": 5.083,
       "target30": 6.256,
       "score": 100.0,
-      "confidence_pct": 94,
       "confidence_grade": "A+ (علم انفجار وتدوير فلوت)",
       "forecast": "يدور السهم فلوته الشحيح بسرعة عالية (46% اليوم) متماسكاً في علم ضيق قرب EMA9 ($3.853) وVWAP ($3.465) وقرب قمة الجلسة؛ يستهدف اختراق الموجة التالية نحو $4.497 (+15%) ثم $5.083 (+30%) و$6.256 (+60%) بوقف $3.734 (-4.5%).",
       "sector": "Health Services",
-      "scanned_at": "08:43 PM",
+      "scanned_at": "08:52 PM",
       "news": [
         {
           "title": "شركة EUDA Health التابعة لشركة Melana International تفوز بجوائز SME100 لعام 2026 في سنغافورة",
@@ -1783,32 +1859,48 @@
           "link": "https://www.globenewswire.com/news-release/2026/08/26/3351149/0/en/euda-health-subsidiary-melana-international-wins-sme100-awards-2026-singapore.html"
         },
         {
-          "title": "EUDA تسلط الضوء على موافقة Shenzhen Inno بموجب برنامج البحث والتطوير للصناعة الرئيسية في Shenzhen لتطوير العلاج بالخلايا TCR-T",
-          "title_en": "EUDA Highlights Shenzhen Inno’s Approval Under Shenzhen Key Industry R&D Program for TCR-T Cell Therapy Development",
-          "sentiment": "positive",
-          "publisher": "GlobeNewswire Inc.",
-          "published_at": "2026-04-28 | 01:00 PM",
-          "link": "https://www.globenewswire.com/news-release/2026/04/28/3282348/0/en/EUDA-Highlights-Shenzhen-Inno-s-Approval-Under-Shenzhen-Key-Industry-R-D-Program-for-TCR-T-Cell-Therapy-Development.html"
-        },
-        {
           "title": "تلقت شركة EUDA Health Holdings Limited إشعارًا من ناسداك بأنها فشلت في الحفاظ على الحد الأدنى من القيمة السوقية لأوراقها المالية المدرجة",
           "title_en": "EUDA Health Holdings Limited Has Received Notice from Nasdaq that it has Failed to Maintain a Minimum Market Value of its Listed Securities",
           "sentiment": "negative",
           "publisher": "GlobeNewswire Inc.",
           "published_at": "2026-04-27 | 01:00 PM",
           "link": "https://www.globenewswire.com/news-release/2026/04/27/3281390/0/en/EUDA-Health-Holdings-Limited-Has-Received-Notice-from-Nasdaq-that-it-has-Failed-to-Maintain-a-Minimum-Market-Value-of-its-Listed-Securities.html"
+        },
+        {
+          "title": "شركة EUDA Health Holdings Limited تكمل عملية الاستحواذ على شركة CK Health Plus Sdn Bhd، وتتوسع في البيع المباشر لمنتجات الصحة الشاملة في جنوب شرق آسيا",
+          "title_en": "EUDA Health Holdings Limited Completes Acquisition of CK Health Plus Sdn Bhd, Expanding into Direct Selling Holistic Wellness Products in Southeast Asia",
+          "sentiment": "positive",
+          "publisher": "GlobeNewswire Inc.",
+          "published_at": "2024-05-08 | 03:44 PM",
+          "link": "https://www.globenewswire.com/news-release/2024/05/08/2877834/0/en/EUDA-Health-Holdings-Limited-Completes-Acquisition-of-CK-Health-Plus-Sdn-Bhd-Expanding-into-Direct-Selling-Holistic-Wellness-Products-in-Southeast-Asia.html"
         }
       ],
       "short_avail": "30K",
       "short_avail_num": 30000,
       "borrow_fee": "71.4%",
-      "borrow_fee_num": 71.4
+      "borrow_fee_num": 71.4,
+      "hybrid_targets": {
+        "t1": 4.265,
+        "t1_pct": 9.1,
+        "t1_tag": "مقاومة $4.299 + 2R",
+        "t2": 4.633,
+        "t2_pct": 18.5,
+        "t2_tag": "فيبو 1.272",
+        "t3": 5.46,
+        "t3_pct": 39.6,
+        "t3_tag": "فيبو 1.618",
+        "r1": 4.299,
+        "psych_wall": 4.5,
+        "r2_multiple": 4.262,
+        "fib_1618": 5.46
+      },
+      "smart_exit_1m": null
     }
   ],
   "ai_history": [],
   "gemini_reference": {
-    "engine_version": "Gemini Triple-Sniper v4.9",
-    "updated_at": "2026-12-19 | 08:42:28 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+    "engine_version": "Gemini Triple-Sniper v5.1",
+    "updated_at": "2026-12-19 | 08:51:38 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -2088,19 +2180,9 @@
       "link": "https://www.fool.com/earnings/takeaways/2026/12/19/micron-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
     },
     {
-      "symbol": "CSPI",
-      "exchange": "",
-      "title": "3 أشياء يجب معرفتها حول السؤال الرابع لـ CSP",
-      "title_en": "3 Things to Know About CSP's Q4",
-      "sentiment": "negative",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 07:41 PM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/19/csp-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
       "symbol": "JOBY",
       "exchange": "",
-      "title": "تمتلك شركة Joby Aviation مبلغ 2.2 مليار دولار نقدًا وسعر السهم أقل من 4 دولارات. هل هو الرهان الأكثر أمانًا في سيارات الأجرة الطائرة؟",
+      "title": "تمتلك شركة جوبي للطيران 2.2 مليار دولار نقدًا وسعر سهم أقل من 4 دولارات. هل هذا هو الرهان الأكثر أمانًا في مجال سيارات الأجرة الطائرة؟",
       "title_en": "Joby Aviation Has $2.2 Billion in Cash and a Stock Price Under $4. Is It the Safest Bet in Flying Taxis?",
       "sentiment": "neutral",
       "publisher": "The Motley Fool",
@@ -2110,7 +2192,7 @@
     {
       "symbol": "NIO",
       "exchange": "",
-      "title": "أرخص سيارة كهربائية من Nio تفعل شيئًا غير متوقع - وهذه أخبار جيدة",
+      "title": "السيارة الكهربائية الأرخص من نيو تفعل شيئًا غير متوقع -- وهذه أخبار جيدة",
       "title_en": "Nio's Cheapest Electric Vehicle Is Doing Something Unexpected -- and It’s Good News",
       "sentiment": "positive",
       "publisher": "The Motley Fool",
@@ -2128,19 +2210,9 @@
       "link": "https://www.fool.com/investing/2026/12/19/is-sandisk-stock-a-buy-after-what-micron-just-said-about-the-flash-market/?source=iedfolrf0000001"
     },
     {
-      "symbol": "KO",
-      "exchange": "NYSE",
-      "title": "تشير قاعدة الاستثمار الأكثر خالدة لوارن بافيت مباشرة إلى هذه الأسهم الثلاثة",
-      "title_en": "Warren Buffett's Most Timeless Investing Rule Points Straight to These 3 Stocks",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 07:15 PM",
-      "link": "https://www.fool.com/investing/2026/12/19/warren-buffetts-most-timeless-investing-rule-points-straight-to-these-3-stocks/?source=iedfolrf0000001"
-    },
-    {
       "symbol": "TRNS",
       "exchange": "",
-      "title": "Transcat: 3 نقاط رئيسية للمستثمرين على المدى الطويل",
+      "title": "ترانسكات: 3 نقاط رئيسية للمستثمرين على المدى الطويل",
       "title_en": "Transcat: 3 Key Takeaways for Long-Term Investors",
       "sentiment": "positive",
       "publisher": "The Motley Fool",
@@ -2198,16 +2270,6 @@
       "link": "https://www.fool.com/investing/2026/12/19/if-wall-street-is-right-here-s-what-robinhood-stock-will-be-worth-at-the-end-of-2027/?source=iedfolrf0000001"
     },
     {
-      "symbol": "MIRM",
-      "exchange": "",
-      "title": "ميروم: 3 نقاط رئيسية للمستثمرين على المدى الطويل",
-      "title_en": "Mirum: 3 Key Takeaways for Long-Term Investors",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 06:25 PM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/19/mirum-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
       "symbol": "ETR",
       "exchange": "",
       "title": "لقد حذرت أكبر شبكة كهرباء في أمريكا للتو من انقطاع التيار الكهربائي في عام 2027: يتم دفع 3 أسهم أرباح لإبقاء الأضواء مضاءة",
@@ -2229,8 +2291,8 @@
     },
     {
       "symbol": "AVO",
-      "exchange": "",
-      "title": "3 أشياء يجب معرفتها حول السؤال الرابع من Mission Produce",
+      "exchange": "NASDAQ",
+      "title": "3 أشياء يجب معرفتها عن الربع الرابع من Mission Produce",
       "title_en": "3 Things to Know About Mission Produce's Q4",
       "sentiment": "neutral",
       "publisher": "The Motley Fool",
@@ -2240,7 +2302,7 @@
     {
       "symbol": "DNLI",
       "exchange": "",
-      "title": "دينالي ثيرابيوتيكس: 3 نصائح أساسية للمستثمرين على المدى الطويل",
+      "title": "دينالي ثيرابيوتيكس: 3 نقاط رئيسية للمستثمرين على المدى الطويل",
       "title_en": "Denali Therapeutics: 3 Key Takeaways for Long-Term Investors",
       "sentiment": "positive",
       "publisher": "The Motley Fool",
@@ -2288,16 +2350,6 @@
       "link": "https://www.fool.com/investing/2026/12/19/warren-buffett-s-american-tailwind-just-got-a-4-9-productivity-boost/?source=iedfolrf0000001"
     },
     {
-      "symbol": "VZ",
-      "exchange": "NYSE",
-      "title": "التنبؤ: هذا هو سعر سهم Verizon الذي أتوقعه خلال 5 سنوات",
-      "title_en": "Prediction: Here's the Verizon Stock Price I Expect in 5 Years",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 04:43 PM",
-      "link": "https://www.fool.com/investing/2026/12/19/prediction-here-s-the-verizon-stock-price-i-expect-in-5-years/?source=iedfolrf0000001"
-    },
-    {
       "symbol": "NVDA",
       "exchange": "NASDAQ",
       "title": "الموعد النهائي لـ NVDA: شركة ROSEN، أول شركة لتقديم الطلبات، تشجع مستثمري شركة NVIDIA الذين تزيد خسائرهم عن 100 ألف دولار أمريكي على الحصول على استشارة قبل الموعد النهائي المهم في دعوى فئة الأوراق المالية التي رفعتها الشركة لأول مرة - NVDA",
@@ -2308,24 +2360,64 @@
       "link": "https://www.globenewswire.com/news-release/2026/12/19/3424778/673/en/nvda-deadline-rosen-the-first-filing-firm-encourages-nvidia-corporation-investors-with-losses-in-excess-of-100k-to-secure-counsel-before-important-deadline-in-securities-class-acti.html"
     },
     {
-      "symbol": "ANT",
-      "exchange": "NASDAQ",
-      "title": "إليك ما يمكن أن تبلغ قيمته استثمارًا بقيمة 6500 دولار في الأسهم البشرية على مدار الـ 18 شهرًا القادمة، وفقًا لوول ستريت",
-      "title_en": "Here's What a $6,500 Investment in Anthropic Stock Could Be Worth Over the Next 18 Months, According to Wall Street",
-      "sentiment": "neutral",
+      "symbol": "RIVN",
+      "exchange": "",
+      "title": "ريفيان تلحق بشركة تيسلا بشكل أسرع مما قد تعتقد",
+      "title_en": "Rivian Is Catching Up to Tesla Faster Than You Might Think",
+      "sentiment": "positive",
       "publisher": "The Motley Fool",
       "published_at": "2026-12-19 | 04:30 PM",
-      "link": "https://www.fool.com/investing/2026/12/19/what-usd6500-investment-anthropic-stock-worth-over-18-months-wall-street/?source=iedfolrf0000001"
+      "link": "https://www.fool.com/investing/2026/12/19/rivian-catching-up-to-tesla-faster-than-you-might-think/?source=iedfolrf0000001"
     },
     {
-      "symbol": "CAT",
+      "symbol": "AMZN",
+      "exchange": "NASDAQ",
+      "title": "3 أسهم سأكون سعيدًا بشرائها في عام 2027 والاحتفاظ بها حتى عام 2032",
+      "title_en": "3 Stocks I'd Be Happy to Buy in 2027 and Hold Until 2032",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 04:11 PM",
+      "link": "https://www.fool.com/investing/2026/12/19/3-stocks-i-d-be-happy-to-buy-in-2027-and-hold-until-2032/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "BA",
       "exchange": "NYSE",
-      "title": "كاتربيلر أو إيتون؟ هذا هو المكان الذي سأستثمر فيه 10000 دولار اليوم",
-      "title_en": "Caterpillar or Eaton? Here's Where I'd Invest $10,000 Today",
+      "title": "هل تستطيع أسهم بوينغ التعافي من انتكاستها الأخيرة؟",
+      "title_en": "Can Boeing Stock Recover From Its Latest Setback?",
       "sentiment": "neutral",
       "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 04:30 PM",
-      "link": "https://www.fool.com/coverage/better-buy/2026/12/19/caterpillar-or-eaton-here-s-where-i-d-invest-usd10-000-today/?source=iedfolrf0000001"
+      "published_at": "2026-12-19 | 03:50 PM",
+      "link": "https://www.fool.com/investing/2026/12/19/can-boeing-stock-recover-from-its-latest-setback/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "VOO",
+      "exchange": "",
+      "title": "التنبؤ: سيرتفع مؤشر S&P 500 بنسبة 19.2% في عام 2027، وفقًا لتسعة بنوك في وول ستريت",
+      "title_en": "Prediction: The S&P 500 Will Rise by 19.2% in 2027, According to 9 Wall Street Banks",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 03:31 PM",
+      "link": "https://www.fool.com/investing/2026/12/19/prediction-sp-500-rise-19-percent-2027-according-wall-street-banks/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "SCHD",
+      "exchange": "",
+      "title": "لقد اشتريت للتو المزيد من SCHD. هذا هو المكان الذي أعتقد أنه سيكون بحلول عام 2035.",
+      "title_en": "I Just Bought More SCHD. Here's Where I Think It Will Be by 2035.",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 03:31 PM",
+      "link": "https://www.fool.com/investing/2026/12/19/i-just-bought-more-schd-here-s-where-i-think-it-will-be-by-2035/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "NVDA",
+      "exchange": "NASDAQ",
+      "title": "لماذا لا تزال شركة بيركشاير لا تمتلك شركة Nvidia، وما قاله الرئيس التنفيذي جريج أبيل بدلاً من ذلك",
+      "title_en": "Why Berkshire Still Doesn't Own Nvidia, and What CEO Greg Abel Said Instead",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 03:30 PM",
+      "link": "https://www.fool.com/investing/2026/12/19/why-berkshire-still-doesn-t-own-nvidia-and-what-ceo-greg-abel-said-instead/?source=iedfolrf0000001"
     }
   ],
   "ipos": [
