@@ -1,11 +1,11 @@
 {
   "date": "2026-12-19",
   "ny_date": "2026-12-18",
-  "updated_at": "2026-12-19 | 05:06:35 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+  "updated_at": "2026-12-19 | 05:22:21 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "05:07:21 AM",
+    "updated_at": "05:23:05 AM",
     "session_code": "closed",
     "source": "Finviz Elite + TradingView Live",
     "bullish": [
@@ -1265,7 +1265,7 @@
       "target20": 1.361,
       "target30": 1.613,
       "sector": "Process Industries",
-      "scanned_at": "05:07 AM",
+      "scanned_at": "05:22 AM",
       "news": [
         {
           "title": "ارتفعت شركة Connexa Sports Technologies بنسبة 32% بعد ساعات العمل في استثمار بقيمة 100 مليون دولار في سلسلة الكتل وإعادة تسمية العلامة التجارية إلى AiRWA",
@@ -1341,7 +1341,7 @@
       "target20": 6.909,
       "target30": 8.189,
       "sector": "Health Technology",
-      "scanned_at": "05:07 AM",
+      "scanned_at": "05:22 AM",
       "news": [],
       "short_avail": "150K",
       "short_avail_num": 150000,
@@ -1392,7 +1392,7 @@
       "target20": 2.606,
       "target30": 3.088,
       "sector": "Health Technology",
-      "scanned_at": "05:07 AM",
+      "scanned_at": "05:22 AM",
       "news": [
         {
           "title": "دخل دواء ثالث للسرطان للتو إلى العيادة في شركة تقل قيمتها عن 20 مليون دولار",
@@ -1467,7 +1467,7 @@
       "target20": 2.032,
       "target30": 2.408,
       "sector": "Energy Minerals",
-      "scanned_at": "05:07 AM",
+      "scanned_at": "05:22 AM",
       "news": [
         {
           "title": "إندونيسيا للطاقة ستعرض في مؤتمر Planet MicroCap يوم الأربعاء 17 يونيو 2026",
@@ -1542,7 +1542,7 @@
       "target20": 4.077,
       "target30": 4.832,
       "sector": "Retail Trade",
-      "scanned_at": "05:07 AM",
+      "scanned_at": "05:22 AM",
       "news": [
         {
           "title": "أصبحت طاقة الشبكة بمثابة عنق الزجاجة لمراكز بيانات الذكاء الاصطناعي",
@@ -1803,6 +1803,60 @@
   ],
   "news": [
     {
+      "symbol": "NVDA",
+      "title": "التنبؤ: هذا هو المبلغ الذي سيحققه استثمار بقيمة 1000 دولار في أسهم Nvidia بحلول عام 2030",
+      "title_en": "Prediction: This Is What a $1,000 Investment in Nvidia Stock Will Be Worth by 2030",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 04:46 AM",
+      "link": "https://www.fool.com/investing/2026/12/18/prediction-this-is-what-a-usd1-000-investment-in-nvidia-stock-will-be-worth-by-2030/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "VTS",
+      "title": "طاقة فيتيس: 3 نصائح أساسية للمستثمرين على المدى الطويل",
+      "title_en": "Vitesse Energy: 3 Key Takeaways for Long-Term Investors",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 04:30 AM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/18/vitesse-energy-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "TGT",
+      "title": "يرتفع المخزون المستهدف بنسبة 66% تقريبًا في عام 2026. هذا هو السعر الذي أعتقد أنه شراء به.",
+      "title_en": "Target Stock Is Up About 66% in 2026. Here's the Price at Which I Think It's a Buy.",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 04:23 AM",
+      "link": "https://www.fool.com/investing/2026/12/18/target-stock-is-up-about-66-in-2026-here-s-the-price-at-which-i-think-it-s-a-buy/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "RHP",
+      "title": "لماذا انخفض سهم Ryman Hospitality Properties اليوم",
+      "title_en": "Why Ryman Hospitality Properties Stock Slumped Today",
+      "sentiment": "negative",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 04:05 AM",
+      "link": "https://www.fool.com/investing/2026/12/18/why-ryman-hospitality-properties-stock-slumped-today/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "ERO",
+      "title": "إيرو: 3 نصائح أساسية للمستثمرين على المدى الطويل",
+      "title_en": "Ero: 3 Key Takeaways for Long-Term Investors",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 04:05 AM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/18/ero-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "MDLN",
+      "title": "روزن، شركة محاماة رائدة في مجال حقوق المستثمرين، تشجع شركة Medline Inc. المستثمرين على تأمين المشورة قبل الموعد النهائي المهم في الدعوى الجماعية للأوراق المالية - MDLN",
+      "title_en": "ROSEN, A LEADING INVESTOR RIGHTS LAW FIRM, Encourages Medline Inc. Investors to Secure Counsel Before Important Deadline in Securities Class Action - MDLN",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-19 | 04:02 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/19/3424763/673/en/rosen-a-leading-investor-rights-law-firm-encourages-medline-inc-investors-to-secure-counsel-before-important-deadline-in-securities-class-action-mdln.html"
+    },
+    {
       "symbol": "NIPG",
       "title": "تعلن مجموعة NIP عن تعيين مديرين جدد",
       "title_en": "NIP Group Announces Appointment of New Directors",
@@ -1972,60 +2026,6 @@
       "publisher": "GlobeNewswire Inc.",
       "published_at": "2026-12-19 | 01:54 AM",
       "link": "https://www.globenewswire.com/news-release/2026/12/18/3424751/673/en/draftkings-inc-investor-news-if-you-have-suffered-losses-in-draftkings-inc-nasdaq-dkng-you-are-encouraged-to-contact-the-rosen-law-firm-about-your-rights.html"
-    },
-    {
-      "symbol": "FOX",
-      "title": "تعلن شركة Acocelli Law وPLLC وLong Law, LLC عن اتفاق لحل المطالبة المتعلقة بأتعاب المحاماة ونفقاتها فيما يتعلق بالدعوى القضائية المعلقة في محكمة ديلاوير تشانسري تحت عنوان Thompson v. Fox Corporation, C.A. رقم 2026-1131-PAF (Del. Ch.)",
-      "title_en": "Acocelli Law, PLLC and Long Law, LLC Announce Agreement to Resolve Claim for Attorneys’ Fees and Expenses in connection with Lawsuit Pending in the Delaware Court of Chancery captioned Thompson v. Fox Corporation, C.A. No. 2026-1131-PAF (Del. Ch.)",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-19 | 01:51 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/18/3424750/0/en/acocelli-law-pllc-and-long-law-llc-announce-agreement-to-resolve-claim-for-attorneys-fees-and-expenses-in-connection-with-lawsuit-pending-in-the-delaware-court-of-chancery-captione.html"
-    },
-    {
-      "symbol": "CEG",
-      "title": "أين سيكون مخزون كوكبة الطاقة خلال 5 سنوات؟ هذه الصفقات النووية الثلاث تحمل الجواب.",
-      "title_en": "Where Will Constellation Energy Stock Be in 5 Years? These 3 Nuclear Deals Hold the Answer.",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 01:45 AM",
-      "link": "https://www.fool.com/investing/2026/12/18/where-will-constellation-energy-stock-be-in-5-years-these-3-nuclear-deals-hold-the-answer/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "THH",
-      "title": "تعلن شركة TryHard Holdings Limited عن تسعير وإغلاق الطرح العام للأسهم العادية والمذكرات المشتركة",
-      "title_en": "TryHard Holdings Limited Announces Pricing and Closing of the Public Offering of Ordinary Shares and Common Warrants",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-19 | 01:38 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/18/3424749/0/en/tryhard-holdings-limited-announces-pricing-and-closing-of-the-public-offering-of-ordinary-shares-and-common-warrants.html"
-    },
-    {
-      "symbol": "STVN",
-      "title": "ستيفاناتو: 3 نصائح أساسية للمستثمرين على المدى الطويل",
-      "title_en": "Stevanato: 3 Key Takeaways for Long-Term Investors",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 01:35 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/18/stevanato-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "JUNS",
-      "title": "تعلن شركة PharmAla عن إنهاء اتفاقية الترخيص مع شركة Jupiter Neurosciences وإعادة الحقوق الأمريكية إلى ALA-002",
-      "title_en": "PharmAla Announces Termination of License Agreement with Jupiter Neurosciences and Return of U.S. Rights to ALA-002",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-19 | 01:28 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/18/3424748/0/en/pharmala-announces-termination-of-license-agreement-with-jupiter-neurosciences-and-return-of-u-s-rights-to-ala-002.html"
-    },
-    {
-      "symbol": "TCOM",
-      "title": "روزن، المستشار العالمي الأعلى تصنيفًا، يشجع مستثمري مجموعة Trip.com المحدودة على الحصول على استشارة قبل الموعد النهائي المهم في الدعوى الجماعية للأوراق المالية - TCOM",
-      "title_en": "ROSEN, TOP RANKED GLOBAL COUNSEL, Encourages Trip.com Group Limited Investors to Secure Counsel Before Important Deadline in Securities Class Action - TCOM",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-19 | 01:19 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/18/3424747/673/en/rosen-top-ranked-global-counsel-encourages-trip-com-group-limited-investors-to-secure-counsel-before-important-deadline-in-securities-class-action-tcom.html"
     }
   ],
   "ipos": [
