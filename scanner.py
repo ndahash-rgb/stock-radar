@@ -1,4 +1,4 @@
-# Stock Radar Scanner v4.8 — Final QA-Audited & Smart Seat Rotation Edition (Incremental Trade Accounting, NYSE/Nasdaq Holiday Calendar, Atomic I/O & Daily Cache)
+# Stock Radar Scanner v4.9 — Monday Production Edition (Pre-Indexed Float Registry, 60s Float-Velocity Ring Buffer & Float-Scaled Liquidity) (Incremental Trade Accounting, NYSE/Nasdaq Holiday Calendar, Atomic I/O & Daily Cache)
 import os
 import re
 import io
@@ -60,7 +60,8 @@ KSA_TZ = timezone(timedelta(hours=3))
 NY_TZ = ZoneInfo("America/New_York")
 
 PERF_START_DATE = "2026-12-21"  # بدء السجل المحاسبي النظيف v4.8 من أول جلسة تداول (الاثنين 2026-12-21) لعزل الحسابات القديمة
-CURRENT_ACCT_VERSION = "v4.8"   # وسم الإصدار المحاسبي الإلزامي لكل صفقة لمنع تلوث مستوانا بأي سجل سابق
+CURRENT_ACCT_VERSION = "v4.9"   # وسم الإصدار المحاسبي الإلزامي لكل صفقة لمنع تلوث مستوانا بأي سجل سابق
+ACCEPTED_ACCT_VERSIONS = {"v4.8", "v4.9"}
 
 # دستور تثبيت المقاعد والتبديل المشروط (Option 1: تثبيت مقاعد المستخدم + تنبيه ترقية A+، وتدوير ذكي مشروط لجيميناي)
 SEAT_INCUBATION_MINS = 20.0          # فترة الحضانة الإلزامية (أول 20 دقيقة يُمنع التبديل أو التنبيه ما دام السهم فوق وقفه)
@@ -177,7 +178,7 @@ MAX_MOMENTUM_RSI = 74.0
 
 # نماذج التخفيف والطروحات السامة في SEC EDGAR (إضافة S-3 و F-3 لطروحات الـ ATM، وحذف RW لأنه سحب تسجيل وليس تخفيفاً)
 SEC_TOXIC_FORMS = {"424B5", "424B3", "424B4", "S-1", "S-1/A", "S-3", "S-3/A", "F-1", "F-1/A", "F-3", "F-3/A", "EFFECT"}
-SEC_USER_AGENT = (os.getenv("SEC_USER_AGENT") or "NasserStockRadar/4.8 (N.dahash@googlemail.com)").strip()
+SEC_USER_AGENT = (os.getenv("SEC_USER_AGENT") or "NasserStockRadar/4.9 (N.dahash@googlemail.com)").strip()
 SEC_HEADERS = {
     "User-Agent": SEC_USER_AGENT,
     "Accept": "application/json"
@@ -213,7 +214,11 @@ DEFAULT_WATCHED_DEBUTS = {"SMJF"}    # رموز الطروحات الجديدة 
 
 FLOAT_CACHE = {}
 REAL_FLOAT_CONFIRMED = set()
+MCAP_CACHE = {}
 EXCHANGE_CACHE = {}
+TAPE_RING_BUFFER = {}
+_CYCLE_VELOCITY_CACHE = {}
+_DAILY_DF_MEM_CACHE = {}
 _WARNED_CALENDAR_YEARS = set()
 _LAST_USER_QUALIFIED_POOL = []
 _INTRADAY_5M_CACHE = {}
@@ -794,10 +799,29 @@ def load_daily_cache(filepath=DAILY_CACHE_FILE):
                 if val_n and val_n > 0:
                     cache_real_float(sym_k, val_n, is_confirmed_free_float=(sym_k in confirmed_set))
 
+            for sym_k, m_val in (c.get("mcap_cache") or {}).items():
+                mv = parse_num(m_val)
+                if mv and mv > 0:
+                    MCAP_CACHE[str(sym_k).upper()] = float(mv)
+
             for sym_k, rec in (c.get("sec_filing_cache") or {}).items():
                 if isinstance(rec, dict) and (now_t - float(rec.get("ts") or 0.0)) < 7200:
                     SEC_FILING_CACHE[sym_k] = rec.get("form")
                     _SEC_FILING_TS[sym_k] = float(rec.get("ts") or now_t)
+
+            raw_ring = c.get("tape_ring_buffer") or {}
+            if isinstance(raw_ring, dict):
+                for sym_k, snaps in raw_ring.items():
+                    if not isinstance(snaps, list):
+                        continue
+                    valid_snaps = [
+                        sp for sp in snaps
+                        if isinstance(sp, dict)
+                        and sp.get("ny_date") == ny_today
+                        and (now_t - float(sp.get("ts") or 0.0)) <= 1500
+                    ]
+                    if valid_snaps:
+                        TAPE_RING_BUFFER[str(sym_k).upper()] = valid_snaps[-20:]
     except Exception as e:
         print(f"[DAILY CACHE] Load skipped: {e}")
 
@@ -820,8 +844,13 @@ def save_daily_cache(filepath=DAILY_CACHE_FILE):
             "ibkr_short_map": IBKR_SHORT_MAP if IBKR_LOADED else {},
             "exchange_cache": EXCHANGE_CACHE,
             "float_cache": FLOAT_CACHE,
+            "mcap_cache": MCAP_CACHE,
             "real_float_confirmed": sorted(REAL_FLOAT_CONFIRMED),
             "sec_filing_cache": sec_cache_ser,
+            "tape_ring_buffer": {
+                k: v[-20:] for k, v in TAPE_RING_BUFFER.items()
+                if v and (now_t - float(v[-1].get("ts") or 0.0)) <= 1500
+            },
         }
         tmp_p = f"{filepath}.tmp"
         with open(tmp_p, "w", encoding="utf-8") as f:
@@ -831,30 +860,309 @@ def save_daily_cache(filepath=DAILY_CACHE_FILE):
         print(f"[DAILY CACHE] Save skipped: {e}")
 
 
-def prefetch_batch_floats(symbols):
-    """سحب جماعي للفلوت الحر من Finviz Elite (v=131&t=A,B,C) دفعة واحدة بدل الطلبات الفردية البطيئة"""
-    if not FINVIZ_KEY or not symbols:
+def prefetch_batch_floats(symbols, mcap_hints=None, price_hints=None):
+    """
+    سجل الفلوت المُفهرس مسبقاً متعدد المصادر (v4.9):
+    1) يسحب الفلوت الحر وOutstanding والقيمة السوقية دفعة واحدة من Finviz Elite (v=131).
+    2) يستكمل فوراً أي سهم بلا فلوت مؤكد عبر دفعة TradingView الجماعية (float_shares_outstanding + market_cap_basic + exchange).
+    3) يعوّض أي سهم صغير متبقٍ عبر (Market Cap / Price) متى كانت القيمة السوقية <= $80M حتى لا يسقط السهم في بداية زخمه بسبب Float=None.
+    """
+    if not symbols:
         return
-    missing = list(dict.fromkeys([
-        str(s).strip().upper()
-        for s in symbols
-        if is_clean_common_ticker(s) and str(s).strip().upper() not in FLOAT_CACHE
+    mcap_h = mcap_hints or {}
+    price_h = price_hints or {}
+    clean_all = list(dict.fromkeys([
+        str(s).strip().upper() for s in symbols if is_clean_common_ticker(s)
     ]))
-    if not missing:
+    if not clean_all:
         return
-    for idx in range(0, len(missing), 80):
-        chunk = ",".join(missing[idx:idx + 80])
-        rows = finviz_fetch_csv({"v": "131", "t": chunk}, timeout=14)
-        for row in rows:
-            sym_r = _fv_pick(row, "Ticker", "Symbol").strip().upper()
-            if not sym_r:
+
+    for s_m, mv in mcap_h.items():
+        mvn = parse_num(mv)
+        if mvn and mvn > 0:
+            MCAP_CACHE[str(s_m).upper()] = float(mvn)
+
+    # المرحلة 1: Finviz Elite Batch Ownership (v=131)
+    need_fv = [s for s in clean_all if s not in REAL_FLOAT_CONFIRMED and s not in FLOAT_CACHE]
+    if FINVIZ_KEY and need_fv:
+        for idx in range(0, len(need_fv), 80):
+            chunk = ",".join(need_fv[idx:idx + 80])
+            rows = finviz_fetch_csv({"v": "131", "t": chunk}, timeout=14)
+            for row in rows:
+                sym_r = _fv_pick(row, "Ticker", "Symbol").strip().upper()
+                if not sym_r:
+                    continue
+                mc_fv = parse_finviz_large_num(_fv_pick(row, "Market Cap"), default_mult=1e6)
+                if mc_fv and mc_fv > 0:
+                    MCAP_CACHE[sym_r] = float(mc_fv)
+                flt = parse_finviz_large_num(_fv_pick(row, "Float", "Shares Float"), default_mult=1e6)
+                out_sh = parse_finviz_large_num(_fv_pick(row, "Outstanding", "Shares Outstanding"), default_mult=1e6)
+                if flt and flt > 0:
+                    cache_real_float(sym_r, flt, is_confirmed_free_float=True)
+                elif out_sh and out_sh > 0:
+                    cache_real_float(sym_r, out_sh, is_confirmed_free_float=False)
+
+    # المرحلة 2: TradingView Batch Float & Market-Cap Fallback لكل سهم ما زال يفتقد الفلوت الحر المؤكد
+    need_tv = [s for s in clean_all if s not in REAL_FLOAT_CONFIRMED]
+    if need_tv:
+        tv_h = dict(BROWSER_HEADERS)
+        tv_h["Content-Type"] = "application/json"
+        tv_h["Origin"] = "https://www.tradingview.com"
+        for start in range(0, len(need_tv), 50):
+            sub_syms = need_tv[start:start + 50]
+            pref = []
+            for sym_t in sub_syms:
+                k_ex = EXCHANGE_CACHE.get(sym_t)
+                if k_ex:
+                    pref.append(f"{k_ex}:{sym_t}")
+                else:
+                    pref.extend([f"NASDAQ:{sym_t}", f"NYSE:{sym_t}", f"AMEX:{sym_t}"])
+            p_tv = {
+                "options": {"lang": "en"},
+                "markets": ["america"],
+                "symbols": {"tickers": pref, "query": {"types": []}},
+                "columns": [
+                    "name", "float_shares_outstanding", "total_shares_outstanding_fundamental",
+                    "market_cap_basic", "close", "exchange"
+                ],
+                "range": [0, 200]
+            }
+            try:
+                r_tv = requests.post(TV_SCAN_URL, json=p_tv, headers=tv_h, timeout=7)
+                if r_tv.status_code == 200:
+                    _TV_RUNTIME_STATUS["ok"] = True
+                    for row_tv in (r_tv.json() or {}).get("data") or []:
+                        d_tv = row_tv.get("d") or []
+                        if len(d_tv) < 5:
+                            continue
+                        sym_u = str(d_tv[0] or "").strip().upper()
+                        if not sym_u:
+                            continue
+                        if len(d_tv) >= 6 and d_tv[5]:
+                            cache_exchange(sym_u, d_tv[5])
+                        tv_flt = parse_num(d_tv[1])
+                        tv_out = parse_num(d_tv[2])
+                        tv_mc = parse_num(d_tv[3])
+                        tv_c = parse_num(d_tv[4]) or parse_num(price_h.get(sym_u))
+                        if tv_mc and tv_mc > 0:
+                            MCAP_CACHE[sym_u] = float(tv_mc)
+                        if tv_flt and tv_flt > 0:
+                            cache_real_float(sym_u, float(tv_flt), is_confirmed_free_float=True)
+                        elif sym_u not in FLOAT_CACHE:
+                            if tv_out and tv_out > 0:
+                                cache_real_float(sym_u, float(tv_out), is_confirmed_free_float=False)
+                            elif tv_mc and tv_c and float(tv_c) > 0 and float(tv_mc) <= 80_000_000:
+                                cache_real_float(sym_u, float(tv_mc) / float(tv_c), is_confirmed_free_float=False)
+            except Exception:
                 continue
-            flt = parse_finviz_large_num(_fv_pick(row, "Float", "Shares Float"), default_mult=1e6)
-            out_sh = parse_finviz_large_num(_fv_pick(row, "Outstanding", "Shares Outstanding"), default_mult=1e6)
-            if flt and flt > 0:
-                cache_real_float(sym_r, flt, is_confirmed_free_float=True)
-            elif out_sh and out_sh > 0:
-                cache_real_float(sym_r, out_sh, is_confirmed_free_float=False)
+
+    # المرحلة 3: تعويض احتياطي عبر القيمة السوقية المخزنة متى غاب الفلوت تماماً وكانت الشركة صغيرة (<= $80M)
+    for sym_f in clean_all:
+        if sym_f not in FLOAT_CACHE:
+            mc_v = MCAP_CACHE.get(sym_f) or parse_num(mcap_h.get(sym_f))
+            px_v = parse_num(price_h.get(sym_f))
+            if mc_v and px_v and 0 < float(mc_v) <= 80_000_000 and float(px_v) > 0:
+                cache_real_float(sym_f, float(mc_v) / float(px_v), is_confirmed_free_float=False)
+
+
+def calc_float_scaled_min_dvol(base_min_dvol, float_num, price, scode="regular", has_vel_ign=False):
+    """
+    موازنة عتبة السيولة الدولارية بحجم الفلوت الحر (v4.9):
+    تمنع ظلم أسهم السنتات الخفيفة في بداية الزخم (مثلاً سهم $0.55 بفلوت 1.5M قيمته الكلية $825K لا يُعقل اشتراط $380K قبل رصده)،
+    مع الإبقاء على السقف الكامل للأسهم المتوسطة والأرضية الصلبة ضد الأسهم الميتة.
+    """
+    base_dv = float(base_min_dvol or 150_000.0)
+    flt = float(float_num or 0.0)
+    prc = float(price or 0.0)
+    if flt <= 0 or prc <= 0 or flt > 15_000_000:
+        return base_dv
+    float_mval = flt * prc
+    rot_req = 0.055 if has_vel_ign else 0.075
+    if scode in ("pre", "after"):
+        floor_dv = 38_000.0 if has_vel_ign else 55_000.0
+    else:
+        floor_dv = 55_000.0 if has_vel_ign else 80_000.0
+    return round(min(base_dv, max(floor_dv, float_mval * rot_req)), 2)
+
+
+def record_and_calc_tape_velocity(symbol, price, curr_vol, float_num=None, sess_code="regular", ny_today_str=None, now_ts=None):
+    """
+    محرك ذاكرة الـ 60 ثانية وسرعة دوران الفلوت (1m & 3m Float-Rotation Velocity):
+    يقارن الفوليوم التراكمي والسعر الحالي بقراءات الدقائق السابقة في TAPE_RING_BUFFER ليلتقط ولادة الزخم من أول دقيقة.
+    """
+    sym_u = str(symbol or "").strip().upper()
+    if not sym_u:
+        return {"vel_1m_pct": 0.0, "vel_3m_pct": 0.0, "dvol_1m": 0.0, "dvol_3m": 0.0, "px_chg_1m": 0.0, "px_chg_3m": 0.0, "is_velocity_ignition": False}
+
+    if sym_u in _CYCLE_VELOCITY_CACHE:
+        cached_v = dict(_CYCLE_VELOCITY_CACHE[sym_u])
+        # إذا توفرت قيمة فلوت أدق لاحقاً في نفس الدورة نعيد حساب النسبة فقط دون تكرار التسجيل
+        flt_now = float(float_num or FLOAT_CACHE.get(sym_u) or 0.0)
+        if flt_now > 0 and cached_v.get("_norm_vol_1m", 0.0) > 0 and cached_v.get("vel_1m_pct", 0.0) == 0.0:
+            cached_v["vel_1m_pct"] = round((cached_v["_norm_vol_1m"] / flt_now) * 100.0, 2)
+            cached_v["vel_3m_pct"] = round((cached_v["_norm_vol_3m"] / flt_now) * 100.0, 2)
+        return cached_v
+
+    t_now = float(now_ts if now_ts is not None else time.time())
+    ny_d = ny_today_str or datetime.now(NY_TZ).strftime("%Y-%m-%d")
+    prc = float(price or 0.0)
+    vol = max(0.0, float(curr_vol or 0.0))
+    flt = float(float_num or FLOAT_CACHE.get(sym_u) or 0.0)
+
+    history_snaps = [
+        sp for sp in (TAPE_RING_BUFFER.get(sym_u) or [])
+        if sp.get("ny_date") == ny_d
+        and sp.get("sess") == sess_code
+        and 0.0 <= (t_now - float(sp.get("ts") or 0.0)) <= 1200.0
+    ]
+
+    ref_1m = None
+    best_1m_diff = 9999.0
+    ref_3m = None
+    best_3m_diff = 9999.0
+    for sp in history_snaps:
+        age = t_now - float(sp["ts"])
+        if 25.0 <= age <= 155.0 and abs(age - 60.0) < best_1m_diff:
+            best_1m_diff = abs(age - 60.0)
+            ref_1m = sp
+        if 105.0 <= age <= 340.0 and abs(age - 180.0) < best_3m_diff:
+            best_3m_diff = abs(age - 180.0)
+            ref_3m = sp
+
+    if ref_3m is None and history_snaps:
+        oldest = history_snaps[0]
+        if (t_now - float(oldest["ts"])) >= 45.0:
+            ref_3m = oldest
+
+    norm_vol_1m = 0.0
+    px_chg_1m = 0.0
+    if ref_1m is not None and vol >= float(ref_1m.get("vol") or 0.0):
+        age_1 = max(30.0, t_now - float(ref_1m["ts"]))
+        raw_dv1 = max(0.0, vol - float(ref_1m["vol"]))
+        norm_vol_1m = raw_dv1 * (60.0 / age_1) if age_1 > 75.0 else raw_dv1
+        p_prev1 = float(ref_1m.get("px") or prc)
+        if p_prev1 > 0:
+            px_chg_1m = ((prc - p_prev1) / p_prev1) * 100.0
+
+    norm_vol_3m = 0.0
+    px_chg_3m = 0.0
+    if ref_3m is not None and vol >= float(ref_3m.get("vol") or 0.0):
+        age_3 = max(60.0, t_now - float(ref_3m["ts"]))
+        raw_dv3 = max(0.0, vol - float(ref_3m["vol"]))
+        norm_vol_3m = raw_dv3 * (180.0 / age_3) if age_3 > 210.0 else raw_dv3
+        p_prev3 = float(ref_3m.get("px") or prc)
+        if p_prev3 > 0:
+            px_chg_3m = ((prc - p_prev3) / p_prev3) * 100.0
+
+    # مساندة الدقيقة الأولى عند تشغيل السيرفر من مقاييس TradingView الفورية غير المتأخرة
+    tv_m = _TV_CROWD_METRICS_CACHE.get(sym_u) or {}
+    if norm_vol_1m <= 0 and tv_m and ("delayed" not in str(tv_m.get("update_mode") or "").lower()):
+        tv_v1 = float(tv_m.get("vol_1m") or 0.0)
+        if tv_v1 > 0:
+            norm_vol_1m = tv_v1
+            px_chg_1m = float(tv_m.get("chg_1m") or 0.0)
+
+    if norm_vol_3m < norm_vol_1m:
+        norm_vol_3m = norm_vol_1m
+        if abs(px_chg_3m) < abs(px_chg_1m):
+            px_chg_3m = px_chg_1m
+
+    dvol_1m = norm_vol_1m * prc
+    dvol_3m = norm_vol_3m * prc
+    vel_1m_pct = round((norm_vol_1m / flt) * 100.0, 2) if flt > 0 else 0.0
+    vel_3m_pct = round((norm_vol_3m / flt) * 100.0, 2) if flt > 0 else 0.0
+
+    min_1m_dvol_ign = 12_000.0 if sess_code in ("pre", "after") else 18_000.0
+    min_3m_dvol_ign = 28_000.0 if sess_code in ("pre", "after") else 45_000.0
+    price_pushing = (px_chg_1m >= 0.45) or (px_chg_3m >= 1.15)
+    is_vel_ign = bool(
+        sess_code != "closed"
+        and flt > 0
+        and flt <= 12_000_000
+        and price_pushing
+        and (
+            (vel_1m_pct >= 0.80 and dvol_1m >= min_1m_dvol_ign)
+            or (vel_3m_pct >= 2.00 and dvol_3m >= min_3m_dvol_ign)
+        )
+    )
+
+    if sess_code != "closed" and prc > 0 and vol > 0:
+        if not history_snaps or (t_now - float(history_snaps[-1]["ts"])) >= 15.0:
+            history_snaps.append({"ts": round(t_now, 2), "ny_date": ny_d, "sess": sess_code, "px": round_px(prc), "vol": round(vol)})
+        else:
+            history_snaps[-1] = {"ts": round(t_now, 2), "ny_date": ny_d, "sess": sess_code, "px": round_px(prc), "vol": round(vol)}
+        TAPE_RING_BUFFER[sym_u] = history_snaps[-20:]
+
+    res = {
+        "vel_1m_pct": vel_1m_pct,
+        "vel_3m_pct": vel_3m_pct,
+        "dvol_1m": round(dvol_1m),
+        "dvol_3m": round(dvol_3m),
+        "px_chg_1m": round(px_chg_1m, 2),
+        "px_chg_3m": round(px_chg_3m, 2),
+        "is_velocity_ignition": is_vel_ign,
+        "_norm_vol_1m": norm_vol_1m,
+        "_norm_vol_3m": norm_vol_3m,
+    }
+    _CYCLE_VELOCITY_CACHE[sym_u] = res
+    return dict(res)
+
+
+def fetch_cached_daily_batch(symbols, ttl_sec=2700):
+    """
+    كاش الذاكرة للشموع اليومية (6 أشهر — صلاحية 45 دقيقة):
+    يمنع إعادة تنزيل 6 أشهر لـ 200+ سهم في كل دورة 60 ثانية على السيرفر، ويقتصر على تنزيل الرموز الجديدة فقط!
+    """
+    clean = list(dict.fromkeys([str(s).strip().upper() for s in (symbols or []) if is_clean_common_ticker(s)]))
+    if not clean:
+        return {}
+    now_t = time.time()
+    ny_now = datetime.now(NY_TZ)
+    ny_d_str = ny_now.strftime("%Y-%m-%d")
+    ny_mins = ny_now.hour * 60 + ny_now.minute
+
+    missing = []
+    for sym in clean:
+        entry = _DAILY_DF_MEM_CACHE.get(sym)
+        if not entry:
+            missing.append(sym)
+            continue
+        saved_ts, saved_day, df_cached = entry
+        if df_cached is None or df_cached.empty or saved_day != ny_d_str or (now_t - saved_ts) > ttl_sec:
+            missing.append(sym)
+            continue
+        # بعد بدء السوق الرسمي بـ 10 دقائق نضمن تحديث الشمعة اليومية لمرة واحدة لتشمل افتتاح اليوم
+        if ny_mins >= 580:
+            try:
+                last_ts = pd.Timestamp(df_cached.index[-1])
+                last_d = last_ts.tz_convert(NY_TZ).date() if last_ts.tzinfo is not None else last_ts.date()
+                if last_d != ny_now.date() and (now_t - saved_ts) > 300:
+                    missing.append(sym)
+            except Exception:
+                pass
+
+    if missing:
+        single_m = (len(missing) == 1)
+        try:
+            dl_df = yf.download(
+                tickers=missing if not single_m else missing[0],
+                period="6mo",
+                interval="1d",
+                group_by="ticker",
+                prepost=False,
+                threads=True,
+                progress=False
+            )
+            for sym in missing:
+                sub = _extract_yf_ticker_subdf(dl_df, sym, single_mode=single_m, convert_ny_tz=False)
+                if sub is not None and not sub.empty:
+                    sub_clean = sub.dropna(how="all")
+                    if not sub_clean.empty:
+                        _DAILY_DF_MEM_CACHE[sym] = (now_t, ny_d_str, sub_clean)
+        except Exception as e:
+            print(f"[YF DAILY CACHE] Download warning ({len(missing)} syms): {e}")
+
+    return {s: _DAILY_DF_MEM_CACHE[s][2] for s in clean if s in _DAILY_DF_MEM_CACHE}
 
 
 def get_float_num(symbol, fallback_mcap=None, fallback_price=None):
@@ -1510,8 +1818,24 @@ def verify_live_crowd_orderflow(sym, price, track, sess_code, sess_5m_bars, floa
         ok_ipo = (dvol_5m >= 25_000.0 or dvol_15m >= 65_000.0)
         return ok_ipo, {"vol_5m": round(vol_5m), "dvol_5m": round(dvol_5m), "vol_15m": round(vol_15m), "dvol_15m": round(dvol_15m)}, ("" if ok_ipo else "ipo_thin_crowd")
 
-    # 1. بوابة منع التجمّد مع التحقق الفعلي من update_mode في TradingView
-    tv_live_alive = tv_is_realtime and ((tv_v5 * prc >= 15_000.0) or (tv_v15 * prc >= 45_000.0))
+    # دمج قراءة عداد دوران الفلوت اللحظي (60 ثانية) مع مقاييس الشريط
+    vel_ctx = _CYCLE_VELOCITY_CACHE.get(sym_u) or {}
+    ring_dvol_1m = float(vel_ctx.get("dvol_1m") or 0.0)
+    ring_dvol_3m = float(vel_ctx.get("dvol_3m") or 0.0)
+    ring_vel_ign = bool(vel_ctx.get("is_velocity_ignition"))
+    if prc > 0 and ring_dvol_3m > dvol_5m:
+        dvol_5m = ring_dvol_3m
+        vol_5m = max(vol_5m, ring_dvol_3m / prc)
+    if prc > 0 and ring_dvol_3m > dvol_15m:
+        dvol_15m = ring_dvol_3m
+        vol_15m = max(vol_15m, ring_dvol_3m / prc)
+
+    # 1. بوابة منع التجمّد مع التحقق الفعلي من update_mode في TradingView أو نبض عداد الدقيقة
+    tv_live_alive = (
+        (tv_is_realtime and ((tv_v5 * prc >= 15_000.0) or (tv_v15 * prc >= 45_000.0)))
+        or ring_vel_ign
+        or (ring_dvol_1m >= 10_000.0)
+    )
     active_1m_any = [b for b in bars_1m if float(b.get("volume") or 0.0) >= 200]
     if active_1m_any:
         mins_idle = (ny_now - active_1m_any[-1]["dt_ny"]).total_seconds() / 60.0
@@ -1526,7 +1850,7 @@ def verify_live_crowd_orderflow(sym, price, track, sess_code, sess_5m_bars, floa
         if mins_idle_5m > 22.0:
             return False, {}, f"frozen_5m_tape({mins_idle_5m:.1f}m_idle)"
 
-    # 2. بوابة السيولة الدولارية الحية
+    # 2. بوابة السيولة الدولارية الحية (موزونة بحجم الفلوت لأسهم المايكرو-كاب الخفيفة)
     ny_mins = ny_now.hour * 60 + ny_now.minute
     if sess_code in ("pre", "after"):
         req_5m_v, req_5m_dv = MIN_5M_CROWD_VOL_EXT, MIN_5M_CROWD_DVOL_EXT
@@ -1539,7 +1863,14 @@ def verify_live_crowd_orderflow(sym, price, track, sess_code, sess_5m_bars, floa
     else:
         req_5m_v, req_5m_dv = MIN_5M_CROWD_VOL_REG_MOM, MIN_5M_CROWD_DVOL_REG_MOM
         req_15m_v, req_15m_dv = MIN_15M_PULSE_VOL_REG_MOM, MIN_15M_PULSE_DVOL_REG_MOM
-        req_sess_dv = 150_000.0 if ny_mins < 605 else 200_000.0
+        base_reg_dv = 150_000.0 if ny_mins < 605 else 200_000.0
+        req_sess_dv = calc_float_scaled_min_dvol(base_reg_dv, float_num, prc, sess_code, has_vel_ign=ring_vel_ign)
+        if float_num and 0 < float_num * prc < 3_000_000:
+            fmv = float_num * prc
+            req_5m_dv = min(req_5m_dv, max(14_000.0, fmv * 0.018))
+            req_15m_dv = min(req_15m_dv, max(30_000.0, fmv * 0.038))
+    if sess_code in ("pre", "after") and track != "pivot":
+        req_sess_dv = calc_float_scaled_min_dvol(req_sess_dv, float_num, prc, sess_code, has_vel_ign=ring_vel_ign)
 
     sess_dvol = max(float(curr_vol or 0.0) * prc, float(tv_m.get("val_traded") or 0.0), dvol_15m)
     is_explosive_5m_burst = (dvol_5m >= req_5m_dv * 1.6 and vol_5m >= req_5m_v * 1.6)
@@ -1828,14 +2159,18 @@ def enrich_with_intraday_vwap(stocks):
                     rot_15m_pct = ((burst_15m_vol / f_num_s) * 100.0) if (f_num_s and f_num_s > 0) else 0.0
                     dist_vwap_now = ((live_prc - true_vwap) / true_vwap) * 100.0 if true_vwap > 0 else 0.0
 
+                    vel_1m_s = float(s.get("float_vel_1m_pct") or 0.0)
+                    vel_3m_s = float(s.get("float_vel_3m_pct") or 0.0)
+                    vel_ign_s = bool(s.get("velocity_ignition_1m"))
                     has_5m_ignition = bool(
                         not s["last_5m_dump"]
-                        and 0.0 <= dist_vwap_now <= 7.0
-                        and close_pos_in_bar >= 0.60
+                        and 0.0 <= dist_vwap_now <= 7.5
+                        and close_pos_in_bar >= 0.55
                         and (
                             (vol_spike_5m >= 3.2 and peak_ign_vol >= 18_000)
                             or (boring_base_breakout and vol_spike_5m >= 2.2 and peak_ign_vol >= 15_000)
                             or (rot_15m_pct >= 1.8 and green_vol_dom and peak_ign_vol >= 20_000)
+                            or (vel_ign_s and (vel_1m_s >= 0.8 or vel_3m_s >= 2.0))
                         )
                     )
                     if has_5m_ignition:
@@ -1859,7 +2194,7 @@ def enrich_with_intraday_vwap(stocks):
                         else:
                             m_chg = re.search(r"\+(\d+)%", str(s.get("status") or ""))
                             chg_str = f"+{m_chg.group(1)}%" if m_chg else ""
-                        tags_5m = [f"فوليوم 5د {s['vol_spike_5m']}x"]
+                        tags_5m = [f"دوران 1د {vel_1m_s:.1f}%" if vel_1m_s >= 0.8 else f"فوليوم 5د {s['vol_spike_5m']}x"]
                         if boring_base_breakout:
                             tags_5m.append("اختراق قاعدة هادئة")
                         if rot_15m_pct >= 1.8:
@@ -2044,8 +2379,15 @@ def sym_in_level(df, symbol, level):
 
 
 def extract_symbol_df(batch_df, symbol, single_mode=False, min_bars=1):
-    """استخراج وتسطيح الشموع اليومية عبر الدالة الموحدة مع مساندة Polygon للإدراجات الحديثة"""
-    sub = _extract_yf_ticker_subdf(batch_df, symbol, single_mode=single_mode, convert_ny_tz=False)
+    """استخراج وتسطيح الشموع اليومية من كاش الذاكرة السريع O(1) أو الجدول الجماعي مع مساندة Polygon"""
+    sym_u = str(symbol or "").strip().upper()
+    if isinstance(batch_df, dict):
+        cached_sub = batch_df.get(sym_u)
+        if cached_sub is not None and not cached_sub.empty and len(cached_sub) >= min_bars:
+            return cached_sub
+        sub = None
+    else:
+        sub = _extract_yf_ticker_subdf(batch_df, sym_u, single_mode=single_mode, convert_ny_tz=False)
     if sub is not None and not sub.empty:
         sub = sub.dropna(how="all")
         if len(sub) >= min_bars:
@@ -3513,9 +3855,20 @@ def _fetch_finviz_signal_rows(sig_code, sig_name, max_rows=10):
     sort_col = "change" if sig_code in ("ta_toplosers", "ta_newlow", "ta_oversold") else "-change"
     if sig_code == "ta_unusualvolume":
         sort_col = "-volume"
-    rows = finviz_fetch_csv({"v": "111", "s": sig_code, "ft": "4", "o": sort_col}, timeout=9)
+    rows = (finviz_fetch_csv({"v": "111", "s": sig_code, "ft": "4", "o": sort_col}, timeout=9) or [])[:max_rows]
+    if rows:
+        sig_syms = [_fv_pick(rx, "Ticker", "Symbol").strip().upper() for rx in rows]
+        sig_mcaps = {
+            _fv_pick(rx, "Ticker", "Symbol").strip().upper(): parse_finviz_large_num(_fv_pick(rx, "Market Cap"), default_mult=1e6)
+            for rx in rows
+        }
+        sig_pxs = {
+            _fv_pick(rx, "Ticker", "Symbol").strip().upper(): parse_num(_fv_pick(rx, "Price"))
+            for rx in rows
+        }
+        prefetch_batch_floats(sig_syms, mcap_hints=sig_mcaps, price_hints=sig_pxs)
     out = []
-    for r in (rows or [])[:max_rows]:
+    for r in rows:
         sym = _fv_pick(r, "Ticker", "Symbol").strip().upper()
         if not is_clean_common_ticker(sym):
             continue
@@ -4340,6 +4693,12 @@ def compute_quality_score(s):
         score += 6.0
     elif dvol_5m_now >= 150_000:
         score += 3.5
+    v1_sc = float(s.get("float_vel_1m_pct") or 0.0)
+    v3_sc = float(s.get("float_vel_3m_pct") or 0.0)
+    if v1_sc >= 1.5 or v3_sc >= 3.5:
+        score += 6.5
+    elif v1_sc >= 0.8 or v3_sc >= 2.0:
+        score += 4.0
 
     # المحور 5ب: الذاكرة السلوكية للسهم من سجل مستوانا (+5 للنظيف / -5 أو -12 للمصائد المتكررة)
     score += float(s.get("memory_adj") if s.get("memory_adj") is not None else TICKER_MEMORY_MAP.get(sym, 0.0))
@@ -5040,7 +5399,7 @@ def register_book_signals(history, qualified_stocks, today_str, session_code="re
     return [
         h for h in history
         if (h.get("ny_date") or h.get("date") or "") >= cutoff
-        and h.get("engine_version") == CURRENT_ACCT_VERSION
+        and h.get("engine_version") in ACCEPTED_ACCT_VERSIONS
     ][:MAX_HISTORY_ITEMS]
 
 
@@ -5061,7 +5420,7 @@ def update_trade_book(history, qualified_stocks, today_str, session_code="regula
     history = [
         h for h in (history or [])
         if (h.get("ny_date") or h.get("date") or "") >= PERF_START_DATE
-        and h.get("engine_version") == CURRENT_ACCT_VERSION
+        and h.get("engine_version") in ACCEPTED_ACCT_VERSIONS
     ]
 
     if qualified_stocks:
@@ -5071,7 +5430,7 @@ def update_trade_book(history, qualified_stocks, today_str, session_code="regula
     history = [
         h for h in history
         if (h.get("ny_date") or h.get("date") or "") >= cutoff
-        and h.get("engine_version") == CURRENT_ACCT_VERSION
+        and h.get("engine_version") in ACCEPTED_ACCT_VERSIONS
     ][:MAX_HISTORY_ITEMS]
 
     open_syms = list({h["symbol"] for h in history if not h.get("closed")})
@@ -5667,22 +6026,17 @@ def fetch_candidates(session, incumbent_syms=None, history=None):
 
     load_ibkr_short_data()
     ext_snap = fetch_extended_hours_snapshot(valid_items, session["code"])
-    prefetch_batch_floats(symbols)
+    mcap_hints_all = {s_k: it.get("marketCap") for s_k, it in valid_items.items() if it.get("marketCap")}
+    price_hints_all = {
+        s_k: (ext_snap[s_k]["price"] if s_k in ext_snap else it.get("live_price"))
+        for s_k, it in valid_items.items()
+    }
+    prefetch_batch_floats(symbols, mcap_hints=mcap_hints_all, price_hints=price_hints_all)
+    if session["code"] != "closed":
+        fetch_tv_live_crowd_metrics(symbols[:110])
 
-    batch_df = None
-    single_mode = len(symbols) == 1
-    try:
-        batch_df = yf.download(
-            tickers=symbols if not single_mode else symbols[0],
-            period="6mo",
-            interval="1d",
-            group_by="ticker",
-            prepost=False,
-            threads=True,
-            progress=False
-        )
-    except Exception as e:
-        print(f"[YF] Batch download error: {e}")
+    batch_df = fetch_cached_daily_batch(symbols, ttl_sec=2700)
+    single_mode = False
 
     _LAST_UNIVERSE_CTX.clear()
     _LAST_UNIVERSE_CTX.update({
@@ -5797,16 +6151,28 @@ def fetch_candidates(session, incumbent_syms=None, history=None):
             vwap = item.get("vwap_hint") or calc_vwap(df) or price
             vwap = round_px(vwap)
 
+            mcap_item = parse_num(item.get("marketCap")) or MCAP_CACHE.get(sym)
+            if mcap_item is not None and mcap_item > MAX_MARKET_CAP_SMALL and not is_ipo_today:
+                continue
+
             hint_flt = item.get("float_num") or FLOAT_CACHE.get(sym)
+            if (hint_flt is None or hint_flt <= 0) and mcap_item and 0 < mcap_item <= 80_000_000 and price > 0:
+                hint_flt = mcap_item / price
+                cache_real_float(sym, hint_flt, is_confirmed_free_float=False)
+
+            vel_meta = record_and_calc_tape_velocity(
+                sym, price, curr_vol, float_num=hint_flt,
+                sess_code=scode, ny_today_str=ny_now_scan.strftime("%Y-%m-%d")
+            )
+            vel_1m_pct = float(vel_meta.get("vel_1m_pct") or 0.0)
+            vel_3m_pct = float(vel_meta.get("vel_3m_pct") or 0.0)
+            vel_ign_now = bool(vel_meta.get("is_velocity_ignition"))
+
             has_candle_confirm, candle_signals = analyze_candle_behavior(
                 df, live_price=price, live_vol=curr_vol, float_num=hint_flt, has_today_bar=has_today_bar
             )
             daily_peak_spike = (((daily_high_now - prev_close) / prev_close) * 100.0) if prev_close > 0 else day_change_pct
             daily_drawdown = (((daily_high_now - price) / daily_high_now) * 100.0) if daily_high_now > 0 else 0.0
-
-            mcap_item = parse_num(item.get("marketCap"))
-            if mcap_item is not None and mcap_item > MAX_MARKET_CAP_SMALL and not is_ipo_today:
-                continue
 
             est_rot = (curr_vol / hint_flt) if (hint_flt and hint_flt > 0) else 0.0
             min_exp_rot = 0.12 if scode in ("pre", "after") else 0.30
@@ -5836,9 +6202,11 @@ def fetch_candidates(session, incumbent_syms=None, history=None):
 
             dollar_vol = round(price * curr_vol, 2)
             avg_dollar_vol10 = round(price * (avg_vol10 or curr_vol), 2)
-            min_mom_dvol = MIN_DOLLAR_VOL_MOM_EXT if scode in ("pre", "after") else (260_000.0 if ny_mins_scan < 605 else 380_000.0)
+            base_mom_dv = MIN_DOLLAR_VOL_MOM_EXT if scode in ("pre", "after") else (260_000.0 if ny_mins_scan < 605 else 380_000.0)
+            min_mom_dvol = calc_float_scaled_min_dvol(base_mom_dv, hint_flt, price, scode, has_vel_ign=vel_ign_now)
             mom_dvol_ok = (dollar_vol >= min_mom_dvol)
-            min_spk_dvol = MIN_DOLLAR_VOL_SPARK_EXT if scode in ("pre", "after") else MIN_DOLLAR_VOL_SPARK_REG
+            base_spk_dv = MIN_DOLLAR_VOL_SPARK_EXT if scode in ("pre", "after") else MIN_DOLLAR_VOL_SPARK_REG
+            min_spk_dvol = calc_float_scaled_min_dvol(base_spk_dv, hint_flt, price, scode, has_vel_ign=vel_ign_now)
             spk_dvol_ok = (dollar_vol >= min_spk_dvol)
 
             # لا نستخدم calc_vwap(df) الخماسي القديم لإسقاط أسهم الزخم قبل حساب VWAP الجلسة الحقيقي على فاصل 5د
@@ -5894,23 +6262,25 @@ def fetch_candidates(session, incumbent_syms=None, history=None):
                 track = "spark"
                 status = f"💥 انفجار وتدوير فلوت {est_rot*100:.0f}% (+{day_change_pct:.0f}%)"
 
-            # 2ب. شرارة القاعدة الهادئة المبكرة جداً (+1.8% إلى < +4.2% قبل عتبة الزخم) على فلوت شحيح (<= 6.5M) وبشرط انفجار شمعة 5د إلزامياً
-            min_spk_vol = 30_000 if scode in ("pre", "after") else 65_000
+            # 2ب. ولادة الشرارة والزخم البادي (+1.5% إلى +12%) عبر تسارع دوران الفلوت كل 60 ثانية أو الفلوت الشحيح
+            min_spk_vol = 22_000 if scode in ("pre", "after") else 45_000
             if (
                 track is None
                 and not already_flew_std
                 and MIN_PRICE_SPARK <= price <= MAX_PRICE_SPARK
-                and 1.8 <= day_change_pct < session["min_spike_pct"]
+                and (
+                    (1.8 <= day_change_pct < session["min_spike_pct"] and rvol >= 1.8 and hint_flt is not None and hint_flt <= 8_500_000)
+                    or (vel_ign_now and 1.5 <= day_change_pct <= 16.0 and hint_flt is not None and hint_flt <= MAX_FLOAT_SPARK)
+                )
                 and curr_vol >= min_spk_vol
                 and spk_dvol_ok
                 and above_open
                 and vwap_precheck_ok
-                and (hint_flt is not None and hint_flt <= 6_500_000)
-                and rvol >= 1.8
             ):
                 track = "spark"
-                needs_5m_confirm = True
-                status = f"⚡ مرشح ولادة انفجار (+{day_change_pct:.0f}%)"
+                needs_5m_confirm = not vel_ign_now
+                vel_lbl = f" • دوران 1د {vel_1m_pct:.1f}%" if vel_1m_pct >= 0.8 else (f" • دوران 3د {vel_3m_pct:.1f}%" if vel_3m_pct >= 2.0 else "")
+                status = f"⚡ ولادة زخم مبكرة (+{day_change_pct:.0f}%{vel_lbl})"
 
             piv_liq_ok = (scode in ("regular", "closed")) and (curr_vol >= 75_000) and (dollar_vol >= 55_000) and (est_rot < 0.30)
             is_waterfall_knife = (day_change_pct <= -10.0 and "ارتداد أخضر" not in candle_signals and "ذيل سفلي / مطرقة" not in candle_signals)
@@ -5988,6 +6358,7 @@ def fetch_candidates(session, incumbent_syms=None, history=None):
                 "ma20": ma20, "vwap": vwap, "rvol": round(float(rvol), 2),
                 "macd_bullish": macd_bull, "red_flag": red_flag,
                 "float": float_str, "volume": vol_str, "float_rotation": float_rotation,
+                "float_vel_1m_pct": vel_1m_pct, "float_vel_3m_pct": vel_3m_pct, "velocity_ignition_1m": vel_ign_now,
                 "r1": r1, "breakdown_head": breakdown_head,
                 "former_runner": is_runner, "max_spike": best_spike,
                 "ce_exchange": ce_exch,
@@ -6120,29 +6491,40 @@ def evaluate_ai_second_wave_candidate(sym, item, price, prev_close, day_change_p
 
     ny_now_chk = datetime.now(NY_TZ)
     ny_m_chk = ny_now_chk.hour * 60 + ny_now_chk.minute
-    dollar_vol = round(price * curr_vol, 2)
-    min_dvol = (150_000.0 if ny_m_chk < 605 else 200_000.0) if scode in ("regular", "closed") else 110_000.0
-    if dollar_vol < min_dvol:
-        return _record_ai_reject(audit_out, "low_dollar_vol", f"السيولة الدولارية ${dollar_vol:,.0f} أقل من الحد ${min_dvol:,.0f}")
 
-    min_rv = 1.9 if scode in ("regular", "closed") else 1.8
-    if rvol < min_rv:
-        return _record_ai_reject(audit_out, "low_rvol", f"السيولة النسبية RVOL {rvol:.1f}x أقل من {min_rv}x")
-
-    mcap_ai = parse_num(item.get("marketCap"))
+    mcap_ai = parse_num(item.get("marketCap")) or MCAP_CACHE.get(sym.upper())
     if mcap_ai is not None and mcap_ai > MAX_MARKET_CAP_SMALL:
         return _record_ai_reject(audit_out, "mcap_too_large", f"القيمة السوقية {format_shares(mcap_ai)} تتجاوز السمول-كاب")
 
-    float_num = get_float_num(sym, item.get("marketCap"), price)
+    float_num = get_float_num(sym, mcap_ai, price)
     if float_num is None or float_num <= 0:
-        if mcap_ai and 0 < mcap_ai <= 60_000_000 and price > 0:
+        if mcap_ai and 0 < mcap_ai <= 80_000_000 and price > 0:
             float_num = mcap_ai / price
+            cache_real_float(sym, float_num, is_confirmed_free_float=False)
         else:
-            return _record_ai_reject(audit_out, "float_missing_or_high", "الفلوت غير متوفر والقيمة السوقية غير مؤكدة تحت $60M")
+            return _record_ai_reject(audit_out, "float_missing_or_high", "الفلوت غير متوفر والقيمة السوقية غير مؤكدة تحت $80M")
     if sym.upper() in REAL_FLOAT_CONFIRMED and float_num > AI_MAX_FLOAT:
         return _record_ai_reject(audit_out, "float_missing_or_high", f"الفلوت المؤكد {format_shares(float_num)} يتجاوز {format_shares(AI_MAX_FLOAT)}")
     if sym.upper() not in REAL_FLOAT_CONFIRMED and float_num > AI_MAX_FLOAT_UNCONFIRMED:
         return _record_ai_reject(audit_out, "float_missing_or_high", f"الأسهم المقدرة {format_shares(float_num)} تتجاوز {format_shares(AI_MAX_FLOAT_UNCONFIRMED)}")
+
+    vel_ai = record_and_calc_tape_velocity(
+        sym, price, curr_vol, float_num=float_num,
+        sess_code=scode, ny_today_str=ny_now_chk.strftime("%Y-%m-%d")
+    )
+    vel_1m_ai = float(vel_ai.get("vel_1m_pct") or 0.0)
+    vel_3m_ai = float(vel_ai.get("vel_3m_pct") or 0.0)
+    vel_ign_ai = bool(vel_ai.get("is_velocity_ignition"))
+
+    dollar_vol = round(price * curr_vol, 2)
+    base_ai_dvol = (150_000.0 if ny_m_chk < 605 else 200_000.0) if scode in ("regular", "closed") else 110_000.0
+    min_dvol = calc_float_scaled_min_dvol(base_ai_dvol, float_num, price, scode, has_vel_ign=vel_ign_ai)
+    if dollar_vol < min_dvol:
+        return _record_ai_reject(audit_out, "low_dollar_vol", f"السيولة الدولارية ${dollar_vol:,.0f} أقل من الحد الموزون بالفلوت ${min_dvol:,.0f}")
+
+    min_rv = (1.6 if vel_ign_ai else 1.9) if scode in ("regular", "closed") else (1.5 if vel_ign_ai else 1.8)
+    if rvol < min_rv:
+        return _record_ai_reject(audit_out, "low_rvol", f"السيولة النسبية RVOL {rvol:.1f}x أقل من {min_rv}x")
 
     sec_hit = check_sec_silent_dilution(sym)
     if sec_hit is not None:
@@ -6291,13 +6673,15 @@ def evaluate_ai_second_wave_candidate(sym, item, price, prev_close, day_change_p
                 v_surge_5m = max(v_surge_5m, round(avg_2g / q_med_v, 2))
 
     max_base_rng = 10.5 if price < 1.50 else 8.5
+    tape_1m_breakout = bool(vel_ign_ai and (q_hi <= 0 or price >= q_hi * 0.995))
     is_wave1_birth = bool(
         2.2 <= day_change_pct <= 38.0
         and 0.0 <= dist_vwap_pct <= 9.5
-        and ((v_surge_5m >= 2.3 and pk_ign_v >= 15_000) or two_green_accel)
-        and q_rng <= max_base_rng
-        and price >= q_hi * 0.998
         and eff_close_pos >= 0.55
+        and (
+            (((v_surge_5m >= 2.3 and pk_ign_v >= 15_000) or two_green_accel) and q_rng <= max_base_rng and price >= q_hi * 0.998)
+            or tape_1m_breakout
+        )
     )
 
     float_rot_now = (curr_vol / float_num) if (float_num and float_num > 0) else 0.0
@@ -6405,7 +6789,7 @@ def evaluate_ai_second_wave_candidate(sym, item, price, prev_close, day_change_p
 
     ai_score = AI_BASE_SCORE
     if is_wave1_birth:
-        ai_score += 16.0 if v_surge_5m >= 4.0 else 12.5
+        ai_score += 16.5 if (v_surge_5m >= 4.0 or vel_1m_ai >= 1.4 or vel_3m_ai >= 3.2) else 13.0
         if 0.0 <= dist_vwap_pct <= 4.5:
             ai_score += 5.5
     elif is_squeeze_flag:
@@ -6536,6 +6920,8 @@ def evaluate_ai_second_wave_candidate(sym, item, price, prev_close, day_change_p
         "volume": format_shares(curr_vol),
         "dollar_vol": dollar_vol,
         "float_rotation": round(float_rot_now, 2),
+        "float_vel_1m_pct": vel_1m_ai,
+        "float_vel_3m_pct": vel_3m_ai,
         "former_runner": is_runner,
         "max_spike": best_spike,
         "ce_exchange": ce_exch,
@@ -6574,7 +6960,7 @@ def fetch_ai_challenger_picks(session, prev_ai_stocks, ai_history, ny_today_str,
     today_entries = [
         h for h in (ai_history or [])
         if (h.get("ny_date") or h.get("date")) == ny_today_str
-        and h.get("engine_version") == CURRENT_ACCT_VERSION
+        and h.get("engine_version") in ACCEPTED_ACCT_VERSIONS
     ]
     closed_today_ai = {h["symbol"] for h in today_entries if h.get("closed")}
     open_today_ai = {h["symbol"]: h for h in today_entries if not h.get("closed") and h.get("session") == scode}
@@ -6628,7 +7014,7 @@ def fetch_ai_challenger_picks(session, prev_ai_stocks, ai_history, ny_today_str,
     if not valid_items:
         funnel_counts["selected_count"] = len(kept_prev[:max_open_slots])
         _LAST_GEMINI_REFERENCE = {
-            "engine_version": "Gemini Triple-Sniper v4.8",
+            "engine_version": "Gemini Triple-Sniper v4.9",
             "funnel": funnel_counts,
             "decision_ledger": decision_ledger,
             "universe_rows": [],
@@ -6678,6 +7064,18 @@ def fetch_ai_challenger_picks(session, prev_ai_stocks, ai_history, ny_today_str,
         avg_v10 = float(vol_s.tail(10).mean()) if len(vol_s) >= 3 else 0.0
         rv = calc_pace_adjusted_rvol(curr_vol, avg_v10, item.get("rvol_fv"), scode, ny_now=dt_ny)
         flt_hint = item.get("float_num") or FLOAT_CACHE.get(sym)
+        mc_hint_ai = parse_num(item.get("marketCap")) or MCAP_CACHE.get(sym)
+        if (flt_hint is None or flt_hint <= 0) and mc_hint_ai and 0 < mc_hint_ai <= 80_000_000 and price > 0:
+            flt_hint = mc_hint_ai / price
+            cache_real_float(sym, flt_hint, is_confirmed_free_float=False)
+
+        vel_row = record_and_calc_tape_velocity(
+            sym, price, curr_vol, float_num=flt_hint,
+            sess_code=scode, ny_today_str=ny_today_str
+        )
+        v1_row = float(vel_row.get("vel_1m_pct") or 0.0)
+        v3_row = float(vel_row.get("vel_3m_pct") or 0.0)
+        vign_row = bool(vel_row.get("is_velocity_ignition"))
 
         if AI_MIN_PRICE <= price <= AI_MAX_PRICE and day_chg >= 2.0:
             universe_snapshot_rows.append({
@@ -6688,7 +7086,9 @@ def fetch_ai_challenger_picks(session, prev_ai_stocks, ai_history, ny_today_str,
                 "volume": format_shares(curr_vol),
                 "dollar_vol": round(dvol),
                 "rvol": round(rv, 2),
-                "float": format_shares(flt_hint) if flt_hint else "—"
+                "float": format_shares(flt_hint) if flt_hint else "—",
+                "float_vel_1m_pct": v1_row,
+                "float_vel_3m_pct": v3_row,
             })
 
         if sym in closed_today_ai or sym in kept_syms:
@@ -6704,12 +7104,14 @@ def fetch_ai_challenger_picks(session, prev_ai_stocks, ai_history, ny_today_str,
 
         funnel_counts["in_price_and_gain_window"] += 1
 
-        if dvol < min_dv:
-            decision_ledger[sym] = f"❌ سيولة دولارية منخفضة (${dvol:,.0f} < ${min_dv:,.0f})"
+        eff_min_dv = calc_float_scaled_min_dvol(min_dv, flt_hint, price, scode, has_vel_ign=vign_row)
+        eff_min_rv = (1.6 if vign_row else min_rv_gate)
+        if dvol < eff_min_dv:
+            decision_ledger[sym] = f"❌ سيولة دولارية منخفضة (${dvol:,.0f} < ${eff_min_dv:,.0f})"
             _bump_reject("low_dollar_vol")
             continue
-        if rv < min_rv_gate:
-            decision_ledger[sym] = f"❌ سيولة نسبية ضعيفة (RVOL {rv:.1f}x < {min_rv_gate}x)"
+        if rv < eff_min_rv:
+            decision_ledger[sym] = f"❌ سيولة نسبية ضعيفة (RVOL {rv:.1f}x < {eff_min_rv}x)"
             _bump_reject("low_rvol")
             continue
 
@@ -6721,10 +7123,11 @@ def fetch_ai_challenger_picks(session, prev_ai_stocks, ai_history, ny_today_str,
         funnel_counts["passed_liquidity_and_rvol"] += 1
         flt_boost = 18.0 if (flt_hint and flt_hint <= 4_500_000) else (12.0 if (flt_hint and flt_hint <= 12_000_000) else 4.0)
         rot_boost = min((curr_vol / flt_hint) * 16.0, 20.0) if (flt_hint and flt_hint > 0) else 0.0
+        vel_boost = 16.0 if vign_row else min(v3_row * 5.0, 12.0)
         px_sweet_boost = 8.0 if (0.35 <= price <= 1.60) else 3.5
         early_pref = 12.0 if (3.0 <= day_chg <= 22.0) else (9.0 if day_chg <= 60.0 else 6.0)
         burst_15m_b = 10.0 if (item.get("tv_15m_burst") or item.get("unusual_vol_signal")) else 0.0
-        rank_hint = flt_boost + rot_boost + px_sweet_boost + early_pref + burst_15m_b + min(rv, 15.0) * 2.8 + min(dvol / 250_000.0, 18.0)
+        rank_hint = flt_boost + rot_boost + vel_boost + px_sweet_boost + early_pref + burst_15m_b + min(rv, 15.0) * 2.8 + min(dvol / 250_000.0, 18.0)
         pre_shortlist.append((rank_hint, sym, item, price, prev_close, day_chg, curr_vol, rv, df))
 
     pre_shortlist.sort(key=lambda x: x[0], reverse=True)
@@ -6767,7 +7170,7 @@ def fetch_ai_challenger_picks(session, prev_ai_stocks, ai_history, ny_today_str,
                 decision_ledger[sym] = f"❌ {r_det}"
                 rejected_candidates_meta.append(audit_info)
         except Exception as e:
-            print(f"[GEMINI SNIPER v4.8] Eval error ({sym}): {e}")
+            print(f"[GEMINI SNIPER v4.9] Eval error ({sym}): {e}")
             _bump_reject("eval_exception")
             decision_ledger[sym] = f"⚠️ خطأ فحص فرعي: {e}"
             continue
@@ -6839,13 +7242,13 @@ def fetch_ai_challenger_picks(session, prev_ai_stocks, ai_history, ny_today_str,
 
     funnel_counts["selected_count"] = len(final_ai)
     _LAST_GEMINI_REFERENCE = {
-        "engine_version": "Gemini Triple-Sniper v4.8",
+        "engine_version": "Gemini Triple-Sniper v4.9",
         "funnel": funnel_counts,
         "decision_ledger": decision_ledger,
         "universe_rows": universe_snapshot_rows,
         "near_misses": near_misses
     }
-    print(f"[GEMINI SNIPER v4.8] Selected {len(final_ai)} elite picks (Qualified: {len(ai_qualified)} | Shortlist: {len(ai_top_slice)} | Open seats before: {remaining_bullets})")
+    print(f"[GEMINI SNIPER v4.9] Selected {len(final_ai)} elite picks (Qualified: {len(ai_qualified)} | Shortlist: {len(ai_top_slice)} | Open seats before: {remaining_bullets})")
     return final_ai
 
 
@@ -6871,12 +7274,14 @@ def build_gemini_reference_report(session, user_stocks, ai_stocks, updated_str):
             "dollar_vol": row["dollar_vol"],
             "rvol": row["rvol"],
             "float": row["float"],
+            "float_vel_1m_pct": row.get("float_vel_1m_pct", 0.0),
+            "float_vel_3m_pct": row.get("float_vel_3m_pct", 0.0),
             "user_radar_decision": user_map.get(sym, "— غير مختار"),
             "gemini_decision": ai_map.get(sym) or ledger.get(sym, "— لم يمر بقائمة الفحص")
         })
 
     return {
-        "engine_version": ref_raw.get("engine_version", "Gemini Triple-Sniper v4.8"),
+        "engine_version": ref_raw.get("engine_version", "Gemini Triple-Sniper v4.9"),
         "updated_at": updated_str,
         "session_code": session.get("code", "regular"),
         "calibration_meta": {
@@ -6889,6 +7294,10 @@ def build_gemini_reference_report(session, user_stocks, ai_stocks, updated_str):
             "crowd_5m_dvol_reg": MIN_5M_CROWD_DVOL_REG_MOM,
             "crowd_15m_dvol_reg": MIN_15M_PULSE_DVOL_REG_MOM,
             "batch_5m_prefetched_tickers": len(_YF_BATCH_5M_PREFETCH),
+            "indexed_floats_count": len(FLOAT_CACHE),
+            "confirmed_floats_count": len(REAL_FLOAT_CONFIRMED),
+            "tape_ring_tracked_tickers": len(TAPE_RING_BUFFER),
+            "daily_bars_cached_tickers": len(_DAILY_DF_MEM_CACHE),
             "feeds_configured": {
                 "finviz_elite": bool(FINVIZ_KEY),
                 "polygon_starter": bool(POLYGON_KEY),
@@ -6910,6 +7319,7 @@ def run_scan_cycle(include_slow_tabs=True, prev_data_override=None):
     _TV_CROWD_METRICS_CACHE.clear()
     _LAST_GEMINI_REFERENCE.clear()
     _LAST_USER_QUALIFIED_POOL.clear()
+    _CYCLE_VELOCITY_CACHE.clear()
     _NEWS_CYCLE_CACHE.clear()
     _TV_RUNTIME_STATUS["ok"] = False
     _TV_RUNTIME_STATUS["modes"] = set()
@@ -6926,7 +7336,7 @@ def run_scan_cycle(include_slow_tabs=True, prev_data_override=None):
 
     challenge_started_ts = old_data.get("challenge_started_ts")
     challenge_started_at = old_data.get("challenge_started_at")
-    if not challenge_started_ts or old_data.get("acct_engine_version") != CURRENT_ACCT_VERSION:
+    if not challenge_started_ts or old_data.get("acct_engine_version") not in ACCEPTED_ACCT_VERSIONS:
         challenge_started_ts = int(datetime.now(timezone.utc).timestamp()) - 10
         challenge_started_at = f"{t_ksa.strftime('%Y-%m-%d | %I:%M %p')} بتوقيت السعودية (بداية محاسبة {CURRENT_ACCT_VERSION} النظيفة)"
 

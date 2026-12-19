@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>رادار الارتكاز والزخم — النخبة v4.8</title>
+  <title>رادار الارتكاز والزخم — النخبة v4.9</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
@@ -362,7 +362,7 @@
       <div class="brand-wrap">
         <h1 class="brand-title">
           <span>📡 رادار الارتكاز والزخم</span>
-          <span class="version-pill">النخبة v4.8 • Smart Seat Lock</span>
+          <span class="version-pill">النخبة v4.9 • 60s Float-Velocity</span>
         </h1>
         <div class="meta-strip">
           <span><span class="live-dot"></span> التحديث: <b id="lbl-updated">جاري الاتصال...</b></span>
@@ -422,7 +422,7 @@
 
     <section class="tab-panel" id="tab-gemini">
       <div class="filter-bar">
-        <div style="font-weight:800;font-size:0.9rem;color:#e9d5ff;">⚔️ التحدي المباشر: مسارات ناصر الثلاثة ضد قناص جيميناي v4.8 ($1,000 لكل صفقة مغلقة)</div>
+        <div style="font-weight:800;font-size:0.9rem;color:#e9d5ff;">⚔️ التحدي المباشر: مسارات ناصر الثلاثة ضد قناص جيميناي v4.9 ($1,000 لكل صفقة مغلقة)</div>
         <div class="pill-group" id="duel-scope-filters">
           <button type="button" class="filter-pill active" data-scope="all">منذ بداية التحدي</button>
           <button type="button" class="filter-pill" data-scope="today">جلسة اليوم فقط</button>
@@ -624,7 +624,7 @@
     };
 
     const CLEAN_PERF_START = '2026-12-21';
-    const CLEAN_ACCT_VER = 'v4.8';
+    const ACCEPTED_ACCT_VERS = { 'v4.8': true, 'v4.9': true };
     let appData = null;
     let lastGithubEtag = '';
     let ghRateLimitResetMs = 0;
@@ -746,7 +746,7 @@
         if (!h) return false;
         const d = String(h.ny_date || h.date || '');
         if (d && d < CLEAN_PERF_START) return false;
-        if (h.engine_version !== CLEAN_ACCT_VER) return false;
+        if (!ACCEPTED_ACCT_VERS[h.engine_version]) return false;
         return true;
       });
     }
@@ -942,6 +942,9 @@
       const tagCls = trk === 'spark' ? 'tag-spark' : (trk === 'pivot' ? 'tag-pivot' : (trk === 'gemini' ? 'tag-gemini' : 'tag-momentum'));
       const tLabels = getTargetLabels(s);
       const rotPct = s.float_rotation ? Math.round(Number(s.float_rotation) * 100) + '%' : '—';
+      const vel1m = Number(s.float_vel_1m_pct || 0);
+      const vel3m = Number(s.float_vel_3m_pct || 0);
+      const velBadge = vel1m >= 0.3 ? (vel1m.toFixed(1) + '%/1د') : (vel3m >= 0.6 ? (vel3m.toFixed(1) + '%/3د') : '');
       const stopLbl = s.hw_armed ? 'الوقف (ربح محجوز)' : (s.be_armed ? 'الوقف (مؤمّن 0%)' : 'الوقف' + (s.stop_pct_label ? ' (' + esc(s.stop_pct_label) + ')' : ''));
 
       let newsHtml = '';
@@ -990,7 +993,7 @@
             '<div class="metric-item"><span class="m-k">RSI (14)</span><span class="m-v">' + esc(s.rsi ?? '—') + '</span></div>' +
             '<div class="metric-item"><span class="m-k">الفلوت الحر</span><span class="m-v txt-cyan">' + esc(s.float || '—') + '</span></div>' +
             '<div class="metric-item"><span class="m-k">الفوليوم</span><span class="m-v">' + esc(s.volume || '—') + '</span></div>' +
-            '<div class="metric-item"><span class="m-k">RVOL / تدوير</span><span class="m-v">' + esc(s.rvol || '—') + 'x • ' + rotPct + '</span></div>' +
+            '<div class="metric-item"><span class="m-k">RVOL / تدوير</span><span class="m-v">' + esc(s.rvol || '—') + 'x • ' + rotPct + (velBadge ? ' ⚡' + velBadge : '') + '</span></div>' +
             '<div class="metric-item"><span class="m-k">المساحة المفتوحة</span><span class="m-v txt-green">+' + esc(s.room_pct ?? '—') + '%</span></div>' +
             '<div class="metric-item"><span class="m-k">شورت IBKR</span><span class="m-v">' + esc(s.short_avail || '—') + '</span></div>' +
             '<div class="metric-item"><span class="m-k">فائدة الشورت</span><span class="m-v txt-amber">' + esc(s.borrow_fee || '—') + '</span></div>' +
@@ -1104,7 +1107,7 @@
 
       document.getElementById('challenge-scoreboard').innerHTML =
         duelCardHtml('🎯 مسارات ناصر الثلاثة', 'duel-user', uSt) +
-        duelCardHtml('🤖 قناص جيميناي الثلاثي v4.8', 'duel-ai', aSt);
+        duelCardHtml('🤖 قناص جيميناي الثلاثي v4.9', 'duel-ai', aSt);
 
       const box = document.getElementById('gemini-cards-container');
       box.innerHTML = aiStocks.length
@@ -1128,7 +1131,7 @@
       const cntEl = document.getElementById('cnt-gref');
       if (!ref) {
         cntEl.textContent = '—';
-        body.innerHTML = '<div class="empty-state">بانتظار أول مسحة من <b>scanner.py (v4.8)</b> لتوليد السجل المرجعي التشخيصي.</div>';
+        body.innerHTML = '<div class="empty-state">بانتظار أول مسحة من <b>scanner.py (v4.9)</b> لتوليد السجل المرجعي التشخيصي.</div>';
         return;
       }
 
@@ -1139,12 +1142,14 @@
 
       const rejEntries = Object.entries(fn.rejected_by_reason || {}).sort(function (a, b) { return b[1] - a[1]; });
       let html = '<div class="meta-pills-bar">';
-      html += '<span class="meta-pill">المحرّك: <b>' + esc(ref.engine_version || 'v4.8') + '</b></span>';
+      html += '<span class="meta-pill">المحرّك: <b>' + esc(ref.engine_version || 'v4.9') + '</b></span>';
       html += '<span class="meta-pill">Finviz Elite: <b>' + (feeds.finviz_elite ? '🟢 متصل' : '⚪ غير مفعل') + '</b></span>';
       html += '<span class="meta-pill">Polygon Starter: <b>' + (feeds.polygon_starter ? '🟢 متصل (تأخير شموع 15د)' : '⚪ غير مفعل') + '</b></span>';
       html += '<span class="meta-pill">TradingView: <b>' + esc(formatTvFeedBadge(feeds)) + '</b></span>';
       html += '<span class="meta-pill">النطاق السعري: <b>' + esc(meta.price_window || '$0.35 - $5.50') + '</b></span>';
       html += '<span class="meta-pill">عتبة القبول: <b>' + esc(meta.ai_min_score_reg ?? 75) + ' رسمي / ' + esc(meta.ai_min_score_pre ?? 78) + ' بري</b></span>';
+      html += '<span class="meta-pill">فلوت مفهرس: <b>' + esc(meta.indexed_floats_count ?? '—') + ' (' + esc(meta.confirmed_floats_count ?? '—') + ' مؤكد)</b></span>';
+      html += '<span class="meta-pill">ذاكرة سرعة 60ث: <b>' + esc(meta.tape_ring_tracked_tickers ?? 0) + ' سهم</b></span>';
       html += '</div>';
 
       html += '<div class="kpi-grid">';
@@ -1170,7 +1175,7 @@
         html += '<div class="empty-state">لا توجد أسهم رابحة مسجلة في النطاق السعري خلال هذه المسحة.</div>';
       } else {
         html += '<div class="table-box"><table class="data-tbl"><thead><tr>';
-        html += '<th>السهم</th><th>السعر</th><th>الصعود %</th><th>الفوليوم</th><th>السيولة ($)</th><th>RVOL</th><th>الفلوت</th><th>قرار مساراتك</th><th>قرار جيميناي والسبب الدقيق</th>';
+        html += '<th>السهم</th><th>السعر</th><th>الصعود %</th><th>الفوليوم</th><th>السيولة ($)</th><th>RVOL</th><th>الفلوت</th><th>سرعة الفلوت (1د/3د)</th><th>قرار مساراتك</th><th>قرار جيميناي والسبب الدقيق</th>';
         html += '</tr></thead><tbody>';
         bench.forEach(function (r) {
           const sym = esc(r.symbol);
@@ -1186,7 +1191,11 @@
           html += '<td>' + esc(r.volume) + '</td>';
           html += '<td>' + fmtUsd(r.dollar_vol) + '</td>';
           html += '<td>' + esc(r.rvol) + 'x</td>';
+          const rv1 = Number(r.float_vel_1m_pct || 0);
+          const rv3 = Number(r.float_vel_3m_pct || 0);
+          const rVelTxt = (rv1 > 0 || rv3 > 0) ? (rv1.toFixed(1) + '% / ' + rv3.toFixed(1) + '%') : '—';
           html += '<td>' + esc(r.float) + '</td>';
+          html += '<td class="' + (rv1 >= 0.8 || rv3 >= 2.0 ? 'txt-amber' : 'txt-muted') + '">' + esc(rVelTxt) + '</td>';
           html += '<td class="' + uCls + '">' + esc(r.user_radar_decision) + '</td>';
           html += '<td class="' + gCls + '">' + esc(r.gemini_decision) + '</td>';
           html += '</tr>';
@@ -1353,7 +1362,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'stock-radar-v4.8-performance-' + (appData.ny_date || 'export') + '.csv';
+      a.download = 'stock-radar-v4.9-performance-' + (appData.ny_date || 'export') + '.csv';
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
