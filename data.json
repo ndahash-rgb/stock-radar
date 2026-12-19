@@ -1,11 +1,11 @@
 {
   "date": "2026-12-19",
   "ny_date": "2026-12-19",
-  "updated_at": "2026-12-19 | 06:46:19 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+  "updated_at": "2026-12-19 | 07:02:04 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "06:47:03 PM",
+    "updated_at": "07:02:46 PM",
     "session_code": "closed",
     "source": "Finviz Elite + TradingView Live",
     "bullish": [
@@ -1265,7 +1265,7 @@
       "target20": 1.361,
       "target30": 1.613,
       "sector": "Process Industries",
-      "scanned_at": "06:46 PM",
+      "scanned_at": "07:02 PM",
       "news": [
         {
           "title": "ارتفعت شركة Connexa Sports Technologies بنسبة 32% بعد ساعات العمل في استثمار بقيمة 100 مليون دولار في سلسلة الكتل وإعادة تسمية العلامة التجارية إلى AiRWA",
@@ -1341,7 +1341,7 @@
       "target20": 0.772,
       "target30": 0.915,
       "sector": "Commercial Services",
-      "scanned_at": "06:46 PM",
+      "scanned_at": "07:02 PM",
       "news": [
         {
           "title": "ستقوم FCHL بتوحيد الأسهم في 3 ديسمبر 2026",
@@ -1416,7 +1416,7 @@
       "target20": 0.73,
       "target30": 0.866,
       "sector": "Health Technology",
-      "scanned_at": "06:46 PM",
+      "scanned_at": "07:02 PM",
       "news": [
         {
           "title": "شركة Purple Biotech ستقدم بيانات ما قبل السريرية جديدة من منصة CAPTN-3 للأجسام المضادة ثلاثية النوعية في المؤتمر السنوي للجمعية الأوروبية لعلم الأورام الطبية والأورام المناعية (ESMO-IO) لعام 2025",
@@ -1491,7 +1491,7 @@
       "target20": 6.909,
       "target30": 8.189,
       "sector": "Health Technology",
-      "scanned_at": "06:46 PM",
+      "scanned_at": "07:02 PM",
       "news": [],
       "short_avail": "150K",
       "short_avail_num": 150000,
@@ -1542,7 +1542,7 @@
       "target20": 3.015,
       "target30": 3.573,
       "sector": "Technology Services",
-      "scanned_at": "06:46 PM",
+      "scanned_at": "07:02 PM",
       "news": [
         {
           "title": "تطلق OpenReel تقنية OpenReel AI لتحويل التسجيلات الموجودة إلى فيديو نهائي خاص بالعلامة التجارية",
@@ -1811,6 +1811,87 @@
   ],
   "news": [
     {
+      "symbol": "AMD",
+      "title": "أفضل الأسهم التي سيتم مضاعفة قيمتها لعام 2027",
+      "title_en": "The Top Stocks to Double Up on for 2027",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 06:50 PM",
+      "link": "https://www.fool.com/investing/2026/12/19/the-top-stocks-to-double-up-on-for-2027-amd-mrvl/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "ATRC",
+      "title": "AtriCure: 3 نصائح أساسية للمستثمرين على المدى الطويل",
+      "title_en": "AtriCure: 3 Key Takeaways for Long-Term Investors",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 06:45 PM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/19/atricure-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "ORCL",
+      "title": "انخفضت أسهم Oracle بنسبة 50% هذا العام، ولكن الآن قد يكون أفضل وقت للشراء",
+      "title_en": "Oracle Is Down by 50% This Year, but Now Might Be the Best Time to Buy",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 06:40 PM",
+      "link": "https://www.fool.com/investing/2026/12/19/oracle-is-down-by-50-this-year-but-now-might-be-the-best-time-to-buy/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "BRK.A",
+      "title": "إذا كان انهيار سوق الأسهم قادمًا، فهذا ما سيفعله الراحل وارن بافيت الآن",
+      "title_en": "If a Stock Market Crash Is Coming, This Is What the Late Warren Buffett Would Do Right Now",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 06:40 PM",
+      "link": "https://www.fool.com/investing/2026/12/19/if-stock-market-crash-coming-what-late-warren-buffett-would-do-right-now/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "HOOD",
+      "title": "إذا كانت وول ستريت على حق، فإليك ما ستكون قيمته لسهم Robinhood في نهاية عام 2027",
+      "title_en": "If Wall Street Is Right, Here's What Robinhood Stock Will Be Worth at the End of 2027",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 06:27 PM",
+      "link": "https://www.fool.com/investing/2026/12/19/if-wall-street-is-right-here-s-what-robinhood-stock-will-be-worth-at-the-end-of-2027/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "MIRM",
+      "title": "ميروم: 3 نقاط رئيسية للمستثمرين على المدى الطويل",
+      "title_en": "Mirum: 3 Key Takeaways for Long-Term Investors",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 06:25 PM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/19/mirum-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "ETR",
+      "title": "لقد حذرت أكبر شبكة كهرباء في أمريكا للتو من انقطاع التيار الكهربائي في عام 2027: يتم دفع 3 أسهم أرباح لإبقاء الأضواء مضاءة",
+      "title_en": "America's Biggest Power Grid Just Warned of 2027 AI Blackouts: 3 Dividend Stocks Getting Paid to Keep the Lights On",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 06:13 PM",
+      "link": "https://www.fool.com/investing/2026/12/19/america-s-biggest-power-grid-just-warned-of-2027-ai-blackouts-3-dividend-stocks-getting-paid-to-keep-the-lights-on/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "WGO",
+      "title": "3 أشياء يجب معرفتها عن السؤال الأول لـ Winnebago",
+      "title_en": "3 Things to Know About Winnebago's Q1",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 06:08 PM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/19/winnebago-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "AVO",
+      "title": "3 أشياء يجب معرفتها حول السؤال الرابع من Mission Produce",
+      "title_en": "3 Things to Know About Mission Produce's Q4",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 06:08 PM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/19/mission-produce-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
       "symbol": "DNLI",
       "title": "دينالي ثيرابيوتيكس: 3 نصائح أساسية للمستثمرين على المدى الطويل",
       "title_en": "Denali Therapeutics: 3 Key Takeaways for Long-Term Investors",
@@ -1953,87 +2034,6 @@
       "publisher": "The Motley Fool",
       "published_at": "2026-12-19 | 03:30 PM",
       "link": "https://www.fool.com/investing/breakfast-news/2026/12/19/breakfast-news/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "DOCN",
-      "title": "لماذا يتصدر مخزون AI Cloud قائمة مراقبتي لعام 2027 بعد انهياره بنسبة 57٪",
-      "title_en": "Why This AI Cloud Stock Is at the Top of My Watchlist for 2027 After Its 57% Crash",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 03:12 PM",
-      "link": "https://www.fool.com/investing/2026/12/19/why-ai-cloud-stock-top-my-watchlist-2027-after-its-57-crash/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "DIS",
-      "title": "نسيت وول ستريت خطة ديزني للحدائق بقيمة 60 مليار دولار. 2027 هو الوقت الذي يبدأ فيه الأمر في الأهمية.",
-      "title_en": "Wall Street Forgot About Disney’s $60 Billion Parks Plan. 2027 Is When It Starts to Matter.",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 03:07 PM",
-      "link": "https://www.fool.com/investing/2026/12/19/wall-street-forgot-about-disney-s-usd60-billion-parks-plan-2027-is-when-it-starts-to-matter/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "TSLA",
-      "title": "توقعت اندماج Tesla وSpaceX بحلول عيد الميلاد. لقد كنت مخطئًا، وهذا ما سأفعله مع كلا السهمين في عام 2027",
-      "title_en": "I Expected Tesla and SpaceX to Merge by Christmas. I Was Wrong, and This Is What I'm Doing With Both Stocks in 2027",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 03:07 PM",
-      "link": "https://www.fool.com/investing/2026/12/19/i-expected-tesla-and-spacex-to-merge-by-christmas-i-was-wrong-and-this-is-what-im-doing-with-both-stocks-now/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "NKE",
-      "title": "أرباح Nike السنوية البالغة 1.64 دولار تتجاوز توقعات أرباح العام بأكمله. هل يمكن للمستثمرين الاعتماد على عائد 4.9٪ في عام 2027؟",
-      "title_en": "Nike's $1.64 Annual Dividend Exceeds Its Full-Year Earnings Forecast. Can Investors Count on the 4.9% Yield in 2027?",
-      "sentiment": "negative",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 02:48 PM",
-      "link": "https://www.fool.com/investing/2026/12/19/nike-s-usd1-64-annual-dividend-exceeds-its-full-year-earnings-forecast-can-investors-count-on-the-4-9-yield-in-2027/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "SNDK",
-      "title": "انهار سهم Sandisk بنسبة 70٪ من أعلى مستوياته في يونيو. إليك سبب الشراء قبل عام 2027",
-      "title_en": "Sandisk Stock Collapsed 70% From Its June Highs. Here's Why It's a Buy Before 2027",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 02:48 PM",
-      "link": "https://www.fool.com/investing/2026/12/19/sandisk-stock-collapsed-70-from-its-june-highs-here-s-why-it-s-a-buy-before-2027/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "AAPL",
-      "title": "51% من محفظة بيركشاير هاثاواي البالغة 304 مليار دولار موجودة في 3 أسهم فقط",
-      "title_en": "51% of Berkshire Hathaway's $304 Billion Portfolio Is in Just 3 Stocks",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 02:36 PM",
-      "link": "https://www.fool.com/investing/2026/12/19/51-of-berkshire-hathaway-s-usd304-billion-portfolio-is-in-just-3-stocks/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "AVGO",
-      "title": "Broadcom انخفض بنسبة 28٪ عن أعلى مستوى له. هل هو شراء لعام 2027؟",
-      "title_en": "Broadcom Is Down 28% From Its High. Is It a Buy for 2027?",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 02:15 PM",
-      "link": "https://www.fool.com/investing/2026/12/19/broadcom-is-down-28-from-its-high-is-it-a-buy-for-2027/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "ACHR",
-      "title": "أين ستكون شركة آرتشر للطيران خلال 3 سنوات؟",
-      "title_en": "Where Will Archer Aviation Be in 3 Years?",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 01:35 PM",
-      "link": "https://www.fool.com/investing/2026/12/19/where-will-archer-aviation-be-in-3-years/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "MNTN",
-      "title": "روزن، أول شركة إيداع، تشجع مستثمري شركة MNTN, Inc. على الحصول على المشورة قبل الموعد النهائي المهم في الدعوى الجماعية للأوراق المالية التي رفعتها الشركة لأول مرة - MNTN",
-      "title_en": "ROSEN, THE FIRST FILING FIRM, Encourages MNTN, Inc. Investors to Secure Counsel Before Important Deadline in Securities Class Action First Filed by the Firm - MNTN",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-19 | 01:29 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/19/3424772/673/en/rosen-the-first-filing-firm-encourages-mntn-inc-investors-to-secure-counsel-before-important-deadline-in-securities-class-action-first-filed-by-the-firm-mntn.html"
     }
   ],
   "ipos": [
