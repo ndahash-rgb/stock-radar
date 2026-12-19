@@ -1,11 +1,11 @@
 {
   "date": "2026-12-19",
-  "ny_date": "2026-12-18",
-  "updated_at": "2026-12-19 | 07:50:38 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+  "ny_date": "2026-12-19",
+  "updated_at": "2026-12-19 | 08:06:33 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "07:51:33 AM",
+    "updated_at": "08:07:17 AM",
     "session_code": "closed",
     "source": "Finviz Elite + TradingView Live",
     "bullish": [
@@ -1265,7 +1265,7 @@
       "target20": 1.361,
       "target30": 1.613,
       "sector": "Process Industries",
-      "scanned_at": "07:51 AM",
+      "scanned_at": "08:06 AM",
       "news": [
         {
           "title": "ارتفعت شركة Connexa Sports Technologies بنسبة 32% بعد ساعات العمل في استثمار بقيمة 100 مليون دولار في سلسلة الكتل وإعادة تسمية العلامة التجارية إلى AiRWA",
@@ -1341,7 +1341,7 @@
       "target20": 0.73,
       "target30": 0.866,
       "sector": "Health Technology",
-      "scanned_at": "07:51 AM",
+      "scanned_at": "08:06 AM",
       "news": [
         {
           "title": "شركة Purple Biotech ستقدم بيانات ما قبل السريرية جديدة من منصة CAPTN-3 للأجسام المضادة ثلاثية النوعية في المؤتمر السنوي للجمعية الأوروبية لعلم الأورام الطبية والأورام المناعية (ESMO-IO) لعام 2025",
@@ -1416,7 +1416,7 @@
       "target20": 6.909,
       "target30": 8.189,
       "sector": "Health Technology",
-      "scanned_at": "07:51 AM",
+      "scanned_at": "08:06 AM",
       "news": [],
       "short_avail": "150K",
       "short_avail_num": 150000,
@@ -1467,7 +1467,7 @@
       "target20": 1.328,
       "target30": 1.574,
       "sector": "Industrial Services",
-      "scanned_at": "07:51 AM",
+      "scanned_at": "08:06 AM",
       "news": [
         {
           "title": "شركة أجروز توقع اتفاقية تعاون أولية بقيمة 300 ألف دولار أمريكي مع شركة هارفيست هايف لنشر الذكاء الاصطناعي الزراعي والروبوتات في ماليزيا",
@@ -1507,6 +1507,74 @@
       "confidence_pct": 84,
       "confidence_grade": "A (ارتكاز قوي)",
       "forecast": "ارتكاز وايكوف حي بعد استرجاع المشترين للـ VWAP؛ يستهدف $1.181 (+20%) ثم $1.328 (+35%) و$1.574 (+60%) ومقاومة $1.54 (مساحة مفتوحة +56% قبل أول مقاومة)، بشرط تماسك الطلب قرب $0.984 وعدم كسر وقف $0.905."
+    },
+    {
+      "symbol": "PARA",
+      "name": "Parabolic Technologies, Inc.",
+      "price": 2.26,
+      "dollar_vol": 3096884.78,
+      "track": "momentum",
+      "status": "زخم صاعد (+35% • RVOL 3.7x)",
+      "session": "closed",
+      "is_ipo_today": false,
+      "is_explosion_squeeze": false,
+      "unusual_vol_signal": false,
+      "power_hour": false,
+      "has_catalyst": false,
+      "room_pct": 12.0,
+      "rsi": 25.2,
+      "ma20": 2.485,
+      "vwap": 2.212,
+      "rvol": 3.67,
+      "macd_bullish": true,
+      "red_flag": false,
+      "float": "2.06M",
+      "volume": "1.37M",
+      "float_rotation": 3.19,
+      "r1": 2.5,
+      "breakdown_head": 2.5,
+      "former_runner": true,
+      "max_spike": 428.0,
+      "ce_exchange": "nasdaq",
+      "entry": 2.233,
+      "stop": 2.099,
+      "target10": 2.68,
+      "target20": 3.015,
+      "target30": 3.573,
+      "sector": "Technology Services",
+      "scanned_at": "08:06 AM",
+      "news": [
+        {
+          "title": "تطلق OpenReel تقنية OpenReel AI لتحويل التسجيلات الموجودة إلى فيديو نهائي خاص بالعلامة التجارية",
+          "title_en": "OpenReel Launches OpenReel AI to Turn Existing Recordings Into Finished, On-Brand Video",
+          "sentiment": "positive",
+          "publisher": "GlobeNewswire Inc.",
+          "published_at": "2026-11-24 | 05:00 PM",
+          "link": "https://www.globenewswire.com/news-release/2026/11/24/3409293/0/en/openreel-launches-openreel-ai-to-turn-existing-recordings-into-finished-on-brand-video.html"
+        },
+        {
+          "title": "تعلن Skydance Media عن القائمة الكاملة للمصممين من مجلس الإدارة لشركة Paramount",
+          "title_en": "Skydance Media Announces Full Slate of Board Designees for Paramount",
+          "sentiment": "neutral",
+          "publisher": "Benzinga",
+          "published_at": "2025-08-05 | 04:00 PM",
+          "link": "https://www.benzinga.com/pressreleases/25/08/g46856077/skydance-media-announces-full-slate-of-board-designees-for-paramount"
+        }
+      ],
+      "short_avail": "30K",
+      "short_avail_num": 30000,
+      "borrow_fee": "58.2%",
+      "borrow_fee_num": 58.2,
+      "score": 83.0,
+      "ema9_5m": 2.146,
+      "intraday_open_5m": 1.68,
+      "near_hod_5m": false,
+      "green_vol_dom_5m": false,
+      "intraday_5m_bonus": 3.0,
+      "grade": "A",
+      "confidence_pct": 83,
+      "confidence_grade": "A (زخم قوي)",
+      "forecast": "بداية موجة زخم حية بنبض شريط متسارع؛ تستهدف $2.68 (+20%) ثم تلاحق $3.015 (+35%) و$3.573 (+60%) بوقف رابح متحرك (مساحة مفتوحة +12% قبل أول مقاومة)، بشرط الثبات أعلى VWAP ($2.212) بوقف رشيق عند $2.099 (-6%)."
     }
   ],
   "history": [
@@ -1743,6 +1811,15 @@
   ],
   "news": [
     {
+      "symbol": "AMZN",
+      "title": "3 أسهم ضخمة ستحتفظ بها على مدار العشرين عامًا القادمة",
+      "title_en": "3 Monster Stocks to Hold for the Next 20 Years",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 07:30 AM",
+      "link": "https://www.fool.com/investing/2026/12/18/3-monster-stocks-to-hold-for-the-next-20-years/?source=iedfolrf0000001"
+    },
+    {
       "symbol": "DRI",
       "title": "مكالمة أرباح داردن للربع الثاني من عام 2027: ما يجب معرفته",
       "title_en": "Darden's Q2 2027 Earnings Call: What to Know",
@@ -1957,15 +2034,6 @@
       "publisher": "The Motley Fool",
       "published_at": "2026-12-19 | 02:41 AM",
       "link": "https://www.fool.com/investing/2026/12/18/why-quantinuum-stock-popped-on-friday/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "T",
-      "title": "AT&T مقابل Verizon Communications: ما هو السهم الأفضل للشراء لعام 2027؟",
-      "title_en": "AT&T vs. Verizon Communications: Which Stock Is a Better Buy for 2027?",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 02:30 AM",
-      "link": "https://www.fool.com/coverage/better-buy/2026/12/18/att-vs-verizon-communications-which-stock-is-a-better-buy-for-2027/?source=iedfolrf0000001"
     }
   ],
   "ipos": [
