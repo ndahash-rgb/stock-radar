@@ -1,11 +1,11 @@
 {
   "date": "2026-12-19",
   "ny_date": "2026-12-19",
-  "updated_at": "2026-12-19 | 06:13:31 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+  "updated_at": "2026-12-19 | 06:29:17 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "06:14:17 PM",
+    "updated_at": "06:29:59 PM",
     "session_code": "closed",
     "source": "Finviz Elite + TradingView Live",
     "bullish": [
@@ -1265,7 +1265,7 @@
       "target20": 1.361,
       "target30": 1.613,
       "sector": "Process Industries",
-      "scanned_at": "06:13 PM",
+      "scanned_at": "06:29 PM",
       "news": [
         {
           "title": "ارتفعت شركة Connexa Sports Technologies بنسبة 32% بعد ساعات العمل في استثمار بقيمة 100 مليون دولار في سلسلة الكتل وإعادة تسمية العلامة التجارية إلى AiRWA",
@@ -1341,7 +1341,7 @@
       "target20": 0.772,
       "target30": 0.915,
       "sector": "Commercial Services",
-      "scanned_at": "06:13 PM",
+      "scanned_at": "06:29 PM",
       "news": [
         {
           "title": "ستقوم FCHL بتوحيد الأسهم في 3 ديسمبر 2026",
@@ -1416,7 +1416,7 @@
       "target20": 0.73,
       "target30": 0.866,
       "sector": "Health Technology",
-      "scanned_at": "06:13 PM",
+      "scanned_at": "06:29 PM",
       "news": [
         {
           "title": "شركة Purple Biotech ستقدم بيانات ما قبل السريرية جديدة من منصة CAPTN-3 للأجسام المضادة ثلاثية النوعية في المؤتمر السنوي للجمعية الأوروبية لعلم الأورام الطبية والأورام المناعية (ESMO-IO) لعام 2025",
@@ -1491,7 +1491,7 @@
       "target20": 6.909,
       "target30": 8.189,
       "sector": "Health Technology",
-      "scanned_at": "06:13 PM",
+      "scanned_at": "06:29 PM",
       "news": [],
       "short_avail": "150K",
       "short_avail_num": 150000,
@@ -1542,7 +1542,7 @@
       "target20": 3.015,
       "target30": 3.573,
       "sector": "Technology Services",
-      "scanned_at": "06:13 PM",
+      "scanned_at": "06:29 PM",
       "news": [
         {
           "title": "تطلق OpenReel تقنية OpenReel AI لتحويل التسجيلات الموجودة إلى فيديو نهائي خاص بالعلامة التجارية",
@@ -1811,6 +1811,51 @@
   ],
   "news": [
     {
+      "symbol": "DNLI",
+      "title": "دينالي ثيرابيوتيكس: 3 نصائح أساسية للمستثمرين على المدى الطويل",
+      "title_en": "Denali Therapeutics: 3 Key Takeaways for Long-Term Investors",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 05:55 PM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/19/denali-therapeutics-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "VYM",
+      "title": "هل تستثمر في صندوق S&P 500 ETF؟ يمكن أن يكون هذا البديل رهانًا أكثر أمانًا في الوقت الحالي.",
+      "title_en": "Investing in an S&P 500 ETF? This Alternative Could Be a Safer Bet Right Now.",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 05:45 PM",
+      "link": "https://www.fool.com/investing/2026/12/19/investing-in-an-sp-500-etf-this-alternative-could-be-a-safer-bet-right-now/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "NVDA",
+      "title": "تمر Nvidia بأسوأ عام لها منذ عام 2022. ويقول التاريخ إن هذا ما سيحدث بعد ذلك.",
+      "title_en": "Nvidia Is Having Its Worst Year Since 2022. History Says This Is What Happens Next.",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 05:30 PM",
+      "link": "https://www.fool.com/investing/2026/12/19/nvidia-is-having-its-worst-year-since-2022-history-says-this-is-what-happens-next/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "RARE",
+      "title": "Ultragenyx: 3 نصائح أساسية للمستثمرين على المدى الطويل",
+      "title_en": "Ultragenyx: 3 Key Takeaways for Long-Term Investors",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 05:30 PM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/19/ultragenyx-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "BRK.A",
+      "title": "حقق فيلم وارن بافيت \"American Tailwind\" زيادة في الإنتاجية بنسبة 4.9%",
+      "title_en": "Warren Buffett's \"American Tailwind\" Just Got a 4.9% Productivity Boost",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 05:15 PM",
+      "link": "https://www.fool.com/investing/2026/12/19/warren-buffett-s-american-tailwind-just-got-a-4-9-productivity-boost/?source=iedfolrf0000001"
+    },
+    {
       "symbol": "VZ",
       "title": "التنبؤ: هذا هو سعر سهم Verizon الذي أتوقعه خلال 5 سنوات",
       "title_en": "Prediction: Here's the Verizon Stock Price I Expect in 5 Years",
@@ -1989,51 +2034,6 @@
       "publisher": "GlobeNewswire Inc.",
       "published_at": "2026-12-19 | 01:29 PM",
       "link": "https://www.globenewswire.com/news-release/2026/12/19/3424772/673/en/rosen-the-first-filing-firm-encourages-mntn-inc-investors-to-secure-counsel-before-important-deadline-in-securities-class-action-first-filed-by-the-firm-mntn.html"
-    },
-    {
-      "symbol": "NVDA",
-      "title": "أسهم Nvidia: استثمار 10,000 دولار أمريكي اليوم سيعادل هذا المبلغ بحلول نهاية عام 2027، وفقًا لوول ستريت",
-      "title_en": "Nvidia Stock: $10,000 Invested Today Will Be Worth This Much by Year-End 2027, According to Wall Street",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 01:12 PM",
-      "link": "https://www.fool.com/investing/2026/12/19/nvidia-stock-worth-this-much-by-year-end-2027-wall-street/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "AMZN",
-      "title": "يمتلك ملياردير شركة Palantir Peter Thiel نسبة 62% من محفظته مقسمة بين أسهم شركة Mega-Cap AI وصندوق مؤشر AI",
-      "title_en": "Palantir Billionaire Peter Thiel Has 62% of His Portfolio Split Between a Mega-Cap AI Stock and an AI Index Fund",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 12:57 PM",
-      "link": "https://www.fool.com/investing/2026/12/19/peter-thiel-portfolio-split-mega-cap-ai-stock-index-fund/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "NVDA",
-      "title": "سوق الأوراق المالية يفعل شيئًا لم يشهده سوى مرتين خلال 155 عامًا. يشير التاريخ إلى أن هذا قد يأتي بعد ذلك.",
-      "title_en": "The Stock Market Is Doing Something Only Witnessed 2 Times in 155 Years. History Suggests This Could Come Next.",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 12:50 PM",
-      "link": "https://www.fool.com/investing/2026/12/19/the-stock-market-is-doing-something-only-witnessed-2-times-in-155-years-history-suggests-this-could-come-next/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "BB",
-      "title": "3 أشياء يجب معرفتها عن هاتف BlackBerry Q3",
-      "title_en": "3 Things to Know About BlackBerry's Q3",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 12:49 PM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/19/blackberry-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "ARQQ",
-      "title": "3 أشياء يجب معرفتها عن السنة المالية 2026 لشركة Arqit",
-      "title_en": "3 Things to Know About Arqit's Fiscal 2026",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 12:48 PM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/19/arqit-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
     }
   ],
   "ipos": [
