@@ -1,11 +1,11 @@
 {
   "date": "2026-12-19",
   "ny_date": "2026-12-19",
-  "updated_at": "2026-12-19 | 11:07:10 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+  "updated_at": "2026-12-19 | 11:22:55 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "11:07:55 AM",
+    "updated_at": "11:23:37 AM",
     "session_code": "closed",
     "source": "Finviz Elite + TradingView Live",
     "bullish": [
@@ -1265,7 +1265,7 @@
       "target20": 1.361,
       "target30": 1.613,
       "sector": "Process Industries",
-      "scanned_at": "11:07 AM",
+      "scanned_at": "11:23 AM",
       "news": [
         {
           "title": "ارتفعت شركة Connexa Sports Technologies بنسبة 32% بعد ساعات العمل في استثمار بقيمة 100 مليون دولار في سلسلة الكتل وإعادة تسمية العلامة التجارية إلى AiRWA",
@@ -1341,7 +1341,7 @@
       "target20": 0.73,
       "target30": 0.866,
       "sector": "Health Technology",
-      "scanned_at": "11:07 AM",
+      "scanned_at": "11:23 AM",
       "news": [
         {
           "title": "شركة Purple Biotech ستقدم بيانات ما قبل السريرية جديدة من منصة CAPTN-3 للأجسام المضادة ثلاثية النوعية في المؤتمر السنوي للجمعية الأوروبية لعلم الأورام الطبية والأورام المناعية (ESMO-IO) لعام 2025",
@@ -1416,7 +1416,7 @@
       "target20": 6.909,
       "target30": 8.189,
       "sector": "Health Technology",
-      "scanned_at": "11:07 AM",
+      "scanned_at": "11:23 AM",
       "news": [],
       "short_avail": "150K",
       "short_avail_num": 150000,
@@ -1467,7 +1467,7 @@
       "target20": 1.328,
       "target30": 1.574,
       "sector": "Industrial Services",
-      "scanned_at": "11:07 AM",
+      "scanned_at": "11:23 AM",
       "news": [
         {
           "title": "شركة أجروز توقع اتفاقية تعاون أولية بقيمة 300 ألف دولار أمريكي مع شركة هارفيست هايف لنشر الذكاء الاصطناعي الزراعي والروبوتات في ماليزيا",
@@ -1542,7 +1542,7 @@
       "target20": 3.015,
       "target30": 3.573,
       "sector": "Technology Services",
-      "scanned_at": "11:07 AM",
+      "scanned_at": "11:23 AM",
       "news": [
         {
           "title": "تطلق OpenReel تقنية OpenReel AI لتحويل التسجيلات الموجودة إلى فيديو نهائي خاص بالعلامة التجارية",
@@ -1811,6 +1811,78 @@
   ],
   "news": [
     {
+      "symbol": "BOUYY",
+      "title": "Orange: الاستحواذ على SFR: Bouygues Telecom وFree-iliad Group وOrange يوقعون اتفاقية ملزمة مع Altice France واتفاقية جماعية مع النقابات العمالية",
+      "title_en": "Orange: Acquisition of SFR: Bouygues Telecom, Free-iliad Group and Orange sign a binding agreement with Altice France and a collective agreement with trade unions",
+      "sentiment": "positive",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-19 | 10:59 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/19/3424771/0/en/orange-acquisition-of-sfr-bouygues-telecom-free-iliad-group-and-orange-sign-a-binding-agreement-with-altice-france-and-a-collective-agreement-with-trade-unions.html"
+    },
+    {
+      "symbol": "BOUYY",
+      "title": "Orange: الاستحواذ على SFR: Bouygues Telecom وFree-Groupe iliad et Orange يوقعان اتفاقًا مشتركًا مع Altice France واتفاقًا اجتماعيًا مع المنظمات النقابية",
+      "title_en": "Orange : Acquisition de SFR : Bouygues Telecom, Free-Groupe iliad et Orange signent un accord engageant avec Altice France et un accord social avec les organisations syndicales",
+      "sentiment": "positive",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-19 | 10:59 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/19/3424771/0/fr/orange-acquisition-de-sfr-bouygues-telecom-free-groupe-iliad-et-orange-signent-un-accord-engageant-avec-altice-france-et-un-accord-social-avec-les-organisations-syndicales.html"
+    },
+    {
+      "symbol": "BOUYY",
+      "title": "[بيان صحفي] الاستحواذ على SFR: Bouygues Telecom وFree-Group iliad et Orange يوقعان اتفاقًا مشتركًا مع Altice France واتفاقًا اجتماعيًا مع المنظمات النقابية",
+      "title_en": "[Communiqué de presse] Acquisition de SFR : Bouygues Telecom, Free-Groupe iliad et Orange signent un accord engageant avec Altice France et un accord social avec les organisations syndicales",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-19 | 10:48 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/19/3424770/0/fr/communiqu%C3%A9-de-presse-acquisition-de-sfr-bouygues-telecom-free-groupe-iliad-et-orange-signent-un-accord-engageant-avec-altice-france-et-un-accord-social-avec-les-organisations-syndi.html"
+    },
+    {
+      "symbol": "ORANY",
+      "title": "الاستحواذ على SFR: Bouygues Telecom وFree-iliad Group وOrange يوقعون اتفاقية ملزمة مع Altice France واتفاقية جماعية مع النقابات العمالية",
+      "title_en": "Acquisition of SFR: Bouygues Telecom, Free-iliad Group and Orange sign a binding agreement with Altice France and a collective agreement with trade unions",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-19 | 10:45 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/19/3424769/0/en/acquisition-of-sfr-bouygues-telecom-free-iliad-group-and-orange-sign-a-binding-agreement-with-altice-france-and-a-collective-agreement-with-trade-unions.html"
+    },
+    {
+      "symbol": "BOUYY",
+      "title": "الاستحواذ على SFR: Bouygues Telecom وFree-Groupe iliad وOrange توقع اتفاقًا مشتركًا مع Altice France واتفاقًا اجتماعيًا مع المنظمات النقابية",
+      "title_en": "Acquisition de SFR : Bouygues Telecom, Free-Groupe iliad et Orange signent un accord engageant avec Altice France et un accord social avec les organisations syndicales",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-19 | 10:45 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/19/3424769/0/fr/acquisition-de-sfr-bouygues-telecom-free-groupe-iliad-et-orange-signent-un-accord-engageant-avec-altice-france-et-un-accord-social-avec-les-organisations-syndicales.html"
+    },
+    {
+      "symbol": "SPCX",
+      "title": "ديون SpaceX الجديدة البالغة 32 مليار دولار تأتي مع مفاجأة مكلفة",
+      "title_en": "SpaceX's $32 Billion in New Debt Comes With a Costly Surprise",
+      "sentiment": "negative",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 10:30 AM",
+      "link": "https://www.fool.com/investing/2026/12/19/spacex-32-billion-in-new-debt-comes-with-a-costly-surprise/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "MBGL",
+      "title": "3 رؤى رئيسية يجب على المستثمرين معرفتها حول أسهم Mobility العالمية",
+      "title_en": "3 Key Insights Investors Should Know About Mobility Global Stock",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 10:20 AM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/19/3-key-insights-investors-should-know-about-mobility-global-stock/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "NKE",
+      "title": "نايكي تكسب أقل مما تدفعه من أرباح. إليك ما أعتقد أنه يحدث للدفع.",
+      "title_en": "Nike Is Earning Less Than It Pays in Dividends. Here's What I Think Happens to the Payout.",
+      "sentiment": "negative",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 10:11 AM",
+      "link": "https://www.fool.com/investing/2026/12/19/nike-is-earning-less-than-it-pays-in-dividends-here-s-what-i-think-happens-to-the-payout/?source=iedfolrf0000001"
+    },
+    {
       "symbol": "MU",
       "title": "ما الذي سيقوله وارن بافيت عن عمليات بيع أرباح ميكرون (تلميح: إنه أمر صعودي)",
       "title_en": "What Warren Buffett Would Say About the Micron Earnings Sell-Off (Hint: It's Bullish)",
@@ -1962,78 +2034,6 @@
       "publisher": "The Motley Fool",
       "published_at": "2026-12-19 | 04:23 AM",
       "link": "https://www.fool.com/investing/2026/12/18/target-stock-is-up-about-66-in-2026-here-s-the-price-at-which-i-think-it-s-a-buy/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "RHP",
-      "title": "لماذا انخفض سهم Ryman Hospitality Properties اليوم",
-      "title_en": "Why Ryman Hospitality Properties Stock Slumped Today",
-      "sentiment": "negative",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 04:05 AM",
-      "link": "https://www.fool.com/investing/2026/12/18/why-ryman-hospitality-properties-stock-slumped-today/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "ERO",
-      "title": "إيرو: 3 نصائح أساسية للمستثمرين على المدى الطويل",
-      "title_en": "Ero: 3 Key Takeaways for Long-Term Investors",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 04:05 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/18/ero-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "MDLN",
-      "title": "روزن، شركة محاماة رائدة في مجال حقوق المستثمرين، تشجع شركة Medline Inc. المستثمرين على تأمين المشورة قبل الموعد النهائي المهم في الدعوى الجماعية للأوراق المالية - MDLN",
-      "title_en": "ROSEN, A LEADING INVESTOR RIGHTS LAW FIRM, Encourages Medline Inc. Investors to Secure Counsel Before Important Deadline in Securities Class Action - MDLN",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-19 | 04:02 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/19/3424763/673/en/rosen-a-leading-investor-rights-law-firm-encourages-medline-inc-investors-to-secure-counsel-before-important-deadline-in-securities-class-action-mdln.html"
-    },
-    {
-      "symbol": "NIPG",
-      "title": "تعلن مجموعة NIP عن تعيين مديرين جدد",
-      "title_en": "NIP Group Announces Appointment of New Directors",
-      "sentiment": "positive",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-19 | 04:00 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/19/3424762/0/en/nip-group-announces-appointment-of-new-directors.html"
-    },
-    {
-      "symbol": "OTTW",
-      "title": "تعلن شركة OTTAWA BANCORP, INC. عن توزيع أرباح خاصة فيما يتعلق بالاندماج المقترح مع PONTIAC BANCORP, INC.",
-      "title_en": "OTTAWA BANCORP, INC. DECLARES SPECIAL DIVIDEND IN CONNECTION WITH PROPOSED MERGER WITH PONTIAC BANCORP, INC.",
-      "sentiment": "positive",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-19 | 03:58 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/19/3424761/0/en/ottawa-bancorp-inc-declares-special-dividend-in-connection-with-proposed-merger-with-pontiac-bancorp-inc.html"
-    },
-    {
-      "symbol": "RYTM",
-      "title": "شركة ريذم فارماسيوتيكالز: 3 نصائح أساسية للمستثمرين على المدى الطويل",
-      "title_en": "Rhythm Pharmaceuticals: 3 Key Takeaways for Long-Term Investors",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 03:40 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/18/rhythm-pharmaceuticals-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "NVDA",
-      "title": "إذا كنت قد استثمرت 10000 دولار في أسهم Nvidia منذ 20 عامًا، فإليك المبلغ الذي كنت ستحصل عليه اليوم",
-      "title_en": "If You Had Invested $10,000 in Nvidia Stock 20 Years Ago, Here's How Much You'd Have Today",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 03:33 AM",
-      "link": "https://www.fool.com/investing/2026/12/18/if-you-had-invested-usd10-000-in-nvidia-stock-20-years-ago-here-s-how-much-you-d-have-today/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "ANT",
-      "title": "تنضم Anthropic إلى مؤشر Nasdaq-100 في 21 ديسمبر/كانون الأول. هذا هو الثمن الذي سأدفعه.",
-      "title_en": "Anthropic Joins the Nasdaq-100 on Dec. 21. Here's the Price I'd Pay.",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 03:32 AM",
-      "link": "https://www.fool.com/investing/2026/12/18/anthropic-joins-the-nasdaq-100-on-dec-21-here-s-the-price-i-d-pay/?source=iedfolrf0000001"
     }
   ],
   "ipos": [
