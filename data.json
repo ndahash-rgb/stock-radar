@@ -1,11 +1,11 @@
 {
   "date": "2026-12-19",
   "ny_date": "2026-12-19",
-  "updated_at": "2026-12-19 | 01:51:19 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+  "updated_at": "2026-12-19 | 02:07:03 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "01:52:03 PM",
+    "updated_at": "02:07:46 PM",
     "session_code": "closed",
     "source": "Finviz Elite + TradingView Live",
     "bullish": [
@@ -1265,7 +1265,7 @@
       "target20": 1.361,
       "target30": 1.613,
       "sector": "Process Industries",
-      "scanned_at": "01:51 PM",
+      "scanned_at": "02:07 PM",
       "news": [
         {
           "title": "ارتفعت شركة Connexa Sports Technologies بنسبة 32% بعد ساعات العمل في استثمار بقيمة 100 مليون دولار في سلسلة الكتل وإعادة تسمية العلامة التجارية إلى AiRWA",
@@ -1341,7 +1341,7 @@
       "target20": 0.772,
       "target30": 0.915,
       "sector": "Commercial Services",
-      "scanned_at": "01:51 PM",
+      "scanned_at": "02:07 PM",
       "news": [
         {
           "title": "ستقوم FCHL بتوحيد الأسهم في 3 ديسمبر 2026",
@@ -1416,7 +1416,7 @@
       "target20": 0.73,
       "target30": 0.866,
       "sector": "Health Technology",
-      "scanned_at": "01:51 PM",
+      "scanned_at": "02:07 PM",
       "news": [
         {
           "title": "شركة Purple Biotech ستقدم بيانات ما قبل السريرية جديدة من منصة CAPTN-3 للأجسام المضادة ثلاثية النوعية في المؤتمر السنوي للجمعية الأوروبية لعلم الأورام الطبية والأورام المناعية (ESMO-IO) لعام 2025",
@@ -1491,7 +1491,7 @@
       "target20": 6.909,
       "target30": 8.189,
       "sector": "Health Technology",
-      "scanned_at": "01:51 PM",
+      "scanned_at": "02:07 PM",
       "news": [],
       "short_avail": "150K",
       "short_avail_num": 150000,
@@ -1542,7 +1542,7 @@
       "target20": 3.015,
       "target30": 3.573,
       "sector": "Technology Services",
-      "scanned_at": "01:51 PM",
+      "scanned_at": "02:07 PM",
       "news": [
         {
           "title": "تطلق OpenReel تقنية OpenReel AI لتحويل التسجيلات الموجودة إلى فيديو نهائي خاص بالعلامة التجارية",
@@ -1811,6 +1811,33 @@
   ],
   "news": [
     {
+      "symbol": "ACHR",
+      "title": "أين ستكون شركة آرتشر للطيران خلال 3 سنوات؟",
+      "title_en": "Where Will Archer Aviation Be in 3 Years?",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 01:35 PM",
+      "link": "https://www.fool.com/investing/2026/12/19/where-will-archer-aviation-be-in-3-years/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "MNTN",
+      "title": "روزن، أول شركة إيداع، تشجع مستثمري شركة MNTN, Inc. على الحصول على المشورة قبل الموعد النهائي المهم في الدعوى الجماعية للأوراق المالية التي رفعتها الشركة لأول مرة - MNTN",
+      "title_en": "ROSEN, THE FIRST FILING FIRM, Encourages MNTN, Inc. Investors to Secure Counsel Before Important Deadline in Securities Class Action First Filed by the Firm - MNTN",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-19 | 01:29 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/19/3424772/673/en/rosen-the-first-filing-firm-encourages-mntn-inc-investors-to-secure-counsel-before-important-deadline-in-securities-class-action-first-filed-by-the-firm-mntn.html"
+    },
+    {
+      "symbol": "NVDA",
+      "title": "أسهم Nvidia: استثمار 10,000 دولار أمريكي اليوم سيعادل هذا المبلغ بحلول نهاية عام 2027، وفقًا لوول ستريت",
+      "title_en": "Nvidia Stock: $10,000 Invested Today Will Be Worth This Much by Year-End 2027, According to Wall Street",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 01:12 PM",
+      "link": "https://www.fool.com/investing/2026/12/19/nvidia-stock-worth-this-much-by-year-end-2027-wall-street/?source=iedfolrf0000001"
+    },
+    {
       "symbol": "AMZN",
       "title": "يمتلك ملياردير شركة Palantir Peter Thiel نسبة 62% من محفظته مقسمة بين أسهم شركة Mega-Cap AI وصندوق مؤشر AI",
       "title_en": "Palantir Billionaire Peter Thiel Has 62% of His Portfolio Split Between a Mega-Cap AI Stock and an AI Index Fund",
@@ -2007,33 +2034,6 @@
       "publisher": "GlobeNewswire Inc.",
       "published_at": "2026-12-19 | 09:27 AM",
       "link": "https://www.globenewswire.com/news-release/2026/12/19/3424767/0/en/vesper-launches-remote-desktop-app-for-mac-that-controls-claude-code-and-codex-from-an-iphone.html"
-    },
-    {
-      "symbol": "BAER",
-      "title": "3 نقاط أساسية يجب أن يعرفها المستثمرون عن أسهم Bridger Aerospace",
-      "title_en": "3 Key Takeaways Investors Should Know About Bridger Aerospace Stock",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 09:15 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/19/3-key-takeaways-investors-should-know-about-bridger-aerospace-stock/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "VOO",
-      "title": "لقد فعلت سوق الأوراق المالية شيئا مرتين في شهر واحد. وقد تمكنت من تحقيق ذلك في 9 فترات سابقة فقط خلال الـ 99 عامًا الماضية. التاريخ يقول ما يلي عادة.",
-      "title_en": "The Stock Market Has Done Something Twice in a Month. It Had Managed That in Only 9 Earlier Stretches of the Past 99 Years. History Says What Usually Follows.",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 08:03 AM",
-      "link": "https://www.fool.com/investing/2026/12/19/the-stock-market-has-done-something-twice-in-a-month-it-had-managed-that-in-only-9-earlier-stretches-of-the-past-99-years-history-says-what-usually-follows/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "AMZN",
-      "title": "3 أسهم ضخمة ستحتفظ بها على مدار العشرين عامًا القادمة",
-      "title_en": "3 Monster Stocks to Hold for the Next 20 Years",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 07:30 AM",
-      "link": "https://www.fool.com/investing/2026/12/18/3-monster-stocks-to-hold-for-the-next-20-years/?source=iedfolrf0000001"
     }
   ],
   "ipos": [
