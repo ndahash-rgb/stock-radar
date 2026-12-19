@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>رادار الارتكاز والزخم — النخبة v5.1</title>
+  <title>رادار الارتكاز والزخم — النخبة v5.2</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
@@ -419,6 +419,44 @@
       background: rgba(34, 197, 94, 0.14); border: 1px solid rgba(34, 197, 94, 0.32);
       padding: 1px 8px; border-radius: 999px;
     }
+    /* Stale Data Critical Warning Banner & Source Health Strip */
+    #stale-data-banner {
+      display: none; margin-top: 12px;
+      background: linear-gradient(135deg, rgba(185, 28, 28, 0.94), rgba(127, 29, 29, 0.96));
+      border: 2px solid #f87171; border-radius: 14px; padding: 13px 18px;
+      color: #fff; font-weight: 900; font-size: 0.93rem;
+      box-shadow: 0 12px 30px rgba(239, 68, 68, 0.35);
+      align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .source-health-bar {
+      margin-top: 10px; background: rgba(15, 23, 42, 0.82);
+      border: 1px solid var(--border); border-radius: 12px; padding: 7px 13px;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 0.76rem;
+    }
+    .sh-chip {
+      background: var(--bg-elev); border: 1px solid rgba(148, 163, 184, 0.18);
+      padding: 2px 9px; border-radius: 999px; display: inline-flex; align-items: center; gap: 5px;
+      color: var(--txt-sub); font-weight: 700;
+    }
+    .sh-chip.sh-err { border-color: rgba(239, 68, 68, 0.48); background: rgba(239, 68, 68, 0.14); color: #fecaca; }
+    .sh-chip.sh-deg { border-color: rgba(245, 158, 11, 0.48); background: rgba(245, 158, 11, 0.14); color: #fde68a; }
+
+    /* Execution Journal Strip & Buttons */
+    .exec-btn {
+      font-family: inherit; font-size: 0.75rem; font-weight: 800;
+      padding: 4px 10px; border-radius: 8px; cursor: pointer;
+      border: 1px solid rgba(148, 163, 184, 0.3); background: rgba(30, 41, 59, 0.75); color: #e2e8f0;
+      white-space: nowrap;
+    }
+    .exec-btn:hover { border-color: var(--accent); background: #334155; }
+    .exec-btn.exec-done { background: rgba(34, 197, 94, 0.18); border-color: rgba(34, 197, 94, 0.45); color: #86efac; }
+    .exec-btn.exec-skip { background: rgba(148, 163, 184, 0.14); border-color: rgba(148, 163, 184, 0.3); color: #94a3b8; }
+    .real-vs-paper-box {
+      margin-bottom: 12px; background: linear-gradient(135deg, rgba(14, 165, 233, 0.12), rgba(15, 23, 42, 0.94));
+      border: 1px solid rgba(56, 189, 248, 0.36); border-radius: 13px; padding: 11px 15px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      font-size: 0.83rem;
+    }
   </style>
 </head>
 <body class="vault-locked">
@@ -443,7 +481,7 @@
       <div class="brand-wrap">
         <h1 class="brand-title">
           <span>📡 رادار الارتكاز والزخم</span>
-          <span class="version-pill">النخبة v5.1 • المحاسبة المدققة</span>
+          <span class="version-pill">النخبة v5.2 • الرصد والأمان الكامل</span>
         </h1>
         <div class="meta-strip">
           <span><span class="live-dot"></span> التحديث: <b id="lbl-updated">جاري الاتصال...</b></span>
@@ -459,6 +497,13 @@
         <button type="button" class="btn" id="btn-lock-now" title="قفل فوري للواجهة">🔒 قفل</button>
       </div>
     </header>
+
+    <div id="stale-data-banner" role="alert">
+      <span id="stale-data-msg">⛔ تحذير: البيانات متأخرة — لا تتداول حتى يعود البث الحي!</span>
+      <button type="button" class="btn" id="btn-stale-retry" style="background:#fff;color:#991b1b;border:none;">🔄 إعادة الاتصال الآن</button>
+    </div>
+
+    <div class="source-health-bar" id="source-health-strip" style="display:none;"></div>
 
     <section id="ipo-watch-bar">
       <div class="ipo-bar-inner">
@@ -504,7 +549,7 @@
 
     <section class="tab-panel" id="tab-gemini">
       <div class="filter-bar">
-        <div style="font-weight:800;font-size:0.9rem;color:#e9d5ff;">⚔️ التحدي المباشر: مسارات ناصر الثلاثة ضد قناص جيميناي v5.1 ($1,000 لكل صفقة مغلقة)</div>
+        <div style="font-weight:800;font-size:0.9rem;color:#e9d5ff;">⚔️ التحدي المباشر: مسارات ناصر الثلاثة ضد قناص جيميناي v5.2 ($1,000 لكل صفقة مغلقة)</div>
         <div class="pill-group" id="duel-scope-filters">
           <button type="button" class="filter-pill active" data-scope="all">منذ بداية التحدي</button>
           <button type="button" class="filter-pill" data-scope="today">جلسة اليوم فقط</button>
@@ -571,7 +616,8 @@
         </div>
       </div>
 
-      <div class="forecast-box" style="margin-bottom:12px;border-right-color:#f59e0b;">⚖️ <b>معيار المحاسبة المتحفظة v5.1 (ابتداءً من الاثنين 2026-12-21):</b> يحتسب فجوات الوقف بالسعر الفعلي <code>min(open, stop)</code>، ويغلق صفقات السوق الرسمي عند جرس الإغلاق (4:00م NY)، ويخصم السبريد والانزلاق افتراضياً، ويقسم نسبة النجاح على كامل الصفقات المغلقة — اعتبر المرحلة الأولى تقييماً ورقياً حتى اكتمال عينة كافية لكل مسار.</div>
+      <div class="forecast-box" style="margin-bottom:12px;border-right-color:#f59e0b;">⚖️ <b>معيار المحاسبة المتحفظة والرصد v5.2 (ابتداءً من الاثنين 2026-12-21):</b> يحتسب فجوات الوقف بالسعر الفعلي <code>min(open, stop)</code>، ويغلق صفقات السوق الرسمي عند جرس الإغلاق (4:00م NY)، ويخصم السبريد والانزلاق افتراضياً، ويقسم نسبة النجاح على كامل الصفقات المغلقة — اعتبر المرحلة الأولى تقييماً ورقياً حتى اكتمال عينة كافية لكل مسار.</div>
+      <div id="real-vs-paper-strip" class="real-vs-paper-box"></div>
       <div id="perf-kpis" class="kpi-grid"></div>
       <div id="perf-table-container" class="table-box"></div>
     </section>
@@ -666,6 +712,48 @@
       </div>
     </div>
   </div>
+
+  <div class="modal-backdrop" id="exec-journal-modal">
+    <div class="modal-box" style="max-width:480px;">
+      <div class="modal-head">
+        <strong id="exec-modal-title">✍️ تسجيل التنفيذ الفعلي للصفقة</strong>
+        <button type="button" class="btn" id="btn-close-exec-modal">✕</button>
+      </div>
+      <div class="modal-body" style="display:flex;flex-direction:column;gap:11px;font-size:0.85rem;">
+        <div class="txt-muted" id="exec-modal-sub">قارن تنفيذك الحقيقي في الوسيط بإشارة الرادار الورقية لقياس تكلفة السبريد والتأخير الفعلي.</div>
+        <input type="hidden" id="exec-key-input" />
+        <div style="display:flex;gap:10px;">
+          <label style="flex:1;background:var(--bg-elev);padding:8px 10px;border-radius:9px;cursor:pointer;display:flex;align-items:center;gap:6px;">
+            <input type="radio" name="exec-status-rad" value="executed" checked />
+            <span class="txt-green">✅ نفّذت فعلياً</span>
+          </label>
+          <label style="flex:1;background:var(--bg-elev);padding:8px 10px;border-radius:9px;cursor:pointer;display:flex;align-items:center;gap:6px;">
+            <input type="radio" name="exec-status-rad" value="skipped" />
+            <span class="txt-muted">⏭️ لم أنفّذ</span>
+          </label>
+        </div>
+        <div id="exec-prices-wrap" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <label>سعر دخولي الفعلي ($):
+            <input type="number" step="0.0001" id="exec-actual-entry" class="search-input" style="width:100%;margin-top:4px;" />
+          </label>
+          <label>سعر خروجي الفعلي ($ اختياري):
+            <input type="number" step="0.0001" id="exec-actual-exit" class="search-input" style="width:100%;margin-top:4px;" placeholder="يُترك فارغاً إن كانت مفتوحة" />
+          </label>
+        </div>
+        <label>مبلغ الصفقة الفعلي ($):
+          <input type="number" step="50" id="exec-actual-size" class="search-input" style="width:100%;margin-top:4px;" value="1000" />
+        </label>
+        <label>ملاحظة (سبب التجاوز / السبريد / الانزلاق):
+          <input type="text" id="exec-note-input" class="search-input" style="width:100%;margin-top:4px;text-transform:none;" placeholder="مثال: سبريد 2% أو تأخرت 20 ثانية..." />
+        </label>
+        <div style="display:flex;justify-content:space-between;gap:8px;margin-top:6px;">
+          <button type="button" class="btn" id="btn-delete-exec" style="color:#fca5a5;">🗑 مسح التسجيل</button>
+          <button type="button" class="btn btn-primary" id="btn-save-exec">💾 حفظ في سجلي</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <input type="file" id="exec-import-file" accept="application/json" style="display:none;" />
 
   <script>
   (function () {
@@ -827,10 +915,12 @@
     };
 
     const CLEAN_PERF_START = '2026-12-21';
-    const ACCEPTED_ACCT_VERS = { 'v5.1': true };
+    const ACCEPTED_ACCT_VERS = { 'v5.1': true, 'v5.2': true };
     let appData = null;
+    const EXEC_JOURNAL_KEY = '__sr_v52_exec_journal';
     let lastGithubEtag = '';
     let ghRateLimitResetMs = 0;
+    let consecutiveFetchErrors = 0;
     let countdown = REFRESH_INTERVAL_SEC;
     let radarTrackFilter = 'all';
     let duelScope = 'all';
@@ -995,6 +1085,7 @@
       }
 
       if (loaded && typeof loaded === 'object') {
+        consecutiveFetchErrors = 0;
         const prevUpd = appData ? appData.updated_at : null;
         appData = loaded;
         renderAll();
@@ -1002,10 +1093,98 @@
           showToast('✅ تم تحديث بيانات الرادار (' + loaded.updated_at + ')');
         }
         return loaded;
-      } else if (!silent) {
-        showToast('⚠️ تعذر قراءة data.json حالياً', true);
+      } else {
+        consecutiveFetchErrors++;
+        updateStaleDataBanner();
+        if (!silent) showToast('⚠️ تعذر قراءة data.json حالياً', true);
       }
       return null;
+    }
+
+    function loadExecJournal() {
+      try { return JSON.parse(localStorage.getItem(EXEC_JOURNAL_KEY) || '{}') || {}; } catch (e) { return {}; }
+    }
+    function saveExecJournal(mapObj) {
+      try { localStorage.setItem(EXEC_JOURNAL_KEY, JSON.stringify(mapObj || {})); } catch (e) {}
+    }
+    function makeExecKey(sym, nyDate, track) {
+      return String(sym || '').toUpperCase() + '|' + String(nyDate || (appData && appData.ny_date) || '') + '|' + String(track || 'momentum');
+    }
+    function renderExecButtonHtml(sym, nyDate, track, radarEntry, radarCurr) {
+      const k = makeExecKey(sym, nyDate, track);
+      const rec = loadExecJournal()[k];
+      const attrs = 'data-exec-key="' + esc(k) + '" data-exec-sym="' + esc(sym) + '" data-exec-entry="' + esc(radarEntry ?? '') + '" data-exec-curr="' + esc(radarCurr ?? '') + '"';
+      if (rec && rec.status === 'executed') {
+        return '<button type="button" class="exec-btn exec-done" ' + attrs + '>✅ نفّذت ' + fmtPx(rec.actual_entry) + '</button>';
+      }
+      if (rec && rec.status === 'skipped') {
+        return '<button type="button" class="exec-btn exec-skip" ' + attrs + '>⏭️ لم أنفّذ</button>';
+      }
+      return '<button type="button" class="exec-btn" ' + attrs + '>✍️ تسجيلي</button>';
+    }
+
+    function updateStaleDataBanner() {
+      const banner = document.getElementById('stale-data-banner');
+      const msgEl = document.getElementById('stale-data-msg');
+      if (!banner || !msgEl) return;
+      if (!appData) {
+        if (consecutiveFetchErrors >= 2) {
+          banner.style.display = 'flex';
+          msgEl.textContent = '⛔ تحذير حرج: تعذر الاتصال بملف البيانات — لا تتداول حتى يعود البث الحي!';
+        }
+        return;
+      }
+      const sessCode = appData.session_code || (String(appData.session || '').indexOf('مغلق') !== -1 ? 'closed' : 'regular');
+      const warnLim = Number(appData.stale_warn_after_sec || 240);
+      const updTs = Number(appData.updated_ts || 0);
+      const ageSec = updTs > 0 ? Math.max(0, Math.floor(Date.now() / 1000 - updTs)) : 0;
+
+      if (consecutiveFetchErrors >= 3) {
+        banner.style.display = 'flex';
+        msgEl.textContent = '⛔ تحذير حرج: انقطع تحديث البيانات (' + consecutiveFetchErrors + ' محاولات فاشلة) — لا تتداول على إشارات متجمدة!';
+      } else if (sessCode !== 'closed' && updTs > 0 && ageSec >= warnLim) {
+        const mins = (ageSec / 60).toFixed(1);
+        banner.style.display = 'flex';
+        msgEl.textContent = '⛔ تحذير حرج: البيانات متأخرة منذ ' + mins + ' دقيقة — لا تتداول على هذه الإشارات حتى يعود مسح السيرفر الحي!';
+      } else {
+        banner.style.display = 'none';
+      }
+    }
+
+    function renderSourceHealthStrip() {
+      const strip = document.getElementById('source-health-strip');
+      if (!strip || !appData || !appData.source_health) return;
+      const sh = appData.source_health;
+      const labels = {
+        finviz_elite: 'Finviz Elite',
+        polygon: 'Polygon',
+        yahoo_yf: 'Yahoo 1m/5m',
+        sec_edgar: 'SEC EDGAR',
+        ibkr_ftp: 'IBKR Short',
+        tradingview: 'TradingView',
+        translator: 'المترجم'
+      };
+      const chips = [];
+      Object.keys(labels).forEach(function (k) {
+        const item = sh[k];
+        if (!item) return;
+        const okN = Number(item.ok || 0);
+        const erN = Number(item.err || 0);
+        if (okN === 0 && erN === 0 && (k === 'translator' || k === 'tradingview')) return;
+        let dot = '⚪', cls = 'sh-chip';
+        if (item.status === 'ok') { dot = '🟢'; }
+        else if (item.status === 'degraded') { dot = '🟡'; cls = 'sh-chip sh-deg'; }
+        else if (item.status === 'down') { dot = '🔴'; cls = 'sh-chip sh-err'; }
+        const cntTxt = erN > 0 ? (' (' + okN + '✓/' + erN + '✗)') : (okN > 0 ? (' (' + okN + ')') : '');
+        const titleTxt = item.last_error ? ('آخر خطأ: ' + item.last_error) : 'سليم';
+        chips.push('<span class="' + cls + '" title="' + esc(titleTxt) + '">' + dot + ' ' + labels[k] + cntTxt + '</span>');
+      });
+      if (chips.length) {
+        strip.style.display = 'flex';
+        strip.innerHTML = '<b style="color:var(--txt-muted);">صحة المصادر:</b>' + chips.join('');
+      } else {
+        strip.style.display = 'none';
+      }
     }
 
     function estimateSlippagePct(h) {
@@ -1080,7 +1259,7 @@
     function calcStatsForBook(list) {
       let total = 0, closed = 0, active = 0, wins = 0, losses = 0;
       let t1 = 0, t2 = 0, t3 = 0, locks = 0, neutrals = 0, stops = 0, softLosses = 0;
-      let grossProfitUsd = 0, grossLossUsd = 0, netClosedUsd = 0, closedPctSum = 0;
+      let grossProfitUsd = 0, grossLossUsd = 0, netClosedUsd = 0, closedPctSum = 0, maeSum = 0, worstMaePct = 0;
       const chronClosedPnl = [];
 
       const ordered = (list || []).slice().sort(function (a, b) {
@@ -1097,6 +1276,9 @@
         const out = classifyHistoryOutcome(h);
         const effPct = effectiveChangePct(h);
         const pnlUsd = (effPct / 100.0) * TRADE_SIZE_USD;
+        const maeVal = Math.min(0, Number(h.min_pct || 0));
+        maeSum += maeVal;
+        if (maeVal < worstMaePct) worstMaePct = maeVal;
         netClosedUsd += pnlUsd;
         closedPctSum += effPct;
         chronClosedPnl.push(pnlUsd);
@@ -1150,6 +1332,8 @@
         avgWinUsd: avgWinUsd,
         avgLossUsd: avgLossUsd,
         maxDdUsd: Math.round(maxDdUsd),
+        avgMaePct: closed > 0 ? (maeSum / closed).toFixed(1) : '0.0',
+        worstMaePct: worstMaePct.toFixed(1),
         profitFactor: profitFactor
       };
     }
@@ -1266,7 +1450,10 @@
           (s.forecast ? '<div class="forecast-box">' + esc(s.forecast) + '</div>' : '') +
           newsHtml +
           '<div class="card-footer">' +
-            '<button type="button" class="btn" data-inspect="' + tvSym + '" style="padding:5px 11px;font-size:0.78rem;">📈 الشارت والفحص اللحظي</button>' +
+            '<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">' +
+              '<button type="button" class="btn" data-inspect="' + tvSym + '" style="padding:5px 11px;font-size:0.78rem;">📈 الشارت</button>' +
+              renderExecButtonHtml(s.symbol, appData && appData.ny_date, trk, s.entry, s.price) +
+            '</div>' +
             '<a href="https://www.tradingview.com/chart/?symbol=' + encodeURIComponent(tvSym) + '" target="_blank" rel="noopener" style="font-size:0.78rem;font-weight:700;">TradingView ↗</a>' +
           '</div>' +
         '</article>'
@@ -1279,6 +1466,8 @@
       document.getElementById('lbl-session').textContent = appData.session || '—';
       document.getElementById('lbl-cb').style.display = appData.circuit_breaker_aplus ? 'inline-block' : 'none';
       document.getElementById('chk-slippage').checked = applySlippage;
+      updateStaleDataBanner();
+      renderSourceHealthStrip();
 
       const ipoWatch = appData.ipo_watch || [];
       const ipoBar = document.getElementById('ipo-watch-bar');
@@ -1372,7 +1561,7 @@
 
       document.getElementById('challenge-scoreboard').innerHTML =
         duelCardHtml('🎯 مسارات ناصر الثلاثة', 'duel-user', uSt) +
-        duelCardHtml('🤖 قناص جيميناي الثلاثي v5.1', 'duel-ai', aSt);
+        duelCardHtml('🤖 قناص جيميناي الثلاثي v5.2', 'duel-ai', aSt);
 
       const box = document.getElementById('gemini-cards-container');
       box.innerHTML = aiStocks.length
@@ -1396,7 +1585,7 @@
       const cntEl = document.getElementById('cnt-gref');
       if (!ref) {
         cntEl.textContent = '—';
-        body.innerHTML = '<div class="empty-state">بانتظار أول مسحة من <b>scanner.py (v5.1)</b> لتوليد السجل المرجعي التشخيصي.</div>';
+        body.innerHTML = '<div class="empty-state">بانتظار أول مسحة من <b>scanner.py (v5.2)</b> لتوليد السجل المرجعي التشخيصي.</div>';
         return;
       }
 
@@ -1407,7 +1596,7 @@
 
       const rejEntries = Object.entries(fn.rejected_by_reason || {}).sort(function (a, b) { return b[1] - a[1]; });
       let html = '<div class="meta-pills-bar">';
-      html += '<span class="meta-pill">المحرّك: <b>' + esc(ref.engine_version || 'v5.1') + '</b></span>';
+      html += '<span class="meta-pill">المحرّك: <b>' + esc(ref.engine_version || 'v5.2') + '</b></span>';
       html += '<span class="meta-pill">Finviz Elite: <b>' + (feeds.finviz_elite ? '🟢 متصل' : '⚪ غير مفعل') + '</b></span>';
       html += '<span class="meta-pill">Polygon Starter: <b>' + (feeds.polygon_starter ? '🟢 متصل (تأخير شموع 15د)' : '⚪ غير مفعل') + '</b></span>';
       html += '<span class="meta-pill">TradingView: <b>' + esc(formatTvFeedBadge(feeds)) + '</b></span>';
@@ -1490,6 +1679,51 @@
         });
         html += '</tbody></table></div>';
       }
+      const edge = ref.edge_telemetry || {};
+      const cohorts = edge.cohorts || [];
+      if (cohorts.length) {
+        html += '<h3 style="margin:18px 0 8px;font-size:0.96rem;color:#4ade80;">🧪 قياس الميزة الحقيقية: المختارون مقابل المرفوضين ومرجع أعلى RVOL (ملف ' + esc(edge.log_file || 'logs') + ' • ' + esc(edge.total_tracked_today ?? 0) + ' مرشح اليوم)</h3>';
+        html += '<div class="table-box"><table class="data-tbl"><thead><tr>';
+        html += '<th>الشريحة</th><th>عدد المرشحين اليوم</th><th>متوسط +15 دقيقة</th><th>متوسط +30 دقيقة</th><th>متوسط +60 دقيقة</th>';
+        html += '</tr></thead><tbody>';
+        cohorts.forEach(function (c) {
+          const f15 = c.avg_15m != null ? (fmtSignedPct(c.avg_15m, 2) + ' (' + c.n_15m + ')') : 'بانتظار النضج';
+          const f30 = c.avg_30m != null ? (fmtSignedPct(c.avg_30m, 2) + ' (' + c.n_30m + ')') : 'بانتظار النضج';
+          const f60 = c.avg_60m != null ? (fmtSignedPct(c.avg_60m, 2) + ' (' + c.n_60m + ')') : 'بانتظار النضج';
+          html += '<tr><td><b>' + esc(c.cohort) + '</b></td><td>' + esc(c.count) + '</td>';
+          html += '<td class="' + (c.avg_15m > 0 ? 'txt-green' : (c.avg_15m < 0 ? 'txt-red' : 'txt-muted')) + '">' + esc(f15) + '</td>';
+          html += '<td class="' + (c.avg_30m > 0 ? 'txt-green' : (c.avg_30m < 0 ? 'txt-red' : 'txt-muted')) + '">' + esc(f30) + '</td>';
+          html += '<td class="' + (c.avg_60m > 0 ? 'txt-green' : (c.avg_60m < 0 ? 'txt-red' : 'txt-muted')) + '">' + esc(f60) + '</td></tr>';
+        });
+        html += '</tbody></table></div>';
+      }
+
+      const sBuckets = edge.score_buckets || [];
+      if (sBuckets.length) {
+        html += '<h3 style="margin:18px 0 8px;font-size:0.95rem;color:#e9d5ff;">📐 معايرة فئات الدرجة (هل A+ يتفوق فعلاً على A؟)</h3>';
+        html += '<div class="table-box"><table class="data-tbl"><thead><tr><th>فئة النقاط</th><th>صفقات مغلقة</th><th>نسبة النجاح</th><th>متوسط عائد الصفقة</th><th>متوسط حركة +30د للمرشحين</th></tr></thead><tbody>';
+        sBuckets.forEach(function (b) {
+          html += '<tr><td><b>' + esc(b.bucket) + '</b></td><td>' + esc(b.closed_trades) + '</td>';
+          html += '<td class="txt-cyan">' + (b.win_rate_pct != null ? esc(b.win_rate_pct) + '%' : '—') + '</td>';
+          html += '<td class="' + (b.avg_trade_pct > 0 ? 'txt-green' : (b.avg_trade_pct < 0 ? 'txt-red' : 'txt-muted')) + '">' + (b.avg_trade_pct != null ? fmtSignedPct(b.avg_trade_pct, 2) : '—') + '</td>';
+          html += '<td class="' + (b.avg_30m_pct > 0 ? 'txt-green' : (b.avg_30m_pct < 0 ? 'txt-red' : 'txt-muted')) + '">' + (b.avg_30m_pct != null ? (fmtSignedPct(b.avg_30m_pct, 2) + ' (' + b.fwd_30m_n + ')') : '—') + '</td></tr>';
+        });
+        html += '</tbody></table></div>';
+      }
+
+      const fAudit = edge.filter_audit || [];
+      if (fAudit.length) {
+        html += '<h3 style="margin:18px 0 8px;font-size:0.95rem;color:#fca5a5;">🛡️ تدقيق كفاءة فلاتر الرفض (ماذا حدث للأسهم بعد استبعادها؟)</h3>';
+        html += '<div class="table-box"><table class="data-tbl"><thead><tr><th>فلتر الاستبعاد</th><th>عدد المستبعدين</th><th>متوسط حركة +30د بعد الرفض</th><th>متوسط حركة +60د بعد الرفض</th><th>نسبة الحماية من الهبوط (<=0%)</th></tr></thead><tbody>';
+        fAudit.forEach(function (fa) {
+          html += '<tr><td><b>' + esc(REASON_AR[fa.reason_code] || fa.reason_code) + '</b></td><td>' + esc(fa.rejected_count) + '</td>';
+          html += '<td class="' + (fa.avg_30m_pct > 0 ? 'txt-amber' : 'txt-green') + '">' + (fa.avg_30m_pct != null ? (fmtSignedPct(fa.avg_30m_pct, 2) + ' (' + fa.n_30m + ')') : 'بانتظار 30د') + '</td>';
+          html += '<td>' + (fa.avg_60m_pct != null ? (fmtSignedPct(fa.avg_60m_pct, 2) + ' (' + fa.n_60m + ')') : 'بانتظار 60د') + '</td>';
+          html += '<td class="txt-cyan">' + (fa.saved_from_drop_pct != null ? (esc(fa.saved_from_drop_pct) + '%') : '—') + '</td></tr>';
+        });
+        html += '</tbody></table></div>';
+      }
+
       body.innerHTML = html;
     }
 
@@ -1541,13 +1775,48 @@
       const pnlStr = (st.netUsd >= 0 ? '+$' : '-$') + Math.abs(st.netUsd);
       const expCls = Number(st.expectancyPct) >= 0 ? 'txt-green' : 'txt-red';
 
+      // مقارنة التنفيذ الحقيقي للمستخدم بالرادار الورقي
+      const jMap = loadExecJournal();
+      let execCount = 0, skipCount = 0, realPnlSum = 0, paperMatchedPnlSum = 0, slipDiffPctSum = 0;
+      rows.forEach(function (h) {
+        const k = makeExecKey(h.symbol, h.ny_date || h.date, h.track);
+        const rec = jMap[k];
+        if (!rec) return;
+        if (rec.status === 'skipped') { skipCount++; return; }
+        if (rec.status === 'executed' && rec.actual_entry > 0) {
+          execCount++;
+          const aEntry = Number(rec.actual_entry);
+          const aExit = Number(rec.actual_exit || h.current_price || aEntry);
+          const aSize = Number(rec.actual_size || TRADE_SIZE_USD);
+          const aRetPct = ((aExit - aEntry) / aEntry) * 100.0;
+          const pRetPct = effectiveChangePct(h);
+          realPnlSum += (aRetPct / 100.0) * aSize;
+          paperMatchedPnlSum += (pRetPct / 100.0) * aSize;
+          slipDiffPctSum += (aRetPct - Number(h.change_pct || 0));
+        }
+      });
+      const rvpBox = document.getElementById('real-vs-paper-strip');
+      if (rvpBox) {
+        const avgRealSlip = execCount > 0 ? (slipDiffPctSum / execCount).toFixed(2) : '0.00';
+        const rPnlStr = (realPnlSum >= 0 ? '+$' : '-$') + Math.abs(Math.round(realPnlSum));
+        const pPnlStr = (paperMatchedPnlSum >= 0 ? '+$' : '-$') + Math.abs(Math.round(paperMatchedPnlSum));
+        rvpBox.innerHTML =
+          '<div>💼 <b>سجل تنفيذي الحقيقي مقابل الورقي:</b> نفّذت <b>' + execCount + '</b> | تجاوزت <b>' + skipCount + '</b>' +
+          (execCount > 0 ? (' • صافي محفظتي: <b class="' + (realPnlSum >= 0 ? 'txt-green' : 'txt-red') + '">' + rPnlStr + '</b> مقابل الورقي: <b>' + pPnlStr + '</b> • فرق التنفيذ والسبريد الفعلي: <b class="txt-amber">' + fmtSignedPct(avgRealSlip, 2) + '</b>') : ' • <span class="txt-muted">اضغط «✍️ تسجيلي» على أي صفقة لتسجيل سعر تعبئتك الفعلي</span>') +
+          '</div>' +
+          '<div style="display:flex;gap:6px;">' +
+            '<button type="button" class="exec-btn" id="btn-export-exec-json">💾 حفظ سجلي</button>' +
+            '<button type="button" class="exec-btn" id="btn-import-exec-json">📂 استعادة</button>' +
+          '</div>';
+      }
+
       document.getElementById('perf-kpis').innerHTML =
         '<div class="kpi-card"><div class="kpi-lbl">صافي المغلق ($1,000/صفقة)</div><div class="kpi-val ' + pnlCls + '">' + pnlStr + '</div></div>' +
         '<div class="kpi-card"><div class="kpi-lbl">نسبة النجاح (من كل المغلق)</div><div class="kpi-val txt-cyan">' + st.winRate + '% <span style="font-size:0.74rem;color:var(--txt-muted)">(' + st.wins + 'ر / ' + st.losses + 'خ / ' + st.neutrals + 'ت)</span></div></div>' +
         '<div class="kpi-card"><div class="kpi-lbl">معامل الربح (Profit Factor)</div><div class="kpi-val txt-amber">' + st.profitFactor + '</div></div>' +
         '<div class="kpi-card"><div class="kpi-lbl">متوسط الصفقة (Expectancy)</div><div class="kpi-val ' + expCls + '">' + fmtSignedPct(st.expectancyPct, 2) + ' (' + (st.expectancyUsd >= 0 ? '+$' : '-$') + Math.abs(st.expectancyUsd) + ')</div></div>' +
         '<div class="kpi-card"><div class="kpi-lbl">متوسط الربح / الخسارة</div><div class="kpi-val"><span class="txt-green">+$' + st.avgWinUsd + '</span> <span class="txt-muted">/</span> <span class="txt-red">-$' + st.avgLossUsd + '</span></div></div>' +
-        '<div class="kpi-card"><div class="kpi-lbl">أقصى تراجع (Max DD)</div><div class="kpi-val txt-red">-$' + st.maxDdUsd + '</div></div>' +
+        '<div class="kpi-card"><div class="kpi-lbl">أقصى تراجع / متوسط MAE</div><div class="kpi-val txt-red">-$' + st.maxDdUsd + ' <span style="font-size:0.74rem;color:var(--txt-muted)">(' + st.avgMaePct + '%)</span></div></div>' +
         '<div class="kpi-card"><div class="kpi-lbl">🥇 هـ1 / 🥈 هـ2 / 🥉 هـ3 / 🔒 ربح</div><div class="kpi-val txt-green">' + st.t1 + ' / ' + st.t2 + ' / ' + st.t3 + ' / ' + st.locks + '</div></div>' +
         '<div class="kpi-card"><div class="kpi-lbl">🛑 وقف / 🔻 إغلاق سالب / 🟢 نشط</div><div class="kpi-val txt-red">' + st.stops + ' / ' + st.softLosses + ' <span class="txt-amber">(' + st.active + ')</span></div></div>';
 
@@ -1558,7 +1827,7 @@
       }
 
       let html = '<table class="data-tbl"><thead><tr>';
-      html += '<th>التاريخ والوقت</th><th>السهم</th><th>المسار</th><th>الجلسة</th><th>الدرجة</th><th>سعر الدخول</th><th>الحالي / الإغلاق</th><th>الوقف المتحرك</th><th>الهدف 1 / 2 / 3</th><th>النتيجة ' + (applySlippage ? '(بعد السبريد)' : '(خام)') + '</th><th>أعلى قمة %</th><th>الحالة</th>';
+      html += '<th>التاريخ والوقت</th><th>السهم</th><th>المسار</th><th>الجلسة</th><th>الدرجة</th><th>سعر الدخول</th><th>الحالي / الإغلاق</th><th>الوقف المتحرك</th><th>الهدف 1 / 2 / 3</th><th>النتيجة ' + (applySlippage ? '(بعد السبريد)' : '(خام)') + '</th><th>أعلى قمة %</th><th>أسوأ هبوط MAE</th><th>الحالة</th><th>تنفيذي الفعلي</th>';
       html += '</tr></thead><tbody>';
 
       rows.forEach(function (h) {
@@ -1582,8 +1851,11 @@
         html += '<td class="txt-amber">' + fmtPx(h.stop) + '</td>';
         html += '<td style="font-size:0.76rem;white-space:nowrap;">' + fmtPx(h.target10) + ' / ' + fmtPx(h.target20) + ' / ' + fmtPx(h.target30) + '</td>';
         html += '<td class="' + chgCls + '" style="white-space:nowrap;">' + fmtSignedPct(chg, 1) + ' (' + usdStr + ')</td>';
+        const maeRow = Math.min(0, Number(h.min_pct || 0));
         html += '<td class="txt-cyan">+' + Number(h.max_pct || 0).toFixed(1) + '%</td>';
+        html += '<td class="' + (maeRow <= -3.0 ? 'txt-red' : 'txt-muted') + '">' + maeRow.toFixed(1) + '%</td>';
         html += '<td><span class="st-pill ' + statusPillClass(out) + '">' + esc(friendlyStatusLabel(h)) + '</span></td>';
+        html += '<td>' + renderExecButtonHtml(h.symbol, h.ny_date || h.date, h.track, refPx, h.current_price) + '</td>';
         html += '</tr>';
       });
       html += '</tbody></table>';
@@ -1596,7 +1868,7 @@
         showToast('لا توجد بيانات لتصديرها في الفلتر الحالي', true);
         return;
       }
-      const headers = ['التاريخ', 'وقت الرصد', 'السهم', 'البورصة', 'المسار', 'الجلسة', 'الدرجة', 'التقييم', 'سعر الدخول', 'السعر الحالي/الإغلاق', 'الوقف', 'الهدف الأول', 'الهدف الثاني', 'الهدف الثالث', 'العائد الخام %', 'العائد بعد السبريد %', 'الربح/الخسارة ($1000)', 'أعلى قمة %', 'الحالة'];
+      const headers = ['التاريخ', 'وقت الرصد', 'السهم', 'البورصة', 'المسار', 'الجلسة', 'الدرجة', 'التقييم', 'سعر الدخول', 'السعر الحالي/الإغلاق', 'الوقف', 'الهدف الأول', 'الهدف الثاني', 'الهدف الثالث', 'العائد الخام %', 'العائد بعد السبريد %', 'الربح/الخسارة ($1000)', 'أعلى قمة %', 'أسوأ هبوط MAE %', 'الحالة', 'تنفيذي الفعلي', 'دخولي الفعلي', 'خروجي الفعلي', 'ملاحظتي'];
       const csvLines = [headers.join(',')];
       rows.forEach(function (h) {
         const rawPct = Number(h.change_pct || 0);
@@ -1621,7 +1893,12 @@
           effPct.toFixed(2) + '%',
           usd,
           Number(h.max_pct || 0).toFixed(2) + '%',
-          friendlyStatusLabel(h)
+          Math.min(0, Number(h.min_pct || 0)).toFixed(2) + '%',
+          friendlyStatusLabel(h),
+          (loadExecJournal()[makeExecKey(h.symbol, h.ny_date || h.date, h.track)] || {}).status || '',
+          (loadExecJournal()[makeExecKey(h.symbol, h.ny_date || h.date, h.track)] || {}).actual_entry || '',
+          (loadExecJournal()[makeExecKey(h.symbol, h.ny_date || h.date, h.track)] || {}).actual_exit || '',
+          (loadExecJournal()[makeExecKey(h.symbol, h.ny_date || h.date, h.track)] || {}).note || ''
         ].map(function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; });
         csvLines.push(cols.join(','));
       });
@@ -1629,7 +1906,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'stock-radar-v5.1-performance-' + (appData.ny_date || 'export') + '.csv';
+      a.download = 'stock-radar-v5.2-performance-' + (appData.ny_date || 'export') + '.csv';
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -1947,7 +2224,101 @@
       if (inp.value.trim()) { openTickerInspector(inp.value.trim()); inp.value = ''; }
     });
 
+    function openExecModal(btnEl) {
+      const k = btnEl.getAttribute('data-exec-key');
+      const sym = btnEl.getAttribute('data-exec-sym') || '';
+      const defEntry = btnEl.getAttribute('data-exec-entry') || '';
+      const defCurr = btnEl.getAttribute('data-exec-curr') || '';
+      const rec = loadExecJournal()[k] || {};
+
+      document.getElementById('exec-key-input').value = k;
+      document.getElementById('exec-modal-title').textContent = '✍️ سجل تنفيذي الحقيقي: ' + sym;
+      const stVal = rec.status === 'skipped' ? 'skipped' : 'executed';
+      document.querySelectorAll('input[name="exec-status-rad"]').forEach(function (r) {
+        r.checked = (r.value === stVal);
+      });
+      document.getElementById('exec-prices-wrap').style.display = stVal === 'skipped' ? 'none' : 'grid';
+      document.getElementById('exec-actual-entry').value = rec.actual_entry !== undefined ? rec.actual_entry : defEntry;
+      document.getElementById('exec-actual-exit').value = rec.actual_exit !== undefined ? rec.actual_exit : (defCurr && Number(defCurr) !== Number(defEntry) ? defCurr : '');
+      document.getElementById('exec-actual-size').value = rec.actual_size || 1000;
+      document.getElementById('exec-note-input').value = rec.note || '';
+      document.getElementById('exec-journal-modal').classList.add('open');
+    }
+
+    document.querySelectorAll('input[name="exec-status-rad"]').forEach(function (r) {
+      r.addEventListener('change', function () {
+        const val = document.querySelector('input[name="exec-status-rad"]:checked').value;
+        document.getElementById('exec-prices-wrap').style.display = val === 'skipped' ? 'none' : 'grid';
+      });
+    });
+
+    document.getElementById('btn-close-exec-modal').addEventListener('click', function () {
+      document.getElementById('exec-journal-modal').classList.remove('open');
+    });
+    document.getElementById('btn-save-exec').addEventListener('click', function () {
+      const k = document.getElementById('exec-key-input').value;
+      if (!k) return;
+      const stVal = document.querySelector('input[name="exec-status-rad"]:checked').value;
+      const j = loadExecJournal();
+      j[k] = {
+        status: stVal,
+        actual_entry: stVal === 'executed' ? Number(document.getElementById('exec-actual-entry').value || 0) : 0,
+        actual_exit: stVal === 'executed' && document.getElementById('exec-actual-exit').value !== '' ? Number(document.getElementById('exec-actual-exit').value) : '',
+        actual_size: Number(document.getElementById('exec-actual-size').value || 1000),
+        note: document.getElementById('exec-note-input').value.trim(),
+        saved_at: new Date().toISOString()
+      };
+      saveExecJournal(j);
+      document.getElementById('exec-journal-modal').classList.remove('open');
+      renderAll();
+      showToast('✅ تم حفظ تنفيذك الفعلي في سجل المتصفح');
+    });
+    document.getElementById('btn-delete-exec').addEventListener('click', function () {
+      const k = document.getElementById('exec-key-input').value;
+      const j = loadExecJournal();
+      delete j[k];
+      saveExecJournal(j);
+      document.getElementById('exec-journal-modal').classList.remove('open');
+      renderAll();
+      showToast('تم مسح التسجيل لهذه الصفقة');
+    });
+
+    document.getElementById('btn-stale-retry').addEventListener('click', function () {
+      countdown = REFRESH_INTERVAL_SEC;
+      fetchRadarData(false, Boolean(getStoredToken()));
+    });
+
+    document.getElementById('exec-import-file').addEventListener('change', function (ev) {
+      const file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function () {
+        try {
+          const parsed = JSON.parse(String(reader.result || '{}'));
+          if (parsed && typeof parsed === 'object') {
+            saveExecJournal(Object.assign(loadExecJournal(), parsed));
+            renderAll();
+            showToast('✅ تمت استعادة سجل التنفيذ الفعلي بنجاح');
+          }
+        } catch (e) {
+          showToast('ملف JSON غير صالح', true);
+        }
+      };
+      reader.readAsText(file);
+      ev.target.value = '';
+    });
+
     document.body.addEventListener('click', function (e) {
+      const execBtn = e.target.closest('[data-exec-key]');
+      if (execBtn) { e.preventDefault(); openExecModal(execBtn); return; }
+      if (e.target.id === 'btn-export-exec-json') {
+        const blob = new Blob([JSON.stringify(loadExecJournal(), null, 2)], { type: 'application/json' });
+        const u = URL.createObjectURL(blob);
+        const a = document.createElement('a'); a.href = u; a.download = 'my-stock-radar-executions.json';
+        document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(u);
+        return;
+      }
+      if (e.target.id === 'btn-import-exec-json') { document.getElementById('exec-import-file').click(); return; }
       const el = e.target.closest('[data-inspect]');
       if (el) { e.preventDefault(); openTickerInspector(el.getAttribute('data-inspect')); }
     });
@@ -1983,7 +2354,7 @@
       fetchRadarData(false, Boolean(tk));
     });
 
-    ['inspector-modal', 'settings-modal'].forEach(function (id) {
+    ['inspector-modal', 'settings-modal', 'exec-journal-modal'].forEach(function (id) {
       document.getElementById(id).addEventListener('click', function (ev) {
         if (ev.target.id === id) {
           ev.currentTarget.classList.remove('open');
@@ -2057,6 +2428,7 @@
         countdown = REFRESH_INTERVAL_SEC;
         fetchRadarData(true, false);
       }
+      if (countdown % 5 === 0) updateStaleDataBanner();
       const lbl = document.getElementById('lbl-countdown');
       if (lbl) lbl.textContent = countdown;
     }, 1000);

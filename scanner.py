@@ -1,4 +1,4 @@
-# Stock Radar Scanner v5.1 — Audited Conservative Accounting & Finviz-Elite 24h Primary Feed Edition (Incremental Trade Accounting, NYSE/Nasdaq Holiday Calendar, Atomic I/O & Daily Cache)
+# Stock Radar Scanner v5.2 — Telemetry, MAE (min_pct), Rejected-Outcome Archive, Source Health & Self-Test Edition (Incremental Trade Accounting, NYSE/Nasdaq Holiday Calendar, Atomic I/O & Daily Cache)
 import os
 import re
 import io
@@ -60,8 +60,10 @@ KSA_TZ = timezone(timedelta(hours=3))
 NY_TZ = ZoneInfo("America/New_York")
 
 PERF_START_DATE = "2026-12-21"  # بدء السجل المحاسبي النظيف v4.8 من أول جلسة تداول (الاثنين 2026-12-21) لعزل الحسابات القديمة
-CURRENT_ACCT_VERSION = "v5.1"   # وسم المحاسبة المتحفظة الموحدة بعد تدقيق Claude + Codex
-ACCEPTED_ACCT_VERSIONS = {"v5.1"}
+CURRENT_ACCT_VERSION = "v5.2"   # وسم المحاسبة المتحفظة + طبقة الرصد والأرشفة (MAE & Rejected Outcomes)
+ACCEPTED_ACCT_VERSIONS = {"v5.1", "v5.2"}
+LOGS_DIR = "logs"
+STALE_DATA_WARN_SEC = 240
 
 # دستور تثبيت المقاعد والتبديل المشروط (Option 1: تثبيت مقاعد المستخدم + تنبيه ترقية A+، وتدوير ذكي مشروط لجيميناي)
 SEAT_INCUBATION_MINS = 20.0          # فترة الحضانة الإلزامية (أول 20 دقيقة يُمنع التبديل أو التنبيه ما دام السهم فوق وقفه)
@@ -178,7 +180,7 @@ MAX_MOMENTUM_RSI = 74.0
 
 # نماذج التخفيف والطروحات السامة في SEC EDGAR (إضافة S-3 و F-3 لطروحات الـ ATM، وحذف RW لأنه سحب تسجيل وليس تخفيفاً)
 SEC_TOXIC_FORMS = {"424B5", "424B3", "424B4", "S-1", "S-1/A", "S-3", "S-3/A", "F-1", "F-1/A", "F-3", "F-3/A", "EFFECT"}
-SEC_USER_AGENT = (os.getenv("SEC_USER_AGENT") or "NasserStockRadar/5.1 (N.dahash@googlemail.com)").strip()
+SEC_USER_AGENT = (os.getenv("SEC_USER_AGENT") or "NasserStockRadar/5.2 (N.dahash@googlemail.com)").strip()
 SEC_HEADERS = {
     "User-Agent": SEC_USER_AGENT,
     "Accept": "application/json"
@@ -232,6 +234,9 @@ _NEWS_CYCLE_CACHE = {}
 _SEC_FILING_TS = {}
 _SEC_CIK_LOADED_TS = 0.0
 _TV_RUNTIME_STATUS = {"ok": False, "modes": set(), "last_ok_ts": 0.0}
+_SOURCE_HEALTH_LOCK = threading.Lock()
+_SOURCE_HEALTH = {}
+_LAST_DAILY_ARCHIVE_TS = 0.0
 HARD_DISQUALIFIED_SYMS = set()
 IPO_TODAY_SYMS = set()
 POLYGON_CONFIRMED_IPO_SYMS = set()
@@ -607,6 +612,63 @@ def parse_finviz_large_num(val, default_mult=1e6):
         return None
 
 
+
+SOURCE_NAMES_ORDER = (
+    "finviz_elite", "polygon", "yahoo_yf", "sec_edgar", "ibkr_ftp", "tradingview", "translator"
+)
+
+
+def reset_source_health():
+    with _SOURCE_HEALTH_LOCK:
+        _SOURCE_HEALTH.clear()
+        for k in SOURCE_NAMES_ORDER:
+            _SOURCE_HEALTH[k] = {"ok": 0, "err": 0, "last_error": ""}
+
+
+def bump_source_health(source_name, ok=True, err_msg=""):
+    with _SOURCE_HEALTH_LOCK:
+        rec = _SOURCE_HEALTH.setdefault(source_name, {"ok": 0, "err": 0, "last_error": ""})
+        if ok:
+            rec["ok"] = int(rec.get("ok") or 0) + 1
+        else:
+            rec["err"] = int(rec.get("err") or 0) + 1
+            if err_msg:
+                rec["last_error"] = str(err_msg)[:140]
+
+
+def get_source_health_summary():
+    with _SOURCE_HEALTH_LOCK:
+        out = {}
+        for k in SOURCE_NAMES_ORDER:
+            rec = _SOURCE_HEALTH.get(k) or {"ok": 0, "err": 0, "last_error": ""}
+            ok_n = int(rec.get("ok") or 0)
+            er_n = int(rec.get("err") or 0)
+            if ok_n > 0 and er_n == 0:
+                st = "ok"
+            elif ok_n > 0 and er_n > 0:
+                st = "degraded"
+            elif ok_n == 0 and er_n > 0:
+                st = "down"
+            else:
+                st = "idle"
+            out[k] = {"status": st, "ok": ok_n, "err": er_n, "last_error": rec.get("last_error") or ""}
+        return out
+
+
+def _tv_post(payload, headers=None, timeout=8):
+    """استدعاء موحد لماسح TradingView يسجل نجاح أو فشل المصدر بدقة في عداد الأعطال"""
+    try:
+        r = requests.post(TV_SCAN_URL, json=payload, headers=headers, timeout=timeout)
+        if getattr(r, "status_code", 0) == 200:
+            bump_source_health("tradingview", ok=True)
+        else:
+            bump_source_health("tradingview", ok=False, err_msg=f"HTTP {getattr(r, 'status_code', 'err')}")
+        return r
+    except Exception as e:
+        bump_source_health("tradingview", ok=False, err_msg=str(e))
+        raise
+
+
 def polygon_get(path, params=None, timeout=14):
     """الاتصال بواجهة Polygon.io / Massive.com مع التبديل التلقائي بين النطاقين"""
     if not POLYGON_KEY:
@@ -619,10 +681,17 @@ def polygon_get(path, params=None, timeout=14):
             if r.status_code == 200:
                 data = r.json()
                 if isinstance(data, dict):
+                    bump_source_health("polygon", ok=True)
                     return data
-            elif r.status_code in (401, 403, 404):
+            elif r.status_code == 404:
                 return {}
+            elif r.status_code in (401, 403):
+                bump_source_health("polygon", ok=False, err_msg=f"HTTP {r.status_code}")
+                return {}
+            else:
+                bump_source_health("polygon", ok=False, err_msg=f"HTTP {r.status_code}")
         except Exception as e:
+            bump_source_health("polygon", ok=False, err_msg=str(e))
             print(f"[POLYGON] Error ({base}{path}): {e}")
             continue
     return {}
@@ -643,11 +712,14 @@ def finviz_fetch_csv(params, url=FINVIZ_EXPORT_URL, timeout=20):
         r = requests.get(url, params=q, headers=BROWSER_HEADERS, timeout=timeout, allow_redirects=True)
         _LAST_FINVIZ_TS = time.time()
         if r.status_code != 200 or not r.content:
+            bump_source_health("finviz_elite", ok=False, err_msg=f"HTTP {r.status_code}")
             print(f"[FINVIZ] HTTP {r.status_code} on export")
             return []
         text = r.content.decode("utf-8-sig", errors="ignore").strip()
         if not text or text.startswith("<!DOCTYPE") or text.startswith("<html"):
+            bump_source_health("finviz_elite", ok=False, err_msg="HTML/auth redirect")
             return []
+        bump_source_health("finviz_elite", ok=True)
         reader = csv.DictReader(io.StringIO(text))
         rows = []
         for raw_row in reader:
@@ -656,6 +728,7 @@ def finviz_fetch_csv(params, url=FINVIZ_EXPORT_URL, timeout=20):
                 rows.append(clean)
         return rows
     except Exception as e:
+        bump_source_health("finviz_elite", ok=False, err_msg=str(e))
         print(f"[FINVIZ] CSV error: {e}")
         return []
 
@@ -728,9 +801,11 @@ def load_ibkr_short_data():
                 IBKR_SHORT_MAP = parsed
                 IBKR_LOADED = True
                 _IBKR_LAST_LOAD_TS = time.time()
+                bump_source_health("ibkr_ftp", ok=True)
                 print(f"[IBKR] Loaded short data for {len(parsed)} tickers")
                 return
         except Exception as e:
+            bump_source_health("ibkr_ftp", ok=False, err_msg=str(e))
             print(f"[IBKR] FTP ({host}) error: {e}")
             continue
 
@@ -931,7 +1006,7 @@ def prefetch_batch_floats(symbols, mcap_hints=None, price_hints=None):
                 "range": [0, 200]
             }
             try:
-                r_tv = requests.post(TV_SCAN_URL, json=p_tv, headers=tv_h, timeout=7)
+                r_tv = _tv_post(p_tv, headers=tv_h, timeout=7)
                 if r_tv.status_code == 200:
                     _TV_RUNTIME_STATUS["ok"] = True
                     for row_tv in (r_tv.json() or {}).get("data") or []:
@@ -1172,7 +1247,10 @@ def fetch_cached_daily_batch(symbols, ttl_sec=2700):
                     sub_clean = sub.dropna(how="all")
                     if not sub_clean.empty:
                         _DAILY_DF_MEM_CACHE[sym] = (now_t, ny_d_str, sub_clean)
+            if dl_df is not None and not getattr(dl_df, "empty", True):
+                bump_source_health("yahoo_yf", ok=True)
         except Exception as e:
+            bump_source_health("yahoo_yf", ok=False, err_msg=str(e))
             print(f"[YF DAILY CACHE] Download warning ({len(missing)} syms): {e}")
 
     return {s: _DAILY_DF_MEM_CACHE[s][2] for s in clean if s in _DAILY_DF_MEM_CACHE}
@@ -1244,7 +1322,7 @@ def get_float_num(symbol, fallback_mcap=None, fallback_price=None):
                 "columns": ["name", "float_shares_outstanding", "market_cap_basic", "close", "exchange"],
                 "range": [0, 6]
             }
-            r_tv = requests.post(TV_SCAN_URL, json=p_tv, headers=tv_h, timeout=6)
+            r_tv = _tv_post(p_tv, headers=tv_h, timeout=6)
             if r_tv.status_code == 200:
                 for row_tv in (r_tv.json() or {}).get("data") or []:
                     d_tv = row_tv.get("d") or []
@@ -1569,6 +1647,7 @@ def prefetch_batch_5m_bars(symbols, yf_period="2d"):
         )
         if df5 is None or df5.empty:
             return
+        bump_source_health("yahoo_yf", ok=True)
         for sym in missing:
             try:
                 sub = _extract_yf_ticker_subdf(df5, sym, single_mode=single_m, convert_ny_tz=True)
@@ -1597,6 +1676,7 @@ def prefetch_batch_5m_bars(symbols, yf_period="2d"):
             except Exception:
                 _YF_BATCH_5M_PREFETCH[sym] = []
     except Exception as e:
+        bump_source_health("yahoo_yf", ok=False, err_msg=str(e))
         print(f"[YF-5M-BATCH] Warning: {e}")
 
 
@@ -1690,7 +1770,7 @@ def fetch_tv_live_crowd_metrics(symbols):
                 "range": [0, 200]
             }
             try:
-                r = requests.post(TV_SCAN_URL, json=payload, headers=tv_h, timeout=8)
+                r = _tv_post(payload, headers=tv_h, timeout=8)
                 if r.status_code == 200:
                     _TV_RUNTIME_STATUS["ok"] = True
                     _TV_RUNTIME_STATUS["last_ok_ts"] = time.time()
@@ -1743,6 +1823,7 @@ def fetch_batch_1m_crowd_bars(symbols):
                 progress=False
             )
             if df1 is not None and not df1.empty:
+                bump_source_health("yahoo_yf", ok=True)
                 for sym in missing:
                     try:
                         sub = _extract_yf_ticker_subdf(df1, sym, single_mode=single_m, convert_ny_tz=True)
@@ -2774,6 +2855,7 @@ def load_sec_cik_map():
             ts_req = time.time()
             r = requests.get("https://www.sec.gov/files/company_tickers.json", headers=SEC_HEADERS, timeout=7)
             if r.status_code == 200:
+                bump_source_health("sec_edgar", ok=True)
                 payload = r.json() or {}
                 rows = payload.values() if isinstance(payload, dict) else payload
                 mapping = {}
@@ -2786,6 +2868,7 @@ def load_sec_cik_map():
                     _SEC_CIK_LOADED_TS = ts_req
                     print(f"[SEC EDGAR] Loaded CIK directory for {len(SEC_CIK_MAP)} tickers")
         except Exception as e:
+            bump_source_health("sec_edgar", ok=False, err_msg=str(e))
             print(f"[SEC EDGAR] Directory load skipped: {e}")
 
 
@@ -2815,6 +2898,7 @@ def check_sec_silent_dilution(symbol, days=5, is_ipo_today=False):
         url = f"https://data.sec.gov/submissions/CIK{cik10}.json"
         r = requests.get(url, headers=SEC_HEADERS, timeout=6)
         if r.status_code == 200:
+            bump_source_health("sec_edgar", ok=True)
             recent = (((r.json() or {}).get("filings") or {}).get("recent")) or {}
             forms = recent.get("form") or []
             dates = recent.get("filingDate") or []
@@ -2826,7 +2910,10 @@ def check_sec_silent_dilution(symbol, days=5, is_ipo_today=False):
                 if f_up in SEC_TOXIC_FORMS:
                     detected_form = f_up
                     break
-    except Exception:
+        else:
+            bump_source_health("sec_edgar", ok=False, err_msg=f"HTTP {r.status_code}")
+    except Exception as e:
+        bump_source_health("sec_edgar", ok=False, err_msg=str(e))
         detected_form = None
 
     SEC_FILING_CACHE[sym] = detected_form
@@ -2928,6 +3015,7 @@ def translate_to_arabic(text):
             if isinstance(payload, list) and payload and isinstance(payload[0], list):
                 translated = "".join(str(p[0]) for p in payload[0] if isinstance(p, list) and p and p[0]).strip()
                 if translated and _has_arabic(translated):
+                    bump_source_health("translator", ok=True)
                     _TRANSLATE_CACHE[src] = translated
                     return translated
     except Exception:
@@ -2991,6 +3079,7 @@ def translate_to_arabic(text):
     except Exception:
         pass
 
+    bump_source_health("translator", ok=False, err_msg="all_fallbacks_failed")
     return src
 
 
@@ -3207,7 +3296,7 @@ def fetch_tradingview_live_movers(session):
                 "sort": {"sortBy": sort_col, "sortOrder": sort_dir},
                 "range": [0, lim]
             }
-            r = requests.post(TV_SCAN_URL, json=payload, headers=tv_headers, timeout=12)
+            r = _tv_post(payload, headers=tv_headers, timeout=12)
             if r.status_code != 200:
                 continue
             _TV_RUNTIME_STATUS["ok"] = True
@@ -4032,7 +4121,7 @@ def fetch_tv_batch_extended_quotes(symbols, session_code, allow_reg_fallback=Fal
             ],
             "range": [0, 250]
         }
-        r = requests.post(TV_SCAN_URL, json=payload, headers=tv_headers, timeout=10)
+        r = _tv_post(payload, headers=tv_headers, timeout=10)
         if r.status_code == 200:
             _TV_RUNTIME_STATUS["ok"] = True
             _TV_RUNTIME_STATUS["last_ok_ts"] = time.time()
@@ -4338,7 +4427,7 @@ def _fetch_tv_signal_fallback(scode):
                 "sort": {"sortBy": s_col, "sortOrder": s_dir},
                 "range": [0, lim]
             }
-            r = requests.post(TV_SCAN_URL, json=payload, headers=tv_h, timeout=7)
+            r = _tv_post(payload, headers=tv_h, timeout=7)
             if r.status_code != 200:
                 continue
             for row in (r.json() or {}).get("data") or []:
@@ -4409,7 +4498,7 @@ def fetch_sp500_live_heatmap(scode="regular"):
             "columns": cols,
             "range": [0, 140]
         }
-        r = requests.post(TV_SCAN_URL, json=payload, headers=tv_h, timeout=7)
+        r = _tv_post(payload, headers=tv_h, timeout=7)
         if r.status_code == 200:
             for item in (r.json() or {}).get("data") or []:
                 d = item.get("d") or []
@@ -5636,20 +5725,24 @@ def _active_stop_for_state(levels, st):
 
 def _step_price_bar(bo, bh, bl, bc, levels, st, allow_tier_arming=True):
     """
-    محرك معالجة الشموع المتحفظ المعتمد بعد تدقيق Claude + Codex (v5.1):
-    1) تنفيذ أوامر الوقف بواقعية الفجوات السعرية: exit_px = min(bar_open, active_stop) لمنع الأرباح الوهمية عند الفجوات الهابطة أو الـ Halts.
-    2) منع افتراض رفع وتنفيذ الوقف المتحرك داخل نفس شمعة الـ 5 دقائق: ترقية السُلّم تتسلّح في نهاية الشمعة للشموع التالية فقط.
-    3) الشمعة الجارية غير المكتملة تمر بـ allow_tier_arming=False حتى لا تتكرر معالجتها عند اكتمالها.
+    محرك معالجة الشموع المتحفظ المعتمد بعد تدقيق Claude + Codex (v5.2):
+    1) تنفيذ أوامر الوقف بواقعية الفجوات السعرية: exit_px = min(bar_open, active_stop).
+    2) تسجيل أسوأ هبوط بعد الدخول (trough_price -> min_pct / MAE) بجانب أعلى قمة (peak_price -> max_pct / MFE).
+    3) تسليح الوقف المتحرك للشموع التالية فقط، وعدم تلويث الحالة بالشمعة الجارية غير المكتملة.
     """
     active_stop, stop_reason = _active_stop_for_state(levels, st)
+    cur_trough = float(st.get("trough_price") or levels["base"])
 
     # 1. فحص كسر الوقف الفعال المسلّح مسبقاً مع احتساب انزلاق الفجوة السعرية الحقيقي min(open, stop)
     if bl <= active_stop:
+        exit_px = round_px(min(bo, active_stop))
+        st["trough_price"] = round_px(min(cur_trough, exit_px))
         st["closed_reason"] = stop_reason
-        st["exit_px"] = round_px(min(bo, active_stop))
+        st["exit_px"] = exit_px
         return True
 
-    # 2. تحديث القمة المحققة بعد الدخول
+    # 2. تحديث أدنى قاع (MAE) وأعلى قمة (MFE) بعد الدخول
+    st["trough_price"] = round_px(min(cur_trough, bl, bo, bc))
     st["peak_price"] = round_px(max(st["peak_price"], bh))
 
     # 3. الهدف الأقصى الثالث (أمر بيع محدد معلق Limit Order عند T3 يتنفذ عند ملامسته أو افتتاح الفجوة الصاعدة فوقه)
@@ -5787,6 +5880,8 @@ def register_book_signals(history, qualified_stocks, today_str, session_code="re
                 "ref_price": base,
                 "peak_price": base,
                 "done_peak_price": base,
+                "trough_price": base,
+                "done_trough_price": base,
                 "filled_at_entry": True,
                 "be_armed": False,
                 "hw_armed": False,
@@ -5805,6 +5900,7 @@ def register_book_signals(history, qualified_stocks, today_str, session_code="re
                 "current_price": base,
                 "change_pct": 0.0,
                 "max_pct": 0.0,
+                "min_pct": 0.0,
                 "status": "نشط",
                 "closed": False,
             }
@@ -5920,8 +6016,11 @@ def update_trade_book(history, qualified_stocks, today_str, session_code="regula
 
         # استرجاع حالة الشموع المكتملة فقط (done_*) لمنع تلوث أو ازدواجية الشموع الجارية
         done_peak_init = round_px(max(base, float(h.get("done_peak_price") or base)))
+        raw_dt_init = float(h.get("done_trough_price") or h.get("trough_price") or 0.0)
+        done_trough_init = round_px(min(base, raw_dt_init)) if raw_dt_init > 0 else base
         st_done = {
             "peak_price": done_peak_init,
+            "trough_price": done_trough_init,
             "hit_t3": bool(h.get("done_hit_t3")),
             "hit_t2": bool(h.get("done_hit_t2")),
             "hit_t1": bool(h.get("done_hit_t1")),
@@ -6030,6 +6129,7 @@ def update_trade_book(history, qualified_stocks, today_str, session_code="regula
 
             # تثبيت حالة الشموع المكتملة وحدها على القرص لمنع احتساب الشمعة الجارية مرتين (Codex #3)
             h["done_peak_price"] = st_done["peak_price"]
+            h["done_trough_price"] = st_done["trough_price"]
             h["done_be_armed"] = bool(st_done["be_armed"])
             h["done_hw_armed"] = bool(st_done["hw_armed"])
             h["done_hit_t1"] = bool(st_done["hit_t1"])
@@ -6063,6 +6163,7 @@ def update_trade_book(history, qualified_stocks, today_str, session_code="regula
             h["entry"] = base
             h["ref_price"] = base
             h["peak_price"] = round_px(max(st_done["peak_price"], st_live["peak_price"]))
+            h["trough_price"] = round_px(min(st_done["trough_price"], st_live["trough_price"]))
             h["be_armed"] = bool(st_done["be_armed"])
             h["hw_armed"] = bool(st_done["hw_armed"])
             h["hit_t1"] = bool(st_done["hit_t1"])
@@ -6079,6 +6180,8 @@ def update_trade_book(history, qualified_stocks, today_str, session_code="regula
             h["change_pct"] = round(((h["current_price"] - base) / base) * 100.0, 2)
             computed_max_pct = round(((h["peak_price"] - base) / base) * 100.0, 1)
             h["max_pct"] = max(0.0, float(h.get("max_pct") or 0.0), computed_max_pct)
+            computed_min_pct = round(((h["trough_price"] - base) / base) * 100.0, 1)
+            h["min_pct"] = min(0.0, float(h.get("min_pct") or 0.0), computed_min_pct)
 
             should_expire = (session_ended if is_intraday else pivot_expired)
             elapsed_mins = ((dt_ny - start_ny).total_seconds() / 60.0) if (start_ny is not None and sig_ny_date == ny_today) else 0.0
@@ -7442,6 +7545,8 @@ def fetch_ai_challenger_picks(session, prev_ai_stocks, ai_history, ny_today_str,
         "rejected_by_reason": {}
     }
     decision_ledger = {}
+    reason_code_ledger = {}
+    score_ledger = {}
     universe_snapshot_rows = []
     near_misses = []
 
@@ -7456,7 +7561,7 @@ def fetch_ai_challenger_picks(session, prev_ai_stocks, ai_history, ny_today_str,
     if not valid_items:
         funnel_counts["selected_count"] = len(kept_prev[:max_open_slots])
         _LAST_GEMINI_REFERENCE = {
-            "engine_version": "Gemini Triple-Sniper v5.1",
+            "engine_version": "Gemini Triple-Sniper v5.2",
             "funnel": funnel_counts,
             "decision_ledger": decision_ledger,
             "universe_rows": [],
@@ -7472,6 +7577,7 @@ def fetch_ai_challenger_picks(session, prev_ai_stocks, ai_history, ny_today_str,
     for sym, item in valid_items.items():
         if scode in ("pre", "after") and sym not in ext_snap:
             decision_ledger.setdefault(sym, "❌ بلا تداول مؤكد في الجلسة الممتدة الحالية")
+            reason_code_ledger.setdefault(sym, "no_extended_session_print")
             _bump_reject("no_extended_session_print")
             continue
         df = extract_symbol_df(batch_df, sym, single_mode=single_mode, min_bars=1)
@@ -7537,10 +7643,12 @@ def fetch_ai_challenger_picks(session, prev_ai_stocks, ai_history, ny_today_str,
             continue
         if price < AI_MIN_PRICE or price > AI_MAX_PRICE:
             decision_ledger[sym] = f"❌ السعر ${price} خارج النطاق (${AI_MIN_PRICE}-${AI_MAX_PRICE})"
+            reason_code_ledger[sym] = "price_out_of_range"
             _bump_reject("price_out_of_range")
             continue
         if day_chg < 2.2 or day_chg > MAX_EXPLOSION_GAIN_PCT:
             decision_ledger[sym] = f"❌ التغير {day_chg:+.1f}% خارج نطاق (+2.2%..+{MAX_EXPLOSION_GAIN_PCT:.0f}%)"
+            reason_code_ledger[sym] = "gain_out_of_range"
             _bump_reject("gain_out_of_range")
             continue
 
@@ -7550,15 +7658,18 @@ def fetch_ai_challenger_picks(session, prev_ai_stocks, ai_history, ny_today_str,
         eff_min_rv = (1.6 if vign_row else min_rv_gate)
         if dvol < eff_min_dv:
             decision_ledger[sym] = f"❌ سيولة دولارية منخفضة (${dvol:,.0f} < ${eff_min_dv:,.0f})"
+            reason_code_ledger[sym] = "low_dollar_vol"
             _bump_reject("low_dollar_vol")
             continue
         if rv < eff_min_rv:
             decision_ledger[sym] = f"❌ سيولة نسبية ضعيفة (RVOL {rv:.1f}x < {eff_min_rv}x)"
+            reason_code_ledger[sym] = "low_rvol"
             _bump_reject("low_rvol")
             continue
 
         if flt_hint and sym.upper() in REAL_FLOAT_CONFIRMED and flt_hint > AI_MAX_FLOAT:
             decision_ledger[sym] = f"❌ فلوت مرتفع ({format_shares(flt_hint)} > {format_shares(AI_MAX_FLOAT)})"
+            reason_code_ledger[sym] = "float_missing_or_high"
             _bump_reject("float_missing_or_high")
             continue
 
@@ -7576,6 +7687,7 @@ def fetch_ai_challenger_picks(session, prev_ai_stocks, ai_history, ny_today_str,
     ai_top_slice = pre_shortlist[:42]
     for _, skipped_sym, *_ in pre_shortlist[42:]:
         decision_ledger[skipped_sym] = "⏳ خارج أفضل 42 مرشحاً في الترتيب الأولي للسيولة والفلوت"
+        reason_code_ledger[skipped_sym] = "outside_top42_rank"
         _bump_reject("outside_top42_rank")
 
     funnel_counts["ai_shortlist_evaluated"] = len(ai_top_slice)
@@ -7604,15 +7716,20 @@ def fetch_ai_challenger_picks(session, prev_ai_stocks, ai_history, ny_today_str,
             if cand:
                 cand["exchange"] = normalize_exchange(cand.get("exchange"), symbol=sym)
                 ai_qualified.append(cand)
+                reason_code_ledger[sym] = "QUALIFIED"
+                score_ledger[sym] = float(cand.get("score") or 0.0)
                 decision_ledger[sym] = f"✅ مؤهل ({cand.get('trigger_mode')} • درجة {cand.get('score')})"
             else:
                 r_code = audit_info.get("reason_code") or "unqualified"
                 r_det = audit_info.get("reason_detail") or r_code
+                reason_code_ledger[sym] = r_code
+                if audit_info.get("score") is not None:
+                    score_ledger[sym] = float(audit_info["score"])
                 _bump_reject(r_code)
                 decision_ledger[sym] = f"❌ {r_det}"
                 rejected_candidates_meta.append(audit_info)
         except Exception as e:
-            print(f"[GEMINI SNIPER v5.1] Eval error ({sym}): {e}")
+            print(f"[GEMINI SNIPER v5.2] Eval error ({sym}): {e}")
             _bump_reject("eval_exception")
             decision_ledger[sym] = f"⚠️ خطأ فحص فرعي: {e}"
             continue
@@ -7684,17 +7801,317 @@ def fetch_ai_challenger_picks(session, prev_ai_stocks, ai_history, ny_today_str,
 
     funnel_counts["selected_count"] = len(final_ai)
     _LAST_GEMINI_REFERENCE = {
-        "engine_version": "Gemini Triple-Sniper v5.1",
+        "engine_version": "Gemini Triple-Sniper v5.2",
         "funnel": funnel_counts,
         "decision_ledger": decision_ledger,
+        "reason_code_ledger": reason_code_ledger,
+        "score_ledger": score_ledger,
         "universe_rows": universe_snapshot_rows,
         "near_misses": near_misses
     }
-    print(f"[GEMINI SNIPER v5.1] Selected {len(final_ai)} elite picks (Qualified: {len(ai_qualified)} | Shortlist: {len(ai_top_slice)} | Open seats before: {remaining_bullets})")
+    print(f"[GEMINI SNIPER v5.2] Selected {len(final_ai)} elite picks (Qualified: {len(ai_qualified)} | Shortlist: {len(ai_top_slice)} | Open seats before: {remaining_bullets})")
     return final_ai
 
 
-def build_gemini_reference_report(session, user_stocks, ai_stocks, updated_str):
+
+def _append_jsonl_safe(filepath, record_obj):
+    try:
+        os.makedirs(os.path.dirname(filepath) or ".", exist_ok=True)
+        with open(filepath, "a", encoding="utf-8") as f:
+            f.write(json.dumps(record_obj, ensure_ascii=False, separators=(",", ":")) + "\n")
+    except Exception as e:
+        print(f"[TELEMETRY JSONL] Write skipped ({filepath}): {e}")
+
+
+def update_candidate_outcome_telemetry(session, user_stocks, ai_stocks, history, ai_history, ny_today_str, now_ts=None, price_lookup_override=None):
+    """
+    محرك القياس العلمي للميزة الحقيقية (v5.2 — Claude Point #1):
+    1) يحفظ كل المرشحين (المختارين في مساراتك، المختارين في جيميناي، المرفوضين مع رمز الفلتر، ومرجع أعلى RVOL البسيط) في logs/candidates_YYYY-MM-DD.jsonl.
+    2) يقيس عائد كل سهم بعد 15 و30 و60 دقيقة من لحظة رصده (بما في ذلك سحب أسعار الأسهم المرفوضة التي خرجت من قائمة الرابحين لمنع انحياز البقاء).
+    3) يبني ملخص edge_telemetry الحي لعرضه في تبويب «مرجع جيميناي» ومقارنة فئات الدرجة (75-80 / 80-85 / 85+).
+    """
+    os.makedirs(LOGS_DIR, exist_ok=True)
+    scode = session.get("code", "regular")
+    t_now = int(now_ts if now_ts is not None else time.time())
+    ksa_str = now_ksa().strftime("%I:%M:%S %p")
+
+    outcomes_path = os.path.join(LOGS_DIR, f"outcomes_{ny_today_str}.json")
+    jsonl_path = os.path.join(LOGS_DIR, f"candidates_{ny_today_str}.jsonl")
+
+    state = {}
+    if os.path.exists(outcomes_path):
+        try:
+            with open(outcomes_path, "r", encoding="utf-8") as f:
+                loaded_st = json.load(f)
+            if isinstance(loaded_st, dict):
+                state = loaded_st
+        except Exception:
+            state = {}
+
+    ref_raw = _LAST_GEMINI_REFERENCE or {}
+    u_rows = list(ref_raw.get("universe_rows") or [])
+    reason_map = ref_raw.get("reason_code_ledger") or {}
+    ai_score_map = ref_raw.get("score_ledger") or {}
+    dec_map = ref_raw.get("decision_ledger") or {}
+
+    user_sel_map = {s["symbol"]: s for s in (user_stocks or []) if s.get("symbol")}
+    ai_sel_map = {s["symbol"]: s for s in (ai_stocks or []) if s.get("symbol")}
+    user_pool_map = {s["symbol"]: s for s in (_LAST_USER_QUALIFIED_POOL or []) if s.get("symbol")}
+
+    live_px_map = {}
+    if isinstance(price_lookup_override, dict):
+        for k_p, v_p in price_lookup_override.items():
+            pv = parse_num(v_p)
+            if pv and pv > 0:
+                live_px_map[str(k_p).upper()] = float(pv)
+    else:
+        ext_snap = _LAST_UNIVERSE_CTX.get("ext_snap") or {}
+        valid_items = _LAST_UNIVERSE_CTX.get("valid_items") or {}
+        for k_p, q_obj in ext_snap.items():
+            if q_obj.get("price") and q_obj.get("rt_verified", True):
+                live_px_map[k_p.upper()] = float(q_obj["price"])
+        for row in u_rows:
+            if row.get("symbol") and row.get("price") and row["symbol"].upper() not in live_px_map:
+                live_px_map[row["symbol"].upper()] = float(row["price"])
+        for s_obj in list(user_stocks or []) + list(ai_stocks or []):
+            if s_obj.get("symbol") and s_obj.get("price"):
+                live_px_map[s_obj["symbol"].upper()] = float(s_obj["price"])
+        for k_p, it in valid_items.items():
+            if k_p.upper() not in live_px_map and it.get("rt_confirmed") and it.get("live_price"):
+                live_px_map[k_p.upper()] = float(it["live_price"])
+
+    naive_top_sym = None
+    if scode != "closed" and u_rows:
+        eligible_naive = [r for r in u_rows if float(r.get("dollar_vol") or 0) >= 55_000 and float(r.get("change_pct") or 0) >= 2.2]
+        if eligible_naive:
+            eligible_naive.sort(key=lambda r: (float(r.get("rvol") or 0.0), float(r.get("dollar_vol") or 0.0)), reverse=True)
+            naive_top_sym = eligible_naive[0]["symbol"]
+
+    if scode != "closed":
+        candidates_to_log = {}
+        for r in u_rows:
+            candidates_to_log[r["symbol"]] = dict(r)
+        for sym_u, s_u in user_sel_map.items():
+            candidates_to_log.setdefault(sym_u, {
+                "symbol": sym_u, "price": s_u.get("price"), "change_pct": s_u.get("day_change_pct", 0.0),
+                "rvol": parse_num(s_u.get("rvol")) or 1.0, "dollar_vol": s_u.get("dollar_vol", 0), "float": s_u.get("float", "—")
+            })
+        for sym_a, s_a in ai_sel_map.items():
+            candidates_to_log.setdefault(sym_a, {
+                "symbol": sym_a, "price": s_a.get("price"), "change_pct": s_a.get("day_change_pct", 0.0),
+                "rvol": parse_num(s_a.get("rvol")) or 1.0, "dollar_vol": s_a.get("dollar_vol", 0), "float": s_a.get("float", "—")
+            })
+
+        for sym, info in candidates_to_log.items():
+            px0 = parse_num(live_px_map.get(sym) or info.get("price"))
+            if not px0 or px0 <= 0:
+                continue
+            rec_key = f"{sym}:{scode}"
+            u_card = user_sel_map.get(sym) or user_pool_map.get(sym)
+            a_card = ai_sel_map.get(sym)
+            is_u_sel = sym in user_sel_map
+            is_a_sel = sym in ai_sel_map
+            is_naive = (sym == naive_top_sym)
+            r_code = "QUALIFIED" if is_a_sel else (reason_map.get(sym) or "")
+            best_sc = max(
+                float((u_card or {}).get("score") or 0.0),
+                float((a_card or {}).get("score") or 0.0),
+                float(ai_score_map.get(sym) or 0.0),
+            )
+
+            if rec_key not in state:
+                entry_rec = {
+                    "key": rec_key,
+                    "symbol": sym,
+                    "ny_date": ny_today_str,
+                    "session": scode,
+                    "t0_ts": t_now,
+                    "t0_ksa": ksa_str,
+                    "t0_price": round_px(px0),
+                    "t0_change_pct": round(float(info.get("change_pct") or 0.0), 2),
+                    "t0_rvol": round(float(info.get("rvol") or 0.0), 2),
+                    "t0_dollar_vol": round(float(info.get("dollar_vol") or 0.0)),
+                    "float": info.get("float") or "—",
+                    "user_selected": is_u_sel,
+                    "user_track": (user_sel_map[sym].get("track") if is_u_sel else None),
+                    "gemini_selected": is_a_sel,
+                    "gemini_mode": (ai_sel_map[sym].get("trigger_mode") if is_a_sel else None),
+                    "is_naive_top_rvol": is_naive,
+                    "score": round(best_sc, 1) if best_sc > 0 else None,
+                    "reject_reason": (None if (is_u_sel or is_a_sel) else (r_code or "not_selected")),
+                    "decision_text": dec_map.get(sym) or ("✅ مختار مساراتك" if is_u_sel else "—"),
+                    "ret_15m": None,
+                    "ret_30m": None,
+                    "ret_60m": None,
+                    "max_fwd_pct": 0.0,
+                    "min_fwd_pct": 0.0,
+                }
+                state[rec_key] = entry_rec
+                _append_jsonl_safe(jsonl_path, dict(entry_rec, event="candidate_t0"))
+            else:
+                ex_r = state[rec_key]
+                if is_u_sel and not ex_r.get("user_selected"):
+                    ex_r["user_selected"] = True
+                    ex_r["user_track"] = user_sel_map[sym].get("track")
+                    ex_r["reject_reason"] = None
+                if is_a_sel and not ex_r.get("gemini_selected"):
+                    ex_r["gemini_selected"] = True
+                    ex_r["gemini_mode"] = ai_sel_map[sym].get("trigger_mode")
+                    ex_r["reject_reason"] = None
+                if is_naive:
+                    ex_r["is_naive_top_rvol"] = True
+                if best_sc > float(ex_r.get("score") or 0.0):
+                    ex_r["score"] = round(best_sc, 1)
+                if not ex_r.get("user_selected") and not ex_r.get("gemini_selected") and r_code and ex_r.get("reject_reason") in (None, "not_selected", "outside_top42_rank"):
+                    ex_r["reject_reason"] = r_code
+
+    if scode != "closed" and price_lookup_override is None:
+        due_missing_syms = []
+        for rec in state.values():
+            if rec.get("session") != scode:
+                continue
+            sym_m = rec["symbol"]
+            if sym_m in live_px_map:
+                continue
+            el_s = t_now - int(rec.get("t0_ts") or t_now)
+            if (
+                (900 <= el_s <= 3300 and rec.get("ret_15m") is None)
+                or (1800 <= el_s <= 4500 and rec.get("ret_30m") is None)
+                or (3600 <= el_s <= 6600 and rec.get("ret_60m") is None)
+            ):
+                due_missing_syms.append(sym_m)
+        if due_missing_syms:
+            due_batch = list(dict.fromkeys(due_missing_syms))[:50]
+            if FINVIZ_KEY:
+                for k_q, v_q in fetch_finviz_batch_quotes(due_batch, session_code=scode, allow_reg_fallback=(scode == "regular")).items():
+                    if v_q.get("price"):
+                        live_px_map[k_q.upper()] = float(v_q["price"])
+            still_miss = [s_d for s_d in due_batch if s_d not in live_px_map]
+            if still_miss:
+                for k_q, v_q in fetch_tv_batch_extended_quotes(still_miss, scode, allow_reg_fallback=False).items():
+                    if v_q.get("price"):
+                        live_px_map[k_q.upper()] = float(v_q["price"])
+
+    for rec in state.values():
+        sym_r = rec["symbol"]
+        px_now = live_px_map.get(sym_r)
+        t0_px = float(rec.get("t0_price") or 0.0)
+        if not px_now or px_now <= 0 or t0_px <= 0:
+            continue
+        el_s = t_now - int(rec.get("t0_ts") or t_now)
+        if el_s < 20:
+            continue
+        ret_now = round(((px_now - t0_px) / t0_px) * 100.0, 2)
+        rec["max_fwd_pct"] = round(max(float(rec.get("max_fwd_pct") or 0.0), ret_now), 2)
+        rec["min_fwd_pct"] = round(min(float(rec.get("min_fwd_pct") or 0.0), ret_now), 2)
+        rec["latest_fwd_pct"] = ret_now
+
+        for h_sec, field_k in ((900, "ret_15m"), (1800, "ret_30m"), (3600, "ret_60m")):
+            if rec.get(field_k) is None and h_sec <= el_s <= (h_sec + 2700):
+                rec[field_k] = ret_now
+                _append_jsonl_safe(jsonl_path, {
+                    "event": field_k,
+                    "ts": t_now,
+                    "ksa": ksa_str,
+                    "symbol": sym_r,
+                    "session": rec.get("session"),
+                    "t0_price": t0_px,
+                    "now_price": round_px(px_now),
+                    "ret_pct": ret_now,
+                    "user_selected": rec.get("user_selected"),
+                    "gemini_selected": rec.get("gemini_selected"),
+                    "reject_reason": rec.get("reject_reason"),
+                })
+
+    if state:
+        try:
+            atomic_write_json(outcomes_path, state, make_backup=False)
+        except Exception as e:
+            print(f"[TELEMETRY SAVE] Warning: {e}")
+
+    def _summarize_cohort(label_ar, items):
+        r15 = [float(x["ret_15m"]) for x in items if x.get("ret_15m") is not None]
+        r30 = [float(x["ret_30m"]) for x in items if x.get("ret_30m") is not None]
+        r60 = [float(x["ret_60m"]) for x in items if x.get("ret_60m") is not None]
+        return {
+            "cohort": label_ar,
+            "count": len(items),
+            "n_15m": len(r15),
+            "avg_15m": round(sum(r15) / len(r15), 2) if r15 else None,
+            "n_30m": len(r30),
+            "avg_30m": round(sum(r30) / len(r30), 2) if r30 else None,
+            "n_60m": len(r60),
+            "avg_60m": round(sum(r60) / len(r60), 2) if r60 else None,
+        }
+
+    all_recs = list(state.values())
+    u_sel_recs = [r for r in all_recs if r.get("user_selected")]
+    a_sel_recs = [r for r in all_recs if r.get("gemini_selected")]
+    naive_recs = [r for r in all_recs if r.get("is_naive_top_rvol")]
+    rej_recs = [r for r in all_recs if not r.get("user_selected") and not r.get("gemini_selected")]
+
+    cohorts_summary = [
+        _summarize_cohort("🎯 مختارات مساراتك", u_sel_recs),
+        _summarize_cohort("🤖 مختارات قناص جيميناي", a_sel_recs),
+        _summarize_cohort("⚡ مرجع أعلى RVOL البسيط", naive_recs),
+        _summarize_cohort("🛡️ المرفوضون بالفلاتر", rej_recs),
+    ]
+
+    all_closed_trades = [
+        h for h in (list(history or []) + list(ai_history or []))
+        if h.get("closed") and h.get("engine_version") in ACCEPTED_ACCT_VERSIONS
+    ]
+    score_buckets = []
+    for b_lbl, lo_s, hi_s in (("75 – 79.9 (A أساسي)", 75.0, 80.0), ("80 – 84.9 (A قوي)", 80.0, 85.0), ("85+ (درجة النخبة A+)", 85.0, 101.0)):
+        b_trades = [h for h in all_closed_trades if lo_s <= float(h.get("score") or 0.0) < hi_s]
+        b_wins = sum(1 for h in b_trades if float(h.get("change_pct") or 0.0) > 0)
+        b_avg_tr = round(sum(float(h.get("change_pct") or 0.0) for h in b_trades) / len(b_trades), 2) if b_trades else None
+        b_win_rate = round((b_wins / len(b_trades)) * 100.0, 1) if b_trades else None
+
+        b_fwd = [float(r["ret_30m"]) for r in all_recs if r.get("score") is not None and lo_s <= float(r["score"]) < hi_s and r.get("ret_30m") is not None]
+        score_buckets.append({
+            "bucket": b_lbl,
+            "closed_trades": len(b_trades),
+            "win_rate_pct": b_win_rate,
+            "avg_trade_pct": b_avg_tr,
+            "fwd_30m_n": len(b_fwd),
+            "avg_30m_pct": round(sum(b_fwd) / len(b_fwd), 2) if b_fwd else None,
+        })
+
+    by_reason = {}
+    for r in rej_recs:
+        rc = r.get("reject_reason") or "not_selected"
+        if rc in ("outside_top42_rank", "not_selected"):
+            continue
+        by_reason.setdefault(rc, []).append(r)
+
+    filter_audit = []
+    for rc, items_rc in sorted(by_reason.items(), key=lambda kv: len(kv[1]), reverse=True)[:8]:
+        r30 = [float(x["ret_30m"]) for x in items_rc if x.get("ret_30m") is not None]
+        r60 = [float(x["ret_60m"]) for x in items_rc if x.get("ret_60m") is not None]
+        eval_pool = r30 if r30 else [float(x["latest_fwd_pct"]) for x in items_rc if x.get("latest_fwd_pct") is not None]
+        saved_n = sum(1 for v in eval_pool if v <= 0.0)
+        filter_audit.append({
+            "reason_code": rc,
+            "rejected_count": len(items_rc),
+            "n_30m": len(r30),
+            "avg_30m_pct": round(sum(r30) / len(r30), 2) if r30 else None,
+            "n_60m": len(r60),
+            "avg_60m_pct": round(sum(r60) / len(r60), 2) if r60 else None,
+            "saved_from_drop_pct": round((saved_n / len(eval_pool)) * 100.0, 1) if eval_pool else None,
+        })
+
+    return {
+        "log_file": jsonl_path,
+        "total_tracked_today": len(all_recs),
+        "naive_top_rvol_now": naive_top_sym,
+        "cohorts": cohorts_summary,
+        "score_buckets": score_buckets,
+        "filter_audit": filter_audit,
+    }
+
+
+def build_gemini_reference_report(session, user_stocks, ai_stocks, updated_str, edge_telemetry=None):
     """بناء سجل مرجعي وتشخيصي متكامل في data.json ليرجع له جيميناي والمستخدم لتقييم دقة الالتقاط مقابل السوق الفعلي"""
     ref_raw = _LAST_GEMINI_REFERENCE or {}
     ledger = ref_raw.get("decision_ledger") or {}
@@ -7723,7 +8140,7 @@ def build_gemini_reference_report(session, user_stocks, ai_stocks, updated_str):
         })
 
     return {
-        "engine_version": ref_raw.get("engine_version", "Gemini Triple-Sniper v5.1"),
+        "engine_version": ref_raw.get("engine_version", "Gemini Triple-Sniper v5.2"),
         "updated_at": updated_str,
         "session_code": session.get("code", "regular"),
         "calibration_meta": {
@@ -7747,6 +8164,8 @@ def build_gemini_reference_report(session, user_stocks, ai_stocks, updated_str):
                 "tradingview_modes": sorted(_TV_RUNTIME_STATUS.get("modes") or [])
             }
         },
+        "source_health": get_source_health_summary(),
+        "edge_telemetry": edge_telemetry or {},
         "funnel": ref_raw.get("funnel") or {},
         "market_benchmark": market_benchmark,
         "near_misses": ref_raw.get("near_misses") or []
@@ -7765,6 +8184,7 @@ def run_scan_cycle(include_slow_tabs=True, prev_data_override=None):
     _NEWS_CYCLE_CACHE.clear()
     _TV_RUNTIME_STATUS["ok"] = False
     _TV_RUNTIME_STATUS["modes"] = set()
+    reset_source_health()
     load_daily_cache()
     t_ksa = now_ksa()
     today_str = t_ksa.strftime("%Y-%m-%d")
@@ -7866,12 +8286,26 @@ def run_scan_cycle(include_slow_tabs=True, prev_data_override=None):
         and "الوقف" in str(h.get("status") or "")
     )
 
+    edge_telemetry = {}
+    try:
+        edge_telemetry = update_candidate_outcome_telemetry(
+            session, stocks, ai_stocks, history, ai_history, ny_today_str
+        )
+    except Exception as e:
+        print(f"[EDGE TELEMETRY] Warning: {e}")
+
+    now_epoch_ts = int(datetime.now(timezone.utc).timestamp())
+    src_health_now = get_source_health_summary()
     output = {
         "acct_engine_version": CURRENT_ACCT_VERSION,
         "date": today_str,
         "ny_date": ny_today_str,
         "updated_at": updated_str,
+        "updated_ts": now_epoch_ts,
+        "stale_warn_after_sec": STALE_DATA_WARN_SEC,
+        "session_code": session["code"],
         "session": session["label"],
+        "source_health": src_health_now,
         "circuit_breaker_aplus": bool(stops_today_u >= CIRCUIT_BREAKER_STOPS),
         "market_pulse": market_pulse,
         "challenge_started_ts": challenge_started_ts,
@@ -7883,13 +8317,22 @@ def run_scan_cycle(include_slow_tabs=True, prev_data_override=None):
         "history": history,
         "ai_stocks": ai_stocks,
         "ai_history": ai_history,
-        "gemini_reference": build_gemini_reference_report(session, stocks, ai_stocks, updated_str),
+        "gemini_reference": build_gemini_reference_report(session, stocks, ai_stocks, updated_str, edge_telemetry=edge_telemetry),
         "news": news,
         "ipos": ipos,
         "earnings": earnings
     }
     atomic_write_json("data.json", output, make_backup=True)
     save_daily_cache()
+
+    global _LAST_DAILY_ARCHIVE_TS
+    if include_slow_tabs or (now_epoch_ts - _LAST_DAILY_ARCHIVE_TS) >= 900:
+        try:
+            os.makedirs(LOGS_DIR, exist_ok=True)
+            atomic_write_json(os.path.join(LOGS_DIR, f"archive_{ny_today_str}.json"), output, make_backup=False)
+            _LAST_DAILY_ARCHIVE_TS = now_epoch_ts
+        except Exception as e:
+            print(f"[DAILY ARCHIVE] Skipped: {e}")
 
     print(
         f"Saved ({today_str} - {session['label']}): {len(stocks)} user stocks, "
@@ -7899,5 +8342,36 @@ def run_scan_cycle(include_slow_tabs=True, prev_data_override=None):
     return output
 
 
+def run_builtin_self_tests():
+    """اختبارات ذاتية حتمية مدمجة (`python scanner.py --self-test`) لضمان عدم انكسار المحاسبة أو الرصد في أي صيانة قادمة"""
+    lv = {
+        "base": 1.00, "orig_stop": 0.94, "be_trigger": 1.07, "hw_trigger": 1.12, "hw_floor": 1.065,
+        "t1": 1.20, "t1_floor": 1.14, "t2": 1.35, "t2_floor": 1.26, "t3": 1.60
+    }
+    # 1. اختبار انزلاق الفجوة الهابطة + MAE (min_pct)
+    st1 = {"peak_price": 1.00, "trough_price": 1.00, "hit_t3": False, "hit_t2": False, "hit_t1": False, "hw_armed": False, "be_armed": False, "closed_reason": None, "exit_px": None}
+    assert _step_price_bar(1.02, 1.22, 0.96, 1.20, lv, st1, allow_tier_arming=True) is False
+    assert st1["hit_t1"] is True and st1["trough_price"] == 0.96
+    assert _step_price_bar(0.80, 0.81, 0.79, 0.80, lv, st1, allow_tier_arming=True) is True
+    assert st1["exit_px"] == 0.80 and st1["trough_price"] == 0.80
+
+    # 2. اختبار عدم افتراض رفع وتنفيذ الوقف المتحرك داخل نفس الشمعة (+21% ثم +3%)
+    st2 = {"peak_price": 1.00, "trough_price": 1.00, "hit_t3": False, "hit_t2": False, "hit_t1": False, "hw_armed": False, "be_armed": False, "closed_reason": None, "exit_px": None}
+    assert _step_price_bar(1.00, 1.21, 1.01, 1.03, lv, st2, allow_tier_arming=True) is False
+    assert _step_price_bar(1.03, 1.04, 1.02, 1.025, lv, st2, allow_tier_arming=True) is True
+    assert st2["exit_px"] == 1.03
+
+    # 3. اختبار عدم تلويث الحالة بالشمعة الجارية غير المكتملة
+    st3 = {"peak_price": 1.00, "trough_price": 1.00, "hit_t3": False, "hit_t2": False, "hit_t1": False, "hw_armed": False, "be_armed": False, "closed_reason": None, "exit_px": None}
+    assert _step_price_bar(1.00, 1.08, 0.985, 1.08, lv, st3, allow_tier_arming=False) is False
+    assert st3["be_armed"] is False and st3["trough_price"] == 0.985
+    print("✅ [SELF-TEST] All v5.2 accounting, gap-slippage & MAE self-tests passed!")
+    return True
+
+
 if __name__ == "__main__":
-    run_scan_cycle(include_slow_tabs=True)
+    import sys as _sys
+    if "--self-test" in _sys.argv:
+        run_builtin_self_tests()
+    else:
+        run_scan_cycle(include_slow_tabs=True)
