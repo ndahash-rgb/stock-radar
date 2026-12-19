@@ -1,11 +1,11 @@
 {
   "date": "2026-12-19",
   "ny_date": "2026-12-19",
-  "updated_at": "2026-12-19 | 04:02:19 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+  "updated_at": "2026-12-19 | 04:18:02 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "04:03:02 PM",
+    "updated_at": "04:18:45 PM",
     "session_code": "closed",
     "source": "Finviz Elite + TradingView Live",
     "bullish": [
@@ -1265,7 +1265,7 @@
       "target20": 1.361,
       "target30": 1.613,
       "sector": "Process Industries",
-      "scanned_at": "04:02 PM",
+      "scanned_at": "04:18 PM",
       "news": [
         {
           "title": "ارتفعت شركة Connexa Sports Technologies بنسبة 32% بعد ساعات العمل في استثمار بقيمة 100 مليون دولار في سلسلة الكتل وإعادة تسمية العلامة التجارية إلى AiRWA",
@@ -1341,7 +1341,7 @@
       "target20": 0.772,
       "target30": 0.915,
       "sector": "Commercial Services",
-      "scanned_at": "04:02 PM",
+      "scanned_at": "04:18 PM",
       "news": [
         {
           "title": "ستقوم FCHL بتوحيد الأسهم في 3 ديسمبر 2026",
@@ -1416,7 +1416,7 @@
       "target20": 0.73,
       "target30": 0.866,
       "sector": "Health Technology",
-      "scanned_at": "04:02 PM",
+      "scanned_at": "04:18 PM",
       "news": [
         {
           "title": "شركة Purple Biotech ستقدم بيانات ما قبل السريرية جديدة من منصة CAPTN-3 للأجسام المضادة ثلاثية النوعية في المؤتمر السنوي للجمعية الأوروبية لعلم الأورام الطبية والأورام المناعية (ESMO-IO) لعام 2025",
@@ -1491,7 +1491,7 @@
       "target20": 6.909,
       "target30": 8.189,
       "sector": "Health Technology",
-      "scanned_at": "04:02 PM",
+      "scanned_at": "04:18 PM",
       "news": [],
       "short_avail": "150K",
       "short_avail_num": 150000,
@@ -1542,7 +1542,7 @@
       "target20": 3.015,
       "target30": 3.573,
       "sector": "Technology Services",
-      "scanned_at": "04:02 PM",
+      "scanned_at": "04:18 PM",
       "news": [
         {
           "title": "تطلق OpenReel تقنية OpenReel AI لتحويل التسجيلات الموجودة إلى فيديو نهائي خاص بالعلامة التجارية",
@@ -1811,6 +1811,78 @@
   ],
   "news": [
     {
+      "symbol": "BA",
+      "title": "هل تستطيع أسهم بوينغ التعافي من انتكاستها الأخيرة؟",
+      "title_en": "Can Boeing Stock Recover From Its Latest Setback?",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 03:50 PM",
+      "link": "https://www.fool.com/investing/2026/12/19/can-boeing-stock-recover-from-its-latest-setback/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "VOO",
+      "title": "التنبؤ: سيرتفع مؤشر S&P 500 بنسبة 19.2% في عام 2027، وفقًا لتسعة بنوك في وول ستريت",
+      "title_en": "Prediction: The S&P 500 Will Rise by 19.2% in 2027, According to 9 Wall Street Banks",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 03:31 PM",
+      "link": "https://www.fool.com/investing/2026/12/19/prediction-sp-500-rise-19-percent-2027-according-wall-street-banks/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "SCHD",
+      "title": "لقد اشتريت للتو المزيد من SCHD. هذا هو المكان الذي أعتقد أنه سيكون بحلول عام 2035.",
+      "title_en": "I Just Bought More SCHD. Here's Where I Think It Will Be by 2035.",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 03:31 PM",
+      "link": "https://www.fool.com/investing/2026/12/19/i-just-bought-more-schd-here-s-where-i-think-it-will-be-by-2035/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "NVDA",
+      "title": "لماذا لا تزال شركة بيركشاير لا تمتلك شركة Nvidia، وما قاله الرئيس التنفيذي جريج أبيل بدلاً من ذلك",
+      "title_en": "Why Berkshire Still Doesn't Own Nvidia, and What CEO Greg Abel Said Instead",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 03:30 PM",
+      "link": "https://www.fool.com/investing/2026/12/19/why-berkshire-still-doesn-t-own-nvidia-and-what-ceo-greg-abel-said-instead/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "AMD",
+      "title": "أخبار الإفطار: مبارزة حمقى على AMD",
+      "title_en": "Breakfast News: Two Fools Duel Over AMD",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 03:30 PM",
+      "link": "https://www.fool.com/investing/breakfast-news/2026/12/19/breakfast-news/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "DOCN",
+      "title": "لماذا يتصدر مخزون AI Cloud قائمة مراقبتي لعام 2027 بعد انهياره بنسبة 57٪",
+      "title_en": "Why This AI Cloud Stock Is at the Top of My Watchlist for 2027 After Its 57% Crash",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 03:12 PM",
+      "link": "https://www.fool.com/investing/2026/12/19/why-ai-cloud-stock-top-my-watchlist-2027-after-its-57-crash/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "DIS",
+      "title": "نسيت وول ستريت خطة ديزني للحدائق بقيمة 60 مليار دولار. 2027 هو الوقت الذي يبدأ فيه الأمر في الأهمية.",
+      "title_en": "Wall Street Forgot About Disney’s $60 Billion Parks Plan. 2027 Is When It Starts to Matter.",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 03:07 PM",
+      "link": "https://www.fool.com/investing/2026/12/19/wall-street-forgot-about-disney-s-usd60-billion-parks-plan-2027-is-when-it-starts-to-matter/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "TSLA",
+      "title": "توقعت اندماج Tesla وSpaceX بحلول عيد الميلاد. لقد كنت مخطئًا، وهذا ما سأفعله مع كلا السهمين في عام 2027",
+      "title_en": "I Expected Tesla and SpaceX to Merge by Christmas. I Was Wrong, and This Is What I'm Doing With Both Stocks in 2027",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 03:07 PM",
+      "link": "https://www.fool.com/investing/2026/12/19/i-expected-tesla-and-spacex-to-merge-by-christmas-i-was-wrong-and-this-is-what-im-doing-with-both-stocks-now/?source=iedfolrf0000001"
+    },
+    {
       "symbol": "NKE",
       "title": "أرباح Nike السنوية البالغة 1.64 دولار تتجاوز توقعات أرباح العام بأكمله. هل يمكن للمستثمرين الاعتماد على عائد 4.9٪ في عام 2027؟",
       "title_en": "Nike's $1.64 Annual Dividend Exceeds Its Full-Year Earnings Forecast. Can Investors Count on the 4.9% Yield in 2027?",
@@ -1962,78 +2034,6 @@
       "publisher": "The Motley Fool",
       "published_at": "2026-12-19 | 12:10 PM",
       "link": "https://www.fool.com/investing/2026/12/19/warren-buffett-delivered-his-final-warning-to-wall-street-in-2026-here-s-what-that-signals-for-2027/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "PFE",
-      "title": "أعلنت شركة فايزر للتو عن أخبار فظيعة. هذا هو السبب في أنني ما زلت متفائلًا بشأن السهم",
-      "title_en": "Pfizer Just Announced Terrible News. Here's Why I'm Still Bullish on the Stock",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 11:30 AM",
-      "link": "https://www.fool.com/investing/2026/12/19/pfizer-just-announced-terrible-news-here-s-why-i-m-still-bullish-on-the-stock/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "O",
-      "title": "كم عدد أسهم دخل العقارات التي ستحتاجها لكسب 1000 دولار شهريًا؟",
-      "title_en": "How Many Shares of Realty Income Would You Need to Earn $1,000 a Month?",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 11:30 AM",
-      "link": "https://www.fool.com/investing/2026/12/19/how-many-shares-of-realty-income-would-you-need-to-earn-usd1-000-a-month/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "BOUYY",
-      "title": "Orange: الاستحواذ على SFR: Bouygues Telecom وFree-iliad Group وOrange يوقعون اتفاقية ملزمة مع Altice France واتفاقية جماعية مع النقابات العمالية",
-      "title_en": "Orange: Acquisition of SFR: Bouygues Telecom, Free-iliad Group and Orange sign a binding agreement with Altice France and a collective agreement with trade unions",
-      "sentiment": "positive",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-19 | 10:59 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/19/3424771/0/en/orange-acquisition-of-sfr-bouygues-telecom-free-iliad-group-and-orange-sign-a-binding-agreement-with-altice-france-and-a-collective-agreement-with-trade-unions.html"
-    },
-    {
-      "symbol": "BOUYY",
-      "title": "Orange: الاستحواذ على SFR: Bouygues Telecom وFree-Groupe iliad et Orange يوقعان اتفاقًا مشتركًا مع Altice France واتفاقًا اجتماعيًا مع المنظمات النقابية",
-      "title_en": "Orange : Acquisition de SFR : Bouygues Telecom, Free-Groupe iliad et Orange signent un accord engageant avec Altice France et un accord social avec les organisations syndicales",
-      "sentiment": "positive",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-19 | 10:59 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/19/3424771/0/fr/orange-acquisition-de-sfr-bouygues-telecom-free-groupe-iliad-et-orange-signent-un-accord-engageant-avec-altice-france-et-un-accord-social-avec-les-organisations-syndicales.html"
-    },
-    {
-      "symbol": "BOUYY",
-      "title": "[بيان صحفي] الاستحواذ على SFR: Bouygues Telecom وFree-Group iliad et Orange يوقعان اتفاقًا مشتركًا مع Altice France واتفاقًا اجتماعيًا مع المنظمات النقابية",
-      "title_en": "[Communiqué de presse] Acquisition de SFR : Bouygues Telecom, Free-Groupe iliad et Orange signent un accord engageant avec Altice France et un accord social avec les organisations syndicales",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-19 | 10:48 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/19/3424770/0/fr/communiqu%C3%A9-de-presse-acquisition-de-sfr-bouygues-telecom-free-groupe-iliad-et-orange-signent-un-accord-engageant-avec-altice-france-et-un-accord-social-avec-les-organisations-syndi.html"
-    },
-    {
-      "symbol": "ORANY",
-      "title": "الاستحواذ على SFR: Bouygues Telecom وFree-iliad Group وOrange يوقعون اتفاقية ملزمة مع Altice France واتفاقية جماعية مع النقابات العمالية",
-      "title_en": "Acquisition of SFR: Bouygues Telecom, Free-iliad Group and Orange sign a binding agreement with Altice France and a collective agreement with trade unions",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-19 | 10:45 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/19/3424769/0/en/acquisition-of-sfr-bouygues-telecom-free-iliad-group-and-orange-sign-a-binding-agreement-with-altice-france-and-a-collective-agreement-with-trade-unions.html"
-    },
-    {
-      "symbol": "BOUYY",
-      "title": "الاستحواذ على SFR: Bouygues Telecom وFree-Groupe iliad وOrange توقع اتفاقًا مشتركًا مع Altice France واتفاقًا اجتماعيًا مع المنظمات النقابية",
-      "title_en": "Acquisition de SFR : Bouygues Telecom, Free-Groupe iliad et Orange signent un accord engageant avec Altice France et un accord social avec les organisations syndicales",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-19 | 10:45 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/19/3424769/0/fr/acquisition-de-sfr-bouygues-telecom-free-groupe-iliad-et-orange-signent-un-accord-engageant-avec-altice-france-et-un-accord-social-avec-les-organisations-syndicales.html"
-    },
-    {
-      "symbol": "SPCX",
-      "title": "ديون SpaceX الجديدة البالغة 32 مليار دولار تأتي مع مفاجأة مكلفة",
-      "title_en": "SpaceX's $32 Billion in New Debt Comes With a Costly Surprise",
-      "sentiment": "negative",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 10:30 AM",
-      "link": "https://www.fool.com/investing/2026/12/19/spacex-32-billion-in-new-debt-comes-with-a-costly-surprise/?source=iedfolrf0000001"
     }
   ],
   "ipos": [
