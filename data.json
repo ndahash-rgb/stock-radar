@@ -2,21 +2,21 @@
   "acct_engine_version": "v5.2",
   "date": "2026-12-20",
   "ny_date": "2026-12-19",
-  "updated_at": "2026-12-20 | 12:56:00 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
-  "updated_ts": 1797717360,
+  "updated_at": "2026-12-20 | 01:11:00 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "updated_ts": 1797718342,
   "stale_warn_after_sec": 240,
   "session_code": "closed",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "source_health": {
     "finviz_elite": {
-      "status": "idle",
-      "ok": 0,
+      "status": "ok",
+      "ok": 3,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
-      "status": "idle",
-      "ok": 0,
+      "status": "ok",
+      "ok": 3,
       "err": 0,
       "last_error": ""
     },
@@ -53,7 +53,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "12:56:00 AM",
+    "updated_at": "01:11:00 AM",
     "session_code": "closed",
     "source": "بانتظار افتتاح الاثنين 2026-12-21",
     "bullish": [],
@@ -71,7 +71,7 @@
   "ai_history": [],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.2",
-    "updated_at": "2026-12-20 | 12:56:00 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+    "updated_at": "2026-12-20 | 01:11:00 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -96,14 +96,14 @@
     },
     "source_health": {
       "finviz_elite": {
-        "status": "idle",
-        "ok": 0,
+        "status": "ok",
+        "ok": 3,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
-        "status": "idle",
-        "ok": 0,
+        "status": "ok",
+        "ok": 3,
         "err": 0,
         "last_error": ""
       },
@@ -227,6 +227,56 @@
     "near_misses": []
   },
   "news": [
+    {
+      "symbol": "FFAI",
+      "exchange": "",
+      "title": "3 رؤى رئيسية يجب أن يعرفها المستثمرون حول أسهم النظام البيئي FF EAI Robotics",
+      "title_en": "3 Key Insights Investors Should Know About FF EAI Robotics Ecosystem Stock",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 12:47 AM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/19/3-key-insights-investors-should-know-about-ff-eai-robotics-ecosystem-stock/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "VOO",
+      "exchange": "",
+      "title": "قال وارن بافيت في عام 1999 إن سوق الأوراق المالية من غير المرجح أن تكرر الأعوام السبعة عشر الماضية. يقول التاريخ أنه كان على حق.",
+      "title_en": "Warren Buffett Said in 1999 That the Stock Market Was Unlikely to Repeat Its Previous 17 Years. History Says He Was Right.",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 12:38 AM",
+      "link": "https://www.fool.com/investing/2026/12/19/warren-buffett-said-in-1999-that-the-stock-market-was-unlikely-to-repeat-its-previous-17-years-history-says-he-was-right/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "RXRX",
+      "exchange": "",
+      "title": "المستحضرات الصيدلانية العودية: 3 وجبات رئيسية للمستثمرين على المدى الطويل",
+      "title_en": "Recursion Pharmaceuticals: 3 Key Takeaways for Long-Term Investors",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 12:35 AM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/19/recursion-pharmaceuticals-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "WMB",
+      "exchange": "",
+      "title": "شركات ويليامز: 3 نقاط رئيسية للمستثمرين على المدى الطويل",
+      "title_en": "Williams Companies: 3 Key Takeaways for Long-Term Investors",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 12:15 AM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/19/williams-companies-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "SPCX",
+      "exchange": "",
+      "title": "يتوقع إيلون ماسك أن تحقق شركة SpaceX ما يصل إلى تريليون دولار من الإيرادات السنوية المتكررة في عام 2027. وإليك ما يعنيه ذلك بالنسبة للمستثمرين.",
+      "title_en": "Elon Musk Predicts SpaceX Could Have up to $1 Trillion in Annual Recurring Revenue in 2027. Here’s What That Would Mean for Investors.",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 12:15 AM",
+      "link": "https://www.fool.com/investing/2026/12/19/elon-musk-predicts-spacex-could-have-up-to-usd1-trillion-in-annual-recurring-revenue-in-2027-here-s-what-that-would-mean-for-investors/?source=iedfolrf0000001"
+    },
     {
       "symbol": "MSFT",
       "exchange": "",
@@ -416,66 +466,6 @@
       "publisher": "The Motley Fool",
       "published_at": "2026-12-19 | 09:20 PM",
       "link": "https://www.fool.com/investing/2026/12/19/the-s-and-p-500-and-dow-just-had-a-surprise-holiday-correction-here-are-3-blue-chip-stocks-built-for-times-like-these/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "AAPL",
-      "exchange": "",
-      "title": "ThinkCareBelieve: الأسبوع المائة لإدارة ترامب: السلام والازدهار والمرحلة العالمية الجديدة في مجموعة العشرين دورال",
-      "title_en": "ThinkCareBelieve: Week 100 of the Trump Administration: Peace, Prosperity, and a New World Stage at the Doral G20",
-      "sentiment": "positive",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-19 | 09:17 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/19/3424784/0/en/thinkcarebelieve-week-100-of-the-trump-administration-peace-prosperity-and-a-new-world-stage-at-the-doral-g20.html"
-    },
-    {
-      "symbol": "QNT",
-      "exchange": "",
-      "title": "هل يعتبر Quantinuum شراءًا بأكثر من 50 دولارًا للسهم؟",
-      "title_en": "Is Quantinuum a Buy at Over $50 a Share?",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 09:05 PM",
-      "link": "https://www.fool.com/investing/2026/12/19/is-quantinuum-a-buy-at-over-usd50-a-share/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "NVDA",
-      "exchange": "",
-      "title": "التوقع: الآن هو الوقت المناسب لشراء أسهم Nvidia عند الانخفاض",
-      "title_en": "Prediction: Now Is the Time to Buy Nvidia Stock on the Dip",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 09:05 PM",
-      "link": "https://www.fool.com/investing/2026/12/19/prediction-now-is-the-time-to-buy-nvidia-stock-on-the-dip/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "BIRK",
-      "exchange": "",
-      "title": "وصل سهم بيركنستوك إلى مستوى قياسي منخفض. هل هذه هي فرصة الشراء التي كان المستثمرون ينتظرونها؟",
-      "title_en": "Birkenstock Stock Just Hit a Record Low. Is This the Buying Opportunity Investors Have Been Waiting For?",
-      "sentiment": "negative",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 08:45 PM",
-      "link": "https://www.fool.com/investing/2026/12/19/birkenstock-stock-just-hit-a-record-low-is-this-the-buying-opportunity-investors-have-been-waiting-for/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "RZLV",
-      "exchange": "",
-      "title": "تحدد Rezolve Ai خطة من خمس نقاط للنمو المربح في عام 2027",
-      "title_en": "Rezolve Ai Sets Out Five-Point Plan for Profitable Growth in 2027",
-      "sentiment": "positive",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-19 | 08:34 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/19/3424783/0/en/rezolve-ai-sets-out-five-point-plan-for-profitable-growth-in-2027.html"
-    },
-    {
-      "symbol": "NVDA",
-      "exchange": "",
-      "title": "هل سهم إنفيديا صفقة رابحة بسعر 137 دولارًا قبل عام 2027؟ إليك ما يقوله التقييم.",
-      "title_en": "Is Nvidia Stock a Steal at $137 Before 2027? Here's What the Valuation Says.",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 08:33 PM",
-      "link": "https://www.fool.com/investing/2026/12/19/is-nvidia-stock-a-steal-at-usd137-before-2027-here-s-what-the-valuation-says/?source=iedfolrf0000001"
     }
   ],
   "ipos": [
