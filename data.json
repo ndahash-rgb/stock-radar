@@ -1,11 +1,11 @@
 {
   "date": "2026-12-19",
   "ny_date": "2026-12-19",
-  "updated_at": "2026-12-19 | 08:56:16 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+  "updated_at": "2026-12-19 | 09:12:01 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "08:57:01 AM",
+    "updated_at": "09:12:42 AM",
     "session_code": "closed",
     "source": "Finviz Elite + TradingView Live",
     "bullish": [
@@ -1265,7 +1265,7 @@
       "target20": 1.361,
       "target30": 1.613,
       "sector": "Process Industries",
-      "scanned_at": "08:56 AM",
+      "scanned_at": "09:12 AM",
       "news": [
         {
           "title": "ارتفعت شركة Connexa Sports Technologies بنسبة 32% بعد ساعات العمل في استثمار بقيمة 100 مليون دولار في سلسلة الكتل وإعادة تسمية العلامة التجارية إلى AiRWA",
@@ -1341,7 +1341,7 @@
       "target20": 0.73,
       "target30": 0.866,
       "sector": "Health Technology",
-      "scanned_at": "08:56 AM",
+      "scanned_at": "09:12 AM",
       "news": [
         {
           "title": "شركة Purple Biotech ستقدم بيانات ما قبل السريرية جديدة من منصة CAPTN-3 للأجسام المضادة ثلاثية النوعية في المؤتمر السنوي للجمعية الأوروبية لعلم الأورام الطبية والأورام المناعية (ESMO-IO) لعام 2025",
@@ -1416,7 +1416,7 @@
       "target20": 6.909,
       "target30": 8.189,
       "sector": "Health Technology",
-      "scanned_at": "08:56 AM",
+      "scanned_at": "09:12 AM",
       "news": [],
       "short_avail": "150K",
       "short_avail_num": 150000,
@@ -1467,7 +1467,7 @@
       "target20": 1.328,
       "target30": 1.574,
       "sector": "Industrial Services",
-      "scanned_at": "08:56 AM",
+      "scanned_at": "09:12 AM",
       "news": [
         {
           "title": "شركة أجروز توقع اتفاقية تعاون أولية بقيمة 300 ألف دولار أمريكي مع شركة هارفيست هايف لنشر الذكاء الاصطناعي الزراعي والروبوتات في ماليزيا",
@@ -1542,7 +1542,7 @@
       "target20": 3.015,
       "target30": 3.573,
       "sector": "Technology Services",
-      "scanned_at": "08:56 AM",
+      "scanned_at": "09:12 AM",
       "news": [
         {
           "title": "تطلق OpenReel تقنية OpenReel AI لتحويل التسجيلات الموجودة إلى فيديو نهائي خاص بالعلامة التجارية",
@@ -1811,6 +1811,15 @@
   ],
   "news": [
     {
+      "symbol": "VOO",
+      "title": "لقد فعلت سوق الأوراق المالية شيئا مرتين في شهر واحد. وقد تمكنت من تحقيق ذلك في 9 فترات سابقة فقط خلال الـ 99 عامًا الماضية. التاريخ يقول ما يلي عادة.",
+      "title_en": "The Stock Market Has Done Something Twice in a Month. It Had Managed That in Only 9 Earlier Stretches of the Past 99 Years. History Says What Usually Follows.",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 08:03 AM",
+      "link": "https://www.fool.com/investing/2026/12/19/the-stock-market-has-done-something-twice-in-a-month-it-had-managed-that-in-only-9-earlier-stretches-of-the-past-99-years-history-says-what-usually-follows/?source=iedfolrf0000001"
+    },
+    {
       "symbol": "AMZN",
       "title": "3 أسهم ضخمة ستحتفظ بها على مدار العشرين عامًا القادمة",
       "title_en": "3 Monster Stocks to Hold for the Next 20 Years",
@@ -2025,15 +2034,6 @@
       "publisher": "GlobeNewswire Inc.",
       "published_at": "2026-12-19 | 02:42 AM",
       "link": "https://www.globenewswire.com/news-release/2026/12/18/3424756/673/en/nve-corporation-investor-news-if-you-have-suffered-losses-in-nve-corporation-nasdaq-nvec-you-are-encouraged-to-contact-the-rosen-law-firm-about-your-rights.html"
-    },
-    {
-      "symbol": "QNT",
-      "title": "لماذا برزت الأسهم الكمومية يوم الجمعة",
-      "title_en": "Why Quantinuum Stock Popped on Friday",
-      "sentiment": "negative",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 02:41 AM",
-      "link": "https://www.fool.com/investing/2026/12/18/why-quantinuum-stock-popped-on-friday/?source=iedfolrf0000001"
     }
   ],
   "ipos": [
