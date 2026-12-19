@@ -1,11 +1,11 @@
 {
   "date": "2026-12-19",
   "ny_date": "2026-12-19",
-  "updated_at": "2026-12-19 | 05:07:52 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+  "updated_at": "2026-12-19 | 05:23:39 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "05:08:39 PM",
+    "updated_at": "05:24:23 PM",
     "session_code": "closed",
     "source": "Finviz Elite + TradingView Live",
     "bullish": [
@@ -1265,7 +1265,7 @@
       "target20": 1.361,
       "target30": 1.613,
       "sector": "Process Industries",
-      "scanned_at": "05:08 PM",
+      "scanned_at": "05:24 PM",
       "news": [
         {
           "title": "ارتفعت شركة Connexa Sports Technologies بنسبة 32% بعد ساعات العمل في استثمار بقيمة 100 مليون دولار في سلسلة الكتل وإعادة تسمية العلامة التجارية إلى AiRWA",
@@ -1341,7 +1341,7 @@
       "target20": 0.772,
       "target30": 0.915,
       "sector": "Commercial Services",
-      "scanned_at": "05:08 PM",
+      "scanned_at": "05:24 PM",
       "news": [
         {
           "title": "ستقوم FCHL بتوحيد الأسهم في 3 ديسمبر 2026",
@@ -1416,7 +1416,7 @@
       "target20": 0.73,
       "target30": 0.866,
       "sector": "Health Technology",
-      "scanned_at": "05:08 PM",
+      "scanned_at": "05:24 PM",
       "news": [
         {
           "title": "شركة Purple Biotech ستقدم بيانات ما قبل السريرية جديدة من منصة CAPTN-3 للأجسام المضادة ثلاثية النوعية في المؤتمر السنوي للجمعية الأوروبية لعلم الأورام الطبية والأورام المناعية (ESMO-IO) لعام 2025",
@@ -1491,7 +1491,7 @@
       "target20": 6.909,
       "target30": 8.189,
       "sector": "Health Technology",
-      "scanned_at": "05:08 PM",
+      "scanned_at": "05:24 PM",
       "news": [],
       "short_avail": "150K",
       "short_avail_num": 150000,
@@ -1542,7 +1542,7 @@
       "target20": 3.015,
       "target30": 3.573,
       "sector": "Technology Services",
-      "scanned_at": "05:08 PM",
+      "scanned_at": "05:24 PM",
       "news": [
         {
           "title": "تطلق OpenReel تقنية OpenReel AI لتحويل التسجيلات الموجودة إلى فيديو نهائي خاص بالعلامة التجارية",
@@ -1811,6 +1811,60 @@
   ],
   "news": [
     {
+      "symbol": "VZ",
+      "title": "التنبؤ: هذا هو سعر سهم Verizon الذي أتوقعه خلال 5 سنوات",
+      "title_en": "Prediction: Here's the Verizon Stock Price I Expect in 5 Years",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 04:43 PM",
+      "link": "https://www.fool.com/investing/2026/12/19/prediction-here-s-the-verizon-stock-price-i-expect-in-5-years/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "NVDA",
+      "title": "الموعد النهائي لـ NVDA: شركة ROSEN، أول شركة لتقديم الطلبات، تشجع مستثمري شركة NVIDIA الذين تزيد خسائرهم عن 100 ألف دولار أمريكي على الحصول على استشارة قبل الموعد النهائي المهم في دعوى فئة الأوراق المالية التي رفعتها الشركة لأول مرة - NVDA",
+      "title_en": "NVDA DEADLINE: ROSEN, THE FIRST FILING FIRM, Encourages NVIDIA Corporation Investors with Losses in Excess of $100K to Secure Counsel Before Important Deadline in Securities Class Action First Filed by the Firm - NVDA",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-19 | 04:43 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/19/3424778/673/en/nvda-deadline-rosen-the-first-filing-firm-encourages-nvidia-corporation-investors-with-losses-in-excess-of-100k-to-secure-counsel-before-important-deadline-in-securities-class-acti.html"
+    },
+    {
+      "symbol": "ANT",
+      "title": "إليك ما يمكن أن تبلغ قيمته استثمارًا بقيمة 6500 دولار في الأسهم البشرية على مدار الـ 18 شهرًا القادمة، وفقًا لوول ستريت",
+      "title_en": "Here's What a $6,500 Investment in Anthropic Stock Could Be Worth Over the Next 18 Months, According to Wall Street",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 04:30 PM",
+      "link": "https://www.fool.com/investing/2026/12/19/what-usd6500-investment-anthropic-stock-worth-over-18-months-wall-street/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "CAT",
+      "title": "كاتربيلر أم إيتون؟ إليك المكان الذي سأستثمر فيه 10000 دولار اليوم",
+      "title_en": "Caterpillar or Eaton? Here's Where I'd Invest $10,000 Today",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 04:30 PM",
+      "link": "https://www.fool.com/coverage/better-buy/2026/12/19/caterpillar-or-eaton-here-s-where-i-d-invest-usd10-000-today/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "RIVN",
+      "title": "ريفيان تلحق بشركة تيسلا بشكل أسرع مما قد تعتقد",
+      "title_en": "Rivian Is Catching Up to Tesla Faster Than You Might Think",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 04:30 PM",
+      "link": "https://www.fool.com/investing/2026/12/19/rivian-catching-up-to-tesla-faster-than-you-might-think/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "AMZN",
+      "title": "3 أسهم سأكون سعيدًا بشرائها في عام 2027 والاحتفاظ بها حتى عام 2032",
+      "title_en": "3 Stocks I'd Be Happy to Buy in 2027 and Hold Until 2032",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-19 | 04:11 PM",
+      "link": "https://www.fool.com/investing/2026/12/19/3-stocks-i-d-be-happy-to-buy-in-2027-and-hold-until-2032/?source=iedfolrf0000001"
+    },
+    {
       "symbol": "BA",
       "title": "هل تستطيع أسهم بوينغ التعافي من انتكاستها الأخيرة؟",
       "title_en": "Can Boeing Stock Recover From Its Latest Setback?",
@@ -1980,60 +2034,6 @@
       "publisher": "The Motley Fool",
       "published_at": "2026-12-19 | 12:48 PM",
       "link": "https://www.fool.com/earnings/takeaways/2026/12/19/arqit-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "YALA",
-      "title": "3 أشياء يجب معرفتها عن الربع الثالث من Yalla",
-      "title_en": "3 Things to Know About Yalla's Q3",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 12:48 PM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/19/yalla-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "API",
-      "title": "3 أشياء يجب معرفتها عن السؤال الثالث في Agora",
-      "title_en": "3 Things to Know About Agora's Q3",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 12:38 PM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/19/agora-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "WKHS",
-      "title": "3 أشياء يجب معرفتها حول السؤال الثالث لمجموعة Workhorse Group",
-      "title_en": "3 Things to Know About Workhorse Group's Q3",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 12:37 PM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/19/workhorse-group-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "SPCX",
-      "title": "تنبؤ: SpaceX سيكون السهم الأكثر مشاهدة في عام 2027، وإيلون ماسك ليس سوى جزء من السبب",
-      "title_en": "Prediction: SpaceX Will Be the Most-Watched Stock of 2027, and Elon Musk Is Only Part of the Reason",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 12:17 PM",
-      "link": "https://www.fool.com/investing/2026/12/19/prediction-spacex-will-be-the-most-watched-stock-of-2027-and-elon-musk-is-only-part-of-the-reason/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "O",
-      "title": "مخزون دخل العقارات خلال 5 سنوات: هذا هو السعر الذي أتوقعه",
-      "title_en": "Realty Income Stock in 5 Years: Here's the Price I Expect",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 12:17 PM",
-      "link": "https://www.fool.com/investing/2026/12/19/realty-income-stock-in-5-years-here-s-the-price-i-expect/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "BRK.A",
-      "title": "وجه وارن بافيت تحذيره الأخير إلى وول ستريت في عام 2026. وإليك ما يشير إليه ذلك لعام 2027.",
-      "title_en": "Warren Buffett Delivered His Final Warning to Wall Street in 2026. Here’s What That Signals for 2027.",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 12:10 PM",
-      "link": "https://www.fool.com/investing/2026/12/19/warren-buffett-delivered-his-final-warning-to-wall-street-in-2026-here-s-what-that-signals-for-2027/?source=iedfolrf0000001"
     }
   ],
   "ipos": [
