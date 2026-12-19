@@ -1,17 +1,19 @@
-name: Stock Radar Scanner
+name: Stock Radar Manual & Fallback Scan (v4.8)
 
 on:
-  schedule:
-    - cron: '*/15 8-23 * * 1-5'
-    - cron: '*/15 0-1 * * 2-6'
   workflow_dispatch:
-
-permissions:
-  contents: write
+  # ملاحظة: الجدولة التلقائية متوقفة هنا لأن سيرفر الـ VPS يحدث data.json كل 60 ثانية؛
+  # للتشغيل بدون سيرفر خارجي أزل التعليق عن السطور الثلاثة التالية:
+  # schedule:
+  #   - cron: "*/15 9-23 * * 1-5"
+  #   - cron: "0,15 0-1 * * 2-6"
 
 concurrency:
   group: stock-radar-scan
   cancel-in-progress: false
+
+permissions:
+  contents: write
 
 jobs:
   run-scanner:
@@ -20,50 +22,46 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 1
 
-      - name: Set up Python
+      - name: Set up Python 3.11
         uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
-
-      - name: Cache pip packages
-        uses: actions/cache@v4
-        with:
-          path: ~/.cache/pip
-          key: ${{ runner.os }}-pip-stock-radar-v3
-          restore-keys: |
-            ${{ runner.os }}-pip-
+          python-version: "3.11"
+          cache: "pip"
 
       - name: Install dependencies
-        run: pip install requests yfinance pandas
+        run: |
+          pip install --upgrade pip
+          pip install requests pandas yfinance
 
-      - name: Run scanner
+      - name: Restore daily cache
+        uses: actions/cache@v4
+        with:
+          path: daily_cache.json
+          key: radar-daily-cache-${{ runner.os }}
+
+      - name: Run Stock Radar Scanner v4.8
         env:
           POLYGON_API_KEY: ${{ secrets.POLYGON_API_KEY }}
+          MASSIVE_API_KEY: ${{ secrets.MASSIVE_API_KEY }}
           FINVIZ_API_KEY: ${{ secrets.FINVIZ_API_KEY }}
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+          WATCH_TICKERS: ${{ secrets.WATCH_TICKERS }}
         run: python scanner.py
 
-      - name: Commit updated data
+      - name: Commit & Push data.json, data.json.bak, and daily_cache.json
         run: |
-          git config --local user.email "github-actions[bot]@users.noreply.github.com"
-          git config --local user.name "github-actions[bot]"
-          cp data.json /tmp/data.json.new
-          git fetch origin main
-          git reset --hard origin/main
-          cp /tmp/data.json.new data.json
-          git add data.json
+          git config user.name "stock-radar-bot"
+          git config user.email "actions@users.noreply.github.com"
+          for f in data.json data.json.bak daily_cache.json; do
+            if [ -f "$f" ]; then
+              git add -f "$f"
+            fi
+          done
           if git diff --staged --quiet; then
-            echo "No changes to commit."
-            exit 0
+            echo "No changes to commit"
+          else
+            git commit -m "chore(radar): atomic scan & cache sync [skip ci]"
+            git pull --rebase origin main || true
+            git push origin main
           fi
-          git commit -m "Auto-update radar data [skip ci]"
-          git push origin HEAD:main || (
-            git fetch origin main &&
-            git reset --hard origin/main &&
-            cp /tmp/data.json.new data.json &&
-            git add data.json &&
-            git commit -m "Auto-update radar data [skip ci]" &&
-            git push origin HEAD:main
-          )
