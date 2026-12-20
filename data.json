@@ -7,21 +7,21 @@
   },
   "date": "2026-12-21",
   "ny_date": "2026-12-20",
-  "updated_at": "2026-12-21 | 12:50:50 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
-  "updated_ts": 1797803450,
+  "updated_at": "2026-12-21 | 01:05:50 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "updated_ts": 1797804368,
   "stale_warn_after_sec": 600,
   "session_code": "closed",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "source_health": {
     "finviz_elite": {
-      "status": "idle",
-      "ok": 0,
+      "status": "ok",
+      "ok": 3,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
-      "status": "idle",
-      "ok": 0,
+      "status": "ok",
+      "ok": 3,
       "err": 0,
       "last_error": ""
     },
@@ -58,7 +58,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "12:50:50 AM",
+    "updated_at": "01:05:50 AM",
     "session_code": "closed",
     "source": "بانتظار افتتاح الاثنين 2026-12-21",
     "bullish": [],
@@ -76,7 +76,7 @@
   "ai_history": [],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.2",
-    "updated_at": "2026-12-21 | 12:50:50 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+    "updated_at": "2026-12-21 | 01:05:50 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -101,14 +101,14 @@
     },
     "source_health": {
       "finviz_elite": {
-        "status": "idle",
-        "ok": 0,
+        "status": "ok",
+        "ok": 3,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
-        "status": "idle",
-        "ok": 0,
+        "status": "ok",
+        "ok": 3,
         "err": 0,
         "last_error": ""
       },
@@ -232,6 +232,16 @@
     "near_misses": []
   },
   "news": [
+    {
+      "symbol": "VTV",
+      "exchange": "",
+      "title": "أسهم القيمة تسحق النمو مع اقتراب عام 2027. فهل يمكنها فعل ذلك مرة أخرى؟ إليك ما يقوله التاريخ.",
+      "title_en": "Value Stocks Are Crushing Growth Heading Into 2027. Can They Do It Again? Here’s What History Says.",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-21 | 12:30 AM",
+      "link": "https://www.fool.com/investing/2026/12/20/value-stocks-are-crushing-growth-heading-into-2027-can-they-do-it-again-here-s-what-history-says/?source=iedfolrf0000001"
+    },
     {
       "symbol": "BILL",
       "exchange": "",
@@ -471,16 +481,6 @@
       "publisher": "The Motley Fool",
       "published_at": "2026-12-20 | 08:45 PM",
       "link": "https://www.fool.com/investing/2026/12/20/netflix-said-it-didn-t-need-big-sports-rights-then-it-won-the-world-cup/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "PICS",
-      "exchange": "",
-      "title": "3 أشياء يجب أن يعرفها المستثمرون حول Q3 من Pics",
-      "title_en": "3 Things Investors Should Know About Pics' Q3",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 08:31 PM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/20/pics-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
     }
   ],
   "ipos": [
