@@ -10,8 +10,9 @@ import shutil
 import sqlite3
 import ftplib
 import threading
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, wait as futures_wait
 import requests
+from requests.adapters import HTTPAdapter
 import pandas as pd
 import yfinance as yf
 from urllib.parse import quote
@@ -215,9 +216,67 @@ def get_ai_stop_mult(ref_price):
 
 DEFAULT_WATCHED_DEBUTS = set()       # تصفير رموز المراقبة المسبقة لبداية أسبوع نظيفة (تُقرأ من WATCH_TICKERS عند الحاجة)
 
+# مصدر الحقيقة الموحد لشرائح السبريد والانزلاق ذهاباً وإياباً (يُصدَّر في data.json ليقرأه الموقع ومحضر السبت)
+SLIPPAGE_MODEL_CONFIG = {
+    "under_1_usd_pct": 1.6,
+    "from_1_to_3_usd_pct": 0.9,
+    "above_3_usd_pct": 0.5,
+}
+
+
+def estimate_roundtrip_slippage_pct(ref_price):
+    """حساب تقدير السبريد والانزلاق الواقعي ذهاباً وإياباً من مصدر حقيقة واحد"""
+    px = float(ref_price or 1.5)
+    if 0.0 < px < 1.0:
+        return float(SLIPPAGE_MODEL_CONFIG["under_1_usd_pct"])
+    if px <= 3.0:
+        return float(SLIPPAGE_MODEL_CONFIG["from_1_to_3_usd_pct"])
+    return float(SLIPPAGE_MODEL_CONFIG["above_3_usd_pct"])
+
+
+_SECRET_QUERY_RE = re.compile(
+    r"(?i)((?:api[_-]?key|auth|token|access[_-]?token|secret|password)=)([^&\s'"<>]+)"
+)
+_SECRET_TG_BOT_RE = re.compile(r"bot\d{6,}:[A-Za-z0-9_-]{20,}")
+_SECRET_PAT_RE = re.compile(r"\b(?:ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|gho_[A-Za-z0-9]{20,})\b")
+_SECRET_BEARER_RE = re.compile(r"(?i)(Bearer\s+)([A-Za-z0-9._\-]{16,})")
+
+
+def redact_secrets(text, extra_secrets=()):
+    """تطهير السجلات ورسائل الأعطال من أي مفاتيح API أو توكنات مسرّبة داخل الروابط"""
+    if text is None:
+        return ""
+    s = str(text)
+    if not s:
+        return ""
+    s = _SECRET_QUERY_RE.sub(r"\1[REDACTED]", s)
+    s = _SECRET_TG_BOT_RE.sub("bot[REDACTED]", s)
+    s = _SECRET_PAT_RE.sub("[REDACTED_PAT]", s)
+    s = _SECRET_BEARER_RE.sub(r"\1[REDACTED]", s)
+    for raw_sec in (POLYGON_KEY, FINVIZ_KEY, *tuple(extra_secrets or ())):
+        if raw_sec and len(str(raw_sec)) >= 8 and str(raw_sec) in s:
+            s = s.replace(str(raw_sec), "[REDACTED]")
+    return s
+
+
+_HTTP_LOCAL = threading.local()
+_CACHE_LOCK = threading.RLock()
+RETRYABLE_HTTP_CODES = {429, 502, 503, 504}
+
+FLOAT_TTL_SEC = 86400               # 24 ساعة كحد أقصى للفلوت (ويُصفّر فوراً عند أي إفصاح تخفيف SEC)
+SHARES_OUT_TTL_SEC = 86400          # 24 ساعة لعدد الأسهم القائمة (Shares Outstanding)
+MCAP_FALLBACK_TTL_SEC = 3600        # ساعة واحدة للقيمة السوقية الاحتياطية عند غياب عدد الأسهم
+SECTOR_TTL_SEC = 7 * 86400          # 7 أيام للقطاع والصناعة
+SEC_FILING_CLEAN_TTL_SEC = 7200     # ساعتان للفحص المؤكد النظيف (HTTP 200)
+SEC_FILING_ERR_RETRY_SEC = 300      # 5 دقائق لإعادة فحص SEC عند خطأ الشبكة العابر
+
 FLOAT_CACHE = {}
+FLOAT_CACHE_TS = {}
 REAL_FLOAT_CONFIRMED = set()
+SHARES_OUT_CACHE = {}               # {SYM: {"shares": float, "ts": float}}
 MCAP_CACHE = {}
+MCAP_CACHE_TS = {}
+SECTOR_CACHE = {}                   # {SYM: {"sector": str, "industry": str, "ts": float}}
 EXCHANGE_CACHE = {}
 _FV_EXCH_DIR_TS = 0.0
 TAPE_RING_BUFFER = {}
@@ -234,6 +293,47 @@ _LAST_GEMINI_REFERENCE = {}
 _NEWS_CYCLE_CACHE = {}
 _SEC_FILING_TS = {}
 _SEC_CIK_LOADED_TS = 0.0
+_SEC_CIK_FAIL_TS = 0.0
+
+
+def _get_thread_http_session():
+    sess = getattr(_HTTP_LOCAL, "session", None)
+    if sess is None:
+        sess = requests.Session()
+        adapter = HTTPAdapter(pool_connections=16, pool_maxsize=24, max_retries=0)
+        sess.mount("https://", adapter)
+        sess.mount("http://", adapter)
+        _HTTP_LOCAL.session = sess
+    return sess
+
+
+def http_request(method, url, *, timeout=8.0, max_retries=1, backoff_sec=0.6, **kwargs):
+    """طبقة طلبات HTTP موحدة بمهلة (اتصال <=3.5ث، قراءة محدودة) وإعادة محاولة واحدة سريعة تحترم دورة الـ 60 ثانية"""
+    read_t = max(2.5, min(float(timeout or 8.0), 18.0))
+    timeout_pair = (min(3.5, read_t), read_t)
+    sess = _get_thread_http_session()
+    last_exc = None
+    for attempt in range(max_retries + 1):
+        try:
+            resp = sess.request(method, url, timeout=timeout_pair, **kwargs)
+            if resp.status_code in RETRYABLE_HTTP_CODES and attempt < max_retries:
+                ra_raw = resp.headers.get("Retry-After")
+                try:
+                    ra_val = float(ra_raw) if ra_raw else 0.0
+                except Exception:
+                    ra_val = 0.0
+                wait_s = min(ra_val, 1.5) if ra_val > 0 else backoff_sec
+                time.sleep(wait_s)
+                continue
+            return resp
+        except (requests.Timeout, requests.ConnectionError) as exc:
+            last_exc = exc
+            if attempt < max_retries:
+                time.sleep(backoff_sec)
+                continue
+            raise
+    if last_exc:
+        raise last_exc
 _TV_RUNTIME_STATUS = {"ok": False, "modes": set(), "last_ok_ts": 0.0}
 _SOURCE_HEALTH_LOCK = threading.Lock()
 _SOURCE_HEALTH = {}
@@ -634,7 +734,7 @@ def bump_source_health(source_name, ok=True, err_msg=""):
         else:
             rec["err"] = int(rec.get("err") or 0) + 1
             if err_msg:
-                rec["last_error"] = str(err_msg)[:140]
+                rec["last_error"] = redact_secrets(err_msg)[:140]
 
 
 def get_source_health_summary():
@@ -659,7 +759,7 @@ def get_source_health_summary():
 def _tv_post(payload, headers=None, timeout=8):
     """استدعاء موحد لماسح TradingView يسجل نجاح أو فشل المصدر بدقة في عداد الأعطال"""
     try:
-        r = requests.post(TV_SCAN_URL, json=payload, headers=headers, timeout=timeout)
+        r = http_request("POST", TV_SCAN_URL, json=payload, headers=headers, timeout=timeout)
         if getattr(r, "status_code", 0) == 200:
             bump_source_health("tradingview", ok=True)
         else:
@@ -678,7 +778,7 @@ def polygon_get(path, params=None, timeout=14):
     q["apiKey"] = POLYGON_KEY
     for base in POLYGON_BASES:
         try:
-            r = requests.get(f"{base}{path}", params=q, headers=BROWSER_HEADERS, timeout=timeout)
+            r = http_request("GET", f"{base}{path}", params=q, headers=BROWSER_HEADERS, timeout=timeout)
             if r.status_code == 200:
                 data = r.json()
                 if isinstance(data, dict):
@@ -692,8 +792,9 @@ def polygon_get(path, params=None, timeout=14):
             else:
                 bump_source_health("polygon", ok=False, err_msg=f"HTTP {r.status_code}")
         except Exception as e:
-            bump_source_health("polygon", ok=False, err_msg=str(e))
-            print(f"[POLYGON] Error ({base}{path}): {e}")
+            clean_err = redact_secrets(e)
+            bump_source_health("polygon", ok=False, err_msg=clean_err)
+            print(f"[POLYGON] Error ({base}{path}): {clean_err}")
             continue
     return {}
 
@@ -710,7 +811,7 @@ def finviz_fetch_csv(params, url=FINVIZ_EXPORT_URL, timeout=20):
     q = dict(params or {})
     q["auth"] = FINVIZ_KEY
     try:
-        r = requests.get(url, params=q, headers=BROWSER_HEADERS, timeout=timeout, allow_redirects=True)
+        r = http_request("GET", url, params=q, headers=BROWSER_HEADERS, timeout=timeout, allow_redirects=True)
         _LAST_FINVIZ_TS = time.time()
         if r.status_code != 200 or not r.content:
             bump_source_health("finviz_elite", ok=False, err_msg=f"HTTP {r.status_code}")
@@ -729,8 +830,9 @@ def finviz_fetch_csv(params, url=FINVIZ_EXPORT_URL, timeout=20):
                 rows.append(clean)
         return rows
     except Exception as e:
-        bump_source_health("finviz_elite", ok=False, err_msg=str(e))
-        print(f"[FINVIZ] CSV error: {e}")
+        clean_err = redact_secrets(e)
+        bump_source_health("finviz_elite", ok=False, err_msg=clean_err)
+        print(f"[FINVIZ] CSV error: {clean_err}")
         return []
 
 
@@ -746,14 +848,122 @@ def _fv_pick(row, *candidates):
     return ""
 
 
-def cache_real_float(sym, float_val, is_confirmed_free_float=True):
-    if not sym or not float_val or float_val <= 0:
+def cache_real_float(sym, float_val, is_confirmed_free_float=True, ts=None):
+    if not sym or not float_val or float(float_val) <= 0:
         return
     s = sym.strip().upper()
-    if is_confirmed_free_float or s not in REAL_FLOAT_CONFIRMED:
-        FLOAT_CACHE[s] = float(float_val)
-    if is_confirmed_free_float:
-        REAL_FLOAT_CONFIRMED.add(s)
+    t_now = float(ts if ts is not None else time.time())
+    with _CACHE_LOCK:
+        if is_confirmed_free_float or s not in REAL_FLOAT_CONFIRMED:
+            FLOAT_CACHE[s] = float(float_val)
+            FLOAT_CACHE_TS[s] = t_now
+        if is_confirmed_free_float:
+            REAL_FLOAT_CONFIRMED.add(s)
+            FLOAT_CACHE_TS[s] = t_now
+
+
+def cache_shares_outstanding(sym, shares_val, ts=None):
+    if not sym or not shares_val or float(shares_val) <= 0:
+        return
+    s = sym.strip().upper()
+    with _CACHE_LOCK:
+        SHARES_OUT_CACHE[s] = {
+            "shares": float(shares_val),
+            "ts": float(ts if ts is not None else time.time()),
+        }
+
+
+def cache_fallback_mcap(sym, mcap_val, ts=None):
+    if not sym or not mcap_val or float(mcap_val) <= 0:
+        return
+    s = sym.strip().upper()
+    with _CACHE_LOCK:
+        MCAP_CACHE[s] = float(mcap_val)
+        MCAP_CACHE_TS[s] = float(ts if ts is not None else time.time())
+
+
+def get_live_market_cap(sym, live_price, fallback_mcap=None, now_t=None):
+    """حساب القيمة السوقية لحظياً = السعر الحي × عدد الأسهم القائمة (Shares Outstanding)"""
+    s = str(sym or "").strip().upper()
+    prc = float(parse_num(live_price) or 0.0)
+    t_now = float(now_t if now_t is not None else time.time())
+    with _CACHE_LOCK:
+        sh_rec = SHARES_OUT_CACHE.get(s)
+        if sh_rec and prc > 0 and (t_now - float(sh_rec.get("ts") or 0.0)) <= SHARES_OUT_TTL_SEC:
+            sh = float(sh_rec.get("shares") or 0.0)
+            if sh > 0:
+                return round(prc * sh, 2)
+        fb = parse_num(fallback_mcap)
+        if fb and float(fb) > 0:
+            return float(fb)
+        mc_ts = float(MCAP_CACHE_TS.get(s) or 0.0)
+        if s in MCAP_CACHE and (mc_ts <= 0 or (t_now - mc_ts) <= MCAP_FALLBACK_TTL_SEC):
+            return MCAP_CACHE[s]
+    return None
+
+
+def cache_sector_info(sym, sector="", industry="", ts=None):
+    s = str(sym or "").strip().upper()
+    sec = str(sector or "").strip()
+    ind = str(industry or "").strip()
+    if not s or (not sec and (not ind or ind == "غير محدد")):
+        return
+    with _CACHE_LOCK:
+        SECTOR_CACHE[s] = {
+            "sector": sec,
+            "industry": ind if (ind and ind != "غير محدد") else (sec or "غير محدد"),
+            "ts": float(ts if ts is not None else time.time()),
+        }
+
+
+def get_cached_sector_info(sym, now_t=None):
+    s = str(sym or "").strip().upper()
+    t_now = float(now_t if now_t is not None else time.time())
+    with _CACHE_LOCK:
+        rec = SECTOR_CACHE.get(s)
+        if rec and (t_now - float(rec.get("ts") or 0.0)) <= SECTOR_TTL_SEC:
+            return dict(rec)
+    return None
+
+
+def invalidate_dilution_caches(sym):
+    """تصفير فوري للفلوت وعدد الأسهم والقيمة السوقية فور رصد إفصاح طرح أو تخفيف في SEC"""
+    s = str(sym or "").strip().upper()
+    with _CACHE_LOCK:
+        FLOAT_CACHE.pop(s, None)
+        FLOAT_CACHE_TS.pop(s, None)
+        REAL_FLOAT_CONFIRMED.discard(s)
+        SHARES_OUT_CACHE.pop(s, None)
+        MCAP_CACHE.pop(s, None)
+        MCAP_CACHE_TS.pop(s, None)
+
+
+def prune_expired_caches(now_t=None):
+    """تطهير دوري لذاكرة الدايمون الدائم 24/7 لمنع بقاء فلوت أو فحوصات SEC منتهية الصلاحية عبر الأيام"""
+    t_now = float(now_t if now_t is not None else time.time())
+    with _CACHE_LOCK:
+        for k in [s for s, ts in list(FLOAT_CACHE_TS.items()) if (t_now - float(ts or 0.0)) > FLOAT_TTL_SEC]:
+            FLOAT_CACHE.pop(k, None)
+            FLOAT_CACHE_TS.pop(k, None)
+            REAL_FLOAT_CONFIRMED.discard(k)
+        for k in list(FLOAT_CACHE.keys()):
+            FLOAT_CACHE_TS.setdefault(k, t_now)
+
+        for k in [s for s, r in list(SHARES_OUT_CACHE.items()) if (t_now - float((r or {}).get("ts") or 0.0)) > SHARES_OUT_TTL_SEC]:
+            SHARES_OUT_CACHE.pop(k, None)
+
+        for k in [s for s, ts in list(MCAP_CACHE_TS.items()) if (t_now - float(ts or 0.0)) > MCAP_FALLBACK_TTL_SEC]:
+            MCAP_CACHE.pop(k, None)
+            MCAP_CACHE_TS.pop(k, None)
+        for k in list(MCAP_CACHE.keys()):
+            MCAP_CACHE_TS.setdefault(k, t_now)
+
+        for k in [s for s, r in list(SECTOR_CACHE.items()) if (t_now - float((r or {}).get("ts") or 0.0)) > SECTOR_TTL_SEC]:
+            SECTOR_CACHE.pop(k, None)
+
+        for k in [s for s, ts in list(_SEC_FILING_TS.items()) if (t_now - float(ts or 0.0)) > SEC_FILING_CLEAN_TTL_SEC]:
+            SEC_FILING_CACHE.pop(k, None)
+            _SEC_FILING_TS.pop(k, None)
 
 
 def parse_ibkr_usa_text(text):
@@ -840,7 +1050,7 @@ def get_short_info(symbol, ce_exch="nasdaq"):
 
 
 def load_daily_cache(filepath=DAILY_CACHE_FILE):
-    """استعادة الكاش اليومي من القرص (خريطة SEC CIK، الفلوت، فحوصات SEC، وبيانات شورت IBKR) لمنع البدء البارد كل دقيقة"""
+    """استعادة الكاش الذكي من القرص مع احترام TTL الفعلي لكل نوع بيانات (فلوت 24س، عدد الأسهم 24س، القطاع 7 أيام)"""
     global SEC_CIK_MAP, SEC_CIK_LOADED, _SEC_CIK_LOADED_TS, IBKR_SHORT_MAP, IBKR_LOADED, _IBKR_LAST_LOAD_TS, _FV_EXCH_DIR_TS
     if not os.path.exists(filepath):
         return
@@ -851,10 +1061,11 @@ def load_daily_cache(filepath=DAILY_CACHE_FILE):
             return
         now_t = time.time()
         ny_today = datetime.now(NY_TZ).strftime("%Y-%m-%d")
+        saved_ts_default = float(c.get("saved_ts") or now_t)
 
         cik_ts = float(c.get("sec_cik_ts") or 0.0)
         cik_map = c.get("sec_cik_map") or {}
-        if cik_map and (now_t - cik_ts) < 86400:
+        if len(cik_map) > 100 and (now_t - cik_ts) < 86400:
             SEC_CIK_MAP.update(cik_map)
             SEC_CIK_LOADED = True
             _SEC_CIK_LOADED_TS = cik_ts
@@ -870,23 +1081,46 @@ def load_daily_cache(filepath=DAILY_CACHE_FILE):
             cache_exchange(sym_ex, val_ex)
         _FV_EXCH_DIR_TS = float(c.get("fv_exch_dir_ts") or 0.0)
 
-        if c.get("ny_date") == ny_today:
-            confirmed_set = set(c.get("real_float_confirmed") or [])
-            for sym_k, f_val in (c.get("float_cache") or {}).items():
-                val_n = parse_num(f_val)
-                if val_n and val_n > 0:
-                    cache_real_float(sym_k, val_n, is_confirmed_free_float=(sym_k in confirmed_set))
+        # القطاع والصناعة: صلاحية أسبوع كامل عبر الأيام
+        for sym_sec, sec_rec in (c.get("sector_cache") or {}).items():
+            if isinstance(sec_rec, dict):
+                s_ts = float(sec_rec.get("ts") or saved_ts_default)
+                if (now_t - s_ts) <= SECTOR_TTL_SEC:
+                    cache_sector_info(sym_sec, sec_rec.get("sector", ""), sec_rec.get("industry", ""), ts=s_ts)
 
-            for sym_k, m_val in (c.get("mcap_cache") or {}).items():
-                mv = parse_num(m_val)
-                if mv and mv > 0:
-                    MCAP_CACHE[str(sym_k).upper()] = float(mv)
+        # عدد الأسهم القائمة (Shares Outstanding): صلاحية 24 ساعة لحساب القيمة السوقية لحظياً
+        for sym_sh, sh_rec in (c.get("shares_out_cache") or {}).items():
+            if isinstance(sh_rec, dict):
+                sh_val = parse_num(sh_rec.get("shares"))
+                sh_ts = float(sh_rec.get("ts") or saved_ts_default)
+                if sh_val and sh_val > 0 and (now_t - sh_ts) <= SHARES_OUT_TTL_SEC:
+                    cache_shares_outstanding(sym_sh, sh_val, ts=sh_ts)
 
-            for sym_k, rec in (c.get("sec_filing_cache") or {}).items():
-                if isinstance(rec, dict) and (now_t - float(rec.get("ts") or 0.0)) < 7200:
+        # الفلوت الحر: صلاحية يوم واحد كحد أقصى (FLOAT_TTL_SEC = 86400s)
+        confirmed_set = set(c.get("real_float_confirmed") or [])
+        flt_ts_map = c.get("float_cache_ts") or {}
+        same_ny_day = (c.get("ny_date") == ny_today)
+        for sym_k, f_val in (c.get("float_cache") or {}).items():
+            val_n = parse_num(f_val)
+            f_ts = float(flt_ts_map.get(sym_k) or (saved_ts_default if same_ny_day else 0.0))
+            if val_n and val_n > 0 and f_ts > 0 and (now_t - f_ts) <= FLOAT_TTL_SEC:
+                cache_real_float(sym_k, val_n, is_confirmed_free_float=(sym_k in confirmed_set), ts=f_ts)
+
+        # القيمة السوقية الاحتياطية عند غياب Shares Outstanding (صلاحية ساعة واحدة)
+        mcap_ts_map = c.get("mcap_cache_ts") or {}
+        for sym_k, m_val in (c.get("mcap_cache") or {}).items():
+            mv = parse_num(m_val)
+            m_ts = float(mcap_ts_map.get(sym_k) or (saved_ts_default if same_ny_day else 0.0))
+            if mv and mv > 0 and m_ts > 0 and (now_t - m_ts) <= MCAP_FALLBACK_TTL_SEC:
+                cache_fallback_mcap(sym_k, mv, ts=m_ts)
+
+        for sym_k, rec in (c.get("sec_filing_cache") or {}).items():
+            if isinstance(rec, dict) and (now_t - float(rec.get("ts") or 0.0)) <= SEC_FILING_CLEAN_TTL_SEC:
+                with _CACHE_LOCK:
                     SEC_FILING_CACHE[sym_k] = rec.get("form")
                     _SEC_FILING_TS[sym_k] = float(rec.get("ts") or now_t)
 
+        if same_ny_day:
             raw_ring = c.get("tape_ring_buffer") or {}
             if isinstance(raw_ring, dict):
                 for sym_k, snaps in raw_ring.items():
@@ -905,36 +1139,39 @@ def load_daily_cache(filepath=DAILY_CACHE_FILE):
 
 
 def save_daily_cache(filepath=DAILY_CACHE_FILE):
-    """حفظ الكاش اليومي ذرياً على القرص لتسريع المسحات التالية وتخفيف الضغط على المصادر"""
+    """حفظ الكاش اليومي والأسبوعي ذرياً على القرص عبر atomic_write_json الموحد"""
     try:
         now_t = time.time()
         ny_today = datetime.now(NY_TZ).strftime("%Y-%m-%d")
-        sec_cache_ser = {
-            k: {"form": v, "ts": _SEC_FILING_TS.get(k, now_t)}
-            for k, v in SEC_FILING_CACHE.items()
-        }
-        payload = {
-            "ny_date": ny_today,
-            "saved_ts": now_t,
-            "sec_cik_ts": _SEC_CIK_LOADED_TS or (now_t if SEC_CIK_MAP else 0.0),
-            "sec_cik_map": SEC_CIK_MAP if len(SEC_CIK_MAP) <= 20000 else {},
-            "ibkr_ts": _IBKR_LAST_LOAD_TS,
-            "ibkr_short_map": IBKR_SHORT_MAP if IBKR_LOADED else {},
-            "exchange_cache": EXCHANGE_CACHE,
-            "fv_exch_dir_ts": _FV_EXCH_DIR_TS,
-            "float_cache": FLOAT_CACHE,
-            "mcap_cache": MCAP_CACHE,
-            "real_float_confirmed": sorted(REAL_FLOAT_CONFIRMED),
-            "sec_filing_cache": sec_cache_ser,
-            "tape_ring_buffer": {
-                k: v[-20:] for k, v in TAPE_RING_BUFFER.items()
-                if v and (now_t - float(v[-1].get("ts") or 0.0)) <= 1500
-            },
-        }
-        tmp_p = f"{filepath}.tmp"
-        with open(tmp_p, "w", encoding="utf-8") as f:
-            json.dump(payload, f, ensure_ascii=False, separators=(",", ":"))
-        os.replace(tmp_p, filepath)
+        prune_expired_caches(now_t=now_t)
+        with _CACHE_LOCK:
+            sec_cache_ser = {
+                k: {"form": v, "ts": _SEC_FILING_TS.get(k, now_t)}
+                for k, v in SEC_FILING_CACHE.items()
+            }
+            payload = {
+                "ny_date": ny_today,
+                "saved_ts": now_t,
+                "sec_cik_ts": _SEC_CIK_LOADED_TS or (now_t if SEC_CIK_MAP else 0.0),
+                "sec_cik_map": dict(SEC_CIK_MAP) if len(SEC_CIK_MAP) <= 20000 else {},
+                "ibkr_ts": _IBKR_LAST_LOAD_TS,
+                "ibkr_short_map": dict(IBKR_SHORT_MAP) if IBKR_LOADED else {},
+                "exchange_cache": dict(EXCHANGE_CACHE),
+                "fv_exch_dir_ts": _FV_EXCH_DIR_TS,
+                "float_cache": dict(FLOAT_CACHE),
+                "float_cache_ts": dict(FLOAT_CACHE_TS),
+                "shares_out_cache": dict(SHARES_OUT_CACHE),
+                "mcap_cache": dict(MCAP_CACHE),
+                "mcap_cache_ts": dict(MCAP_CACHE_TS),
+                "sector_cache": dict(SECTOR_CACHE),
+                "real_float_confirmed": sorted(REAL_FLOAT_CONFIRMED),
+                "sec_filing_cache": sec_cache_ser,
+                "tape_ring_buffer": {
+                    k: v[-20:] for k, v in TAPE_RING_BUFFER.items()
+                    if v and (now_t - float(v[-1].get("ts") or 0.0)) <= 1500
+                },
+            }
+        atomic_write_json(filepath, payload, make_backup=False)
     except Exception as e:
         print(f"[DAILY CACHE] Save skipped: {e}")
 
@@ -959,7 +1196,7 @@ def prefetch_batch_floats(symbols, mcap_hints=None, price_hints=None):
     for s_m, mv in mcap_h.items():
         mvn = parse_num(mv)
         if mvn and mvn > 0:
-            MCAP_CACHE[str(s_m).upper()] = float(mvn)
+            cache_fallback_mcap(s_m, mvn)
 
     # المرحلة 1: Finviz Elite Batch Ownership (v=131)
     need_fv = [s for s in clean_all if s not in REAL_FLOAT_CONFIRMED and s not in FLOAT_CACHE]
@@ -973,9 +1210,11 @@ def prefetch_batch_floats(symbols, mcap_hints=None, price_hints=None):
                     continue
                 mc_fv = parse_finviz_large_num(_fv_pick(row, "Market Cap"), default_mult=1e6)
                 if mc_fv and mc_fv > 0:
-                    MCAP_CACHE[sym_r] = float(mc_fv)
+                    cache_fallback_mcap(sym_r, mc_fv)
                 flt = parse_finviz_large_num(_fv_pick(row, "Float", "Shares Float"), default_mult=1e6)
                 out_sh = parse_finviz_large_num(_fv_pick(row, "Outstanding", "Shares Outstanding"), default_mult=1e6)
+                if out_sh and out_sh > 0:
+                    cache_shares_outstanding(sym_r, out_sh)
                 if flt and flt > 0:
                     cache_real_float(sym_r, flt, is_confirmed_free_float=True)
                 elif out_sh and out_sh > 0:
@@ -1023,8 +1262,10 @@ def prefetch_batch_floats(symbols, mcap_hints=None, price_hints=None):
                         tv_out = parse_num(d_tv[2])
                         tv_mc = parse_num(d_tv[3])
                         tv_c = parse_num(d_tv[4]) or parse_num(price_h.get(sym_u))
+                        if tv_out and tv_out > 0:
+                            cache_shares_outstanding(sym_u, tv_out)
                         if tv_mc and tv_mc > 0:
-                            MCAP_CACHE[sym_u] = float(tv_mc)
+                            cache_fallback_mcap(sym_u, tv_mc)
                         if tv_flt and tv_flt > 0:
                             cache_real_float(sym_u, float(tv_flt), is_confirmed_free_float=True)
                         elif sym_u not in FLOAT_CACHE:
@@ -1035,11 +1276,11 @@ def prefetch_batch_floats(symbols, mcap_hints=None, price_hints=None):
             except Exception:
                 continue
 
-    # المرحلة 3: تعويض احتياطي عبر القيمة السوقية المخزنة متى غاب الفلوت تماماً وكانت الشركة صغيرة (<= $80M)
+    # المرحلة 3: تعويض احتياطي عبر القيمة السوقية المحسوبة لحظياً متى غاب الفلوت تماماً وكانت الشركة صغيرة (<= $80M)
     for sym_f in clean_all:
         if sym_f not in FLOAT_CACHE:
-            mc_v = MCAP_CACHE.get(sym_f) or parse_num(mcap_h.get(sym_f))
             px_v = parse_num(price_h.get(sym_f))
+            mc_v = get_live_market_cap(sym_f, px_v, fallback_mcap=mcap_h.get(sym_f))
             if mc_v and px_v and 0 < float(mc_v) <= 80_000_000 and float(px_v) > 0:
                 cache_real_float(sym_f, float(mc_v) / float(px_v), is_confirmed_free_float=False)
 
@@ -1281,6 +1522,8 @@ def get_float_num(symbol, fallback_mcap=None, fallback_price=None):
         if rows:
             flt = parse_finviz_large_num(_fv_pick(rows[0], "Float", "Shares Float"), default_mult=1e6)
             out_sh = parse_finviz_large_num(_fv_pick(rows[0], "Outstanding", "Shares Outstanding"), default_mult=1e6)
+            if out_sh and out_sh > 0:
+                cache_shares_outstanding(sym, out_sh)
             if flt and flt > 0:
                 cache_real_float(sym, flt, is_confirmed_free_float=True)
                 return float(flt)
@@ -1298,6 +1541,7 @@ def get_float_num(symbol, fallback_mcap=None, fallback_price=None):
             cache_exchange(sym, ov.get("primary_exchange"))
         sh_out = parse_num(ov.get("share_class_shares_outstanding") or ov.get("weighted_shares_outstanding"))
         if sh_out and sh_out > 0:
+            cache_shares_outstanding(sym, sh_out)
             est_val = float(sh_out)
 
     if est_val is None and fallback_mcap and fallback_price:
@@ -2844,17 +3088,21 @@ def _sec_throttle_wait():
 
 
 def load_sec_cik_map():
-    """تحميل خريطة الرموز إلى أرقام CIK الرسمية من SEC EDGAR مع حفظها في الكاش اليومي"""
-    global SEC_CIK_MAP, SEC_CIK_LOADED, _SEC_CIK_LOADED_TS
-    if SEC_CIK_LOADED and SEC_CIK_MAP:
+    """تحميل خريطة الرموز إلى أرقام CIK الرسمية من SEC EDGAR مع إعادة المحاولة عند الأعطال العابرة وتجديد يومي"""
+    global SEC_CIK_MAP, SEC_CIK_LOADED, _SEC_CIK_LOADED_TS, _SEC_CIK_FAIL_TS
+    now_t = time.time()
+    if SEC_CIK_LOADED and SEC_CIK_MAP and (now_t - _SEC_CIK_LOADED_TS) < 86400:
+        return
+    if not SEC_CIK_MAP and (now_t - _SEC_CIK_FAIL_TS) < 60.0:
         return
     with _SEC_LOCK:
-        if SEC_CIK_LOADED and SEC_CIK_MAP:
+        now_t = time.time()
+        if SEC_CIK_LOADED and SEC_CIK_MAP and (now_t - _SEC_CIK_LOADED_TS) < 86400:
             return
-        SEC_CIK_LOADED = True
+        if not SEC_CIK_MAP and (now_t - _SEC_CIK_FAIL_TS) < 60.0:
+            return
         try:
-            ts_req = time.time()
-            r = requests.get("https://www.sec.gov/files/company_tickers.json", headers=SEC_HEADERS, timeout=7)
+            r = http_request("GET", "https://www.sec.gov/files/company_tickers.json", headers=SEC_HEADERS, timeout=7)
             if r.status_code == 200:
                 bump_source_health("sec_edgar", ok=True)
                 payload = r.json() or {}
@@ -2864,41 +3112,55 @@ def load_sec_cik_map():
                     if isinstance(entry, dict) and entry.get("ticker") and entry.get("cik_str"):
                         t_sym = str(entry["ticker"]).strip().upper()
                         mapping[t_sym] = str(entry["cik_str"]).strip().zfill(10)
-                if mapping:
+                if len(mapping) > 100:
                     SEC_CIK_MAP = mapping
-                    _SEC_CIK_LOADED_TS = ts_req
+                    SEC_CIK_LOADED = True
+                    _SEC_CIK_LOADED_TS = now_t
+                    _SEC_CIK_FAIL_TS = 0.0
                     print(f"[SEC EDGAR] Loaded CIK directory for {len(SEC_CIK_MAP)} tickers")
+                    return
+            _SEC_CIK_FAIL_TS = now_t
+            bump_source_health("sec_edgar", ok=False, err_msg=f"HTTP {r.status_code}")
         except Exception as e:
-            bump_source_health("sec_edgar", ok=False, err_msg=str(e))
-            print(f"[SEC EDGAR] Directory load skipped: {e}")
+            _SEC_CIK_FAIL_TS = now_t
+            clean_err = redact_secrets(e)
+            bump_source_health("sec_edgar", ok=False, err_msg=clean_err)
+            print(f"[SEC EDGAR] Directory load skipped: {clean_err}")
 
 
 def check_sec_silent_dilution(symbol, days=5, is_ipo_today=False):
-    """فحص إفصاحات SEC EDGAR لآخر 5 أيام شاملة S-3/F-3 (طروحات ATM)، مع حصر الإعفاء بيوم الإدراج الفعلي فقط"""
+    """فحص إفصاحات SEC EDGAR لآخر 5 أيام مع تصفير فوري لكاش الفلوت وعدد الأسهم عند رصد تخفيف"""
     sym = str(symbol or "").strip().upper()
-    if not sym:
+    if not sym or is_ipo_today or sym in IPO_TODAY_SYMS:
         return None
-    if is_ipo_today or sym in IPO_TODAY_SYMS:
-        return None
-    if sym in SEC_FILING_CACHE:
-        return SEC_FILING_CACHE[sym]
+    now_t = time.time()
+    with _CACHE_LOCK:
+        if sym in SEC_FILING_CACHE and (now_t - float(_SEC_FILING_TS.get(sym) or 0.0)) <= SEC_FILING_CLEAN_TTL_SEC:
+            cached_form = SEC_FILING_CACHE[sym]
+            if cached_form:
+                invalidate_dilution_caches(sym)
+            return cached_form
 
-    if not SEC_CIK_LOADED:
-        load_sec_cik_map()
+    load_sec_cik_map()
+    if not SEC_CIK_MAP:
+        return None
 
     cik10 = SEC_CIK_MAP.get(sym)
     if not cik10:
-        SEC_FILING_CACHE[sym] = None
-        _SEC_FILING_TS[sym] = time.time()
+        with _CACHE_LOCK:
+            SEC_FILING_CACHE[sym] = None
+            _SEC_FILING_TS[sym] = now_t
         return None
 
     cutoff_str = (datetime.now(NY_TZ) - timedelta(days=days)).strftime("%Y-%m-%d")
     detected_form = None
+    verified_ok = False
     try:
         _sec_throttle_wait()
         url = f"https://data.sec.gov/submissions/CIK{cik10}.json"
-        r = requests.get(url, headers=SEC_HEADERS, timeout=6)
+        r = http_request("GET", url, headers=SEC_HEADERS, timeout=6)
         if r.status_code == 200:
+            verified_ok = True
             bump_source_health("sec_edgar", ok=True)
             recent = (((r.json() or {}).get("filings") or {}).get("recent")) or {}
             forms = recent.get("form") or []
@@ -2914,11 +3176,17 @@ def check_sec_silent_dilution(symbol, days=5, is_ipo_today=False):
         else:
             bump_source_health("sec_edgar", ok=False, err_msg=f"HTTP {r.status_code}")
     except Exception as e:
-        bump_source_health("sec_edgar", ok=False, err_msg=str(e))
+        bump_source_health("sec_edgar", ok=False, err_msg=redact_secrets(e))
         detected_form = None
 
-    SEC_FILING_CACHE[sym] = detected_form
-    _SEC_FILING_TS[sym] = time.time()
+    if detected_form:
+        invalidate_dilution_caches(sym)
+
+    with _CACHE_LOCK:
+        SEC_FILING_CACHE[sym] = detected_form
+        _SEC_FILING_TS[sym] = time.time() if verified_ok else (
+            time.time() - SEC_FILING_CLEAN_TTL_SEC + SEC_FILING_ERR_RETRY_SEC
+        )
     return detected_form
 
 
@@ -3005,11 +3273,13 @@ def translate_to_arabic(text):
 
     # المسار 1: Google GTX API مع ترويسة متصفح كاملة
     try:
-        r = requests.get(
+        r = http_request(
+            "GET",
             "https://translate.googleapis.com/translate_a/single",
             params={"client": "gtx", "sl": "en", "tl": "ar", "dt": "t", "q": src},
             headers=headers,
-            timeout=8
+            timeout=5,
+            max_retries=0
         )
         if r.status_code == 200:
             payload = r.json()
@@ -3024,11 +3294,13 @@ def translate_to_arabic(text):
 
     # المسار 2: Google Chrome Extension Translate Endpoint (clients5)
     try:
-        r = requests.get(
+        r = http_request(
+            "GET",
             "https://clients5.google.com/translate_a/t",
             params={"client": "dict-chrome-ex", "sl": "en", "tl": "ar", "q": src},
             headers=headers,
-            timeout=8
+            timeout=5,
+            max_retries=0
         )
         if r.status_code == 200:
             data = r.json()
@@ -3048,11 +3320,13 @@ def translate_to_arabic(text):
 
     # المسار 3: صفحة Google Translate Mobile الخفيفة (نادراً جداً ما تُحظر من السيرفرات السحابية)
     try:
-        r = requests.get(
+        r = http_request(
+            "GET",
             "https://translate.google.com/m",
             params={"sl": "en", "tl": "ar", "q": src},
             headers=headers,
-            timeout=8
+            timeout=5,
+            max_retries=0
         )
         if r.status_code == 200 and r.text:
             m = re.search(r'<div[^>]*class="result-container"[^>]*>(.*?)</div>', r.text, re.S)
@@ -3066,11 +3340,13 @@ def translate_to_arabic(text):
 
     # المسار 4: MyMemory Translation API كخط دفاع رابع
     try:
-        r = requests.get(
+        r = http_request(
+            "GET",
             "https://api.mymemory.translated.net/get",
             params={"q": src[:480], "langpair": "en|ar"},
             headers=headers,
-            timeout=8
+            timeout=5,
+            max_retries=0
         )
         if r.status_code == 200:
             cand = str(((r.json() or {}).get("responseData") or {}).get("translatedText") or "").strip()
@@ -3111,11 +3387,12 @@ def translate_batch_to_arabic(texts):
         joined = "\n".join(clean_lines)
         batch_ok = False
         try:
-            r = requests.get(
+            r = http_request(
+                "GET",
                 "https://translate.googleapis.com/translate_a/single",
                 params={"client": "gtx", "sl": "en", "tl": "ar", "dt": "t", "q": joined},
                 headers=headers,
-                timeout=10
+                timeout=7
             )
             if r.status_code == 200:
                 payload = r.json()
@@ -3332,6 +3609,8 @@ def fetch_tradingview_live_movers(session):
                 pm_c, pm_chg, pm_vol = parse_num(d[12]), parse_num(d[13]), parse_num(d[14])
                 ah_c, ah_chg, ah_vol = parse_num(d[15]), parse_num(d[16]), parse_num(d[17])
                 sector_tv = str(d[18] or "غير محدد")
+                if sector_tv and sector_tv != "غير محدد":
+                    cache_sector_info(sym, sector=sector_tv, industry=sector_tv)
                 tv_row_mode = str(d[20] or "").strip() if len(d) >= 21 else ""
                 if tv_row_mode:
                     _TV_RUNTIME_STATUS["modes"].add(tv_row_mode)
@@ -3452,12 +3731,18 @@ def fetch_finviz_elite_candidates(session):
         sym = _fv_pick(row, "Ticker", "Symbol").upper().strip()
         if not is_clean_common_ticker(sym):
             continue
+        sec_fv = _fv_pick(row, "Sector")
+        ind_fv = _fv_pick(row, "Industry") or sec_fv or "غير محدد"
+        cache_sector_info(sym, sector=sec_fv, industry=ind_fv)
+        mc_fv0 = parse_finviz_large_num(_fv_pick(row, "Market Cap"), default_mult=1e6)
+        if mc_fv0 and mc_fv0 > 0:
+            cache_fallback_mcap(sym, mc_fv0)
         by_sym[sym] = {
             "symbol": sym,
             "companyName": _fv_pick(row, "Company") or sym,
-            "sector": _fv_pick(row, "Sector"),
-            "industry": _fv_pick(row, "Industry") or _fv_pick(row, "Sector") or "غير محدد",
-            "marketCap": parse_finviz_large_num(_fv_pick(row, "Market Cap"), default_mult=1e6),
+            "sector": sec_fv,
+            "industry": ind_fv,
+            "marketCap": mc_fv0,
             "price": parse_num(_fv_pick(row, "Price")),
             "chg": parse_num(_fv_pick(row, "Change")),
             "vol": parse_finviz_large_num(_fv_pick(row, "Volume"), default_mult=1) or 0.0
@@ -3470,6 +3755,8 @@ def fetch_finviz_elite_candidates(session):
         obj = by_sym.setdefault(sym, {"symbol": sym, "companyName": sym, "industry": "غير محدد"})
         flt = parse_finviz_large_num(_fv_pick(row, "Float", "Shares Float"), default_mult=1e6)
         out_sh = parse_finviz_large_num(_fv_pick(row, "Outstanding", "Shares Outstanding"), default_mult=1e6)
+        if out_sh and out_sh > 0:
+            cache_shares_outstanding(sym, out_sh)
         if flt and flt > 0:
             cache_real_float(sym, flt, is_confirmed_free_float=True)
             obj["float_num"] = flt
@@ -3567,7 +3854,7 @@ def fetch_finviz_elite_candidates(session):
         max_p_gate = MAX_PRICE_SPARK_IPO if is_ipo_td else MAX_PRICE_MOMENTUM
         if prc is None or prc < MIN_PRICE_SPARK or prc > max_p_gate:
             continue
-        mcap = d.get("marketCap")
+        mcap = get_live_market_cap(sym, prc, fallback_mcap=d.get("marketCap"))
         if mcap is not None and mcap > MAX_MARKET_CAP_SMALL and not is_ipo_td:
             continue
 
@@ -3729,7 +4016,7 @@ def fetch_yahoo_live_movers(session):
     for scr_id in scr_ids:
         try:
             url = f"https://query1.finance.yahoo.com/v1/finance/screener/predefined/saved?formatted=false&scrIds={scr_id}&count=60"
-            r = requests.get(url, headers=BROWSER_HEADERS, timeout=11)
+            r = http_request("GET", url, headers=BROWSER_HEADERS, timeout=8)
             if r.status_code != 200:
                 continue
             quotes = (((r.json().get("finance") or {}).get("result") or [{}])[0]).get("quotes") or []
@@ -3812,7 +4099,7 @@ def fetch_nasdaq_official_ipos_today():
     }
     found = {}
     try:
-        r = requests.get(f"https://api.nasdaq.com/api/ipo/calendar?date={month_param}", headers=headers, timeout=10)
+        r = http_request("GET", f"https://api.nasdaq.com/api/ipo/calendar?date={month_param}", headers=headers, timeout=8)
         if r.status_code == 200:
             data = (r.json() or {}).get("data") or {}
             priced_rows = ((data.get("priced") or {}).get("rows")) or []
@@ -4691,13 +4978,16 @@ def fetch_earnings_calendar():
     earnings = []
     today = now_ksa()
 
+    t_earn_start = time.time()
     for i in range(0, 8):
+        if (time.time() - t_earn_start) > 14.0:
+            break
         target_day = today + timedelta(days=i)
         if target_day.weekday() >= 5:
             continue
         date_str = target_day.strftime("%Y-%m-%d")
         try:
-            r = requests.get(f"https://api.nasdaq.com/api/calendar/earnings?date={date_str}", headers=headers, timeout=15)
+            r = http_request("GET", f"https://api.nasdaq.com/api/calendar/earnings?date={date_str}", headers=headers, timeout=7)
             rows = (r.json().get("data") or {}).get("rows") or []
             for item in rows[:10]:
                 sym = item.get("symbol")
@@ -4804,14 +5094,13 @@ def fetch_stock_news(symbol, translate=False):
     return res_trimmed
 
 
-def prefetch_news_and_sec_parallel(symbols, skip_sec_syms=None):
-    """جلب متوازٍ عبر ThreadPoolExecutor للأخبار وفحوصات SEC EDGAR لتسريع المسحة عدة أضعاف"""
+def prefetch_news_and_sec_parallel(symbols, skip_sec_syms=None, max_wait_sec=12.0):
+    """جلب متوازٍ عبر ThreadPoolExecutor للأخبار وفحوصات SEC EDGAR محكوم بسقف زمني يمنع تعليق دورة الـ 60 ثانية"""
     clean = list(dict.fromkeys([str(s).strip().upper() for s in (symbols or []) if is_clean_common_ticker(s)]))
     if not clean:
         return
     skip_sec = {str(x).upper() for x in (skip_sec_syms or ())}
-    if not SEC_CIK_LOADED:
-        load_sec_cik_map()
+    load_sec_cik_map()
 
     def _worker(sym_w):
         if sym_w not in _NEWS_CYCLE_CACHE:
@@ -4819,14 +5108,18 @@ def prefetch_news_and_sec_parallel(symbols, skip_sec_syms=None):
                 fetch_stock_news(sym_w, translate=False)
             except Exception:
                 pass
-        if sym_w not in skip_sec and sym_w not in SEC_FILING_CACHE:
+        if sym_w not in skip_sec:
             try:
                 check_sec_silent_dilution(sym_w, is_ipo_today=(sym_w in skip_sec))
             except Exception:
                 pass
 
-    with ThreadPoolExecutor(max_workers=6) as pool_ex:
-        list(pool_ex.map(_worker, clean))
+    pool_ex = ThreadPoolExecutor(max_workers=6)
+    try:
+        futs = [pool_ex.submit(_worker, sym_w) for sym_w in clean]
+        futures_wait(futs, timeout=max_wait_sec)
+    finally:
+        pool_ex.shutdown(wait=False, cancel_futures=True)
 
 
 def fetch_market_news():
@@ -4938,18 +5231,28 @@ def load_existing_data(filepath="data.json"):
 
 
 def atomic_write_json(filepath, payload, make_backup=True):
-    """كتابة ذرّية مضغوطة عبر ملف مؤقت + fsync + نسخة احتياطية .bak + os.replace"""
-    tmp_path = f"{filepath}.tmp"
-    with open(tmp_path, "w", encoding="utf-8") as f:
-        json.dump(payload, f, ensure_ascii=False, separators=(",", ":"))
-        f.flush()
-        os.fsync(f.fileno())
-    if make_backup and os.path.exists(filepath) and os.path.getsize(filepath) > 20:
-        try:
-            shutil.copy2(filepath, f"{filepath}.bak")
-        except Exception:
-            pass
-    os.replace(tmp_path, filepath)
+    """كتابة ذرّية آمنة عبر العمليات والخيوط المتعددة (pid + tid) مع fsync ونسخة .bak وتنظيف مضمون"""
+    parent = os.path.dirname(filepath)
+    if parent:
+        os.makedirs(parent, exist_ok=True)
+    tmp_path = f"{filepath}.tmp.{os.getpid()}.{threading.get_ident()}"
+    try:
+        with open(tmp_path, "w", encoding="utf-8") as f:
+            json.dump(payload, f, ensure_ascii=False, separators=(",", ":"))
+            f.flush()
+            os.fsync(f.fileno())
+        if make_backup and os.path.exists(filepath) and os.path.getsize(filepath) > 20:
+            try:
+                shutil.copy2(filepath, f"{filepath}.bak")
+            except Exception:
+                pass
+        os.replace(tmp_path, filepath)
+    finally:
+        if os.path.exists(tmp_path):
+            try:
+                os.remove(tmp_path)
+            except Exception:
+                pass
 
 
 # ==================== SCORING, FORECAST & SELECTION ====================
@@ -6548,6 +6851,7 @@ def update_ai_history(ai_history, ai_stocks, today_str, session_code="regular"):
 # ==================== MAIN CANDIDATE EVALUATION ====================
 
 def fetch_candidates(session, incumbent_syms=None, history=None):
+    _LAST_UNIVERSE_CTX.clear()
     HARD_DISQUALIFIED_SYMS.clear()
     IPO_TODAY_SYMS.clear()
     POLYGON_CONFIRMED_IPO_SYMS.clear()
@@ -6565,10 +6869,20 @@ def fetch_candidates(session, incumbent_syms=None, history=None):
     for item in res:
         if not isinstance(item, dict):
             continue
+        sym = item.get("symbol")
+        if sym:
+            sec_cur = str(item.get("sector") or "").strip()
+            ind_cur = str(item.get("industry") or "").strip()
+            if sec_cur or (ind_cur and ind_cur != "غير محدد"):
+                cache_sector_info(sym, sector=sec_cur, industry=ind_cur)
+            else:
+                cached_sec = get_cached_sector_info(sym)
+                if cached_sec:
+                    item["sector"] = cached_sec.get("sector") or sec_cur
+                    item["industry"] = cached_sec.get("industry") or ind_cur or "غير محدد"
         desc = f"{item.get('sector','')} {item.get('industry','')} {item.get('companyName','')}".lower()
         if any(k in desc for k in EXCLUDED_KEYWORDS):
             continue
-        sym = item.get("symbol")
         if sym:
             valid_items[sym] = item
 
@@ -6703,7 +7017,7 @@ def fetch_candidates(session, incumbent_syms=None, history=None):
             vwap = item.get("vwap_hint") or calc_vwap(df) or price
             vwap = round_px(vwap)
 
-            mcap_item = parse_num(item.get("marketCap")) or MCAP_CACHE.get(sym)
+            mcap_item = get_live_market_cap(sym, price, fallback_mcap=item.get("marketCap"))
             if mcap_item is not None and mcap_item > MAX_MARKET_CAP_SMALL and not is_ipo_today:
                 continue
 
@@ -7040,7 +7354,7 @@ def evaluate_ai_second_wave_candidate(sym, item, price, prev_close, day_change_p
     ny_now_chk = datetime.now(NY_TZ)
     ny_m_chk = ny_now_chk.hour * 60 + ny_now_chk.minute
 
-    mcap_ai = parse_num(item.get("marketCap")) or MCAP_CACHE.get(sym.upper())
+    mcap_ai = get_live_market_cap(sym, price, fallback_mcap=item.get("marketCap"))
     if mcap_ai is not None and mcap_ai > MAX_MARKET_CAP_SMALL:
         return _record_ai_reject(audit_out, "mcap_too_large", f"القيمة السوقية {format_shares(mcap_ai)} تتجاوز السمول-كاب")
 
@@ -7615,7 +7929,7 @@ def fetch_ai_challenger_picks(session, prev_ai_stocks, ai_history, ny_today_str,
         avg_v10 = float(vol_s.tail(10).mean()) if len(vol_s) >= 3 else 0.0
         rv = calc_pace_adjusted_rvol(curr_vol, avg_v10, item.get("rvol_fv"), scode, ny_now=dt_ny)
         flt_hint = item.get("float_num") or FLOAT_CACHE.get(sym)
-        mc_hint_ai = parse_num(item.get("marketCap")) or MCAP_CACHE.get(sym)
+        mc_hint_ai = get_live_market_cap(sym, price, fallback_mcap=item.get("marketCap"))
         if (flt_hint is None or flt_hint <= 0) and mc_hint_ai and 0 < mc_hint_ai <= 80_000_000 and price > 0:
             flt_hint = mc_hint_ai / price
             cache_real_float(sym, flt_hint, is_confirmed_free_float=False)
@@ -8181,6 +8495,7 @@ def run_scan_cycle(include_slow_tabs=True, prev_data_override=None):
     _YF_BATCH_5M_PREFETCH.clear()
     _INTRADAY_1M_CACHE.clear()
     _TV_CROWD_METRICS_CACHE.clear()
+    _LAST_UNIVERSE_CTX.clear()
     _LAST_GEMINI_REFERENCE.clear()
     _LAST_USER_QUALIFIED_POOL.clear()
     _CYCLE_VELOCITY_CACHE.clear()
@@ -8189,6 +8504,7 @@ def run_scan_cycle(include_slow_tabs=True, prev_data_override=None):
     _TV_RUNTIME_STATUS["modes"] = set()
     reset_source_health()
     load_daily_cache()
+    prune_expired_caches()
     t_ksa = now_ksa()
     today_str = t_ksa.strftime("%Y-%m-%d")
     session = get_market_session()
@@ -8333,6 +8649,7 @@ def run_scan_cycle(include_slow_tabs=True, prev_data_override=None):
     src_health_now = get_source_health_summary()
     output = {
         "acct_engine_version": CURRENT_ACCT_VERSION,
+        "slippage_config": dict(SLIPPAGE_MODEL_CONFIG),
         "date": today_str,
         "ny_date": ny_today_str,
         "updated_at": updated_str,
@@ -8408,7 +8725,28 @@ def run_builtin_self_tests():
     assert s_thu_reg["code"] == "regular" and s_thu_reg["schedule"]["reg_close_mins"] == 780
     assert is_dead_zone_for_new_intraday("regular", 12 * 60 + 40, ny_dt=datetime(2026, 12, 24, 12, 40, tzinfo=NY_TZ)) is True
     assert s_thu_ah["code"] == "after" and s_thu_closed["code"] == "closed" and s_fri_hol["code"] == "closed"
-    print("✅ [SELF-TEST] All v5.2 accounting, gap-slippage, MAE & Thu Dec 24 early-close (1:00 PM NY / 9:00 PM KSA) tests passed!")
+
+    # 5. اختبارات التحصين: تطهير الأسرار، القيمة السوقية اللحظية، صلاحية TTL الفلوت/القطاع، ومصدر السبريد الموحد
+    sample_leak = "GET https://api.polygon.io/v2/aggs?apiKey=MY_SECRET_KEY_123&auth=FV_999 https://api.telegram.org/bot1234567:ABCDEF1234567890_xyz/sendMessage"
+    scrubbed = redact_secrets(sample_leak)
+    assert "MY_SECRET_KEY_123" not in scrubbed and "FV_999" not in scrubbed and "ABCDEF1234567890_xyz" not in scrubbed
+
+    cache_shares_outstanding("__TEST_SYM", 10_000_000, ts=1000.0)
+    assert get_live_market_cap("__TEST_SYM", 2.50, now_t=1050.0) == 25_000_000.0
+    assert get_live_market_cap("__TEST_SYM", 3.10, now_t=1050.0) == 31_000_000.0
+    cache_real_float("__TEST_SYM", 4_000_000, is_confirmed_free_float=True, ts=1000.0)
+    cache_sector_info("__TEST_SYM", sector="Technology", industry="Software", ts=1000.0)
+    prune_expired_caches(now_t=1000.0 + FLOAT_TTL_SEC + 10.0)
+    assert "__TEST_SYM" not in FLOAT_CACHE and get_cached_sector_info("__TEST_SYM", now_t=1000.0 + FLOAT_TTL_SEC + 10.0) is not None
+    cache_real_float("__TEST_SYM", 4_000_000, is_confirmed_free_float=True)
+    invalidate_dilution_caches("__TEST_SYM")
+    assert "__TEST_SYM" not in FLOAT_CACHE and "__TEST_SYM" not in SHARES_OUT_CACHE
+    SECTOR_CACHE.pop("__TEST_SYM", None)
+
+    assert estimate_roundtrip_slippage_pct(0.75) == 1.6
+    assert estimate_roundtrip_slippage_pct(2.00) == 0.9
+    assert estimate_roundtrip_slippage_pct(4.20) == 0.5
+    print("✅ [SELF-TEST] All v5.2 accounting, gap-slippage, MAE, Dec 24/25 schedule & hardening tests passed!")
     return True
 
 
@@ -8453,6 +8791,7 @@ def build_clean_slate_payload():
     }
     return {
         "acct_engine_version": CURRENT_ACCT_VERSION,
+        "slippage_config": dict(SLIPPAGE_MODEL_CONFIG),
         "clean_reset_id": f"week_{PERF_START_DATE}",
         "date": today_str,
         "ny_date": ny_today_str,

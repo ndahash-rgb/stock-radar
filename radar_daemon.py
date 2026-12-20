@@ -8,12 +8,15 @@ import queue
 import base64
 import signal
 import sqlite3
+import logging
+from logging.handlers import RotatingFileHandler
 import threading
 import traceback
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from datetime import datetime, timezone, timedelta
 from zoneinfo import ZoneInfo
 import requests
+from requests.adapters import HTTPAdapter
 
 try:
     import websocket  # websocket-client for real-time Polygon/Massive or Twelve Data streams
@@ -46,19 +49,34 @@ TELEGRAM_CHAT_ID = (os.getenv("TELEGRAM_CHAT_ID") or "").strip()
 
 DB_PATH = os.getenv("RADAR_DB_PATH", "radar.db")
 DATA_JSON_PATH = os.getenv("RADAR_JSON_PATH", "data.json")
+LOG_DIR = os.getenv("RADAR_LOG_DIR") or os.path.join(
+    os.path.dirname(os.path.abspath(DB_PATH)) or ".", "logs"
+)
+SCAN_BUDGET_WARN_SEC = float(os.getenv("SCAN_BUDGET_WARN_SEC", "45.0"))
+MAX_CONSECUTIVE_FAILS = int(os.getenv("MAX_CONSECUTIVE_FAILS", "3"))
 
 STOP_EVENT = threading.Event()
 PULSE_WAKE_EVENT = threading.Event()
 STATE_LOCK = threading.RLock()
 DB_LOCK = threading.Lock()
 GH_SYNC_QUEUE = queue.Queue(maxsize=4)
+_DAEMON_HTTP_LOCAL = threading.local()
+RETRYABLE_HTTP_CODES = {429, 502, 503, 504}
 
 LIVE_WS_PRICES = {}  # {symbol: {"price": float, "vol": float, "ts": float}}
 HOT_SYMBOLS_SET = set()
 
+WATCHDOG_STATE = {
+    "hard_fails": 0,
+    "silent_fails": 0,
+    "over_budget_cycles": 0,
+    "degraded_alert_active": False,
+    "degraded_reason": "",
+}
+
 HEALTH_STATE = {
     "status": "starting",
-    "engine": "us-east-vps-hybrid-v4",
+    "engine": "us-east-vps-hybrid-v5.2",
     "started_at": datetime.now(KSA_TZ).strftime("%Y-%m-%d %I:%M:%S %p KSA"),
     "last_full_scan_at": None,
     "last_full_scan_sec": None,
@@ -74,24 +92,144 @@ HEALTH_STATE = {
     "ipo_watch_count": 0,
     "last_github_sync": None,
     "sqlite_db": DB_PATH,
+    "log_file": os.path.join(LOG_DIR, "radar_daemon.log"),
+    "watchdog": {"status": "starting", "streak": 0, "over_budget_cycles": 0},
     "telegram_enabled": bool(TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID),
     "github_sync_enabled": bool(GITHUB_TOKEN and GITHUB_REPO),
 }
 
 
+def _redact_daemon(text):
+    """تطهير مخرجات الدايمون وسجلات الأخطاء من جميع مفاتيح البيئة والتوكنات"""
+    return scanner.redact_secrets(
+        text,
+        extra_secrets=(POLYGON_WS_KEY, TWELVEDATA_KEY, GITHUB_TOKEN, TELEGRAM_BOT_TOKEN),
+    )
+
+
+class _TeeStream:
+    """تمرير السجلات لـ journalctl ولملف السجل الدوّار مع تجميع الأسطر وتطهير أي مفاتيح سرية"""
+    def __init__(self, orig_stream, logger_inst, level):
+        self._orig = orig_stream
+        self._logger = logger_inst
+        self._level = level
+        self._buf = ""
+        self._lock = threading.Lock()
+
+    @property
+    def encoding(self):
+        return getattr(self._orig, "encoding", "utf-8") or "utf-8"
+
+    def isatty(self):
+        return False
+
+    def write(self, data):
+        if not data:
+            return 0
+        s = _redact_daemon(data)
+        if self._orig:
+            try:
+                self._orig.write(s)
+            except Exception:
+                pass
+        with self._lock:
+            self._buf += s
+            while "\n" in self._buf:
+                line, self._buf = self._buf.split("\n", 1)
+                clean = line.rstrip("\r").strip()
+                if clean:
+                    self._logger.log(self._level, clean)
+        return len(str(data))
+
+    def flush(self):
+        if self._orig:
+            try:
+                self._orig.flush()
+            except Exception:
+                pass
+        with self._lock:
+            clean = self._buf.rstrip("\r").strip()
+            self._buf = ""
+            if clean:
+                self._logger.log(self._level, _redact_daemon(clean))
+
+
+def setup_rotating_logs():
+    """تفعيل تدوير السجلات (5MB × 5 ملفات = سقف 25MB) لحماية قرص السيرفر"""
+    os.makedirs(LOG_DIR, exist_ok=True)
+    log_path = os.path.join(LOG_DIR, "radar_daemon.log")
+    logger = logging.getLogger("stock_radar_daemon")
+    if logger.handlers:
+        return logger
+    logger.setLevel(logging.INFO)
+    logger.propagate = False
+    handler = RotatingFileHandler(
+        log_path, maxBytes=5 * 1024 * 1024, backupCount=5, encoding="utf-8"
+    )
+    handler.setFormatter(logging.Formatter("%(asctime)s | %(levelname)s | %(message)s"))
+    logger.addHandler(handler)
+    if not isinstance(sys.stdout, _TeeStream):
+        sys.stdout = _TeeStream(sys.__stdout__, logger, logging.INFO)
+    if not isinstance(sys.stderr, _TeeStream):
+        sys.stderr = _TeeStream(sys.__stderr__, logger, logging.ERROR)
+    return logger
+
+
+def _daemon_http_request(method, url, *, timeout=10.0, max_retries=1, backoff_sec=0.6, **kwargs):
+    """طبقة طلبات HTTP معزولة لكل خيط في الدايمون بمهلة صارمة وإعادة محاولة واحدة سريعة"""
+    sess = getattr(_DAEMON_HTTP_LOCAL, "session", None)
+    if sess is None:
+        sess = requests.Session()
+        adapter = HTTPAdapter(pool_connections=8, pool_maxsize=12, max_retries=0)
+        sess.mount("https://", adapter)
+        sess.mount("http://", adapter)
+        _DAEMON_HTTP_LOCAL.session = sess
+    read_t = max(3.0, min(float(timeout or 10.0), 16.0))
+    t_pair = (min(3.5, read_t), read_t)
+    last_exc = None
+    for attempt in range(max_retries + 1):
+        try:
+            resp = sess.request(method, url, timeout=t_pair, **kwargs)
+            if resp.status_code in RETRYABLE_HTTP_CODES and attempt < max_retries:
+                time.sleep(backoff_sec)
+                continue
+            return resp
+        except (requests.Timeout, requests.ConnectionError) as exc:
+            last_exc = exc
+            if attempt < max_retries:
+                time.sleep(backoff_sec)
+                continue
+            raise
+    if last_exc:
+        raise last_exc
+
+
 # ==================== 1. ATOMIC FILE & SQLITE (WAL) STORAGE ====================
 
 def atomic_write_json(filepath, payload):
-    """كتابة ذرية آمنة لملف data.json تمنع تلف الملف عند أي انقطاع مفاجئ"""
+    """كتابة ذرية آمنة لملف data.json مع ضمان تنظيف الملف المؤقت عند أي خطأ"""
+    parent = os.path.dirname(filepath)
+    if parent:
+        os.makedirs(parent, exist_ok=True)
     tmp_path = f"{filepath}.tmp.{os.getpid()}.{threading.get_ident()}"
-    with open(tmp_path, "w", encoding="utf-8") as f:
-        json.dump(payload, f, ensure_ascii=False, indent=2)
-        f.flush()
-        os.fsync(f.fileno())
-    os.replace(tmp_path, filepath)
+    try:
+        with open(tmp_path, "w", encoding="utf-8") as f:
+            json.dump(payload, f, ensure_ascii=False, indent=2)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(tmp_path, filepath)
+    finally:
+        if os.path.exists(tmp_path):
+            try:
+                os.remove(tmp_path)
+            except Exception:
+                pass
 
 
 def get_db_conn():
+    parent = os.path.dirname(os.path.abspath(DB_PATH))
+    if parent:
+        os.makedirs(parent, exist_ok=True)
     conn = sqlite3.connect(DB_PATH, timeout=15, check_same_thread=False)
     conn.execute("PRAGMA journal_mode=WAL;")
     conn.execute("PRAGMA synchronous=NORMAL;")
@@ -100,60 +238,140 @@ def get_db_conn():
 
 
 def init_sqlite_db():
-    """تأسيس قاعدة البيانات المحلية الدائمة للصفقات وقائمة المراقبة وسجل التنبيهات"""
+    """
+    تأسيس وترقية آمنة لقاعدة SQLite WAL:
+    1) أخذ نسخة احتياطية متسقة تلقائياً قبل أي ALTER TABLE على قاعدة قائمة.
+    2) فحص وجود الأعمدة (min_pct, score, grade) قبل إضافتها لضمان التكرار الآمن (Idempotent).
+    3) تعبئة الأعمدة الجديدة تلقائياً للصفقات القديمة من payload_json لمنع أي فراغات في إحصائيات السبت.
+    """
+    required_new_cols = (
+        ("min_pct", "REAL DEFAULT 0"),
+        ("score", "REAL"),
+        ("grade", "TEXT"),
+    )
     with DB_LOCK:
+        db_existed = os.path.exists(DB_PATH) and os.path.getsize(DB_PATH) > 0
         conn = get_db_conn()
-        conn.executescript(
-            """
-            CREATE TABLE IF NOT EXISTS trades (
-                trade_key TEXT PRIMARY KEY,
-                side TEXT NOT NULL,
-                symbol TEXT NOT NULL,
-                ny_date TEXT NOT NULL,
-                track TEXT NOT NULL,
-                session TEXT,
-                signal_price REAL,
-                entry REAL,
-                stop REAL,
-                target10 REAL,
-                target20 REAL,
-                target30 REAL,
-                current_price REAL,
-                change_pct REAL,
-                max_pct REAL,
-                status TEXT,
-                be_armed INTEGER DEFAULT 0,
-                hw_armed INTEGER DEFAULT 0,
-                closed INTEGER DEFAULT 0,
-                payload_json TEXT NOT NULL,
-                updated_at TEXT NOT NULL
-            );
-            CREATE INDEX IF NOT EXISTS idx_trades_open ON trades(closed, side, ny_date);
+        try:
+            has_trades_tbl = bool(
+                conn.execute(
+                    "SELECT name FROM sqlite_master WHERE type='table' AND name='trades'"
+                ).fetchone()
+            )
+            missing_cols = []
+            if has_trades_tbl:
+                existing_cols = {
+                    row[1] for row in conn.execute("PRAGMA table_info(trades)").fetchall()
+                }
+                missing_cols = [(c, d) for c, d in required_new_cols if c not in existing_cols]
 
-            CREATE TABLE IF NOT EXISTS state_kv (
-                k TEXT PRIMARY KEY,
-                v TEXT NOT NULL,
-                updated_at TEXT NOT NULL
-            );
+            if db_existed and has_trades_tbl and missing_cols:
+                ts_tag = datetime.now(KSA_TZ).strftime("%Y%m%d_%H%M%S")
+                bak_path = f"{DB_PATH}.pre_v52_mig_{ts_tag}.bak"
+                bck_conn = sqlite3.connect(bak_path)
+                try:
+                    conn.backup(bck_conn)
+                finally:
+                    bck_conn.close()
+                print(f"[SQLITE MIGRATION] Created pre-migration backup: {bak_path}")
 
-            CREATE TABLE IF NOT EXISTS alert_log (
-                alert_key TEXT PRIMARY KEY,
-                created_at TEXT NOT NULL
-            );
+            conn.executescript(
+                """
+                CREATE TABLE IF NOT EXISTS trades (
+                    trade_key TEXT PRIMARY KEY,
+                    side TEXT NOT NULL,
+                    symbol TEXT NOT NULL,
+                    ny_date TEXT NOT NULL,
+                    track TEXT NOT NULL,
+                    session TEXT,
+                    grade TEXT,
+                    score REAL,
+                    signal_price REAL,
+                    entry REAL,
+                    stop REAL,
+                    target10 REAL,
+                    target20 REAL,
+                    target30 REAL,
+                    current_price REAL,
+                    change_pct REAL,
+                    max_pct REAL,
+                    min_pct REAL DEFAULT 0,
+                    status TEXT,
+                    be_armed INTEGER DEFAULT 0,
+                    hw_armed INTEGER DEFAULT 0,
+                    closed INTEGER DEFAULT 0,
+                    payload_json TEXT NOT NULL,
+                    updated_at TEXT NOT NULL
+                );
+                CREATE INDEX IF NOT EXISTS idx_trades_open ON trades(closed, side, ny_date);
 
-            CREATE TABLE IF NOT EXISTS scan_metrics (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                ts TEXT NOT NULL,
-                cycle_type TEXT NOT NULL,
-                duration_sec REAL,
-                session_code TEXT,
-                stocks_count INTEGER,
-                note TEXT
-            );
-            """
-        )
-        conn.commit()
-        conn.close()
+                CREATE TABLE IF NOT EXISTS state_kv (
+                    k TEXT PRIMARY KEY,
+                    v TEXT NOT NULL,
+                    updated_at TEXT NOT NULL
+                );
+
+                CREATE TABLE IF NOT EXISTS alert_log (
+                    alert_key TEXT PRIMARY KEY,
+                    created_at TEXT NOT NULL
+                );
+
+                CREATE TABLE IF NOT EXISTS scan_metrics (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    ts TEXT NOT NULL,
+                    cycle_type TEXT NOT NULL,
+                    duration_sec REAL,
+                    session_code TEXT,
+                    stocks_count INTEGER,
+                    note TEXT
+                );
+                """
+            )
+
+            if missing_cols:
+                cur_cols_after = {
+                    row[1] for row in conn.execute("PRAGMA table_info(trades)").fetchall()
+                }
+                for col_name, col_def in missing_cols:
+                    if col_name not in cur_cols_after:
+                        conn.execute(f"ALTER TABLE trades ADD COLUMN {col_name} {col_def}")
+                conn.commit()
+                print(f"[SQLITE MIGRATION] Added columns to trades: {[c for c, _ in missing_cols]}")
+
+            # تعبئة رجعية (Backfill) لأي صفوف قديمة ينقصها score أو grade أو min_pct من payload_json
+            rows_to_check = conn.execute(
+                "SELECT trade_key, min_pct, score, grade, payload_json FROM trades "
+                "WHERE payload_json IS NOT NULL AND payload_json != '' "
+                "AND (score IS NULL OR grade IS NULL OR grade = '' OR min_pct IS NULL OR min_pct = 0)"
+            ).fetchall()
+            updates = []
+            for t_key, cur_min, cur_score, cur_grade, raw_json in rows_to_check:
+                try:
+                    p = json.loads(raw_json)
+                except Exception:
+                    continue
+                if not isinstance(p, dict):
+                    continue
+                p_min_raw = scanner.parse_num(p.get("min_pct"))
+                new_min = float(p_min_raw) if (p_min_raw is not None and (cur_min is None or cur_min == 0)) else float(cur_min or 0.0)
+                p_sc_raw = scanner.parse_num(p.get("score"))
+                new_score = float(p_sc_raw) if (cur_score is None and p_sc_raw is not None) else cur_score
+                p_gr_raw = str(p.get("grade") or "").strip()
+                new_grade = p_gr_raw if (not cur_grade and p_gr_raw) else (cur_grade or "")
+
+                if (new_min != cur_min) or (new_score != cur_score) or (new_grade != (cur_grade or "")):
+                    updates.append((new_min, new_score, new_grade, t_key))
+
+            if updates:
+                conn.executemany(
+                    "UPDATE trades SET min_pct=?, score=?, grade=? WHERE trade_key=?",
+                    updates,
+                )
+                print(f"[SQLITE MIGRATION] Backfilled {len(updates)} historical trade rows from payload_json")
+
+            conn.commit()
+        finally:
+            conn.close()
 
 
 def claim_alert_once(alert_key):
@@ -161,6 +379,7 @@ def claim_alert_once(alert_key):
     if not alert_key:
         return False
     with DB_LOCK:
+        conn = None
         try:
             conn = get_db_conn()
             cur = conn.cursor()
@@ -170,19 +389,22 @@ def claim_alert_once(alert_key):
             )
             ok = (cur.rowcount == 1)
             conn.commit()
-            conn.close()
             return ok
         except Exception as e:
             print(f"[SQLITE] alert_log error: {e}")
             return True
+        finally:
+            if conn is not None:
+                conn.close()
 
 
 def persist_snapshot_to_sqlite(data_obj, cycle_type="full", duration_sec=0.0):
-    """حفظ حالة الرادار وكل الصفقات المفتوحة والمغلقة في SQLite كمرجع أساسي دائم"""
+    """حفظ حالة الرادار وكل الصفقات المفتوحة والمغلقة شاملة MAE والتقييم والدرجة في SQLite"""
     if not isinstance(data_obj, dict):
         return
     now_iso = datetime.now(KSA_TZ).isoformat()
     with DB_LOCK:
+        conn = None
         try:
             conn = get_db_conn()
             cur = conn.cursor()
@@ -193,15 +415,19 @@ def persist_snapshot_to_sqlite(data_obj, cycle_type="full", duration_sec=0.0):
                     if not sym or not ny_d:
                         continue
                     t_key = f"{side}:{ny_d}:{sym}"
+                    sc_num = scanner.parse_num(h.get("score"))
+                    min_num = scanner.parse_num(h.get("min_pct"))
                     cur.execute(
                         """
                         INSERT INTO trades (
-                            trade_key, side, symbol, ny_date, track, session,
+                            trade_key, side, symbol, ny_date, track, session, grade, score,
                             signal_price, entry, stop, target10, target20, target30,
-                            current_price, change_pct, max_pct, status,
+                            current_price, change_pct, max_pct, min_pct, status,
                             be_armed, hw_armed, closed, payload_json, updated_at
-                        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                         ON CONFLICT(trade_key) DO UPDATE SET
+                            grade=COALESCE(NULLIF(excluded.grade, ''), trades.grade),
+                            score=COALESCE(excluded.score, trades.score),
                             stop=excluded.stop,
                             target10=excluded.target10,
                             target20=excluded.target20,
@@ -209,6 +435,7 @@ def persist_snapshot_to_sqlite(data_obj, cycle_type="full", duration_sec=0.0):
                             current_price=excluded.current_price,
                             change_pct=excluded.change_pct,
                             max_pct=excluded.max_pct,
+                            min_pct=excluded.min_pct,
                             status=excluded.status,
                             be_armed=excluded.be_armed,
                             hw_armed=excluded.hw_armed,
@@ -218,9 +445,11 @@ def persist_snapshot_to_sqlite(data_obj, cycle_type="full", duration_sec=0.0):
                         """,
                         (
                             t_key, side, sym, ny_d, str(h.get("track") or ""), str(h.get("session") or ""),
+                            str(h.get("grade") or ""), (float(sc_num) if sc_num is not None else None),
                             float(h.get("signal_price") or 0), float(h.get("entry") or 0), float(h.get("stop") or 0),
                             float(h.get("target10") or 0), float(h.get("target20") or 0), float(h.get("target30") or 0),
-                            float(h.get("current_price") or 0), float(h.get("change_pct") or 0), float(h.get("max_pct") or 0),
+                            float(h.get("current_price") or 0), float(h.get("change_pct") or 0),
+                            float(h.get("max_pct") or 0), (float(min_num) if min_num is not None else 0.0),
                             str(h.get("status") or ""), int(bool(h.get("be_armed"))), int(bool(h.get("hw_armed"))),
                             int(bool(h.get("closed"))), json.dumps(h, ensure_ascii=False), now_iso
                         )
@@ -236,32 +465,36 @@ def persist_snapshot_to_sqlite(data_obj, cycle_type="full", duration_sec=0.0):
                 "VALUES (?, ?, ?, ?, ?, ?)",
                 (
                     now_iso, cycle_type, round(float(duration_sec), 3),
-                    str(data_obj.get("session") or ""),
+                    str(data_obj.get("session_code") or data_obj.get("session") or ""),
                     len(data_obj.get("stocks") or []),
                     f"ai={len(data_obj.get('ai_stocks') or [])},ipo_watch={len(data_obj.get('ipo_watch') or [])}"
                 )
             )
-            # إبقاء جدول القياسات خفيفاً (آخر 2000 دورة)
             cur.execute("DELETE FROM scan_metrics WHERE id NOT IN (SELECT id FROM scan_metrics ORDER BY id DESC LIMIT 2000)")
             conn.commit()
-            conn.close()
         except Exception as e:
             print(f"[SQLITE] Persist error: {e}")
+        finally:
+            if conn is not None:
+                conn.close()
 
 
 def load_snapshot_from_sqlite():
     """استرجاع آخر حالة محفوظة من SQLite عند إقلاع السيرفر"""
     with DB_LOCK:
+        conn = None
         try:
             conn = get_db_conn()
             cur = conn.cursor()
             cur.execute("SELECT v FROM state_kv WHERE k='latest_snapshot'")
             row = cur.fetchone()
-            conn.close()
             if row and row[0]:
                 return json.loads(row[0])
         except Exception:
             pass
+        finally:
+            if conn is not None:
+                conn.close()
     return None
 
 
@@ -287,12 +520,12 @@ def send_telegram_message(html_text):
         "disable_web_page_preview": True
     }
     try:
-        r = requests.post(url, json=payload, timeout=10)
+        r = _daemon_http_request("POST", url, json=payload, timeout=10)
         if r.status_code == 200:
             return True
-        print(f"[TELEGRAM] HTTP {r.status_code}: {r.text[:180]}")
+        print(f"[TELEGRAM] HTTP {r.status_code}: {_redact_daemon(r.text)[:180]}")
     except Exception as e:
-        print(f"[TELEGRAM] Error: {e}")
+        print(f"[TELEGRAM] Error: {_redact_daemon(e)}")
     return False
 
 
@@ -437,7 +670,7 @@ def pull_data_json_from_github():
         "X-GitHub-Api-Version": "2022-11-28"
     }
     try:
-        r = requests.get(url, headers=headers, timeout=12)
+        r = _daemon_http_request("GET", url, headers=headers, timeout=12)
         if r.status_code == 200:
             content_b64 = (r.json() or {}).get("content") or ""
             if content_b64:
@@ -446,7 +679,7 @@ def pull_data_json_from_github():
                 print(f"[GITHUB SYNC] Pulled initial data.json ({len(parsed.get('history', []))} trades)")
                 return parsed
     except Exception as e:
-        print(f"[GITHUB SYNC] Initial pull skipped: {e}")
+        print(f"[GITHUB SYNC] Initial pull skipped: {_redact_daemon(e)}")
     return None
 
 
@@ -459,28 +692,35 @@ def push_data_json_to_github(data_obj, commit_note="⚡ US-East VPS Live Sync"):
         "Accept": "application/vnd.github+json",
         "X-GitHub-Api-Version": "2022-11-28"
     }
-    try:
-        sha = None
-        get_r = requests.get(f"{url}?ref={GITHUB_BRANCH}", headers=headers, timeout=10)
-        if get_r.status_code == 200:
-            sha = (get_r.json() or {}).get("sha")
+    raw_bytes = json.dumps(data_obj, ensure_ascii=False, indent=2).encode("utf-8")
+    b64_content = base64.b64encode(raw_bytes).decode("ascii")
+    for attempt in range(2):
+        try:
+            sha = None
+            get_r = _daemon_http_request("GET", f"{url}?ref={GITHUB_BRANCH}", headers=headers, timeout=10)
+            if get_r.status_code == 200:
+                sha = (get_r.json() or {}).get("sha")
 
-        raw_bytes = json.dumps(data_obj, ensure_ascii=False, indent=2).encode("utf-8")
-        body = {
-            "message": f"{commit_note} [skip ci]",
-            "content": base64.b64encode(raw_bytes).decode("ascii"),
-            "branch": GITHUB_BRANCH
-        }
-        if sha:
-            body["sha"] = sha
+            body = {
+                "message": f"{commit_note} [skip ci]",
+                "content": b64_content,
+                "branch": GITHUB_BRANCH
+            }
+            if sha:
+                body["sha"] = sha
 
-        put_r = requests.put(url, headers=headers, json=body, timeout=14)
-        if put_r.status_code in (200, 201):
-            HEALTH_STATE["last_github_sync"] = datetime.now(KSA_TZ).strftime("%Y-%m-%d %I:%M:%S %p KSA")
-            return True
-        print(f"[GITHUB SYNC] Push HTTP {put_r.status_code}: {put_r.text[:160]}")
-    except Exception as e:
-        print(f"[GITHUB SYNC] Push error: {e}")
+            put_r = _daemon_http_request("PUT", url, headers=headers, json=body, timeout=14)
+            if put_r.status_code in (200, 201):
+                HEALTH_STATE["last_github_sync"] = datetime.now(KSA_TZ).strftime("%Y-%m-%d %I:%M:%S %p KSA")
+                return True
+            if put_r.status_code == 409 and attempt == 0:
+                time.sleep(0.4)
+                continue
+            print(f"[GITHUB SYNC] Push HTTP {put_r.status_code}: {_redact_daemon(put_r.text)[:160]}")
+            return False
+        except Exception as e:
+            print(f"[GITHUB SYNC] Push error: {_redact_daemon(e)}")
+            return False
     return False
 
 
@@ -836,6 +1076,7 @@ def run_fast_hot_pulse(curr_data, session):
     if important_change:
         t_ksa = datetime.now(KSA_TZ)
         updated["updated_at"] = f"{t_ksa.strftime('%Y-%m-%d | %I:%M %p')} بتوقيت السعودية ({session['label']} • نبض لحظي ⚡)"
+        updated["updated_ts"] = int(datetime.now(timezone.utc).timestamp())
         atomic_write_json(DATA_JSON_PATH, updated)
         persist_snapshot_to_sqlite(updated, cycle_type="hot_pulse", duration_sec=0.0)
         diff_and_notify(prev_snap, updated)
@@ -884,7 +1125,112 @@ def start_health_server():
         print(f"[HEALTH] Port bind skipped ({e})")
 
 
+def evaluate_cycle_watchdog(prev_data, new_data, sess, dur_sec, ny_now=None):
+    """مراقب النبض الواعي بالجلسات: يرصد بطء الدورة (>45ث) والفشل الصامت وقت السوق ويرسل تنبيه التعافي تلقائياً"""
+    scode = sess.get("code", "closed")
+    WATCHDOG_STATE["hard_fails"] = 0
+
+    if dur_sec > SCAN_BUDGET_WARN_SEC:
+        WATCHDOG_STATE["over_budget_cycles"] += 1
+        print(f"[WATCHDOG] Cycle exceeded budget: {dur_sec:.2f}s > {SCAN_BUDGET_WARN_SEC:.0f}s")
+
+    is_silent_fail = False
+    silent_reason = ""
+    dt_ny = ny_now or datetime.now(NY_TZ)
+    ny_d = dt_ny.strftime("%Y-%m-%d")
+    ny_mins = dt_ny.hour * 60 + dt_ny.minute
+    perf_start = getattr(scanner, "PERF_START_DATE", "2026-12-21")
+    in_active_window = (scode != "closed") and not (
+        ny_d < perf_start or (ny_d == perf_start and ny_mins < 240)
+    )
+
+    if in_active_window and isinstance(new_data, dict):
+        prev_ts = int((prev_data or {}).get("updated_ts") or 0)
+        new_ts = int(new_data.get("updated_ts") or 0)
+        now_epoch = int(dt_ny.astimezone(timezone.utc).timestamp())
+        funnel = ((new_data.get("gemini_reference") or {}).get("funnel")) or {}
+        u_tot = int(funnel.get("universe_total") or 0)
+        sh = new_data.get("source_health") or {}
+        fv_st = (sh.get("finviz_elite") or {}).get("status", "idle")
+        tv_st = (sh.get("tradingview") or {}).get("status", "idle")
+        pg_st = (sh.get("polygon") or {}).get("status", "idle")
+        any_disc_err = any(
+            int((sh.get(k) or {}).get("err") or 0) > 0
+            for k in ("finviz_elite", "tradingview", "polygon")
+        )
+
+        if (prev_ts > 0 and new_ts < prev_ts) or (new_ts > 0 and (now_epoch - new_ts) > 180):
+            is_silent_fail = True
+            silent_reason = "تجمّد طابع التحديث الزمني للبيانات (updated_ts قديم)"
+        elif fv_st in ("down", "idle") and tv_st in ("down", "idle") and pg_st in ("down", "idle"):
+            is_silent_fail = True
+            silent_reason = "تعطل جميع مصادر الرصد الأساسية (Finviz + TradingView + Polygon)"
+        elif u_tot == 0 and (
+            scode == "regular"
+            or any_disc_err
+            or (scode == "pre" and ny_mins >= 260)
+        ):
+            is_silent_fail = True
+            silent_reason = f"رجوع صفر أسهم من المصدر الخام (universe_total=0) أثناء جلسة {scode}"
+
+    if is_silent_fail:
+        WATCHDOG_STATE["silent_fails"] += 1
+        cnt = WATCHDOG_STATE["silent_fails"]
+        HEALTH_STATE["watchdog"] = {
+            "status": "silent_fail",
+            "streak": cnt,
+            "reason": silent_reason,
+            "over_budget_cycles": WATCHDOG_STATE["over_budget_cycles"],
+        }
+        print(f"[WATCHDOG] Silent failure #{cnt}: {silent_reason}")
+        if cnt >= MAX_CONSECUTIVE_FAILS and not WATCHDOG_STATE["degraded_alert_active"]:
+            WATCHDOG_STATE["degraded_alert_active"] = True
+            WATCHDOG_STATE["degraded_reason"] = silent_reason
+            send_telegram_message(
+                f"⚠️ <b>إنذار فشل صامت في الرادار ({cnt} دورات متتالية)</b>\n"
+                f"• السبب: <b>{_esc_tg(_redact_daemon(silent_reason))}</b>\n"
+                f"• الجلسة: <b>{_esc_tg(sess.get('label'))}</b>"
+            )
+    else:
+        WATCHDOG_STATE["silent_fails"] = 0
+        HEALTH_STATE["watchdog"] = {
+            "status": "healthy",
+            "streak": 0,
+            "over_budget_cycles": WATCHDOG_STATE["over_budget_cycles"],
+        }
+        if WATCHDOG_STATE["degraded_alert_active"]:
+            old_reason = WATCHDOG_STATE["degraded_reason"]
+            WATCHDOG_STATE["degraded_alert_active"] = False
+            WATCHDOG_STATE["degraded_reason"] = ""
+            send_telegram_message(
+                "✅ <b>تعافى سيرفر الرادار وعاد المسح للوضع الطبيعي</b>\n"
+                f"• زال العطل السابق: <b>{_esc_tg(_redact_daemon(old_reason))}</b>\n"
+                f"• زمن المسحة الأخيرة: <b>{dur_sec:.2f} ثانية</b>"
+            )
+
+
+def record_hard_scan_failure(err, sess):
+    WATCHDOG_STATE["hard_fails"] += 1
+    cnt = WATCHDOG_STATE["hard_fails"]
+    err_short = _redact_daemon(err)[:150]
+    HEALTH_STATE["watchdog"] = {
+        "status": "hard_fail",
+        "streak": cnt,
+        "reason": err_short,
+        "over_budget_cycles": WATCHDOG_STATE["over_budget_cycles"],
+    }
+    if cnt >= MAX_CONSECUTIVE_FAILS and not WATCHDOG_STATE["degraded_alert_active"]:
+        WATCHDOG_STATE["degraded_alert_active"] = True
+        WATCHDOG_STATE["degraded_reason"] = f"استثناء برمجي متكرر: {err_short}"
+        send_telegram_message(
+            f"🚨 <b>إنذار تعطل مسح الرادار ({cnt} فشلات متتالية)</b>\n"
+            f"• الخطأ: <code>{_esc_tg(err_short)}</code>\n"
+            f"• الجلسة: <b>{_esc_tg(sess.get('label'))}</b>"
+        )
+
+
 def run_forever():
+    setup_rotating_logs()
     init_sqlite_db()
     start_health_server()
 
@@ -947,6 +1293,7 @@ def run_forever():
             HEALTH_STATE["active_user_stocks"] = len(new_data.get("stocks") or [])
             HEALTH_STATE["active_ai_stocks"] = len(new_data.get("ai_stocks") or [])
             HEALTH_STATE["ipo_watch_count"] = len(new_data.get("ipo_watch") or [])
+            evaluate_cycle_watchdog(prev_snapshot, new_data, sess, dur)
 
             now_ts = time.time()
             if has_signal_change or (now_ts - last_gh_push_ts) >= GITHUB_SYNC_MIN_SEC:
@@ -954,9 +1301,11 @@ def run_forever():
                 last_gh_push_ts = now_ts
 
         except Exception as e:
-            HEALTH_STATE["status"] = f"recovered_error: {e}"
-            print(f"[FULL SCAN ERROR] {e}")
+            clean_err = _redact_daemon(e)
+            HEALTH_STATE["status"] = f"recovered_error: {clean_err[:160]}"
+            print(f"[FULL SCAN ERROR] {clean_err}")
             traceback.print_exc()
+            record_hard_scan_failure(clean_err, sess)
 
         if sess["code"] == "closed":
             STOP_EVENT.wait(timeout=SCAN_INTERVAL_CLOSED_SEC)
