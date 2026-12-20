@@ -2,21 +2,21 @@
   "acct_engine_version": "v5.2",
   "date": "2026-12-20",
   "ny_date": "2026-12-19",
-  "updated_at": "2026-12-20 | 05:06:35 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
-  "updated_ts": 1797732395,
+  "updated_at": "2026-12-20 | 05:21:35 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "updated_ts": 1797733374,
   "stale_warn_after_sec": 240,
   "session_code": "closed",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "source_health": {
     "finviz_elite": {
-      "status": "idle",
-      "ok": 0,
+      "status": "ok",
+      "ok": 3,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
-      "status": "idle",
-      "ok": 0,
+      "status": "ok",
+      "ok": 3,
       "err": 0,
       "last_error": ""
     },
@@ -53,7 +53,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "05:06:35 AM",
+    "updated_at": "05:21:35 AM",
     "session_code": "closed",
     "source": "بانتظار افتتاح الاثنين 2026-12-21",
     "bullish": [],
@@ -71,7 +71,7 @@
   "ai_history": [],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.2",
-    "updated_at": "2026-12-20 | 05:06:35 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+    "updated_at": "2026-12-20 | 05:21:35 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -96,14 +96,14 @@
     },
     "source_health": {
       "finviz_elite": {
-        "status": "idle",
-        "ok": 0,
+        "status": "ok",
+        "ok": 3,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
-        "status": "idle",
-        "ok": 0,
+        "status": "ok",
+        "ok": 3,
         "err": 0,
         "last_error": ""
       },
@@ -227,6 +227,36 @@
     "near_misses": []
   },
   "news": [
+    {
+      "symbol": "VUG",
+      "exchange": "",
+      "title": "أفضل 5 صناديق استثمار متداولة لعام 2027، مرتبة. الفائز الأكبر لهذا العام يأتي أخيرًا.",
+      "title_en": "My Top 5 ETFs for 2027, Ranked. This Year's Biggest Winner Comes in Last.",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 04:43 AM",
+      "link": "https://www.fool.com/investing/2026/12/19/my-top-5-etfs-for-2027-ranked-this-year-s-biggest-winner-comes-in-last/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "ODD",
+      "exchange": "",
+      "title": "3 نقاط رئيسية يجب على المستثمرين معرفتها حول Oddity Tech",
+      "title_en": "3 Key Takeaways Investors Should Know About Oddity Tech",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 04:33 AM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/19/3-key-takeaways-investors-should-know-about-oddity-tech/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "AKA",
+      "exchange": "",
+      "title": "3 نصائح أساسية يجب على المستثمرين معرفتها حول العلامات التجارية المعروفة أيضًا",
+      "title_en": "3 Key Takeaways Investors Should Know About a.k.a. Brands",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 04:09 AM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/19/3-key-takeaways-investors-should-know-about-a-k-a-brands/?source=iedfolrf0000001"
+    },
     {
       "symbol": "DIN",
       "exchange": "",
@@ -446,26 +476,6 @@
       "publisher": "The Motley Fool",
       "published_at": "2026-12-20 | 01:23 AM",
       "link": "https://www.fool.com/investing/2026/12/19/here-s-what-usd5-000-in-american-express-stock-could-grow-into-in-10-years/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "MCD",
-      "exchange": "",
-      "title": "دفعت ماكدونالدز أرباحها الأولى بصفتها ملك توزيع الأرباح. هل سيتم شراء السهم قبل عام 2027؟",
-      "title_en": "McDonald's Paid Its First Dividend as a Dividend King. Is the Stock a Buy Before 2027?",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 01:15 AM",
-      "link": "https://www.fool.com/investing/2026/12/19/mcdonald-s-paid-its-first-dividend-as-a-dividend-king-is-the-stock-a-buy-before-2027/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "RCAT",
-      "exchange": "",
-      "title": "عرض الشراء العام الطوعي المقدم من SMOT Acquisition GmbH إلى المساهمين في Steyr Motors AG - تم الوصول إلى الحد الأدنى للقبول",
-      "title_en": "Voluntary public purchase offer by SMOT Acquisition GmbH to the shareholders of Steyr Motors AG – Minimum Acceptance Threshold reached",
-      "sentiment": "positive",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-20 | 01:02 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/19/3424790/0/en/voluntary-public-purchase-offer-by-smot-acquisition-gmbh-to-the-shareholders-of-steyr-motors-ag-minimum-acceptance-threshold-reached.html"
     }
   ],
   "ipos": [
