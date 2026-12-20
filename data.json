@@ -7,21 +7,21 @@
   },
   "date": "2026-12-21",
   "ny_date": "2026-12-20",
-  "updated_at": "2026-12-21 | 01:51:24 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
-  "updated_ts": 1797807084,
+  "updated_at": "2026-12-21 | 02:06:24 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "updated_ts": 1797808005,
   "stale_warn_after_sec": 600,
   "session_code": "closed",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "source_health": {
     "finviz_elite": {
-      "status": "idle",
-      "ok": 0,
+      "status": "ok",
+      "ok": 3,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
-      "status": "idle",
-      "ok": 0,
+      "status": "ok",
+      "ok": 3,
       "err": 0,
       "last_error": ""
     },
@@ -58,7 +58,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "01:51:24 AM",
+    "updated_at": "02:06:24 AM",
     "session_code": "closed",
     "source": "بانتظار افتتاح الاثنين 2026-12-21",
     "bullish": [],
@@ -76,7 +76,7 @@
   "ai_history": [],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.2",
-    "updated_at": "2026-12-21 | 01:51:24 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+    "updated_at": "2026-12-21 | 02:06:24 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -101,14 +101,14 @@
     },
     "source_health": {
       "finviz_elite": {
-        "status": "idle",
-        "ok": 0,
+        "status": "ok",
+        "ok": 3,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
-        "status": "idle",
-        "ok": 0,
+        "status": "ok",
+        "ok": 3,
         "err": 0,
         "last_error": ""
       },
@@ -232,6 +232,46 @@
     "near_misses": []
   },
   "news": [
+    {
+      "symbol": "CBNK",
+      "exchange": "",
+      "title": "تقوم شركة Halper Sadeh LLC بالتحقيق فيما إذا كانت CBNK وBRZE وADT تحصل على صفقات عادلة لمساهميها",
+      "title_en": "Halper Sadeh LLC is Investigating Whether CBNK, BRZE, ADT are Obtaining Fair Deals for their Shareholders",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-21 | 01:44 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/20/3424839/0/en/halper-sadeh-llc-is-investigating-whether-cbnk-brze-adt-are-obtaining-fair-deals-for-their-shareholders.html"
+    },
+    {
+      "symbol": "VOO",
+      "exchange": "",
+      "title": "إذا حدث انهيار آخر في سوق الأسهم، فإن التاريخ يقول كيف ستبدو السنة الأولى بعد القاع",
+      "title_en": "If Another Stock Market Crash Arrives, History Says What the First Year After the Bottom Looks Like",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-21 | 01:43 AM",
+      "link": "https://www.fool.com/investing/2026/12/20/if-another-stock-market-crash-arrives-history-says-what-the-first-year-after-the-bottom-looks-like/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "TRMK",
+      "exchange": "",
+      "title": "تقوم شركة Halper Sadeh LLC بالتحقيق فيما إذا كانت TRMK وRXO وBWIN وCCC تحصل على صفقات عادلة لمساهميها",
+      "title_en": "Halper Sadeh LLC is Investigating Whether TRMK, RXO, BWIN, CCC are Obtaining Fair Deals for their Shareholders",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-21 | 01:35 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/20/3424838/0/en/halper-sadeh-llc-is-investigating-whether-trmk-rxo-bwin-ccc-are-obtaining-fair-deals-for-their-shareholders.html"
+    },
+    {
+      "symbol": "ABR",
+      "exchange": "",
+      "title": "إشعار الموعد النهائي لـ ABR: تشجع شركة ROSEN، وهي شركة محاماة معترف بها للغاية، مستثمري Arbor Realty Trust, Inc. على الحصول على المشورة قبل الموعد النهائي المهم في دعوى فئة الأوراق المالية - ABR",
+      "title_en": "ABR DEADLINE NOTICE: ROSEN, A HIGHLY RECOGNIZED LAW FIRM, Encourages Arbor Realty Trust, Inc. Investors to Secure Counsel Before Important Deadline in Securities Class Action - ABR",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-21 | 01:25 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/20/3424837/673/en/abr-deadline-notice-rosen-a-highly-recognized-law-firm-encourages-arbor-realty-trust-inc-investors-to-secure-counsel-before-important-deadline-in-securities-class-action-abr.html"
+    },
     {
       "symbol": "VTV",
       "exchange": "",
@@ -441,46 +481,6 @@
       "publisher": "The Motley Fool",
       "published_at": "2026-12-20 | 08:55 PM",
       "link": "https://www.fool.com/earnings/takeaways/2026/12/20/firy-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "SLNH",
-      "exchange": "",
-      "title": "3 أشياء يجب معرفتها عن السؤال الثالث لسولونا",
-      "title_en": "3 Things to Know About Soluna's Q3",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 08:55 PM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/20/soluna-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "SBC",
-      "exchange": "",
-      "title": "3 أشياء يجب معرفتها عن السؤال الثالث لشركة SBC Medical",
-      "title_en": "3 Things to Know About SBC Medical's Q3",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 08:55 PM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/20/sbc-medical-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "PAVM",
-      "exchange": "",
-      "title": "3 أشياء يجب معرفتها عن السؤال الثالث لـ PAVmed",
-      "title_en": "3 Things to Know About PAVmed's Q3",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 08:55 PM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/20/pavmed-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "NFLX",
-      "exchange": "",
-      "title": "قالت Netflix إنها لا تحتاج إلى حقوق رياضية كبيرة. ثم فاز بكأس العالم.",
-      "title_en": "Netflix Said It Didn't Need Big Sports Rights. Then It Won the World Cup.",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 08:45 PM",
-      "link": "https://www.fool.com/investing/2026/12/20/netflix-said-it-didn-t-need-big-sports-rights-then-it-won-the-world-cup/?source=iedfolrf0000001"
     }
   ],
   "ipos": [
