@@ -2,21 +2,21 @@
   "acct_engine_version": "v5.2",
   "date": "2026-12-20",
   "ny_date": "2026-12-20",
-  "updated_at": "2026-12-20 | 01:58:44 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
-  "updated_ts": 1797764324,
+  "updated_at": "2026-12-20 | 02:13:44 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "updated_ts": 1797765305,
   "stale_warn_after_sec": 240,
   "session_code": "closed",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "source_health": {
     "finviz_elite": {
-      "status": "idle",
-      "ok": 0,
+      "status": "ok",
+      "ok": 3,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
-      "status": "idle",
-      "ok": 0,
+      "status": "ok",
+      "ok": 3,
       "err": 0,
       "last_error": ""
     },
@@ -53,7 +53,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "01:58:44 PM",
+    "updated_at": "02:13:44 PM",
     "session_code": "closed",
     "source": "بانتظار افتتاح الاثنين 2026-12-21",
     "bullish": [],
@@ -71,7 +71,7 @@
   "ai_history": [],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.2",
-    "updated_at": "2026-12-20 | 01:58:44 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+    "updated_at": "2026-12-20 | 02:13:44 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -96,14 +96,14 @@
     },
     "source_health": {
       "finviz_elite": {
-        "status": "idle",
-        "ok": 0,
+        "status": "ok",
+        "ok": 3,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
-        "status": "idle",
-        "ok": 0,
+        "status": "ok",
+        "ok": 3,
         "err": 0,
         "last_error": ""
       },
@@ -227,6 +227,76 @@
     "near_misses": []
   },
   "news": [
+    {
+      "symbol": "NVDA",
+      "exchange": "",
+      "title": "لم يعد ستانلي دروكنميلر إلى نفيديا بعد. لكنه فتح للتو منصبًا في هذا المنفق الكبير الذي يعتمد على الذكاء الاصطناعي عالي النمو.",
+      "title_en": "Stanley Druckenmiller Hasn’t Returned to Nvidia Yet. But He Just Opened a Position in This High-Growth AI Big Spender.",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 01:45 PM",
+      "link": "https://www.fool.com/investing/2026/12/20/stanley-druckenmiller-hasn-t-returned-to-nvidia-yet-but-he-just-opened-a-position-in-this-high-growth-ai-big-spender/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "NVDA",
+      "exchange": "",
+      "title": "قامت كاثي وود ببيع Nvidia للتو واشترت مخزون الرقائق هذا. هل يجب أن تتبع خطاها؟",
+      "title_en": "Cathie Wood Just Sold Nvidia and Bought This Chip Stock. Should You Follow Her Lead?",
+      "sentiment": "negative",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 01:45 PM",
+      "link": "https://www.fool.com/investing/2026/12/20/cathie-wood-sold-nvidia-bought-chip-stock-amd-follow-her-lead/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "GOOG",
+      "exchange": "",
+      "title": "بيركشاير هاثاواي تمتلك الأبجدية. إليكم لماذا قد يشتري خليفة وارن بافيت المزيد.",
+      "title_en": "Berkshire Hathaway Owns Alphabet. Here's Why Warren Buffett's Successor Might Buy More.",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 01:28 PM",
+      "link": "https://www.fool.com/investing/2026/12/20/berkshire-hathaway-owns-alphabet-heres-why-warren-buffetts-successor-might-buy-more/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "SNDK",
+      "exchange": "",
+      "title": "إذا كنت قد استثمرت 10000 دولار في أسهم Sandisk في الأول من كانون الثاني (يناير)، فإليك المبلغ الذي كنت ستحصل عليه اليوم",
+      "title_en": "If You'd Invested $10,000 in Sandisk Stock on Jan. 1, Here's How Much You'd Have Today",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 01:19 PM",
+      "link": "https://www.fool.com/investing/2026/12/20/if-you-d-invested-usd10-000-in-sandisk-stock-on-jan-1-here-s-how-much-you-d-have-today/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "GS",
+      "exchange": "",
+      "title": "اختار الرئيس ترامب كيفن وارش لخفض أسعار الفائدة. وبدلاً من ذلك، قام بنك الاحتياطي الفيدرالي برفعها مرتين - ويتوقع زيادتين إضافيتين قادمتين.",
+      "title_en": "President Trump Picked Kevin Warsh to Cut Interest Rates. Instead, the Fed Has Raised Them Twice -- and Sees 2 More Hikes Coming.",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 01:05 PM",
+      "link": "https://www.fool.com/investing/2026/12/20/president-trump-picked-kevin-warsh-to-cut-interest-rates-instead-the-fed-has-raised-them-twice-and-sees-2-more-hikes-coming/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "PFE",
+      "exchange": "",
+      "title": "أصدرت شركة فايزر للتو توقعاتها لعام 2027. إليك ما يعنيه ذلك بالنسبة إلى عائد الأرباح الذي يبلغ 6.6%",
+      "title_en": "Pfizer Just Issued Its 2027 Forecast. Here's What It Means for Its 6.6%-Yielding Dividend",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 01:05 PM",
+      "link": "https://www.fool.com/investing/2026/12/20/pfizer-just-issued-its-2027-forecast-here-s-what-it-means-for-its-6-6-yielding-dividend/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "SPCX",
+      "exchange": "",
+      "title": "حاولت SpaceX شراء Tesla وفشلت. لدى جيف بيزوس فكرة أفضل لأمازون وبلو أوريجين.",
+      "title_en": "SpaceX Tried to Buy Tesla and Failed. Jeff Bezos Has a Better Idea for Amazon and Blue Origin.",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 01:05 PM",
+      "link": "https://www.fool.com/investing/2026/12/20/spacex-buy-tesla-failed-jeff-bezos-better-idea-amazon-blue-origin/?source=iedfolrf0000001"
+    },
     {
       "symbol": "BRK.A",
       "exchange": "",
@@ -406,76 +476,6 @@
       "publisher": "The Motley Fool",
       "published_at": "2026-12-20 | 04:43 AM",
       "link": "https://www.fool.com/investing/2026/12/19/my-top-5-etfs-for-2027-ranked-this-year-s-biggest-winner-comes-in-last/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "ODD",
-      "exchange": "",
-      "title": "3 نقاط رئيسية يجب على المستثمرين معرفتها حول Oddity Tech",
-      "title_en": "3 Key Takeaways Investors Should Know About Oddity Tech",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 04:33 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/19/3-key-takeaways-investors-should-know-about-oddity-tech/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "AKA",
-      "exchange": "",
-      "title": "3 نصائح أساسية يجب على المستثمرين معرفتها حول العلامات التجارية المعروفة أيضًا",
-      "title_en": "3 Key Takeaways Investors Should Know About a.k.a. Brands",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 04:09 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/19/3-key-takeaways-investors-should-know-about-a-k-a-brands/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "DIN",
-      "exchange": "",
-      "title": "3 نصائح رئيسية يجب على المستثمرين معرفتها حول أسهم Dine Brands",
-      "title_en": "3 Key Takeaways Investors Should Know About Dine Brands Stock",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 03:39 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/19/3-key-takeaways-investors-should-know-about-dine-brands-stock/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "AMJB",
-      "exchange": "",
-      "title": "لدى جيم كريمر من CNBC قاعدة واحدة نهائية لشراء الأسهم المتراجعة في السوق المنخفضة",
-      "title_en": "CNBC's Jim Cramer Has 1 Ultimate Rule for Buying Beaten-Down Stocks in a Down Market",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 03:39 AM",
-      "link": "https://www.fool.com/investing/2026/12/19/cnbc-s-jim-cramer-has-1-ultimate-rule-for-buying-beaten-down-stocks-in-a-down-market/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "PSQL",
-      "exchange": "",
-      "title": "لماذا ارتفع سهم باسكال القابضة بنسبة 54.1% هذا الأسبوع؟",
-      "title_en": "Why Pasqal Holding Stock Soared 54.1% This Week",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 03:21 AM",
-      "link": "https://www.fool.com/coverage/market-movers/2026/12/19/why-pasqal-holding-stock-soared-54-1-this-week/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "ACHR",
-      "exchange": "",
-      "title": "بانخفاض 81%، هل يعتبر سهم شركة آرتشر للطيران خيارًا للشراء لعام 2027؟",
-      "title_en": "Down 81%, Is Archer Aviation Stock a Buy for 2027?",
-      "sentiment": "negative",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 03:19 AM",
-      "link": "https://www.fool.com/investing/2026/12/19/down-81-is-archer-aviation-stock-a-buy-for-2027/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "SHLS",
-      "exchange": "",
-      "title": "تحرك الآن - تواصل شركة الدعاوى الجماعية للاندماج والاستحواذ التحقيق في عملية الاندماج - SHLS وRSSS وBILL وLITE - هل هذه صفقة عادلة بالنسبة لك؟",
-      "title_en": "ACT NOW - The M&A Class Action Firm Continues to Investigate the Merger – SHLS, RSSS, BILL and LITE - IS IT A FAIR DEAL FOR YOU?",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-20 | 03:19 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/20/3424801/0/en/act-now-the-m-a-class-action-firm-continues-to-investigate-the-merger-shls-rsss-bill-and-lite-is-it-a-fair-deal-for-you.html"
     }
   ],
   "ipos": [
