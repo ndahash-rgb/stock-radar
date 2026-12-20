@@ -2,21 +2,21 @@
   "acct_engine_version": "v5.2",
   "date": "2026-12-20",
   "ny_date": "2026-12-19",
-  "updated_at": "2026-12-20 | 06:09:11 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
-  "updated_ts": 1797736151,
+  "updated_at": "2026-12-20 | 06:24:11 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "updated_ts": 1797737129,
   "stale_warn_after_sec": 240,
   "session_code": "closed",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "source_health": {
     "finviz_elite": {
-      "status": "idle",
-      "ok": 0,
+      "status": "ok",
+      "ok": 3,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
-      "status": "idle",
-      "ok": 0,
+      "status": "ok",
+      "ok": 3,
       "err": 0,
       "last_error": ""
     },
@@ -53,7 +53,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "06:09:11 AM",
+    "updated_at": "06:24:11 AM",
     "session_code": "closed",
     "source": "بانتظار افتتاح الاثنين 2026-12-21",
     "bullish": [],
@@ -71,7 +71,7 @@
   "ai_history": [],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.2",
-    "updated_at": "2026-12-20 | 06:09:11 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+    "updated_at": "2026-12-20 | 06:24:11 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -96,14 +96,14 @@
     },
     "source_health": {
       "finviz_elite": {
-        "status": "idle",
-        "ok": 0,
+        "status": "ok",
+        "ok": 3,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
-        "status": "idle",
-        "ok": 0,
+        "status": "ok",
+        "ok": 3,
         "err": 0,
         "last_error": ""
       },
@@ -227,6 +227,26 @@
     "near_misses": []
   },
   "news": [
+    {
+      "symbol": "CRAUY",
+      "exchange": "",
+      "title": "سنة تسليم LEPAS: بناء شبكة عالمية لمركبات الطاقة الجديدة المتميزة",
+      "title_en": "LEPAS’s Year of Delivery: Building a Global Network for Premium NEVs",
+      "sentiment": "positive",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-20 | 05:37 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/20/3424802/0/en/lepas-s-year-of-delivery-building-a-global-network-for-premium-nevs.html"
+    },
+    {
+      "symbol": "NVDA",
+      "exchange": "",
+      "title": "سعر سهم Nvidia هو 141 دولارًا. هل يمكن العودة إلى 240 دولارًا في عام 2027؟",
+      "title_en": "Nvidia Stock Is at $141. Can It Get Back to $240 in 2027?",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 05:30 AM",
+      "link": "https://www.fool.com/investing/2026/12/19/nvidia-stock-is-at-141-can-it-get-back-to-240-in-2027/?source=iedfolrf0000001"
+    },
     {
       "symbol": "VUG",
       "exchange": "",
@@ -456,26 +476,6 @@
       "publisher": "The Motley Fool",
       "published_at": "2026-12-20 | 01:45 AM",
       "link": "https://www.fool.com/investing/2026/12/19/better-ai-stock-for-2027-nvidia-vs-anthropic/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "SSRM",
-      "exchange": "",
-      "title": "تعدين SSR: 3 نصائح رئيسية للمستثمرين على المدى الطويل",
-      "title_en": "SSR Mining: 3 Key Takeaways for Long-Term Investors",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 01:30 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/19/ssr-mining-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "AXP",
-      "exchange": "",
-      "title": "إليك ما يمكن أن يصل إلى 5000 دولار أمريكي من أسهم أمريكان إكسبريس خلال 10 سنوات",
-      "title_en": "Here's What $5,000 in American Express Stock Could Grow Into in 10 Years",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 01:23 AM",
-      "link": "https://www.fool.com/investing/2026/12/19/here-s-what-usd5-000-in-american-express-stock-could-grow-into-in-10-years/?source=iedfolrf0000001"
     }
   ],
   "ipos": [
