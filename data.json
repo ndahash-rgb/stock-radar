@@ -2,21 +2,21 @@
   "acct_engine_version": "v5.2",
   "date": "2026-12-20",
   "ny_date": "2026-12-20",
-  "updated_at": "2026-12-20 | 04:03:56 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
-  "updated_ts": 1797771836,
+  "updated_at": "2026-12-20 | 04:18:56 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "updated_ts": 1797772813,
   "stale_warn_after_sec": 240,
   "session_code": "closed",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "source_health": {
     "finviz_elite": {
-      "status": "idle",
-      "ok": 0,
+      "status": "ok",
+      "ok": 3,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
-      "status": "idle",
-      "ok": 0,
+      "status": "ok",
+      "ok": 3,
       "err": 0,
       "last_error": ""
     },
@@ -53,7 +53,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "04:03:56 PM",
+    "updated_at": "04:18:56 PM",
     "session_code": "closed",
     "source": "بانتظار افتتاح الاثنين 2026-12-21",
     "bullish": [],
@@ -71,7 +71,7 @@
   "ai_history": [],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.2",
-    "updated_at": "2026-12-20 | 04:03:56 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+    "updated_at": "2026-12-20 | 04:18:56 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -96,14 +96,14 @@
     },
     "source_health": {
       "finviz_elite": {
-        "status": "idle",
-        "ok": 0,
+        "status": "ok",
+        "ok": 3,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
-        "status": "idle",
-        "ok": 0,
+        "status": "ok",
+        "ok": 3,
         "err": 0,
         "last_error": ""
       },
@@ -227,6 +227,76 @@
     "near_misses": []
   },
   "news": [
+    {
+      "symbol": "VOO",
+      "exchange": "",
+      "title": "ماذا لو حقق مؤشر S&P 500 عائدًا بنسبة 0٪ أو 1٪ في عام 2026؟ هذا ليس طبيعيا. لكنني لست قلقا.",
+      "title_en": "What If the S&P 500 Delivers a 0% or 1% Return in 2026? That's Not Normal. But I'm Not Worried.",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 03:52 PM",
+      "link": "https://www.fool.com/investing/2026/12/20/what-if-the-s-and-p-500-delivers-a-0-or-1-return-in-2026-that-s-not-normal-but-i-m-not-worried/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "PLUG",
+      "exchange": "",
+      "title": "إذا كنت قد استثمرت 1000 دولار في توصيل الطاقة قبل 5 سنوات، فإليك ما كنت ستحصل عليه اليوم",
+      "title_en": "If You'd Invested $1,000 in Plug Power 5 Years Ago, Here's What You'd Have Today",
+      "sentiment": "negative",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 03:30 PM",
+      "link": "https://www.fool.com/investing/2026/12/20/if-youd-invested-1000-in-plug-power-5-years-ago-heres-what-youd-have-today/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "AMZN",
+      "exchange": "",
+      "title": "أخبار الإفطار: طبعة الأحد",
+      "title_en": "Breakfast News: The Sunday Edition",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 03:30 PM",
+      "link": "https://www.fool.com/investing/breakfast-news/2026/12/20/breakfast-news/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "WHR",
+      "exchange": "",
+      "title": "3 علامات تجارية استهلاكية متراجعة مع خطط تحول حقيقية لعام 2027",
+      "title_en": "3 Fallen Consumer Brands With Real Turnaround Plans for 2027",
+      "sentiment": "negative",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 03:30 PM",
+      "link": "https://www.fool.com/investing/2026/12/20/fallen-consumer-brands-with-real-turnaround-plans-2027/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "LLY",
+      "exchange": "",
+      "title": "عقار إيلي ليلي التالي لإنقاص الوزن يفوق مبيعاته الحالية وإليك ما يعنيه ذلك بالنسبة لشركة Novo Nordisk وViking وPfizer.",
+      "title_en": "Eli Lilly's Next Weight-Loss Drug Just Beat Its Current Best Seller. Here's What It Means for Novo Nordisk, Viking, and Pfizer.",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 03:20 PM",
+      "link": "https://www.fool.com/investing/2026/12/20/eli-lillys-next-weight-loss-drug-just-beat-its-current-best-seller-heres-what-it-means-for-novo-nordisk-viking-and-pfizer/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "YRD",
+      "exchange": "",
+      "title": "الموعد النهائي لـ YIREN: ROSEN، أول شركة إيداع، تشجع المستثمرين في شركة Yiren Digital Ltd الذين لديهم خسائر تزيد عن 100 ألف دولار أمريكي على الحصول على استشارة قبل الموعد النهائي المهم في 28 ديسمبر في دعوى فئة الأوراق المالية التي رفعتها الشركة لأول مرة - YRD",
+      "title_en": "YIREN DEADLINE: ROSEN, THE FIRST FILING FIRM, Encourages Yiren Digital Ltd. Investors with Losses in Excess of $100K to Secure Counsel Before Important December 28 Deadline in Securities Class Action First Filed by the Firm - YRD",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-20 | 03:15 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/20/3424816/673/en/yiren-deadline-rosen-the-first-filing-firm-encourages-yiren-digital-ltd-investors-with-losses-in-excess-of-100k-to-secure-counsel-before-important-december-28-deadline-in-securitie.html"
+    },
+    {
+      "symbol": "LLY",
+      "exchange": "",
+      "title": "هل لا تزال شركة Eli Lilly في مرحلة الشراء بعد نجاحها الضخم؟ إليك ما سأفعله قبل عام 2027.",
+      "title_en": "Is Eli Lilly Still a Buy After Its Huge Run? Here's What I'd Do Before 2027.",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 03:10 PM",
+      "link": "https://www.fool.com/investing/2026/12/20/is-eli-lilly-still-a-buy-after-its-huge-run-here-s-what-i-d-do-before-2027/?source=iedfolrf0000001"
+    },
     {
       "symbol": "CHWY",
       "exchange": "",
@@ -406,76 +476,6 @@
       "publisher": "The Motley Fool",
       "published_at": "2026-12-20 | 01:28 PM",
       "link": "https://www.fool.com/investing/2026/12/20/berkshire-hathaway-owns-alphabet-heres-why-warren-buffetts-successor-might-buy-more/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "SNDK",
-      "exchange": "",
-      "title": "إذا كنت قد استثمرت 10000 دولار في أسهم Sandisk في الأول من كانون الثاني (يناير)، فإليك المبلغ الذي كنت ستحصل عليه اليوم",
-      "title_en": "If You'd Invested $10,000 in Sandisk Stock on Jan. 1, Here's How Much You'd Have Today",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 01:19 PM",
-      "link": "https://www.fool.com/investing/2026/12/20/if-you-d-invested-usd10-000-in-sandisk-stock-on-jan-1-here-s-how-much-you-d-have-today/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "GS",
-      "exchange": "",
-      "title": "اختار الرئيس ترامب كيفن وارش لخفض أسعار الفائدة. وبدلاً من ذلك، قام بنك الاحتياطي الفيدرالي برفعها مرتين - ويتوقع زيادتين إضافيتين قادمتين.",
-      "title_en": "President Trump Picked Kevin Warsh to Cut Interest Rates. Instead, the Fed Has Raised Them Twice -- and Sees 2 More Hikes Coming.",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 01:05 PM",
-      "link": "https://www.fool.com/investing/2026/12/20/president-trump-picked-kevin-warsh-to-cut-interest-rates-instead-the-fed-has-raised-them-twice-and-sees-2-more-hikes-coming/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "PFE",
-      "exchange": "",
-      "title": "أصدرت شركة فايزر للتو توقعاتها لعام 2027. إليك ما يعنيه ذلك بالنسبة إلى عائد الأرباح الذي يبلغ 6.6%",
-      "title_en": "Pfizer Just Issued Its 2027 Forecast. Here's What It Means for Its 6.6%-Yielding Dividend",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 01:05 PM",
-      "link": "https://www.fool.com/investing/2026/12/20/pfizer-just-issued-its-2027-forecast-here-s-what-it-means-for-its-6-6-yielding-dividend/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "SPCX",
-      "exchange": "",
-      "title": "حاولت SpaceX شراء Tesla وفشلت. لدى جيف بيزوس فكرة أفضل لأمازون وبلو أوريجين.",
-      "title_en": "SpaceX Tried to Buy Tesla and Failed. Jeff Bezos Has a Better Idea for Amazon and Blue Origin.",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 01:05 PM",
-      "link": "https://www.fool.com/investing/2026/12/20/spacex-buy-tesla-failed-jeff-bezos-better-idea-amazon-blue-origin/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "BRK.A",
-      "exchange": "",
-      "title": "إذا انهار سوق الأسهم، قال وارن بافيت إن هذه هي أذكى خطوة يمكن للمستثمرين القيام بها",
-      "title_en": "If the Stock Market Crashes, Warren Buffett Said This Is the Smartest Move Investors Can Make",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 12:45 PM",
-      "link": "https://www.fool.com/investing/2026/12/20/stock-market-crash-warren-buffett-smartest-move-investors-make/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "NVDA",
-      "exchange": "",
-      "title": "تصدر سوق الأوراق المالية تحذيرًا لم يتم رؤيته إلا مرتين خلال 155 عامًا. يقول التاريخ أن هذا ما ستفعله الأسهم في عام 2027.",
-      "title_en": "The Stock Market Is Flashing a Warning Seen Only 2 Times in 155 Years. History Says This Is What Stocks Do in 2027.",
-      "sentiment": "negative",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 12:45 PM",
-      "link": "https://www.fool.com/investing/2026/12/20/the-stock-market-is-flashing-a-warning-seen-only-2-times-in-155-years-history-says-this-is-what-stocks-do-in-2027/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "MU",
-      "exchange": "",
-      "title": "هل يجب عليك شراء أسهم Micron Technology بينما تكون قيمتها أقل من 1000 دولار؟",
-      "title_en": "Should You Buy Micron Technology Stock While It's Below $1,000?",
-      "sentiment": "negative",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 12:31 PM",
-      "link": "https://www.fool.com/investing/2026/12/20/should-you-buy-micron-technology-stock-while-below-usd1-000/?source=iedfolrf0000001"
     }
   ],
   "ipos": [
