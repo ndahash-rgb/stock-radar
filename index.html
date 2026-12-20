@@ -290,6 +290,35 @@
     .txt-cyan { color: #38bdf8; font-weight: 800; }
     .txt-muted { color: var(--txt-muted); }
 
+    /* 📋 محضر السبت + أزرار الاعتماد والرفض */
+    .council-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .council-title { font-weight: 900; font-size: 1.05rem; color: #fde68a; }
+    .council-sec { margin: 18px 0 8px; font-weight: 900; font-size: 0.95rem; color: var(--txt-main); }
+    .council-findings { display: flex; flex-direction: column; gap: 8px; }
+    .council-item { background: var(--bg-card); border: 1px solid var(--border); border-right: 4px solid #64748b; border-radius: 10px; padding: 10px 13px; font-size: 0.83rem; }
+    .council-item b { display: block; margin-bottom: 3px; font-size: 0.88rem; }
+    .council-item.lv-warn { border-right-color: #f59e0b; }
+    .council-item.lv-good { border-right-color: #22c55e; }
+    .council-item.lv-info { border-right-color: #38bdf8; }
+    .council-phase { background: var(--bg-card); border: 1px dashed var(--border); border-radius: 12px; padding: 12px 14px; margin-top: 10px; }
+    .council-phase.ph-on { border-style: solid; border-color: rgba(34, 197, 94, 0.45); }
+    .council-phase.ph-err { border-style: solid; border-color: rgba(239, 68, 68, 0.5); }
+    .council-members { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px; }
+    .council-member { background: var(--bg-soft); border: 1px solid var(--border); border-top: 3px solid #64748b; border-radius: 12px; padding: 10px 12px; }
+    .council-member.m-claude { border-top-color: #f59e0b; }
+    .council-member.m-gemini { border-top-color: #38bdf8; }
+    .council-member.m-qwen { border-top-color: #a855f7; }
+    .council-sub { font-weight: 800; font-size: 0.82rem; margin: 10px 0 5px; color: var(--txt-sub); }
+    .council-ul { margin: 0; padding-right: 18px; font-size: 0.82rem; display: flex; flex-direction: column; gap: 4px; }
+    .council-details summary { cursor: pointer; font-weight: 800; font-size: 0.84rem; margin-top: 10px; }
+    .council-days { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+    @media (max-width: 520px) { .council-days { grid-template-columns: repeat(2, 1fr); } }
+    .dec-act-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; padding-top: 7px; border-top: 1px dashed rgba(148,163,184,0.16); }
+    .dec-btn { font-family: inherit; font-size: 0.74rem; font-weight: 800; padding: 4px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-elev); color: var(--txt-sub); cursor: pointer; }
+    .dec-btn:hover { border-color: var(--accent); }
+    .dec-btn.act-approved { background: rgba(34,197,94,0.2); border-color: rgba(34,197,94,0.5); color: #86efac; }
+    .dec-btn.act-rejected { background: rgba(239,68,68,0.18); border-color: rgba(239,68,68,0.48); color: #fca5a5; }
+
     .heatmap-sectors { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 12px; margin-bottom: 18px; }
     .sector-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: 13px; padding: 10px; }
     .sector-title { font-size: 0.78rem; font-weight: 800; color: var(--txt-muted); margin-bottom: 8px; }
@@ -528,6 +557,7 @@
       <button type="button" class="tab-btn" data-tab="tab-gemini">🤖 قناص جيميناي والتحدي <span class="tab-count" id="cnt-gemini">0</span></button>
       <button type="button" class="tab-btn" data-tab="tab-gref">📊 مرجع جيميناي <span class="tab-count" id="cnt-gref">0</span></button>
       <button type="button" class="tab-btn" data-tab="tab-perf">🏆 مستوانا <span class="tab-count" id="cnt-perf">0</span></button>
+      <button type="button" class="tab-btn" data-tab="tab-council">📋 محضر السبت <span class="tab-count" id="cnt-council">—</span></button>
       <button type="button" class="tab-btn" data-tab="tab-pulse">⚡ نبض السوق و S&P 500</button>
       <button type="button" class="tab-btn" data-tab="tab-news">📰 أخبار السوق <span class="tab-count" id="cnt-news">0</span></button>
       <button type="button" class="tab-btn" data-tab="tab-ipos">🔔 الطروحات والأرباح</button>
@@ -620,6 +650,20 @@
       <div id="real-vs-paper-strip" class="real-vs-paper-box"></div>
       <div id="perf-kpis" class="kpi-grid"></div>
       <div id="perf-table-container" class="table-box"></div>
+    </section>
+
+    <section class="tab-panel" id="tab-council">
+      <div class="council-head">
+        <div>
+          <div class="council-title" id="council-week-title">📋 محضر السبت</div>
+          <div style="font-size:0.78rem;color:var(--txt-muted);" id="council-gen-lbl">يُولَّد كل سبت من radar.db بواسطة weekly_council.py بنفس محاسبة «مستوانا» المتحفظة (شامل السبريد والوسيط وتدقيق الفلاتر).</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn" id="btn-export-council-decisions" title="تصدير سجل قراراتك المعتمدة والمرفوضة">💾 سجل قراراتي</button>
+          <button type="button" class="btn btn-primary" id="btn-council-reload">🔄 تحديث المحضر</button>
+        </div>
+      </div>
+      <div id="council-body"><div class="empty-state">اضغط التبويب لتحميل المحضر…</div></div>
     </section>
 
     <section class="tab-panel" id="tab-pulse">
@@ -2195,7 +2239,327 @@
         btn.classList.add('active');
         const target = document.getElementById(btn.getAttribute('data-tab'));
         if (target) target.classList.add('active');
+        if (btn.getAttribute('data-tab') === 'tab-council') fetchCouncilData(false);
       });
+    });
+
+    // ==================== 📋 محضر السبت + أزرار اعتماد/رفض التوصيات ====================
+    const COUNCIL_DECISIONS_KEY = '__sr_v52_council_decisions';
+    let councilData = null;
+    let councilLoadedAt = 0;
+    let councilLoading = false;
+
+    function loadCouncilDecisions() {
+      try { return JSON.parse(localStorage.getItem(COUNCIL_DECISIONS_KEY) || '{}') || {}; } catch (e) { return {}; }
+    }
+    function saveCouncilDecisions(obj) {
+      try { localStorage.setItem(COUNCIL_DECISIONS_KEY, JSON.stringify(obj || {})); } catch (e) {}
+    }
+    function renderDecisionActionStrip(weekId, itemId, itemTitle) {
+      const dKey = String(weekId || 'week') + '::' + String(itemId || itemTitle || '');
+      const saved = loadCouncilDecisions()[dKey] || {};
+      const st = saved.verdict || '';
+      return '<div class="dec-act-bar">' +
+        '<button type="button" class="dec-btn ' + (st === 'approved' ? 'act-approved' : '') + '" data-cdec-key="' + esc(dKey) + '" data-cdec-title="' + esc(itemTitle) + '" data-cdec-val="approved">✅ اعتماد التوصية</button>' +
+        '<button type="button" class="dec-btn ' + (st === 'rejected' ? 'act-rejected' : '') + '" data-cdec-key="' + esc(dKey) + '" data-cdec-title="' + esc(itemTitle) + '" data-cdec-val="rejected">❌ رفض</button>' +
+        (st ? '<span class="txt-muted" style="font-size:0.73rem;">قرارك محفوظ: <b>' + (st === 'approved' ? 'معتمد' : 'مرفوض') + '</b>' + (saved.at ? ' (' + esc(saved.at) + ')' : '') + '</span>' : '<span class="txt-muted" style="font-size:0.72rem;">القرار يدوي بيدك — لا يتغير أي شرط تلقائياً</span>') +
+      '</div>';
+    }
+
+    async function fetchCouncilData(force) {
+      if (councilLoading) return councilData;
+      if (!force && councilData && (Date.now() - councilLoadedAt) < 5 * 60 * 1000) return councilData;
+      if (!checkStoredVaultSession()) return null;
+      councilLoading = true;
+      let loaded = null;
+      try {
+        const token = getStoredToken();
+        const repo = getStoredRepo();
+        if (token && repo && Date.now() >= ghRateLimitResetMs) {
+          try {
+            const r = await fetch('https://api.github.com/repos/' + repo + '/contents/council.json', {
+              headers: { 'Accept': 'application/vnd.github.raw+json', 'Authorization': 'Bearer ' + token },
+              cache: 'no-store'
+            });
+            if (r.ok) loaded = await r.json();
+          } catch (e) {}
+        }
+        if (!loaded) {
+          try {
+            const r2 = await fetch('./council.json?nocache=' + Date.now(), { cache: 'no-store' });
+            if (r2.ok) loaded = await r2.json();
+          } catch (e) {}
+        }
+      } finally {
+        councilLoading = false;
+      }
+      if (loaded && typeof loaded === 'object' && loaded.latest) {
+        councilData = loaded;
+        councilLoadedAt = Date.now();
+      }
+      renderCouncilTab();
+      return councilData;
+    }
+
+    function cUsd(v) {
+      const n = Math.round(Number(v || 0));
+      return '<span class="' + (n > 0 ? 'txt-green' : (n < 0 ? 'txt-red' : 'txt-muted')) + '">' + (n >= 0 ? '+$' : '-$') + Math.abs(n) + '</span>';
+    }
+    function cPct(v) {
+      const n = Number(v || 0);
+      return '<span class="' + (n > 0 ? 'txt-green' : (n < 0 ? 'txt-red' : 'txt-muted')) + '">' + fmtSignedPct(n, 2) + '</span>';
+    }
+    function cPf(v) { return (v === null || v === undefined) ? '∞' : Number(v).toFixed(2); }
+
+    function councilStatsTable(title, list, firstCol) {
+      if (!list || !list.length) return '';
+      let h = '<div class="council-sec">' + title + '</div><div class="table-box"><table class="data-tbl" style="min-width:680px;"><thead><tr>' +
+        '<th>' + firstCol + '</th><th>إشارات</th><th>مغلقة</th><th>نسبة النجاح</th><th>معامل الربح</th><th>المتوسط</th><th>الوسيط</th><th>الصافي</th><th>MAE</th><th>العينة</th></tr></thead><tbody>';
+      list.forEach(function (r) {
+        h += '<tr><td><b>' + esc(r.label || r.key) + '</b></td><td>' + r.total + '</td><td>' + r.closed + '</td>' +
+          '<td class="txt-cyan">' + Number(r.win_rate).toFixed(1) + '% <span class="txt-muted" style="font-size:0.72rem;">(' + r.wins + 'ر/' + r.losses + 'خ/' + r.neutrals + 'ت)</span></td>' +
+          '<td class="txt-amber">' + cPf(r.profit_factor) + '</td><td>' + cPct(r.expectancy_pct) + '</td><td>' + cPct(r.median_pct ?? r.expectancy_pct) + '</td><td>' + cUsd(r.net_usd) + '</td>' +
+          '<td class="txt-muted">' + Number(r.avg_mae_pct).toFixed(1) + '%</td><td class="txt-muted" style="font-size:0.74rem;">' + esc(r.sample_note) + '</td></tr>';
+      });
+      return h + '</tbody></table></div>';
+    }
+
+    function councilTradesTable(title, list) {
+      if (!list || !list.length) return '';
+      let h = '<div class="council-sec">' + title + '</div><div class="table-box"><table class="data-tbl" style="min-width:700px;"><thead><tr>' +
+        '<th>التاريخ</th><th>السهم</th><th>المسار</th><th>الجلسة</th><th>الدرجة</th><th>الدخول</th><th>الخروج / الحالي</th><th>النتيجة الصافية</th><th>أعلى قمة</th><th>MAE</th><th>الحالة</th></tr></thead><tbody>';
+      list.forEach(function (t) {
+        const sess = { pre: 'بري', regular: 'رسمي', after: 'أفتر', unknown: '—' }[t.session] || t.session;
+        h += '<tr><td>' + esc(t.ny_date) + '</td><td><a href="#" data-inspect="' + esc(tvQualifiedSymbol(t.symbol)) + '" style="font-weight:900;">' + esc(t.symbol) + '</a></td>' +
+          '<td>' + esc(TRACK_LABELS[t.track] || t.track) + '</td><td>' + esc(sess) + '</td><td><b>' + esc(t.grade || '—') + '</b> <span class="txt-muted">(' + esc(t.score === null || t.score === undefined ? '—' : t.score) + ')</span></td>' +
+          '<td>' + fmtPx(t.entry) + '</td><td>' + fmtPx(t.exit) + '</td>' +
+          '<td>' + (t.closed ? (cPct(t.eff_pct) + ' (' + cUsd(t.pnl_usd) + ')') : '<span class="txt-amber">مفتوحة ' + fmtSignedPct(t.eff_pct, 1) + '</span>') + '</td>' +
+          '<td class="txt-cyan">+' + Number(t.max_pct || 0).toFixed(1) + '%</td><td class="' + (Number(t.min_pct) <= -3 ? 'txt-red' : 'txt-muted') + '">' + Number(t.min_pct || 0).toFixed(1) + '%</td>' +
+          '<td><span class="st-pill ' + statusPillClass(t.outcome) + '">' + esc(t.status || t.outcome) + '</span></td></tr>';
+      });
+      return h + '</tbody></table></div>';
+    }
+
+    function councilItemsHtml(items, weekId, withButtons) {
+      if (!items || !items.length) return '<div class="empty-state">لا بنود.</div>';
+      const icon = { warn: '⚠️', good: '✅', info: 'ℹ️' };
+      return '<div class="council-findings">' + items.map(function (f, idx) {
+        const lv = f.level || 'info';
+        const showAct = Boolean(withButtons && (f.actionable || lv === 'warn'));
+        return '<div class="council-item lv-' + esc(lv) + '"><b>' + (icon[lv] || '•') + ' ' + esc(f.title) + '</b>' +
+          esc(f.detail || '') +
+          (showAct ? renderDecisionActionStrip(weekId, f.id || ('finding_' + idx), f.title) : '') +
+        '</div>';
+      }).join('') + '</div>';
+    }
+
+    function councilPhaseBadge(ph) {
+      if (ph.status === 'disabled') return '<span class="st-pill st-neutral">⏸️ بانتظار المفتاح</span>';
+      if (ph.status === 'error') return '<span class="st-pill st-stop">❌ تعثّرت (معزولة)</span>';
+      if (ph.status === 'skipped' || ph.status === 'absent') return '<span class="st-pill st-neutral">⏭️ لم تنعقد</span>';
+      return '<span class="st-pill st-win">✅ انعقدت</span>';
+    }
+
+    function councilPhaseHtml(num, ph, weekId) {
+      ph = ph || { enabled: false, status: 'disabled', items: [] };
+      const cls = ph.status === 'error' ? 'ph-err' : (ph.status === 'ok' ? 'ph-on' : '');
+      const title = ph.title || (num === 2 ? 'مراجعة الأعضاء المستقلة' : 'الشورى والتصويت');
+      let h = '<div class="council-phase ' + cls + '"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">' +
+        '<b>المرحلة ' + num + ' — ' + esc(title) + '</b>' + councilPhaseBadge(ph) + '</div>';
+      if (ph.note) h += '<div class="txt-muted" style="font-size:0.8rem;margin-bottom:8px;">' + esc(ph.note) + '</div>';
+
+      if (ph.members && ph.members.length) {
+        h += '<div class="council-members">' + ph.members.map(function (m) {
+          let c = '<div class="council-member m-' + esc(m.member) + '"><div style="display:flex;justify-content:space-between;gap:6px;align-items:center;">' +
+            '<b>' + esc(m.label) + '</b><span class="txt-muted" style="font-size:0.7rem;">' + esc(m.model || '') + '</span></div>';
+          if (m.status !== 'ok') return c + '<div class="txt-muted" style="font-size:0.8rem;margin-top:6px;">' + (m.status === 'absent' ? '🪑 ' : '❌ ') + esc(m.note || '') + '</div></div>';
+          if (m.summary) c += '<div style="font-size:0.84rem;margin:6px 0;">' + esc(m.summary) + '</div>';
+          if (m.notes && m.notes.length) c += '<div class="council-sub">📝 ملاحظات</div>' + councilItemsHtml(m.notes, weekId, false);
+          if (m.suggestions && m.suggestions.length) c += '<div class="council-sub">💡 مقترحات</div><ul class="council-ul">' + m.suggestions.map(function (sg) {
+            return '<li><b>' + esc(sg.title) + '</b> — ' + esc(sg.detail) + (sg.evidence ? ' <span class="txt-muted">(' + esc(sg.evidence) + ')</span>' : '') + '</li>';
+          }).join('') + '</ul>';
+          if (m.questions && m.questions.length) c += '<div class="council-sub">❓ أسئلة لك</div><ul class="council-ul">' + m.questions.map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('') + '</ul>';
+          return c + '</div>';
+        }).join('') + '</div>';
+      }
+
+      const cons = ph.consensus;
+      if (cons) {
+        if (cons.summary) h += '<div class="forecast-box" style="margin:8px 0;border-right-color:#a855f7;">🧑‍⚖️ <b>خلاصة الشورى (' + esc(ph.chair || '') + '):</b> ' + esc(cons.summary) + '</div>';
+        if (cons.decisions && cons.decisions.length) {
+          const resLbl = { adopted: ['✅ إجماع/أغلبية نظيفة', 'st-win'], majority: ['🟡 أغلبية مع تحفظ', 'st-active'], open: ['⚖️ خلاف مفتوح', 'st-neutral'] };
+          const prLbl = { high: '🔴 أولوية عالية', medium: '🟡 متوسطة', low: '⚪ منخفضة' };
+          const vIcon = { agree: '👍', object: '✋', abstain: '🤷' };
+          h += '<div class="council-sub">🗳️ التوصيات المعروضة لاعتمادك اليدوي (بعد تصويت الأعضاء)</div><div class="council-findings">' + cons.decisions.map(function (d, dIdx) {
+            const r = resLbl[d.result] || ['🗳️', 'st-neutral'];
+            const t = d.tally || {};
+            return '<div class="council-item lv-' + (d.result === 'adopted' ? 'good' : (d.result === 'majority' ? 'warn' : 'info')) + '">' +
+              '<div style="display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;"><b style="display:inline;">' + esc(d.title) + '</b>' +
+              '<span><span class="st-pill ' + r[1] + '">' + r[0] + ' ' + (t.agree || 0) + '/' + (t.voters || 0) + '</span> <span class="txt-muted" style="font-size:0.72rem;">' + (prLbl[d.priority] || '') + '</span></span></div>' +
+              '<div style="margin:4px 0;">' + esc(d.detail) + '</div>' +
+              (d.votes && d.votes.length ? '<div style="font-size:0.76rem;" class="txt-muted">' + d.votes.map(function (v) {
+                return (vIcon[v.vote] || '•') + ' <span style="font-weight:800;color:var(--txt-main);">' + esc(v.member) + '</span>: ' + esc(v.reason);
+              }).join('<br>') + '</div>' : '') +
+              renderDecisionActionStrip(weekId, d.id || ('council_dec_' + dIdx), d.title) +
+            '</div>';
+          }).join('') + '</div>';
+        }
+        if (cons.agreed && cons.agreed.length) h += '<div class="council-sub">🤝 اتفقوا على</div><ul class="council-ul">' + cons.agreed.map(function (x) {
+          return '<li><b>' + esc(x.title) + '</b> — ' + esc(x.detail) + (x.members && x.members.length ? ' <span class="txt-muted">(' + esc(x.members.join('، ')) + ')</span>' : '') + '</li>';
+        }).join('') + '</ul>';
+        if (cons.disagreed && cons.disagreed.length) h += '<div class="council-sub">⚔️ اختلفوا في</div><ul class="council-ul">' + cons.disagreed.map(function (x) {
+          return '<li><b>' + esc(x.topic) + '</b>' + (x.positions || []).map(function (p) { return '<br>• ' + esc(p.member) + ': ' + esc(p.view); }).join('') +
+            (x.chair_view ? '<br><span class="txt-amber">رأي الرئيس: ' + esc(x.chair_view) + '</span>' : '') + '</li>';
+        }).join('') + '</ul>';
+      }
+      if (ph.transcript && ph.transcript.length) {
+        const stIcon = { agree: '👍 يوافق', disagree: '✋ يعترض', refine: '✏️ يعدّل' };
+        h += '<details class="council-details"><summary>💬 محضر النقاش بين الأعضاء (' + ph.transcript.length + ' مداخلة)</summary>' + ph.transcript.map(function (t) {
+          return '<div class="council-item lv-info" style="margin-top:6px;"><b>' + esc(t.member) + ' — الجولة ' + t.round + '</b>' +
+            (t.responses || []).map(function (r) { return '• ' + (stIcon[r.stance] || '') + ' ' + esc(r.to) + ' في «' + esc(r.point) + '»: ' + esc(r.reason); }).join('<br>') +
+            (t.revised_view ? '<div style="margin-top:4px;"><span class="txt-cyan">رأيه بعد النقاش:</span> ' + esc(t.revised_view) + '</div>' : '') +
+            (t.changed_mind && t.changed_mind.length ? '<div class="txt-amber" style="font-size:0.76rem;">غيّر رأيه في: ' + esc(t.changed_mind.join('، ')) + '</div>' : '') + '</div>';
+        }).join('') + '</details>';
+      }
+      if (ph.items && ph.items.length) h += councilItemsHtml(ph.items, weekId, false);
+      return h + '</div>';
+    }
+
+    function renderCouncilTab() {
+      const body = document.getElementById('council-body');
+      if (!body) return;
+      if (!councilData || !councilData.latest) {
+        body.innerHTML = '<div class="empty-state">لم يُنشر محضر بعد — شغّل على السيرفر: <code>radar-ctl council</code> ليظهر فوراً هنا.</div>';
+        return;
+      }
+      const L = councilData.latest;
+      const weekId = (L.week && L.week.id) || 'week';
+      const P = L.phase1 || {};
+      const o = P.overall || {};
+      const prev = P.prev_overall;
+      document.getElementById('cnt-council').textContent = (L.week && L.week.id) ? L.week.id.split('-')[1] : '—';
+      document.getElementById('council-week-title').textContent = '📋 محضر السبت — أسبوع ' + (L.week ? L.week.label : '');
+      document.getElementById('council-gen-lbl').textContent = 'وُلِّد: ' + (L.generated_label || L.generated_at || '—') + ' • $' + ((L.settings && L.settings.trade_size_usd) || 1000) + ' لكل صفقة مغلقة • السبريد الموحد (' + ((L.settings && L.settings.slippage_tiers) || '') + ')';
+
+      function delta(cur, pv, isUsd) {
+        if (!prev || !prev.closed) return '';
+        const d = Number(cur || 0) - Number(pv || 0);
+        const txt = isUsd ? ((d >= 0 ? '+$' : '-$') + Math.abs(Math.round(d))) : ((d >= 0 ? '+' : '') + d.toFixed(1));
+        return ' <span style="font-size:0.7rem;" class="' + (d >= 0 ? 'txt-green' : 'txt-red') + '">(' + txt + ' عن الماضي)</span>';
+      }
+
+      let h = '';
+      h += '<div class="forecast-box" style="margin-bottom:12px;border-right-color:#f59e0b;">⚖️ <b>حوكمة المحضر:</b> ' + esc(o.sample_note || '') +
+        ' — الحد الأدنى لإصدار توصية تعديل قاعدة هو <b>' + ((L.settings && L.settings.min_sample) || 20) + ' صفقة مغلقة</b> مع عرض الوسيط بجانب المتوسط وخصم نفس السبريد من الأسهم المرفوضة.</div>';
+
+      h += '<div class="kpi-grid">' +
+        '<div class="kpi-card"><div class="kpi-lbl">صافي الأسبوع</div><div class="kpi-val">' + cUsd(o.net_usd) + delta(o.net_usd, prev && prev.net_usd, true) + '</div></div>' +
+        '<div class="kpi-card"><div class="kpi-lbl">نسبة النجاح (من كل المغلق)</div><div class="kpi-val txt-cyan">' + Number(o.win_rate || 0).toFixed(1) + '%' + delta(o.win_rate, prev && prev.win_rate, false) + '</div></div>' +
+        '<div class="kpi-card"><div class="kpi-lbl">مغلقة / مفتوحة مرحّلة</div><div class="kpi-val">' + (o.closed || 0) + ' <span class="txt-amber" style="font-size:0.85rem;">/ ' + (o.active || 0) + '</span></div></div>' +
+        '<div class="kpi-card"><div class="kpi-lbl">معامل الربح</div><div class="kpi-val txt-amber">' + cPf(o.profit_factor) + '</div></div>' +
+        '<div class="kpi-card"><div class="kpi-lbl">المتوسط / الوسيط</div><div class="kpi-val" style="font-size:1.05rem;">' + cPct(o.expectancy_pct) + ' <span class="txt-muted">/</span> ' + cPct(o.median_pct ?? o.expectancy_pct) + '</div></div>' +
+        '<div class="kpi-card"><div class="kpi-lbl">متوسط الربح / الخسارة</div><div class="kpi-val"><span class="txt-green">+$' + (o.avg_win_usd || 0) + '</span> / <span class="txt-red">-$' + (o.avg_loss_usd || 0) + '</span></div></div>' +
+        '<div class="kpi-card"><div class="kpi-lbl">أقصى تراجع / أسوأ MAE</div><div class="kpi-val txt-red">-$' + (o.max_dd_usd || 0) + ' <span style="font-size:0.74rem;color:var(--txt-muted)">(' + Number(o.worst_mae_pct || 0).toFixed(1) + '%)</span></div></div>' +
+        '<div class="kpi-card"><div class="kpi-lbl">🥇/🥈/🥉/🔒 • 🛑/🔻</div><div class="kpi-val" style="font-size:1rem;"><span class="txt-green">' + (o.t1 || 0) + '/' + (o.t2 || 0) + '/' + (o.t3 || 0) + '/' + (o.locks || 0) + '</span> • <span class="txt-red">' + (o.stops || 0) + '/' + (o.soft_losses || 0) + '</span></div></div>' +
+        '</div>';
+
+      h += '<div class="council-sec">🏛️ بنود المحضر الآلية</div>' + councilItemsHtml(P.findings, weekId, true);
+
+      const du = P.duel || {};
+      if (du.user && du.ai) {
+        const card = function (title, cls, st) {
+          return '<div class="duel-card ' + cls + '"><div class="duel-head"><div class="duel-title">' + title + '</div><div>' + cUsd(st.net_usd) + '</div></div>' +
+            '<div class="duel-stats">' +
+            '<div class="duel-stat-box"><div class="ds-lbl">مغلقة</div><div class="ds-val">' + st.closed + '</div></div>' +
+            '<div class="duel-stat-box"><div class="ds-lbl">النجاح</div><div class="ds-val txt-cyan">' + Number(st.win_rate).toFixed(1) + '%</div></div>' +
+            '<div class="duel-stat-box"><div class="ds-lbl">معامل الربح</div><div class="ds-val txt-amber">' + cPf(st.profit_factor) + '</div></div>' +
+            '<div class="duel-stat-box"><div class="ds-lbl">وسيط</div><div class="ds-val">' + cPct(st.median_pct ?? st.expectancy_pct) + '</div></div>' +
+            '<div class="duel-stat-box"><div class="ds-lbl">MAE</div><div class="ds-val txt-muted">' + Number(st.avg_mae_pct).toFixed(1) + '%</div></div>' +
+            '</div></div>';
+        };
+        h += '<div class="council-sec">⚔️ التحدي هذا الأسبوع</div><div class="challenge-grid">' +
+          card('🎯 مساراتي', 'duel-user', du.user) + card('🤖 قناص جيميناي', 'duel-ai', du.ai) + '</div>';
+      }
+
+      if (P.daily && P.daily.length) {
+        h += '<div class="council-sec">📅 أيام الأسبوع</div><div class="council-days">' + P.daily.map(function (d) {
+          return '<div class="kpi-card"><div class="kpi-lbl">' + esc(d.day) + ' ' + esc(String(d.date).slice(5)) + '</div><div class="kpi-val" style="font-size:1rem;">' + cUsd(d.net_usd) + '</div>' +
+            '<div class="txt-muted" style="font-size:0.72rem;">' + d.signals + ' إشارة • ' + d.closed + ' مغلقة • ' + d.wins + 'ر/' + d.losses + 'خ</div></div>';
+        }).join('') + '</div>';
+      }
+
+      h += councilStatsTable('🧭 حسب المسار', P.by_track, 'المسار');
+      h += councilStatsTable('🕐 حسب الجلسة', P.by_session, 'الجلسة');
+      h += councilStatsTable('🏷️ حسب الدرجة', P.by_grade, 'الدرجة');
+      h += councilStatsTable('🔢 حسب فئة النقاط', P.by_score, 'النقاط');
+
+      const fa = P.filter_audit || {};
+      if (fa.by_reason && fa.by_reason.length) {
+        h += '<div class="council-sec">🛡️ التدقيق العادل لفلاتر الرفض (بعد خصم نفس السبريد واستبعاد ' + (fa.illiquid_untradeable || 0) + ' سهم غير قابل للتعبئة)</div>';
+        h += '<div class="table-box"><table class="data-tbl" style="min-width:640px;"><thead><tr><th>فلتر الاستبعاد</th><th>القابلة للتداول</th><th>عينة +30د</th><th>متوسط +30د الصافي</th><th>وسيط +30د الصافي</th><th>نسبة الحماية (<=0%)</th></tr></thead><tbody>';
+        fa.by_reason.forEach(function (r) {
+          h += '<tr><td><b>' + esc(r.reason_ar) + '</b></td><td>' + r.count + '</td><td>' + r.n_30m + '</td>' +
+            '<td>' + (r.avg_30m_net != null ? cPct(r.avg_30m_net) : '—') + '</td>' +
+            '<td>' + (r.med_30m_net != null ? cPct(r.med_30m_net) : '—') + '</td>' +
+            '<td class="txt-cyan">' + (r.saved_pct != null ? (r.saved_pct + '%') : '—') + '</td></tr>';
+        });
+        h += '</tbody></table></div>';
+      }
+
+      h += councilTradesTable('🏆 أفضل 5 صفقات', P.best);
+      h += councilTradesTable('🩸 أسوأ الصفقات', P.worst);
+      h += councilTradesTable('⏳ صفقات مفتوحة مرحّلة للأسبوع القادم', P.open_carry);
+
+      const eh = P.engine_health || {};
+      h += '<div class="council-sec">🩺 صحة المحرك خلال الأسبوع</div>';
+      if (eh.available && eh.cycles && eh.cycles.length) {
+        h += '<div class="table-box"><table class="data-tbl" style="min-width:420px;"><thead><tr><th>نوع الدورة</th><th>العدد</th><th>متوسط المدة</th><th>أطول مدة</th></tr></thead><tbody>' +
+          eh.cycles.map(function (c) { return '<tr><td>' + esc(c.cycle_type) + '</td><td>' + c.count + '</td><td>' + Number(c.avg_sec).toFixed(1) + 'ث</td><td>' + Number(c.max_sec).toFixed(1) + 'ث</td></tr>'; }).join('') +
+          '</tbody></table></div>' + (eh.note ? '<div class="txt-muted" style="font-size:0.76rem;margin-top:4px;">' + esc(eh.note) + '</div>' : '');
+      } else {
+        h += '<div class="empty-state">' + esc(eh.note || 'لا دورات مسجلة لهذا الأسبوع.') + '</div>';
+      }
+
+      h += '<div class="council-sec">🏛️ مجلس النماذج الثلاثة: Claude • Gemini • Qwen</div>' +
+        councilPhaseHtml(3, L.phase3, weekId) + councilPhaseHtml(2, L.phase2, weekId);
+
+      const arc = councilData.archive || [];
+      if (arc.length) {
+        h += '<div class="council-sec">🗂️ أرشيف المحاضر</div><div class="table-box"><table class="data-tbl" style="min-width:650px;"><thead><tr><th>الأسبوع</th><th>المدى</th><th>مغلقة</th><th>النجاح</th><th>معامل الربح</th><th>المتوسط</th><th>الوسيط</th><th>الصافي</th><th>مساراتي / جيميناي</th></tr></thead><tbody>' +
+          arc.map(function (a) {
+            return '<tr><td><b>' + esc(a.week_id) + '</b></td><td class="txt-muted">' + esc(a.start) + ' → ' + esc(a.end) + '</td><td>' + a.closed + '</td><td class="txt-cyan">' + Number(a.win_rate).toFixed(1) + '%</td><td class="txt-amber">' + cPf(a.profit_factor) + '</td><td>' + cPct(a.expectancy_pct) + '</td><td>' + cPct(a.median_pct ?? a.expectancy_pct) + '</td><td>' + cUsd(a.net_usd) + '</td><td>' + cUsd(a.user_net) + ' / ' + cUsd(a.ai_net) + '</td></tr>';
+          }).join('') + '</tbody></table></div>';
+      }
+      body.innerHTML = h;
+    }
+
+    document.getElementById('btn-council-reload').addEventListener('click', function () { fetchCouncilData(true); });
+    document.getElementById('btn-export-council-decisions').addEventListener('click', function () {
+      const decs = loadCouncilDecisions();
+      const blob = new Blob([JSON.stringify(decs, null, 2)], { type: 'application/json' });
+      const u = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = u; a.download = 'council-decisions-log.json';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(u);
+      showToast('✅ تم تصدير سجل قرارات المجلس');
+    });
+
+    document.body.addEventListener('click', function (ev) {
+      const dBtn = ev.target.closest('[data-cdec-key]');
+      if (!dBtn) return;
+      ev.preventDefault();
+      const k = dBtn.getAttribute('data-cdec-key');
+      const val = dBtn.getAttribute('data-cdec-val');
+      const ttl = dBtn.getAttribute('data-cdec-title') || '';
+      const mapObj = loadCouncilDecisions();
+      if (mapObj[k] && mapObj[k].verdict === val) {
+        delete mapObj[k];
+        showToast('تم إلغاء تحديد القرار');
+      } else {
+        mapObj[k] = { title: ttl, verdict: val, at: new Date().toISOString().slice(0, 16).replace('T', ' ') };
+        showToast(val === 'approved' ? '✅ تم اعتماد التوصية في سجلك' : '❌ تم تسجيل رفض التوصية');
+      }
+      saveCouncilDecisions(mapObj);
+      renderCouncilTab();
     });
 
     function bindPillGroup(containerId, attr, cb) {

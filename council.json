@@ -1,0 +1,231 @@
+{
+  "schema": 2,
+  "updated_at": "2026-12-20T20:47:56.890925+03:00",
+  "latest": {
+    "schema": 2,
+    "generated_at": "2026-12-20T20:47:56.890925+03:00",
+    "generated_label": "2026-12-20 | 08:47 PM بتوقيت السعودية",
+    "week": {
+      "id": "2026-W51",
+      "start": "2026-12-14",
+      "end": "2026-12-18",
+      "label": "2026-12-14 → 2026-12-18"
+    },
+    "settings": {
+      "trade_size_usd": 1000.0,
+      "clean_start": "2026-12-21",
+      "accepted_versions": [
+        "v5.1",
+        "v5.2"
+      ],
+      "min_sample": 20,
+      "wyckoff_gate": 20,
+      "slippage_config": {
+        "under_1_usd_pct": 1.6,
+        "from_1_to_3_usd_pct": 0.9,
+        "above_3_usd_pct": 0.5
+      },
+      "slippage_tiers": "1.6% تحت $1 • 0.9% حتى $3 • 0.5% فوق $3"
+    },
+    "phase1": {
+      "status": "ok",
+      "overall": {
+        "total": 0,
+        "closed": 0,
+        "active": 0,
+        "wins": 0,
+        "losses": 0,
+        "neutrals": 0,
+        "t1": 0,
+        "t2": 0,
+        "t3": 0,
+        "locks": 0,
+        "stops": 0,
+        "soft_losses": 0,
+        "win_rate": 0.0,
+        "expectancy_pct": 0.0,
+        "median_pct": 0.0,
+        "expectancy_usd": 0,
+        "net_usd": 0,
+        "avg_win_usd": 0,
+        "avg_loss_usd": 0,
+        "profit_factor": 0.0,
+        "max_dd_usd": 0,
+        "avg_mae_pct": 0.0,
+        "worst_mae_pct": 0.0,
+        "best_mfe_pct": 0.0,
+        "sample_note": "لا صفقات مغلقة"
+      },
+      "prev_overall": null,
+      "trailing_4w": null,
+      "duel": {
+        "user": {
+          "total": 0,
+          "closed": 0,
+          "active": 0,
+          "wins": 0,
+          "losses": 0,
+          "neutrals": 0,
+          "t1": 0,
+          "t2": 0,
+          "t3": 0,
+          "locks": 0,
+          "stops": 0,
+          "soft_losses": 0,
+          "win_rate": 0.0,
+          "expectancy_pct": 0.0,
+          "median_pct": 0.0,
+          "expectancy_usd": 0,
+          "net_usd": 0,
+          "avg_win_usd": 0,
+          "avg_loss_usd": 0,
+          "profit_factor": 0.0,
+          "max_dd_usd": 0,
+          "avg_mae_pct": 0.0,
+          "worst_mae_pct": 0.0,
+          "best_mfe_pct": 0.0,
+          "sample_note": "لا صفقات مغلقة"
+        },
+        "ai": {
+          "total": 0,
+          "closed": 0,
+          "active": 0,
+          "wins": 0,
+          "losses": 0,
+          "neutrals": 0,
+          "t1": 0,
+          "t2": 0,
+          "t3": 0,
+          "locks": 0,
+          "stops": 0,
+          "soft_losses": 0,
+          "win_rate": 0.0,
+          "expectancy_pct": 0.0,
+          "median_pct": 0.0,
+          "expectancy_usd": 0,
+          "net_usd": 0,
+          "avg_win_usd": 0,
+          "avg_loss_usd": 0,
+          "profit_factor": 0.0,
+          "max_dd_usd": 0,
+          "avg_mae_pct": 0.0,
+          "worst_mae_pct": 0.0,
+          "best_mfe_pct": 0.0,
+          "sample_note": "لا صفقات مغلقة"
+        }
+      },
+      "by_track": [],
+      "by_session": [],
+      "by_grade": [],
+      "by_score": [],
+      "by_wyckoff": [],
+      "wyckoff_tracked": false,
+      "daily": [
+        {
+          "date": "2026-12-14",
+          "day": "الاثنين",
+          "signals": 0,
+          "closed": 0,
+          "wins": 0,
+          "losses": 0,
+          "net_usd": 0
+        },
+        {
+          "date": "2026-12-15",
+          "day": "الثلاثاء",
+          "signals": 0,
+          "closed": 0,
+          "wins": 0,
+          "losses": 0,
+          "net_usd": 0
+        },
+        {
+          "date": "2026-12-16",
+          "day": "الأربعاء",
+          "signals": 0,
+          "closed": 0,
+          "wins": 0,
+          "losses": 0,
+          "net_usd": 0
+        },
+        {
+          "date": "2026-12-17",
+          "day": "الخميس",
+          "signals": 0,
+          "closed": 0,
+          "wins": 0,
+          "losses": 0,
+          "net_usd": 0
+        },
+        {
+          "date": "2026-12-18",
+          "day": "الجمعة",
+          "signals": 0,
+          "closed": 0,
+          "wins": 0,
+          "losses": 0,
+          "net_usd": 0
+        }
+      ],
+      "best": [],
+      "worst": [],
+      "open_carry": [],
+      "filter_audit": {
+        "available": false,
+        "total_rejected": 0,
+        "illiquid_untradeable": 0,
+        "by_reason": []
+      },
+      "catalysts": [],
+      "ops_digest": {
+        "recent_errors_count": 0,
+        "recent_errors_sample": [],
+        "git_recent_stat": ""
+      },
+      "trades": [],
+      "findings": [
+        {
+          "id": "no_closed_trades",
+          "level": "info",
+          "title": "لا صفقات مغلقة في نافذة هذا المحضر",
+          "detail": "السجل المحاسبي النظيف v5.2 مضبوط للانطلاق من 2026-12-21. بعد إغلاق جلسات الأسبوع تظهر هنا الإحصائيات والمقارنات الكاملة.",
+          "actionable": false,
+          "evidence": {}
+        }
+      ],
+      "engine_health": {
+        "available": false,
+        "note": "جدول scan_metrics لم يُنشأ بعد."
+      }
+    },
+    "phase2": {
+      "enabled": false,
+      "env_key": "COUNCIL_PHASE2_ENABLED",
+      "status": "disabled",
+      "note": "تلقائي: بانتظار إضافة مفتاح API في .env — أضف OPENROUTER_API_KEY (مفتاح واحد يشغّل الثلاثة) أو مفاتيح ANTHROPIC_API_KEY / GEMINI_API_KEY / QWEN_API_KEY في .env",
+      "items": []
+    },
+    "phase3": {
+      "enabled": false,
+      "env_key": "COUNCIL_PHASE3_ENABLED",
+      "status": "disabled",
+      "note": "تلقائي: جلسة الشورى والتصويت تنعقد تلقائياً عند حضور عضوين فأكثر في المرحلة 2 (الحضور الحالي: 0)",
+      "items": []
+    }
+  },
+  "archive": [
+    {
+      "week_id": "2026-W51",
+      "start": "2026-12-14",
+      "end": "2026-12-18",
+      "closed": 0,
+      "win_rate": 0.0,
+      "net_usd": 0,
+      "profit_factor": 0.0,
+      "expectancy_pct": 0.0,
+      "median_pct": 0.0,
+      "user_net": 0,
+      "ai_net": 0
+    }
+  ]
+}
