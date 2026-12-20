@@ -2,21 +2,21 @@
   "acct_engine_version": "v5.2",
   "date": "2026-12-20",
   "ny_date": "2026-12-20",
-  "updated_at": "2026-12-20 | 06:09:04 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
-  "updated_ts": 1797779344,
+  "updated_at": "2026-12-20 | 06:24:04 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "updated_ts": 1797780322,
   "stale_warn_after_sec": 240,
   "session_code": "closed",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "source_health": {
     "finviz_elite": {
-      "status": "idle",
-      "ok": 0,
+      "status": "ok",
+      "ok": 3,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
-      "status": "idle",
-      "ok": 0,
+      "status": "ok",
+      "ok": 3,
       "err": 0,
       "last_error": ""
     },
@@ -53,7 +53,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "06:09:04 PM",
+    "updated_at": "06:24:04 PM",
     "session_code": "closed",
     "source": "بانتظار افتتاح الاثنين 2026-12-21",
     "bullish": [],
@@ -71,7 +71,7 @@
   "ai_history": [],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.2",
-    "updated_at": "2026-12-20 | 06:09:04 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+    "updated_at": "2026-12-20 | 06:24:04 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -96,14 +96,14 @@
     },
     "source_health": {
       "finviz_elite": {
-        "status": "idle",
-        "ok": 0,
+        "status": "ok",
+        "ok": 3,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
-        "status": "idle",
-        "ok": 0,
+        "status": "ok",
+        "ok": 3,
         "err": 0,
         "last_error": ""
       },
@@ -227,6 +227,36 @@
     "near_misses": []
   },
   "news": [
+    {
+      "symbol": "VIG",
+      "exchange": "",
+      "title": "التنبؤ: سوف يتفوق صندوق Vanguard ETF الأول هذا على مؤشر S&P 500 خلال العقد القادم",
+      "title_en": "Prediction: This 1 Vanguard ETF Will Outperform the S&P 500 for the Next Decade",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 05:45 PM",
+      "link": "https://www.fool.com/investing/2026/12/20/prediction-this-1-vanguard-etf-will-outperform-the-s-and-p-500-for-the-next-decade/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "NVDA",
+      "exchange": "",
+      "title": "يقول التاريخ إن قيمة أسهم Nvidia ستبلغ أكثر من 10 تريليون دولار في عام 2027 إذا حدث هذا الشيء (إنها تبلغ قيمتها أقل من 3.3 تريليون دولار الآن)",
+      "title_en": "History Says Nvidia's Stock Will Be Worth Over $10 Trillion in 2027 if This One Thing Happens (It's Worth Less Than $3.3 Trillion Now)",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 05:31 PM",
+      "link": "https://www.fool.com/investing/2026/12/20/history-says-nvidia-s-stock-will-be-worth-over-usd10-trillion-in-2027-if-this-one-thing-happens-it-s-worth-less-than-usd3-trillion-now/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "SPCX",
+      "exchange": "",
+      "title": "\"الخنادق عرجاء\"؟ الطرح العام الأولي لشركة SpaceX بقيمة 1.8 تريليون دولار أمريكي يضع فكرة وارن بافيت المفضلة على المحك.",
+      "title_en": "\"Moats Are Lame\"? Musk's $1.8 Trillion SpaceX IPO Puts Warren Buffett's Favorite Idea to the Test.",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 05:18 PM",
+      "link": "https://www.fool.com/investing/2026/12/20/moats-lame-musk-trillion-spacex-ipo-puts-warren-buffett-favorite-idea-to-test/?source=iedfolrf0000001"
+    },
     {
       "symbol": "NVDA",
       "exchange": "",
@@ -446,36 +476,6 @@
       "publisher": "GlobeNewswire Inc.",
       "published_at": "2026-12-20 | 02:45 PM",
       "link": "https://www.globenewswire.com/news-release/2026/12/20/3424807/9788/en/innodata-inc-nasdaq-inod-investors-class-action-lawsuit-filed-lead-plaintiff-deadline-february-1-2027-contact-bronstein-gewirtz-grossman.html"
-    },
-    {
-      "symbol": "BA",
-      "exchange": "",
-      "title": "مستثمرو شركة Boeing (NYSE: BA): رفع دعوى جماعية - الموعد النهائي للمدعي الرئيسي هو 2 فبراير 2027 - اتصل بـ Bronstein, Gewirtz & Grossman",
-      "title_en": "The Boeing Company (NYSE: BA) Investors: Class Action Lawsuit Filed – Lead Plaintiff Deadline February 2, 2027 – Contact Bronstein, Gewirtz & Grossman",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-20 | 02:45 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/20/3424809/9788/en/the-boeing-company-nyse-ba-investors-class-action-lawsuit-filed-lead-plaintiff-deadline-february-2-2027-contact-bronstein-gewirtz-grossman.html"
-    },
-    {
-      "symbol": "NOW",
-      "exchange": "",
-      "title": "ServiceNow, Inc. (رمزها في بورصة نيويورك: NOW) المستثمرون: ترفع شركة Bronstein, Gewirtz & Grossman دعوى قضائية جماعية للأوراق المالية - الموعد النهائي للمدعي الرئيسي 11 فبراير 2027 - اتصل بشركة Bronstein, Gewirtz & Grossman",
-      "title_en": "ServiceNow, Inc. (NYSE: NOW) Investors: Bronstein, Gewirtz & Grossman Files Securities Class Action Lawsuit – Lead Plaintiff Deadline February 11, 2027 – Contact Bronstein, Gewirtz & Grossman",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-20 | 02:45 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/20/3424808/9788/en/servicenow-inc-nyse-now-investors-bronstein-gewirtz-grossman-files-securities-class-action-lawsuit-lead-plaintiff-deadline-february-11-2027-contact-bronstein-gewirtz-grossman.html"
-    },
-    {
-      "symbol": "KGC",
-      "exchange": "",
-      "title": "تنبيه للمساهمين: تعلن شركة Bronstein Gewirtz & Grossman, LLC عن دعوى جماعية ضد شركة Kinross Gold Corporation (رمزها في بورصة نيويورك: KGC) — نشجع المستثمرين الذين تكبدوا خسائر على الاتصال بالشركة.",
-      "title_en": "SHAREHOLDER ALERT: Bronstein Gewirtz & Grossman, LLC Announces Class Action Against Kinross Gold Corporation (NYSE: KGC) — Investors Who Suffered Losses Are Encouraged to Contact the Firm.",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-20 | 02:45 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/20/3424811/9788/en/shareholder-alert-bronstein-gewirtz-grossman-llc-announces-class-action-against-kinross-gold-corporation-nyse-kgc-investors-who-suffered-losses-are-encouraged-to-contact-the-firm.html"
     }
   ],
   "ipos": [
