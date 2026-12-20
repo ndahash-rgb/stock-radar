@@ -2,9 +2,9 @@
   "acct_engine_version": "v5.2",
   "date": "2026-12-20",
   "ny_date": "2026-12-20",
-  "updated_at": "2026-12-20 | 07:26:39 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
-  "updated_ts": 1797784076,
-  "stale_warn_after_sec": 600,
+  "updated_at": "2026-12-20 | 08:18:57 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "updated_ts": 1797787215,
+  "stale_warn_after_sec": 240,
   "session_code": "closed",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "source_health": {
@@ -53,7 +53,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "07:26:39 PM",
+    "updated_at": "08:18:57 PM",
     "session_code": "closed",
     "source": "بانتظار افتتاح الاثنين 2026-12-21",
     "bullish": [],
@@ -71,7 +71,7 @@
   "ai_history": [],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.2",
-    "updated_at": "2026-12-20 | 07:26:39 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+    "updated_at": "2026-12-20 | 08:18:57 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -227,6 +227,86 @@
     "near_misses": []
   },
   "news": [
+    {
+      "symbol": "TENX",
+      "exchange": "",
+      "title": "تنبيه للمساهمين: تعلن شركة Bronstein Gewirtz & Grossman, LLC عن دعوى جماعية ضد شركة Tenax Therapeutics, Inc. (NASDAQ: TENX) — نشجع المستثمرين الذين تكبدوا خسائر على الاتصال بالشركة",
+      "title_en": "SHAREHOLDER ALERT: Bronstein Gewirtz & Grossman, LLC Announces Class Action Against Tenax Therapeutics, Inc. (NASDAQ: TENX) — Investors Who Suffered Losses Are Encouraged to Contact the Firm",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-20 | 08:00 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/20/3424822/9788/en/shareholder-alert-bronstein-gewirtz-grossman-llc-announces-class-action-against-tenax-therapeutics-inc-nasdaq-tenx-investors-who-suffered-losses-are-encouraged-to-contact-the-firm.html"
+    },
+    {
+      "symbol": "FRVO",
+      "exchange": "",
+      "title": "تنبيه المساهمين: تعلن شركة Bronstein Gewirtz & Grossman, LLC عن دعوى جماعية ضد شركة Fervo Energy (NASDAQ: FRVO) - يتم تشجيع المستثمرين الذين تكبدوا خسائر على الاتصال بالشركة",
+      "title_en": "SHAREHOLDER ALERT: Bronstein Gewirtz & Grossman, LLC Announces Class Action Against Fervo Energy Company (NASDAQ: FRVO) — Investors Who Suffered Losses Are Encouraged to Contact the Firm",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-20 | 08:00 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/20/3424823/9788/en/shareholder-alert-bronstein-gewirtz-grossman-llc-announces-class-action-against-fervo-energy-company-nasdaq-frvo-investors-who-suffered-losses-are-encouraged-to-contact-the-firm.html"
+    },
+    {
+      "symbol": "SMR",
+      "exchange": "",
+      "title": "دعوى قضائية جماعية لشركة NuScale Power Corporation (SMR) تسعى إلى استرداد المستثمرين؛ 11 يناير 2027 الموعد النهائي - اتصل بـ Kessler Topaz Meltzer & Check, LLP",
+      "title_en": "NuScale Power Corporation (SMR) Class Action Lawsuit Seeks Recovery for Investors; January 11, 2027 Deadline- Contact Kessler Topaz Meltzer & Check, LLP",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-20 | 07:56 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/20/3424821/0/en/nuscale-power-corporation-smr-class-action-lawsuit-seeks-recovery-for-investors-january-11-2027-deadline-contact-kessler-topaz-meltzer-check-llp.html"
+    },
+    {
+      "symbol": "PL",
+      "exchange": "",
+      "title": "بعد مرور 5 سنوات على طرحها العام الأولي، كيف ترقى شركة Planet Labs إلى مستوى الضجيج في السنة المالية 2027؟",
+      "title_en": "5 Years After Its IPO, How Is Planet Labs Living Up to the Hype in Fiscal 2027?",
+      "sentiment": "negative",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 07:43 PM",
+      "link": "https://www.fool.com/investing/2026/12/20/5-years-after-its-ipo-how-is-planet-labs-living-up-to-the-hype-in-fiscal-2027/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "BE",
+      "exchange": "",
+      "title": "3 أسهم يجب شراؤها قبل عام 2027 يمكنها تشغيل مراكز بيانات الذكاء الاصطناعي دون الانتظار على الشبكة",
+      "title_en": "3 Stocks to Buy Before 2027 That Can Power AI Data Centers Without Waiting on the Grid",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 07:43 PM",
+      "link": "https://www.fool.com/investing/2026/12/20/stocks-buy-before-2027-power-ai-data-centers-without-waiting-on-grid/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "BRZE",
+      "exchange": "",
+      "title": "تنبيه للمالك $: تعلن شركة الدعاوى الجماعية لعمليات الاندماج والاستحواذ عن إجراء تحقيق بشأن شركة Braze, Inc. (NASDAQ: BRZE)",
+      "title_en": "$HAREHOLDER ALERT: The M&A Class Action Firm Announces An Investigation of Braze, Inc. (NASDAQ: BRZE)",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-20 | 07:30 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/20/3424820/0/en/hareholder-alert-the-m-a-class-action-firm-announces-an-investigation-of-braze-inc-nasdaq-brze.html"
+    },
+    {
+      "symbol": "RIVN",
+      "exchange": "",
+      "title": "انسَ Robotaxis: طموحات الذكاء الاصطناعي لشركة Rivian أكبر بكثير مما تعتقد",
+      "title_en": "Forget Robotaxis: Rivian's AI Ambitions Are Much Bigger Than You Think",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 07:23 PM",
+      "link": "https://www.fool.com/investing/2026/12/20/forget-robotaxi-rivian-ai-ambitions-much-bigger-than-you-think/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "MU",
+      "exchange": "",
+      "title": "لا يحتاج مستثمرو ميكرون إلى الخوف من دورة الذاكرة. وهنا لماذا.",
+      "title_en": "Micron Investors Don't Need To Fear the Memory Cycle. Here's Why.",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 07:06 PM",
+      "link": "https://www.fool.com/investing/2026/12/20/micron-investors-don-t-need-to-fear-the-memory-cycle-here-s-why/?source=iedfolrf0000001"
+    },
     {
       "symbol": "VRT",
       "exchange": "",
@@ -396,86 +476,6 @@
       "publisher": "The Motley Fool",
       "published_at": "2026-12-20 | 03:52 PM",
       "link": "https://www.fool.com/investing/2026/12/20/what-if-the-s-and-p-500-delivers-a-0-or-1-return-in-2026-that-s-not-normal-but-i-m-not-worried/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "PLUG",
-      "exchange": "",
-      "title": "إذا كنت قد استثمرت 1000 دولار في توصيل الطاقة قبل 5 سنوات، فإليك ما كنت ستحصل عليه اليوم",
-      "title_en": "If You'd Invested $1,000 in Plug Power 5 Years Ago, Here's What You'd Have Today",
-      "sentiment": "negative",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 03:30 PM",
-      "link": "https://www.fool.com/investing/2026/12/20/if-youd-invested-1000-in-plug-power-5-years-ago-heres-what-youd-have-today/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "AMZN",
-      "exchange": "",
-      "title": "أخبار الإفطار: طبعة الأحد",
-      "title_en": "Breakfast News: The Sunday Edition",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 03:30 PM",
-      "link": "https://www.fool.com/investing/breakfast-news/2026/12/20/breakfast-news/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "WHR",
-      "exchange": "",
-      "title": "3 علامات تجارية استهلاكية متراجعة مع خطط تحول حقيقية لعام 2027",
-      "title_en": "3 Fallen Consumer Brands With Real Turnaround Plans for 2027",
-      "sentiment": "negative",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 03:30 PM",
-      "link": "https://www.fool.com/investing/2026/12/20/fallen-consumer-brands-with-real-turnaround-plans-2027/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "LLY",
-      "exchange": "",
-      "title": "عقار إيلي ليلي التالي لإنقاص الوزن يفوق مبيعاته الحالية وإليك ما يعنيه ذلك بالنسبة لشركة Novo Nordisk وViking وPfizer.",
-      "title_en": "Eli Lilly's Next Weight-Loss Drug Just Beat Its Current Best Seller. Here's What It Means for Novo Nordisk, Viking, and Pfizer.",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 03:20 PM",
-      "link": "https://www.fool.com/investing/2026/12/20/eli-lillys-next-weight-loss-drug-just-beat-its-current-best-seller-heres-what-it-means-for-novo-nordisk-viking-and-pfizer/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "YRD",
-      "exchange": "",
-      "title": "الموعد النهائي لـ YIREN: ROSEN، أول شركة إيداع، تشجع المستثمرين في شركة Yiren Digital Ltd الذين لديهم خسائر تزيد عن 100 ألف دولار أمريكي على الحصول على استشارة قبل الموعد النهائي المهم في 28 ديسمبر في دعوى فئة الأوراق المالية التي رفعتها الشركة لأول مرة - YRD",
-      "title_en": "YIREN DEADLINE: ROSEN, THE FIRST FILING FIRM, Encourages Yiren Digital Ltd. Investors with Losses in Excess of $100K to Secure Counsel Before Important December 28 Deadline in Securities Class Action First Filed by the Firm - YRD",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-20 | 03:15 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/20/3424816/673/en/yiren-deadline-rosen-the-first-filing-firm-encourages-yiren-digital-ltd-investors-with-losses-in-excess-of-100k-to-secure-counsel-before-important-december-28-deadline-in-securitie.html"
-    },
-    {
-      "symbol": "LLY",
-      "exchange": "",
-      "title": "هل لا تزال شركة Eli Lilly في مرحلة الشراء بعد نجاحها الضخم؟ إليك ما سأفعله قبل عام 2027.",
-      "title_en": "Is Eli Lilly Still a Buy After Its Huge Run? Here's What I'd Do Before 2027.",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 03:10 PM",
-      "link": "https://www.fool.com/investing/2026/12/20/is-eli-lilly-still-a-buy-after-its-huge-run-here-s-what-i-d-do-before-2027/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "CHWY",
-      "exchange": "",
-      "title": "ما يقرب من 85% من مبيعات Chewy تأتي من Autoship. وإليك سبب أهمية ذلك للمستثمرين.",
-      "title_en": "Almost 85% of Chewy's Sales Come From Autoship. Here's Why That Matters for Investors.",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 02:59 PM",
-      "link": "https://www.fool.com/investing/2026/12/20/chewy-sales-come-from-autoship-why-that-matters-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "PTLO",
-      "exchange": "",
-      "title": "الموعد النهائي لبورتيلو: تشجع شركة روزن، وهي شركة محاماة رائدة في مجال حقوق المستثمرين، المستثمرين في شركة بورتيلو الذين لديهم خسائر تزيد عن 100 ألف دولار أمريكي على الحصول على المشورة قبل الموعد النهائي المهم في دعوى جماعية للأوراق المالية - PTLO",
-      "title_en": "PORTILLO’S DEADLINE: ROSEN, A LEADING INVESTOR RIGHTS LAW FIRM, Encourages Portillo’s Inc. Investors with Losses in Excess of $100K to Secure Counsel Before Important Deadline in Securities Class Action – PTLO",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-20 | 02:59 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/20/3424814/673/en/portillo-s-deadline-rosen-a-leading-investor-rights-law-firm-encourages-portillo-s-inc-investors-with-losses-in-excess-of-100k-to-secure-counsel-before-important-deadline-in-securi.html"
     }
   ],
   "ipos": [
@@ -705,10 +705,5 @@
       "float": "2.22B"
     }
   ],
-  "earnings": [],
-  "slippage_config": {
-    "under_1_usd_pct": 1.6,
-    "from_1_to_3_usd_pct": 0.9,
-    "above_3_usd_pct": 0.5
-  }
+  "earnings": []
 }
