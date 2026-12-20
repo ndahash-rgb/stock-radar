@@ -2,21 +2,21 @@
   "acct_engine_version": "v5.2",
   "date": "2026-12-20",
   "ny_date": "2026-12-20",
-  "updated_at": "2026-12-20 | 03:01:22 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
-  "updated_ts": 1797768082,
+  "updated_at": "2026-12-20 | 03:16:22 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "updated_ts": 1797769060,
   "stale_warn_after_sec": 240,
   "session_code": "closed",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "source_health": {
     "finviz_elite": {
-      "status": "idle",
-      "ok": 0,
+      "status": "ok",
+      "ok": 3,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
-      "status": "idle",
-      "ok": 0,
+      "status": "ok",
+      "ok": 3,
       "err": 0,
       "last_error": ""
     },
@@ -53,7 +53,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "03:01:22 PM",
+    "updated_at": "03:16:22 PM",
     "session_code": "closed",
     "source": "بانتظار افتتاح الاثنين 2026-12-21",
     "bullish": [],
@@ -71,7 +71,7 @@
   "ai_history": [],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.2",
-    "updated_at": "2026-12-20 | 03:01:22 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+    "updated_at": "2026-12-20 | 03:16:22 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -96,14 +96,14 @@
     },
     "source_health": {
       "finviz_elite": {
-        "status": "idle",
-        "ok": 0,
+        "status": "ok",
+        "ok": 3,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
-        "status": "idle",
-        "ok": 0,
+        "status": "ok",
+        "ok": 3,
         "err": 0,
         "last_error": ""
       },
@@ -228,6 +228,156 @@
   },
   "news": [
     {
+      "symbol": "CHWY",
+      "exchange": "",
+      "title": "ما يقرب من 85% من مبيعات Chewy تأتي من Autoship. وإليك سبب أهمية ذلك للمستثمرين.",
+      "title_en": "Almost 85% of Chewy's Sales Come From Autoship. Here's Why That Matters for Investors.",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 02:59 PM",
+      "link": "https://www.fool.com/investing/2026/12/20/chewy-sales-come-from-autoship-why-that-matters-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "PTLO",
+      "exchange": "",
+      "title": "الموعد النهائي لبورتيلو: تشجع شركة روزن، وهي شركة محاماة رائدة في مجال حقوق المستثمرين، المستثمرين في شركة بورتيلو الذين لديهم خسائر تزيد عن 100 ألف دولار أمريكي على الحصول على المشورة قبل الموعد النهائي المهم في دعوى جماعية للأوراق المالية - PTLO",
+      "title_en": "PORTILLO’S DEADLINE: ROSEN, A LEADING INVESTOR RIGHTS LAW FIRM, Encourages Portillo’s Inc. Investors with Losses in Excess of $100K to Secure Counsel Before Important Deadline in Securities Class Action – PTLO",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-20 | 02:59 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/20/3424814/673/en/portillo-s-deadline-rosen-a-leading-investor-rights-law-firm-encourages-portillo-s-inc-investors-with-losses-in-excess-of-100k-to-secure-counsel-before-important-deadline-in-securi.html"
+    },
+    {
+      "symbol": "BWXT",
+      "exchange": "",
+      "title": "هل يجب عليك استثمار 1000 دولار في BWX Technologies الآن؟",
+      "title_en": "Should You Invest $1,000 in BWX Technologies Right Now?",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 02:47 PM",
+      "link": "https://www.fool.com/investing/2026/12/20/should-you-invest-1000-in-bwx-technologies-right-now/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "BBW",
+      "exchange": "",
+      "title": "Build-A-Bear Workshop, Inc. (NYSE: BBW) المستثمرون: رفع دعوى جماعية - الموعد النهائي للمدعي الرئيسي 19 يناير 2027 - اتصل بـ Bronstein, Gewirtz & Grossman",
+      "title_en": "Build-A-Bear Workshop, Inc. (NYSE: BBW) Investors: Class Action Lawsuit Filed – Lead Plaintiff Deadline January 19, 2027 – Contact Bronstein, Gewirtz & Grossman",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-20 | 02:45 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/20/3424810/9788/en/build-a-bear-workshop-inc-nyse-bbw-investors-class-action-lawsuit-filed-lead-plaintiff-deadline-january-19-2027-contact-bronstein-gewirtz-grossman.html"
+    },
+    {
+      "symbol": "ABR",
+      "exchange": "",
+      "title": "تنبيه للمساهمين: تعلن شركة Bronstein Gewirtz & Grossman, LLC عن دعوى جماعية ضد شركة Arbor Realty Trust, Inc. (رمزها في بورصة نيويورك: ABR) — نشجع المستثمرين الذين تكبدوا خسائر على الاتصال بالشركة.",
+      "title_en": "SHAREHOLDER ALERT: Bronstein Gewirtz & Grossman, LLC Announces Class Action Against Arbor Realty Trust, Inc. (NYSE: ABR) — Investors Who Suffered Losses Are Encouraged to Contact the Firm.",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-20 | 02:45 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/20/3424812/9788/en/shareholder-alert-bronstein-gewirtz-grossman-llc-announces-class-action-against-arbor-realty-trust-inc-nyse-abr-investors-who-suffered-losses-are-encouraged-to-contact-the-firm.html"
+    },
+    {
+      "symbol": "LEN",
+      "exchange": "",
+      "title": "تنبيه للمساهمين: تعلن شركة Bronstein Gewirtz & Grossman, LLC عن دعوى جماعية ضد شركة Lennar (رمزها في بورصة نيويورك: LEN) — نشجع المستثمرين الذين تكبدوا خسائر على الاتصال بالشركة",
+      "title_en": "SHAREHOLDER ALERT: Bronstein Gewirtz & Grossman, LLC Announces Class Action Against Lennar Corporation (NYSE: LEN) — Investors Who Suffered Losses Are Encouraged to Contact the Firm",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-20 | 02:45 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/20/3424813/9788/en/shareholder-alert-bronstein-gewirtz-grossman-llc-announces-class-action-against-lennar-corporation-nyse-len-investors-who-suffered-losses-are-encouraged-to-contact-the-firm.html"
+    },
+    {
+      "symbol": "INOD",
+      "exchange": "",
+      "title": "(NASDAQ: INOD) المستثمرون: رفع دعوى جماعية - الموعد النهائي للمدعي الرئيسي 1 فبراير 2027 - اتصل بـ Bronstein, Gewirtz & Grossman",
+      "title_en": "Innodata Inc. (NASDAQ: INOD) Investors: Class Action Lawsuit Filed – Lead Plaintiff Deadline February 1, 2027 – Contact Bronstein, Gewirtz & Grossman",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-20 | 02:45 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/20/3424807/9788/en/innodata-inc-nasdaq-inod-investors-class-action-lawsuit-filed-lead-plaintiff-deadline-february-1-2027-contact-bronstein-gewirtz-grossman.html"
+    },
+    {
+      "symbol": "BA",
+      "exchange": "",
+      "title": "مستثمرو شركة Boeing (NYSE: BA): رفع دعوى جماعية - الموعد النهائي للمدعي الرئيسي هو 2 فبراير 2027 - اتصل بـ Bronstein, Gewirtz & Grossman",
+      "title_en": "The Boeing Company (NYSE: BA) Investors: Class Action Lawsuit Filed – Lead Plaintiff Deadline February 2, 2027 – Contact Bronstein, Gewirtz & Grossman",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-20 | 02:45 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/20/3424809/9788/en/the-boeing-company-nyse-ba-investors-class-action-lawsuit-filed-lead-plaintiff-deadline-february-2-2027-contact-bronstein-gewirtz-grossman.html"
+    },
+    {
+      "symbol": "NOW",
+      "exchange": "",
+      "title": "ServiceNow, Inc. (رمزها في بورصة نيويورك: NOW) المستثمرون: ترفع شركة Bronstein, Gewirtz & Grossman دعوى قضائية جماعية للأوراق المالية - الموعد النهائي للمدعي الرئيسي 11 فبراير 2027 - اتصل بشركة Bronstein, Gewirtz & Grossman",
+      "title_en": "ServiceNow, Inc. (NYSE: NOW) Investors: Bronstein, Gewirtz & Grossman Files Securities Class Action Lawsuit – Lead Plaintiff Deadline February 11, 2027 – Contact Bronstein, Gewirtz & Grossman",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-20 | 02:45 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/20/3424808/9788/en/servicenow-inc-nyse-now-investors-bronstein-gewirtz-grossman-files-securities-class-action-lawsuit-lead-plaintiff-deadline-february-11-2027-contact-bronstein-gewirtz-grossman.html"
+    },
+    {
+      "symbol": "KGC",
+      "exchange": "",
+      "title": "تنبيه للمساهمين: تعلن شركة Bronstein Gewirtz & Grossman, LLC عن دعوى جماعية ضد شركة Kinross Gold Corporation (رمزها في بورصة نيويورك: KGC) — نشجع المستثمرين الذين تكبدوا خسائر على الاتصال بالشركة.",
+      "title_en": "SHAREHOLDER ALERT: Bronstein Gewirtz & Grossman, LLC Announces Class Action Against Kinross Gold Corporation (NYSE: KGC) — Investors Who Suffered Losses Are Encouraged to Contact the Firm.",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-20 | 02:45 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/20/3424811/9788/en/shareholder-alert-bronstein-gewirtz-grossman-llc-announces-class-action-against-kinross-gold-corporation-nyse-kgc-investors-who-suffered-losses-are-encouraged-to-contact-the-firm.html"
+    },
+    {
+      "symbol": "EYPT",
+      "exchange": "",
+      "title": "تنبيه للمساهمين: شركة Bronstein Gewirtz & Grossman, LLC تعلن عن دعوى جماعية ضد شركة EyePoint, Inc. (NASDAQ: EYPT) — ندعو المستثمرين الذين تكبدوا خسائر إلى الاتصال بالشركة",
+      "title_en": "SHAREHOLDER ALERT: Bronstein Gewirtz & Grossman, LLC Announces Class Action Against EyePoint, Inc. (NASDAQ: EYPT) — Investors Who Suffered Losses Are Encouraged to Contact the Firm",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-20 | 02:41 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/20/3424806/9788/en/shareholder-alert-bronstein-gewirtz-grossman-llc-announces-class-action-against-eyepoint-inc-nasdaq-eypt-investors-who-suffered-losses-are-encouraged-to-contact-the-firm.html"
+    },
+    {
+      "symbol": "NVDA",
+      "exchange": "",
+      "title": "لقد قدمت Oracle للتو أخبارًا مذهلة لمستثمري Nvidia، مما يجعل شراء أسهم الذكاء الاصطناعي أمرًا سهلاً",
+      "title_en": "Oracle Has Just Delivered Incredible News for Nvidia Investors, Making the AI Stock a No-Brainer Buy",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 02:36 PM",
+      "link": "https://www.fool.com/investing/2026/12/20/oracle-has-just-delivered-incredible-news-for-nvidia-investors-making-the-ai-stock-a-no-brainer-buy/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "PEP",
+      "exchange": "",
+      "title": "لا تمتلك شركة بيركشاير هاثاواي هذا السهم من الأرباح، ولكنها تتمتع بالصفات التي كان وارن بافيت يبحث عنها",
+      "title_en": "Berkshire Hathaway Doesn't Own This Dividend Stock, but It Has the Qualities Warren Buffett Looked For",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 02:29 PM",
+      "link": "https://www.fool.com/investing/2026/12/20/berkshire-hathaway-doesnt-own-this-dividend-stock-but-it-has-the-qualities-warren-buffett-looked-for/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "AMD",
+      "exchange": "",
+      "title": "التوقع: استثمار بقيمة 10,000 دولار أمريكي في AMD الذي تم إنشاؤه الآن سيكون ذا قيمة كبيرة بحلول نهاية عام 2027",
+      "title_en": "Prediction: A $10,000 Investment in AMD Made Now Will Be Worth This Much by the End of 2027",
+      "sentiment": "negative",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 02:21 PM",
+      "link": "https://www.fool.com/investing/2026/12/20/prediction-a-usd10-000-investment-in-amd-made-now-will-be-worth-this-much-by-the-end-of-2027/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "BA",
+      "exchange": "",
+      "title": "تتداول شركة Boeing ضمن بضعة دولارات من أدنى مستوياتها خلال 52 أسبوعًا مع تراكم 745 مليار دولار. هذا هو السعر الذي سيجعلني أشتريه.",
+      "title_en": "Boeing Trades Within a Few Dollars of Its 52-Week Low With a $745 Billion Backlog. Here's the Price That Would Get Me to Buy.",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 02:12 PM",
+      "link": "https://www.fool.com/investing/2026/12/20/boeing-trades-within-a-few-dollars-of-its-52-week-low-with-a-745-billion-backlog-heres-the-price-that-would-get-me-to-buy/?source=iedfolrf0000001"
+    },
+    {
       "symbol": "NVDA",
       "exchange": "",
       "title": "لم يعد ستانلي دروكنميلر إلى نفيديا بعد. لكنه فتح للتو منصبًا في هذا المنفق الكبير الذي يعتمد على الذكاء الاصطناعي عالي النمو.",
@@ -326,156 +476,6 @@
       "publisher": "The Motley Fool",
       "published_at": "2026-12-20 | 12:31 PM",
       "link": "https://www.fool.com/investing/2026/12/20/should-you-buy-micron-technology-stock-while-below-usd1-000/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "KO",
-      "exchange": "",
-      "title": "3 أسهم أرباح للشراء في ديسمبر والاحتفاظ بها إلى الأبد",
-      "title_en": "3 Dividend Stocks to Buy in December and Hold Forever",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 12:06 PM",
-      "link": "https://www.fool.com/investing/2026/12/20/3-dividend-stocks-to-buy-in-december-and-hold-forever/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "NVDA",
-      "exchange": "",
-      "title": "هذا هو سعر سهم Nvidia الذي أتوقعه عند انتهاء عام 2031",
-      "title_en": "Here's the Nvidia Stock Price I Expect When 2031 Ends",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 11:45 AM",
-      "link": "https://www.fool.com/investing/2026/12/20/here-s-the-nvidia-stock-price-i-expect-when-2031-ends/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "AMZN",
-      "exchange": "",
-      "title": "2 من أسهم التجارة الإلكترونية التي لا تحتاج إلى تفكير يمكن شراؤها بقبضة اليد قبل عام 2027",
-      "title_en": "2 No-Brainer E-Commerce Stocks to Buy Hand Over Fist Before 2027",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 11:40 AM",
-      "link": "https://www.fool.com/investing/2026/12/20/2-no-brainer-e-commerce-stocks-to-buy-hand-over-fist-before-2027/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "PG",
-      "exchange": "",
-      "title": "لقد قام ملك توزيع الأرباح هذا برفع عوائده كل عام منذ عام 1956. وإليك السبب وراء كونه لا يزال يستحق التملك.",
-      "title_en": "This Dividend King Has Raised Its Payout Every Year Since 1956. Here's Why It's Still Worth Owning.",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 11:40 AM",
-      "link": "https://www.fool.com/investing/2026/12/20/this-dividend-king-has-raised-its-payout-every-year-since-1956-here-s-why-it-s-still-worth-owning/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "NVDA",
-      "exchange": "",
-      "title": "توقف عن توقع سنة متوسطة من مؤشر S&P 500",
-      "title_en": "Stop Expecting an Average Year From the S&P 500",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 11:40 AM",
-      "link": "https://www.fool.com/investing/2026/12/20/stop-expecting-an-average-year-from-the-s-and-p-500/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "GS",
-      "exchange": "",
-      "title": "سيسيطر الديمقراطيون على الكونجرس في الثالث من كانون الثاني (يناير). يقول التاريخ إن الأسهم فعلت ذلك بعد كل منتصف المدة منذ عام 1950 - مع صيد واحد.",
-      "title_en": "Democrats Take Control of Congress on Jan. 3. History Says Stocks Have Done This After Every Midterm Since 1950 — With 1 Catch.",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 11:18 AM",
-      "link": "https://www.fool.com/investing/2026/12/20/democrats-take-control-of-congress-on-jan-3-history-says-stocks-have-done-this-after-every-midterm-since-1946-with-1-catch/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "SOFI",
-      "exchange": "",
-      "title": "التنبؤ: هذا هو المكان الذي سيكون عليه مخزون SoFi في عام 2031 إذا حقق أهداف الإدارة",
-      "title_en": "Prediction: Here's Where SoFi Stock Will Be in 2031 if It Hits Management's Targets",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 10:30 AM",
-      "link": "https://www.fool.com/investing/2026/12/20/prediction-here-s-where-sofi-stock-will-be-in-2031-if-it-hits-management-s-targets/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "BKD",
-      "exchange": "",
-      "title": "3 نصائح أساسية يجب على المستثمرين معرفتها بشأن أسهم Brookdale Senior Living",
-      "title_en": "3 Key Takeaways Investors Should Know About Brookdale Senior Living Stock",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 09:45 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/20/3-key-takeaways-investors-should-know-about-brookdale-senior-living-stock/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "IBM",
-      "exchange": "",
-      "title": "ارتفع سهم IBM بحوالي 21% خلال شهر واحد. إليكم وجهة نظري الآن.",
-      "title_en": "IBM Stock Is Up About 21% in a Month. Here's My Take on It Now.",
-      "sentiment": "negative",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 09:38 AM",
-      "link": "https://www.fool.com/investing/2026/12/20/ibm-stock-is-up-about-21-in-a-month-here-s-my-take-on-it-now/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "BLMN",
-      "exchange": "",
-      "title": "3 نصائح رئيسية يجب على المستثمرين معرفتها حول علامات بلومين التجارية",
-      "title_en": "3 Key Takeaways Investors Should Know About Bloomin' Brands",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 09:09 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/20/3-key-takeaways-investors-should-know-about-bloomin-brands/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "IBM",
-      "exchange": "",
-      "title": "IBM مقابل ServiceNow: ما هي اتجاهات الإيرادات التي تخبر المستثمرين عن أسهم التكنولوجيا هذه",
-      "title_en": "IBM vs. ServiceNow: What Revenue Trends Tell Investors About These Tech Stocks",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 08:30 AM",
-      "link": "https://www.fool.com/coverage/charts/2026/12/20/ibm-vs-servicenow-what-revenue-trends-tell-investors-about-these-tech-stocks/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "SPCX",
-      "exchange": "",
-      "title": "التنبؤ: أين يتجه سهم SpaceX بعد قرار اندماج Tesla",
-      "title_en": "Prediction: Where SpaceX Stock Goes After the Tesla Merger Decision",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 08:30 AM",
-      "link": "https://www.fool.com/investing/2026/12/20/prediction-where-spacex-stock-goes-after-the-tesla-merger-decision/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "CRAUY",
-      "exchange": "",
-      "title": "سنة تسليم LEPAS: بناء شبكة عالمية لمركبات الطاقة الجديدة المتميزة",
-      "title_en": "LEPAS’s Year of Delivery: Building a Global Network for Premium NEVs",
-      "sentiment": "positive",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-20 | 05:37 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/20/3424802/0/en/lepas-s-year-of-delivery-building-a-global-network-for-premium-nevs.html"
-    },
-    {
-      "symbol": "NVDA",
-      "exchange": "",
-      "title": "سعر سهم Nvidia هو 141 دولارًا. هل يمكن العودة إلى 240 دولارًا في عام 2027؟",
-      "title_en": "Nvidia Stock Is at $141. Can It Get Back to $240 in 2027?",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 05:30 AM",
-      "link": "https://www.fool.com/investing/2026/12/19/nvidia-stock-is-at-141-can-it-get-back-to-240-in-2027/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "VUG",
-      "exchange": "",
-      "title": "أفضل 5 صناديق استثمار متداولة لعام 2027، مرتبة. الفائز الأكبر لهذا العام يأتي أخيرًا.",
-      "title_en": "My Top 5 ETFs for 2027, Ranked. This Year's Biggest Winner Comes in Last.",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 04:43 AM",
-      "link": "https://www.fool.com/investing/2026/12/19/my-top-5-etfs-for-2027-ranked-this-year-s-biggest-winner-comes-in-last/?source=iedfolrf0000001"
     }
   ],
   "ipos": [
