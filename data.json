@@ -2,21 +2,21 @@
   "acct_engine_version": "v5.2",
   "date": "2026-12-20",
   "ny_date": "2026-12-20",
-  "updated_at": "2026-12-20 | 05:06:30 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
-  "updated_ts": 1797775590,
+  "updated_at": "2026-12-20 | 05:21:30 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "updated_ts": 1797776567,
   "stale_warn_after_sec": 240,
   "session_code": "closed",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "source_health": {
     "finviz_elite": {
-      "status": "idle",
-      "ok": 0,
+      "status": "ok",
+      "ok": 3,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
-      "status": "idle",
-      "ok": 0,
+      "status": "ok",
+      "ok": 3,
       "err": 0,
       "last_error": ""
     },
@@ -53,7 +53,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "05:06:30 PM",
+    "updated_at": "05:21:30 PM",
     "session_code": "closed",
     "source": "بانتظار افتتاح الاثنين 2026-12-21",
     "bullish": [],
@@ -71,7 +71,7 @@
   "ai_history": [],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.2",
-    "updated_at": "2026-12-20 | 05:06:30 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+    "updated_at": "2026-12-20 | 05:21:30 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -96,14 +96,14 @@
     },
     "source_health": {
       "finviz_elite": {
-        "status": "idle",
-        "ok": 0,
+        "status": "ok",
+        "ok": 3,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
-        "status": "idle",
-        "ok": 0,
+        "status": "ok",
+        "ok": 3,
         "err": 0,
         "last_error": ""
       },
@@ -227,6 +227,86 @@
     "near_misses": []
   },
   "news": [
+    {
+      "symbol": "NVDA",
+      "exchange": "",
+      "title": "نفيديا تخسر 2.8 تريليون دولار من قيمتها فيما يلي الأشياء الثلاثة التي يجب أن تحدث حتى يرتد السهم مرة أخرى.",
+      "title_en": "Nvidia Wiped Out $2.8 Trillion in Value. Here Are the 3 Things That Must Happen for the Stock to Bounce Back.",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 04:45 PM",
+      "link": "https://www.fool.com/investing/2026/12/20/nvidia-wiped-out-2-8-trillion-in-value-here-are-the-3-things-that-must-happen-for-the-stock-to-bounce-back/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "V",
+      "exchange": "",
+      "title": "مخزون مدفوعات أفضل لعام 2027: فيزا أم ماستركارد؟",
+      "title_en": "Better Payments Stock for 2027: Visa or Mastercard?",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 04:29 PM",
+      "link": "https://www.fool.com/investing/2026/12/20/better-payments-stock-for-2027-visa-or-mastercard/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "RKLB",
+      "exchange": "NASDAQ",
+      "title": "التنبؤ: سيكون هذا هو المخزون الفضائي الأفضل أداءً لعام 2027",
+      "title_en": "Prediction: This Will Be the Best-Performing Space Stock of 2027",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 04:29 PM",
+      "link": "https://www.fool.com/investing/2026/12/20/prediction-this-will-be-the-best-performing-space-stock-of-2027/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "NKE",
+      "exchange": "",
+      "title": "التنبؤ: ستتم إزالة شركة Nike من مؤشر داو جونز في عام 2027. إليك 3 أسهم يمكن أن تحل محلها.",
+      "title_en": "Prediction: Nike Will Get Removed From the Dow in 2027. Here Are 3 Stocks That Could Replace It.",
+      "sentiment": "negative",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 04:15 PM",
+      "link": "https://www.fool.com/investing/2026/12/20/prediction-nike-will-get-removed-from-the-dow-in-2027-here-are-3-stocks-that-could-replace-it/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "NVDA",
+      "exchange": "",
+      "title": "أطلق مايكل هارتنت، من بنك أوف أميركا، اسم \"العظماء السبعة\" كتحذير. وإليك كيف سارت الأمور.",
+      "title_en": "Bank of America's Michael Hartnett Named the \"Magnificent Seven\" as a Warning. Here's How That Went.",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 04:02 PM",
+      "link": "https://www.fool.com/investing/2026/12/20/bank-of-america-michael-hartnett-magnificent-seven-warning-how-that-went/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "O",
+      "exchange": "",
+      "title": "إليك المبلغ الذي يتم دفعه كل عام بقيمة 50000 دولار أمريكي مستثمر في أسهم الدخل العقاري",
+      "title_en": "Here's How Much $50,000 Invested in Realty Income Stock Pays Each Year",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 04:02 PM",
+      "link": "https://www.fool.com/investing/2026/12/20/here-s-how-much-usd50-000-invested-in-realty-income-stock-pays-each-year/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "TLT",
+      "exchange": "",
+      "title": "التنبؤ: أحد أسوأ الاستثمارات خلال السنوات الخمس الماضية يمكن أن يكون واحدًا من أفضل الاستثمارات في عام 2027.",
+      "title_en": "Prediction: 1 of the Worst Investments of the Past 5 Years Could Be 1 of the Best in 2027.",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 04:02 PM",
+      "link": "https://www.fool.com/investing/2026/12/20/predict-worst-investments-past-5-years-could-be-best-in-2027/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "BRK.A",
+      "exchange": "",
+      "title": "قال وارن بافيت إن المشترين يجب أن \"يفضلوا الأسعار المنخفضة كثيرًا\". ارتفع سهم بيركشاير هاثاواي بأكثر من 70٪ في العام بعد قيعانه في 1987 و2000 و2009.",
+      "title_en": "Warren Buffett Said Buyers Should \"Much Prefer Sinking Prices.\" Berkshire Hathaway Stock Rose More Than 70% in the Year After Its 1987, 2000, and 2009 Bottoms.",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 04:02 PM",
+      "link": "https://www.fool.com/investing/2026/12/20/warren-buffett-said-buyers-should-much-prefer-sinking-prices-berkshire-hathaway-stock-rose-more-than-70-in-the-year-after-its-1987-2000-and-2009-bottoms/?source=iedfolrf0000001"
+    },
     {
       "symbol": "VOO",
       "exchange": "",
@@ -396,86 +476,6 @@
       "publisher": "GlobeNewswire Inc.",
       "published_at": "2026-12-20 | 02:45 PM",
       "link": "https://www.globenewswire.com/news-release/2026/12/20/3424811/9788/en/shareholder-alert-bronstein-gewirtz-grossman-llc-announces-class-action-against-kinross-gold-corporation-nyse-kgc-investors-who-suffered-losses-are-encouraged-to-contact-the-firm.html"
-    },
-    {
-      "symbol": "EYPT",
-      "exchange": "",
-      "title": "تنبيه للمساهمين: شركة Bronstein Gewirtz & Grossman, LLC تعلن عن دعوى جماعية ضد شركة EyePoint, Inc. (NASDAQ: EYPT) — ندعو المستثمرين الذين تكبدوا خسائر إلى الاتصال بالشركة",
-      "title_en": "SHAREHOLDER ALERT: Bronstein Gewirtz & Grossman, LLC Announces Class Action Against EyePoint, Inc. (NASDAQ: EYPT) — Investors Who Suffered Losses Are Encouraged to Contact the Firm",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-20 | 02:41 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/20/3424806/9788/en/shareholder-alert-bronstein-gewirtz-grossman-llc-announces-class-action-against-eyepoint-inc-nasdaq-eypt-investors-who-suffered-losses-are-encouraged-to-contact-the-firm.html"
-    },
-    {
-      "symbol": "NVDA",
-      "exchange": "",
-      "title": "لقد قدمت Oracle للتو أخبارًا مذهلة لمستثمري Nvidia، مما يجعل شراء أسهم الذكاء الاصطناعي أمرًا سهلاً",
-      "title_en": "Oracle Has Just Delivered Incredible News for Nvidia Investors, Making the AI Stock a No-Brainer Buy",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 02:36 PM",
-      "link": "https://www.fool.com/investing/2026/12/20/oracle-has-just-delivered-incredible-news-for-nvidia-investors-making-the-ai-stock-a-no-brainer-buy/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "PEP",
-      "exchange": "",
-      "title": "لا تمتلك شركة بيركشاير هاثاواي هذا السهم من الأرباح، ولكنها تتمتع بالصفات التي كان وارن بافيت يبحث عنها",
-      "title_en": "Berkshire Hathaway Doesn't Own This Dividend Stock, but It Has the Qualities Warren Buffett Looked For",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 02:29 PM",
-      "link": "https://www.fool.com/investing/2026/12/20/berkshire-hathaway-doesnt-own-this-dividend-stock-but-it-has-the-qualities-warren-buffett-looked-for/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "AMD",
-      "exchange": "",
-      "title": "التوقع: استثمار بقيمة 10,000 دولار أمريكي في AMD الذي تم إنشاؤه الآن سيكون ذا قيمة كبيرة بحلول نهاية عام 2027",
-      "title_en": "Prediction: A $10,000 Investment in AMD Made Now Will Be Worth This Much by the End of 2027",
-      "sentiment": "negative",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 02:21 PM",
-      "link": "https://www.fool.com/investing/2026/12/20/prediction-a-usd10-000-investment-in-amd-made-now-will-be-worth-this-much-by-the-end-of-2027/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "BA",
-      "exchange": "",
-      "title": "تتداول شركة Boeing ضمن بضعة دولارات من أدنى مستوياتها خلال 52 أسبوعًا مع تراكم 745 مليار دولار. هذا هو السعر الذي سيجعلني أشتريه.",
-      "title_en": "Boeing Trades Within a Few Dollars of Its 52-Week Low With a $745 Billion Backlog. Here's the Price That Would Get Me to Buy.",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 02:12 PM",
-      "link": "https://www.fool.com/investing/2026/12/20/boeing-trades-within-a-few-dollars-of-its-52-week-low-with-a-745-billion-backlog-heres-the-price-that-would-get-me-to-buy/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "NVDA",
-      "exchange": "",
-      "title": "لم يعد ستانلي دروكنميلر إلى نفيديا بعد. لكنه فتح للتو منصبًا في هذا المنفق الكبير الذي يعتمد على الذكاء الاصطناعي عالي النمو.",
-      "title_en": "Stanley Druckenmiller Hasn’t Returned to Nvidia Yet. But He Just Opened a Position in This High-Growth AI Big Spender.",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 01:45 PM",
-      "link": "https://www.fool.com/investing/2026/12/20/stanley-druckenmiller-hasn-t-returned-to-nvidia-yet-but-he-just-opened-a-position-in-this-high-growth-ai-big-spender/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "NVDA",
-      "exchange": "",
-      "title": "قامت كاثي وود ببيع Nvidia للتو واشترت مخزون الرقائق هذا. هل يجب أن تتبع خطاها؟",
-      "title_en": "Cathie Wood Just Sold Nvidia and Bought This Chip Stock. Should You Follow Her Lead?",
-      "sentiment": "negative",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 01:45 PM",
-      "link": "https://www.fool.com/investing/2026/12/20/cathie-wood-sold-nvidia-bought-chip-stock-amd-follow-her-lead/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "GOOG",
-      "exchange": "",
-      "title": "بيركشاير هاثاواي تمتلك الأبجدية. إليكم لماذا قد يشتري خليفة وارن بافيت المزيد.",
-      "title_en": "Berkshire Hathaway Owns Alphabet. Here's Why Warren Buffett's Successor Might Buy More.",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 01:28 PM",
-      "link": "https://www.fool.com/investing/2026/12/20/berkshire-hathaway-owns-alphabet-heres-why-warren-buffetts-successor-might-buy-more/?source=iedfolrf0000001"
     }
   ],
   "ipos": [
