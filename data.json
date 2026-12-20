@@ -7,21 +7,21 @@
   },
   "date": "2026-12-20",
   "ny_date": "2026-12-20",
-  "updated_at": "2026-12-20 | 10:49:38 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
-  "updated_ts": 1797796178,
+  "updated_at": "2026-12-20 | 11:04:38 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "updated_ts": 1797797097,
   "stale_warn_after_sec": 600,
   "session_code": "closed",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "source_health": {
     "finviz_elite": {
-      "status": "idle",
-      "ok": 0,
+      "status": "ok",
+      "ok": 3,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
-      "status": "idle",
-      "ok": 0,
+      "status": "ok",
+      "ok": 3,
       "err": 0,
       "last_error": ""
     },
@@ -58,7 +58,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "10:49:38 PM",
+    "updated_at": "11:04:38 PM",
     "session_code": "closed",
     "source": "بانتظار افتتاح الاثنين 2026-12-21",
     "bullish": [],
@@ -76,7 +76,7 @@
   "ai_history": [],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.2",
-    "updated_at": "2026-12-20 | 10:49:38 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+    "updated_at": "2026-12-20 | 11:04:38 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -101,14 +101,14 @@
     },
     "source_health": {
       "finviz_elite": {
-        "status": "idle",
-        "ok": 0,
+        "status": "ok",
+        "ok": 3,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
-        "status": "idle",
-        "ok": 0,
+        "status": "ok",
+        "ok": 3,
         "err": 0,
         "last_error": ""
       },
@@ -232,6 +232,46 @@
     "near_misses": []
   },
   "news": [
+    {
+      "symbol": "BBW",
+      "exchange": "",
+      "title": "روزن، أول شركة إيداع، تشجع شركة Build-A-Bear Workshop, Inc. المستثمرين على الحصول على المشورة قبل الموعد النهائي المهم في الدعوى الجماعية للأوراق المالية التي رفعتها الشركة لأول مرة - BBW",
+      "title_en": "ROSEN, THE FIRST FILING FIRM, Encourages Build-A-Bear Workshop, Inc. Investors to Secure Counsel Before Important Deadline in Securities Class Action First Filed by the Firm - BBW",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-20 | 10:52 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/20/3424828/673/en/rosen-the-first-filing-firm-encourages-build-a-bear-workshop-inc-investors-to-secure-counsel-before-important-deadline-in-securities-class-action-first-filed-by-the-firm-bbw.html"
+    },
+    {
+      "symbol": "NVDA",
+      "exchange": "",
+      "title": "تصنيف \"العظماء السبعة\": ما هي الأسهم التي يجب شراؤها والتي يجب تجنبها في عام 2027",
+      "title_en": "The \"Magnificent Seven\" Ranked: Which Stocks to Buy and Which to Avoid in 2027",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 10:45 PM",
+      "link": "https://www.fool.com/investing/2026/12/20/magnificent-seven-ranked-stocks-buy-and-which-avoid-in-2027/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "EPD",
+      "exchange": "",
+      "title": "إن عنق الزجاجة التالي في طفرة الذكاء الاصطناعي هو الغاز الطبيعي. هذه الأسهم الثلاثة ذات العائد المرتفع تقع في المنتصف.",
+      "title_en": "The AI Boom’s Next Bottleneck Is Natural Gas. These 3 High-Yield Stocks Sit in the Middle.",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 10:45 PM",
+      "link": "https://www.fool.com/investing/2026/12/20/the-ai-boom-s-next-bottleneck-is-natural-gas-these-3-high-yield-stocks-sit-in-the-middle/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "RKLB",
+      "exchange": "NASDAQ",
+      "title": "2 أسهم فضائية فقدت أكثر من نصف قيمتها منذ مايو أعتقد أن كلاهما يستحق التملك حتى عام 2030.",
+      "title_en": "2 Space Stocks That Have Lost More Than Half Their Value Since May. I Think Both Are Worth Owning Through 2030.",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 10:23 PM",
+      "link": "https://www.fool.com/investing/2026/12/20/2-space-stocks-that-have-lost-more-than-half-their-value-since-may-i-think-both-are-worth-owning-through-2030/?source=iedfolrf0000001"
+    },
     {
       "symbol": "NVDA",
       "exchange": "",
@@ -441,46 +481,6 @@
       "publisher": "The Motley Fool",
       "published_at": "2026-12-20 | 08:30 PM",
       "link": "https://www.fool.com/earnings/takeaways/2026/12/20/milestone-scientific-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "ARX",
-      "exchange": "",
-      "title": "تنبيه HAREHOLDER $: تعلن شركة الدعاوى الجماعية M&A عن إجراء تحقيق في Accelerant Holdings (NYSE: ARX)",
-      "title_en": "$HAREHOLDER ALERT: The M&A Class Action Firm Announces An Investigation of Accelerant Holdings (NYSE: ARX)",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-20 | 08:13 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/20/3424825/0/en/hareholder-alert-the-m-a-class-action-firm-announces-an-investigation-of-accelerant-holdings-nyse-arx.html"
-    },
-    {
-      "symbol": "TENX",
-      "exchange": "",
-      "title": "تنبيه للمساهمين: تعلن شركة Bronstein Gewirtz & Grossman, LLC عن دعوى جماعية ضد شركة Tenax Therapeutics, Inc. (NASDAQ: TENX) — نشجع المستثمرين الذين تكبدوا خسائر على الاتصال بالشركة",
-      "title_en": "SHAREHOLDER ALERT: Bronstein Gewirtz & Grossman, LLC Announces Class Action Against Tenax Therapeutics, Inc. (NASDAQ: TENX) — Investors Who Suffered Losses Are Encouraged to Contact the Firm",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-20 | 08:00 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/20/3424822/9788/en/shareholder-alert-bronstein-gewirtz-grossman-llc-announces-class-action-against-tenax-therapeutics-inc-nasdaq-tenx-investors-who-suffered-losses-are-encouraged-to-contact-the-firm.html"
-    },
-    {
-      "symbol": "FRVO",
-      "exchange": "",
-      "title": "تنبيه المساهمين: تعلن شركة Bronstein Gewirtz & Grossman, LLC عن دعوى جماعية ضد شركة Fervo Energy (NASDAQ: FRVO) - يتم تشجيع المستثمرين الذين تكبدوا خسائر على الاتصال بالشركة",
-      "title_en": "SHAREHOLDER ALERT: Bronstein Gewirtz & Grossman, LLC Announces Class Action Against Fervo Energy Company (NASDAQ: FRVO) — Investors Who Suffered Losses Are Encouraged to Contact the Firm",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-20 | 08:00 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/20/3424823/9788/en/shareholder-alert-bronstein-gewirtz-grossman-llc-announces-class-action-against-fervo-energy-company-nasdaq-frvo-investors-who-suffered-losses-are-encouraged-to-contact-the-firm.html"
-    },
-    {
-      "symbol": "SMR",
-      "exchange": "",
-      "title": "دعوى قضائية جماعية لشركة NuScale Power Corporation (SMR) تسعى إلى استرداد المستثمرين؛ 11 يناير 2027 الموعد النهائي - اتصل بـ Kessler Topaz Meltzer & Check, LLP",
-      "title_en": "NuScale Power Corporation (SMR) Class Action Lawsuit Seeks Recovery for Investors; January 11, 2027 Deadline- Contact Kessler Topaz Meltzer & Check, LLP",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-20 | 07:56 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/20/3424821/0/en/nuscale-power-corporation-smr-class-action-lawsuit-seeks-recovery-for-investors-january-11-2027-deadline-contact-kessler-topaz-meltzer-check-llp.html"
     }
   ],
   "ipos": [
