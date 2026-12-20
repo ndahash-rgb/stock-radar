@@ -2,21 +2,21 @@
   "acct_engine_version": "v5.2",
   "date": "2026-12-20",
   "ny_date": "2026-12-19",
-  "updated_at": "2026-12-20 | 04:03:57 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
-  "updated_ts": 1797728637,
+  "updated_at": "2026-12-20 | 04:18:57 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "updated_ts": 1797729619,
   "stale_warn_after_sec": 240,
   "session_code": "closed",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "source_health": {
     "finviz_elite": {
-      "status": "idle",
-      "ok": 0,
+      "status": "ok",
+      "ok": 3,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
-      "status": "idle",
-      "ok": 0,
+      "status": "ok",
+      "ok": 3,
       "err": 0,
       "last_error": ""
     },
@@ -53,7 +53,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "04:03:57 AM",
+    "updated_at": "04:18:57 AM",
     "session_code": "closed",
     "source": "بانتظار افتتاح الاثنين 2026-12-21",
     "bullish": [],
@@ -71,7 +71,7 @@
   "ai_history": [],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.2",
-    "updated_at": "2026-12-20 | 04:03:57 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+    "updated_at": "2026-12-20 | 04:18:57 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -96,14 +96,14 @@
     },
     "source_health": {
       "finviz_elite": {
-        "status": "idle",
-        "ok": 0,
+        "status": "ok",
+        "ok": 3,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
-        "status": "idle",
-        "ok": 0,
+        "status": "ok",
+        "ok": 3,
         "err": 0,
         "last_error": ""
       },
@@ -227,6 +227,96 @@
     "near_misses": []
   },
   "news": [
+    {
+      "symbol": "DIN",
+      "exchange": "",
+      "title": "3 نصائح رئيسية يجب على المستثمرين معرفتها حول أسهم Dine Brands",
+      "title_en": "3 Key Takeaways Investors Should Know About Dine Brands Stock",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 03:39 AM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/19/3-key-takeaways-investors-should-know-about-dine-brands-stock/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "AMJB",
+      "exchange": "",
+      "title": "لدى جيم كريمر من CNBC قاعدة واحدة نهائية لشراء الأسهم المتراجعة في السوق المنخفضة",
+      "title_en": "CNBC's Jim Cramer Has 1 Ultimate Rule for Buying Beaten-Down Stocks in a Down Market",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 03:39 AM",
+      "link": "https://www.fool.com/investing/2026/12/19/cnbc-s-jim-cramer-has-1-ultimate-rule-for-buying-beaten-down-stocks-in-a-down-market/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "PSQL",
+      "exchange": "",
+      "title": "لماذا ارتفع سهم باسكال القابضة بنسبة 54.1% هذا الأسبوع؟",
+      "title_en": "Why Pasqal Holding Stock Soared 54.1% This Week",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 03:21 AM",
+      "link": "https://www.fool.com/coverage/market-movers/2026/12/19/why-pasqal-holding-stock-soared-54-1-this-week/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "ACHR",
+      "exchange": "",
+      "title": "بانخفاض 81%، هل يعتبر سهم شركة آرتشر للطيران خيارًا للشراء لعام 2027؟",
+      "title_en": "Down 81%, Is Archer Aviation Stock a Buy for 2027?",
+      "sentiment": "negative",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 03:19 AM",
+      "link": "https://www.fool.com/investing/2026/12/19/down-81-is-archer-aviation-stock-a-buy-for-2027/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "SHLS",
+      "exchange": "",
+      "title": "تحرك الآن - تواصل شركة الدعاوى الجماعية للاندماج والاستحواذ التحقيق في عملية الاندماج - SHLS وRSSS وBILL وLITE - هل هذه صفقة عادلة بالنسبة لك؟",
+      "title_en": "ACT NOW - The M&A Class Action Firm Continues to Investigate the Merger – SHLS, RSSS, BILL and LITE - IS IT A FAIR DEAL FOR YOU?",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-20 | 03:19 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/20/3424801/0/en/act-now-the-m-a-class-action-firm-continues-to-investigate-the-merger-shls-rsss-bill-and-lite-is-it-a-fair-deal-for-you.html"
+    },
+    {
+      "symbol": "RSVR",
+      "exchange": "",
+      "title": "تنبيه للمالك $: تعلن شركة الدعاوى الجماعية لعمليات الاندماج والاستحواذ عن إجراء تحقيق بشأن شركة Reservoir Media, Inc. (NASDAQ: RSVR)",
+      "title_en": "$HAREHOLDER ALERT: The M&A Class Action Firm Announces An Investigation of Reservoir Media, Inc. (NASDAQ: RSVR)",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-20 | 03:11 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/20/3424800/0/en/hareholder-alert-the-m-a-class-action-firm-announces-an-investigation-of-reservoir-media-inc-nasdaq-rsvr.html"
+    },
+    {
+      "symbol": "CRTO",
+      "exchange": "",
+      "title": "تنبيه للمساهمين $: تعلن شركة الدعاوى الجماعية للاندماج والاستحواذ عن إجراء تحقيق بشأن Criteo S.A. (NASDAQ: CRTO)",
+      "title_en": "$HAREHOLDER ALERT: The M&A Class Action Firm Announces An Investigation of Criteo S.A. (NASDAQ: CRTO)",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-20 | 03:07 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/20/3424799/0/en/hareholder-alert-the-m-a-class-action-firm-announces-an-investigation-of-criteo-s-a-nasdaq-crto.html"
+    },
+    {
+      "symbol": "CSAI",
+      "exchange": "",
+      "title": "تنبيه $HAREHOLDER: تعلن شركة الدعاوى الجماعية M&A عن إجراء تحقيق في Cloudastructure, Inc. (NASDAQ: CSAI)",
+      "title_en": "$HAREHOLDER ALERT: The M&A Class Action Firm Announces An Investigation of Cloudastructure, Inc. (NASDAQ: CSAI)",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-20 | 03:03 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/20/3424798/0/en/hareholder-alert-the-m-a-class-action-firm-announces-an-investigation-of-cloudastructure-inc-nasdaq-csai.html"
+    },
+    {
+      "symbol": "TENX",
+      "exchange": "",
+      "title": "الموعد النهائي المهم لـ TENX: تشجع شركة ROSEN، وهي شركة محاماة رائدة، مستثمري شركة Tenax Therapeutics, Inc. على الحصول على المشورة قبل الموعد النهائي المهم في 28 ديسمبر في دعوى جماعية للأوراق المالية - TENX",
+      "title_en": "TENX IMPORTANT DEADLINE: ROSEN, A LEADING LAW FIRM, Encourages Tenax Therapeutics, Inc. Investors to Secure Counsel Before Important December 28 Deadline in Securities Class Action - TENX",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-20 | 03:01 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/20/3424797/673/en/tenx-important-deadline-rosen-a-leading-law-firm-encourages-tenax-therapeutics-inc-investors-to-secure-counsel-before-important-december-28-deadline-in-securities-class-action-tenx.html"
+    },
     {
       "symbol": "SMHI",
       "exchange": "",
@@ -376,96 +466,6 @@
       "publisher": "GlobeNewswire Inc.",
       "published_at": "2026-12-20 | 01:02 AM",
       "link": "https://www.globenewswire.com/news-release/2026/12/19/3424790/0/en/voluntary-public-purchase-offer-by-smot-acquisition-gmbh-to-the-shareholders-of-steyr-motors-ag-minimum-acceptance-threshold-reached.html"
-    },
-    {
-      "symbol": "FFAI",
-      "exchange": "",
-      "title": "3 رؤى رئيسية يجب أن يعرفها المستثمرون حول أسهم النظام البيئي FF EAI Robotics",
-      "title_en": "3 Key Insights Investors Should Know About FF EAI Robotics Ecosystem Stock",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 12:47 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/19/3-key-insights-investors-should-know-about-ff-eai-robotics-ecosystem-stock/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "VOO",
-      "exchange": "",
-      "title": "قال وارن بافيت في عام 1999 إن سوق الأوراق المالية من غير المرجح أن تكرر الأعوام السبعة عشر الماضية. يقول التاريخ أنه كان على حق.",
-      "title_en": "Warren Buffett Said in 1999 That the Stock Market Was Unlikely to Repeat Its Previous 17 Years. History Says He Was Right.",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 12:38 AM",
-      "link": "https://www.fool.com/investing/2026/12/19/warren-buffett-said-in-1999-that-the-stock-market-was-unlikely-to-repeat-its-previous-17-years-history-says-he-was-right/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "RXRX",
-      "exchange": "",
-      "title": "المستحضرات الصيدلانية العودية: 3 وجبات رئيسية للمستثمرين على المدى الطويل",
-      "title_en": "Recursion Pharmaceuticals: 3 Key Takeaways for Long-Term Investors",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 12:35 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/19/recursion-pharmaceuticals-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "WMB",
-      "exchange": "",
-      "title": "شركات ويليامز: 3 نقاط رئيسية للمستثمرين على المدى الطويل",
-      "title_en": "Williams Companies: 3 Key Takeaways for Long-Term Investors",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 12:15 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/19/williams-companies-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "SPCX",
-      "exchange": "",
-      "title": "يتوقع إيلون ماسك أن تحقق شركة SpaceX ما يصل إلى تريليون دولار من الإيرادات السنوية المتكررة في عام 2027. وإليك ما يعنيه ذلك بالنسبة للمستثمرين.",
-      "title_en": "Elon Musk Predicts SpaceX Could Have up to $1 Trillion in Annual Recurring Revenue in 2027. Here’s What That Would Mean for Investors.",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 12:15 AM",
-      "link": "https://www.fool.com/investing/2026/12/19/elon-musk-predicts-spacex-could-have-up-to-usd1-trillion-in-annual-recurring-revenue-in-2027-here-s-what-that-would-mean-for-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "MSFT",
-      "exchange": "",
-      "title": "إذا انهار سوق الأسهم في عام 2027، فهذه هي أول 4 أسهم سأشتريها.",
-      "title_en": "If the Stock Market Crashes in 2027, These Are the First 4 Stocks I'd Buy.",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 11:17 PM",
-      "link": "https://www.fool.com/investing/2026/12/19/if-the-stock-market-crashes-in-2027-these-are-the-first-4-stocks-i-d-buy/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "TSM",
-      "exchange": "",
-      "title": "هل سيتم شراء أسهم أشباه الموصلات التايوانية بعد أن اختارت تكساس لإنشاء مصنع جديد للرقائق؟",
-      "title_en": "Is Taiwan Semiconductor Stock a Buy After It Picked Texas for a New Chip Plant?",
-      "sentiment": "negative",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 11:13 PM",
-      "link": "https://www.fool.com/investing/2026/12/19/is-taiwan-semiconductor-stock-a-buy-after-it-picked-texas-for-a-new-chip-plant/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "CORT",
-      "exchange": "",
-      "title": "كورسيبت: 3 نصائح أساسية للمستثمرين على المدى الطويل",
-      "title_en": "Corcept: 3 Key Takeaways for Long-Term Investors",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 10:45 PM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/19/corcept-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "KO",
-      "exchange": "",
-      "title": "لقد نجت أسهم شركة كوكا كولا من كل حوادث الانهيار منذ عام 1919. وإليك كيف صمدت في آخر 3 حوادث.",
-      "title_en": "Coca-Cola Stock Has Survived Every Crash Since 1919. Here's How It Held Up in the Last 3.",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 10:45 PM",
-      "link": "https://www.fool.com/investing/2026/12/19/coca-cola-stock-has-survived-every-crash-since-1919-here-s-how-it-held-up-in-the-last-3/?source=iedfolrf0000001"
     }
   ],
   "ipos": [
