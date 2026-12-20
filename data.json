@@ -7,21 +7,21 @@
   },
   "date": "2026-12-20",
   "ny_date": "2026-12-20",
-  "updated_at": "2026-12-20 | 09:48:57 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
-  "updated_ts": 1797792537,
+  "updated_at": "2026-12-20 | 10:03:57 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "updated_ts": 1797793462,
   "stale_warn_after_sec": 600,
   "session_code": "closed",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "source_health": {
     "finviz_elite": {
-      "status": "idle",
-      "ok": 0,
+      "status": "ok",
+      "ok": 3,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
-      "status": "idle",
-      "ok": 0,
+      "status": "ok",
+      "ok": 3,
       "err": 0,
       "last_error": ""
     },
@@ -58,7 +58,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "09:48:57 PM",
+    "updated_at": "10:03:57 PM",
     "session_code": "closed",
     "source": "بانتظار افتتاح الاثنين 2026-12-21",
     "bullish": [],
@@ -76,7 +76,7 @@
   "ai_history": [],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.2",
-    "updated_at": "2026-12-20 | 09:48:57 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+    "updated_at": "2026-12-20 | 10:03:57 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -101,14 +101,14 @@
     },
     "source_health": {
       "finviz_elite": {
-        "status": "idle",
-        "ok": 0,
+        "status": "ok",
+        "ok": 3,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
-        "status": "idle",
-        "ok": 0,
+        "status": "ok",
+        "ok": 3,
         "err": 0,
         "last_error": ""
       },
@@ -232,6 +232,106 @@
     "near_misses": []
   },
   "news": [
+    {
+      "symbol": "NVDA",
+      "exchange": "",
+      "title": "3 أشياء ستحدد ما سيحدث لسهم Nvidia في عام 2027",
+      "title_en": "3 Things That Will Determine What Happens to Nvidia Stock in 2027",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 09:45 PM",
+      "link": "https://www.fool.com/investing/2026/12/20/3-things-that-will-determine-what-happens-to-nvidia-stock-in-2027/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "MXL",
+      "exchange": "",
+      "title": "لماذا ارتفع سهم MaxLinear بنسبة 22.3% هذا الأسبوع",
+      "title_en": "Why MaxLinear Stock Surged 22.3% This Week",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 09:40 PM",
+      "link": "https://www.fool.com/coverage/market-movers/2026/12/20/why-maxlinear-stock-surged-22-3-this-week/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "AAPL",
+      "exchange": "",
+      "title": "هذه هي أكبر 10 أسهم في مؤشر S&P 500. هنا 2 للشراء الآن.",
+      "title_en": "These Are the Top 10 Largest Stocks in the S&P 500 Index. Here Are the 2 to Buy Right Now.",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 09:30 PM",
+      "link": "https://www.fool.com/investing/2026/12/20/these-are-the-top-10-largest-stocks-in-the-s-and-p-500-index-here-are-the-2-to-buy-right-now/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "AQMS",
+      "exchange": "",
+      "title": "3 أشياء يجب معرفتها عن الربع الثالث من شركة Aqua Metals",
+      "title_en": "3 Things to Know About Aqua Metals' Q3",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 09:27 PM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/20/aqua-metals-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "NKE",
+      "exchange": "",
+      "title": "سهم Nike عند أدنى سعر له منذ عام 2013. هل يتم الشراء أخيرًا؟",
+      "title_en": "Nike Stock Is at Its Lowest Price Since 2013. Is It Finally a Buy?",
+      "sentiment": "negative",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 09:25 PM",
+      "link": "https://www.fool.com/investing/2026/12/20/nike-stock-is-at-its-lowest-price-since-2013-is-it-finally-a-buy/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "XXI",
+      "exchange": "",
+      "title": "3 أشياء يجب معرفتها عن الربع الثالث من شركة Twenty One Capital",
+      "title_en": "3 Things to Know About Twenty One Capital's Q3",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 09:24 PM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/20/twenty-one-capital-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "GROW",
+      "exchange": "",
+      "title": "3 أشياء يجب معرفتها عن الربع الأول من العام المالي في الولايات المتحدة",
+      "title_en": "3 Things to Know About U.S. Global's Fiscal Q1",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 09:24 PM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/20/us-global-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "AETR",
+      "exchange": "",
+      "title": "3 أشياء يجب معرفتها عن سؤال Aetherion Q3",
+      "title_en": "3 Things to Know About Aetherion's Q3",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 09:24 PM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/20/aetherion-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "ARCC",
+      "exchange": "",
+      "title": "\"بنوك الظل\" في وول ستريت تدفع بهدوء ما يصل إلى 11٪ من الأرباح. هل منحهم بنك الاحتياطي الفيدرالي فرصة مواتية لعام 2027؟",
+      "title_en": "Wall Street's \"Shadow Banks\" Are Quietly Paying Up to 11% in Dividends. Did the Fed Just Give Them a 2027 Tailwind?",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 09:17 PM",
+      "link": "https://www.fool.com/investing/2026/12/20/wall-street-s-shadow-banks-are-quietly-paying-up-to-11-in-dividends-did-the-fed-just-give-them-a-2027-tailwind/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "MGNI",
+      "exchange": "",
+      "title": "Magnite مقابل Pinterest: إليك ما تخبره اتجاهات الإيرادات للمستثمرين حول أسهم الوسائط هذه",
+      "title_en": "Magnite vs. Pinterest: Here's What Revenue Trends Tell Investors About These Media Stocks",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 09:03 PM",
+      "link": "https://www.fool.com/coverage/charts/2026/12/20/magnite-vs-pinterest-here-s-what-revenue-trends-tell-investors-about-these-media-stocks/?source=iedfolrf0000001"
+    },
     {
       "symbol": "MNTN",
       "exchange": "",
@@ -381,106 +481,6 @@
       "publisher": "GlobeNewswire Inc.",
       "published_at": "2026-12-20 | 07:56 PM",
       "link": "https://www.globenewswire.com/news-release/2026/12/20/3424821/0/en/nuscale-power-corporation-smr-class-action-lawsuit-seeks-recovery-for-investors-january-11-2027-deadline-contact-kessler-topaz-meltzer-check-llp.html"
-    },
-    {
-      "symbol": "PL",
-      "exchange": "",
-      "title": "بعد مرور 5 سنوات على طرحها العام الأولي، كيف ترقى شركة Planet Labs إلى مستوى الضجيج في السنة المالية 2027؟",
-      "title_en": "5 Years After Its IPO, How Is Planet Labs Living Up to the Hype in Fiscal 2027?",
-      "sentiment": "negative",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 07:43 PM",
-      "link": "https://www.fool.com/investing/2026/12/20/5-years-after-its-ipo-how-is-planet-labs-living-up-to-the-hype-in-fiscal-2027/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "BE",
-      "exchange": "",
-      "title": "3 أسهم يجب شراؤها قبل عام 2027 يمكنها تشغيل مراكز بيانات الذكاء الاصطناعي دون الانتظار على الشبكة",
-      "title_en": "3 Stocks to Buy Before 2027 That Can Power AI Data Centers Without Waiting on the Grid",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 07:43 PM",
-      "link": "https://www.fool.com/investing/2026/12/20/stocks-buy-before-2027-power-ai-data-centers-without-waiting-on-grid/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "BRZE",
-      "exchange": "",
-      "title": "تنبيه للمالك $: تعلن شركة الدعاوى الجماعية لعمليات الاندماج والاستحواذ عن إجراء تحقيق بشأن شركة Braze, Inc. (NASDAQ: BRZE)",
-      "title_en": "$HAREHOLDER ALERT: The M&A Class Action Firm Announces An Investigation of Braze, Inc. (NASDAQ: BRZE)",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-20 | 07:30 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/20/3424820/0/en/hareholder-alert-the-m-a-class-action-firm-announces-an-investigation-of-braze-inc-nasdaq-brze.html"
-    },
-    {
-      "symbol": "RIVN",
-      "exchange": "",
-      "title": "انسَ Robotaxis: طموحات الذكاء الاصطناعي لشركة Rivian أكبر بكثير مما تعتقد",
-      "title_en": "Forget Robotaxis: Rivian's AI Ambitions Are Much Bigger Than You Think",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 07:23 PM",
-      "link": "https://www.fool.com/investing/2026/12/20/forget-robotaxi-rivian-ai-ambitions-much-bigger-than-you-think/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "MU",
-      "exchange": "",
-      "title": "لا يحتاج مستثمرو ميكرون إلى الخوف من دورة الذاكرة. وهنا لماذا.",
-      "title_en": "Micron Investors Don't Need To Fear the Memory Cycle. Here's Why.",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 07:06 PM",
-      "link": "https://www.fool.com/investing/2026/12/20/micron-investors-don-t-need-to-fear-the-memory-cycle-here-s-why/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "VRT",
-      "exchange": "",
-      "title": "ألم تحصل على أسهم إنسانية بسعر 74 دولارًا؟ 3 أسهم صناعية تحصل على أموالها في كل مرة تنفق فيها دولارًا على مراكز البيانات.",
-      "title_en": "Didn't Get Anthropic Shares at $74? 3 Industrial Stocks That Get Paid Every Time It Spends a Dollar on Data Centers.",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 06:43 PM",
-      "link": "https://www.fool.com/investing/2026/12/20/didn-t-get-anthropic-shares-at-usd74-3-industrial-stocks-that-get-paid-every-time-it-spends-a-dollar-on-data-centers/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "RIVN",
-      "exchange": "",
-      "title": "يتمتع Robotaxi الجديد من Rivian بميزتين لا ينبغي للمستثمرين التغاضي عنهما",
-      "title_en": "Rivian's New Robotaxi Has 2 Advantages Investors Shouldn't Overlook",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 06:43 PM",
-      "link": "https://www.fool.com/investing/2026/12/20/rivian-s-new-robotaxi-has-2-advantages-investors-shouldn-t-overlook/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "VDC",
-      "exchange": "",
-      "title": "وول مارت وكوستكو تهيمن على صناديق الاستثمار المتداولة للمستهلكين في فانجارد. يمكن شراء هاتين الحيازتين الأصغر حجمًا بشكل أفضل.",
-      "title_en": "Walmart and Costco Dominate Vanguard's Consumer Staples ETF. These 2 Smaller Holdings Could Be Better Buys.",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 06:23 PM",
-      "link": "https://www.fool.com/investing/2026/12/20/walmart-and-costco-dominate-vanguards-consumer-staples-etf-these-2-smaller-holdings-could-be-better-buys/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "ACHR",
-      "exchange": "",
-      "title": "استثمار 1000 دولار في شركة آرتشر للطيران اليوم قد يساوي هذا المبلغ بحلول عام 2030 إذا أقلعت سيارات الأجرة الجوية",
-      "title_en": "$1,000 Invested in Archer Aviation Today Could Be Worth This Much by 2030 if Its Air Taxis Take Off",
-      "sentiment": "negative",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 06:23 PM",
-      "link": "https://www.fool.com/investing/2026/12/20/usd1-000-invested-in-archer-aviation-today-could-be-worth-this-much-by-2030-if-its-air-taxis-take-off/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "SCHD",
-      "exchange": "",
-      "title": "أنا أملك SCHD. إليكم صندوق الاستثمار المتداول الذي تم الاستخفاف به والذي اشتريته للتو لاستكماله.",
-      "title_en": "I Own SCHD. Here's the Underrated ETF I Just Bought to Complement It.",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 06:03 PM",
-      "link": "https://www.fool.com/investing/2026/12/20/i-own-schd-here-s-the-underrated-etf-i-just-bought-to-complement-it/?source=iedfolrf0000001"
     }
   ],
   "ipos": [
