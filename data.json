@@ -2,21 +2,21 @@
   "acct_engine_version": "v5.2",
   "date": "2026-12-20",
   "ny_date": "2026-12-20",
-  "updated_at": "2026-12-20 | 09:48:23 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
-  "updated_ts": 1797749303,
+  "updated_at": "2026-12-20 | 10:03:23 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "updated_ts": 1797750282,
   "stale_warn_after_sec": 240,
   "session_code": "closed",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "source_health": {
     "finviz_elite": {
-      "status": "idle",
-      "ok": 0,
+      "status": "ok",
+      "ok": 3,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
-      "status": "idle",
-      "ok": 0,
+      "status": "ok",
+      "ok": 3,
       "err": 0,
       "last_error": ""
     },
@@ -53,7 +53,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "09:48:23 AM",
+    "updated_at": "10:03:23 AM",
     "session_code": "closed",
     "source": "بانتظار افتتاح الاثنين 2026-12-21",
     "bullish": [],
@@ -71,7 +71,7 @@
   "ai_history": [],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.2",
-    "updated_at": "2026-12-20 | 09:48:23 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+    "updated_at": "2026-12-20 | 10:03:23 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -96,14 +96,14 @@
     },
     "source_health": {
       "finviz_elite": {
-        "status": "idle",
-        "ok": 0,
+        "status": "ok",
+        "ok": 3,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
-        "status": "idle",
-        "ok": 0,
+        "status": "ok",
+        "ok": 3,
         "err": 0,
         "last_error": ""
       },
@@ -227,6 +227,36 @@
     "near_misses": []
   },
   "news": [
+    {
+      "symbol": "BKD",
+      "exchange": "",
+      "title": "3 نصائح أساسية يجب على المستثمرين معرفتها بشأن أسهم Brookdale Senior Living",
+      "title_en": "3 Key Takeaways Investors Should Know About Brookdale Senior Living Stock",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 09:45 AM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/20/3-key-takeaways-investors-should-know-about-brookdale-senior-living-stock/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "IBM",
+      "exchange": "",
+      "title": "ارتفع سهم IBM بحوالي 21% خلال شهر واحد. إليكم وجهة نظري الآن.",
+      "title_en": "IBM Stock Is Up About 21% in a Month. Here's My Take on It Now.",
+      "sentiment": "negative",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 09:38 AM",
+      "link": "https://www.fool.com/investing/2026/12/20/ibm-stock-is-up-about-21-in-a-month-here-s-my-take-on-it-now/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "BLMN",
+      "exchange": "",
+      "title": "3 نصائح رئيسية يجب على المستثمرين معرفتها حول علامات بلومين التجارية",
+      "title_en": "3 Key Takeaways Investors Should Know About Bloomin' Brands",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 09:09 AM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/20/3-key-takeaways-investors-should-know-about-bloomin-brands/?source=iedfolrf0000001"
+    },
     {
       "symbol": "IBM",
       "exchange": "",
@@ -446,36 +476,6 @@
       "publisher": "The Motley Fool",
       "published_at": "2026-12-20 | 02:30 AM",
       "link": "https://www.fool.com/investing/2026/12/19/semiconductor-stocks-are-historically-cheap-here-are-the-top-5-to-buy-for-2027-according-to-select-wall-street-analysts/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "PPLI",
-      "exchange": "",
-      "title": "People Incorporated: 3 نصائح رئيسية للمستثمرين على المدى الطويل",
-      "title_en": "People Incorporated: 3 Key Takeaways for Long-Term Investors",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 02:25 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/19/people-incorporated-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "TSLA",
-      "exchange": "",
-      "title": "هل اشتريت أسهم Tesla من أجل اندماج SpaceX؟ إليك الخيارات الثلاثة المتاحة لك الآن.",
-      "title_en": "Bought Tesla Stock for the SpaceX Merger? Here Are Your 3 Options Now.",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 02:15 AM",
-      "link": "https://www.fool.com/investing/2026/12/19/bought-tesla-stock-for-the-spacex-merger-here-are-your-3-options-now/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "PLTR",
-      "exchange": "NASDAQ",
-      "title": "عاد سهم Palantir إلى حيث بدأ في عام 2026. لكن أعمالها لم تعد كذلك.",
-      "title_en": "Palantir's Stock Is Back Where It Started 2026. Its Business Isn't.",
-      "sentiment": "negative",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 02:04 AM",
-      "link": "https://www.fool.com/investing/2026/12/19/palantir-stock-back-where-it-started-2026-business-isnt/?source=iedfolrf0000001"
     }
   ],
   "ipos": [
