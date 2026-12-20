@@ -2,23 +2,23 @@
   "acct_engine_version": "v5.2",
   "date": "2026-12-20",
   "ny_date": "2026-12-20",
-  "updated_at": "2026-12-20 | 08:45:36 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
-  "updated_ts": 1797745536,
+  "updated_at": "2026-12-20 | 09:00:36 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "updated_ts": 1797746526,
   "stale_warn_after_sec": 240,
   "session_code": "closed",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "source_health": {
     "finviz_elite": {
-      "status": "idle",
-      "ok": 0,
+      "status": "ok",
+      "ok": 3,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
-      "status": "idle",
-      "ok": 0,
-      "err": 0,
-      "last_error": ""
+      "status": "degraded",
+      "ok": 3,
+      "err": 1,
+      "last_error": "HTTPSConnectionPool(host='api.polygon.io', port=443): Read timed out. (read timeout=12)"
     },
     "yahoo_yf": {
       "status": "idle",
@@ -53,7 +53,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "08:45:36 AM",
+    "updated_at": "09:00:36 AM",
     "session_code": "closed",
     "source": "بانتظار افتتاح الاثنين 2026-12-21",
     "bullish": [],
@@ -71,7 +71,7 @@
   "ai_history": [],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.2",
-    "updated_at": "2026-12-20 | 08:45:36 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+    "updated_at": "2026-12-20 | 09:00:36 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -96,16 +96,16 @@
     },
     "source_health": {
       "finviz_elite": {
-        "status": "idle",
-        "ok": 0,
+        "status": "ok",
+        "ok": 3,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
-        "status": "idle",
-        "ok": 0,
-        "err": 0,
-        "last_error": ""
+        "status": "degraded",
+        "ok": 3,
+        "err": 1,
+        "last_error": "HTTPSConnectionPool(host='api.polygon.io', port=443): Read timed out. (read timeout=12)"
       },
       "yahoo_yf": {
         "status": "idle",
@@ -227,6 +227,26 @@
     "near_misses": []
   },
   "news": [
+    {
+      "symbol": "IBM",
+      "exchange": "",
+      "title": "IBM مقابل ServiceNow: ما هي اتجاهات الإيرادات التي تخبر المستثمرين عن أسهم التكنولوجيا هذه",
+      "title_en": "IBM vs. ServiceNow: What Revenue Trends Tell Investors About These Tech Stocks",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 08:30 AM",
+      "link": "https://www.fool.com/coverage/charts/2026/12/20/ibm-vs-servicenow-what-revenue-trends-tell-investors-about-these-tech-stocks/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "SPCX",
+      "exchange": "",
+      "title": "التنبؤ: أين يتجه سهم SpaceX بعد قرار اندماج Tesla",
+      "title_en": "Prediction: Where SpaceX Stock Goes After the Tesla Merger Decision",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 08:30 AM",
+      "link": "https://www.fool.com/investing/2026/12/20/prediction-where-spacex-stock-goes-after-the-tesla-merger-decision/?source=iedfolrf0000001"
+    },
     {
       "symbol": "CRAUY",
       "exchange": "",
@@ -456,26 +476,6 @@
       "publisher": "The Motley Fool",
       "published_at": "2026-12-20 | 02:04 AM",
       "link": "https://www.fool.com/investing/2026/12/19/palantir-stock-back-where-it-started-2026-business-isnt/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "YSS",
-      "exchange": "",
-      "title": "3 نقاط رئيسية يجب أن يعرفها المستثمرون عن أسهم شركة York Space Systems",
-      "title_en": "3 Key Takeaways Investors Should Know About York Space Systems Stock",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 01:52 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/19/3-key-takeaways-investors-should-know-about-york-space-systems-stock/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "NVDA",
-      "exchange": "",
-      "title": "أفضل مخزون الذكاء الاصطناعي لعام 2027: Nvidia vs. Anthropic",
-      "title_en": "Better AI Stock for 2027: Nvidia vs. Anthropic",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 01:45 AM",
-      "link": "https://www.fool.com/investing/2026/12/19/better-ai-stock-for-2027-nvidia-vs-anthropic/?source=iedfolrf0000001"
     }
   ],
   "ipos": [
