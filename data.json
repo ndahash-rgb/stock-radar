@@ -2,21 +2,21 @@
   "acct_engine_version": "v5.2",
   "date": "2026-12-20",
   "ny_date": "2026-12-20",
-  "updated_at": "2026-12-20 | 07:11:39 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
-  "updated_ts": 1797783099,
+  "updated_at": "2026-12-20 | 07:26:39 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "updated_ts": 1797784076,
   "stale_warn_after_sec": 240,
   "session_code": "closed",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "source_health": {
     "finviz_elite": {
-      "status": "idle",
-      "ok": 0,
+      "status": "ok",
+      "ok": 3,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
-      "status": "idle",
-      "ok": 0,
+      "status": "ok",
+      "ok": 3,
       "err": 0,
       "last_error": ""
     },
@@ -53,7 +53,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "07:11:39 PM",
+    "updated_at": "07:26:39 PM",
     "session_code": "closed",
     "source": "بانتظار افتتاح الاثنين 2026-12-21",
     "bullish": [],
@@ -71,7 +71,7 @@
   "ai_history": [],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.2",
-    "updated_at": "2026-12-20 | 07:11:39 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+    "updated_at": "2026-12-20 | 07:26:39 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -96,14 +96,14 @@
     },
     "source_health": {
       "finviz_elite": {
-        "status": "idle",
-        "ok": 0,
+        "status": "ok",
+        "ok": 3,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
-        "status": "idle",
-        "ok": 0,
+        "status": "ok",
+        "ok": 3,
         "err": 0,
         "last_error": ""
       },
@@ -227,6 +227,56 @@
     "near_misses": []
   },
   "news": [
+    {
+      "symbol": "VRT",
+      "exchange": "",
+      "title": "ألم تحصل على أسهم إنسانية بسعر 74 دولارًا؟ 3 أسهم صناعية تحصل على أموالها في كل مرة تنفق فيها دولارًا على مراكز البيانات.",
+      "title_en": "Didn't Get Anthropic Shares at $74? 3 Industrial Stocks That Get Paid Every Time It Spends a Dollar on Data Centers.",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 06:43 PM",
+      "link": "https://www.fool.com/investing/2026/12/20/didn-t-get-anthropic-shares-at-usd74-3-industrial-stocks-that-get-paid-every-time-it-spends-a-dollar-on-data-centers/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "RIVN",
+      "exchange": "",
+      "title": "يتمتع Robotaxi الجديد من Rivian بميزتين لا ينبغي للمستثمرين التغاضي عنهما",
+      "title_en": "Rivian's New Robotaxi Has 2 Advantages Investors Shouldn't Overlook",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 06:43 PM",
+      "link": "https://www.fool.com/investing/2026/12/20/rivian-s-new-robotaxi-has-2-advantages-investors-shouldn-t-overlook/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "VDC",
+      "exchange": "",
+      "title": "وول مارت وكوستكو تهيمن على صناديق الاستثمار المتداولة للمستهلكين في فانجارد. يمكن شراء هاتين الحيازتين الأصغر حجمًا بشكل أفضل.",
+      "title_en": "Walmart and Costco Dominate Vanguard's Consumer Staples ETF. These 2 Smaller Holdings Could Be Better Buys.",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 06:23 PM",
+      "link": "https://www.fool.com/investing/2026/12/20/walmart-and-costco-dominate-vanguards-consumer-staples-etf-these-2-smaller-holdings-could-be-better-buys/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "ACHR",
+      "exchange": "",
+      "title": "استثمار 1000 دولار في شركة آرتشر للطيران اليوم قد يساوي هذا المبلغ بحلول عام 2030 إذا أقلعت سيارات الأجرة الجوية",
+      "title_en": "$1,000 Invested in Archer Aviation Today Could Be Worth This Much by 2030 if Its Air Taxis Take Off",
+      "sentiment": "negative",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 06:23 PM",
+      "link": "https://www.fool.com/investing/2026/12/20/usd1-000-invested-in-archer-aviation-today-could-be-worth-this-much-by-2030-if-its-air-taxis-take-off/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "SCHD",
+      "exchange": "",
+      "title": "أنا أملك SCHD. إليكم صندوق الاستثمار المتداول الذي تم الاستخفاف به والذي اشتريته للتو لاستكماله.",
+      "title_en": "I Own SCHD. Here's the Underrated ETF I Just Bought to Complement It.",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 06:03 PM",
+      "link": "https://www.fool.com/investing/2026/12/20/i-own-schd-here-s-the-underrated-etf-i-just-bought-to-complement-it/?source=iedfolrf0000001"
+    },
     {
       "symbol": "VIG",
       "exchange": "",
@@ -426,56 +476,6 @@
       "publisher": "GlobeNewswire Inc.",
       "published_at": "2026-12-20 | 02:59 PM",
       "link": "https://www.globenewswire.com/news-release/2026/12/20/3424814/673/en/portillo-s-deadline-rosen-a-leading-investor-rights-law-firm-encourages-portillo-s-inc-investors-with-losses-in-excess-of-100k-to-secure-counsel-before-important-deadline-in-securi.html"
-    },
-    {
-      "symbol": "BWXT",
-      "exchange": "",
-      "title": "هل يجب عليك استثمار 1000 دولار في BWX Technologies الآن؟",
-      "title_en": "Should You Invest $1,000 in BWX Technologies Right Now?",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 02:47 PM",
-      "link": "https://www.fool.com/investing/2026/12/20/should-you-invest-1000-in-bwx-technologies-right-now/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "BBW",
-      "exchange": "",
-      "title": "Build-A-Bear Workshop, Inc. (NYSE: BBW) المستثمرون: رفع دعوى جماعية - الموعد النهائي للمدعي الرئيسي 19 يناير 2027 - اتصل بـ Bronstein, Gewirtz & Grossman",
-      "title_en": "Build-A-Bear Workshop, Inc. (NYSE: BBW) Investors: Class Action Lawsuit Filed – Lead Plaintiff Deadline January 19, 2027 – Contact Bronstein, Gewirtz & Grossman",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-20 | 02:45 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/20/3424810/9788/en/build-a-bear-workshop-inc-nyse-bbw-investors-class-action-lawsuit-filed-lead-plaintiff-deadline-january-19-2027-contact-bronstein-gewirtz-grossman.html"
-    },
-    {
-      "symbol": "ABR",
-      "exchange": "",
-      "title": "تنبيه للمساهمين: تعلن شركة Bronstein Gewirtz & Grossman, LLC عن دعوى جماعية ضد شركة Arbor Realty Trust, Inc. (رمزها في بورصة نيويورك: ABR) — نشجع المستثمرين الذين تكبدوا خسائر على الاتصال بالشركة.",
-      "title_en": "SHAREHOLDER ALERT: Bronstein Gewirtz & Grossman, LLC Announces Class Action Against Arbor Realty Trust, Inc. (NYSE: ABR) — Investors Who Suffered Losses Are Encouraged to Contact the Firm.",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-20 | 02:45 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/20/3424812/9788/en/shareholder-alert-bronstein-gewirtz-grossman-llc-announces-class-action-against-arbor-realty-trust-inc-nyse-abr-investors-who-suffered-losses-are-encouraged-to-contact-the-firm.html"
-    },
-    {
-      "symbol": "LEN",
-      "exchange": "",
-      "title": "تنبيه للمساهمين: تعلن شركة Bronstein Gewirtz & Grossman, LLC عن دعوى جماعية ضد شركة Lennar (رمزها في بورصة نيويورك: LEN) — نشجع المستثمرين الذين تكبدوا خسائر على الاتصال بالشركة",
-      "title_en": "SHAREHOLDER ALERT: Bronstein Gewirtz & Grossman, LLC Announces Class Action Against Lennar Corporation (NYSE: LEN) — Investors Who Suffered Losses Are Encouraged to Contact the Firm",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-20 | 02:45 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/20/3424813/9788/en/shareholder-alert-bronstein-gewirtz-grossman-llc-announces-class-action-against-lennar-corporation-nyse-len-investors-who-suffered-losses-are-encouraged-to-contact-the-firm.html"
-    },
-    {
-      "symbol": "INOD",
-      "exchange": "",
-      "title": "(NASDAQ: INOD) المستثمرون: رفع دعوى جماعية - الموعد النهائي للمدعي الرئيسي 1 فبراير 2027 - اتصل بـ Bronstein, Gewirtz & Grossman",
-      "title_en": "Innodata Inc. (NASDAQ: INOD) Investors: Class Action Lawsuit Filed – Lead Plaintiff Deadline February 1, 2027 – Contact Bronstein, Gewirtz & Grossman",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-20 | 02:45 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/20/3424807/9788/en/innodata-inc-nasdaq-inod-investors-class-action-lawsuit-filed-lead-plaintiff-deadline-february-1-2027-contact-bronstein-gewirtz-grossman.html"
     }
   ],
   "ipos": [
