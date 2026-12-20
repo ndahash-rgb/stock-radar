@@ -5,23 +5,23 @@
     "from_1_to_3_usd_pct": 0.9,
     "above_3_usd_pct": 0.5
   },
-  "date": "2026-12-20",
+  "date": "2026-12-21",
   "ny_date": "2026-12-20",
-  "updated_at": "2026-12-20 | 11:50:13 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
-  "updated_ts": 1797799813,
+  "updated_at": "2026-12-21 | 12:05:13 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "updated_ts": 1797800734,
   "stale_warn_after_sec": 600,
   "session_code": "closed",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "source_health": {
     "finviz_elite": {
-      "status": "idle",
-      "ok": 0,
+      "status": "ok",
+      "ok": 3,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
-      "status": "idle",
-      "ok": 0,
+      "status": "ok",
+      "ok": 3,
       "err": 0,
       "last_error": ""
     },
@@ -58,7 +58,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "11:50:13 PM",
+    "updated_at": "12:05:13 AM",
     "session_code": "closed",
     "source": "بانتظار افتتاح الاثنين 2026-12-21",
     "bullish": [],
@@ -76,7 +76,7 @@
   "ai_history": [],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.2",
-    "updated_at": "2026-12-20 | 11:50:13 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+    "updated_at": "2026-12-21 | 12:05:13 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -101,14 +101,14 @@
     },
     "source_health": {
       "finviz_elite": {
-        "status": "idle",
-        "ok": 0,
+        "status": "ok",
+        "ok": 3,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
-        "status": "idle",
-        "ok": 0,
+        "status": "ok",
+        "ok": 3,
         "err": 0,
         "last_error": ""
       },
@@ -232,6 +232,46 @@
     "near_misses": []
   },
   "news": [
+    {
+      "symbol": "BILL",
+      "exchange": "",
+      "title": "تقوم شركة Halper Sadeh LLC بالتحقيق فيما إذا كانت شركات BILL وSHLS وRSSS وLITE تحصل على صفقات عادلة لمساهميها",
+      "title_en": "Halper Sadeh LLC is Investigating Whether BILL, SHLS, RSSS, LITE are Obtaining Fair Deals for their Shareholders",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-20 | 11:48 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/20/3424831/0/en/halper-sadeh-llc-is-investigating-whether-bill-shls-rsss-lite-are-obtaining-fair-deals-for-their-shareholders.html"
+    },
+    {
+      "symbol": "SMHI",
+      "exchange": "",
+      "title": "تقوم شركة Halper Sadeh LLC بالتحقيق فيما إذا كانت SMHI وRSVR وCRTO وBRZE قد حصلت على صفقات عادلة لمساهميها",
+      "title_en": "Halper Sadeh LLC is Investigating Whether SMHI, RSVR, CRTO, BRZE are Obtaining Fair Deals for their Shareholders",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-20 | 11:45 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/20/3424830/0/en/halper-sadeh-llc-is-investigating-whether-smhi-rsvr-crto-brze-are-obtaining-fair-deals-for-their-shareholders.html"
+    },
+    {
+      "symbol": "COST",
+      "exchange": "",
+      "title": "قال وارن بافيت إن قوة التسعير هي ما يهم أكثر. هذه الأسهم الاستهلاكية الثلاثة لديها الكثير منها.",
+      "title_en": "Warren Buffett Said Pricing Power Is What Matters Most. These 3 Consumer Stocks Have Plenty of It.",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 11:30 PM",
+      "link": "https://www.fool.com/investing/2026/12/20/warren-buffett-said-pricing-power-is-what-matters-most-these-3-consumer-stocks-have-plenty-of-it/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "SMR",
+      "exchange": "",
+      "title": "لقد خسر سهم NuScale حوالي 80٪ في عام 2026. وهذا هو السعر الذي أتوقعه في نهاية عام 2027.",
+      "title_en": "NuScale Stock Has Lost About 80% in 2026. Here's the Price I Expect at the End of 2027.",
+      "sentiment": "negative",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 11:27 PM",
+      "link": "https://www.fool.com/investing/2026/12/20/nuscale-stock-has-lost-about-80-in-2026-here-s-the-price-i-expect-at-the-end-of-2027/?source=iedfolrf0000001"
+    },
     {
       "symbol": "BBW",
       "exchange": "",
@@ -441,53 +481,13 @@
       "publisher": "The Motley Fool",
       "published_at": "2026-12-20 | 08:31 PM",
       "link": "https://www.fool.com/earnings/takeaways/2026/12/20/pics-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "SLND",
-      "exchange": "",
-      "title": "3 أشياء يجب معرفتها عن الربع الثالث في ساوثلاند",
-      "title_en": "3 Things to Know About Southland's Q3",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 08:31 PM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/20/southland-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "POWW",
-      "exchange": "",
-      "title": "3 أشياء يجب معرفتها حول الربع الثاني المالي لشركة Outdoor Holding",
-      "title_en": "3 Things to Know About Outdoor Holding's Fiscal Q2",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 08:30 PM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/20/outdoor-holding-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "CREX",
-      "exchange": "",
-      "title": "3 أشياء يجب معرفتها عن الواقع الإبداعي",
-      "title_en": "3 Things to Know About Creative Realities' Q3",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 08:30 PM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/20/creative-realities-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "MLSS",
-      "exchange": "",
-      "title": "3 أشياء يجب معرفتها حول السؤال الثالث من Milestone Scientific",
-      "title_en": "3 Things to Know About Milestone Scientific's Q3",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 08:30 PM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/20/milestone-scientific-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
     }
   ],
   "ipos": [
     {
       "symbol": "JUNS",
       "company": "Jupiter Neurosciences Inc",
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "priceRange": "السعر الحالي: $3.20",
       "exchange": "إدراج جديد",
       "tv_exchange": "NASDAQ",
@@ -496,7 +496,7 @@
     {
       "symbol": "BDRX",
       "company": "Biodexa Pharmaceuticals Plc ADR",
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "priceRange": "السعر الحالي: $2.27",
       "exchange": "إدراج جديد",
       "tv_exchange": "NASDAQ",
@@ -505,7 +505,7 @@
     {
       "symbol": "BGLC",
       "company": "BioNexus Gene Lab Corp",
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "priceRange": "السعر الحالي: $1.14",
       "exchange": "إدراج جديد",
       "tv_exchange": "NASDAQ",
@@ -514,7 +514,7 @@
     {
       "symbol": "EUDA",
       "company": "Euda Health Holdings Limited",
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "priceRange": "السعر الحالي: $3.91",
       "exchange": "إدراج جديد",
       "tv_exchange": "NASDAQ",
@@ -523,7 +523,7 @@
     {
       "symbol": "NWCL",
       "company": "Newcleo plc",
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "priceRange": "السعر الحالي: $3.55",
       "exchange": "إدراج جديد",
       "tv_exchange": "NASDAQ",
@@ -532,7 +532,7 @@
     {
       "symbol": "TKLF",
       "company": "Tokyo Lifestyle Co Ltd ADR",
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "priceRange": "السعر الحالي: $2.20",
       "exchange": "إدراج جديد",
       "tv_exchange": "NASDAQ",
@@ -541,7 +541,7 @@
     {
       "symbol": "AIFC",
       "company": "AI Financial Corp",
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "priceRange": "السعر الحالي: $2.86",
       "exchange": "إدراج جديد",
       "tv_exchange": "NASDAQ",
@@ -550,7 +550,7 @@
     {
       "symbol": "CNEY",
       "company": "CN Energy Group Inc",
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "priceRange": "السعر الحالي: $4.00",
       "exchange": "إدراج جديد",
       "tv_exchange": "NASDAQ",
@@ -559,7 +559,7 @@
     {
       "symbol": "MOBX",
       "company": "Mobix Labs Inc",
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "priceRange": "السعر الحالي: $1.55",
       "exchange": "إدراج جديد",
       "tv_exchange": "NASDAQ",
@@ -568,7 +568,7 @@
     {
       "symbol": "BGDE",
       "company": "Big Digital Energy Inc",
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "priceRange": "السعر الحالي: $2.81",
       "exchange": "إدراج جديد",
       "tv_exchange": "NASDAQ",
@@ -577,7 +577,7 @@
     {
       "symbol": "CGTL",
       "company": "Creative Global Technology Holdings Ltd",
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "priceRange": "السعر الحالي: $2.08",
       "exchange": "إدراج جديد",
       "tv_exchange": "NASDAQ",
@@ -586,7 +586,7 @@
     {
       "symbol": "FXHO",
       "company": "UTime Ltd",
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "priceRange": "السعر الحالي: $7.18",
       "exchange": "إدراج جديد",
       "tv_exchange": "NASDAQ",
@@ -595,7 +595,7 @@
     {
       "symbol": "ARAI",
       "company": "Arrive AI Inc",
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "priceRange": "السعر الحالي: $2.03",
       "exchange": "إدراج جديد",
       "tv_exchange": "NASDAQ",
@@ -604,7 +604,7 @@
     {
       "symbol": "ZJYL",
       "company": "Jin Medical International Ltd",
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "priceRange": "السعر الحالي: $5.85",
       "exchange": "إدراج جديد",
       "tv_exchange": "NASDAQ",
@@ -613,7 +613,7 @@
     {
       "symbol": "GSHR",
       "company": "Gesher Acquisition Corp II",
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "priceRange": "السعر الحالي: $15.00",
       "exchange": "إدراج جديد",
       "tv_exchange": "NASDAQ",
@@ -622,7 +622,7 @@
     {
       "symbol": "PARA",
       "company": "Parabolic Technologies Inc",
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "priceRange": "السعر الحالي: $2.26",
       "exchange": "إدراج جديد",
       "tv_exchange": "NASDAQ",
@@ -631,7 +631,7 @@
     {
       "symbol": "TRVG",
       "company": "Trivago NV ADR",
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "priceRange": "السعر الحالي: $5.08",
       "exchange": "إدراج جديد",
       "tv_exchange": "NASDAQ",
@@ -640,7 +640,7 @@
     {
       "symbol": "APP",
       "company": "Applovin Corp",
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "priceRange": "أبرز تحرك Nasdaq-100 (9.25%)",
       "exchange": "Nasdaq-100",
       "tv_exchange": "NASDAQ",
@@ -649,7 +649,7 @@
     {
       "symbol": "CRWV",
       "company": "CoreWeave Inc",
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "priceRange": "أبرز تحرك Nasdaq-100 (7.56%)",
       "exchange": "Nasdaq-100",
       "tv_exchange": "NASDAQ",
@@ -658,7 +658,7 @@
     {
       "symbol": "AXON",
       "company": "Axon Enterprise Inc",
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "priceRange": "أبرز تحرك Nasdaq-100 (6.32%)",
       "exchange": "Nasdaq-100",
       "tv_exchange": "NASDAQ",
@@ -667,7 +667,7 @@
     {
       "symbol": "CRWD",
       "company": "Crowdstrike Holdings Inc",
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "priceRange": "أبرز تحرك Nasdaq-100 (5.82%)",
       "exchange": "Nasdaq-100",
       "tv_exchange": "NASDAQ",
@@ -676,7 +676,7 @@
     {
       "symbol": "FTNT",
       "company": "Fortinet Inc",
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "priceRange": "أبرز تحرك Nasdaq-100 (5.76%)",
       "exchange": "Nasdaq-100",
       "tv_exchange": "NASDAQ",
@@ -685,7 +685,7 @@
     {
       "symbol": "RKLB",
       "company": "Rocket Lab Corp",
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "priceRange": "أبرز تحرك Nasdaq-100 (5.60%)",
       "exchange": "Nasdaq-100",
       "tv_exchange": "NASDAQ",
@@ -694,7 +694,7 @@
     {
       "symbol": "TMUS",
       "company": "T-Mobile US Inc",
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "priceRange": "أبرز تحرك Nasdaq-100 (5.42%)",
       "exchange": "Nasdaq-100",
       "tv_exchange": "NASDAQ",
@@ -703,7 +703,7 @@
     {
       "symbol": "PLTR",
       "company": "Palantir Technologies Inc",
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "priceRange": "أبرز تحرك Nasdaq-100 (4.86%)",
       "exchange": "Nasdaq-100",
       "tv_exchange": "NASDAQ",
