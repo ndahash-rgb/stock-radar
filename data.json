@@ -2,21 +2,21 @@
   "acct_engine_version": "v5.2",
   "date": "2026-12-20",
   "ny_date": "2026-12-19",
-  "updated_at": "2026-12-20 | 03:01:19 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
-  "updated_ts": 1797724879,
+  "updated_at": "2026-12-20 | 03:16:19 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "updated_ts": 1797725860,
   "stale_warn_after_sec": 240,
   "session_code": "closed",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "source_health": {
     "finviz_elite": {
-      "status": "idle",
-      "ok": 0,
+      "status": "ok",
+      "ok": 3,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
-      "status": "idle",
-      "ok": 0,
+      "status": "ok",
+      "ok": 3,
       "err": 0,
       "last_error": ""
     },
@@ -53,7 +53,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "03:01:19 AM",
+    "updated_at": "03:16:19 AM",
     "session_code": "closed",
     "source": "بانتظار افتتاح الاثنين 2026-12-21",
     "bullish": [],
@@ -71,7 +71,7 @@
   "ai_history": [],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.2",
-    "updated_at": "2026-12-20 | 03:01:19 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+    "updated_at": "2026-12-20 | 03:16:19 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -96,14 +96,14 @@
     },
     "source_health": {
       "finviz_elite": {
-        "status": "idle",
-        "ok": 0,
+        "status": "ok",
+        "ok": 3,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
-        "status": "idle",
-        "ok": 0,
+        "status": "ok",
+        "ok": 3,
         "err": 0,
         "last_error": ""
       },
@@ -227,6 +227,96 @@
     "near_misses": []
   },
   "news": [
+    {
+      "symbol": "SMHI",
+      "exchange": "",
+      "title": "تنبيه للمالك $: تعلن شركة الدعاوى الجماعية للاندماج والاستحواذ عن إجراء تحقيق بشأن شركة SEACOR Marine Holdings Inc. (رمزها في بورصة نيويورك: SMHI)",
+      "title_en": "$HAREHOLDER ALERT: The M&A Class Action Firm Announces An Investigation of SEACOR Marine Holdings Inc. (NYSE: SMHI)",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-20 | 02:57 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/19/3424796/0/en/hareholder-alert-the-m-a-class-action-firm-announces-an-investigation-of-seacor-marine-holdings-inc-nyse-smhi.html"
+    },
+    {
+      "symbol": "DBCA",
+      "exchange": "",
+      "title": "تنبيه للمالك $: تعلن شركة الدعاوى الجماعية للاندماج والاستحواذ عن إجراء تحقيق في شركة D. Boral Acquisition I Corp. (NASDAQ: DBCA)",
+      "title_en": "$HAREHOLDER ALERT: The M&A Class Action Firm Announces An Investigation of D. Boral Acquisition I Corp. (NASDAQ: DBCA)",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-20 | 02:50 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/19/3424795/0/en/hareholder-alert-the-m-a-class-action-firm-announces-an-investigation-of-d-boral-acquisition-i-corp-nasdaq-dbca.html"
+    },
+    {
+      "symbol": "INOD",
+      "exchange": "",
+      "title": "إينود رون, الشركة الرائدة في شركة دين للهواتف المحمولة في برمودا تنضم إلى الشركات الصغيرة, شركة كورة للتسويق Innodata Inc. هاموند هارون هو العمل في اللغة اليهودية بنييروت -",
+      "title_en": "INOD רוזן, משרד עורכי דין מובילים ברמה הארצית להגנה על זכויות משקיעים, קורא למשקיעי Innodata Inc. להבטיח ייצוג משפטי לפני המועד האחרון החשוב בתביעה ייצוגית בניירות ערך -",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-20 | 02:43 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/19/3424793/673/he/inod-%D7%A8%D7%95%D7%96%D7%9F-%D7%9E%D7%A9%D7%A8%D7%93-%D7%A2%D7%95%D7%A8%D7%9B%D7%99-%D7%93%D7%99%D7%9F-%D7%9E%D7%95%D7%91%D7%99%D7%9C%D7%99%D7%9D-%D7%91%D7%A8%D7%9E%D7%94-%D7%94%D7%90%D7%A8%D7%A6%D7%99%D7%AA-%D7%9C%D7%94%D7%92%D7%A0%D7%94-%D7%A2%D7%9C-%D7%96%D7%9B%D7%95%D7%99%D7%95%D7%AA-%D7%9E%D7%A9%D7%A7%D7%99%D7%A2%D7%99%D7%9D-%D7%A7%D7%95%D7%A8%D7%90-%D7%9C%D7%9E%D7%A9%D7%A7%D7%99%D7%A2%D7%99-innodata-inc-%D7%9C%D7%94%D7%91%D7%98%D7%99%D7%97-%D7%99%D7%99%D7%A6%D7%95%D7%92-%D7%9E%D7%A9%D7%A4%D7%98%D7%99-%D7%9C%D7%A4%D7%A0%D7%99-%D7%94%D7%9E%D7%95%D7%A2%D7%93-%D7%94%D7%90%D7%97%D7%A8%D7%95%D7%9F-%D7%94%D7%97%D7%A9%D7%95%D7%91-%D7%91%D7%AA%D7%91%D7%99%D7%A2%D7%94-%D7%99%D7%99%D7%A6%D7%95%D7%92%D7%99%D7%AA-%D7%91%D7%A0%D7%99%D7%99%D7%A8%D7%95%D7%AA-%D7%A2%D7%A8%D7%9A.html"
+    },
+    {
+      "symbol": "INOD",
+      "exchange": "",
+      "title": "روزن، محامي حقوق المستثمر المصنف على المستوى الوطني، يشجع مستثمري شركة Innodata Inc. على الحصول على المشورة قبل الموعد النهائي المهم في الدعوى الجماعية للأوراق المالية - INOD",
+      "title_en": "ROSEN, NATIONALLY RANKED INVESTOR RIGHTS ATTORNEYS, Encourages Innodata Inc. Investors to Secure Counsel Before Important Deadline in Securities Class Action Lawsuit - INOD",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-20 | 02:43 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/19/3424794/673/en/rosen-nationally-ranked-investor-rights-attorneys-encourages-innodata-inc-investors-to-secure-counsel-before-important-deadline-in-securities-class-action-lawsuit-inod.html"
+    },
+    {
+      "symbol": "INTC",
+      "exchange": "",
+      "title": "ارتفع سهم Intel بنسبة 15٪ تقريبًا في 3 أيام. وهنا حيث أقف عليه الآن.",
+      "title_en": "Intel Stock Has Rallied About 15% in 3 Days. Here's Where I Stand on It Now.",
+      "sentiment": "negative",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 02:41 AM",
+      "link": "https://www.fool.com/investing/2026/12/19/intel-stock-has-rallied-about-15-in-3-days-here-s-where-i-stand-on-it-now/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "AVGO",
+      "exchange": "",
+      "title": "أسهم أشباه الموصلات رخيصة تاريخيا. فيما يلي أفضل 5 سيارات للشراء لعام 2027، وفقًا لمحللي وول ستريت المختارين.",
+      "title_en": "Semiconductor Stocks Are Historically Cheap. Here Are the Top 5 to Buy for 2027, According to Select Wall Street Analysts.",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 02:30 AM",
+      "link": "https://www.fool.com/investing/2026/12/19/semiconductor-stocks-are-historically-cheap-here-are-the-top-5-to-buy-for-2027-according-to-select-wall-street-analysts/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "PPLI",
+      "exchange": "",
+      "title": "People Incorporated: 3 نصائح رئيسية للمستثمرين على المدى الطويل",
+      "title_en": "People Incorporated: 3 Key Takeaways for Long-Term Investors",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 02:25 AM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/19/people-incorporated-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "TSLA",
+      "exchange": "",
+      "title": "هل اشتريت أسهم Tesla من أجل اندماج SpaceX؟ إليك الخيارات الثلاثة المتاحة لك الآن.",
+      "title_en": "Bought Tesla Stock for the SpaceX Merger? Here Are Your 3 Options Now.",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 02:15 AM",
+      "link": "https://www.fool.com/investing/2026/12/19/bought-tesla-stock-for-the-spacex-merger-here-are-your-3-options-now/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "PLTR",
+      "exchange": "NASDAQ",
+      "title": "عاد سهم Palantir إلى حيث بدأ في عام 2026. لكن أعمالها لم تعد كذلك.",
+      "title_en": "Palantir's Stock Is Back Where It Started 2026. Its Business Isn't.",
+      "sentiment": "negative",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 02:04 AM",
+      "link": "https://www.fool.com/investing/2026/12/19/palantir-stock-back-where-it-started-2026-business-isnt/?source=iedfolrf0000001"
+    },
     {
       "symbol": "YSS",
       "exchange": "",
@@ -376,96 +466,6 @@
       "publisher": "The Motley Fool",
       "published_at": "2026-12-19 | 10:45 PM",
       "link": "https://www.fool.com/investing/2026/12/19/coca-cola-stock-has-survived-every-crash-since-1919-here-s-how-it-held-up-in-the-last-3/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "ROC",
-      "exchange": "",
-      "title": "3 رؤى أساسية يجب على المستثمرين معرفتها حول أسهم الحوسبة ذات المرتبة الأولى",
-      "title_en": "3 Key Insights Investors Should Know About Rank One Computing Stock",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 10:41 PM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/19/3-key-insights-investors-should-know-about-rank-one-computing-stock/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "JBL",
-      "exchange": "",
-      "title": "لماذا ارتفع سهم جابيل بنسبة 34.3% هذا الأسبوع؟",
-      "title_en": "Why Jabil Stock Surged 34.3% This Week",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 10:33 PM",
-      "link": "https://www.fool.com/coverage/market-movers/2026/12/19/why-jabil-stock-surged-34-3-this-week/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "NFLX",
-      "exchange": "",
-      "title": "قامت Netflix للتو برهان بقيمة 4 مليارات دولار. وإليك لماذا يمكن أن تؤتي ثمارها وقتًا طويلاً",
-      "title_en": "Netflix Just Made a $4 Billion Bet. Here's Why It Could Pay Off Big Time",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 10:30 PM",
-      "link": "https://www.fool.com/investing/2026/12/19/netflix-just-made-a-usd4-billion-bet-here-s-why-it-could-pay-off-big-time/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "FOA",
-      "exchange": "",
-      "title": "تمويل أمريكا: 3 وجبات رئيسية للمستثمرين على المدى الطويل",
-      "title_en": "Finance of America: 3 Key Takeaways for Long-Term Investors",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 10:20 PM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/19/finance-of-america-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "MGNI",
-      "exchange": "",
-      "title": "Magnite vs. Pinterest: إليك مخزون الوسائط الذي يجب شراؤه لعام 2027",
-      "title_en": "Magnite vs. Pinterest: Here's the Media Stock to Buy for 2027",
-      "sentiment": "negative",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 10:11 PM",
-      "link": "https://www.fool.com/coverage/better-buy/2026/12/19/magnite-vs-pinterest-here-s-the-media-stock-to-buy-for-2027/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "NKE",
-      "exchange": "",
-      "title": "قبل 32 عامًا، أوضح وارن بافيت سبب عدم شراء أسهم شركة Nike. ولا يزال هذا المنطق قائما حتى اليوم.",
-      "title_en": "32 Years Ago, Warren Buffett Explained Why He Wouldn't Buy Nike Stock. That Logic Still Holds Today.",
-      "sentiment": "negative",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 10:02 PM",
-      "link": "https://www.fool.com/investing/2026/12/19/32-years-ago-warren-buffett-explained-why-he-wouldn-t-buy-nike-stock-that-logic-still-holds-today/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "AMZN",
-      "exchange": "",
-      "title": "إذا كنت قد استثمرت 10000 دولار في أسهم أمازون قبل 20 عامًا، فإليك المبلغ الذي كنت ستحصل عليه اليوم",
-      "title_en": "If You Had Invested $10,000 in Amazon Stock 20 Years Ago, Here's How Much You'd Have Today",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 10:02 PM",
-      "link": "https://www.fool.com/investing/2026/12/19/if-invested-usd10000-amazon-stock-20-years-ago-how-much-today/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "XYZ",
-      "exchange": "",
-      "title": "الكتلة: 3 نقاط رئيسية للمستثمرين على المدى الطويل",
-      "title_en": "Block: 3 Key Takeaways for Long-Term Investors",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 09:53 PM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/19/block-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "BE",
-      "exchange": "",
-      "title": "هل يجب عليك بيع أسهم Bloom Energy بعد قفزة هذا الأسبوع؟",
-      "title_en": "Should You Sell Bloom Energy Stock After This Week's Jump?",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-19 | 09:53 PM",
-      "link": "https://www.fool.com/investing/2026/12/19/should-you-sell-bloom-energy-stock-after-this-week-s-jump/?source=iedfolrf0000001"
     }
   ],
   "ipos": [
