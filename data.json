@@ -2,21 +2,21 @@
   "acct_engine_version": "v5.2",
   "date": "2026-12-20",
   "ny_date": "2026-12-20",
-  "updated_at": "2026-12-20 | 12:56:08 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
-  "updated_ts": 1797760568,
+  "updated_at": "2026-12-20 | 01:11:08 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "updated_ts": 1797761547,
   "stale_warn_after_sec": 240,
   "session_code": "closed",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "source_health": {
     "finviz_elite": {
-      "status": "idle",
-      "ok": 0,
+      "status": "ok",
+      "ok": 3,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
-      "status": "idle",
-      "ok": 0,
+      "status": "ok",
+      "ok": 3,
       "err": 0,
       "last_error": ""
     },
@@ -53,7 +53,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "12:56:08 PM",
+    "updated_at": "01:11:08 PM",
     "session_code": "closed",
     "source": "بانتظار افتتاح الاثنين 2026-12-21",
     "bullish": [],
@@ -71,7 +71,7 @@
   "ai_history": [],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.2",
-    "updated_at": "2026-12-20 | 12:56:08 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+    "updated_at": "2026-12-20 | 01:11:08 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -96,14 +96,14 @@
     },
     "source_health": {
       "finviz_elite": {
-        "status": "idle",
-        "ok": 0,
+        "status": "ok",
+        "ok": 3,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
-        "status": "idle",
-        "ok": 0,
+        "status": "ok",
+        "ok": 3,
         "err": 0,
         "last_error": ""
       },
@@ -227,6 +227,46 @@
     "near_misses": []
   },
   "news": [
+    {
+      "symbol": "BRK.A",
+      "exchange": "",
+      "title": "إذا انهار سوق الأسهم، قال وارن بافيت إن هذه هي أذكى خطوة يمكن للمستثمرين القيام بها",
+      "title_en": "If the Stock Market Crashes, Warren Buffett Said This Is the Smartest Move Investors Can Make",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 12:45 PM",
+      "link": "https://www.fool.com/investing/2026/12/20/stock-market-crash-warren-buffett-smartest-move-investors-make/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "NVDA",
+      "exchange": "",
+      "title": "تصدر سوق الأوراق المالية تحذيرًا لم يتم رؤيته إلا مرتين خلال 155 عامًا. يقول التاريخ أن هذا ما ستفعله الأسهم في عام 2027.",
+      "title_en": "The Stock Market Is Flashing a Warning Seen Only 2 Times in 155 Years. History Says This Is What Stocks Do in 2027.",
+      "sentiment": "negative",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 12:45 PM",
+      "link": "https://www.fool.com/investing/2026/12/20/the-stock-market-is-flashing-a-warning-seen-only-2-times-in-155-years-history-says-this-is-what-stocks-do-in-2027/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "MU",
+      "exchange": "",
+      "title": "هل يجب عليك شراء أسهم Micron Technology بينما تكون قيمتها أقل من 1000 دولار؟",
+      "title_en": "Should You Buy Micron Technology Stock While It's Below $1,000?",
+      "sentiment": "negative",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 12:31 PM",
+      "link": "https://www.fool.com/investing/2026/12/20/should-you-buy-micron-technology-stock-while-below-usd1-000/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "KO",
+      "exchange": "",
+      "title": "3 أسهم أرباح للشراء في ديسمبر والاحتفاظ بها إلى الأبد",
+      "title_en": "3 Dividend Stocks to Buy in December and Hold Forever",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 12:06 PM",
+      "link": "https://www.fool.com/investing/2026/12/20/3-dividend-stocks-to-buy-in-december-and-hold-forever/?source=iedfolrf0000001"
+    },
     {
       "symbol": "NVDA",
       "exchange": "",
@@ -436,46 +476,6 @@
       "publisher": "GlobeNewswire Inc.",
       "published_at": "2026-12-20 | 03:19 AM",
       "link": "https://www.globenewswire.com/news-release/2026/12/20/3424801/0/en/act-now-the-m-a-class-action-firm-continues-to-investigate-the-merger-shls-rsss-bill-and-lite-is-it-a-fair-deal-for-you.html"
-    },
-    {
-      "symbol": "RSVR",
-      "exchange": "",
-      "title": "تنبيه للمالك $: تعلن شركة الدعاوى الجماعية لعمليات الاندماج والاستحواذ عن إجراء تحقيق بشأن شركة Reservoir Media, Inc. (NASDAQ: RSVR)",
-      "title_en": "$HAREHOLDER ALERT: The M&A Class Action Firm Announces An Investigation of Reservoir Media, Inc. (NASDAQ: RSVR)",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-20 | 03:11 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/20/3424800/0/en/hareholder-alert-the-m-a-class-action-firm-announces-an-investigation-of-reservoir-media-inc-nasdaq-rsvr.html"
-    },
-    {
-      "symbol": "CRTO",
-      "exchange": "",
-      "title": "تنبيه للمساهمين $: تعلن شركة الدعاوى الجماعية للاندماج والاستحواذ عن إجراء تحقيق بشأن Criteo S.A. (NASDAQ: CRTO)",
-      "title_en": "$HAREHOLDER ALERT: The M&A Class Action Firm Announces An Investigation of Criteo S.A. (NASDAQ: CRTO)",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-20 | 03:07 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/20/3424799/0/en/hareholder-alert-the-m-a-class-action-firm-announces-an-investigation-of-criteo-s-a-nasdaq-crto.html"
-    },
-    {
-      "symbol": "CSAI",
-      "exchange": "",
-      "title": "تنبيه $HAREHOLDER: تعلن شركة الدعاوى الجماعية M&A عن إجراء تحقيق في Cloudastructure, Inc. (NASDAQ: CSAI)",
-      "title_en": "$HAREHOLDER ALERT: The M&A Class Action Firm Announces An Investigation of Cloudastructure, Inc. (NASDAQ: CSAI)",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-20 | 03:03 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/20/3424798/0/en/hareholder-alert-the-m-a-class-action-firm-announces-an-investigation-of-cloudastructure-inc-nasdaq-csai.html"
-    },
-    {
-      "symbol": "TENX",
-      "exchange": "",
-      "title": "الموعد النهائي المهم لـ TENX: تشجع شركة ROSEN، وهي شركة محاماة رائدة، مستثمري شركة Tenax Therapeutics, Inc. على الحصول على المشورة قبل الموعد النهائي المهم في 28 ديسمبر في دعوى جماعية للأوراق المالية - TENX",
-      "title_en": "TENX IMPORTANT DEADLINE: ROSEN, A LEADING LAW FIRM, Encourages Tenax Therapeutics, Inc. Investors to Secure Counsel Before Important December 28 Deadline in Securities Class Action - TENX",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-20 | 03:01 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/20/3424797/673/en/tenx-important-deadline-rosen-a-leading-law-firm-encourages-tenax-therapeutics-inc-investors-to-secure-counsel-before-important-december-28-deadline-in-securities-class-action-tenx.html"
     }
   ],
   "ipos": [
