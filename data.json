@@ -2,23 +2,23 @@
   "acct_engine_version": "v5.2",
   "date": "2026-12-20",
   "ny_date": "2026-12-20",
-  "updated_at": "2026-12-20 | 09:00:36 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
-  "updated_ts": 1797746526,
+  "updated_at": "2026-12-20 | 09:17:06 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+  "updated_ts": 1797747426,
   "stale_warn_after_sec": 240,
   "session_code": "closed",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "source_health": {
     "finviz_elite": {
-      "status": "ok",
-      "ok": 3,
+      "status": "idle",
+      "ok": 0,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
-      "status": "degraded",
-      "ok": 3,
-      "err": 1,
-      "last_error": "HTTPSConnectionPool(host='api.polygon.io', port=443): Read timed out. (read timeout=12)"
+      "status": "idle",
+      "ok": 0,
+      "err": 0,
+      "last_error": ""
     },
     "yahoo_yf": {
       "status": "idle",
@@ -53,7 +53,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "09:00:36 AM",
+    "updated_at": "09:17:06 AM",
     "session_code": "closed",
     "source": "بانتظار افتتاح الاثنين 2026-12-21",
     "bullish": [],
@@ -71,7 +71,7 @@
   "ai_history": [],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.2",
-    "updated_at": "2026-12-20 | 09:00:36 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+    "updated_at": "2026-12-20 | 09:17:06 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -96,16 +96,16 @@
     },
     "source_health": {
       "finviz_elite": {
-        "status": "ok",
-        "ok": 3,
+        "status": "idle",
+        "ok": 0,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
-        "status": "degraded",
-        "ok": 3,
-        "err": 1,
-        "last_error": "HTTPSConnectionPool(host='api.polygon.io', port=443): Read timed out. (read timeout=12)"
+        "status": "idle",
+        "ok": 0,
+        "err": 0,
+        "last_error": ""
       },
       "yahoo_yf": {
         "status": "idle",
