@@ -2,21 +2,21 @@
   "acct_engine_version": "v5.2",
   "date": "2026-12-20",
   "ny_date": "2026-12-20",
-  "updated_at": "2026-12-20 | 11:53:32 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
-  "updated_ts": 1797756812,
+  "updated_at": "2026-12-20 | 12:08:32 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "updated_ts": 1797757792,
   "stale_warn_after_sec": 240,
   "session_code": "closed",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "source_health": {
     "finviz_elite": {
-      "status": "idle",
-      "ok": 0,
+      "status": "ok",
+      "ok": 3,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
-      "status": "idle",
-      "ok": 0,
+      "status": "ok",
+      "ok": 3,
       "err": 0,
       "last_error": ""
     },
@@ -53,7 +53,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "11:53:32 AM",
+    "updated_at": "12:08:32 PM",
     "session_code": "closed",
     "source": "بانتظار افتتاح الاثنين 2026-12-21",
     "bullish": [],
@@ -71,7 +71,7 @@
   "ai_history": [],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.2",
-    "updated_at": "2026-12-20 | 11:53:32 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+    "updated_at": "2026-12-20 | 12:08:32 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -96,14 +96,14 @@
     },
     "source_health": {
       "finviz_elite": {
-        "status": "idle",
-        "ok": 0,
+        "status": "ok",
+        "ok": 3,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
-        "status": "idle",
-        "ok": 0,
+        "status": "ok",
+        "ok": 3,
         "err": 0,
         "last_error": ""
       },
@@ -227,6 +227,56 @@
     "near_misses": []
   },
   "news": [
+    {
+      "symbol": "NVDA",
+      "exchange": "",
+      "title": "هذا هو سعر سهم Nvidia الذي أتوقعه عند انتهاء عام 2031",
+      "title_en": "Here's the Nvidia Stock Price I Expect When 2031 Ends",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 11:45 AM",
+      "link": "https://www.fool.com/investing/2026/12/20/here-s-the-nvidia-stock-price-i-expect-when-2031-ends/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "AMZN",
+      "exchange": "",
+      "title": "2 من أسهم التجارة الإلكترونية التي لا تحتاج إلى تفكير يمكن شراؤها بقبضة اليد قبل عام 2027",
+      "title_en": "2 No-Brainer E-Commerce Stocks to Buy Hand Over Fist Before 2027",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 11:40 AM",
+      "link": "https://www.fool.com/investing/2026/12/20/2-no-brainer-e-commerce-stocks-to-buy-hand-over-fist-before-2027/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "PG",
+      "exchange": "",
+      "title": "لقد قام ملك توزيع الأرباح هذا برفع عوائده كل عام منذ عام 1956. وإليك السبب وراء كونه لا يزال يستحق التملك.",
+      "title_en": "This Dividend King Has Raised Its Payout Every Year Since 1956. Here's Why It's Still Worth Owning.",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 11:40 AM",
+      "link": "https://www.fool.com/investing/2026/12/20/this-dividend-king-has-raised-its-payout-every-year-since-1956-here-s-why-it-s-still-worth-owning/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "NVDA",
+      "exchange": "",
+      "title": "توقف عن توقع سنة متوسطة من مؤشر S&P 500",
+      "title_en": "Stop Expecting an Average Year From the S&P 500",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 11:40 AM",
+      "link": "https://www.fool.com/investing/2026/12/20/stop-expecting-an-average-year-from-the-s-and-p-500/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "GS",
+      "exchange": "",
+      "title": "سيسيطر الديمقراطيون على الكونجرس في الثالث من كانون الثاني (يناير). يقول التاريخ إن الأسهم فعلت ذلك بعد كل منتصف المدة منذ عام 1950 - مع صيد واحد.",
+      "title_en": "Democrats Take Control of Congress on Jan. 3. History Says Stocks Have Done This After Every Midterm Since 1950 — With 1 Catch.",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 11:18 AM",
+      "link": "https://www.fool.com/investing/2026/12/20/democrats-take-control-of-congress-on-jan-3-history-says-stocks-have-done-this-after-every-midterm-since-1946-with-1-catch/?source=iedfolrf0000001"
+    },
     {
       "symbol": "SOFI",
       "exchange": "",
@@ -426,56 +476,6 @@
       "publisher": "GlobeNewswire Inc.",
       "published_at": "2026-12-20 | 03:01 AM",
       "link": "https://www.globenewswire.com/news-release/2026/12/20/3424797/673/en/tenx-important-deadline-rosen-a-leading-law-firm-encourages-tenax-therapeutics-inc-investors-to-secure-counsel-before-important-december-28-deadline-in-securities-class-action-tenx.html"
-    },
-    {
-      "symbol": "SMHI",
-      "exchange": "",
-      "title": "تنبيه للمالك $: تعلن شركة الدعاوى الجماعية للاندماج والاستحواذ عن إجراء تحقيق بشأن شركة SEACOR Marine Holdings Inc. (رمزها في بورصة نيويورك: SMHI)",
-      "title_en": "$HAREHOLDER ALERT: The M&A Class Action Firm Announces An Investigation of SEACOR Marine Holdings Inc. (NYSE: SMHI)",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-20 | 02:57 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/19/3424796/0/en/hareholder-alert-the-m-a-class-action-firm-announces-an-investigation-of-seacor-marine-holdings-inc-nyse-smhi.html"
-    },
-    {
-      "symbol": "DBCA",
-      "exchange": "",
-      "title": "تنبيه للمالك $: تعلن شركة الدعاوى الجماعية للاندماج والاستحواذ عن إجراء تحقيق في شركة D. Boral Acquisition I Corp. (NASDAQ: DBCA)",
-      "title_en": "$HAREHOLDER ALERT: The M&A Class Action Firm Announces An Investigation of D. Boral Acquisition I Corp. (NASDAQ: DBCA)",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-20 | 02:50 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/19/3424795/0/en/hareholder-alert-the-m-a-class-action-firm-announces-an-investigation-of-d-boral-acquisition-i-corp-nasdaq-dbca.html"
-    },
-    {
-      "symbol": "INOD",
-      "exchange": "",
-      "title": "إينود رون, الشركة الرائدة في شركة دين للهواتف المحمولة في برمودا تنضم إلى الشركات الصغيرة, شركة كورة للتسويق Innodata Inc. هاموند هارون هو العمل في اللغة اليهودية بنييروت -",
-      "title_en": "INOD רוזן, משרד עורכי דין מובילים ברמה הארצית להגנה על זכויות משקיעים, קורא למשקיעי Innodata Inc. להבטיח ייצוג משפטי לפני המועד האחרון החשוב בתביעה ייצוגית בניירות ערך -",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-20 | 02:43 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/19/3424793/673/he/inod-%D7%A8%D7%95%D7%96%D7%9F-%D7%9E%D7%A9%D7%A8%D7%93-%D7%A2%D7%95%D7%A8%D7%9B%D7%99-%D7%93%D7%99%D7%9F-%D7%9E%D7%95%D7%91%D7%99%D7%9C%D7%99%D7%9D-%D7%91%D7%A8%D7%9E%D7%94-%D7%94%D7%90%D7%A8%D7%A6%D7%99%D7%AA-%D7%9C%D7%94%D7%92%D7%A0%D7%94-%D7%A2%D7%9C-%D7%96%D7%9B%D7%95%D7%99%D7%95%D7%AA-%D7%9E%D7%A9%D7%A7%D7%99%D7%A2%D7%99%D7%9D-%D7%A7%D7%95%D7%A8%D7%90-%D7%9C%D7%9E%D7%A9%D7%A7%D7%99%D7%A2%D7%99-innodata-inc-%D7%9C%D7%94%D7%91%D7%98%D7%99%D7%97-%D7%99%D7%99%D7%A6%D7%95%D7%92-%D7%9E%D7%A9%D7%A4%D7%98%D7%99-%D7%9C%D7%A4%D7%A0%D7%99-%D7%94%D7%9E%D7%95%D7%A2%D7%93-%D7%94%D7%90%D7%97%D7%A8%D7%95%D7%9F-%D7%94%D7%97%D7%A9%D7%95%D7%91-%D7%91%D7%AA%D7%91%D7%99%D7%A2%D7%94-%D7%99%D7%99%D7%A6%D7%95%D7%92%D7%99%D7%AA-%D7%91%D7%A0%D7%99%D7%99%D7%A8%D7%95%D7%AA-%D7%A2%D7%A8%D7%9A.html"
-    },
-    {
-      "symbol": "INOD",
-      "exchange": "",
-      "title": "روزن، محامي حقوق المستثمر المصنف على المستوى الوطني، يشجع مستثمري شركة Innodata Inc. على الحصول على المشورة قبل الموعد النهائي المهم في الدعوى الجماعية للأوراق المالية - INOD",
-      "title_en": "ROSEN, NATIONALLY RANKED INVESTOR RIGHTS ATTORNEYS, Encourages Innodata Inc. Investors to Secure Counsel Before Important Deadline in Securities Class Action Lawsuit - INOD",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-20 | 02:43 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/19/3424794/673/en/rosen-nationally-ranked-investor-rights-attorneys-encourages-innodata-inc-investors-to-secure-counsel-before-important-deadline-in-securities-class-action-lawsuit-inod.html"
-    },
-    {
-      "symbol": "INTC",
-      "exchange": "",
-      "title": "ارتفع سهم Intel بنسبة 15٪ تقريبًا في 3 أيام. وهنا حيث أقف عليه الآن.",
-      "title_en": "Intel Stock Has Rallied About 15% in 3 Days. Here's Where I Stand on It Now.",
-      "sentiment": "negative",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 02:41 AM",
-      "link": "https://www.fool.com/investing/2026/12/19/intel-stock-has-rallied-about-15-in-3-days-here-s-where-i-stand-on-it-now/?source=iedfolrf0000001"
     }
   ],
   "ipos": [
