@@ -2,21 +2,21 @@
   "acct_engine_version": "v5.2",
   "date": "2026-12-20",
   "ny_date": "2026-12-20",
-  "updated_at": "2026-12-20 | 10:50:59 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
-  "updated_ts": 1797753059,
+  "updated_at": "2026-12-20 | 11:05:59 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "updated_ts": 1797754035,
   "stale_warn_after_sec": 240,
   "session_code": "closed",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "source_health": {
     "finviz_elite": {
-      "status": "idle",
-      "ok": 0,
+      "status": "ok",
+      "ok": 3,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
-      "status": "idle",
-      "ok": 0,
+      "status": "ok",
+      "ok": 3,
       "err": 0,
       "last_error": ""
     },
@@ -53,7 +53,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "10:50:59 AM",
+    "updated_at": "11:05:59 AM",
     "session_code": "closed",
     "source": "بانتظار افتتاح الاثنين 2026-12-21",
     "bullish": [],
@@ -71,7 +71,7 @@
   "ai_history": [],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.2",
-    "updated_at": "2026-12-20 | 10:50:59 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+    "updated_at": "2026-12-20 | 11:05:59 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -96,14 +96,14 @@
     },
     "source_health": {
       "finviz_elite": {
-        "status": "idle",
-        "ok": 0,
+        "status": "ok",
+        "ok": 3,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
-        "status": "idle",
-        "ok": 0,
+        "status": "ok",
+        "ok": 3,
         "err": 0,
         "last_error": ""
       },
@@ -227,6 +227,16 @@
     "near_misses": []
   },
   "news": [
+    {
+      "symbol": "SOFI",
+      "exchange": "",
+      "title": "التنبؤ: هذا هو المكان الذي سيكون عليه مخزون SoFi في عام 2031 إذا حقق أهداف الإدارة",
+      "title_en": "Prediction: Here's Where SoFi Stock Will Be in 2031 if It Hits Management's Targets",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-20 | 10:30 AM",
+      "link": "https://www.fool.com/investing/2026/12/20/prediction-here-s-where-sofi-stock-will-be-in-2031-if-it-hits-management-s-targets/?source=iedfolrf0000001"
+    },
     {
       "symbol": "BKD",
       "exchange": "",
@@ -466,16 +476,6 @@
       "publisher": "The Motley Fool",
       "published_at": "2026-12-20 | 02:41 AM",
       "link": "https://www.fool.com/investing/2026/12/19/intel-stock-has-rallied-about-15-in-3-days-here-s-where-i-stand-on-it-now/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "AVGO",
-      "exchange": "",
-      "title": "أسهم أشباه الموصلات رخيصة تاريخيا. فيما يلي أفضل 5 سيارات للشراء لعام 2027، وفقًا لمحللي وول ستريت المختارين.",
-      "title_en": "Semiconductor Stocks Are Historically Cheap. Here Are the Top 5 to Buy for 2027, According to Select Wall Street Analysts.",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 02:30 AM",
-      "link": "https://www.fool.com/investing/2026/12/19/semiconductor-stocks-are-historically-cheap-here-are-the-top-5-to-buy-for-2027-according-to-select-wall-street-analysts/?source=iedfolrf0000001"
     }
   ],
   "ipos": [
