@@ -702,10 +702,7 @@
         <label>GitHub Fine-Grained Token (اختياري):
           <input type="password" id="cfg-token" class="search-input" style="width:100%;margin-top:4px;text-transform:none;" placeholder="github_pat_..." />
         </label>
-        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;color:var(--txt-sub);">
-          <input type="checkbox" id="cfg-persist-local" />
-          <span>تذكّر التوكن على هذا الجهاز الشخصي فقط (<code>localStorage</code>)</span>
-        </label>
+        <div style="color:var(--txt-sub);font-size:0.8rem;">🔐 يُحفظ التوكن لهذه الجلسة فقط (<code>sessionStorage</code>) ويُمسح عند إغلاق التبويب. استخدم توكن Fine-Grained مقصوراً على هذا المستودع بصلاحية Actions فقط.</div>
         <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:6px;">
           <button type="button" class="btn btn-primary" id="btn-save-settings">حفظ الإعدادات</button>
         </div>
@@ -938,6 +935,17 @@
         .replace(/"/g, '&quot;');
     }
 
+    // روابط خارجية آمنة: http/https فقط (يمنع javascript: و data: القادمة من مصادر الأخبار)
+    function safeUrl(u) {
+      const raw = String(u ?? '').trim();
+      if (!raw) return '#';
+      try {
+        const parsed = new URL(raw, window.location.href);
+        if (parsed.protocol === 'https:' || parsed.protocol === 'http:') return esc(parsed.href);
+      } catch (e) {}
+      return '#';
+    }
+
     function fmtSignedPct(v, digits) {
       const n = Number(v || 0);
       const d = digits === undefined ? 1 : digits;
@@ -971,8 +979,10 @@
       window.__toastTimer = setTimeout(function () { b.style.display = 'none'; }, 4200);
     }
 
+    // التوكن لا يُحفظ أبداً في localStorage: نطاق github.io مشترك بين كل صفحات الحساب
+    try { localStorage.removeItem(SCOPED_TOKEN_KEY); } catch (e) {}
     function getStoredToken() {
-      return (sessionStorage.getItem(SCOPED_TOKEN_KEY) || localStorage.getItem(SCOPED_TOKEN_KEY) || '').trim();
+      return (sessionStorage.getItem(SCOPED_TOKEN_KEY) || '').trim();
     }
     function getStoredRepo() {
       return (localStorage.getItem(SCOPED_REPO_KEY) || 'ndahash-rgb/stock-radar').trim();
@@ -1142,7 +1152,7 @@
         return;
       }
       const sessCode = appData.session_code || (String(appData.session || '').indexOf('مغلق') !== -1 ? 'closed' : 'regular');
-      const warnLim = Number(appData.stale_warn_after_sec || 240);
+      const warnLim = Number(appData.stale_warn_after_sec || 600);
       const updTs = Number(appData.updated_ts || 0);
       const ageSec = updTs > 0 ? Math.max(0, Math.floor(Date.now() / 1000 - updTs)) : 0;
 
@@ -1197,10 +1207,11 @@
     function estimateSlippagePct(h) {
       if (!applySlippage) return 0.0;
       const px = Number(h.ref_price || h.entry || h.signal_price || 1.5);
-      // سبريد وانزلاق وعمولة واقعية ذهاباً وإياباً لأسهم السمول والمايكرو-كاب
-      if (px > 0 && px < 1.0) return 1.6;
-      if (px <= 3.0) return 0.9;
-      return 0.5;
+      const scfg = (appData && appData.slippage_config) || {};
+      // سبريد وانزلاق وعمولة واقعية ذهاباً وإياباً من مصدر الحقيقة الموحد (slippage_config)
+      if (px > 0 && px < 1.0) return Number(scfg.under_1_usd_pct ?? 1.6);
+      if (px <= 3.0) return Number(scfg.from_1_to_3_usd_pct ?? 0.9);
+      return Number(scfg.above_3_usd_pct ?? 0.5);
     }
 
     function effectiveChangePct(h) {
@@ -1404,7 +1415,7 @@
         newsHtml += '<div class="card-news">';
         nList.forEach(function (n) {
           const sCls = n.sentiment === 'positive' ? 'sent-positive' : (n.sentiment === 'negative' ? 'sent-negative' : 'sent-neutral');
-          newsHtml += '<div class="news-mini-item"><span class="sent-dot ' + sCls + '"></span><div><a href="' + esc(n.link || '#') + '" target="_blank" rel="noopener" style="color:var(--txt-sub)">' + esc(n.title) + '</a></div></div>';
+          newsHtml += '<div class="news-mini-item"><span class="sent-dot ' + sCls + '"></span><div><a href="' + safeUrl(n.link) + '" target="_blank" rel="noopener" style="color:var(--txt-sub)">' + esc(n.title) + '</a></div></div>';
         });
         newsHtml += '</div>';
       }
@@ -2003,7 +2014,7 @@
               (isTicker ? '<a href="#" data-inspect="' + esc(tvQualifiedSymbol(n.symbol, n.exchange)) + '" class="version-pill" style="font-size:0.8rem;">' + sym + ' 📈</a>' : '<span class="version-pill">' + sym + '</span>') +
               '<span class="st-pill ' + pillCls + '">' + pillTxt + '</span>' +
             '</div>' +
-            '<a href="' + esc(n.link || '#') + '" target="_blank" rel="noopener" style="font-weight:800;font-size:0.95rem;color:var(--txt-main);">' + esc(n.title) + '</a>' +
+            '<a href="' + safeUrl(n.link) + '" target="_blank" rel="noopener" style="font-weight:800;font-size:0.95rem;color:var(--txt-main);">' + esc(n.title) + '</a>' +
             '<div style="display:flex;justify-content:space-between;font-size:0.75rem;color:var(--txt-muted);margin-top:auto;">' +
               '<span>' + esc(n.publisher || '') + '</span><span>' + esc(n.published_at || '') + '</span>' +
             '</div>' +
@@ -2339,7 +2350,6 @@
       document.getElementById('cfg-repo').value = getStoredRepo();
       document.getElementById('cfg-workflow').value = getStoredWorkflow();
       document.getElementById('cfg-token').value = getStoredToken();
-      document.getElementById('cfg-persist-local').checked = Boolean(localStorage.getItem(SCOPED_TOKEN_KEY));
       document.getElementById('settings-modal').classList.add('open');
     });
     document.getElementById('btn-close-settings').addEventListener('click', function () {
@@ -2349,13 +2359,9 @@
       localStorage.setItem(SCOPED_REPO_KEY, document.getElementById('cfg-repo').value.trim() || 'ndahash-rgb/stock-radar');
       localStorage.setItem(SCOPED_WF_KEY, document.getElementById('cfg-workflow').value.trim() || 'update.yml');
       const tk = document.getElementById('cfg-token').value.trim();
-      const persist = document.getElementById('cfg-persist-local').checked;
       sessionStorage.removeItem(SCOPED_TOKEN_KEY);
       localStorage.removeItem(SCOPED_TOKEN_KEY);
-      if (tk) {
-        if (persist) localStorage.setItem(SCOPED_TOKEN_KEY, tk);
-        else sessionStorage.setItem(SCOPED_TOKEN_KEY, tk);
-      }
+      if (tk) sessionStorage.setItem(SCOPED_TOKEN_KEY, tk);
       document.getElementById('settings-modal').classList.remove('open');
       showToast('✅ تم حفظ الإعدادات بعزل آمن');
       fetchRadarData(false, Boolean(tk));

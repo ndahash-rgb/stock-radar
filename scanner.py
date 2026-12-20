@@ -65,7 +65,7 @@ PERF_START_DATE = "2026-12-21"  # بدء السجل المحاسبي النظي�
 CURRENT_ACCT_VERSION = "v5.2"   # وسم المحاسبة المتحفظة + طبقة الرصد والأرشفة (MAE & Rejected Outcomes)
 ACCEPTED_ACCT_VERSIONS = {"v5.1", "v5.2"}
 LOGS_DIR = "logs"
-STALE_DATA_WARN_SEC = 240
+STALE_DATA_WARN_SEC = int(os.getenv("STALE_DATA_WARN_SEC", "600"))  # متوافق مع مزامنة GitHub Pages كل 7 دقائق (420ث + هامش بناء)
 
 # دستور تثبيت المقاعد والتبديل المشروط (Option 1: تثبيت مقاعد المستخدم + تنبيه ترقية A+، وتدوير ذكي مشروط لجيميناي)
 SEAT_INCUBATION_MINS = 20.0          # فترة الحضانة الإلزامية (أول 20 دقيقة يُمنع التبديل أو التنبيه ما دام السهم فوق وقفه)
@@ -182,7 +182,7 @@ MAX_MOMENTUM_RSI = 74.0
 
 # نماذج التخفيف والطروحات السامة في SEC EDGAR (إضافة S-3 و F-3 لطروحات الـ ATM، وحذف RW لأنه سحب تسجيل وليس تخفيفاً)
 SEC_TOXIC_FORMS = {"424B5", "424B3", "424B4", "S-1", "S-1/A", "S-3", "S-3/A", "F-1", "F-1/A", "F-3", "F-3/A", "EFFECT"}
-SEC_USER_AGENT = (os.getenv("SEC_USER_AGENT") or "NasserStockRadar/5.2 (N.dahash@googlemail.com)").strip()
+SEC_USER_AGENT = (os.getenv("SEC_USER_AGENT") or "StockRadar/5.2 (+https://github.com/ndahash-rgb/stock-radar)").strip()
 SEC_HEADERS = {
     "User-Agent": SEC_USER_AGENT,
     "Accept": "application/json"
@@ -235,7 +235,7 @@ def estimate_roundtrip_slippage_pct(ref_price):
 
 
 _SECRET_QUERY_RE = re.compile(
-    r"(?i)((?:api[_-]?key|auth|token|access[_-]?token|secret|password)=)([^&\s'"<>]+)"
+    r"(?i)((?:api[_-]?key|auth|token|access[_-]?token|secret|password)=)([^&\s'\"<>]+)"
 )
 _SECRET_TG_BOT_RE = re.compile(r"bot\d{6,}:[A-Za-z0-9_-]{20,}")
 _SECRET_PAT_RE = re.compile(r"\b(?:ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|gho_[A-Za-z0-9]{20,})\b")

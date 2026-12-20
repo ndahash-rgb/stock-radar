@@ -5,6 +5,7 @@ import sys
 import time
 import json
 import queue
+from collections import deque
 import base64
 import signal
 import sqlite3
@@ -33,7 +34,8 @@ SCAN_INTERVAL_ACTIVE_SEC = int(os.getenv("SCAN_INTERVAL_SEC", "60"))       # م�
 HOT_PULSE_INTERVAL_SEC = int(os.getenv("HOT_PULSE_SEC", "15"))             # نبض فوري كل 15 ثانية للصفقات المفتوحة وطروحات اليوم (مثل SMJF)
 SCAN_INTERVAL_CLOSED_SEC = int(os.getenv("CLOSED_INTERVAL_SEC", "900"))    # كل 15 دقيقة وقت إغلاق السوق
 SLOW_TABS_REFRESH_SEC = int(os.getenv("SLOW_TABS_SEC", "1200"))            # تحديث الأخبار العامة والأرباح كل 20 دقيقة
-GITHUB_SYNC_MIN_SEC = int(os.getenv("GITHUB_SYNC_SEC", "90"))              # مزامنة دورية مع GitHub Pages (وفورية عند أي إشارة أو هدف)
+GITHUB_SYNC_MIN_SEC = int(os.getenv("GITHUB_SYNC_SEC", "420"))             # مزامنة دورية مع GitHub Pages كل 7 دقائق (وفورية عند أي إشارة أو هدف ضمن السقف)
+GITHUB_MAX_PUSHES_PER_HOUR = max(1, int(os.getenv("GITHUB_MAX_PUSHES_PER_HOUR", "9")))  # GitHub Pages: حد مرن 10 بناءات/ساعة
 
 POLYGON_WS_KEY = (os.getenv("POLYGON_API_KEY") or os.getenv("MASSIVE_API_KEY") or "").strip()
 POLYGON_WS_URL = (os.getenv("POLYGON_WS_URL") or "wss://socket.polygon.io/stocks").strip()
@@ -65,6 +67,8 @@ RETRYABLE_HTTP_CODES = {429, 502, 503, 504}
 
 LIVE_WS_PRICES = {}  # {symbol: {"price": float, "vol": float, "ts": float}}
 HOT_SYMBOLS_SET = set()
+EARLY_SCAN_TRIGGERS = {}  # {trade_key: ts} آخر مرة طلب فيها النبض مسحاً كاملاً مبكراً لهذه الصفقة
+EARLY_SCAN_RETRIGGER_SEC = 120.0
 
 WATCHDOG_STATE = {
     "hard_fails": 0,
@@ -651,7 +655,7 @@ def diff_and_notify(prev_data, new_data):
     old_syms = {s.get("symbol") for s in (prev_data.get("stocks") or [])}
     new_syms = {s.get("symbol") for s in (new_data.get("stocks") or [])}
     old_ai_syms = {s.get("symbol") for s in (prev_data.get("ai_stocks") or [])}
-    new_ai_syms = {s.get("symbol") for s in (prev_data.get("ai_stocks") or [])}
+    new_ai_syms = {s.get("symbol") for s in (new_data.get("ai_stocks") or [])}
     if old_syms != new_syms or old_ai_syms != new_ai_syms:
         changed = True
 
@@ -741,15 +745,35 @@ def enqueue_github_sync(data_obj):
 
 
 def github_sync_worker():
+    """
+    دفع data.json ضمن سقف ثابت لعدد الدفعات في الساعة (نافذة منزلقة) لاحترام حد بناء GitHub Pages.
+    أي لقطات تصل أثناء امتلاء النافذة تُدمج: تُحفظ أحدث لقطة فقط وتُدفع فور توفر مقعد.
+    """
+    push_times = deque()
+    pending = None
     while not STOP_EVENT.is_set():
         try:
-            snap = GH_SYNC_QUEUE.get(timeout=2.0)
+            pending = GH_SYNC_QUEUE.get(timeout=2.0)
+            while True:  # دمج أي لقطات متراكمة والاحتفاظ بالأحدث
+                try:
+                    pending = GH_SYNC_QUEUE.get_nowait()
+                except queue.Empty:
+                    break
         except queue.Empty:
+            pass
+        if pending is None:
             continue
+        now_m = time.monotonic()
+        while push_times and (now_m - push_times[0]) >= 3600.0:
+            push_times.popleft()
+        if len(push_times) >= GITHUB_MAX_PUSHES_PER_HOUR:
+            continue  # النافذة ممتلئة؛ نبقي اللقطة معلقة وندفعها عند أول مقعد متاح
+        snap, pending = pending, None
+        push_times.append(now_m)
         try:
             push_data_json_to_github(snap)
         except Exception as e:
-            print(f"[GH WORKER] {e}")
+            print(f"[GH WORKER] {_redact_daemon(e)}")
 
 
 # ==================== 4. REAL-TIME WEBSOCKETS + 15-SECOND HOT-SHORTLIST PULSE ====================
@@ -882,13 +906,13 @@ def run_fast_hot_pulse(curr_data, session):
     """فحص خاطف كل 15 ثانية للصفقات المفتوحة وطروحات المزاد (مثل SMJF) لالتقاط الأهداف وفك المزاد في أجزاء من الدقيقة"""
     scode = session["code"]
     if scode == "closed" or not isinstance(curr_data, dict):
-        return curr_data, False
+        return curr_data, False, False
 
     hot_syms = sorted(compute_hot_symbols(curr_data))
     HOT_SYMBOLS_SET.clear()
     HOT_SYMBOLS_SET.update(hot_syms)
     if not hot_syms:
-        return curr_data, False
+        return curr_data, False, False
 
     # 1. سحب أسعار فورية (0-Delay) للقائمة الساخنة عبر WebSocket + Finviz Batch / TradingView Batch
     quotes = {}
@@ -912,7 +936,7 @@ def run_fast_hot_pulse(curr_data, session):
             }
 
     if not quotes:
-        return curr_data, False
+        return curr_data, False, False
 
     prev_snap = json.loads(json.dumps(curr_data))
     updated = json.loads(json.dumps(curr_data))
@@ -938,140 +962,70 @@ def run_fast_hot_pulse(curr_data, session):
                 w["status"] = f"🔥 بدأ التداول الحي الآن عند ${scanner.round_px(q['price'])} ({scanner.format_shares(q['vol'])})"
                 important_change = True
 
-    # ج) فحص فوري لأهداف ووقف وتأمين الصفقات المفتوحة (المستخدم + جيميناي)
-    def _fast_update_open_trade(h, is_ai=False):
-        nonlocal important_change
+    # ج) مراقبة لحظية للصفقات المفتوحة بدون أي محاسبة موازية:
+    #    المحاسبة (الإقفال، تسليح الوقف المتحرك، الفجوات، MAE) تتم حصرياً في scanner.update_trade_book
+    #    عبر _step_price_bar المتحفظ. النبض يحدّث السعر المعروض فقط، وإذا لمس السعر الوقف الفعّال
+    #    المسلّح مسبقاً أو الهدف الثالث يطلب مسحاً كاملاً فورياً بدل انتظار نهاية الدقيقة.
+    needs_full_scan = False
+
+    def _watch_open_trade(h, is_ai=False):
+        nonlocal needs_full_scan
         if h.get("closed"):
             return
         sym = h.get("symbol")
         q = quotes.get(sym)
         if not q or not q.get("price"):
             return
-        tick = scanner.round_px(q["price"])
-        sig_b = float(h.get("signal_price") or h.get("entry") or tick)
-        lim_e = float(h.get("entry") or sig_b)
-        filled = bool(h.get("filled_at_entry") or lim_e >= sig_b or tick <= lim_e)
-        h["filled_at_entry"] = filled
-        base = lim_e if filled else sig_b
-        h["ref_price"] = scanner.round_px(base)
-        if base <= 0:
+        # صفقات البري والرسمي تُغلق عند جرس الرسمي في المحرك؛ لا نلمسها بأسعار الأفتر
+        if scode == "after" and h.get("session") in ("pre", "regular"):
             return
+        tick = scanner.round_px(q["price"])
+        base = scanner.round_px(float(h.get("ref_price") or h.get("signal_price") or h.get("entry") or 0.0))
+        if base <= 0 or tick <= 0:
+            return
+        trk = "gemini" if is_ai else (h.get("track") or "momentum")
+        params = scanner._get_book_tier_params(trk, base, book_mode=("ai" if is_ai else "user"))
+        levels = {
+            "base": base,
+            "be_trigger": scanner.round_px(base * (1.0 + params["be_pct"] / 100.0)),
+            "hw_trigger": scanner.round_px(base * (1.0 + params["hw_trig_pct"] / 100.0)),
+            "hw_floor": scanner.round_px(base * (1.0 + params["hw_lock_pct"] / 100.0)),
+            "t1": scanner.round_px(base * params["t1_m"]),
+            "t1_floor": scanner.round_px(base * (1.0 + params["t1_floor_pct"] / 100.0)),
+            "t2": scanner.round_px(base * params["t2_m"]),
+            "t2_floor": scanner.round_px(base * (1.0 + params["t2_floor_pct"] / 100.0)),
+            "t3": scanner.round_px(base * params["t3_m"]),
+            "orig_stop": scanner.round_px(base * params["stop_mult"]),
+        }
+        st_armed = {
+            "hit_t2": bool(h.get("done_hit_t2")),
+            "hit_t1": bool(h.get("done_hit_t1")),
+            "hw_armed": bool(h.get("done_hw_armed")),
+            "be_armed": bool(h.get("done_be_armed")),
+        }
+        active_stop, _ = scanner._active_stop_for_state(levels, st_armed)
 
-        trk = "gemini" if is_ai else h.get("track")
-        is_spk = (trk == "spark")
-        t1_m, t2_m, t3_m = scanner.get_track_target_mults(trk)
-        t1 = scanner.round_px(base * t1_m)
-        t2 = scanner.round_px(base * t2_m)
-        t3 = scanner.round_px(base * t3_m)
-
-        if is_ai:
-            be_pct = scanner.AI_BREAKEVEN_PCT
-            hw_trig = scanner.AI_HALFWAY_TRIGGER_PCT
-            hw_lock = scanner.AI_HALFWAY_PROFIT_PCT
-            fl1_pct = scanner.AI_TRAIL_FLOOR_T1_PCT
-            fl2_pct = scanner.AI_TRAIL_FLOOR_T2_PCT
-            stop_m = scanner.get_ai_stop_mult(base)
-            l1, l2, l3 = "حقق هدف 15%", "حقق هدف 30%", "حقق هدف 60%"
-        elif is_spk:
-            be_pct = scanner.BREAKEVEN_TRIGGER_PCT
-            hw_trig = scanner.HALFWAY_LOCK_TRIGGER_SPARK
-            hw_lock = scanner.HALFWAY_LOCK_PROFIT_SPARK
-            fl1_pct = scanner.TRAIL_FLOOR_T1_SPARK_PCT
-            fl2_pct = scanner.TRAIL_FLOOR_T2_SPARK_PCT
-            stop_m = scanner.SPARK_STOP_MULT
-            l1, l2, l3 = "حقق هدف 20%", "حقق هدف 50%", "حقق هدف 100%"
-        else:
-            be_pct = scanner.BREAKEVEN_TRIGGER_PCT
-            hw_trig = scanner.HALFWAY_LOCK_TRIGGER_STD
-            hw_lock = scanner.HALFWAY_LOCK_PROFIT_STD
-            fl1_pct = scanner.TRAIL_FLOOR_T1_STD_PCT
-            fl2_pct = scanner.TRAIL_FLOOR_T2_STD_PCT
-            stop_m = scanner.MOMENTUM_STOP_MULT if trk == "momentum" else scanner.PIVOT_STOP_MULT
-            l1, l2, l3 = "حقق هدف 20%", "حقق هدف 35%", "حقق هدف 60%"
-
-        orig_stop = scanner.round_px(base * stop_m)
-        hw_floor = scanner.round_px(base * (1.0 + hw_lock / 100.0))
-        t1_floor = scanner.round_px(base * (1.0 + fl1_pct / 100.0))
-        t2_floor = scanner.round_px(base * (1.0 + fl2_pct / 100.0))
-
-        old_status = str(h.get("status") or "نشط")
-        pct_now = round(((tick - base) / base) * 100.0, 1)
-        max_p = max(float(h.get("max_pct") or 0.0), pct_now)
+        # عرض فقط: السعر ونسبة التغير الحالية (max_pct/min_pct/status/closed يملكها المحرك وحده)
         h["current_price"] = tick
-        h["change_pct"] = pct_now
-        h["max_pct"] = max_p
+        h["change_pct"] = round(((tick - base) / base) * 100.0, 2)
 
-        t1_p = round((t1_m - 1.0) * 100.0, 1)
-        t2_p = round((t2_m - 1.0) * 100.0, 1)
-        t3_p = round((t3_m - 1.0) * 100.0, 1)
-
-        if max_p >= t3_p or tick >= t3:
-            h["status"] = l3
-            h["stop"] = t3
-            h["closed"] = True
-        elif max_p >= t2_p:
-            h["status"] = l2
-            h["stop"] = t2_floor
-            if tick <= t2_floor:
-                h["current_price"] = t2_floor
-                h["change_pct"] = fl2_pct
-                h["closed"] = True
-        elif max_p >= t1_p:
-            h["status"] = l1
-            h["stop"] = t1_floor
-            if tick <= t1_floor:
-                h["current_price"] = t1_floor
-                h["change_pct"] = fl1_pct
-                h["closed"] = True
-        elif max_p >= hw_trig or h.get("hw_armed"):
-            h["hw_armed"] = True
-            h["be_armed"] = True
-            h["stop"] = hw_floor
-            if tick <= hw_floor:
-                h["current_price"] = hw_floor
-                h["change_pct"] = hw_lock
-                h["status"] = f"حجز ربح (+{hw_lock:.1f}%)"
-                h["closed"] = True
-            else:
-                h["status"] = f"نشط (ربح محجوز +{hw_lock:.1f}%)"
-        elif max_p >= be_pct or h.get("be_armed"):
-            h["be_armed"] = True
-            h["stop"] = scanner.round_px(base)
-            if tick <= base:
-                h["current_price"] = scanner.round_px(base)
-                h["change_pct"] = 0.0
-                h["status"] = "محايد (تأمين الدخول)"
-                h["closed"] = True
-            else:
-                h["status"] = "نشط (مؤمّن)"
-        elif tick <= orig_stop:
-            h["current_price"] = orig_stop
-            h["change_pct"] = round(((orig_stop - base) / base) * 100.0, 1)
-            h["status"] = "ضرب الوقف"
-            h["stop"] = orig_stop
-            h["closed"] = True
-        elif (
-            is_ai
-            and scode == "regular"
-            and not h.get("be_armed")
-            and h.get("scanned_ts")
-            and ((now_t - float(h.get("scanned_ts") or now_t)) / 60.0) >= scanner.AI_STALE_EVICT_MINS
-            and max_p < scanner.AI_STALE_MAX_PEAK_PCT
-            and pct_now <= scanner.AI_STALE_EXIT_CHG_PCT
-        ):
-            h["status"] = f"محايد (إخلاء مقعد بارد {pct_now:+.1f}%)"
-            h["closed"] = True
-
-        if str(h.get("status") or "") != old_status:
-            important_change = True
+        if tick <= active_stop or tick >= levels["t3"]:
+            trig_key = f"{'AI' if is_ai else 'USER'}:{h.get('ny_date') or h.get('date')}:{sym}"
+            last_trig = EARLY_SCAN_TRIGGERS.get(trig_key, 0.0)
+            if (now_t - last_trig) >= EARLY_SCAN_RETRIGGER_SEC:  # منع حلقة مسح متواصل إذا خالف المحرك النبض
+                EARLY_SCAN_TRIGGERS[trig_key] = now_t
+                needs_full_scan = True
 
     for h in (updated.get("history") or []):
-        _fast_update_open_trade(h, is_ai=False)
+        _watch_open_trade(h, is_ai=False)
     for h in (updated.get("ai_history") or []):
-        _fast_update_open_trade(h, is_ai=True)
+        _watch_open_trade(h, is_ai=True)
 
     HEALTH_STATE["hot_pulse_count"] += 1
     HEALTH_STATE["last_hot_pulse_at"] = datetime.now(KSA_TZ).strftime("%Y-%m-%d %I:%M:%S %p KSA")
+
+    if needs_full_scan:
+        print("[HOT PULSE] Stop/T3 touched on an open trade — requesting immediate full scan")
 
     if important_change:
         t_ksa = datetime.now(KSA_TZ)
@@ -1082,7 +1036,7 @@ def run_fast_hot_pulse(curr_data, session):
         diff_and_notify(prev_snap, updated)
         enqueue_github_sync(updated)
 
-    return updated, important_change
+    return updated, important_change, needs_full_scan
 
 
 # ==================== 5. HEALTH SERVER & GRACEFUL DAEMON LOOP ====================
@@ -1325,10 +1279,20 @@ def run_forever():
             if (SCAN_INTERVAL_ACTIVE_SEC - (time.time() - t0)) <= 2.0:
                 break
             try:
-                curr_data, _ = run_fast_hot_pulse(curr_data, scanner.get_market_session())
+                curr_data, _, need_full = run_fast_hot_pulse(curr_data, scanner.get_market_session())
+                if need_full:
+                    break  # مسح كامل فوري: المحرك المتحفظ يقرر الإقفال وسعر الخروج الحقيقي
             except Exception as e:
                 print(f"[HOT PULSE ERROR] {e}")
 
+    # حفظ نهائي فعلي للحالة قبل الخروج (حتى لا تضيع آخر تحديثات النبض)
+    try:
+        if curr_data:
+            atomic_write_json(DATA_JSON_PATH, curr_data)
+            persist_snapshot_to_sqlite(curr_data, cycle_type="shutdown", duration_sec=0.0)
+            print("[SHUTDOWN] Final snapshot saved to data.json + SQLite.")
+    except Exception as e:
+        print(f"[SHUTDOWN] Final save failed: {_redact_daemon(e)}")
     print("[SHUTDOWN] Engine stopped cleanly.")
 
 

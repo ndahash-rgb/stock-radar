@@ -37,15 +37,19 @@ python3 -m venv "$APP_DIR/venv"
 
 if [ ! -f "$APP_DIR/.env" ]; then
 cat << 'EOF' > "$APP_DIR/.env"
-# مفاتيح البيانات اللحظية
+# مفاتيح البيانات اللحظية ومعرّف SEC EDGAR (ضع بريدك هنا بدل الكود)
 POLYGON_API_KEY=PUT_YOUR_POLYGON_OR_MASSIVE_KEY_HERE
 FINVIZ_API_KEY=PUT_YOUR_FINVIZ_ELITE_KEY_HERE
 TWELVEDATA_API_KEY=
+SEC_USER_AGENT="StockRadar/5.2 (PUT_YOUR_EMAIL_HERE)"
 
 # مزامنة لوحة GitHub Pages تلقائياً
 GITHUB_TOKEN=PUT_YOUR_GITHUB_PAT_HERE
 GITHUB_REPO=ndahash-rgb/stock-radar
 GITHUB_BRANCH=main
+# حد GitHub Pages المرن 10 بناءات/ساعة: دفع دوري كل 7 دقائق وسقف 9 دفعات بالساعة
+GITHUB_SYNC_SEC=420
+GITHUB_MAX_PUSHES_PER_HOUR=9
 
 # تنبيهات التليجرام الفورية
 TELEGRAM_BOT_TOKEN=PUT_YOUR_TELEGRAM_BOT_TOKEN_HERE
@@ -97,7 +101,7 @@ ExecStart=$APP_DIR/venv/bin/python $APP_DIR/radar_daemon.py
 Restart=always
 RestartSec=4
 KillSignal=SIGTERM
-TimeoutStopSec=25
+TimeoutStopSec=75
 LimitNOFILE=65535
 
 [Install]
