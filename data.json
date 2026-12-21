@@ -7,21 +7,21 @@
   },
   "date": "2026-12-21",
   "ny_date": "2026-12-20",
-  "updated_at": "2026-12-21 | 04:53:34 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
-  "updated_ts": 1797818014,
+  "updated_at": "2026-12-21 | 05:08:34 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "updated_ts": 1797818936,
   "stale_warn_after_sec": 600,
   "session_code": "closed",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "source_health": {
     "finviz_elite": {
-      "status": "idle",
-      "ok": 0,
+      "status": "ok",
+      "ok": 3,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
-      "status": "idle",
-      "ok": 0,
+      "status": "ok",
+      "ok": 3,
       "err": 0,
       "last_error": ""
     },
@@ -58,7 +58,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "04:53:34 AM",
+    "updated_at": "05:08:34 AM",
     "session_code": "closed",
     "source": "بانتظار افتتاح الاثنين 2026-12-21",
     "bullish": [],
@@ -76,7 +76,7 @@
   "ai_history": [],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.2",
-    "updated_at": "2026-12-21 | 04:53:34 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+    "updated_at": "2026-12-21 | 05:08:34 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -101,14 +101,14 @@
     },
     "source_health": {
       "finviz_elite": {
-        "status": "idle",
-        "ok": 0,
+        "status": "ok",
+        "ok": 3,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
-        "status": "idle",
-        "ok": 0,
+        "status": "ok",
+        "ok": 3,
         "err": 0,
         "last_error": ""
       },
@@ -232,6 +232,36 @@
     "near_misses": []
   },
   "news": [
+    {
+      "symbol": "WMT",
+      "exchange": "",
+      "title": "5 أسهم جيدة لتوزيع الأرباح أعتقد أنها تستحق الاحتفاظ بها لعام 2027 وما بعده",
+      "title_en": "5 Blue-Chip Dividend Stocks I Think Are Worth Holding for 2027 and Beyond",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-21 | 04:53 AM",
+      "link": "https://www.fool.com/investing/2026/12/20/5-blue-chip-dividend-stocks-i-think-are-worth-holding-for-2027-and-beyond/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "F",
+      "exchange": "",
+      "title": "فورد مقابل جنرال موتورز: صانع سيارات واحد فقط يقلص عدد أسهمه بسرعة",
+      "title_en": "Ford vs. GM: Only One Automaker Is Shrinking Its Share Count Fast",
+      "sentiment": "negative",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-21 | 04:30 AM",
+      "link": "https://www.fool.com/investing/2026/12/20/ford-vs-gm-only-one-automaker-is-shrinking-its-share-count-fast/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "BA",
+      "exchange": "",
+      "title": "تشجع ROSEN، الشركة العالمية الرائدة في تقديم الاستشارات القانونية، مستثمري شركة بوينغ على الاستعانة بمستشار قانوني قبل الموعد النهائي المهم في الدعوى الجماعية المتعلقة بالأوراق المالية - BA",
+      "title_en": "ROSEN, TOP RANKED GLOBAL COUNSEL, Encourages The Boeing Company Investors to Secure Counsel Before Important Deadline in Securities Class Action Lawsuit - BA",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-21 | 04:14 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/21/3424850/673/en/rosen-top-ranked-global-counsel-encourages-the-boeing-company-investors-to-secure-counsel-before-important-deadline-in-securities-class-action-lawsuit-ba.html"
+    },
     {
       "symbol": "DXLG",
       "exchange": "",
@@ -451,36 +481,6 @@
       "publisher": "GlobeNewswire Inc.",
       "published_at": "2026-12-21 | 02:24 AM",
       "link": "https://www.globenewswire.com/news-release/2026/12/20/3424841/0/en/hareholder-investigation-the-m-a-class-action-firm-continues-to-investigate-the-mergers-adt-cbnk-arx-brze-is-it-a-fair-deal-for-you.html"
-    },
-    {
-      "symbol": "NVDA",
-      "exchange": "",
-      "title": "مؤشر ناسداك في منطقة التصحيح. إليك اثنين من أفضل الأسهم نموًا التي يمكنك شراؤها قبل أن ترتفع في عام 2027",
-      "title_en": "The Nasdaq Is in Correction Territory. Here Are 2 Top Growth Stocks to Buy Hand Over Fist Before They Skyrocket in 2027",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-21 | 02:09 AM",
-      "link": "https://www.fool.com/investing/2026/12/20/the-nasdaq-is-in-correction-territory-here-are-2-top-growth-stocks-to-buy-hand-over-fist-before-they-skyrocket-in-2027/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "CBNK",
-      "exchange": "",
-      "title": "تقوم شركة Halper Sadeh LLC بالتحقيق فيما إذا كانت CBNK وBRZE وADT تحصل على صفقات عادلة لمساهميها",
-      "title_en": "Halper Sadeh LLC is Investigating Whether CBNK, BRZE, ADT are Obtaining Fair Deals for their Shareholders",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-21 | 01:44 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/20/3424839/0/en/halper-sadeh-llc-is-investigating-whether-cbnk-brze-adt-are-obtaining-fair-deals-for-their-shareholders.html"
-    },
-    {
-      "symbol": "VOO",
-      "exchange": "",
-      "title": "إذا حدث انهيار آخر في سوق الأسهم، فإن التاريخ يقول كيف ستبدو السنة الأولى بعد القاع",
-      "title_en": "If Another Stock Market Crash Arrives, History Says What the First Year After the Bottom Looks Like",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-21 | 01:43 AM",
-      "link": "https://www.fool.com/investing/2026/12/20/if-another-stock-market-crash-arrives-history-says-what-the-first-year-after-the-bottom-looks-like/?source=iedfolrf0000001"
     }
   ],
   "ipos": [
