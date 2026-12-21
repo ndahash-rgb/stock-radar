@@ -7,21 +7,21 @@
   },
   "date": "2026-12-21",
   "ny_date": "2026-12-20",
-  "updated_at": "2026-12-21 | 02:52:01 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
-  "updated_ts": 1797810721,
+  "updated_at": "2026-12-21 | 03:07:01 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "updated_ts": 1797811644,
   "stale_warn_after_sec": 600,
   "session_code": "closed",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "source_health": {
     "finviz_elite": {
-      "status": "idle",
-      "ok": 0,
+      "status": "ok",
+      "ok": 3,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
-      "status": "idle",
-      "ok": 0,
+      "status": "ok",
+      "ok": 3,
       "err": 0,
       "last_error": ""
     },
@@ -58,7 +58,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "02:52:01 AM",
+    "updated_at": "03:07:01 AM",
     "session_code": "closed",
     "source": "بانتظار افتتاح الاثنين 2026-12-21",
     "bullish": [],
@@ -76,7 +76,7 @@
   "ai_history": [],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.2",
-    "updated_at": "2026-12-21 | 02:52:01 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+    "updated_at": "2026-12-21 | 03:07:01 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -101,14 +101,14 @@
     },
     "source_health": {
       "finviz_elite": {
-        "status": "idle",
-        "ok": 0,
+        "status": "ok",
+        "ok": 3,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
-        "status": "idle",
-        "ok": 0,
+        "status": "ok",
+        "ok": 3,
         "err": 0,
         "last_error": ""
       },
@@ -232,6 +232,56 @@
     "near_misses": []
   },
   "news": [
+    {
+      "symbol": "NOW",
+      "exchange": "",
+      "title": "روزن، المستشار الرائد للمستثمرين، يشجع مستثمري شركة ServiceNow, Inc. على الحصول على المشورة قبل الموعد النهائي المهم في الدعوى الجماعية للأوراق المالية - الآن",
+      "title_en": "ROSEN, LEADING INVESTOR COUNSEL, Encourages ServiceNow, Inc. Investors to Secure Counsel Before Important Deadline in Securities Class Action - NOW",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-21 | 02:56 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/20/3424844/673/en/rosen-leading-investor-counsel-encourages-servicenow-inc-investors-to-secure-counsel-before-important-deadline-in-securities-class-action-now.html"
+    },
+    {
+      "symbol": "KO",
+      "exchange": "",
+      "title": "أنهى سهم شركة كوكا كولا أطول سلسلة خسائر له منذ أكثر من 3 سنوات. التاريخ يقول ما يفعله عادة بعد ذلك.",
+      "title_en": "Coca-Cola Stock Has Ended Its Longest Losing Streak in More Than 3 Years. History Says What It Usually Does Next.",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-21 | 02:47 AM",
+      "link": "https://www.fool.com/investing/2026/12/20/coca-cola-stock-has-ended-its-longest-losing-streak-in-more-than-3-years-history-says-what-it-usually-does-next/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "CVRX",
+      "exchange": "",
+      "title": "الموعد النهائي النهائي لـ CVRX: ROSEN، مستشار المستثمرين العالميين، يشجع مستثمري CVRx, Inc. على الحصول على المشورة قبل الموعد النهائي المهم في دعوى فئة الأوراق المالية - CVRX",
+      "title_en": "CVRX FINAL DEADLINE: ROSEN, GLOBAL INVESTOR COUNSEL, Encourages CVRx, Inc. Investors to Secure Counsel Before Important Deadline in Securities Class Action - CVRX",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-21 | 02:30 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/20/3424843/673/en/cvrx-final-deadline-rosen-global-investor-counsel-encourages-cvrx-inc-investors-to-secure-counsel-before-important-deadline-in-securities-class-action-cvrx.html"
+    },
+    {
+      "symbol": "ADT",
+      "exchange": "",
+      "title": "تحقيق المساهمين في $ - تواصل شركة الدعاوى الجماعية للاندماج والاستحواذ التحقيق في عمليات الاندماج -ADT، CBNK، ARX، BRZE - هل هذه صفقة عادلة بالنسبة لك؟",
+      "title_en": "$HAREHOLDER INVESTIGATION - The M&A Class Action Firm Continues to Investigate the Mergers –ADT, CBNK, ARX, BRZE - IS IT A FAIR DEAL FOR YOU?",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-21 | 02:24 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/20/3424841/0/en/hareholder-investigation-the-m-a-class-action-firm-continues-to-investigate-the-mergers-adt-cbnk-arx-brze-is-it-a-fair-deal-for-you.html"
+    },
+    {
+      "symbol": "NVDA",
+      "exchange": "",
+      "title": "مؤشر ناسداك في منطقة التصحيح. إليك اثنين من أفضل الأسهم نموًا التي يمكنك شراؤها قبل أن ترتفع في عام 2027",
+      "title_en": "The Nasdaq Is in Correction Territory. Here Are 2 Top Growth Stocks to Buy Hand Over Fist Before They Skyrocket in 2027",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-21 | 02:09 AM",
+      "link": "https://www.fool.com/investing/2026/12/20/the-nasdaq-is-in-correction-territory-here-are-2-top-growth-stocks-to-buy-hand-over-fist-before-they-skyrocket-in-2027/?source=iedfolrf0000001"
+    },
     {
       "symbol": "CBNK",
       "exchange": "",
@@ -431,56 +481,6 @@
       "publisher": "The Motley Fool",
       "published_at": "2026-12-20 | 09:24 PM",
       "link": "https://www.fool.com/earnings/takeaways/2026/12/20/us-global-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "AETR",
-      "exchange": "",
-      "title": "3 أشياء يجب معرفتها عن سؤال Aetherion Q3",
-      "title_en": "3 Things to Know About Aetherion's Q3",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 09:24 PM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/20/aetherion-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "ARCC",
-      "exchange": "",
-      "title": "\"بنوك الظل\" في وول ستريت تدفع بهدوء ما يصل إلى 11٪ من الأرباح. هل منحهم بنك الاحتياطي الفيدرالي فرصة مواتية لعام 2027؟",
-      "title_en": "Wall Street's \"Shadow Banks\" Are Quietly Paying Up to 11% in Dividends. Did the Fed Just Give Them a 2027 Tailwind?",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 09:17 PM",
-      "link": "https://www.fool.com/investing/2026/12/20/wall-street-s-shadow-banks-are-quietly-paying-up-to-11-in-dividends-did-the-fed-just-give-them-a-2027-tailwind/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "MGNI",
-      "exchange": "",
-      "title": "Magnite مقابل Pinterest: إليك ما تخبره اتجاهات الإيرادات للمستثمرين حول أسهم الوسائط هذه",
-      "title_en": "Magnite vs. Pinterest: Here's What Revenue Trends Tell Investors About These Media Stocks",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 09:03 PM",
-      "link": "https://www.fool.com/coverage/charts/2026/12/20/magnite-vs-pinterest-here-s-what-revenue-trends-tell-investors-about-these-media-stocks/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "MNTN",
-      "exchange": "",
-      "title": "تنبيه للمساهمين: تعلن شركة Bronstein Gewirtz & Grossman, LLC عن دعوى جماعية ضد شركة MNTN, Inc. (رمزها في بورصة نيويورك: MNTN) — نشجع المستثمرين الذين تكبدوا خسائر على الاتصال بالشركة",
-      "title_en": "SHAREHOLDER ALERT: Bronstein Gewirtz & Grossman, LLC Announces Class Action Against MNTN, Inc. (NYSE: MNTN) — Investors Who Suffered Losses Are Encouraged to Contact the Firm",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-20 | 09:00 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/20/3424826/9788/en/shareholder-alert-bronstein-gewirtz-grossman-llc-announces-class-action-against-mntn-inc-nyse-mntn-investors-who-suffered-losses-are-encouraged-to-contact-the-firm.html"
-    },
-    {
-      "symbol": "FIRY",
-      "exchange": "",
-      "title": "3 أشياء يجب أن يعرفها المستثمرون عن الربع الثالث لـFiry",
-      "title_en": "3 Things Investors Should Know About Firy's Q3",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 08:55 PM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/20/firy-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
     }
   ],
   "ipos": [
