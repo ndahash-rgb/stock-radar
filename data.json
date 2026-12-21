@@ -7,21 +7,21 @@
   },
   "date": "2026-12-21",
   "ny_date": "2026-12-21",
-  "updated_at": "2026-12-21 | 10:57:16 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
-  "updated_ts": 1797839836,
+  "updated_at": "2026-12-21 | 11:12:16 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "updated_ts": 1797840756,
   "stale_warn_after_sec": 600,
   "session_code": "closed",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "source_health": {
     "finviz_elite": {
-      "status": "idle",
-      "ok": 0,
+      "status": "ok",
+      "ok": 3,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
-      "status": "idle",
-      "ok": 0,
+      "status": "ok",
+      "ok": 3,
       "err": 0,
       "last_error": ""
     },
@@ -58,7 +58,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "10:57:16 AM",
+    "updated_at": "11:12:16 AM",
     "session_code": "closed",
     "source": "بانتظار افتتاح الاثنين 2026-12-21",
     "bullish": [],
@@ -76,7 +76,7 @@
   "ai_history": [],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.2",
-    "updated_at": "2026-12-21 | 10:57:16 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+    "updated_at": "2026-12-21 | 11:12:16 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -101,14 +101,14 @@
     },
     "source_health": {
       "finviz_elite": {
-        "status": "idle",
-        "ok": 0,
+        "status": "ok",
+        "ok": 3,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
-        "status": "idle",
-        "ok": 0,
+        "status": "ok",
+        "ok": 3,
         "err": 0,
         "last_error": ""
       },
@@ -232,6 +232,46 @@
     "near_misses": []
   },
   "news": [
+    {
+      "symbol": "IBM",
+      "exchange": "",
+      "title": "سوق منصة AIOps سيصل إلى 107.17 مليار دولار أمريكي بحلول عام 2034 بمعدل نمو سنوي مركب 32.37% مع اكتساب عمليات تكنولوجيا المعلومات المستقلة وإمكانية المراقبة المعتمدة على الذكاء الاصطناعي زخمًا | تقرير حصري من شركة إنسايت بارتنرز",
+      "title_en": "AIOps Platform Market to Reach US$ 107.17 Billion by 2034 at 32.37% CAGR as Autonomous IT Operations and AI-Driven Observability Gain Momentum | Exclusive Report by The Insight Partners",
+      "sentiment": "positive",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-21 | 10:56 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/21/3424894/0/en/aiops-platform-market-to-reach-us-107-17-billion-by-2034-at-32-37-cagr-as-autonomous-it-operations-and-ai-driven-observability-gain-momentum-exclusive-report-by-the-insight-partner.html"
+    },
+    {
+      "symbol": "NDAQ",
+      "exchange": "",
+      "title": "السداد المبكر (CK93) -  Nykredit Realkredit A/S",
+      "title_en": "Ekstraordinære indfrielser (CK93) -  Nykredit Realkredit A/S",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-21 | 10:55 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/21/3424892/0/da/ekstraordin%C3%A6re-indfrielser-ck93-nykredit-realkredit-a-s.html"
+    },
+    {
+      "symbol": "NDAQ",
+      "exchange": "",
+      "title": "المدفوعات المسبقة (CK93) - Totalkredit A/S",
+      "title_en": "Prepayments (CK93) - Totalkredit A/S",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-21 | 10:55 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/21/3424893/0/en/prepayments-ck93-totalkredit-a-s.html"
+    },
+    {
+      "symbol": "NDAQ",
+      "exchange": "",
+      "title": "السداد المبكر (CK93) - توتال كريديت إيه/إس",
+      "title_en": "Ekstraordinære indfrielser (CK93) - Totalkredit A/S",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-21 | 10:55 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/21/3424893/0/da/ekstraordin%C3%A6re-indfrielser-ck93-totalkredit-a-s.html"
+    },
     {
       "symbol": "DEC",
       "exchange": "",
@@ -441,46 +481,6 @@
       "publisher": "The Motley Fool",
       "published_at": "2026-12-21 | 04:30 AM",
       "link": "https://www.fool.com/investing/2026/12/20/ford-vs-gm-only-one-automaker-is-shrinking-its-share-count-fast/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "BA",
-      "exchange": "",
-      "title": "تشجع ROSEN، الشركة العالمية الرائدة في تقديم الاستشارات القانونية، مستثمري شركة بوينغ على الاستعانة بمستشار قانوني قبل الموعد النهائي المهم في الدعوى الجماعية المتعلقة بالأوراق المالية - BA",
-      "title_en": "ROSEN, TOP RANKED GLOBAL COUNSEL, Encourages The Boeing Company Investors to Secure Counsel Before Important Deadline in Securities Class Action Lawsuit - BA",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-21 | 04:14 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/21/3424850/673/en/rosen-top-ranked-global-counsel-encourages-the-boeing-company-investors-to-secure-counsel-before-important-deadline-in-securities-class-action-lawsuit-ba.html"
-    },
-    {
-      "symbol": "DXLG",
-      "exchange": "",
-      "title": "مجموعة Destination XL تؤجل الاجتماع الخاص للمساهمين",
-      "title_en": "Destination XL Group to Adjourn Special Meeting of Stockholders",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-21 | 04:00 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/21/3424849/0/en/destination-xl-group-to-adjourn-special-meeting-of-stockholders.html"
-    },
-    {
-      "symbol": "TSLA",
-      "exchange": "",
-      "title": "من المتوقع صدور تقرير التسليم في نهاية العام لشركة Tesla في غضون أسبوعين تقريبًا. التاريخ يقول ما حدث للسهم بعد آخر 5.",
-      "title_en": "Tesla's Year-End Delivery Report Is Expected in About 2 Weeks. History Says What Happened to the Stock After the Last 5.",
-      "sentiment": "negative",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-21 | 03:52 AM",
-      "link": "https://www.fool.com/investing/2026/12/20/tesla-s-year-end-delivery-report-is-expected-in-about-2-weeks-history-says-what-happened-to-the-stock-after-the-last-5/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "NVDA",
-      "exchange": "",
-      "title": "سهم Nvidia في طريقه لفعل شيء لم تفعله أبدًا في تاريخها الممتد 27 عامًا",
-      "title_en": "Nvidia Stock Is on Track to Do Something It Has Never Done in Its 27-Year History.",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-21 | 03:49 AM",
-      "link": "https://www.fool.com/investing/2026/12/20/nvidia-stock-is-on-track-to-do-something-it-has-never-done-in-its-27-year-history/?source=iedfolrf0000001"
     }
   ],
   "ipos": [
