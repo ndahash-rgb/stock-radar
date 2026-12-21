@@ -7,45 +7,45 @@
   },
   "date": "2026-12-21",
   "ny_date": "2026-12-21",
-  "updated_at": "2026-12-21 | 11:57:52 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
-  "updated_ts": 1797843472,
+  "updated_at": "2026-12-21 | 12:12:52 PM بتوقيت السعودية (بري-ماركت (Pre-Market))",
+  "updated_ts": 1797844423,
   "stale_warn_after_sec": 600,
-  "session_code": "closed",
-  "session": "السوق مغلق (إعداد للجلسة القادمة)",
+  "session_code": "pre",
+  "session": "بري-ماركت (Pre-Market)",
   "source_health": {
     "finviz_elite": {
-      "status": "idle",
-      "ok": 0,
+      "status": "ok",
+      "ok": 17,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
-      "status": "idle",
-      "ok": 0,
+      "status": "ok",
+      "ok": 20,
       "err": 0,
       "last_error": ""
     },
     "yahoo_yf": {
-      "status": "idle",
-      "ok": 0,
+      "status": "ok",
+      "ok": 5,
       "err": 0,
       "last_error": ""
     },
     "sec_edgar": {
-      "status": "idle",
-      "ok": 0,
+      "status": "ok",
+      "ok": 6,
       "err": 0,
       "last_error": ""
     },
     "ibkr_ftp": {
-      "status": "idle",
-      "ok": 0,
-      "err": 0,
-      "last_error": ""
+      "status": "degraded",
+      "ok": 1,
+      "err": 1,
+      "last_error": "[Errno 113] No route to host"
     },
     "tradingview": {
-      "status": "idle",
-      "ok": 0,
+      "status": "ok",
+      "ok": 13,
       "err": 0,
       "last_error": ""
     },
@@ -58,12 +58,1146 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "11:57:52 AM",
-    "session_code": "closed",
-    "source": "بانتظار افتتاح الاثنين 2026-12-21",
-    "bullish": [],
-    "bearish": [],
-    "heatmap": []
+    "updated_at": "12:13:25 PM",
+    "session_code": "pre",
+    "source": "TradingView Extended Live",
+    "bullish": [
+      {
+        "symbol": "JUNS",
+        "exchange": "NASDAQ",
+        "company": "Jupiter Neurosciences, Inc.",
+        "price": 3.27,
+        "change_pct": 226.67,
+        "volume": "18.50M",
+        "vol_num": 18499530,
+        "rvol": 29.4,
+        "float": "909K",
+        "signal": "Top Gainers",
+        "signal_ar": "أعلى الرابحين"
+      },
+      {
+        "symbol": "OMSW",
+        "exchange": "NASDAQ",
+        "company": "Ohmyswift Limited",
+        "price": 1.06,
+        "change_pct": 102.54,
+        "volume": "136.62M",
+        "vol_num": 136624465,
+        "rvol": 48.4,
+        "float": "2.11M",
+        "signal": "Top Gainers",
+        "signal_ar": "أعلى الرابحين"
+      },
+      {
+        "symbol": "TKLF",
+        "exchange": "NASDAQ",
+        "company": "Tokyo Lifestyle Co., Ltd.",
+        "price": 2.44,
+        "change_pct": 68.28,
+        "volume": "34.57M",
+        "vol_num": 34568849,
+        "rvol": 5832.6,
+        "float": "4.00M",
+        "signal": "Top Gainers",
+        "signal_ar": "أعلى الرابحين"
+      },
+      {
+        "symbol": "BDRX",
+        "exchange": "NASDAQ",
+        "company": "Biodexa Pharmaceuticals plc",
+        "price": 1.64,
+        "change_pct": 67.07,
+        "volume": "7.34M",
+        "vol_num": 7339283,
+        "rvol": 38.2,
+        "float": "932.64M",
+        "signal": "Top Gainers",
+        "signal_ar": "أعلى الرابحين"
+      },
+      {
+        "symbol": "CNEY",
+        "exchange": "NASDAQ",
+        "company": "CN Energy Group Inc.",
+        "price": 3.99,
+        "change_pct": 43.53,
+        "volume": "2.36M",
+        "vol_num": 2355525,
+        "rvol": 0.6,
+        "float": "7.57M",
+        "signal": "Top Gainers",
+        "signal_ar": "أعلى الرابحين"
+      },
+      {
+        "symbol": "WFF",
+        "exchange": "NASDAQ",
+        "company": "WF Holding Limited",
+        "price": 0.731,
+        "change_pct": 40.5,
+        "volume": "22.28M",
+        "vol_num": 22284242,
+        "rvol": 17.1,
+        "float": "3.85M",
+        "signal": "Top Gainers",
+        "signal_ar": "أعلى الرابحين"
+      },
+      {
+        "symbol": "CGTL",
+        "exchange": "NASDAQ",
+        "company": "Creative Global Technology Holdings Limited",
+        "price": 1.92,
+        "change_pct": 31.51,
+        "volume": "5.87M",
+        "vol_num": 5869907,
+        "rvol": 9.4,
+        "float": "1.10M",
+        "signal": "Top Gainers",
+        "signal_ar": "أعلى الرابحين"
+      },
+      {
+        "symbol": "SER",
+        "exchange": "AMEX",
+        "company": "Serina Therapeutics, Inc.",
+        "price": 1.9,
+        "change_pct": 21.02,
+        "volume": "4.19M",
+        "vol_num": 4187324,
+        "rvol": 31.7,
+        "float": "12.95M",
+        "signal": "Top Gainers",
+        "signal_ar": "أعلى الرابحين"
+      },
+      {
+        "symbol": "MOBX",
+        "exchange": "NASDAQ",
+        "company": "Mobix Labs, Inc.",
+        "price": 1.3,
+        "change_pct": 20.36,
+        "volume": "5.52M",
+        "vol_num": 5522877,
+        "rvol": 1.3,
+        "float": "3.08M",
+        "signal": "Top Gainers",
+        "signal_ar": "أعلى الرابحين"
+      },
+      {
+        "symbol": "RDHL",
+        "exchange": "NASDAQ",
+        "company": "Redhill Biopharma Ltd.",
+        "price": 0.45,
+        "change_pct": 19.3,
+        "volume": "45.00M",
+        "vol_num": 44996400,
+        "rvol": 10.3,
+        "float": "7.90M",
+        "signal": "Top Gainers",
+        "signal_ar": "أعلى الرابحين"
+      },
+      {
+        "symbol": "LFS",
+        "exchange": "NASDAQ",
+        "company": "LEIFRAS Co., Ltd.",
+        "price": 1.45,
+        "change_pct": 17.89,
+        "volume": "74K",
+        "vol_num": 74399,
+        "rvol": 20.9,
+        "float": "26.16M",
+        "signal": "Top Gainers",
+        "signal_ar": "أعلى الرابحين"
+      },
+      {
+        "symbol": "PZG",
+        "exchange": "AMEX",
+        "company": "Paramount Gold Nevada Corp.",
+        "price": 0.89,
+        "change_pct": 16.8,
+        "volume": "182K",
+        "vol_num": 182499,
+        "rvol": 7.2,
+        "float": "63.69M",
+        "signal": "Top Gainers",
+        "signal_ar": "أعلى الرابحين"
+      },
+      {
+        "symbol": "TKLF",
+        "exchange": "NASDAQ",
+        "company": "Tokyo Lifestyle Co., Ltd.",
+        "price": 2.44,
+        "change_pct": 68.28,
+        "volume": "34.57M",
+        "vol_num": 34568849,
+        "rvol": 5832.6,
+        "float": "4.00M",
+        "signal": "Unusual Volume",
+        "signal_ar": "سيولة شاذة"
+      },
+      {
+        "symbol": "BGLC",
+        "exchange": "NASDAQ",
+        "company": "BioNexus Gene Lab Corp",
+        "price": 0.626,
+        "change_pct": 8.06,
+        "volume": "3.46M",
+        "vol_num": 3459464,
+        "rvol": 2149.7,
+        "float": "1.85M",
+        "signal": "Unusual Volume",
+        "signal_ar": "سيولة شاذة"
+      },
+      {
+        "symbol": "OMSW",
+        "exchange": "NASDAQ",
+        "company": "Ohmyswift Limited",
+        "price": 1.06,
+        "change_pct": 102.54,
+        "volume": "136.62M",
+        "vol_num": 136624465,
+        "rvol": 48.4,
+        "float": "2.11M",
+        "signal": "Unusual Volume",
+        "signal_ar": "سيولة شاذة"
+      },
+      {
+        "symbol": "BDRX",
+        "exchange": "NASDAQ",
+        "company": "Biodexa Pharmaceuticals plc",
+        "price": 1.64,
+        "change_pct": 67.07,
+        "volume": "7.34M",
+        "vol_num": 7339283,
+        "rvol": 38.2,
+        "float": "932.64M",
+        "signal": "Unusual Volume",
+        "signal_ar": "سيولة شاذة"
+      },
+      {
+        "symbol": "SER",
+        "exchange": "AMEX",
+        "company": "Serina Therapeutics, Inc.",
+        "price": 1.9,
+        "change_pct": 21.02,
+        "volume": "4.19M",
+        "vol_num": 4187324,
+        "rvol": 31.7,
+        "float": "12.95M",
+        "signal": "Unusual Volume",
+        "signal_ar": "سيولة شاذة"
+      },
+      {
+        "symbol": "JUNS",
+        "exchange": "NASDAQ",
+        "company": "Jupiter Neurosciences, Inc.",
+        "price": 3.27,
+        "change_pct": 226.67,
+        "volume": "18.50M",
+        "vol_num": 18499530,
+        "rvol": 29.4,
+        "float": "909K",
+        "signal": "Unusual Volume",
+        "signal_ar": "سيولة شاذة"
+      },
+      {
+        "symbol": "WFF",
+        "exchange": "NASDAQ",
+        "company": "WF Holding Limited",
+        "price": 0.731,
+        "change_pct": 40.5,
+        "volume": "22.28M",
+        "vol_num": 22284242,
+        "rvol": 17.1,
+        "float": "3.85M",
+        "signal": "Unusual Volume",
+        "signal_ar": "سيولة شاذة"
+      },
+      {
+        "symbol": "GTEC",
+        "exchange": "NASDAQ",
+        "company": "Greenland Technologies Holding Corporation",
+        "price": 0.3435,
+        "change_pct": 3.12,
+        "volume": "792K",
+        "vol_num": 792323,
+        "rvol": 12.0,
+        "float": "14.12M",
+        "signal": "Unusual Volume",
+        "signal_ar": "سيولة شاذة"
+      },
+      {
+        "symbol": "RDHL",
+        "exchange": "NASDAQ",
+        "company": "Redhill Biopharma Ltd.",
+        "price": 0.45,
+        "change_pct": 19.3,
+        "volume": "45.00M",
+        "vol_num": 44996400,
+        "rvol": 10.3,
+        "float": "7.90M",
+        "signal": "Unusual Volume",
+        "signal_ar": "سيولة شاذة"
+      },
+      {
+        "symbol": "CGTL",
+        "exchange": "NASDAQ",
+        "company": "Creative Global Technology Holdings Limited",
+        "price": 1.92,
+        "change_pct": 31.51,
+        "volume": "5.87M",
+        "vol_num": 5869907,
+        "rvol": 9.4,
+        "float": "1.10M",
+        "signal": "Unusual Volume",
+        "signal_ar": "سيولة شاذة"
+      },
+      {
+        "symbol": "WIMI",
+        "exchange": "NASDAQ",
+        "company": "WiMi Hologram Cloud Inc.",
+        "price": 2.1,
+        "change_pct": -8.31,
+        "volume": "4.84M",
+        "vol_num": 4839993,
+        "rvol": 1.0,
+        "float": "15.30M",
+        "signal": "Overbought",
+        "signal_ar": "تشبع شرائي"
+      },
+      {
+        "symbol": "CNEY",
+        "exchange": "NASDAQ",
+        "company": "CN Energy Group Inc.",
+        "price": 3.99,
+        "change_pct": 43.53,
+        "volume": "2.36M",
+        "vol_num": 2355525,
+        "rvol": 0.6,
+        "float": "7.57M",
+        "signal": "Overbought",
+        "signal_ar": "تشبع شرائي"
+      },
+      {
+        "symbol": "ELOG",
+        "exchange": "NASDAQ",
+        "company": "Eastern International Ltd.",
+        "price": 2.82,
+        "change_pct": 0.71,
+        "volume": "444K",
+        "vol_num": 443627,
+        "rvol": 1.1,
+        "float": "7.14M",
+        "signal": "Overbought",
+        "signal_ar": "تشبع شرائي"
+      },
+      {
+        "symbol": "PPCB",
+        "exchange": "NASDAQ",
+        "company": "Propanc Biopharma, Inc.",
+        "price": 4.79,
+        "change_pct": 9.36,
+        "volume": "76K",
+        "vol_num": 76165,
+        "rvol": 0.1,
+        "float": "980K",
+        "signal": "Overbought",
+        "signal_ar": "تشبع شرائي"
+      },
+      {
+        "symbol": "ANT",
+        "exchange": "NASDAQ",
+        "company": "Anthropic, PBC Class A",
+        "price": 137.7,
+        "change_pct": 0.15,
+        "volume": "4.13M",
+        "vol_num": 4127741,
+        "rvol": 4.3,
+        "float": "—",
+        "signal": "Overbought",
+        "signal_ar": "تشبع شرائي"
+      },
+      {
+        "symbol": "TKLF",
+        "exchange": "NASDAQ",
+        "company": "Tokyo Lifestyle Co., Ltd.",
+        "price": 2.44,
+        "change_pct": 68.28,
+        "volume": "34.57M",
+        "vol_num": 34568849,
+        "rvol": 5832.6,
+        "float": "4.00M",
+        "signal": "Overbought",
+        "signal_ar": "تشبع شرائي"
+      },
+      {
+        "symbol": "CSCO",
+        "exchange": "NASDAQ",
+        "company": "Cisco Systems, Inc.",
+        "price": 125.89,
+        "change_pct": 0.54,
+        "volume": "97K",
+        "vol_num": 97402,
+        "rvol": 2.8,
+        "float": "3.93B",
+        "signal": "Overbought",
+        "signal_ar": "تشبع شرائي"
+      }
+    ],
+    "bearish": [
+      {
+        "symbol": "NBTX",
+        "exchange": "NASDAQ",
+        "company": "Nanobiotix S.A.",
+        "price": 21.12,
+        "change_pct": -34.73,
+        "volume": "29K",
+        "vol_num": 28843,
+        "rvol": 8.2,
+        "float": "41.79M",
+        "signal": "Top Losers",
+        "signal_ar": "أكبر الخاسرين"
+      },
+      {
+        "symbol": "RIME",
+        "exchange": "NASDAQ",
+        "company": "Algorhythm Holdings, Inc.",
+        "price": 0.11,
+        "change_pct": -31.89,
+        "volume": "1.67M",
+        "vol_num": 1667717,
+        "rvol": 0.8,
+        "float": "3.30M",
+        "signal": "Top Losers",
+        "signal_ar": "أكبر الخاسرين"
+      },
+      {
+        "symbol": "FRGT",
+        "exchange": "NASDAQ",
+        "company": "Freight Technologies, Inc.",
+        "price": 0.2063,
+        "change_pct": -31.21,
+        "volume": "997K",
+        "vol_num": 996861,
+        "rvol": 7.2,
+        "float": "1.75M",
+        "signal": "Top Losers",
+        "signal_ar": "أكبر الخاسرين"
+      },
+      {
+        "symbol": "SMJF",
+        "exchange": "AMEX",
+        "company": "SMJ International Holdings Inc.",
+        "price": 0.459,
+        "change_pct": -28.06,
+        "volume": "166K",
+        "vol_num": 165854,
+        "rvol": 0.6,
+        "float": "2.71M",
+        "signal": "Top Losers",
+        "signal_ar": "أكبر الخاسرين"
+      },
+      {
+        "symbol": "ELDN",
+        "exchange": "NASDAQ",
+        "company": "Eledon Pharmaceuticals, Inc.",
+        "price": 1.25,
+        "change_pct": -24.7,
+        "volume": "346K",
+        "vol_num": 346176,
+        "rvol": 18.2,
+        "float": "83.63M",
+        "signal": "Top Losers",
+        "signal_ar": "أكبر الخاسرين"
+      },
+      {
+        "symbol": "IMCC",
+        "exchange": "NASDAQ",
+        "company": "IM Cannabis Corp.",
+        "price": 0.4155,
+        "change_pct": -23.24,
+        "volume": "725K",
+        "vol_num": 724740,
+        "rvol": 0.1,
+        "float": "550K",
+        "signal": "Top Losers",
+        "signal_ar": "أكبر الخاسرين"
+      },
+      {
+        "symbol": "PMAX",
+        "exchange": "NASDAQ",
+        "company": "Powell Max Limited",
+        "price": 1.16,
+        "change_pct": -22.13,
+        "volume": "50K",
+        "vol_num": 49601,
+        "rvol": 1.0,
+        "float": "1.22M",
+        "signal": "Top Losers",
+        "signal_ar": "أكبر الخاسرين"
+      },
+      {
+        "symbol": "VJET",
+        "exchange": "AMEX",
+        "company": "Flyte Aviation, Inc.",
+        "price": 0.2549,
+        "change_pct": -21.52,
+        "volume": "517K",
+        "vol_num": 517215,
+        "rvol": 2.9,
+        "float": "2.49M",
+        "signal": "Top Losers",
+        "signal_ar": "أكبر الخاسرين"
+      },
+      {
+        "symbol": "MTEK",
+        "exchange": "NASDAQ",
+        "company": "Maris-Tech Ltd.",
+        "price": 1.65,
+        "change_pct": -21.48,
+        "volume": "30K",
+        "vol_num": 29886,
+        "rvol": 9.4,
+        "float": "5.57M",
+        "signal": "Top Losers",
+        "signal_ar": "أكبر الخاسرين"
+      },
+      {
+        "symbol": "NUR",
+        "exchange": "NASDAQ",
+        "company": "Nuran Wireless Inc.",
+        "price": 0.1598,
+        "change_pct": -20.1,
+        "volume": "879K",
+        "vol_num": 878711,
+        "rvol": 0.4,
+        "float": "7.72M",
+        "signal": "Top Losers",
+        "signal_ar": "أكبر الخاسرين"
+      },
+      {
+        "symbol": "AGRZ",
+        "exchange": "NASDAQ",
+        "company": "Agroz Inc.",
+        "price": 0.876,
+        "change_pct": -20.0,
+        "volume": "29K",
+        "vol_num": 28979,
+        "rvol": 0.4,
+        "float": "1.31M",
+        "signal": "Top Losers",
+        "signal_ar": "أكبر الخاسرين"
+      },
+      {
+        "symbol": "XHG",
+        "exchange": "NASDAQ",
+        "company": "XChange TEC.INC",
+        "price": 0.2976,
+        "change_pct": -18.62,
+        "volume": "1.71M",
+        "vol_num": 1707896,
+        "rvol": 0.9,
+        "float": "46.47M",
+        "signal": "Top Losers",
+        "signal_ar": "أكبر الخاسرين"
+      },
+      {
+        "symbol": "CDT",
+        "exchange": "NASDAQ",
+        "company": "CDT Equity Inc.",
+        "price": 1.384,
+        "change_pct": -18.01,
+        "volume": "513K",
+        "vol_num": 512865,
+        "rvol": 4.3,
+        "float": "1.78M",
+        "signal": "Oversold",
+        "signal_ar": "تشبع بيعي"
+      },
+      {
+        "symbol": "LFS",
+        "exchange": "NASDAQ",
+        "company": "LEIFRAS Co., Ltd.",
+        "price": 1.45,
+        "change_pct": 17.89,
+        "volume": "74K",
+        "vol_num": 74399,
+        "rvol": 20.9,
+        "float": "26.16M",
+        "signal": "Oversold",
+        "signal_ar": "تشبع بيعي"
+      },
+      {
+        "symbol": "EJH",
+        "exchange": "NASDAQ",
+        "company": "E-Home Household Service Holdings Limited",
+        "price": 0.641,
+        "change_pct": -7.96,
+        "volume": "8.56M",
+        "vol_num": 8557763,
+        "rvol": 47.1,
+        "float": "57.56M",
+        "signal": "Oversold",
+        "signal_ar": "تشبع بيعي"
+      },
+      {
+        "symbol": "LICN",
+        "exchange": "NASDAQ",
+        "company": "Lichen International Limited",
+        "price": 1.12,
+        "change_pct": -0.88,
+        "volume": "88K",
+        "vol_num": 88211,
+        "rvol": 0.2,
+        "float": "160K",
+        "signal": "Oversold",
+        "signal_ar": "تشبع بيعي"
+      },
+      {
+        "symbol": "SDOT",
+        "exchange": "NASDAQ",
+        "company": "Sadot Group Inc.",
+        "price": 1.12,
+        "change_pct": 0.9,
+        "volume": "51K",
+        "vol_num": 51013,
+        "rvol": 2.2,
+        "float": "1.38M",
+        "signal": "Oversold",
+        "signal_ar": "تشبع بيعي"
+      },
+      {
+        "symbol": "DCX",
+        "exchange": "NASDAQ",
+        "company": "Digital Currency X Technology Inc.",
+        "price": 0.63,
+        "change_pct": 4.65,
+        "volume": "391K",
+        "vol_num": 390870,
+        "rvol": 0.5,
+        "float": "855K",
+        "signal": "Oversold",
+        "signal_ar": "تشبع بيعي"
+      },
+      {
+        "symbol": "DFNS",
+        "exchange": "NASDAQ",
+        "company": "T3 Defense Inc.",
+        "price": 0.64,
+        "change_pct": -2.54,
+        "volume": "173K",
+        "vol_num": 172597,
+        "rvol": 0.3,
+        "float": "5.20M",
+        "signal": "Oversold",
+        "signal_ar": "تشبع بيعي"
+      },
+      {
+        "symbol": "AUUD",
+        "exchange": "NASDAQ",
+        "company": "Auddia Inc.",
+        "price": 1.0,
+        "change_pct": -7.41,
+        "volume": "79K",
+        "vol_num": 79017,
+        "rvol": 0.1,
+        "float": "459K",
+        "signal": "Oversold",
+        "signal_ar": "تشبع بيعي"
+      },
+      {
+        "symbol": "CABA",
+        "exchange": "NASDAQ",
+        "company": "Cabaletta Bio, Inc.",
+        "price": 0.3612,
+        "change_pct": -0.39,
+        "volume": "106K",
+        "vol_num": 106368,
+        "rvol": 0.9,
+        "float": "192.82M",
+        "signal": "Oversold",
+        "signal_ar": "تشبع بيعي"
+      },
+      {
+        "symbol": "VJET",
+        "exchange": "AMEX",
+        "company": "Flyte Aviation, Inc.",
+        "price": 0.2549,
+        "change_pct": -21.52,
+        "volume": "517K",
+        "vol_num": 517215,
+        "rvol": 2.9,
+        "float": "2.49M",
+        "signal": "Oversold",
+        "signal_ar": "تشبع بيعي"
+      }
+    ],
+    "heatmap": [
+      {
+        "symbol": "GOOGL",
+        "exchange": "NASDAQ",
+        "sector": "COMMUNICATION",
+        "weight": 23,
+        "price": 279.24,
+        "change_pct": -0.24,
+        "rvol": 1.79
+      },
+      {
+        "symbol": "META",
+        "exchange": "NASDAQ",
+        "sector": "COMMUNICATION",
+        "weight": 18,
+        "price": 710.64,
+        "change_pct": 0.97,
+        "rvol": 1.27
+      },
+      {
+        "symbol": "NFLX",
+        "exchange": "NASDAQ",
+        "sector": "COMMUNICATION",
+        "weight": 9,
+        "price": 60.86,
+        "change_pct": 0.63,
+        "rvol": 2.16
+      },
+      {
+        "symbol": "DIS",
+        "exchange": "NYSE",
+        "sector": "COMMUNICATION",
+        "weight": 6,
+        "price": 126.06,
+        "change_pct": -0.25,
+        "rvol": 1.88
+      },
+      {
+        "symbol": "TMUS",
+        "exchange": "NASDAQ",
+        "sector": "COMMUNICATION",
+        "weight": 6,
+        "price": 158.86,
+        "change_pct": 1.52,
+        "rvol": 2.87
+      },
+      {
+        "symbol": "VZ",
+        "exchange": "NYSE",
+        "sector": "COMMUNICATION",
+        "weight": 5,
+        "price": 48.74,
+        "change_pct": 0.56,
+        "rvol": 3.24
+      },
+      {
+        "symbol": "AMZN",
+        "exchange": "NASDAQ",
+        "sector": "CONSUMER CYCLICAL",
+        "weight": 23,
+        "price": 260.69,
+        "change_pct": 0.49,
+        "rvol": 2.41
+      },
+      {
+        "symbol": "TSLA",
+        "exchange": "NASDAQ",
+        "sector": "CONSUMER CYCLICAL",
+        "weight": 16,
+        "price": 375.23,
+        "change_pct": -0.21,
+        "rvol": 1.52
+      },
+      {
+        "symbol": "HD",
+        "exchange": "NYSE",
+        "sector": "CONSUMER CYCLICAL",
+        "weight": 9,
+        "price": 331.5,
+        "change_pct": 0.42,
+        "rvol": 2.07
+      },
+      {
+        "symbol": "MCD",
+        "exchange": "NYSE",
+        "sector": "CONSUMER CYCLICAL",
+        "weight": 6,
+        "price": 281.3,
+        "change_pct": 0.58,
+        "rvol": 2.1
+      },
+      {
+        "symbol": "BKNG",
+        "exchange": "NASDAQ",
+        "sector": "CONSUMER CYCLICAL",
+        "weight": 5,
+        "price": 148.18,
+        "change_pct": -0.02,
+        "rvol": 2.35
+      },
+      {
+        "symbol": "WMT",
+        "exchange": "NASDAQ",
+        "sector": "CONSUMER DEFENSIVE",
+        "weight": 12,
+        "price": 121.49,
+        "change_pct": 1.14,
+        "rvol": 3.34
+      },
+      {
+        "symbol": "COST",
+        "exchange": "NASDAQ",
+        "sector": "CONSUMER DEFENSIVE",
+        "weight": 10,
+        "price": 1026.1,
+        "change_pct": 0.63,
+        "rvol": 2.39
+      },
+      {
+        "symbol": "PG",
+        "exchange": "NYSE",
+        "sector": "CONSUMER DEFENSIVE",
+        "weight": 9,
+        "price": 172.62,
+        "change_pct": 0.42,
+        "rvol": 3.08
+      },
+      {
+        "symbol": "KO",
+        "exchange": "NYSE",
+        "sector": "CONSUMER DEFENSIVE",
+        "weight": 7,
+        "price": 92.98,
+        "change_pct": 0.2,
+        "rvol": 2.25
+      },
+      {
+        "symbol": "XOM",
+        "exchange": "NYSE",
+        "sector": "ENERGY",
+        "weight": 11,
+        "price": 152.08,
+        "change_pct": 1.3,
+        "rvol": 2.76
+      },
+      {
+        "symbol": "CVX",
+        "exchange": "NYSE",
+        "sector": "ENERGY",
+        "weight": 8,
+        "price": 197.9,
+        "change_pct": 0.59,
+        "rvol": 2.66
+      },
+      {
+        "symbol": "COP",
+        "exchange": "NYSE",
+        "sector": "ENERGY",
+        "weight": 5,
+        "price": 128.41,
+        "change_pct": 1.05,
+        "rvol": 2.55
+      },
+      {
+        "symbol": "BRK-B",
+        "exchange": "NYSE",
+        "sector": "FINANCIAL",
+        "weight": 16,
+        "price": 569.66,
+        "change_pct": 0.54,
+        "rvol": 5.46
+      },
+      {
+        "symbol": "JPM",
+        "exchange": "NYSE",
+        "sector": "FINANCIAL",
+        "weight": 14,
+        "price": 303.06,
+        "change_pct": 0.72,
+        "rvol": 1.52
+      },
+      {
+        "symbol": "V",
+        "exchange": "NYSE",
+        "sector": "FINANCIAL",
+        "weight": 11,
+        "price": 425.48,
+        "change_pct": 0.43,
+        "rvol": 2.25
+      },
+      {
+        "symbol": "MA",
+        "exchange": "NYSE",
+        "sector": "FINANCIAL",
+        "weight": 10,
+        "price": 646.41,
+        "change_pct": 0.1,
+        "rvol": 2.93
+      },
+      {
+        "symbol": "BAC",
+        "exchange": "NYSE",
+        "sector": "FINANCIAL",
+        "weight": 8,
+        "price": 46.14,
+        "change_pct": 0.07,
+        "rvol": 1.64
+      },
+      {
+        "symbol": "GS",
+        "exchange": "NYSE",
+        "sector": "FINANCIAL",
+        "weight": 6,
+        "price": 812.38,
+        "change_pct": -0.26,
+        "rvol": 1.81
+      },
+      {
+        "symbol": "MS",
+        "exchange": "NYSE",
+        "sector": "FINANCIAL",
+        "weight": 6,
+        "price": 168.3,
+        "change_pct": 0.3,
+        "rvol": 1.91
+      },
+      {
+        "symbol": "LLY",
+        "exchange": "NYSE",
+        "sector": "HEALTHCARE",
+        "weight": 15,
+        "price": 1322.04,
+        "change_pct": -0.22,
+        "rvol": 2.03
+      },
+      {
+        "symbol": "UNH",
+        "exchange": "NYSE",
+        "sector": "HEALTHCARE",
+        "weight": 11,
+        "price": 348.27,
+        "change_pct": -0.25,
+        "rvol": 1.39
+      },
+      {
+        "symbol": "JNJ",
+        "exchange": "NYSE",
+        "sector": "HEALTHCARE",
+        "weight": 9,
+        "price": 252.17,
+        "change_pct": -0.3,
+        "rvol": 2.07
+      },
+      {
+        "symbol": "ABBV",
+        "exchange": "NYSE",
+        "sector": "HEALTHCARE",
+        "weight": 8,
+        "price": 284.97,
+        "change_pct": 0.03,
+        "rvol": 1.88
+      },
+      {
+        "symbol": "MRK",
+        "exchange": "NYSE",
+        "sector": "HEALTHCARE",
+        "weight": 7,
+        "price": 137.5,
+        "change_pct": -0.28,
+        "rvol": 1.8
+      },
+      {
+        "symbol": "PFE",
+        "exchange": "NYSE",
+        "sector": "HEALTHCARE",
+        "weight": 5,
+        "price": 26.1,
+        "change_pct": 0.35,
+        "rvol": 2.31
+      },
+      {
+        "symbol": "GE",
+        "exchange": "NYSE",
+        "sector": "INDUSTRIALS",
+        "weight": 8,
+        "price": 331.01,
+        "change_pct": -0.25,
+        "rvol": 1.69
+      },
+      {
+        "symbol": "CAT",
+        "exchange": "NYSE",
+        "sector": "INDUSTRIALS",
+        "weight": 7,
+        "price": 563.58,
+        "change_pct": -1.06,
+        "rvol": 1.92
+      },
+      {
+        "symbol": "RTX",
+        "exchange": "NYSE",
+        "sector": "INDUSTRIALS",
+        "weight": 6,
+        "price": 197.96,
+        "change_pct": 0.7,
+        "rvol": 2.19
+      },
+      {
+        "symbol": "BA",
+        "exchange": "NYSE",
+        "sector": "INDUSTRIALS",
+        "weight": 5,
+        "price": 151.33,
+        "change_pct": -0.57,
+        "rvol": 1.53
+      },
+      {
+        "symbol": "UBER",
+        "exchange": "NYSE",
+        "sector": "INDUSTRIALS",
+        "weight": 5,
+        "price": 58.79,
+        "change_pct": -0.24,
+        "rvol": 1.09
+      },
+      {
+        "symbol": "PLD",
+        "exchange": "NYSE",
+        "sector": "REAL ESTATE",
+        "weight": 6,
+        "price": 128.56,
+        "change_pct": -0.39,
+        "rvol": 2.47
+      },
+      {
+        "symbol": "AMT",
+        "exchange": "NYSE",
+        "sector": "REAL ESTATE",
+        "weight": 5,
+        "price": 196.32,
+        "change_pct": 0.1,
+        "rvol": 2.04
+      },
+      {
+        "symbol": "NVDA",
+        "exchange": "NASDAQ",
+        "sector": "TECHNOLOGY",
+        "weight": 36,
+        "price": 137.65,
+        "change_pct": -0.09,
+        "rvol": 1.29
+      },
+      {
+        "symbol": "AAPL",
+        "exchange": "NASDAQ",
+        "sector": "TECHNOLOGY",
+        "weight": 35,
+        "price": 332.05,
+        "change_pct": 1.01,
+        "rvol": 3.48
+      },
+      {
+        "symbol": "MSFT",
+        "exchange": "NASDAQ",
+        "sector": "TECHNOLOGY",
+        "weight": 33,
+        "price": 444.64,
+        "change_pct": 1.24,
+        "rvol": 2.23
+      },
+      {
+        "symbol": "AVGO",
+        "exchange": "NASDAQ",
+        "sector": "TECHNOLOGY",
+        "weight": 17,
+        "price": 390.33,
+        "change_pct": -0.18,
+        "rvol": 0.0
+      },
+      {
+        "symbol": "ORCL",
+        "exchange": "NYSE",
+        "sector": "TECHNOLOGY",
+        "weight": 10,
+        "price": 118.75,
+        "change_pct": -1.05,
+        "rvol": 0.91
+      },
+      {
+        "symbol": "AMD",
+        "exchange": "NASDAQ",
+        "sector": "TECHNOLOGY",
+        "weight": 9,
+        "price": 501.72,
+        "change_pct": -1.08,
+        "rvol": 1.35
+      },
+      {
+        "symbol": "PLTR",
+        "exchange": "NASDAQ",
+        "sector": "TECHNOLOGY",
+        "weight": 8,
+        "price": 195.51,
+        "change_pct": 0.36,
+        "rvol": 2.53
+      },
+      {
+        "symbol": "CRM",
+        "exchange": "NYSE",
+        "sector": "TECHNOLOGY",
+        "weight": 8,
+        "price": 158.6,
+        "change_pct": -0.4,
+        "rvol": 1.85
+      },
+      {
+        "symbol": "CSCO",
+        "exchange": "NASDAQ",
+        "sector": "TECHNOLOGY",
+        "weight": 7,
+        "price": 125.89,
+        "change_pct": 0.54,
+        "rvol": 2.79
+      },
+      {
+        "symbol": "MU",
+        "exchange": "NASDAQ",
+        "sector": "TECHNOLOGY",
+        "weight": 6,
+        "price": 796.96,
+        "change_pct": -7.31,
+        "rvol": 1.7
+      },
+      {
+        "symbol": "IBM",
+        "exchange": "NYSE",
+        "sector": "TECHNOLOGY",
+        "weight": 6,
+        "price": 274.53,
+        "change_pct": 1.37,
+        "rvol": 2.38
+      },
+      {
+        "symbol": "INTC",
+        "exchange": "NASDAQ",
+        "sector": "TECHNOLOGY",
+        "weight": 5,
+        "price": 57.12,
+        "change_pct": -2.51,
+        "rvol": 1.66
+      },
+      {
+        "symbol": "NEE",
+        "exchange": "NYSE",
+        "sector": "UTILITIES",
+        "weight": 6,
+        "price": 81.2,
+        "change_pct": -0.16,
+        "rvol": 1.59
+      },
+      {
+        "symbol": "SO",
+        "exchange": "NYSE",
+        "sector": "UTILITIES",
+        "weight": 5,
+        "price": 92.0,
+        "change_pct": 0.33,
+        "rvol": 1.66
+      }
+    ]
   },
   "challenge_started_ts": 1797704777,
   "challenge_started_at": "الاثنين 2026-12-21 | 12:00 PM بتوقيت السعودية (انطلاقة v5.2 النظيفة)",
@@ -76,8 +1210,8 @@
   "ai_history": [],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.2",
-    "updated_at": "2026-12-21 | 11:57:52 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
-    "session_code": "closed",
+    "updated_at": "2026-12-21 | 12:12:52 PM بتوقيت السعودية (بري-ماركت (Pre-Market))",
+    "session_code": "pre",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
       "confirmed_float_max": "12.00M",
@@ -87,52 +1221,54 @@
       "ai_min_score_pre": 78.0,
       "crowd_5m_dvol_reg": 28000.0,
       "crowd_15m_dvol_reg": 65000.0,
-      "batch_5m_prefetched_tickers": 0,
-      "indexed_floats_count": 25,
-      "confirmed_floats_count": 24,
-      "tape_ring_tracked_tickers": 0,
-      "daily_bars_cached_tickers": 0,
+      "batch_5m_prefetched_tickers": 5,
+      "indexed_floats_count": 2983,
+      "confirmed_floats_count": 2857,
+      "tape_ring_tracked_tickers": 74,
+      "daily_bars_cached_tickers": 77,
       "feeds_configured": {
         "finviz_elite": true,
         "polygon_starter": true,
-        "tradingview_connected": false,
-        "tradingview_modes": []
+        "tradingview_connected": true,
+        "tradingview_modes": [
+          "delayed_streaming_900"
+        ]
       }
     },
     "source_health": {
       "finviz_elite": {
-        "status": "idle",
-        "ok": 0,
+        "status": "ok",
+        "ok": 17,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
-        "status": "idle",
-        "ok": 0,
+        "status": "ok",
+        "ok": 20,
         "err": 0,
         "last_error": ""
       },
       "yahoo_yf": {
-        "status": "idle",
-        "ok": 0,
+        "status": "ok",
+        "ok": 5,
         "err": 0,
         "last_error": ""
       },
       "sec_edgar": {
-        "status": "idle",
-        "ok": 0,
+        "status": "ok",
+        "ok": 6,
         "err": 0,
         "last_error": ""
       },
       "ibkr_ftp": {
-        "status": "idle",
-        "ok": 0,
-        "err": 0,
-        "last_error": ""
+        "status": "degraded",
+        "ok": 1,
+        "err": 1,
+        "last_error": "[Errno 113] No route to host"
       },
       "tradingview": {
-        "status": "idle",
-        "ok": 0,
+        "status": "ok",
+        "ok": 13,
         "err": 0,
         "last_error": ""
       },
@@ -145,8 +1281,8 @@
     },
     "edge_telemetry": {
       "log_file": "logs/candidates_2026-12-21.jsonl",
-      "total_tracked_today": 0,
-      "naive_top_rvol_now": null,
+      "total_tracked_today": 33,
+      "naive_top_rvol_now": "DXLG",
       "cohorts": [
         {
           "cohort": "🎯 مختارات مساراتك",
@@ -170,7 +1306,7 @@
         },
         {
           "cohort": "⚡ مرجع أعلى RVOL البسيط",
-          "count": 0,
+          "count": 1,
           "n_15m": 0,
           "avg_15m": null,
           "n_30m": 0,
@@ -180,7 +1316,7 @@
         },
         {
           "cohort": "🛡️ المرفوضون بالفلاتر",
-          "count": 0,
+          "count": 33,
           "n_15m": 0,
           "avg_15m": null,
           "n_30m": 0,
@@ -215,26 +1351,321 @@
           "avg_30m_pct": null
         }
       ],
-      "filter_audit": []
+      "filter_audit": [
+        {
+          "reason_code": "low_dollar_vol",
+          "rejected_count": 13,
+          "n_30m": 0,
+          "avg_30m_pct": null,
+          "n_60m": 0,
+          "avg_60m_pct": null,
+          "saved_from_drop_pct": null
+        },
+        {
+          "reason_code": "float_missing_or_high",
+          "rejected_count": 9,
+          "n_30m": 0,
+          "avg_30m_pct": null,
+          "n_60m": 0,
+          "avg_60m_pct": null,
+          "saved_from_drop_pct": null
+        },
+        {
+          "reason_code": "low_rvol",
+          "rejected_count": 7,
+          "n_30m": 0,
+          "avg_30m_pct": null,
+          "n_60m": 0,
+          "avg_60m_pct": null,
+          "saved_from_drop_pct": null
+        },
+        {
+          "reason_code": "crowd_tape_gate",
+          "rejected_count": 2,
+          "n_30m": 0,
+          "avg_30m_pct": null,
+          "n_60m": 0,
+          "avg_60m_pct": null,
+          "saved_from_drop_pct": null
+        },
+        {
+          "reason_code": "delayed_quote_blocked",
+          "rejected_count": 1,
+          "n_30m": 0,
+          "avg_30m_pct": null,
+          "n_60m": 0,
+          "avg_60m_pct": null,
+          "saved_from_drop_pct": null
+        },
+        {
+          "reason_code": "insufficient_session_bars",
+          "rejected_count": 1,
+          "n_30m": 0,
+          "avg_30m_pct": null,
+          "n_60m": 0,
+          "avg_60m_pct": null,
+          "saved_from_drop_pct": null
+        }
+      ]
     },
     "funnel": {
-      "universe_total": 0,
-      "in_price_and_gain_window": 0,
-      "passed_liquidity_and_rvol": 0,
-      "ai_shortlist_evaluated": 0,
+      "universe_total": 77,
+      "in_price_and_gain_window": 33,
+      "passed_liquidity_and_rvol": 4,
+      "ai_shortlist_evaluated": 4,
       "qualified_count": 0,
       "selected_count": 0,
-      "open_seats_before_scan": 0,
+      "open_seats_before_scan": 1,
       "rotations_used_session": 0,
-      "rejected_by_reason": {}
+      "rejected_by_reason": {
+        "price_out_of_range": 16,
+        "gain_out_of_range": 25,
+        "low_rvol": 7,
+        "float_missing_or_high": 9,
+        "low_dollar_vol": 13,
+        "no_extended_session_print": 3,
+        "crowd_tape_gate": 2,
+        "insufficient_session_bars": 1,
+        "delayed_quote_blocked": 1
+      }
     },
-    "market_benchmark": [],
-    "near_misses": []
+    "market_benchmark": [
+      {
+        "symbol": "DOGZ",
+        "exchange": "NASDAQ",
+        "price": 0.45,
+        "change_pct": 136.2,
+        "volume": "4.94M",
+        "dollar_vol": 2224061,
+        "rvol": 411.86,
+        "float": "1.37M",
+        "float_vel_1m_pct": 0.0,
+        "float_vel_3m_pct": 0.0,
+        "user_radar_decision": "— غير مختار",
+        "gemini_decision": "❌ أقل من شمعتي 5 دقائق نشطة في الجلسة الحالية"
+      },
+      {
+        "symbol": "TROO",
+        "exchange": "NASDAQ",
+        "price": 0.8,
+        "change_pct": 70.71,
+        "volume": "4.98M",
+        "dollar_vol": 3984136,
+        "rvol": 20.02,
+        "float": "48.91M",
+        "float_vel_1m_pct": 0.0,
+        "float_vel_3m_pct": 0.0,
+        "user_radar_decision": "— غير مختار",
+        "gemini_decision": "❌ فلوت مرتفع (48.91M > 12.00M)"
+      },
+      {
+        "symbol": "DXLG",
+        "exchange": "NASDAQ",
+        "price": 0.53,
+        "change_pct": 57.11,
+        "volume": "8.01M",
+        "dollar_vol": 4247193,
+        "rvol": 667.8,
+        "float": "48.67M",
+        "float_vel_1m_pct": 0.0,
+        "float_vel_3m_pct": 0.0,
+        "user_radar_decision": "— غير مختار",
+        "gemini_decision": "❌ فلوت مرتفع (48.67M > 12.00M)"
+      },
+      {
+        "symbol": "ATPC",
+        "exchange": "NASDAQ",
+        "price": 1.78,
+        "change_pct": 47.0,
+        "volume": "2.54M",
+        "dollar_vol": 4523672,
+        "rvol": 62.46,
+        "float": "470K",
+        "float_vel_1m_pct": 0.0,
+        "float_vel_3m_pct": 0.0,
+        "user_radar_decision": "— غير مختار",
+        "gemini_decision": "❌ بوابة نبض السيولة: weak_15m_crowd($0<$35,000)"
+      },
+      {
+        "symbol": "CNEY",
+        "exchange": "NASDAQ",
+        "price": 3.99,
+        "change_pct": 43.53,
+        "volume": "2.36M",
+        "dollar_vol": 9398545,
+        "rvol": 0.7,
+        "float": "7.57M",
+        "float_vel_1m_pct": 0.0,
+        "float_vel_3m_pct": 0.0,
+        "user_radar_decision": "— غير مختار",
+        "gemini_decision": "❌ سيولة نسبية ضعيفة (RVOL 0.7x < 1.8x)"
+      },
+      {
+        "symbol": "OMSW",
+        "exchange": "NASDAQ",
+        "price": 0.72,
+        "change_pct": 24.84,
+        "volume": "136.62M",
+        "dollar_vol": 98369615,
+        "rvol": 51.35,
+        "float": "2.11M",
+        "float_vel_1m_pct": 0.0,
+        "float_vel_3m_pct": 0.0,
+        "user_radar_decision": "— غير مختار",
+        "gemini_decision": "❌ بوابة نبض السيولة: weak_15m_crowd($0<$35,000)"
+      },
+      {
+        "symbol": "BTQ",
+        "exchange": "NASDAQ",
+        "price": 1.59,
+        "change_pct": 20.0,
+        "volume": "3.06M",
+        "dollar_vol": 4857994,
+        "rvol": 3.89,
+        "float": "105.50M",
+        "float_vel_1m_pct": 0.0,
+        "float_vel_3m_pct": 0.0,
+        "user_radar_decision": "— غير مختار",
+        "gemini_decision": "❌ فلوت مرتفع (105.50M > 12.00M)"
+      },
+      {
+        "symbol": "BRLS",
+        "exchange": "NASDAQ",
+        "price": 0.84,
+        "change_pct": 19.69,
+        "volume": "4K",
+        "dollar_vol": 3381,
+        "rvol": 12.24,
+        "float": "6.47M",
+        "float_vel_1m_pct": 0.0,
+        "float_vel_3m_pct": 0.0,
+        "user_radar_decision": "— غير مختار",
+        "gemini_decision": "❌ سيولة دولارية منخفضة ($3,381 < $110,000)"
+      },
+      {
+        "symbol": "LFS",
+        "exchange": "NASDAQ",
+        "price": 1.45,
+        "change_pct": 17.89,
+        "volume": "74K",
+        "dollar_vol": 107879,
+        "rvol": 20.85,
+        "float": "26.16M",
+        "float_vel_1m_pct": 0.0,
+        "float_vel_3m_pct": 0.0,
+        "user_radar_decision": "— غير مختار",
+        "gemini_decision": "❌ سيولة دولارية منخفضة ($107,879 < $110,000)"
+      },
+      {
+        "symbol": "RZAI",
+        "exchange": "NASDAQ",
+        "price": 0.61,
+        "change_pct": 17.37,
+        "volume": "875K",
+        "dollar_vol": 533654,
+        "rvol": 2.29,
+        "float": "44.91M",
+        "float_vel_1m_pct": 0.0,
+        "float_vel_3m_pct": 0.0,
+        "user_radar_decision": "— غير مختار",
+        "gemini_decision": "❌ فلوت مرتفع (44.91M > 12.00M)"
+      },
+      {
+        "symbol": "PZG",
+        "exchange": "AMEX",
+        "price": 0.89,
+        "change_pct": 16.8,
+        "volume": "182K",
+        "dollar_vol": 162424,
+        "rvol": 7.21,
+        "float": "63.69M",
+        "float_vel_1m_pct": 0.0,
+        "float_vel_3m_pct": 0.0,
+        "user_radar_decision": "— غير مختار",
+        "gemini_decision": "❌ فلوت مرتفع (63.69M > 12.00M)"
+      },
+      {
+        "symbol": "DGXX",
+        "exchange": "NASDAQ",
+        "price": 2.33,
+        "change_pct": 14.22,
+        "volume": "2.43M",
+        "dollar_vol": 5664766,
+        "rvol": 7.76,
+        "float": "90.66M",
+        "float_vel_1m_pct": 0.0,
+        "float_vel_3m_pct": 0.0,
+        "user_radar_decision": "— غير مختار",
+        "gemini_decision": "❌ فلوت مرتفع (90.66M > 12.00M)"
+      }
+    ],
+    "near_misses": [
+      {
+        "symbol": "OMSW",
+        "exchange": "NASDAQ",
+        "price": 0.72,
+        "change_pct": 24.84,
+        "rvol": 51.35,
+        "score": null,
+        "reason_code": "crowd_tape_gate",
+        "block_reason": "بوابة نبض السيولة: weak_15m_crowd($0<$35,000)"
+      },
+      {
+        "symbol": "ATPC",
+        "exchange": "NASDAQ",
+        "price": 1.78,
+        "change_pct": 47.0,
+        "rvol": 62.46,
+        "score": null,
+        "reason_code": "crowd_tape_gate",
+        "block_reason": "بوابة نبض السيولة: weak_15m_crowd($0<$35,000)"
+      },
+      {
+        "symbol": "DOGZ",
+        "exchange": "NASDAQ",
+        "price": 0.45,
+        "change_pct": 136.2,
+        "rvol": 411.86,
+        "score": null,
+        "reason_code": "insufficient_session_bars",
+        "block_reason": "أقل من شمعتي 5 دقائق نشطة في الجلسة الحالية"
+      },
+      {
+        "symbol": "DCX",
+        "exchange": "NASDAQ",
+        "price": 0.63,
+        "change_pct": 4.65,
+        "rvol": 2.57,
+        "score": null,
+        "reason_code": "delayed_quote_blocked",
+        "block_reason": "السعر المتاح متأخر بدون تأكيد فوري من Finviz Elite أو شمعة دقيقة حية"
+      }
+    ]
   },
   "news": [
     {
-      "symbol": "IBM",
+      "symbol": "AAPL",
+      "exchange": "NASDAQ",
+      "title": "أسهم Apple في 10 سنوات: هذا هو السعر الذي أعتقد أنه سيصل إليه",
+      "title_en": "Apple Stock in 10 Years: Here's the Price I Think It Reaches",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-21 | 11:41 AM",
+      "link": "https://www.fool.com/investing/2026/12/21/apple-stock-in-10-years-here-s-the-price-i-think-it-reaches/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "ISADY",
       "exchange": "",
+      "title": "المعاملات المتعلقة ببرنامج إعادة شراء الأسهم",
+      "title_en": "Transactions in connection with share buyback programme",
+      "sentiment": "positive",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-21 | 11:12 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/21/3424900/0/en/transactions-in-connection-with-share-buyback-programme.html"
+    },
+    {
+      "symbol": "IBM",
+      "exchange": "NYSE",
       "title": "سوق منصة AIOps سيصل إلى 107.17 مليار دولار أمريكي بحلول عام 2034 بمعدل نمو سنوي مركب 32.37% مع اكتساب عمليات تكنولوجيا المعلومات المستقلة وإمكانية المراقبة المعتمدة على الذكاء الاصطناعي زخمًا | تقرير حصري من شركة إنسايت بارتنرز",
       "title_en": "AIOps Platform Market to Reach US$ 107.17 Billion by 2034 at 32.37% CAGR as Autonomous IT Operations and AI-Driven Observability Gain Momentum | Exclusive Report by The Insight Partners",
       "sentiment": "positive",
@@ -274,7 +1705,7 @@
     },
     {
       "symbol": "DEC",
-      "exchange": "",
+      "exchange": "NYSE",
       "title": "سعر صرف الأرباح للربع الثاني من عام 2026",
       "title_en": "Q2 2026 Dividend Exchange Rate",
       "sentiment": "positive",
@@ -324,7 +1755,7 @@
     },
     {
       "symbol": "LVLU",
-      "exchange": "",
+      "exchange": "NASDAQ",
       "title": "سهم Lulu's Fashion Lounge: 3 نصائح رئيسية يجب على المستثمرين معرفتها",
       "title_en": "Lulu's Fashion Lounge Stock: 3 Key Takeaways Investors Should Know",
       "sentiment": "negative",
@@ -344,7 +1775,7 @@
     },
     {
       "symbol": "EVLV",
-      "exchange": "",
+      "exchange": "NASDAQ",
       "title": "3 نقاط رئيسية يجب على المستثمرين معرفتها حول أسهم Evolv Technologies",
       "title_en": "3 Key Takeaways Investors Should Know About Evolv Technologies Stock",
       "sentiment": "positive",
@@ -354,7 +1785,7 @@
     },
     {
       "symbol": "HD",
-      "exchange": "",
+      "exchange": "NYSE",
       "title": "مخزون هوم ديبوت في عام 2030: حالات الثور، والقاعدة، والدب",
       "title_en": "Home Depot Stock in 2030: The Bull, Base, and Bear Cases",
       "sentiment": "neutral",
@@ -364,7 +1795,7 @@
     },
     {
       "symbol": "KSCP",
-      "exchange": "",
+      "exchange": "NASDAQ",
       "title": "3 نقاط أساسية يجب أن يعرفها المستثمرون عن سهم Knightscope",
       "title_en": "3 Key Takeaways Investors Should Know About Knightscope Stock",
       "sentiment": "positive",
@@ -424,7 +1855,7 @@
     },
     {
       "symbol": "GCTS",
-      "exchange": "",
+      "exchange": "NYSE",
       "title": "3 نقاط أساسية يجب أن يعرفها المستثمرون عن أسهم GCT لأشباه الموصلات",
       "title_en": "3 Key Takeaways Investors Should Know About GCT Semiconductor Stock",
       "sentiment": "neutral",
@@ -444,7 +1875,7 @@
     },
     {
       "symbol": "NVDA",
-      "exchange": "",
+      "exchange": "NASDAQ",
       "title": "سهم Nvidia ينخفض ​​بنسبة 48% هل هو شراء بدون تفكير بسعر 125 دولارًا أم فخ قيمة؟",
       "title_en": "Nvidia Stock Is Down 48%. Is It a No-Brainer Buy at $125 or a Value Trap?",
       "sentiment": "positive",
@@ -461,253 +1892,233 @@
       "publisher": "The Motley Fool",
       "published_at": "2026-12-21 | 05:01 AM",
       "link": "https://www.fool.com/earnings/takeaways/2026/12/20/3-key-takeaways-investors-should-know-about-carnival-stock/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "WMT",
-      "exchange": "",
-      "title": "5 أسهم جيدة لتوزيع الأرباح أعتقد أنها تستحق الاحتفاظ بها لعام 2027 وما بعده",
-      "title_en": "5 Blue-Chip Dividend Stocks I Think Are Worth Holding for 2027 and Beyond",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-21 | 04:53 AM",
-      "link": "https://www.fool.com/investing/2026/12/20/5-blue-chip-dividend-stocks-i-think-are-worth-holding-for-2027-and-beyond/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "F",
-      "exchange": "",
-      "title": "فورد مقابل جنرال موتورز: صانع سيارات واحد فقط يقلص عدد أسهمه بسرعة",
-      "title_en": "Ford vs. GM: Only One Automaker Is Shrinking Its Share Count Fast",
-      "sentiment": "negative",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-21 | 04:30 AM",
-      "link": "https://www.fool.com/investing/2026/12/20/ford-vs-gm-only-one-automaker-is-shrinking-its-share-count-fast/?source=iedfolrf0000001"
     }
   ],
   "ipos": [
     {
-      "symbol": "JUNS",
-      "company": "Jupiter Neurosciences Inc",
+      "symbol": "ATPC",
+      "company": "Agape ATP Corp",
       "date": "2026-12-21",
-      "priceRange": "السعر الحالي: $3.20",
+      "priceRange": "السعر الحالي: $1.79",
       "exchange": "إدراج جديد",
       "tv_exchange": "NASDAQ",
-      "float": "735K"
+      "float": "470K"
     },
     {
-      "symbol": "BDRX",
-      "company": "Biodexa Pharmaceuticals Plc ADR",
+      "symbol": "ITOC",
+      "company": "iTonic Holdings Ltd",
       "date": "2026-12-21",
-      "priceRange": "السعر الحالي: $2.27",
+      "priceRange": "السعر الحالي: $2.00",
       "exchange": "إدراج جديد",
       "tv_exchange": "NASDAQ",
-      "float": "932.64M"
+      "float": "6.83M"
     },
     {
-      "symbol": "BGLC",
-      "company": "BioNexus Gene Lab Corp",
+      "symbol": "TROO",
+      "company": "TROOPS Inc",
       "date": "2026-12-21",
-      "priceRange": "السعر الحالي: $1.14",
+      "priceRange": "السعر الحالي: $0.79",
       "exchange": "إدراج جديد",
       "tv_exchange": "NASDAQ",
-      "float": "1.85M"
+      "float": "48.91M"
     },
     {
-      "symbol": "EUDA",
-      "company": "Euda Health Holdings Limited",
+      "symbol": "DXLG",
+      "company": "Destination XL Group Inc",
       "date": "2026-12-21",
-      "priceRange": "السعر الحالي: $3.91",
+      "priceRange": "السعر الحالي: $0.53",
       "exchange": "إدراج جديد",
       "tv_exchange": "NASDAQ",
-      "float": "1.67M"
+      "float": "48.67M"
     },
     {
-      "symbol": "NWCL",
-      "company": "Newcleo plc",
+      "symbol": "CSBR",
+      "company": "Champions Oncology Inc",
       "date": "2026-12-21",
-      "priceRange": "السعر الحالي: $3.55",
+      "priceRange": "السعر الحالي: $8.83",
       "exchange": "إدراج جديد",
       "tv_exchange": "NASDAQ",
-      "float": "231.00M"
+      "float": "6.19M"
     },
     {
-      "symbol": "TKLF",
-      "company": "Tokyo Lifestyle Co Ltd ADR",
+      "symbol": "AMOD",
+      "company": "Alpha Modus Holdings Inc",
       "date": "2026-12-21",
-      "priceRange": "السعر الحالي: $2.20",
+      "priceRange": "السعر الحالي: $0.07",
       "exchange": "إدراج جديد",
       "tv_exchange": "NASDAQ",
-      "float": "4.00M"
+      "float": "13.42M"
     },
     {
-      "symbol": "AIFC",
-      "company": "AI Financial Corp",
+      "symbol": "OMSW",
+      "company": "Ohmyswift Ltd",
       "date": "2026-12-21",
-      "priceRange": "السعر الحالي: $2.86",
+      "priceRange": "السعر الحالي: $0.72",
       "exchange": "إدراج جديد",
       "tv_exchange": "NASDAQ",
-      "float": "139.24M"
+      "float": "2.11M"
     },
     {
-      "symbol": "CNEY",
-      "company": "CN Energy Group Inc",
+      "symbol": "BRLS",
+      "company": "Borealis Foods Inc",
       "date": "2026-12-21",
-      "priceRange": "السعر الحالي: $4.00",
+      "priceRange": "السعر الحالي: $0.84",
       "exchange": "إدراج جديد",
       "tv_exchange": "NASDAQ",
-      "float": "11.78M"
+      "float": "6.47M"
     },
     {
-      "symbol": "MOBX",
-      "company": "Mobix Labs Inc",
+      "symbol": "RZAI",
+      "company": "Roze AI Inc",
       "date": "2026-12-21",
-      "priceRange": "السعر الحالي: $1.55",
+      "priceRange": "السعر الحالي: $0.61",
       "exchange": "إدراج جديد",
       "tv_exchange": "NASDAQ",
-      "float": "21.30M"
+      "float": "44.91M"
     },
     {
-      "symbol": "BGDE",
-      "company": "Big Digital Energy Inc",
+      "symbol": "BTQ",
+      "company": "BTQ Technologies Corp",
       "date": "2026-12-21",
-      "priceRange": "السعر الحالي: $2.81",
+      "priceRange": "السعر الحالي: $1.60",
       "exchange": "إدراج جديد",
       "tv_exchange": "NASDAQ",
-      "float": "3.14M"
+      "float": "105.50M"
     },
     {
-      "symbol": "CGTL",
-      "company": "Creative Global Technology Holdings Ltd",
+      "symbol": "RR",
+      "company": "Richtech Robotics Inc",
       "date": "2026-12-21",
-      "priceRange": "السعر الحالي: $2.08",
+      "priceRange": "السعر الحالي: $0.79",
       "exchange": "إدراج جديد",
       "tv_exchange": "NASDAQ",
-      "float": "1.10M"
+      "float": "181.82M"
     },
     {
-      "symbol": "FXHO",
-      "company": "UTime Ltd",
+      "symbol": "MLYS",
+      "company": "Mineralys Therapeutics Inc",
       "date": "2026-12-21",
-      "priceRange": "السعر الحالي: $7.18",
+      "priceRange": "السعر الحالي: $14.33",
       "exchange": "إدراج جديد",
       "tv_exchange": "NASDAQ",
-      "float": "25.28M"
+      "float": "60.94M"
     },
     {
-      "symbol": "ARAI",
-      "company": "Arrive AI Inc",
+      "symbol": "FLD",
+      "company": "Fold Holdings Inc",
       "date": "2026-12-21",
-      "priceRange": "السعر الحالي: $2.03",
+      "priceRange": "السعر الحالي: $0.17",
       "exchange": "إدراج جديد",
       "tv_exchange": "NASDAQ",
-      "float": "21.67M"
+      "float": "10.44M"
     },
     {
-      "symbol": "ZJYL",
-      "company": "Jin Medical International Ltd",
+      "symbol": "ZTG",
+      "company": "Zenta Group Co Ltd",
       "date": "2026-12-21",
-      "priceRange": "السعر الحالي: $5.85",
+      "priceRange": "السعر الحالي: $0.34",
       "exchange": "إدراج جديد",
       "tv_exchange": "NASDAQ",
-      "float": "123.31M"
+      "float": "3.01M"
     },
     {
-      "symbol": "GSHR",
-      "company": "Gesher Acquisition Corp II",
+      "symbol": "YMAT",
+      "company": "J-Star Holding Co Ltd",
       "date": "2026-12-21",
-      "priceRange": "السعر الحالي: $15.00",
+      "priceRange": "السعر الحالي: $1.37",
       "exchange": "إدراج جديد",
       "tv_exchange": "NASDAQ",
-      "float": "14.54M"
+      "float": "180K"
     },
     {
-      "symbol": "PARA",
-      "company": "Parabolic Technologies Inc",
+      "symbol": "WSHP",
+      "company": "WeShop Holdings Ltd",
       "date": "2026-12-21",
-      "priceRange": "السعر الحالي: $2.26",
+      "priceRange": "السعر الحالي: $0.80",
       "exchange": "إدراج جديد",
       "tv_exchange": "NASDAQ",
-      "float": "2.06M"
+      "float": "1.51M"
     },
     {
-      "symbol": "TRVG",
-      "company": "Trivago NV ADR",
+      "symbol": "GDHG",
+      "company": "Golden Heaven Group Holdings Ltd",
       "date": "2026-12-21",
-      "priceRange": "السعر الحالي: $5.08",
+      "priceRange": "السعر الحالي: $1.05",
       "exchange": "إدراج جديد",
       "tv_exchange": "NASDAQ",
-      "float": "23.15M"
+      "float": "540K"
     },
     {
-      "symbol": "APP",
-      "company": "Applovin Corp",
+      "symbol": "ELRY",
+      "company": "Elroy Air Inc",
       "date": "2026-12-21",
-      "priceRange": "أبرز تحرك Nasdaq-100 (9.25%)",
-      "exchange": "Nasdaq-100",
+      "priceRange": "السعر الحالي: $3.40",
+      "exchange": "إدراج جديد",
       "tv_exchange": "NASDAQ",
-      "float": "272.87M"
+      "float": "23.40M"
     },
     {
       "symbol": "CRWV",
       "company": "CoreWeave Inc",
       "date": "2026-12-21",
-      "priceRange": "أبرز تحرك Nasdaq-100 (7.56%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (4.13%)",
       "exchange": "Nasdaq-100",
       "tv_exchange": "NASDAQ",
       "float": "390.78M"
     },
     {
-      "symbol": "AXON",
-      "company": "Axon Enterprise Inc",
+      "symbol": "GOOG",
+      "company": "Alphabet Inc",
       "date": "2026-12-21",
-      "priceRange": "أبرز تحرك Nasdaq-100 (6.32%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (3.44%)",
       "exchange": "Nasdaq-100",
       "tv_exchange": "NASDAQ",
-      "float": "77.85M"
+      "float": "5.19B"
     },
     {
-      "symbol": "CRWD",
-      "company": "Crowdstrike Holdings Inc",
+      "symbol": "GOOGL",
+      "company": "Alphabet Inc",
       "date": "2026-12-21",
-      "priceRange": "أبرز تحرك Nasdaq-100 (5.82%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (3.42%)",
       "exchange": "Nasdaq-100",
       "tv_exchange": "NASDAQ",
-      "float": "1.01B"
-    },
-    {
-      "symbol": "FTNT",
-      "company": "Fortinet Inc",
-      "date": "2026-12-21",
-      "priceRange": "أبرز تحرك Nasdaq-100 (5.76%)",
-      "exchange": "Nasdaq-100",
-      "tv_exchange": "NASDAQ",
-      "float": "604.07M"
+      "float": "5.82B"
     },
     {
       "symbol": "RKLB",
       "company": "Rocket Lab Corp",
       "date": "2026-12-21",
-      "priceRange": "أبرز تحرك Nasdaq-100 (5.60%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (3.35%)",
       "exchange": "Nasdaq-100",
       "tv_exchange": "NASDAQ",
       "float": "555.51M"
     },
     {
-      "symbol": "TMUS",
-      "company": "T-Mobile US Inc",
+      "symbol": "NBIS",
+      "company": "Nebius Group NV",
       "date": "2026-12-21",
-      "priceRange": "أبرز تحرك Nasdaq-100 (5.42%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (3.33%)",
       "exchange": "Nasdaq-100",
       "tv_exchange": "NASDAQ",
-      "float": "455.03M"
+      "float": "216.44M"
     },
     {
-      "symbol": "PLTR",
-      "company": "Palantir Technologies Inc",
+      "symbol": "CRWD",
+      "company": "Crowdstrike Holdings Inc",
       "date": "2026-12-21",
-      "priceRange": "أبرز تحرك Nasdaq-100 (4.86%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (3.07%)",
       "exchange": "Nasdaq-100",
       "tv_exchange": "NASDAQ",
-      "float": "2.22B"
+      "float": "1.01B"
+    },
+    {
+      "symbol": "PANW",
+      "company": "Palo Alto Networks Inc",
+      "date": "2026-12-21",
+      "priceRange": "أبرز تحرك Nasdaq-100 (2.81%)",
+      "exchange": "Nasdaq-100",
+      "tv_exchange": "NASDAQ",
+      "float": "811.98M"
     }
   ],
   "earnings": []
