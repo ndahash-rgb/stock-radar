@@ -7,21 +7,21 @@
   },
   "date": "2026-12-21",
   "ny_date": "2026-12-20",
-  "updated_at": "2026-12-21 | 06:54:47 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
-  "updated_ts": 1797825287,
+  "updated_at": "2026-12-21 | 07:09:47 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "updated_ts": 1797826211,
   "stale_warn_after_sec": 600,
   "session_code": "closed",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "source_health": {
     "finviz_elite": {
-      "status": "idle",
-      "ok": 0,
+      "status": "ok",
+      "ok": 3,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
-      "status": "idle",
-      "ok": 0,
+      "status": "ok",
+      "ok": 3,
       "err": 0,
       "last_error": ""
     },
@@ -58,7 +58,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "06:54:47 AM",
+    "updated_at": "07:09:47 AM",
     "session_code": "closed",
     "source": "بانتظار افتتاح الاثنين 2026-12-21",
     "bullish": [],
@@ -76,7 +76,7 @@
   "ai_history": [],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.2",
-    "updated_at": "2026-12-21 | 06:54:47 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+    "updated_at": "2026-12-21 | 07:09:47 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -101,14 +101,14 @@
     },
     "source_health": {
       "finviz_elite": {
-        "status": "idle",
-        "ok": 0,
+        "status": "ok",
+        "ok": 3,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
-        "status": "idle",
-        "ok": 0,
+        "status": "ok",
+        "ok": 3,
         "err": 0,
         "last_error": ""
       },
@@ -232,6 +232,56 @@
     "near_misses": []
   },
   "news": [
+    {
+      "symbol": "QQQ",
+      "exchange": "",
+      "title": "22,080: مستوى ناسداك حيث يصبح التصحيح سوقًا هابطة",
+      "title_en": "22,080: The Nasdaq Level Where a Correction Becomes a Bear Market",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-21 | 06:45 AM",
+      "link": "https://www.fool.com/investing/2026/12/20/22-080-the-nasdaq-level-where-a-correction-becomes-a-bear-market/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "IP",
+      "exchange": "",
+      "title": "التحقيق الدولي في خرق البيانات الورقية: تقوم شركة Edelson Lechtzin LLP بالتحقيق في المطالبات الجماعية بعد الكشف عن أرقام الضمان الاجتماعي والمعلومات المالية لما يقرب من 20000 شخص",
+      "title_en": "International Paper Data Breach Investigation: Edelson Lechtzin LLP Probes Class Action Claims After Social Security Numbers and Financial Information of Nearly 20,000 People Are Exposed",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-21 | 06:20 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/21/3424855/0/en/international-paper-data-breach-investigation-edelson-lechtzin-llp-probes-class-action-claims-after-social-security-numbers-and-financial-information-of-nearly-20-000-people-are-ex.html"
+    },
+    {
+      "symbol": "TTD",
+      "exchange": "",
+      "title": "سهم مكتب التجارة في 5 سنوات: ما قيمة حصة 3000 دولار",
+      "title_en": "The Trade Desk Stock in 5 Years: What a $3,000 Stake Could Be Worth",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-21 | 06:17 AM",
+      "link": "https://www.fool.com/investing/2026/12/20/the-trade-desk-stock-in-5-years-what-a-usd3-000-stake-could-be-worth/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "VNO",
+      "exchange": "",
+      "title": "التحقيق في خرق بيانات Vornado Realty Trust: تقوم شركة Edelson Lechtzin LLP بالتحقيق في المطالبات الجماعية بعد الكشف عن أرقام الضمان الاجتماعي ومعلومات الحساب المالي",
+      "title_en": "Vornado Realty Trust Data Breach Investigation: Edelson Lechtzin LLP Probes Class Action Claims After Social Security Numbers and Financial Account Information Are Exposed",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-21 | 06:17 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/21/3424854/0/en/vornado-realty-trust-data-breach-investigation-edelson-lechtzin-llp-probes-class-action-claims-after-social-security-numbers-and-financial-account-information-are-exposed.html"
+    },
+    {
+      "symbol": "IP",
+      "exchange": "",
+      "title": "التحقيق في خرق بيانات Voya: تقوم شركة Edelson Lechtzin LLP بالتحقيق في المطالبات الجماعية بعد الكشف عن الأسماء وأرقام الضمان الاجتماعي",
+      "title_en": "Voya Data Breach Investigation: Edelson Lechtzin LLP Probes Class Action Claims After Names and Social Security Numbers Are Exposed",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-21 | 06:11 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/21/3424853/0/en/voya-data-breach-investigation-edelson-lechtzin-llp-probes-class-action-claims-after-names-and-social-security-numbers-are-exposed.html"
+    },
     {
       "symbol": "GCTS",
       "exchange": "",
@@ -431,56 +481,6 @@
       "publisher": "GlobeNewswire Inc.",
       "published_at": "2026-12-21 | 03:08 AM",
       "link": "https://www.globenewswire.com/news-release/2026/12/21/3424846/0/de/das-jahr-der-auslieferung-bei-lepas-aufbau-eines-globalen-netzwerks-f%C3%BCr-premium-nevs.html"
-    },
-    {
-      "symbol": "INVE",
-      "exchange": "",
-      "title": "3 أشياء يجب معرفتها حول السؤال الثالث لشركة INVE Technologies",
-      "title_en": "3 Things to Know About INVE Technologies' Q3",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-21 | 03:04 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/20/inve-technologies-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "CTGO",
-      "exchange": "",
-      "title": "3 أشياء يجب أن يعرفها المستثمرون عن الربع الثالث من Contango",
-      "title_en": "3 Things Investors Should Know About Contango's Q3",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-21 | 03:03 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/20/contango-silver-gold-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "TNK",
-      "exchange": "",
-      "title": "3 أشياء يجب معرفتها عن Q3 لناقلات Teekay",
-      "title_en": "3 Things to Know About Teekay Tankers' Q3",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-21 | 03:02 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/20/teekay-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "VATE",
-      "exchange": "",
-      "title": "3 أشياء يجب معرفتها حول السؤال الثالث من INNOVATE",
-      "title_en": "3 Things to Know About INNOVATE's Q3",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-21 | 03:02 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/20/innovate-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "BLNE",
-      "exchange": "",
-      "title": "3 أشياء يجب معرفتها حول الربع الثالث من شركة Beeline Holdings",
-      "title_en": "3 Things to Know About Beeline Holdings' Q3",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-21 | 03:01 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/20/beeline-holdings-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
     }
   ],
   "ipos": [
