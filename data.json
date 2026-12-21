@@ -7,21 +7,21 @@
   },
   "date": "2026-12-21",
   "ny_date": "2026-12-20",
-  "updated_at": "2026-12-21 | 05:54:12 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
-  "updated_ts": 1797821652,
+  "updated_at": "2026-12-21 | 06:09:12 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "updated_ts": 1797822571,
   "stale_warn_after_sec": 600,
   "session_code": "closed",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "source_health": {
     "finviz_elite": {
-      "status": "idle",
-      "ok": 0,
+      "status": "ok",
+      "ok": 3,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
-      "status": "idle",
-      "ok": 0,
+      "status": "ok",
+      "ok": 3,
       "err": 0,
       "last_error": ""
     },
@@ -58,7 +58,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "05:54:12 AM",
+    "updated_at": "06:09:12 AM",
     "session_code": "closed",
     "source": "بانتظار افتتاح الاثنين 2026-12-21",
     "bullish": [],
@@ -76,7 +76,7 @@
   "ai_history": [],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.2",
-    "updated_at": "2026-12-21 | 05:54:12 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+    "updated_at": "2026-12-21 | 06:09:12 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -101,14 +101,14 @@
     },
     "source_health": {
       "finviz_elite": {
-        "status": "idle",
-        "ok": 0,
+        "status": "ok",
+        "ok": 3,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
-        "status": "idle",
-        "ok": 0,
+        "status": "ok",
+        "ok": 3,
         "err": 0,
         "last_error": ""
       },
@@ -232,6 +232,46 @@
     "near_misses": []
   },
   "news": [
+    {
+      "symbol": "GCTS",
+      "exchange": "",
+      "title": "3 نقاط أساسية يجب أن يعرفها المستثمرون عن أسهم GCT لأشباه الموصلات",
+      "title_en": "3 Key Takeaways Investors Should Know About GCT Semiconductor Stock",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-21 | 05:47 AM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/20/3-key-takeaways-investors-should-know-about-gct-semiconductor-stock/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "VOO",
+      "exchange": "",
+      "title": "ما هي الارتفاعات السبعة في مقياس الخوف في وول ستريت التي تعلمها مستثمري S&P 500 في عام 2027 وما بعده",
+      "title_en": "What 7 Spikes in Wall Street's Fear Gauge Teach S&P 500 Investors in 2027 and Beyond",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-21 | 05:30 AM",
+      "link": "https://www.fool.com/investing/2026/12/20/what-7-spikes-in-wall-street-s-fear-gauge-teach-s-and-p-500-investors-in-2027-and-beyond/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "NVDA",
+      "exchange": "",
+      "title": "سهم Nvidia ينخفض ​​بنسبة 48% هل هو شراء بدون تفكير بسعر 125 دولارًا أم فخ قيمة؟",
+      "title_en": "Nvidia Stock Is Down 48%. Is It a No-Brainer Buy at $125 or a Value Trap?",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-21 | 05:11 AM",
+      "link": "https://www.fool.com/investing/2026/12/20/nvidia-stock-is-down-48-is-it-a-no-brainer-buy-at-usd125-or-a-value-trap/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "CCL",
+      "exchange": "",
+      "title": "3 نقاط أساسية يجب على المستثمرين معرفتها حول أسهم الكرنفال",
+      "title_en": "3 Key Takeaways Investors Should Know About Carnival Stock",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-21 | 05:01 AM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/20/3-key-takeaways-investors-should-know-about-carnival-stock/?source=iedfolrf0000001"
+    },
     {
       "symbol": "WMT",
       "exchange": "",
@@ -441,46 +481,6 @@
       "publisher": "The Motley Fool",
       "published_at": "2026-12-21 | 03:01 AM",
       "link": "https://www.fool.com/earnings/takeaways/2026/12/20/beeline-holdings-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "NOW",
-      "exchange": "",
-      "title": "روزن، المستشار الرائد للمستثمرين، يشجع مستثمري شركة ServiceNow, Inc. على الحصول على المشورة قبل الموعد النهائي المهم في الدعوى الجماعية للأوراق المالية - الآن",
-      "title_en": "ROSEN, LEADING INVESTOR COUNSEL, Encourages ServiceNow, Inc. Investors to Secure Counsel Before Important Deadline in Securities Class Action - NOW",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-21 | 02:56 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/20/3424844/673/en/rosen-leading-investor-counsel-encourages-servicenow-inc-investors-to-secure-counsel-before-important-deadline-in-securities-class-action-now.html"
-    },
-    {
-      "symbol": "KO",
-      "exchange": "",
-      "title": "أنهى سهم شركة كوكا كولا أطول سلسلة خسائر له منذ أكثر من 3 سنوات. التاريخ يقول ما يفعله عادة بعد ذلك.",
-      "title_en": "Coca-Cola Stock Has Ended Its Longest Losing Streak in More Than 3 Years. History Says What It Usually Does Next.",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-21 | 02:47 AM",
-      "link": "https://www.fool.com/investing/2026/12/20/coca-cola-stock-has-ended-its-longest-losing-streak-in-more-than-3-years-history-says-what-it-usually-does-next/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "CVRX",
-      "exchange": "",
-      "title": "الموعد النهائي النهائي لـ CVRX: ROSEN، مستشار المستثمرين العالميين، يشجع مستثمري CVRx, Inc. على الحصول على المشورة قبل الموعد النهائي المهم في دعوى فئة الأوراق المالية - CVRX",
-      "title_en": "CVRX FINAL DEADLINE: ROSEN, GLOBAL INVESTOR COUNSEL, Encourages CVRx, Inc. Investors to Secure Counsel Before Important Deadline in Securities Class Action - CVRX",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-21 | 02:30 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/20/3424843/673/en/cvrx-final-deadline-rosen-global-investor-counsel-encourages-cvrx-inc-investors-to-secure-counsel-before-important-deadline-in-securities-class-action-cvrx.html"
-    },
-    {
-      "symbol": "ADT",
-      "exchange": "",
-      "title": "تحقيق المساهمين في $ - تواصل شركة الدعاوى الجماعية للاندماج والاستحواذ التحقيق في عمليات الاندماج -ADT، CBNK، ARX، BRZE - هل هذه صفقة عادلة بالنسبة لك؟",
-      "title_en": "$HAREHOLDER INVESTIGATION - The M&A Class Action Firm Continues to Investigate the Mergers –ADT, CBNK, ARX, BRZE - IS IT A FAIR DEAL FOR YOU?",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-21 | 02:24 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/20/3424841/0/en/hareholder-investigation-the-m-a-class-action-firm-continues-to-investigate-the-mergers-adt-cbnk-arx-brze-is-it-a-fair-deal-for-you.html"
     }
   ],
   "ipos": [
