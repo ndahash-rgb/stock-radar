@@ -7,21 +7,21 @@
   },
   "date": "2026-12-21",
   "ny_date": "2026-12-21",
-  "updated_at": "2026-12-21 | 09:56:36 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
-  "updated_ts": 1797836196,
+  "updated_at": "2026-12-21 | 10:11:36 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "updated_ts": 1797837120,
   "stale_warn_after_sec": 600,
   "session_code": "closed",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "source_health": {
     "finviz_elite": {
-      "status": "idle",
-      "ok": 0,
+      "status": "ok",
+      "ok": 3,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
-      "status": "idle",
-      "ok": 0,
+      "status": "ok",
+      "ok": 3,
       "err": 0,
       "last_error": ""
     },
@@ -58,7 +58,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "09:56:36 AM",
+    "updated_at": "10:11:36 AM",
     "session_code": "closed",
     "source": "بانتظار افتتاح الاثنين 2026-12-21",
     "bullish": [],
@@ -76,7 +76,7 @@
   "ai_history": [],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.2",
-    "updated_at": "2026-12-21 | 09:56:36 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+    "updated_at": "2026-12-21 | 10:11:36 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -101,14 +101,14 @@
     },
     "source_health": {
       "finviz_elite": {
-        "status": "idle",
-        "ok": 0,
+        "status": "ok",
+        "ok": 3,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
-        "status": "idle",
-        "ok": 0,
+        "status": "ok",
+        "ok": 3,
         "err": 0,
         "last_error": ""
       },
@@ -232,6 +232,66 @@
     "near_misses": []
   },
   "news": [
+    {
+      "symbol": "DEC",
+      "exchange": "",
+      "title": "سعر صرف الأرباح للربع الثاني من عام 2026",
+      "title_en": "Q2 2026 Dividend Exchange Rate",
+      "sentiment": "positive",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-21 | 10:00 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/21/3424877/0/en/q2-2026-dividend-exchange-rate.html"
+    },
+    {
+      "symbol": "HON",
+      "exchange": "",
+      "title": "سوق كاميرات الذكاء الاصطناعي سيصل إلى 103.76 مليار دولار أمريكي بحلول عام 2034 بمعدل نمو سنوي مركب 21.67% مع توسع رؤية الكمبيوتر عبر الأجهزة الذكية وأنظمة الأمان | تقرير حصري من شركة إنسايت بارتنرز",
+      "title_en": "AI Camera Market to Reach US$ 103.76 Billion by 2034 at 21.67% CAGR as Computer Vision Expands Across Smart Devices and Security Systems | Exclusive Report by The Insight Partners",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-21 | 09:57 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/21/3424876/0/en/ai-camera-market-to-reach-us-103-76-billion-by-2034-at-21-67-cagr-as-computer-vision-expands-across-smart-devices-and-security-systems-exclusive-report-by-the-insight-partners.html"
+    },
+    {
+      "symbol": "PPRUY",
+      "exchange": "",
+      "title": "Kering: قامت Kering بتحديث تقييم استثمارها في Valentino",
+      "title_en": "Kering: Kering updates the valuation of its Valentino investment",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-21 | 09:45 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/21/3424873/0/en/kering-kering-updates-the-valuation-of-its-valentino-investment.html"
+    },
+    {
+      "symbol": "JYSKY",
+      "exchange": "",
+      "title": "تفاصيل الصفقة: المعاملات في 51 2026",
+      "title_en": "Aktietilbagekøb: Transaktioner i uge 51 2026",
+      "sentiment": "positive",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-21 | 09:44 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/21/3424872/0/da/aktietilbagek%C3%B8b-transaktioner-i-uge-51-2026.html"
+    },
+    {
+      "symbol": "JYSKY",
+      "exchange": "",
+      "title": "برنامج إعادة شراء الأسهم: صفقات الأسبوع 51 2026",
+      "title_en": "Share repurchase programme: Transactions of week 51 2026",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-21 | 09:44 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/21/3424872/0/en/share-repurchase-programme-transactions-of-week-51-2026.html"
+    },
+    {
+      "symbol": "LVLU",
+      "exchange": "",
+      "title": "سهم Lulu's Fashion Lounge: 3 نصائح رئيسية يجب على المستثمرين معرفتها",
+      "title_en": "Lulu's Fashion Lounge Stock: 3 Key Takeaways Investors Should Know",
+      "sentiment": "negative",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-21 | 09:29 AM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/21/lulu-s-fashion-lounge-stock-3-key-takeaways-investors-should-know/?source=iedfolrf0000001"
+    },
     {
       "symbol": "OVV",
       "exchange": "",
@@ -421,66 +481,6 @@
       "publisher": "The Motley Fool",
       "published_at": "2026-12-21 | 03:49 AM",
       "link": "https://www.fool.com/investing/2026/12/20/nvidia-stock-is-on-track-to-do-something-it-has-never-done-in-its-27-year-history/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "RCAT",
-      "exchange": "",
-      "title": "روزن، مستشار المستثمرين الموثوقين، يشجع مستثمري شركة Red Cat Holdings, Inc. على الحصول على المشورة قبل الموعد النهائي المهم في الدعوى الجماعية للأوراق المالية - RCAT",
-      "title_en": "ROSEN, TRUSTED INVESTOR COUNSEL, Encourages Red Cat Holdings, Inc. Investors to Secure Counsel Before Important Deadline in Securities Class Action - RCAT",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-21 | 03:46 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/21/3424848/673/en/rosen-trusted-investor-counsel-encourages-red-cat-holdings-inc-investors-to-secure-counsel-before-important-deadline-in-securities-class-action-rcat.html"
-    },
-    {
-      "symbol": "GOOG",
-      "exchange": "",
-      "title": "شركة ROSEN، شركة وطنية رائدة، تشجع مستثمري شركة Alphabet Inc على تأمين المشورة في دعوى جماعية للأوراق المالية - GOOGL، GOOG، GOOGM، GOOGN",
-      "title_en": "ROSEN, A LEADING NATIONAL FIRM, Encourages Alphabet Inc. Investors to Secure Counsel in Securities Class Action – GOOGL, GOOG, GOOGM, GOOGN",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-21 | 03:12 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/21/3424847/673/en/rosen-a-leading-national-firm-encourages-alphabet-inc-investors-to-secure-counsel-in-securities-class-action-googl-goog-googm-googn.html"
-    },
-    {
-      "symbol": "TRAK",
-      "exchange": "",
-      "title": "3 أشياء يجب معرفتها عن الربع الأول المالي لشركة ReposiTrak",
-      "title_en": "3 Things to Know About ReposiTrak's Fiscal Q1",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-21 | 03:08 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/20/repositrak-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "CRAUY",
-      "exchange": "",
-      "title": "Année de lancement for LEPAS : وضع شبكة عالمية في استخدام المركبات عالية الطاقة ذات الطاقة الجديدة",
-      "title_en": "Année de lancement pour LEPAS : mise en place dʼun réseau mondial dédié aux véhicules haut de gamme à nouvelles énergies",
-      "sentiment": "positive",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-21 | 03:08 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/21/3424846/0/fr/ann%C3%A9e-de-lancement-pour-lepas-mise-en-place-d%CA%BCun-r%C3%A9seau-mondial-d%C3%A9di%C3%A9-aux-v%C3%A9hicules-haut-de-gamme-%C3%A0-nouvelles-%C3%A9nergies.html"
-    },
-    {
-      "symbol": "CRAUY",
-      "exchange": "",
-      "title": "\"عام تسليم العملاء\" من LEPAS: إنشاء شبكة عالمية لمركبات الطاقة الجديدة (NEV) الفاخرة",
-      "title_en": "레파스의 ‘고객 인도의 해’: 프리미엄 신에너지차(NEV)를 위한 글로벌 네트워크 구축",
-      "sentiment": "positive",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-21 | 03:08 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/21/3424846/0/ko/%EB%A0%88%ED%8C%8C%EC%8A%A4%EC%9D%98-%EA%B3%A0%EA%B0%9D-%EC%9D%B8%EB%8F%84%EC%9D%98-%ED%95%B4-%ED%94%84%EB%A6%AC%EB%AF%B8%EC%97%84-%EC%8B%A0%EC%97%90%EB%84%88%EC%A7%80%EC%B0%A8-nev-%EB%A5%BC-%EC%9C%84%ED%95%9C-%EA%B8%80%EB%A1%9C%EB%B2%8C-%EB%84%A4%ED%8A%B8%EC%9B%8C%ED%81%AC-%EA%B5%AC%EC%B6%95.html"
-    },
-    {
-      "symbol": "CRAUY",
-      "exchange": "",
-      "title": "Tahun Penghantaran LEPAS: Membina Rangkaian Global لـ NEV Premium",
-      "title_en": "Tahun Penghantaran LEPAS: Membina Rangkaian Global untuk NEV Premium",
-      "sentiment": "positive",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-21 | 03:08 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/21/3424846/0/ms/tahun-penghantaran-lepas-membina-rangkaian-global-untuk-nev-premium.html"
     }
   ],
   "ipos": [
