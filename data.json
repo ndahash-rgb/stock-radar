@@ -6,22 +6,22 @@
     "above_3_usd_pct": 0.5
   },
   "date": "2026-12-21",
-  "ny_date": "2026-12-20",
-  "updated_at": "2026-12-21 | 07:55:28 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
-  "updated_ts": 1797828928,
+  "ny_date": "2026-12-21",
+  "updated_at": "2026-12-21 | 08:10:28 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "updated_ts": 1797829846,
   "stale_warn_after_sec": 600,
   "session_code": "closed",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "source_health": {
     "finviz_elite": {
-      "status": "idle",
-      "ok": 0,
+      "status": "ok",
+      "ok": 3,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
-      "status": "idle",
-      "ok": 0,
+      "status": "ok",
+      "ok": 3,
       "err": 0,
       "last_error": ""
     },
@@ -58,7 +58,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "07:55:28 AM",
+    "updated_at": "08:10:28 AM",
     "session_code": "closed",
     "source": "بانتظار افتتاح الاثنين 2026-12-21",
     "bullish": [],
@@ -76,7 +76,7 @@
   "ai_history": [],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.2",
-    "updated_at": "2026-12-21 | 07:55:28 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+    "updated_at": "2026-12-21 | 08:10:28 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -101,14 +101,14 @@
     },
     "source_health": {
       "finviz_elite": {
-        "status": "idle",
-        "ok": 0,
+        "status": "ok",
+        "ok": 3,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
-        "status": "idle",
-        "ok": 0,
+        "status": "ok",
+        "ok": 3,
         "err": 0,
         "last_error": ""
       },
@@ -144,7 +144,7 @@
       }
     },
     "edge_telemetry": {
-      "log_file": "logs/candidates_2026-12-20.jsonl",
+      "log_file": "logs/candidates_2026-12-21.jsonl",
       "total_tracked_today": 0,
       "naive_top_rvol_now": null,
       "cohorts": [
@@ -232,6 +232,36 @@
     "near_misses": []
   },
   "news": [
+    {
+      "symbol": "EVLV",
+      "exchange": "",
+      "title": "3 نقاط رئيسية يجب على المستثمرين معرفتها حول أسهم Evolv Technologies",
+      "title_en": "3 Key Takeaways Investors Should Know About Evolv Technologies Stock",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-21 | 07:53 AM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/20/3-key-takeaways-investors-should-know-about-evolv-technologies-stock/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "HD",
+      "exchange": "",
+      "title": "مخزون هوم ديبوت في عام 2030: حالات الثور، والقاعدة، والدب",
+      "title_en": "Home Depot Stock in 2030: The Bull, Base, and Bear Cases",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-21 | 07:30 AM",
+      "link": "https://www.fool.com/investing/2026/12/20/home-depot-stock-in-2030-the-bull-base-and-bear-cases/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "KSCP",
+      "exchange": "",
+      "title": "3 نقاط أساسية يجب أن يعرفها المستثمرون عن سهم Knightscope",
+      "title_en": "3 Key Takeaways Investors Should Know About Knightscope Stock",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-21 | 07:23 AM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/20/3-key-takeaways-investors-should-know-about-knightscope-stock/?source=iedfolrf0000001"
+    },
     {
       "symbol": "QQQ",
       "exchange": "",
@@ -451,36 +481,6 @@
       "publisher": "GlobeNewswire Inc.",
       "published_at": "2026-12-21 | 03:08 AM",
       "link": "https://www.globenewswire.com/news-release/2026/12/21/3424846/0/he/%D7%A9%D7%A0%D7%AA-%D7%94%D7%9E%D7%A1%D7%99%D7%A8%D7%95%D7%AA-%D7%A9%D7%9C-lepas-%D7%91%D7%A0%D7%99%D7%99%D7%AA-%D7%A8%D7%A9%D7%AA-%D7%92%D7%9C%D7%95%D7%91%D7%9C%D7%99%D7%AA-%D7%9C%D7%A8%D7%9B%D7%91%D7%99-%D7%90%D7%A0%D7%A8%D7%92%D7%99%D7%94-%D7%97%D7%93%D7%A9%D7%94-nev-%D7%9E%D7%AA%D7%A7%D7%93%D7%9E%D7%99%D7%9D.html"
-    },
-    {
-      "symbol": "CRAUY",
-      "exchange": "",
-      "title": "اسم المنتج: NEV",
-      "title_en": "レパスの「納車の年」：プレミアムNEVのためのグローバルネットワークを構築",
-      "sentiment": "positive",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-21 | 03:08 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/21/3424846/0/ja/%E3%83%AC%E3%83%91%E3%82%B9%E3%81%AE-%E7%B4%8D%E8%BB%8A%E3%81%AE%E5%B9%B4-%E3%83%97%E3%83%AC%E3%83%9F%E3%82%A2%E3%83%A0nev%E3%81%AE%E3%81%9F%E3%82%81%E3%81%AE%E3%82%B0%E3%83%AD%E3%83%BC%E3%83%90%E3%83%AB%E3%83%8D%E3%83%83%E3%83%88%E3%83%AF%E3%83%BC%E3%82%AF%E3%82%92%E6%A7%8B%E7%AF%89.html"
-    },
-    {
-      "symbol": "CRAUY",
-      "exchange": "",
-      "title": "وحدة Tahun Pengiriman LEPAS: Membangun Jaringan Global لـ NEV Premium",
-      "title_en": "Tahun Pengiriman Unit LEPAS: Membangun Jaringan Global untuk NEV Premium",
-      "sentiment": "positive",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-21 | 03:08 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/21/3424846/0/id/tahun-pengiriman-unit-lepas-membangun-jaringan-global-untuk-nev-premium.html"
-    },
-    {
-      "symbol": "CRAUY",
-      "exchange": "",
-      "title": "Das Jahr der Auslieferung bei LEPAS: إنشاء شبكات عالمية لسيارات Premium-NEVs",
-      "title_en": "Das Jahr der Auslieferung bei LEPAS: Aufbau eines globalen Netzwerks für Premium-NEVs",
-      "sentiment": "positive",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-21 | 03:08 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/21/3424846/0/de/das-jahr-der-auslieferung-bei-lepas-aufbau-eines-globalen-netzwerks-f%C3%BCr-premium-nevs.html"
     }
   ],
   "ipos": [
