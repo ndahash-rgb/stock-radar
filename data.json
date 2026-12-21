@@ -7,21 +7,21 @@
   },
   "date": "2026-12-21",
   "ny_date": "2026-12-20",
-  "updated_at": "2026-12-21 | 03:52:40 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
-  "updated_ts": 1797814360,
+  "updated_at": "2026-12-21 | 04:07:40 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "updated_ts": 1797815298,
   "stale_warn_after_sec": 600,
   "session_code": "closed",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "source_health": {
     "finviz_elite": {
-      "status": "idle",
-      "ok": 0,
+      "status": "ok",
+      "ok": 3,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
-      "status": "idle",
-      "ok": 0,
+      "status": "ok",
+      "ok": 3,
       "err": 0,
       "last_error": ""
     },
@@ -58,7 +58,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "03:52:40 AM",
+    "updated_at": "04:07:40 AM",
     "session_code": "closed",
     "source": "بانتظار افتتاح الاثنين 2026-12-21",
     "bullish": [],
@@ -76,7 +76,7 @@
   "ai_history": [],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.2",
-    "updated_at": "2026-12-21 | 03:52:40 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+    "updated_at": "2026-12-21 | 04:07:40 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -101,14 +101,14 @@
     },
     "source_health": {
       "finviz_elite": {
-        "status": "idle",
-        "ok": 0,
+        "status": "ok",
+        "ok": 3,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
-        "status": "idle",
-        "ok": 0,
+        "status": "ok",
+        "ok": 3,
         "err": 0,
         "last_error": ""
       },
@@ -233,6 +233,186 @@
   },
   "news": [
     {
+      "symbol": "DXLG",
+      "exchange": "",
+      "title": "مجموعة Destination XL تؤجل الاجتماع الخاص للمساهمين",
+      "title_en": "Destination XL Group to Adjourn Special Meeting of Stockholders",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-21 | 04:00 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/21/3424849/0/en/destination-xl-group-to-adjourn-special-meeting-of-stockholders.html"
+    },
+    {
+      "symbol": "TSLA",
+      "exchange": "",
+      "title": "من المتوقع صدور تقرير التسليم في نهاية العام لشركة Tesla في غضون أسبوعين تقريبًا. التاريخ يقول ما حدث للسهم بعد آخر 5.",
+      "title_en": "Tesla's Year-End Delivery Report Is Expected in About 2 Weeks. History Says What Happened to the Stock After the Last 5.",
+      "sentiment": "negative",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-21 | 03:52 AM",
+      "link": "https://www.fool.com/investing/2026/12/20/tesla-s-year-end-delivery-report-is-expected-in-about-2-weeks-history-says-what-happened-to-the-stock-after-the-last-5/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "NVDA",
+      "exchange": "",
+      "title": "سهم Nvidia في طريقه لفعل شيء لم تفعله أبدًا في تاريخها الممتد 27 عامًا",
+      "title_en": "Nvidia Stock Is on Track to Do Something It Has Never Done in Its 27-Year History.",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-21 | 03:49 AM",
+      "link": "https://www.fool.com/investing/2026/12/20/nvidia-stock-is-on-track-to-do-something-it-has-never-done-in-its-27-year-history/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "RCAT",
+      "exchange": "",
+      "title": "روزن، مستشار المستثمرين الموثوقين، يشجع مستثمري شركة Red Cat Holdings, Inc. على الحصول على المشورة قبل الموعد النهائي المهم في الدعوى الجماعية للأوراق المالية - RCAT",
+      "title_en": "ROSEN, TRUSTED INVESTOR COUNSEL, Encourages Red Cat Holdings, Inc. Investors to Secure Counsel Before Important Deadline in Securities Class Action - RCAT",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-21 | 03:46 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/21/3424848/673/en/rosen-trusted-investor-counsel-encourages-red-cat-holdings-inc-investors-to-secure-counsel-before-important-deadline-in-securities-class-action-rcat.html"
+    },
+    {
+      "symbol": "GOOG",
+      "exchange": "",
+      "title": "شركة ROSEN، شركة وطنية رائدة، تشجع مستثمري شركة Alphabet Inc على تأمين المشورة في دعوى جماعية للأوراق المالية - GOOGL، GOOG، GOOGM، GOOGN",
+      "title_en": "ROSEN, A LEADING NATIONAL FIRM, Encourages Alphabet Inc. Investors to Secure Counsel in Securities Class Action – GOOGL, GOOG, GOOGM, GOOGN",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-21 | 03:12 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/21/3424847/673/en/rosen-a-leading-national-firm-encourages-alphabet-inc-investors-to-secure-counsel-in-securities-class-action-googl-goog-googm-googn.html"
+    },
+    {
+      "symbol": "TRAK",
+      "exchange": "",
+      "title": "3 أشياء يجب معرفتها عن الربع الأول المالي لشركة ReposiTrak",
+      "title_en": "3 Things to Know About ReposiTrak's Fiscal Q1",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-21 | 03:08 AM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/20/repositrak-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "CRAUY",
+      "exchange": "",
+      "title": "Année de lancement for LEPAS : وضع شبكة عالمية في استخدام المركبات عالية الطاقة ذات الطاقة الجديدة",
+      "title_en": "Année de lancement pour LEPAS : mise en place dʼun réseau mondial dédié aux véhicules haut de gamme à nouvelles énergies",
+      "sentiment": "positive",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-21 | 03:08 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/21/3424846/0/fr/ann%C3%A9e-de-lancement-pour-lepas-mise-en-place-d%CA%BCun-r%C3%A9seau-mondial-d%C3%A9di%C3%A9-aux-v%C3%A9hicules-haut-de-gamme-%C3%A0-nouvelles-%C3%A9nergies.html"
+    },
+    {
+      "symbol": "CRAUY",
+      "exchange": "",
+      "title": "\"عام تسليم العملاء\" من LEPAS: إنشاء شبكة عالمية لمركبات الطاقة الجديدة (NEV) الفاخرة",
+      "title_en": "레파스의 ‘고객 인도의 해’: 프리미엄 신에너지차(NEV)를 위한 글로벌 네트워크 구축",
+      "sentiment": "positive",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-21 | 03:08 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/21/3424846/0/ko/%EB%A0%88%ED%8C%8C%EC%8A%A4%EC%9D%98-%EA%B3%A0%EA%B0%9D-%EC%9D%B8%EB%8F%84%EC%9D%98-%ED%95%B4-%ED%94%84%EB%A6%AC%EB%AF%B8%EC%97%84-%EC%8B%A0%EC%97%90%EB%84%88%EC%A7%80%EC%B0%A8-nev-%EB%A5%BC-%EC%9C%84%ED%95%9C-%EA%B8%80%EB%A1%9C%EB%B2%8C-%EB%84%A4%ED%8A%B8%EC%9B%8C%ED%81%AC-%EA%B5%AC%EC%B6%95.html"
+    },
+    {
+      "symbol": "CRAUY",
+      "exchange": "",
+      "title": "Tahun Penghantaran LEPAS: Membina Rangkaian Global لـ NEV Premium",
+      "title_en": "Tahun Penghantaran LEPAS: Membina Rangkaian Global untuk NEV Premium",
+      "sentiment": "positive",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-21 | 03:08 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/21/3424846/0/ms/tahun-penghantaran-lepas-membina-rangkaian-global-untuk-nev-premium.html"
+    },
+    {
+      "symbol": "CRAUY",
+      "exchange": "",
+      "title": "قناة LEPAS: شبكة عالمية لمركبات الطاقة الجديدة (NEV)",
+      "title_en": "שנת המסירות של LEPAS: בניית רשת גלובלית לרכבי אנרגיה חדשה (NEV) מתקדמים",
+      "sentiment": "positive",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-21 | 03:08 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/21/3424846/0/he/%D7%A9%D7%A0%D7%AA-%D7%94%D7%9E%D7%A1%D7%99%D7%A8%D7%95%D7%AA-%D7%A9%D7%9C-lepas-%D7%91%D7%A0%D7%99%D7%99%D7%AA-%D7%A8%D7%A9%D7%AA-%D7%92%D7%9C%D7%95%D7%91%D7%9C%D7%99%D7%AA-%D7%9C%D7%A8%D7%9B%D7%91%D7%99-%D7%90%D7%A0%D7%A8%D7%92%D7%99%D7%94-%D7%97%D7%93%D7%A9%D7%94-nev-%D7%9E%D7%AA%D7%A7%D7%93%D7%9E%D7%99%D7%9D.html"
+    },
+    {
+      "symbol": "CRAUY",
+      "exchange": "",
+      "title": "اسم المنتج: NEV",
+      "title_en": "レパスの「納車の年」：プレミアムNEVのためのグローバルネットワークを構築",
+      "sentiment": "positive",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-21 | 03:08 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/21/3424846/0/ja/%E3%83%AC%E3%83%91%E3%82%B9%E3%81%AE-%E7%B4%8D%E8%BB%8A%E3%81%AE%E5%B9%B4-%E3%83%97%E3%83%AC%E3%83%9F%E3%82%A2%E3%83%A0nev%E3%81%AE%E3%81%9F%E3%82%81%E3%81%AE%E3%82%B0%E3%83%AD%E3%83%BC%E3%83%90%E3%83%AB%E3%83%8D%E3%83%83%E3%83%88%E3%83%AF%E3%83%BC%E3%82%AF%E3%82%92%E6%A7%8B%E7%AF%89.html"
+    },
+    {
+      "symbol": "CRAUY",
+      "exchange": "",
+      "title": "وحدة Tahun Pengiriman LEPAS: Membangun Jaringan Global لـ NEV Premium",
+      "title_en": "Tahun Pengiriman Unit LEPAS: Membangun Jaringan Global untuk NEV Premium",
+      "sentiment": "positive",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-21 | 03:08 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/21/3424846/0/id/tahun-pengiriman-unit-lepas-membangun-jaringan-global-untuk-nev-premium.html"
+    },
+    {
+      "symbol": "CRAUY",
+      "exchange": "",
+      "title": "Das Jahr der Auslieferung bei LEPAS: إنشاء شبكات عالمية لسيارات Premium-NEVs",
+      "title_en": "Das Jahr der Auslieferung bei LEPAS: Aufbau eines globalen Netzwerks für Premium-NEVs",
+      "sentiment": "positive",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-21 | 03:08 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/21/3424846/0/de/das-jahr-der-auslieferung-bei-lepas-aufbau-eines-globalen-netzwerks-f%C3%BCr-premium-nevs.html"
+    },
+    {
+      "symbol": "INVE",
+      "exchange": "",
+      "title": "3 أشياء يجب معرفتها حول السؤال الثالث لشركة INVE Technologies",
+      "title_en": "3 Things to Know About INVE Technologies' Q3",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-21 | 03:04 AM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/20/inve-technologies-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "CTGO",
+      "exchange": "",
+      "title": "3 أشياء يجب أن يعرفها المستثمرون عن الربع الثالث من Contango",
+      "title_en": "3 Things Investors Should Know About Contango's Q3",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-21 | 03:03 AM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/20/contango-silver-gold-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "TNK",
+      "exchange": "",
+      "title": "3 أشياء يجب معرفتها عن Q3 لناقلات Teekay",
+      "title_en": "3 Things to Know About Teekay Tankers' Q3",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-21 | 03:02 AM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/20/teekay-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "VATE",
+      "exchange": "",
+      "title": "3 أشياء يجب معرفتها حول السؤال الثالث من INNOVATE",
+      "title_en": "3 Things to Know About INNOVATE's Q3",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-21 | 03:02 AM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/20/innovate-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "BLNE",
+      "exchange": "",
+      "title": "3 أشياء يجب معرفتها حول الربع الثالث من شركة Beeline Holdings",
+      "title_en": "3 Things to Know About Beeline Holdings' Q3",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-21 | 03:01 AM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/20/beeline-holdings-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
       "symbol": "NOW",
       "exchange": "",
       "title": "روزن، المستشار الرائد للمستثمرين، يشجع مستثمري شركة ServiceNow, Inc. على الحصول على المشورة قبل الموعد النهائي المهم في الدعوى الجماعية للأوراق المالية - الآن",
@@ -301,186 +481,6 @@
       "publisher": "The Motley Fool",
       "published_at": "2026-12-21 | 01:43 AM",
       "link": "https://www.fool.com/investing/2026/12/20/if-another-stock-market-crash-arrives-history-says-what-the-first-year-after-the-bottom-looks-like/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "TRMK",
-      "exchange": "",
-      "title": "تقوم شركة Halper Sadeh LLC بالتحقيق فيما إذا كانت TRMK وRXO وBWIN وCCC تحصل على صفقات عادلة لمساهميها",
-      "title_en": "Halper Sadeh LLC is Investigating Whether TRMK, RXO, BWIN, CCC are Obtaining Fair Deals for their Shareholders",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-21 | 01:35 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/20/3424838/0/en/halper-sadeh-llc-is-investigating-whether-trmk-rxo-bwin-ccc-are-obtaining-fair-deals-for-their-shareholders.html"
-    },
-    {
-      "symbol": "ABR",
-      "exchange": "",
-      "title": "إشعار الموعد النهائي لـ ABR: تشجع شركة ROSEN، وهي شركة محاماة معترف بها للغاية، مستثمري Arbor Realty Trust, Inc. على الحصول على المشورة قبل الموعد النهائي المهم في دعوى فئة الأوراق المالية - ABR",
-      "title_en": "ABR DEADLINE NOTICE: ROSEN, A HIGHLY RECOGNIZED LAW FIRM, Encourages Arbor Realty Trust, Inc. Investors to Secure Counsel Before Important Deadline in Securities Class Action - ABR",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-21 | 01:25 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/20/3424837/673/en/abr-deadline-notice-rosen-a-highly-recognized-law-firm-encourages-arbor-realty-trust-inc-investors-to-secure-counsel-before-important-deadline-in-securities-class-action-abr.html"
-    },
-    {
-      "symbol": "VTV",
-      "exchange": "",
-      "title": "أسهم القيمة تسحق النمو مع اقتراب عام 2027. فهل يمكنها فعل ذلك مرة أخرى؟ إليك ما يقوله التاريخ.",
-      "title_en": "Value Stocks Are Crushing Growth Heading Into 2027. Can They Do It Again? Here’s What History Says.",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-21 | 12:30 AM",
-      "link": "https://www.fool.com/investing/2026/12/20/value-stocks-are-crushing-growth-heading-into-2027-can-they-do-it-again-here-s-what-history-says/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "BILL",
-      "exchange": "",
-      "title": "تقوم شركة Halper Sadeh LLC بالتحقيق فيما إذا كانت شركات BILL وSHLS وRSSS وLITE تحصل على صفقات عادلة لمساهميها",
-      "title_en": "Halper Sadeh LLC is Investigating Whether BILL, SHLS, RSSS, LITE are Obtaining Fair Deals for their Shareholders",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-20 | 11:48 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/20/3424831/0/en/halper-sadeh-llc-is-investigating-whether-bill-shls-rsss-lite-are-obtaining-fair-deals-for-their-shareholders.html"
-    },
-    {
-      "symbol": "SMHI",
-      "exchange": "",
-      "title": "تقوم شركة Halper Sadeh LLC بالتحقيق فيما إذا كانت SMHI وRSVR وCRTO وBRZE قد حصلت على صفقات عادلة لمساهميها",
-      "title_en": "Halper Sadeh LLC is Investigating Whether SMHI, RSVR, CRTO, BRZE are Obtaining Fair Deals for their Shareholders",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-20 | 11:45 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/20/3424830/0/en/halper-sadeh-llc-is-investigating-whether-smhi-rsvr-crto-brze-are-obtaining-fair-deals-for-their-shareholders.html"
-    },
-    {
-      "symbol": "COST",
-      "exchange": "",
-      "title": "قال وارن بافيت إن قوة التسعير هي ما يهم أكثر. هذه الأسهم الاستهلاكية الثلاثة لديها الكثير منها.",
-      "title_en": "Warren Buffett Said Pricing Power Is What Matters Most. These 3 Consumer Stocks Have Plenty of It.",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 11:30 PM",
-      "link": "https://www.fool.com/investing/2026/12/20/warren-buffett-said-pricing-power-is-what-matters-most-these-3-consumer-stocks-have-plenty-of-it/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "SMR",
-      "exchange": "",
-      "title": "لقد خسر سهم NuScale حوالي 80٪ في عام 2026. وهذا هو السعر الذي أتوقعه في نهاية عام 2027.",
-      "title_en": "NuScale Stock Has Lost About 80% in 2026. Here's the Price I Expect at the End of 2027.",
-      "sentiment": "negative",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 11:27 PM",
-      "link": "https://www.fool.com/investing/2026/12/20/nuscale-stock-has-lost-about-80-in-2026-here-s-the-price-i-expect-at-the-end-of-2027/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "BBW",
-      "exchange": "",
-      "title": "روزن، أول شركة إيداع، تشجع شركة Build-A-Bear Workshop, Inc. المستثمرين على الحصول على المشورة قبل الموعد النهائي المهم في الدعوى الجماعية للأوراق المالية التي رفعتها الشركة لأول مرة - BBW",
-      "title_en": "ROSEN, THE FIRST FILING FIRM, Encourages Build-A-Bear Workshop, Inc. Investors to Secure Counsel Before Important Deadline in Securities Class Action First Filed by the Firm - BBW",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-20 | 10:52 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/20/3424828/673/en/rosen-the-first-filing-firm-encourages-build-a-bear-workshop-inc-investors-to-secure-counsel-before-important-deadline-in-securities-class-action-first-filed-by-the-firm-bbw.html"
-    },
-    {
-      "symbol": "NVDA",
-      "exchange": "",
-      "title": "تصنيف \"العظماء السبعة\": ما هي الأسهم التي يجب شراؤها والتي يجب تجنبها في عام 2027",
-      "title_en": "The \"Magnificent Seven\" Ranked: Which Stocks to Buy and Which to Avoid in 2027",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 10:45 PM",
-      "link": "https://www.fool.com/investing/2026/12/20/magnificent-seven-ranked-stocks-buy-and-which-avoid-in-2027/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "EPD",
-      "exchange": "",
-      "title": "إن عنق الزجاجة التالي في طفرة الذكاء الاصطناعي هو الغاز الطبيعي. هذه الأسهم الثلاثة ذات العائد المرتفع تقع في المنتصف.",
-      "title_en": "The AI Boom’s Next Bottleneck Is Natural Gas. These 3 High-Yield Stocks Sit in the Middle.",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 10:45 PM",
-      "link": "https://www.fool.com/investing/2026/12/20/the-ai-boom-s-next-bottleneck-is-natural-gas-these-3-high-yield-stocks-sit-in-the-middle/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "RKLB",
-      "exchange": "NASDAQ",
-      "title": "2 أسهم فضائية فقدت أكثر من نصف قيمتها منذ مايو أعتقد أن كلاهما يستحق التملك حتى عام 2030.",
-      "title_en": "2 Space Stocks That Have Lost More Than Half Their Value Since May. I Think Both Are Worth Owning Through 2030.",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 10:23 PM",
-      "link": "https://www.fool.com/investing/2026/12/20/2-space-stocks-that-have-lost-more-than-half-their-value-since-may-i-think-both-are-worth-owning-through-2030/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "NVDA",
-      "exchange": "",
-      "title": "3 أشياء ستحدد ما سيحدث لسهم Nvidia في عام 2027",
-      "title_en": "3 Things That Will Determine What Happens to Nvidia Stock in 2027",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 09:45 PM",
-      "link": "https://www.fool.com/investing/2026/12/20/3-things-that-will-determine-what-happens-to-nvidia-stock-in-2027/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "MXL",
-      "exchange": "",
-      "title": "لماذا ارتفع سهم MaxLinear بنسبة 22.3% هذا الأسبوع",
-      "title_en": "Why MaxLinear Stock Surged 22.3% This Week",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 09:40 PM",
-      "link": "https://www.fool.com/coverage/market-movers/2026/12/20/why-maxlinear-stock-surged-22-3-this-week/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "AAPL",
-      "exchange": "",
-      "title": "هذه هي أكبر 10 أسهم في مؤشر S&P 500. هنا 2 للشراء الآن.",
-      "title_en": "These Are the Top 10 Largest Stocks in the S&P 500 Index. Here Are the 2 to Buy Right Now.",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 09:30 PM",
-      "link": "https://www.fool.com/investing/2026/12/20/these-are-the-top-10-largest-stocks-in-the-s-and-p-500-index-here-are-the-2-to-buy-right-now/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "AQMS",
-      "exchange": "",
-      "title": "3 أشياء يجب معرفتها عن الربع الثالث من شركة Aqua Metals",
-      "title_en": "3 Things to Know About Aqua Metals' Q3",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 09:27 PM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/20/aqua-metals-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "NKE",
-      "exchange": "",
-      "title": "سهم Nike عند أدنى سعر له منذ عام 2013. هل يتم الشراء أخيرًا؟",
-      "title_en": "Nike Stock Is at Its Lowest Price Since 2013. Is It Finally a Buy?",
-      "sentiment": "negative",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 09:25 PM",
-      "link": "https://www.fool.com/investing/2026/12/20/nike-stock-is-at-its-lowest-price-since-2013-is-it-finally-a-buy/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "XXI",
-      "exchange": "",
-      "title": "3 أشياء يجب معرفتها عن الربع الثالث من شركة Twenty One Capital",
-      "title_en": "3 Things to Know About Twenty One Capital's Q3",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 09:24 PM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/20/twenty-one-capital-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "GROW",
-      "exchange": "",
-      "title": "3 أشياء يجب معرفتها عن الربع الأول من العام المالي في الولايات المتحدة",
-      "title_en": "3 Things to Know About U.S. Global's Fiscal Q1",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-20 | 09:24 PM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/20/us-global-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
     }
   ],
   "ipos": [
