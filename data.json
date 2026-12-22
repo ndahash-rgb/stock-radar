@@ -7,21 +7,21 @@
   },
   "date": "2026-12-22",
   "ny_date": "2026-12-22",
-  "updated_at": "2026-12-22 | 08:04:07 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
-  "updated_ts": 1797915850,
+  "updated_at": "2026-12-22 | 08:19:10 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "updated_ts": 1797916771,
   "stale_warn_after_sec": 600,
   "session_code": "closed",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "source_health": {
     "finviz_elite": {
       "status": "ok",
-      "ok": 7,
+      "ok": 10,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
-      "status": "idle",
-      "ok": 0,
+      "status": "ok",
+      "ok": 2,
       "err": 0,
       "last_error": ""
     },
@@ -58,7 +58,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "08:04:10 AM",
+    "updated_at": "08:19:13 AM",
     "session_code": "closed",
     "source": "Finviz Elite + TradingView Live",
     "bullish": [
@@ -3314,7 +3314,7 @@
   ],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.2",
-    "updated_at": "2026-12-22 | 08:04:07 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+    "updated_at": "2026-12-22 | 08:19:10 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -3340,13 +3340,13 @@
     "source_health": {
       "finviz_elite": {
         "status": "ok",
-        "ok": 7,
+        "ok": 10,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
-        "status": "idle",
-        "ok": 0,
+        "status": "ok",
+        "ok": 2,
         "err": 0,
         "last_error": ""
       },
@@ -3470,6 +3470,26 @@
     "near_misses": []
   },
   "news": [
+    {
+      "symbol": "NVDA",
+      "exchange": "NASDAQ",
+      "title": "أكبر المخاطر التي تواجه Nvidia وAnthropic وSpaceX مع اقتراب عام 2027",
+      "title_en": "The Biggest Risks for Nvidia, Anthropic, and SpaceX Heading Into 2027",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-22 | 07:24 AM",
+      "link": "https://www.fool.com/investing/2026/12/21/the-biggest-risks-for-nvidia-anthropic-and-spacex-heading-into-2027/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "POAS",
+      "exchange": "AMEX",
+      "title": "تعلن شركة Phaos Technology Holdings (Cayman) Limited عن توفر التقرير السنوي بالنموذج 20-F للسنة المالية 2026",
+      "title_en": "Phaos Technology Holdings (Cayman) Limited Announces Availability of Annual Report on Form 20-F for Fiscal Year 2026",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-22 | 07:15 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/22/3425734/0/en/phaos-technology-holdings-cayman-limited-announces-availability-of-annual-report-on-form-20-f-for-fiscal-year-2026.html"
+    },
     {
       "symbol": "VLRS",
       "exchange": "NYSE",
@@ -3689,26 +3709,6 @@
       "publisher": "GlobeNewswire Inc.",
       "published_at": "2026-12-22 | 04:00 AM",
       "link": "https://www.globenewswire.com/news-release/2026/12/22/3425718/0/en/60-degrees-pharmaceuticals-announces-pricing-of-up-to-3-6-million-public-offering.html"
-    },
-    {
-      "symbol": "BYND",
-      "exchange": "NASDAQ",
-      "title": "لماذا ارتفع مخزون ما وراء اللحوم بنسبة 10٪ تقريبًا اليوم؟",
-      "title_en": "Why Beyond Meat Stock Skyrocketed by Almost 10% Today",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-22 | 03:54 AM",
-      "link": "https://www.fool.com/investing/2026/12/21/why-beyond-meat-stock-skyrocketed-by-almost-10-today/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "NOW",
-      "exchange": "",
-      "title": "إشعار الدعوى الجماعية من NOW: تذكر Robbins LLP المستثمرين بالموعد النهائي للمدعي الرئيسي في الدعوى الجماعية المقدمة من ServiceNow, Inc.",
-      "title_en": "NOW Class Action Notice: Robbins LLP Reminds Investors of the Lead Plaintiff Deadline in the ServiceNow, Inc. Class Action Lawsuit",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-22 | 03:51 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/22/3425715/32719/en/now-class-action-notice-robbins-llp-reminds-investors-of-the-lead-plaintiff-deadline-in-the-servicenow-inc-class-action-lawsuit.html"
     }
   ],
   "ipos": [
