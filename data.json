@@ -7,21 +7,21 @@
   },
   "date": "2026-12-22",
   "ny_date": "2026-12-22",
-  "updated_at": "2026-12-22 | 10:05:41 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
-  "updated_ts": 1797923144,
+  "updated_at": "2026-12-22 | 10:20:45 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "updated_ts": 1797924068,
   "stale_warn_after_sec": 600,
   "session_code": "closed",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "source_health": {
     "finviz_elite": {
       "status": "ok",
-      "ok": 7,
+      "ok": 10,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
-      "status": "idle",
-      "ok": 0,
+      "status": "ok",
+      "ok": 2,
       "err": 0,
       "last_error": ""
     },
@@ -58,7 +58,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "10:05:44 AM",
+    "updated_at": "10:20:48 AM",
     "session_code": "closed",
     "source": "Finviz Elite + TradingView Live",
     "bullish": [
@@ -86,7 +86,7 @@
         "volume": "29.14M",
         "vol_num": 29138202,
         "float": "6.19M",
-        "mcap": "186.94M",
+        "mcap": "186.90M",
         "signal": "Top Gainers",
         "signal_ar": "أعلى الرابحين"
       },
@@ -100,7 +100,7 @@
         "volume": "1.65M",
         "vol_num": 1646662,
         "float": "2.73M",
-        "mcap": "47.84M",
+        "mcap": "47.88M",
         "signal": "Top Gainers",
         "signal_ar": "أعلى الرابحين"
       },
@@ -170,7 +170,7 @@
         "volume": "1.90M",
         "vol_num": 1903960,
         "float": "1.76M",
-        "mcap": "17.15M",
+        "mcap": "17.17M",
         "signal": "Top Gainers",
         "signal_ar": "أعلى الرابحين"
       },
@@ -212,7 +212,7 @@
         "volume": "29.14M",
         "vol_num": 29138202,
         "float": "6.19M",
-        "mcap": "186.94M",
+        "mcap": "186.90M",
         "signal": "New High",
         "signal_ar": "قمة جديدة"
       },
@@ -226,7 +226,7 @@
         "volume": "11.48M",
         "vol_num": 11483849,
         "float": "44.90M",
-        "mcap": "881.71M",
+        "mcap": "881.65M",
         "signal": "New High",
         "signal_ar": "قمة جديدة"
       },
@@ -240,7 +240,7 @@
         "volume": "697K",
         "vol_num": 696697,
         "float": "19.09M",
-        "mcap": "402.17M",
+        "mcap": "409.80M",
         "signal": "New High",
         "signal_ar": "قمة جديدة"
       },
@@ -268,7 +268,7 @@
         "volume": "2.33M",
         "vol_num": 2333333,
         "float": "41.32M",
-        "mcap": "940.87M",
+        "mcap": "940.94M",
         "signal": "New High",
         "signal_ar": "قمة جديدة"
       },
@@ -296,7 +296,7 @@
         "volume": "2.87M",
         "vol_num": 2872894,
         "float": "26.27M",
-        "mcap": "383.05M",
+        "mcap": "383.00M",
         "signal": "New High",
         "signal_ar": "قمة جديدة"
       },
@@ -310,7 +310,7 @@
         "volume": "59K",
         "vol_num": 58986,
         "float": "44.55M",
-        "mcap": "136.42M",
+        "mcap": "136.41M",
         "signal": "New High",
         "signal_ar": "قمة جديدة"
       },
@@ -366,7 +366,7 @@
         "volume": "212.15M",
         "vol_num": 212153671,
         "float": "1.23M",
-        "mcap": "20K",
+        "mcap": "10K",
         "signal": "Unusual Volume",
         "signal_ar": "سيولة شاذة"
       },
@@ -450,7 +450,7 @@
         "volume": "29.14M",
         "vol_num": 29138202,
         "float": "6.19M",
-        "mcap": "186.94M",
+        "mcap": "186.90M",
         "signal": "Overbought",
         "signal_ar": "تشبع شرائي"
       },
@@ -464,7 +464,7 @@
         "volume": "210K",
         "vol_num": 210216,
         "float": "2.89M",
-        "mcap": "10.50M",
+        "mcap": "10.49M",
         "signal": "Overbought",
         "signal_ar": "تشبع شرائي"
       },
@@ -492,7 +492,7 @@
         "volume": "3.83M",
         "vol_num": 3833857,
         "float": "136.34M",
-        "mcap": "27.04B",
+        "mcap": "27.03B",
         "signal": "Overbought",
         "signal_ar": "تشبع شرائي"
       },
@@ -520,7 +520,7 @@
         "volume": "1.30M",
         "vol_num": 1297668,
         "float": "51.43M",
-        "mcap": "868.39M",
+        "mcap": "868.42M",
         "signal": "Overbought",
         "signal_ar": "تشبع شرائي"
       }
@@ -550,7 +550,7 @@
         "volume": "1.25M",
         "vol_num": 1249040,
         "float": "760K",
-        "mcap": "620K",
+        "mcap": "630K",
         "signal": "Top Losers",
         "signal_ar": "أكبر الخاسرين"
       },
@@ -606,7 +606,7 @@
         "volume": "490K",
         "vol_num": 490312,
         "float": "10.31M",
-        "mcap": "31.35M",
+        "mcap": "31.36M",
         "signal": "Top Losers",
         "signal_ar": "أكبر الخاسرين"
       },
@@ -620,7 +620,7 @@
         "volume": "8.26M",
         "vol_num": 8262234,
         "float": "910K",
-        "mcap": "2.84M",
+        "mcap": "2.83M",
         "signal": "Top Losers",
         "signal_ar": "أكبر الخاسرين"
       },
@@ -704,7 +704,7 @@
         "volume": "1.25M",
         "vol_num": 1249040,
         "float": "760K",
-        "mcap": "620K",
+        "mcap": "630K",
         "signal": "New Low",
         "signal_ar": "قاع جديد"
       },
@@ -858,7 +858,7 @@
         "volume": "212.15M",
         "vol_num": 212153671,
         "float": "1.23M",
-        "mcap": "20K",
+        "mcap": "10K",
         "signal": "Oversold",
         "signal_ar": "تشبع بيعي"
       },
@@ -3314,7 +3314,7 @@
   ],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.2",
-    "updated_at": "2026-12-22 | 10:05:41 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+    "updated_at": "2026-12-22 | 10:20:45 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -3340,13 +3340,13 @@
     "source_health": {
       "finviz_elite": {
         "status": "ok",
-        "ok": 7,
+        "ok": 10,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
-        "status": "idle",
-        "ok": 0,
+        "status": "ok",
+        "ok": 2,
         "err": 0,
         "last_error": ""
       },
@@ -3470,6 +3470,66 @@
     "near_misses": []
   },
   "news": [
+    {
+      "symbol": "ENVMY",
+      "exchange": "",
+      "title": "القابضة (الملكيات) في الشركة",
+      "title_en": "Holding(s) in Company",
+      "sentiment": "positive",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-22 | 10:00 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/22/3425754/0/en/holding-s-in-company.html"
+    },
+    {
+      "symbol": "EQNR",
+      "exchange": "",
+      "title": "Equinor ASA: إعادة شراء الأسهم – الشريحة الرابعة لعام 2026",
+      "title_en": "Equinor ASA: Share buy-back – fourth tranche for 2026",
+      "sentiment": "positive",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-22 | 10:00 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/22/3425755/0/en/equinor-asa-share-buy-back-fourth-tranche-for-2026.html"
+    },
+    {
+      "symbol": "VOD",
+      "exchange": "",
+      "title": "تدخل شركة Atlas Investissement Bis، إحدى الشركات التابعة لشركة Vega، في معاملات خيارات التسوية النقدية لشركة Vodafone",
+      "title_en": "Atlas Investissement Bis, an affiliate of Vega, enters into Vodafone cash-settled options transactions",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-22 | 10:00 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/22/3425749/0/en/atlas-investissement-bis-an-affiliate-of-vega-enters-into-vodafone-cash-settled-options-transactions.html"
+    },
+    {
+      "symbol": "VOO",
+      "exchange": "",
+      "title": "مؤشر S&P 500 يصدر تحذيرًا لسوق الأوراق المالية. هذا هو المكان الذي سأضع فيه أموالي في عام 2027.",
+      "title_en": "The S&P 500 Is Flashing a Stock Market Warning. Here's Where I'd Put My Money in 2027.",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-22 | 09:45 AM",
+      "link": "https://www.fool.com/investing/2026/12/22/sp-500-flashing-stock-market-warning-where-id-put-money-in-2027/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "NSPR",
+      "exchange": "NASDAQ",
+      "title": "3 أشياء يجب معرفتها حول السؤال الثالث لـ InspireMD",
+      "title_en": "3 Things to Know About InspireMD's Q3",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-22 | 09:24 AM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/22/inspiremd-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "JG",
+      "exchange": "NASDAQ",
+      "title": "3 أشياء يجب معرفتها عن الربع الثالث من Aurora Mobile",
+      "title_en": "3 Things to Know About Aurora Mobile's Q3",
+      "sentiment": "negative",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-22 | 09:12 AM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/22/aurora-mobile-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
     {
       "symbol": "NVDA",
       "exchange": "NASDAQ",
@@ -3649,66 +3709,6 @@
       "publisher": "The Motley Fool",
       "published_at": "2026-12-22 | 04:16 AM",
       "link": "https://www.fool.com/investing/2026/12/21/why-roblox-stock-crushed-the-market-on-monday/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "GIC",
-      "exchange": "",
-      "title": "الصناعة العالمية: 3 نقاط رئيسية للمستثمرين على المدى الطويل",
-      "title_en": "Global Industrial: 3 Key Takeaways for Long-Term Investors",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-22 | 04:10 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/21/global-industrial-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "LASE",
-      "exchange": "NASDAQ",
-      "title": "3 أشياء يجب معرفتها عن السؤال الثالث في LASE",
-      "title_en": "3 Things to Know About LASE's Q3",
-      "sentiment": "negative",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-22 | 04:07 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/21/lase-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "CDNL",
-      "exchange": "NASDAQ",
-      "title": "3 أشياء يجب معرفتها عن سؤال كاردينال Q3",
-      "title_en": "3 Things to Know About Cardinal's Q3",
-      "sentiment": "negative",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-22 | 04:07 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/21/cardinal-infrastructure-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "ABR",
-      "exchange": "NYSE",
-      "title": "تعلن شركة Gainey McKenna & Egleston عن رفع دعوى قضائية جماعية ضد شركة Arbor Realty Trust, Inc. (ABR)",
-      "title_en": "Gainey McKenna & Egleston Announces A Class Action Lawsuit Has Been Filed Against Arbor Realty Trust, Inc. (ABR)",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-22 | 04:00 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/22/3425717/10782/en/gainey-mckenna-egleston-announces-a-class-action-lawsuit-has-been-filed-against-arbor-realty-trust-inc-abr.html"
-    },
-    {
-      "symbol": "NIPG",
-      "exchange": "NASDAQ",
-      "title": "تعلن مجموعة NIP عن الإغلاق الثاني لأصول التعدين من الشريحة الثالثة",
-      "title_en": "NIP Group Announces Second Closing of Third-Tranche Mining Assets",
-      "sentiment": "positive",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-22 | 04:00 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/22/3425716/0/en/nip-group-announces-second-closing-of-third-tranche-mining-assets.html"
-    },
-    {
-      "symbol": "SXTP",
-      "exchange": "NASDAQ",
-      "title": "تعلن شركة 60 Degrees Pharmaceuticals عن طرح عام يصل إلى 3.6 مليون دولار أمريكي",
-      "title_en": "60 Degrees Pharmaceuticals Announces Pricing of Up to $3.6 Million Public Offering",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-22 | 04:00 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/22/3425718/0/en/60-degrees-pharmaceuticals-announces-pricing-of-up-to-3-6-million-public-offering.html"
     }
   ],
   "ipos": [
