@@ -7,21 +7,21 @@
   },
   "date": "2026-12-22",
   "ny_date": "2026-12-21",
-  "updated_at": "2026-12-22 | 05:01:32 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
-  "updated_ts": 1797904895,
+  "updated_at": "2026-12-22 | 05:16:35 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "updated_ts": 1797905821,
   "stale_warn_after_sec": 600,
   "session_code": "closed",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "source_health": {
     "finviz_elite": {
       "status": "ok",
-      "ok": 7,
+      "ok": 10,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
-      "status": "idle",
-      "ok": 0,
+      "status": "ok",
+      "ok": 2,
       "err": 0,
       "last_error": ""
     },
@@ -58,7 +58,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "05:01:35 AM",
+    "updated_at": "05:16:38 AM",
     "session_code": "closed",
     "source": "Finviz Elite + TradingView Live",
     "bullish": [
@@ -3314,7 +3314,7 @@
   ],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.2",
-    "updated_at": "2026-12-22 | 05:01:32 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+    "updated_at": "2026-12-22 | 05:16:35 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -3340,13 +3340,13 @@
     "source_health": {
       "finviz_elite": {
         "status": "ok",
-        "ok": 7,
+        "ok": 10,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
-        "status": "idle",
-        "ok": 0,
+        "status": "ok",
+        "ok": 2,
         "err": 0,
         "last_error": ""
       },
@@ -3544,6 +3544,116 @@
   },
   "news": [
     {
+      "symbol": "TREE",
+      "exchange": "",
+      "title": "LendingTree: 3 نصائح أساسية للمستثمرين على المدى الطويل",
+      "title_en": "LendingTree: 3 Key Takeaways for Long-Term Investors",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-22 | 04:50 AM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/21/lendingtree-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "INLX",
+      "exchange": "AMEX",
+      "title": "3 أشياء يجب معرفتها حول السؤال الثالث من Intellinetics",
+      "title_en": "3 Things to Know About Intellinetics' Q3",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-22 | 04:47 AM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/21/intellinetics-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "MAMA",
+      "exchange": "NASDAQ",
+      "title": "ماما: 3 نصائح أساسية للمستثمرين على المدى الطويل",
+      "title_en": "Mama's: 3 Key Takeaways for Long-Term Investors",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-22 | 04:44 AM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/21/mamas-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "SRTS",
+      "exchange": "NASDAQ",
+      "title": "3 أشياء يجب معرفتها حول السؤال الثالث لشركة Sensus Healthcare",
+      "title_en": "3 Things to Know About Sensus Healthcare's Q3",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-22 | 04:32 AM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/21/sensus-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "GOOG",
+      "exchange": "NASDAQ",
+      "title": "هل سيتم شراء سهم Alphabet بعد أن تعادل Gemini من Google مع Claude Opus في اختبار الذكاء الاصطناعي بحوالي ثلث التكلفة؟",
+      "title_en": "Is Alphabet Stock a Buy After Google's Gemini Tied Claude Opus on an AI Test at About a Third of the Cost?",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-22 | 04:23 AM",
+      "link": "https://www.fool.com/investing/2026/12/21/is-alphabet-stock-a-buy-after-google-s-gemini-tied-claude-opus-on-an-ai-test-at-about-a-third-of-the-cost/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "AAPL",
+      "exchange": "NASDAQ",
+      "title": "إليك ما أفعله للتحضير للسوق الهابطة التالية",
+      "title_en": "Here's What I'm Doing to Prepare for the Next Bear Market",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-22 | 04:23 AM",
+      "link": "https://www.fool.com/investing/2026/12/21/here-s-what-i-m-doing-to-prepare-for-the-next-bear-market/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "DGX",
+      "exchange": "",
+      "title": "يكشف خرق بيانات Quest Diagnostics المعلومات الشخصية: شركة Murphy Law Firm تحقق في المطالبات القانونية",
+      "title_en": "Quest Diagnostics Data Breach Exposes Personal Information: Murphy Law Firm Investigates Legal Claims",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-22 | 04:18 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/22/3425721/0/en/quest-diagnostics-data-breach-exposes-personal-information-murphy-law-firm-investigates-legal-claims.html"
+    },
+    {
+      "symbol": "RBLX",
+      "exchange": "",
+      "title": "لماذا سحق سهم Roblox السوق يوم الاثنين",
+      "title_en": "Why Roblox Stock Crushed the Market on Monday",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-22 | 04:16 AM",
+      "link": "https://www.fool.com/investing/2026/12/21/why-roblox-stock-crushed-the-market-on-monday/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "GIC",
+      "exchange": "",
+      "title": "الصناعة العالمية: 3 نقاط رئيسية للمستثمرين على المدى الطويل",
+      "title_en": "Global Industrial: 3 Key Takeaways for Long-Term Investors",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-22 | 04:10 AM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/21/global-industrial-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "LASE",
+      "exchange": "NASDAQ",
+      "title": "3 أشياء يجب معرفتها عن السؤال الثالث في LASE",
+      "title_en": "3 Things to Know About LASE's Q3",
+      "sentiment": "negative",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-22 | 04:07 AM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/21/lase-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "CDNL",
+      "exchange": "NASDAQ",
+      "title": "3 أشياء يجب معرفتها عن سؤال كاردينال Q3",
+      "title_en": "3 Things to Know About Cardinal's Q3",
+      "sentiment": "negative",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-22 | 04:07 AM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/21/cardinal-infrastructure-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
       "symbol": "ABR",
       "exchange": "NYSE",
       "title": "تعلن شركة Gainey McKenna & Egleston عن رفع دعوى قضائية جماعية ضد شركة Arbor Realty Trust, Inc. (ABR)",
@@ -3682,116 +3792,6 @@
       "publisher": "GlobeNewswire Inc.",
       "published_at": "2026-12-22 | 02:42 AM",
       "link": "https://www.globenewswire.com/news-release/2026/12/21/3425708/673/en/len-deadline-rosen-recognized-investor-counsel-encourages-lennar-corporation-investors-to-secure-counsel-before-important-deadline-in-securities-class-action-len.html"
-    },
-    {
-      "symbol": "NXRT",
-      "exchange": "NYSE",
-      "title": "NexPoint: 3 نصائح أساسية للمستثمرين على المدى الطويل",
-      "title_en": "NexPoint: 3 Key Takeaways for Long-Term Investors",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-22 | 02:35 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/21/nexpoint-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "FRMI",
-      "exchange": "NASDAQ",
-      "title": "3 نقاط رئيسية يجب على المستثمرين معرفتها حول سهم فيرمي",
-      "title_en": "3 Key Takeaways Investors Should Know About Fermi Stock",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-22 | 02:34 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/21/3-key-takeaways-investors-should-know-about-fermi-stock/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "MLYS",
-      "exchange": "NASDAQ",
-      "title": "لماذا ارتفعت شركة Mineralys Therapeutics بأكثر من 8٪ اليوم",
-      "title_en": "Why Mineralys Therapeutics Zoomed More Than 8% Higher Today",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-22 | 02:32 AM",
-      "link": "https://www.fool.com/investing/2026/12/21/why-mineralys-therapeutics-zoomed-more-than-8-higher-today/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "AMJB",
-      "exchange": "",
-      "title": "انخفضت أسهم البنوك: 3 للشراء الآن",
-      "title_en": "Bank Stocks Are Beaten Down: 3 to Buy Right Now",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-22 | 02:30 AM",
-      "link": "https://www.fool.com/investing/2026/12/21/bank-stocks-are-beaten-down-3-to-buy-right-now/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "SRXH",
-      "exchange": "AMEX",
-      "title": "إشعار الدعوى الجماعية لشركة SRXH: تذكر شركة Robbins LLP المستثمرين بالموعد النهائي للمدعي الرئيسي في الدعوى الجماعية المرفوعة ضد شركة SRX Global Inc.",
-      "title_en": "SRXH Class Action Notice: Robbins LLP Reminds Investors of the Lead Plaintiff Deadline in the SRX Global Inc. Class Action Lawsuit",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-22 | 02:30 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/21/3425706/32719/en/srxh-class-action-notice-robbins-llp-reminds-investors-of-the-lead-plaintiff-deadline-in-the-srx-global-inc-class-action-lawsuit.html"
-    },
-    {
-      "symbol": "NSLR",
-      "exchange": "NASDAQ",
-      "title": "نيوستيلار كابيتال: 3 نصائح أساسية للمستثمرين على المدى الطويل",
-      "title_en": "Neostellar Capital: 3 Key Takeaways for Long-Term Investors",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-22 | 02:10 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/21/neostellar-capital-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "NEM",
-      "exchange": "",
-      "title": "شركة K92 للتعدين تعين سوراب هاندا خلفًا لجون لوينز في منصب رئيس مجلس الإدارة وترقي ستانلي كومونت إلى منصب نائب الرئيس التنفيذي للشؤون الحكومية والعلاقات الخارجية",
-      "title_en": "K92 Mining Names Saurabh Handa to Succeed John Lewins as Chair and Promotes Stanley Komunt to Executive Vice President, Government and External Relations",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-22 | 01:57 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/21/3425703/0/en/k92-mining-names-saurabh-handa-to-succeed-john-lewins-as-chair-and-promotes-stanley-komunt-to-executive-vice-president-government-and-external-relations.html"
-    },
-    {
-      "symbol": "RIVN",
-      "exchange": "",
-      "title": "سوق الأسهم اليوم، 21 ديسمبر: قفزات ريفية وسط الحكم الذاتي وتفاؤل ارتفاع سانتا كلوز",
-      "title_en": "Stock Market Today, Dec. 21: Rivian Jumps Amid Autonomy and Santa Claus Rally Optimism",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-22 | 01:45 AM",
-      "link": "https://www.fool.com/coverage/stock-market-today/2026/12/21/stock-market-today-dec-21-rivian-jumps-amid-autonomy-and-santa-claus-rally-optimism/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "FBIN",
-      "exchange": "",
-      "title": "ابتكارات العلامات التجارية فورتشن: 3 وجبات سريعة للمستثمرين على المدى الطويل",
-      "title_en": "Fortune Brands Innovations: 3 Key Takeaways for Long-Term Investors",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-22 | 01:30 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/21/fortune-brands-innovations-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "USAR",
-      "exchange": "NASDAQ",
-      "title": "يبدأ الحظر الذي فرضه البنتاغون على المغناطيسات الأرضية النادرة الصينية في الأول من كانون الثاني (يناير). هذا هو المخزون الأكثر ربحًا - وقد انخفض بنسبة 80٪ تقريبًا.",
-      "title_en": "The Pentagon's Ban on Chinese Rare-Earth Magnets Starts Jan. 1. Here's the Stock With the Most to Gain -- and It's Down About 80%.",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-22 | 01:30 AM",
-      "link": "https://www.fool.com/investing/2026/12/21/the-pentagon-s-ban-on-chinese-rare-earth-magnets-starts-jan-1-here-s-the-stock-with-the-most-to-gain-and-it-s-down-about-80/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "NOV",
-      "exchange": "",
-      "title": "نوفمبر يعلن عن تغييرات رئيسية في القيادة",
-      "title_en": "NOV Announces Key Leadership Changes",
-      "sentiment": "positive",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-22 | 01:30 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/21/3425700/0/en/nov-announces-key-leadership-changes.html"
     }
   ],
   "ipos": [
