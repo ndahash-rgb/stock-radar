@@ -7,41 +7,41 @@
   },
   "date": "2026-12-22",
   "ny_date": "2026-12-22",
-  "updated_at": "2026-12-22 | 12:07:21 PM بتوقيت السعودية (بري-ماركت (Pre-Market) • بث لحظي ⚡)",
-  "updated_ts": 1797930475,
+  "updated_at": "2026-12-22 | 12:13:12 PM بتوقيت السعودية (بري-ماركت (Pre-Market))",
+  "updated_ts": 1797930844,
   "stale_warn_after_sec": 600,
   "session_code": "pre",
   "session": "بري-ماركت (Pre-Market)",
   "source_health": {
     "finviz_elite": {
       "status": "ok",
-      "ok": 16,
+      "ok": 17,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
       "status": "ok",
-      "ok": 17,
+      "ok": 23,
       "err": 0,
       "last_error": ""
     },
     "yahoo_yf": {
       "status": "ok",
-      "ok": 5,
+      "ok": 4,
       "err": 0,
       "last_error": ""
     },
     "sec_edgar": {
       "status": "ok",
-      "ok": 9,
+      "ok": 1,
       "err": 0,
       "last_error": ""
     },
     "ibkr_ftp": {
-      "status": "degraded",
-      "ok": 1,
-      "err": 1,
-      "last_error": "[Errno 113] No route to host"
+      "status": "idle",
+      "ok": 0,
+      "err": 0,
+      "last_error": ""
     },
     "tradingview": {
       "status": "ok",
@@ -58,7 +58,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "12:07:55 PM",
+    "updated_at": "12:13:43 PM",
     "session_code": "pre",
     "source": "TradingView Extended Live",
     "bullish": [
@@ -1993,8 +1993,149 @@
       "closed": true
     }
   ],
-  "ai_stocks": [],
+  "ai_stocks": [
+    {
+      "symbol": "CPHI",
+      "exchange": "AMEX",
+      "rt_price_verified": true,
+      "price_source": "finviz_elite",
+      "day_change_pct": 26.28,
+      "name": "China Pharma Holdings Inc",
+      "price": 0.57,
+      "track": "gemini",
+      "trigger_mode": "squeeze_flag",
+      "stop_pct_label": "-6.0%",
+      "grade": "A+",
+      "status": "💥 علم تدوير فلوت 281% فوق المتوسطات (+26%)",
+      "session": "pre",
+      "early_5m_ignition": false,
+      "vol_spike_5m": null,
+      "short_squeeze": true,
+      "has_catalyst": false,
+      "room_pct": 5.3,
+      "r1": 0.6,
+      "breakdown_head": 0.61,
+      "rsi": 56.3,
+      "ma20": 0.4915,
+      "vwap": 0.549,
+      "ema9_5m": 0.549,
+      "rvol": 833.77,
+      "float": "3.56M",
+      "volume": "10.01M",
+      "dollar_vol": 5703021.0,
+      "float_rotation": 2.81,
+      "float_vel_1m_pct": 5.75,
+      "float_vel_3m_pct": 8.13,
+      "former_runner": true,
+      "max_spike": 2009.0,
+      "ce_exchange": "nyseamerican",
+      "entry": 0.57,
+      "stop": 0.536,
+      "target10": 0.655,
+      "target20": 0.741,
+      "target30": 0.912,
+      "score": 100.0,
+      "confidence_grade": "A+ (علم انفجار وتدوير فلوت)",
+      "forecast": "يدور السهم فلوته الشحيح بسرعة عالية (281% اليوم) متماسكاً في علم ضيق قرب EMA9 ($0.549) وVWAP ($0.549) وقرب قمة الجلسة؛ يستهدف اختراق الموجة التالية نحو $0.655 (+15%) ثم $0.741 (+30%) و$0.912 (+60%) بوقف $0.536 (-6.0%).",
+      "sector": "Drug Manufacturers - Specialty & Generic",
+      "scanned_at": "12:13 PM",
+      "news": [
+        {
+          "title": "لماذا يتم تداول أسهم ZIM المتكاملة لخدمات الشحن على ارتفاع بنسبة 9٪؛ هنا 20 سهمًا يتحرك في مرحلة ما قبل السوق",
+          "title_en": "Why ZIM Integrated Shipping Services Shares Are Trading Higher By 9%; Here Are 20 Stocks Moving Premarket",
+          "sentiment": "positive",
+          "publisher": "Benzinga",
+          "published_at": "2024-01-29 | 03:56 PM",
+          "link": "https://www.benzinga.com/news/24/01/36822621/why-zim-integrated-shipping-services-shares-are-trading-higher-by-9-here-are-20-stocks-moving-premar"
+        },
+        {
+          "title": "لماذا يتم تداول أسهم Senage Holdings على انخفاض بنسبة 5%؟ هنا 20 سهمًا يتحرك في مرحلة ما قبل السوق",
+          "title_en": "Why Sentage Holdings Shares Are Trading Lower By 5%; Here Are 20 Stocks Moving Premarket",
+          "sentiment": "negative",
+          "publisher": "Benzinga",
+          "published_at": "2023-12-26 | 04:00 PM",
+          "link": "https://www.benzinga.com/news/23/12/36383191/why-sentage-holdings-shares-are-trading-lower-by-5-here-are-20-stocks-moving-premarket"
+        },
+        {
+          "title": "لماذا يتم تداول أسهم شركات باترسون على انخفاض بنحو 14٪؟ فيما يلي تحركات للأسهم الأخرى في جلسة منتصف يوم الأربعاء",
+          "title_en": "Why Patterson Companies Shares Are Trading Lower By Around 14%? Here Are Other Stocks Moving In Wednesday's Mid-Day Session",
+          "sentiment": "negative",
+          "publisher": "Benzinga",
+          "published_at": "2023-11-29 | 10:02 PM",
+          "link": "https://www.benzinga.com/news/23/11/36009285/why-patterson-companies-shares-are-trading-lower-by-around-14-here-are-other-stocks-moving-in-wednes"
+        }
+      ],
+      "short_avail": "300K",
+      "short_avail_num": 300000,
+      "borrow_fee": "54.6%",
+      "borrow_fee_num": 54.6,
+      "be_armed": false,
+      "hw_armed": false,
+      "hybrid_targets": {
+        "t1": 0.605,
+        "t1_pct": 6.1,
+        "t1_tag": "رأس كسر $0.61",
+        "t2": 0.656,
+        "t2_pct": 15.1,
+        "t2_tag": "فيبو 1.272",
+        "t3": 0.883,
+        "t3_pct": 54.9,
+        "t3_tag": "امتداد موجي",
+        "r1": 0.6,
+        "psych_wall": 0.75,
+        "r2_multiple": 0.638,
+        "fib_1618": 0.718
+      },
+      "smart_exit_1m": null
+    }
+  ],
   "ai_history": [
+    {
+      "symbol": "CPHI",
+      "engine_version": "v5.2",
+      "exchange": "AMEX",
+      "track": "gemini",
+      "grade": "A+",
+      "score": 100.0,
+      "session": "pre",
+      "session_label": "بري-ماركت",
+      "date": "2026-12-22",
+      "ny_date": "2026-12-22",
+      "scanned_at": "12:13 PM",
+      "scanned_ts": 1797930823,
+      "last_done_bar_ts": 0,
+      "done_recent_ts": [],
+      "done_sig_1m_ts": [],
+      "signal_price": 0.57,
+      "entry": 0.57,
+      "ref_price": 0.57,
+      "peak_price": 0.57,
+      "done_peak_price": 0.57,
+      "trough_price": 0.57,
+      "done_trough_price": 0.57,
+      "filled_at_entry": true,
+      "be_armed": false,
+      "hw_armed": false,
+      "hit_t1": false,
+      "hit_t2": false,
+      "hit_t3": false,
+      "done_be_armed": false,
+      "done_hw_armed": false,
+      "done_hit_t1": false,
+      "done_hit_t2": false,
+      "done_hit_t3": false,
+      "stop": 0.536,
+      "target10": 0.655,
+      "target20": 0.741,
+      "target30": 0.912,
+      "current_price": 0.57,
+      "change_pct": 0.0,
+      "max_pct": 0.0,
+      "min_pct": 0.0,
+      "status": "نشط",
+      "closed": false,
+      "trigger_mode": "squeeze_flag"
+    },
     {
       "symbol": "VTSI",
       "engine_version": "v5.2",
@@ -3136,7 +3277,7 @@
   ],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.2",
-    "updated_at": "2026-12-22 | 12:07:21 PM بتوقيت السعودية (بري-ماركت (Pre-Market) • بث لحظي ⚡)",
+    "updated_at": "2026-12-22 | 12:13:12 PM بتوقيت السعودية (بري-ماركت (Pre-Market))",
     "session_code": "pre",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -3147,10 +3288,10 @@
       "ai_min_score_pre": 78.0,
       "crowd_5m_dvol_reg": 28000.0,
       "crowd_15m_dvol_reg": 65000.0,
-      "batch_5m_prefetched_tickers": 9,
-      "indexed_floats_count": 3075,
-      "confirmed_floats_count": 2980,
-      "tape_ring_tracked_tickers": 1004,
+      "batch_5m_prefetched_tickers": 7,
+      "indexed_floats_count": 3080,
+      "confirmed_floats_count": 2988,
+      "tape_ring_tracked_tickers": 1005,
       "daily_bars_cached_tickers": 1011,
       "feeds_configured": {
         "finviz_elite": true,
@@ -3164,33 +3305,33 @@
     "source_health": {
       "finviz_elite": {
         "status": "ok",
-        "ok": 16,
+        "ok": 17,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
         "status": "ok",
-        "ok": 17,
+        "ok": 23,
         "err": 0,
         "last_error": ""
       },
       "yahoo_yf": {
         "status": "ok",
-        "ok": 5,
+        "ok": 4,
         "err": 0,
         "last_error": ""
       },
       "sec_edgar": {
         "status": "ok",
-        "ok": 9,
+        "ok": 1,
         "err": 0,
         "last_error": ""
       },
       "ibkr_ftp": {
-        "status": "degraded",
-        "ok": 1,
-        "err": 1,
-        "last_error": "[Errno 113] No route to host"
+        "status": "idle",
+        "ok": 0,
+        "err": 0,
+        "last_error": ""
       },
       "tradingview": {
         "status": "ok",
@@ -3207,7 +3348,7 @@
     },
     "edge_telemetry": {
       "log_file": "logs/candidates_2026-12-22.jsonl",
-      "total_tracked_today": 54,
+      "total_tracked_today": 62,
       "naive_top_rvol_now": "CPHI",
       "cohorts": [
         {
@@ -3222,7 +3363,7 @@
         },
         {
           "cohort": "🤖 مختارات قناص جيميناي",
-          "count": 0,
+          "count": 1,
           "n_15m": 0,
           "avg_15m": null,
           "n_30m": 0,
@@ -3242,7 +3383,7 @@
         },
         {
           "cohort": "🛡️ المرفوضون بالفلاتر",
-          "count": 54,
+          "count": 61,
           "n_15m": 0,
           "avg_15m": null,
           "n_30m": 0,
@@ -3280,12 +3421,12 @@
       "filter_audit": [
         {
           "reason_code": "low_dollar_vol",
-          "rejected_count": 23,
+          "rejected_count": 30,
           "n_30m": 0,
           "avg_30m_pct": null,
           "n_60m": 0,
           "avg_60m_pct": null,
-          "saved_from_drop_pct": null
+          "saved_from_drop_pct": 100.0
         },
         {
           "reason_code": "low_rvol",
@@ -3294,7 +3435,7 @@
           "avg_30m_pct": null,
           "n_60m": 0,
           "avg_60m_pct": null,
-          "saved_from_drop_pct": null
+          "saved_from_drop_pct": 85.7
         },
         {
           "reason_code": "float_missing_or_high",
@@ -3303,70 +3444,57 @@
           "avg_30m_pct": null,
           "n_60m": 0,
           "avg_60m_pct": null,
-          "saved_from_drop_pct": null
+          "saved_from_drop_pct": 100.0
         },
         {
           "reason_code": "delayed_quote_blocked",
-          "rejected_count": 6,
+          "rejected_count": 7,
           "n_30m": 0,
           "avg_30m_pct": null,
           "n_60m": 0,
           "avg_60m_pct": null,
-          "saved_from_drop_pct": null
+          "saved_from_drop_pct": 85.7
         },
         {
           "reason_code": "crowd_tape_gate",
-          "rejected_count": 3,
+          "rejected_count": 2,
           "n_30m": 0,
           "avg_30m_pct": null,
           "n_60m": 0,
           "avg_60m_pct": null,
-          "saved_from_drop_pct": null
+          "saved_from_drop_pct": 50.0
         }
       ]
     },
     "funnel": {
-      "universe_total": 108,
-      "in_price_and_gain_window": 54,
-      "passed_liquidity_and_rvol": 9,
-      "ai_shortlist_evaluated": 9,
-      "qualified_count": 0,
-      "selected_count": 0,
+      "universe_total": 109,
+      "in_price_and_gain_window": 49,
+      "passed_liquidity_and_rvol": 7,
+      "ai_shortlist_evaluated": 7,
+      "qualified_count": 1,
+      "selected_count": 1,
       "open_seats_before_scan": 1,
       "rotations_used_session": 0,
       "rejected_by_reason": {
         "price_out_of_range": 17,
-        "float_missing_or_high": 8,
-        "gain_out_of_range": 8,
-        "low_rvol": 14,
-        "low_dollar_vol": 23,
-        "no_extended_session_print": 29,
-        "delayed_quote_blocked": 6,
-        "crowd_tape_gate": 3
+        "gain_out_of_range": 25,
+        "float_missing_or_high": 3,
+        "low_rvol": 10,
+        "low_dollar_vol": 29,
+        "no_extended_session_print": 18,
+        "vwap_or_ema9": 1,
+        "delayed_quote_blocked": 4,
+        "crowd_tape_gate": 1
       }
     },
     "market_benchmark": [
       {
-        "symbol": "MYND",
-        "exchange": "AMEX",
-        "price": 1.67,
-        "change_pct": 116.85,
-        "volume": "62.03M",
-        "dollar_vol": 103583240,
-        "rvol": 51.68,
-        "float": "6.25M",
-        "float_vel_1m_pct": 0.0,
-        "float_vel_3m_pct": 0.0,
-        "user_radar_decision": "— غير مختار",
-        "gemini_decision": "❌ السعر المتاح متأخر بدون تأكيد فوري من Finviz Elite أو شمعة دقيقة حية"
-      },
-      {
         "symbol": "VBIO",
         "exchange": "NASDAQ",
-        "price": 2.11,
-        "change_pct": 45.52,
+        "price": 2.29,
+        "change_pct": 57.29,
         "volume": "5.82M",
-        "dollar_vol": 12280620,
+        "dollar_vol": 13328256,
         "rvol": 11.01,
         "float": "572K",
         "float_vel_1m_pct": 0.0,
@@ -3377,72 +3505,30 @@
       {
         "symbol": "AIMD",
         "exchange": "NASDAQ",
-        "price": 0.71,
+        "price": 0.64,
         "change_pct": 42.23,
-        "volume": "8.33M",
-        "dollar_vol": 5911615,
-        "rvol": 693.85,
+        "volume": "9.07M",
+        "dollar_vol": 5806525,
+        "rvol": 756.06,
         "float": "1.88M",
-        "float_vel_1m_pct": 0.0,
-        "float_vel_3m_pct": 0.0,
+        "float_vel_1m_pct": 14.99,
+        "float_vel_3m_pct": 24.04,
         "user_radar_decision": "— غير مختار",
-        "gemini_decision": "❌ بوابة نبض السيولة: weak_15m_crowd($0<$35,000)"
-      },
-      {
-        "symbol": "CLDI",
-        "exchange": "AMEX",
-        "price": 1.33,
-        "change_pct": 40.0,
-        "volume": "24.95M",
-        "dollar_vol": 33188019,
-        "rvol": 195.58,
-        "float": "3.43M",
-        "float_vel_1m_pct": 0.0,
-        "float_vel_3m_pct": 0.0,
-        "user_radar_decision": "— غير مختار",
-        "gemini_decision": "❌ السعر المتاح متأخر بدون تأكيد فوري من Finviz Elite أو شمعة دقيقة حية"
-      },
-      {
-        "symbol": "DXLG",
-        "exchange": "NASDAQ",
-        "price": 0.503,
-        "change_pct": 25.46,
-        "volume": "30.48M",
-        "dollar_vol": 15330803,
-        "rvol": 612.55,
-        "float": "48.67M",
-        "float_vel_1m_pct": 0.0,
-        "float_vel_3m_pct": 0.0,
-        "user_radar_decision": "— غير مختار",
-        "gemini_decision": "❌ فلوت مرتفع (48.67M > 12.00M)"
-      },
-      {
-        "symbol": "TROO",
-        "exchange": "NASDAQ",
-        "price": 0.719,
-        "change_pct": 23.97,
-        "volume": "9.61M",
-        "dollar_vol": 6908952,
-        "rvol": 16.62,
-        "float": "48.91M",
-        "float_vel_1m_pct": 0.0,
-        "float_vel_3m_pct": 0.0,
-        "user_radar_decision": "— غير مختار",
-        "gemini_decision": "❌ فلوت مرتفع (48.91M > 12.00M)"
+        "gemini_decision": "❌ السعر تحت الـ VWAP (-24.1%)"
       },
       {
         "symbol": "CPHI",
         "exchange": "AMEX",
-        "price": 0.52,
-        "change_pct": 23.32,
-        "volume": "9.54M",
-        "dollar_vol": 4962450,
-        "rvol": 795.26,
+        "price": 0.57,
+        "change_pct": 26.28,
+        "volume": "10.01M",
+        "dollar_vol": 5703021,
+        "rvol": 833.77,
         "float": "3.56M",
-        "float_vel_1m_pct": 0.0,
-        "float_vel_3m_pct": 0.0,
+        "float_vel_1m_pct": 5.75,
+        "float_vel_3m_pct": 8.13,
         "user_radar_decision": "— غير مختار",
-        "gemini_decision": "❌ بوابة نبض السيولة: weak_15m_crowd($0<$35,000)"
+        "gemini_decision": "✅ مختار (squeeze_flag • 100.0)"
       },
       {
         "symbol": "EUDA",
@@ -3459,20 +3545,6 @@
         "gemini_decision": "❌ السعر المتاح متأخر بدون تأكيد فوري من Finviz Elite أو شمعة دقيقة حية"
       },
       {
-        "symbol": "ALT",
-        "exchange": "NASDAQ",
-        "price": 1.72,
-        "change_pct": 22.86,
-        "volume": "2.23M",
-        "dollar_vol": 3827863,
-        "rvol": 4.26,
-        "float": "193.51M",
-        "float_vel_1m_pct": 0.0,
-        "float_vel_3m_pct": 0.0,
-        "user_radar_decision": "— غير مختار",
-        "gemini_decision": "❌ فلوت مرتفع (193.51M > 12.00M)"
-      },
-      {
         "symbol": "RR",
         "exchange": "NASDAQ",
         "price": 0.825,
@@ -3485,6 +3557,34 @@
         "float_vel_3m_pct": 0.0,
         "user_radar_decision": "— غير مختار",
         "gemini_decision": "❌ فلوت مرتفع (181.82M > 12.00M)"
+      },
+      {
+        "symbol": "AAME",
+        "exchange": "NASDAQ",
+        "price": 1.7,
+        "change_pct": 16.44,
+        "volume": "19K",
+        "dollar_vol": 31725,
+        "rvol": 1.56,
+        "float": "4.41M",
+        "float_vel_1m_pct": 0.0,
+        "float_vel_3m_pct": 0.0,
+        "user_radar_decision": "— غير مختار",
+        "gemini_decision": "❌ سيولة دولارية منخفضة ($31,725 < $110,000)"
+      },
+      {
+        "symbol": "ITOC",
+        "exchange": "NASDAQ",
+        "price": 1.62,
+        "change_pct": 16.43,
+        "volume": "65",
+        "dollar_vol": 105,
+        "rvol": 0.04,
+        "float": "6.83M",
+        "float_vel_1m_pct": 0.0,
+        "float_vel_3m_pct": 0.0,
+        "user_radar_decision": "— غير مختار",
+        "gemini_decision": "❌ سيولة دولارية منخفضة ($105 < $110,000)"
       },
       {
         "symbol": "NRSN",
@@ -3501,30 +3601,72 @@
         "gemini_decision": "❌ سيولة دولارية منخفضة ($57,366 < $110,000)"
       },
       {
-        "symbol": "PEPG",
-        "exchange": "NASDAQ",
-        "price": 4.96,
-        "change_pct": 13.7,
-        "volume": "76K",
-        "dollar_vol": 376400,
-        "rvol": 0.35,
-        "float": "61.77M",
+        "symbol": "JAGU",
+        "exchange": "AMEX",
+        "price": 0.46,
+        "change_pct": 13.44,
+        "volume": "172K",
+        "dollar_vol": 79210,
+        "rvol": 3.91,
+        "float": "10.33M",
         "float_vel_1m_pct": 0.0,
         "float_vel_3m_pct": 0.0,
         "user_radar_decision": "— غير مختار",
-        "gemini_decision": "❌ سيولة نسبية ضعيفة (RVOL 0.3x < 1.8x)"
+        "gemini_decision": "❌ سيولة دولارية منخفضة ($79,210 < $110,000)"
+      },
+      {
+        "symbol": "JDZG",
+        "exchange": "NASDAQ",
+        "price": 1.11,
+        "change_pct": 13.0,
+        "volume": "4K",
+        "dollar_vol": 4524,
+        "rvol": 0.17,
+        "float": "280K",
+        "float_vel_1m_pct": 0.12,
+        "float_vel_3m_pct": 0.18,
+        "user_radar_decision": "— غير مختار",
+        "gemini_decision": "❌ سيولة دولارية منخفضة ($4,524 < $55,000)"
+      },
+      {
+        "symbol": "SERV",
+        "exchange": "NASDAQ",
+        "price": 2.439,
+        "change_pct": 12.93,
+        "volume": "1.03M",
+        "dollar_vol": 2523514,
+        "rvol": 1.8,
+        "float": "80.47M",
+        "float_vel_1m_pct": 0.0,
+        "float_vel_3m_pct": 0.0,
+        "user_radar_decision": "— غير مختار",
+        "gemini_decision": "❌ فلوت مرتفع (80.47M > 12.00M)"
+      },
+      {
+        "symbol": "KITT",
+        "exchange": "NASDAQ",
+        "price": 0.79,
+        "change_pct": 10.97,
+        "volume": "26K",
+        "dollar_vol": 20434,
+        "rvol": 58.93,
+        "float": "2.20M",
+        "float_vel_1m_pct": 0.0,
+        "float_vel_3m_pct": 0.0,
+        "user_radar_decision": "— غير مختار",
+        "gemini_decision": "❌ سيولة دولارية منخفضة ($20,434 < $110,000)"
       }
     ],
     "near_misses": [
       {
-        "symbol": "CLDI",
-        "exchange": "AMEX",
-        "price": 1.33,
-        "change_pct": 40.0,
-        "rvol": 195.58,
+        "symbol": "AIMD",
+        "exchange": "NASDAQ",
+        "price": 0.64,
+        "change_pct": 42.23,
+        "rvol": 756.06,
         "score": null,
-        "reason_code": "delayed_quote_blocked",
-        "block_reason": "السعر المتاح متأخر بدون تأكيد فوري من Finviz Elite أو شمعة دقيقة حية"
+        "reason_code": "vwap_or_ema9",
+        "block_reason": "السعر تحت الـ VWAP (-24.1%)"
       },
       {
         "symbol": "WBUY",
@@ -3537,38 +3679,128 @@
         "block_reason": "السعر المتاح متأخر بدون تأكيد فوري من Finviz Elite أو شمعة دقيقة حية"
       },
       {
-        "symbol": "AIMD",
-        "exchange": "NASDAQ",
-        "price": 0.71,
-        "change_pct": 42.23,
-        "rvol": 693.85,
-        "score": null,
-        "reason_code": "crowd_tape_gate",
-        "block_reason": "بوابة نبض السيولة: weak_15m_crowd($0<$35,000)"
-      },
-      {
-        "symbol": "CPHI",
-        "exchange": "AMEX",
-        "price": 0.52,
-        "change_pct": 23.32,
-        "rvol": 795.26,
-        "score": null,
-        "reason_code": "crowd_tape_gate",
-        "block_reason": "بوابة نبض السيولة: weak_15m_crowd($0<$35,000)"
-      },
-      {
         "symbol": "VBIO",
         "exchange": "NASDAQ",
-        "price": 2.11,
-        "change_pct": 45.52,
+        "price": 2.29,
+        "change_pct": 57.29,
         "rvol": 11.01,
         "score": null,
         "reason_code": "crowd_tape_gate",
         "block_reason": "بوابة نبض السيولة: weak_15m_crowd($0<$35,000)"
+      },
+      {
+        "symbol": "IPDN",
+        "exchange": "NASDAQ",
+        "price": 0.98,
+        "change_pct": 10.1,
+        "rvol": 150.7,
+        "score": null,
+        "reason_code": "delayed_quote_blocked",
+        "block_reason": "السعر المتاح متأخر بدون تأكيد فوري من Finviz Elite أو شمعة دقيقة حية"
+      },
+      {
+        "symbol": "CNSP",
+        "exchange": "NASDAQ",
+        "price": 4.72,
+        "change_pct": 5.36,
+        "rvol": 20.56,
+        "score": null,
+        "reason_code": "delayed_quote_blocked",
+        "block_reason": "السعر المتاح متأخر بدون تأكيد فوري من Finviz Elite أو شمعة دقيقة حية"
       }
     ]
   },
   "news": [
+    {
+      "symbol": "ADM",
+      "exchange": "",
+      "title": "حجم سوق الدقيق سيتجاوز 280 مليار دولار أمريكي بحلول عام 2032 وسط الطلب المتزايد على التطبيقات الغذائية المتنوعة - Mordor Intelligence",
+      "title_en": "Flour Market Size to Surpass USD 280 Billion by 2032 Amid Rising Demand for Diverse Food Applications - Mordor Intelligence",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-22 | 12:00 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/22/3425774/0/en/flour-market-size-to-surpass-usd-280-billion-by-2032-amid-rising-demand-for-diverse-food-applications-mordor-intelligence.html"
+    },
+    {
+      "symbol": "DSDVY",
+      "exchange": "",
+      "title": "DSV، 1188 - إعادة شراء الأسهم في DSV A/S",
+      "title_en": "DSV, 1188 - SHARE BUYBACK IN DSV A/S",
+      "sentiment": "positive",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-22 | 12:00 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/22/3425772/0/en/dsv-1188-share-buyback-in-dsv-a-s.html"
+    },
+    {
+      "symbol": "NVDA",
+      "exchange": "NASDAQ",
+      "title": "3 علامات تشير إلى أن عمليات بيع Nvidia مبالغ فيها، وعلامة واحدة ليست كذلك",
+      "title_en": "3 Signs Nvidia's Sell-Off Is Overdone, and 1 Sign It Isn't",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-22 | 11:55 AM",
+      "link": "https://www.fool.com/investing/2026/12/22/signs-nvidia-sell-off-overdone-and-1-sign-it-isnt/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "MS",
+      "exchange": "NYSE",
+      "title": "شركة Gate Ventures تُصدر توقعات الاستثمار لعام 2027: من البناء إلى التنفيذ في العالم الحقيقي للموجة التالية من الإنتاجية الاقتصادية",
+      "title_en": "Gate Ventures Releases 2027 Investment Outlook: From Build-Out to Real-World Execution for the Next Wave of Economic Productivity",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-22 | 11:55 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/22/3425771/0/en/gate-ventures-releases-2027-investment-outlook-from-build-out-to-real-world-execution-for-the-next-wave-of-economic-productivity.html"
+    },
+    {
+      "symbol": "NVDA",
+      "exchange": "NASDAQ",
+      "title": "هل هذه بداية سوق هابطة؟ يقول التاريخ أن هناك أخبارًا جيدة وأخرى سيئة للمستثمرين.",
+      "title_en": "Is This the Start of a Bear Market? History Says There's Good and Bad News for Investors.",
+      "sentiment": "negative",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-22 | 11:50 AM",
+      "link": "https://www.fool.com/investing/2026/12/22/start-bear-market-history-says-good-bad-news-for-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "OCTV",
+      "exchange": "",
+      "title": "3 أشياء يجب أن يعرفها المستثمرون عن الربع الثالث من أوكتاف",
+      "title_en": "3 Things Investors Should Know About Octave's Q3",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-22 | 11:45 AM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/22/octave-intelligence-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "TGEN",
+      "exchange": "AMEX",
+      "title": "3 أشياء يجب معرفتها عن سؤال Tecogen Q3",
+      "title_en": "3 Things to Know About Tecogen's Q3",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-22 | 11:44 AM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/22/tecogen-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "AXP",
+      "exchange": "",
+      "title": "يمر سهم أمريكان إكسبريس بأسوأ عام له منذ عقد من الزمن. التاريخ يقول ما يلي عادة.",
+      "title_en": "American Express Stock Is Having Its Worst Year in a Decade. History Says What Usually Follows.",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-22 | 11:43 AM",
+      "link": "https://www.fool.com/investing/2026/12/22/american-express-stock-is-having-its-worst-year-in-a-decade-history-says-what-usually-follows/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "MSFT",
+      "exchange": "NASDAQ",
+      "title": "هل سيتم شراء أسهم Microsoft بعد أفضل 4 أيام لها منذ أغسطس؟",
+      "title_en": "Is Microsoft Stock a Buy After Its Best 4-Day Run Since August?",
+      "sentiment": "negative",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-22 | 11:08 AM",
+      "link": "https://www.fool.com/investing/2026/12/22/is-microsoft-stock-a-buy-after-its-best-4-day-run-since-august/?source=iedfolrf0000001"
+    },
     {
       "symbol": "AAPL",
       "exchange": "NASDAQ",
@@ -3728,313 +3960,233 @@
       "publisher": "GlobeNewswire Inc.",
       "published_at": "2026-12-22 | 06:00 AM",
       "link": "https://www.globenewswire.com/news-release/2026/12/22/3425725/0/en/cobo-s-2027-outlook-sees-companies-using-more-software-as-employees-open-fewer-apps.html"
-    },
-    {
-      "symbol": "XYZ",
-      "exchange": "",
-      "title": "أداة الحجز: حجز خدمة نقل المطار لكل مقعد قابل للتوسع",
-      "title_en": "Booking Tool: Airport Shuttle Per Seat Booking That Scales",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-22 | 05:49 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/22/3425724/0/en/booking-tool-airport-shuttle-per-seat-booking-that-scales.html"
-    },
-    {
-      "symbol": "NFLX",
-      "exchange": "NASDAQ",
-      "title": "هل سترتد Netflix مرة أخرى في عام 2027؟ يعتقد المسؤولون التنفيذيون في هوليوود أن الأمر مجرد شراء.",
-      "title_en": "Will Netflix Bounce Back in 2027? Hollywood Execs Think It's a Buy.",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-22 | 05:30 AM",
-      "link": "https://www.fool.com/investing/2026/12/21/will-netflix-bounce-back-in-2027-hollywood-execs-think-it-s-a-buy/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "AZUL",
-      "exchange": "NYSE",
-      "title": "3 أشياء يجب أن يعرفها المستثمرون عن الربع الثالث من Azul",
-      "title_en": "3 Things Investors Should Know About Azul's Q3",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-22 | 05:11 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/21/azul-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "OR",
-      "exchange": "",
-      "title": "3 أشياء يجب أن يعرفها المستثمرون عن حقوق الملكية",
-      "title_en": "3 Things Investors Should Know About OR Royalties",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-22 | 05:11 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/21/or-royalties-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "ANDG",
-      "exchange": "",
-      "title": "3 أشياء يجب أن يعرفها المستثمرون عن الربع الثالث من أندرسن",
-      "title_en": "3 Things Investors Should Know About Andersen's Q3",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-22 | 05:02 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/21/andersen-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "TREE",
-      "exchange": "",
-      "title": "LendingTree: 3 نصائح أساسية للمستثمرين على المدى الطويل",
-      "title_en": "LendingTree: 3 Key Takeaways for Long-Term Investors",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-22 | 04:50 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/21/lendingtree-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "INLX",
-      "exchange": "AMEX",
-      "title": "3 أشياء يجب معرفتها حول السؤال الثالث من Intellinetics",
-      "title_en": "3 Things to Know About Intellinetics' Q3",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-22 | 04:47 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/21/intellinetics-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "MAMA",
-      "exchange": "NASDAQ",
-      "title": "ماما: 3 نصائح أساسية للمستثمرين على المدى الطويل",
-      "title_en": "Mama's: 3 Key Takeaways for Long-Term Investors",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-22 | 04:44 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/21/mamas-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
     }
   ],
   "ipos": [
     {
-      "symbol": "DOGZ",
-      "company": "Dogness (International) Corp",
+      "symbol": "VBIO",
+      "company": "Valion Bio Inc",
       "date": "2026-12-22",
-      "priceRange": "السعر الحالي: $0.96",
+      "priceRange": "السعر الحالي: $2.23",
       "exchange": "إدراج جديد",
       "tv_exchange": "NASDAQ",
-      "float": "5.43M"
+      "float": "570K"
     },
     {
-      "symbol": "CSBR",
-      "company": "Champions Oncology Inc",
+      "symbol": "HUBC",
+      "company": "Hub Cyber Security Ltd",
       "date": "2026-12-22",
-      "priceRange": "السعر الحالي: $13.10",
+      "priceRange": "السعر الحالي: $0.16",
       "exchange": "إدراج جديد",
       "tv_exchange": "NASDAQ",
-      "float": "6.19M"
+      "float": "1.79M"
     },
     {
-      "symbol": "DGNX",
-      "company": "Diginex Ltd",
+      "symbol": "FBGL",
+      "company": "FBS Global Ltd",
       "date": "2026-12-22",
-      "priceRange": "السعر الحالي: $9.53",
+      "priceRange": "السعر الحالي: $2.00",
       "exchange": "إدراج جديد",
       "tv_exchange": "NASDAQ",
-      "float": "2.73M"
+      "float": "6.58M"
     },
     {
-      "symbol": "VRAX",
-      "company": "Virax Biolabs Group Ltd",
+      "symbol": "CGEM",
+      "company": "Cullinan Therapeutics Inc",
       "date": "2026-12-22",
-      "priceRange": "السعر الحالي: $0.55",
+      "priceRange": "السعر الحالي: $10.47",
       "exchange": "إدراج جديد",
       "tv_exchange": "NASDAQ",
-      "float": "1.14M"
+      "float": "49.18M"
     },
     {
-      "symbol": "AMOD",
-      "company": "Alpha Modus Holdings Inc",
+      "symbol": "PEPG",
+      "company": "PepGen Inc",
       "date": "2026-12-22",
-      "priceRange": "السعر الحالي: $0.09",
+      "priceRange": "السعر الحالي: $5.08",
       "exchange": "إدراج جديد",
       "tv_exchange": "NASDAQ",
-      "float": "13.42M"
+      "float": "61.77M"
     },
     {
-      "symbol": "MODD",
-      "company": "Modular Medical Inc",
+      "symbol": "ITOC",
+      "company": "iTonic Holdings Ltd",
       "date": "2026-12-22",
-      "priceRange": "السعر الحالي: $1.12",
+      "priceRange": "السعر الحالي: $1.62",
       "exchange": "إدراج جديد",
       "tv_exchange": "NASDAQ",
-      "float": "9.03M"
+      "float": "6.83M"
     },
     {
-      "symbol": "DPU",
-      "company": "Nexpu Ltd",
+      "symbol": "JDZG",
+      "company": "Jiade Ltd",
       "date": "2026-12-22",
-      "priceRange": "السعر الحالي: $29.01",
+      "priceRange": "السعر الحالي: $1.11",
       "exchange": "إدراج جديد",
       "tv_exchange": "NASDAQ",
-      "float": "50K"
+      "float": "280K"
     },
     {
-      "symbol": "LXEH",
-      "company": "Lixiang Education Holding Co Ltd ADR",
+      "symbol": "STBA",
+      "company": "S & T Bancorp Inc",
       "date": "2026-12-22",
-      "priceRange": "السعر الحالي: $1.81",
+      "priceRange": "السعر الحالي: $47.99",
       "exchange": "إدراج جديد",
       "tv_exchange": "NASDAQ",
-      "float": "13.32M"
+      "float": "34.67M"
     },
     {
-      "symbol": "CSAI",
-      "company": "Cloudastructure Inc",
+      "symbol": "AIMD",
+      "company": "Ainos Inc",
       "date": "2026-12-22",
-      "priceRange": "السعر الحالي: $1.49",
+      "priceRange": "السعر الحالي: $0.64",
       "exchange": "إدراج جديد",
       "tv_exchange": "NASDAQ",
-      "float": "1.14M"
+      "float": "1.88M"
     },
     {
-      "symbol": "EUDA",
-      "company": "Euda Health Holdings Limited",
+      "symbol": "FLD",
+      "company": "Fold Holdings Inc",
       "date": "2026-12-22",
-      "priceRange": "السعر الحالي: $5.74",
+      "priceRange": "السعر الحالي: $0.19",
+      "exchange": "إدراج جديد",
+      "tv_exchange": "NASDAQ",
+      "float": "10.44M"
+    },
+    {
+      "symbol": "NIVF",
+      "company": "NewGen Global Ltd",
+      "date": "2026-12-22",
+      "priceRange": "السعر الحالي: $0.02",
+      "exchange": "إدراج جديد",
+      "tv_exchange": "NASDAQ",
+      "float": "5.92M"
+    },
+    {
+      "symbol": "DBGI",
+      "company": "Digital Brands Group Inc",
+      "date": "2026-12-22",
+      "priceRange": "السعر الحالي: $0.12",
+      "exchange": "إدراج جديد",
+      "tv_exchange": "NASDAQ",
+      "float": "11.83M"
+    },
+    {
+      "symbol": "STAK",
+      "company": "Stak Inc",
+      "date": "2026-12-22",
+      "priceRange": "السعر الحالي: $1.21",
+      "exchange": "إدراج جديد",
+      "tv_exchange": "NASDAQ",
+      "float": "4.01M"
+    },
+    {
+      "symbol": "FMND",
+      "company": "Formind Group Inc",
+      "date": "2026-12-22",
+      "priceRange": "السعر الحالي: $7.08",
+      "exchange": "إدراج جديد",
+      "tv_exchange": "NASDAQ",
+      "float": "510K"
+    },
+    {
+      "symbol": "ARKR",
+      "company": "Ark Restaurants Corp",
+      "date": "2026-12-22",
+      "priceRange": "السعر الحالي: $4.70",
       "exchange": "إدراج جديد",
       "tv_exchange": "NASDAQ",
       "float": "1.76M"
     },
     {
-      "symbol": "XRX",
-      "company": "Xerox Holdings Corp",
+      "symbol": "ICU",
+      "company": "SeaStar Medical Holding Corp",
       "date": "2026-12-22",
-      "priceRange": "السعر الحالي: $1.07",
+      "priceRange": "السعر الحالي: $0.59",
       "exchange": "إدراج جديد",
       "tv_exchange": "NASDAQ",
-      "float": "123.44M"
+      "float": "5.17M"
     },
     {
-      "symbol": "ATPC",
-      "company": "Agape ATP Corp",
+      "symbol": "MRLN",
+      "company": "Merlin Inc",
       "date": "2026-12-22",
-      "priceRange": "السعر الحالي: $1.72",
+      "priceRange": "السعر الحالي: $0.75",
       "exchange": "إدراج جديد",
       "tv_exchange": "NASDAQ",
-      "float": "470K"
+      "float": "48.23M"
     },
     {
-      "symbol": "KITT",
-      "company": "Nauticus Robotics Inc",
+      "symbol": "QH",
+      "company": "Quhuo Ltd",
       "date": "2026-12-22",
-      "priceRange": "السعر الحالي: $1.00",
+      "priceRange": "السعر الحالي: $3.62",
       "exchange": "إدراج جديد",
       "tv_exchange": "NASDAQ",
-      "float": "2.20M"
+      "float": "2.75M"
     },
     {
-      "symbol": "OXBR",
-      "company": "Oxbridge Re Holdings Ltd",
+      "symbol": "MSTR",
+      "company": "Strategy Inc",
       "date": "2026-12-22",
-      "priceRange": "السعر الحالي: $0.55",
-      "exchange": "إدراج جديد",
-      "tv_exchange": "NASDAQ",
-      "float": "6.93M"
-    },
-    {
-      "symbol": "GOVX",
-      "company": "Geovax Labs Inc",
-      "date": "2026-12-22",
-      "priceRange": "السعر الحالي: $2.85",
-      "exchange": "إدراج جديد",
-      "tv_exchange": "NASDAQ",
-      "float": "830K"
-    },
-    {
-      "symbol": "INVZ",
-      "company": "Innoviz Technologies Ltd",
-      "date": "2026-12-22",
-      "priceRange": "السعر الحالي: $2.59",
-      "exchange": "إدراج جديد",
-      "tv_exchange": "NASDAQ",
-      "float": "14.57M"
-    },
-    {
-      "symbol": "WTF",
-      "company": "Waton Financial Ltd",
-      "date": "2026-12-22",
-      "priceRange": "السعر الحالي: $0.56",
-      "exchange": "إدراج جديد",
-      "tv_exchange": "NASDAQ",
-      "float": "6.35M"
-    },
-    {
-      "symbol": "CURX",
-      "company": "Curanex Pharmaceuticals Inc",
-      "date": "2026-12-22",
-      "priceRange": "السعر الحالي: $5.15",
-      "exchange": "إدراج جديد",
-      "tv_exchange": "NASDAQ",
-      "float": "660K"
-    },
-    {
-      "symbol": "GM",
-      "company": "General Motors Company",
-      "date": "2026-12-22",
-      "priceRange": "أبرز تحرك Nasdaq-100 (7.44%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (1.86%)",
       "exchange": "Nasdaq-100",
       "tv_exchange": "NASDAQ",
-      "float": "840.34M"
+      "float": "401.73M"
     },
     {
-      "symbol": "SHOP",
-      "company": "Shopify Inc",
+      "symbol": "GILD",
+      "company": "Gilead Sciences Inc",
       "date": "2026-12-22",
-      "priceRange": "أبرز تحرك Nasdaq-100 (4.79%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (1.34%)",
       "exchange": "Nasdaq-100",
       "tv_exchange": "NASDAQ",
-      "float": "1.14B"
+      "float": "1.24B"
     },
     {
-      "symbol": "CPRT",
-      "company": "Copart Inc",
+      "symbol": "WMT",
+      "company": "Walmart Inc",
       "date": "2026-12-22",
-      "priceRange": "أبرز تحرك Nasdaq-100 (3.47%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (1.28%)",
       "exchange": "Nasdaq-100",
       "tv_exchange": "NASDAQ",
-      "float": "835.41M"
+      "float": "4.43B"
+    },
+    {
+      "symbol": "TTWO",
+      "company": "Take-Two Interactive Software Inc",
+      "date": "2026-12-22",
+      "priceRange": "أبرز تحرك Nasdaq-100 (0.94%)",
+      "exchange": "Nasdaq-100",
+      "tv_exchange": "NASDAQ",
+      "float": "172.34M"
+    },
+    {
+      "symbol": "NFLX",
+      "company": "Netflix Inc",
+      "date": "2026-12-22",
+      "priceRange": "أبرز تحرك Nasdaq-100 (0.92%)",
+      "exchange": "Nasdaq-100",
+      "tv_exchange": "NASDAQ",
+      "float": "4.16B"
     },
     {
       "symbol": "ISRG",
       "company": "Intuitive Surgical Inc",
       "date": "2026-12-22",
-      "priceRange": "أبرز تحرك Nasdaq-100 (2.97%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (0.72%)",
       "exchange": "Nasdaq-100",
       "tv_exchange": "NASDAQ",
       "float": "344.32M"
     },
     {
-      "symbol": "FTNT",
-      "company": "Fortinet Inc",
+      "symbol": "ABNB",
+      "company": "Airbnb Inc",
       "date": "2026-12-22",
-      "priceRange": "أبرز تحرك Nasdaq-100 (2.80%)",
+      "priceRange": "أبرز تحرك Nasdaq-100 (0.71%)",
       "exchange": "Nasdaq-100",
       "tv_exchange": "NASDAQ",
-      "float": "604.07M"
-    },
-    {
-      "symbol": "GOOGL",
-      "company": "Alphabet Inc",
-      "date": "2026-12-22",
-      "priceRange": "أبرز تحرك Nasdaq-100 (2.72%)",
-      "exchange": "Nasdaq-100",
-      "tv_exchange": "NASDAQ",
-      "float": "5.82B"
-    },
-    {
-      "symbol": "GOOG",
-      "company": "Alphabet Inc",
-      "date": "2026-12-22",
-      "priceRange": "أبرز تحرك Nasdaq-100 (2.61%)",
-      "exchange": "Nasdaq-100",
-      "tv_exchange": "NASDAQ",
-      "float": "5.19B"
+      "float": "419.27M"
     }
   ],
   "earnings": []
