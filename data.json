@@ -6,22 +6,22 @@
     "above_3_usd_pct": 0.5
   },
   "date": "2026-12-22",
-  "ny_date": "2026-12-21",
-  "updated_at": "2026-12-22 | 07:48:47 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
-  "updated_ts": 1797914946,
+  "ny_date": "2026-12-22",
+  "updated_at": "2026-12-22 | 08:04:07 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+  "updated_ts": 1797915850,
   "stale_warn_after_sec": 600,
   "session_code": "closed",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "source_health": {
     "finviz_elite": {
       "status": "ok",
-      "ok": 10,
+      "ok": 7,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
-      "status": "ok",
-      "ok": 2,
+      "status": "idle",
+      "ok": 0,
       "err": 0,
       "last_error": ""
     },
@@ -58,7 +58,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "07:48:50 AM",
+    "updated_at": "08:04:10 AM",
     "session_code": "closed",
     "source": "Finviz Elite + TradingView Live",
     "bullish": [
@@ -3314,7 +3314,7 @@
   ],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.2",
-    "updated_at": "2026-12-22 | 07:48:47 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+    "updated_at": "2026-12-22 | 08:04:07 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -3340,13 +3340,13 @@
     "source_health": {
       "finviz_elite": {
         "status": "ok",
-        "ok": 10,
+        "ok": 7,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
-        "status": "ok",
-        "ok": 2,
+        "status": "idle",
+        "ok": 0,
         "err": 0,
         "last_error": ""
       },
@@ -3382,49 +3382,49 @@
       }
     },
     "edge_telemetry": {
-      "log_file": "logs/candidates_2026-12-21.jsonl",
-      "total_tracked_today": 1067,
+      "log_file": "logs/candidates_2026-12-22.jsonl",
+      "total_tracked_today": 0,
       "naive_top_rvol_now": null,
       "cohorts": [
         {
           "cohort": "🎯 مختارات مساراتك",
-          "count": 16,
-          "n_15m": 16,
-          "avg_15m": -1.1,
-          "n_30m": 16,
-          "avg_30m": -1.79,
-          "n_60m": 16,
-          "avg_60m": -0.08
+          "count": 0,
+          "n_15m": 0,
+          "avg_15m": null,
+          "n_30m": 0,
+          "avg_30m": null,
+          "n_60m": 0,
+          "avg_60m": null
         },
         {
           "cohort": "🤖 مختارات قناص جيميناي",
-          "count": 23,
-          "n_15m": 23,
-          "avg_15m": 6.18,
-          "n_30m": 23,
-          "avg_30m": 6.96,
-          "n_60m": 23,
-          "avg_60m": 6.76
+          "count": 0,
+          "n_15m": 0,
+          "avg_15m": null,
+          "n_30m": 0,
+          "avg_30m": null,
+          "n_60m": 0,
+          "avg_60m": null
         },
         {
           "cohort": "⚡ مرجع أعلى RVOL البسيط",
-          "count": 12,
-          "n_15m": 12,
-          "avg_15m": 5.58,
-          "n_30m": 12,
-          "avg_30m": 4.91,
-          "n_60m": 12,
-          "avg_60m": 1.72
+          "count": 0,
+          "n_15m": 0,
+          "avg_15m": null,
+          "n_30m": 0,
+          "avg_30m": null,
+          "n_60m": 0,
+          "avg_60m": null
         },
         {
           "cohort": "🛡️ المرفوضون بالفلاتر",
-          "count": 1035,
-          "n_15m": 1018,
-          "avg_15m": -1.33,
-          "n_30m": 1009,
-          "avg_30m": -1.53,
-          "n_60m": 982,
-          "avg_60m": -1.71
+          "count": 0,
+          "n_15m": 0,
+          "avg_15m": null,
+          "n_30m": 0,
+          "avg_30m": null,
+          "n_60m": 0,
+          "avg_60m": null
         }
       ],
       "score_buckets": [
@@ -3433,8 +3433,8 @@
           "closed_trades": 1,
           "win_rate_pct": 0.0,
           "avg_trade_pct": 0.0,
-          "fwd_30m_n": 1,
-          "avg_30m_pct": -3.16
+          "fwd_30m_n": 0,
+          "avg_30m_pct": null
         },
         {
           "bucket": "80 – 84.9 (A قوي)",
@@ -3449,84 +3449,11 @@
           "closed_trades": 36,
           "win_rate_pct": 13.9,
           "avg_trade_pct": -0.56,
-          "fwd_30m_n": 34,
-          "avg_30m_pct": 3.4
+          "fwd_30m_n": 0,
+          "avg_30m_pct": null
         }
       ],
-      "filter_audit": [
-        {
-          "reason_code": "low_dollar_vol",
-          "rejected_count": 618,
-          "n_30m": 605,
-          "avg_30m_pct": -1.52,
-          "n_60m": 591,
-          "avg_60m_pct": -1.82,
-          "saved_from_drop_pct": 78.8
-        },
-        {
-          "reason_code": "float_missing_or_high",
-          "rejected_count": 130,
-          "n_30m": 128,
-          "avg_30m_pct": -2.07,
-          "n_60m": 127,
-          "avg_60m_pct": -1.92,
-          "saved_from_drop_pct": 77.3
-        },
-        {
-          "reason_code": "low_rvol",
-          "rejected_count": 129,
-          "n_30m": 126,
-          "avg_30m_pct": -0.57,
-          "n_60m": 121,
-          "avg_60m_pct": -0.72,
-          "saved_from_drop_pct": 69.0
-        },
-        {
-          "reason_code": "gain_out_of_range",
-          "rejected_count": 48,
-          "n_30m": 47,
-          "avg_30m_pct": -1.1,
-          "n_60m": 46,
-          "avg_60m_pct": -0.57,
-          "saved_from_drop_pct": 85.1
-        },
-        {
-          "reason_code": "insufficient_session_bars",
-          "rejected_count": 36,
-          "n_30m": 35,
-          "avg_30m_pct": -2.38,
-          "n_60m": 34,
-          "avg_60m_pct": -1.95,
-          "saved_from_drop_pct": 80.0
-        },
-        {
-          "reason_code": "opening_bell_shield",
-          "rejected_count": 32,
-          "n_30m": 32,
-          "avg_30m_pct": -5.0,
-          "n_60m": 32,
-          "avg_60m_pct": -4.97,
-          "saved_from_drop_pct": 75.0
-        },
-        {
-          "reason_code": "crowd_tape_gate",
-          "rejected_count": 22,
-          "n_30m": 16,
-          "avg_30m_pct": -0.35,
-          "n_60m": 13,
-          "avg_60m_pct": -2.23,
-          "saved_from_drop_pct": 75.0
-        },
-        {
-          "reason_code": "delayed_quote_blocked",
-          "rejected_count": 2,
-          "n_30m": 2,
-          "avg_30m_pct": 1.77,
-          "n_60m": 2,
-          "avg_60m_pct": 5.44,
-          "saved_from_drop_pct": 50.0
-        }
-      ]
+      "filter_audit": []
     },
     "funnel": {
       "universe_total": 0,
