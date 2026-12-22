@@ -7,21 +7,21 @@
   },
   "date": "2026-12-22",
   "ny_date": "2026-12-21",
-  "updated_at": "2026-12-22 | 06:02:25 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
-  "updated_ts": 1797908548,
+  "updated_at": "2026-12-22 | 06:17:29 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "updated_ts": 1797909475,
   "stale_warn_after_sec": 600,
   "session_code": "closed",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "source_health": {
     "finviz_elite": {
       "status": "ok",
-      "ok": 7,
+      "ok": 10,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
-      "status": "idle",
-      "ok": 0,
+      "status": "ok",
+      "ok": 2,
       "err": 0,
       "last_error": ""
     },
@@ -58,7 +58,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "06:02:28 AM",
+    "updated_at": "06:17:32 AM",
     "session_code": "closed",
     "source": "Finviz Elite + TradingView Live",
     "bullish": [
@@ -3314,7 +3314,7 @@
   ],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.2",
-    "updated_at": "2026-12-22 | 06:02:25 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+    "updated_at": "2026-12-22 | 06:17:29 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -3340,13 +3340,13 @@
     "source_health": {
       "finviz_elite": {
         "status": "ok",
-        "ok": 7,
+        "ok": 10,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
-        "status": "idle",
-        "ok": 0,
+        "status": "ok",
+        "ok": 2,
         "err": 0,
         "last_error": ""
       },
@@ -3544,6 +3544,66 @@
   },
   "news": [
     {
+      "symbol": "ORCL",
+      "exchange": "NYSE",
+      "title": "ترى توقعات Cobo لعام 2027 أن الشركات تستخدم المزيد من البرامج بينما يفتح الموظفون عددًا أقل من التطبيقات",
+      "title_en": "Cobo’s 2027 Outlook Sees Companies Using More Software as Employees Open Fewer Apps",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-22 | 06:00 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/22/3425725/0/en/cobo-s-2027-outlook-sees-companies-using-more-software-as-employees-open-fewer-apps.html"
+    },
+    {
+      "symbol": "XYZ",
+      "exchange": "",
+      "title": "أداة الحجز: حجز خدمة نقل المطار لكل مقعد قابل للتوسع",
+      "title_en": "Booking Tool: Airport Shuttle Per Seat Booking That Scales",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-22 | 05:49 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/22/3425724/0/en/booking-tool-airport-shuttle-per-seat-booking-that-scales.html"
+    },
+    {
+      "symbol": "NFLX",
+      "exchange": "NASDAQ",
+      "title": "هل سترتد Netflix مرة أخرى في عام 2027؟ يعتقد المسؤولون التنفيذيون في هوليوود أن الأمر مجرد شراء.",
+      "title_en": "Will Netflix Bounce Back in 2027? Hollywood Execs Think It's a Buy.",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-22 | 05:30 AM",
+      "link": "https://www.fool.com/investing/2026/12/21/will-netflix-bounce-back-in-2027-hollywood-execs-think-it-s-a-buy/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "AZUL",
+      "exchange": "NYSE",
+      "title": "3 أشياء يجب أن يعرفها المستثمرون عن الربع الثالث من Azul",
+      "title_en": "3 Things Investors Should Know About Azul's Q3",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-22 | 05:11 AM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/21/azul-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "OR",
+      "exchange": "",
+      "title": "3 أشياء يجب أن يعرفها المستثمرون عن حقوق الملكية",
+      "title_en": "3 Things Investors Should Know About OR Royalties",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-22 | 05:11 AM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/21/or-royalties-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "ANDG",
+      "exchange": "",
+      "title": "3 أشياء يجب أن يعرفها المستثمرون عن الربع الثالث من أندرسن",
+      "title_en": "3 Things Investors Should Know About Andersen's Q3",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-22 | 05:02 AM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/21/andersen-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
       "symbol": "TREE",
       "exchange": "",
       "title": "LendingTree: 3 نصائح أساسية للمستثمرين على المدى الطويل",
@@ -3722,76 +3782,6 @@
       "publisher": "GlobeNewswire Inc.",
       "published_at": "2026-12-22 | 03:42 AM",
       "link": "https://www.globenewswire.com/news-release/2026/12/22/3425712/0/en/red-cat-to-participate-in-the-needham-growth-conference.html"
-    },
-    {
-      "symbol": "CRML",
-      "exchange": "NASDAQ",
-      "title": "لماذا تراجعت أسهم المعادن المهمة يوم الاثنين",
-      "title_en": "Why Critical Metals Stock Slumped on Monday",
-      "sentiment": "negative",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-22 | 03:31 AM",
-      "link": "https://www.fool.com/investing/2026/12/21/why-critical-metals-stock-slumped-on-monday/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "NVDA",
-      "exchange": "NASDAQ",
-      "title": "أكبر خطر على أسهم Nvidia في عام 2027 ليس الطلب على الذكاء الاصطناعي إنه جنسن هوانغ.",
-      "title_en": "The Biggest Risk to Nvidia Stock in 2027 Isn't AI Demand. It's Jensen Huang.",
-      "sentiment": "negative",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-22 | 03:30 AM",
-      "link": "https://www.fool.com/investing/2026/12/21/the-biggest-risk-to-nvidia-stock-in-2027-isn-t-ai-demand-it-s-jensen-huang/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "IOSP",
-      "exchange": "",
-      "title": "Innospec: 3 نصائح أساسية للمستثمرين على المدى الطويل",
-      "title_en": "Innospec: 3 Key Takeaways for Long-Term Investors",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-22 | 03:30 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/21/innospec-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "SOFI",
-      "exchange": "",
-      "title": "التنبؤ: استثمار بقيمة 10,000 دولار في أسهم SoFi سيكون ذا قيمة كبيرة في عام 2031",
-      "title_en": "Prediction: A $10,000 Investment in SoFi Stock Will Be Worth This Much in 2031",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-22 | 03:30 AM",
-      "link": "https://www.fool.com/investing/2026/12/21/prediction-10000-investment-sofi-stock-will-be-worth-this-much-2031/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "NVTS",
-      "exchange": "",
-      "title": "نافيتاس: 3 نقاط رئيسية للمستثمرين على المدى الطويل",
-      "title_en": "Navitas: 3 Key Takeaways for Long-Term Investors",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-22 | 03:21 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/21/navitas-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "COIN",
-      "exchange": "",
-      "title": "Coinbase مقابل SoFi: لماذا يبدو أحد أسهم التكنولوجيا المالية بمثابة رهان أفضل على مستقبل التمويل",
-      "title_en": "Coinbase vs. SoFi: Why One of These Fintech Stocks Looks Like a Better Bet on the Future of Finance",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-22 | 03:07 AM",
-      "link": "https://www.fool.com/coverage/better-buy/2026/12/21/coinbase-vs-sofi-why-one-of-these-fintech-stocks-looks-like-a-better-bet-on-the-future-of-finance/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "LEN",
-      "exchange": "",
-      "title": "الموعد النهائي لـ LEN: يشجع ROSEN، مستشار المستثمرين المعتمد، مستثمري شركة Lennar على الحصول على المشورة قبل الموعد النهائي المهم في دعوى جماعية للأوراق المالية - LEN",
-      "title_en": "LEN DEADLINE: ROSEN, RECOGNIZED INVESTOR COUNSEL, Encourages Lennar Corporation Investors to Secure Counsel Before Important Deadline in Securities Class Action - LEN",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-22 | 02:42 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/21/3425708/673/en/len-deadline-rosen-recognized-investor-counsel-encourages-lennar-corporation-investors-to-secure-counsel-before-important-deadline-in-securities-class-action-len.html"
     }
   ],
   "ipos": [
