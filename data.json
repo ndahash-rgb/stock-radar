@@ -7,21 +7,21 @@
   },
   "date": "2026-12-22",
   "ny_date": "2026-12-22",
-  "updated_at": "2026-12-22 | 11:06:31 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
-  "updated_ts": 1797926794,
+  "updated_at": "2026-12-22 | 11:21:34 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "updated_ts": 1797927717,
   "stale_warn_after_sec": 600,
   "session_code": "closed",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "source_health": {
     "finviz_elite": {
       "status": "ok",
-      "ok": 7,
+      "ok": 10,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
-      "status": "idle",
-      "ok": 0,
+      "status": "ok",
+      "ok": 2,
       "err": 0,
       "last_error": ""
     },
@@ -58,7 +58,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "11:06:34 AM",
+    "updated_at": "11:21:38 AM",
     "session_code": "closed",
     "source": "Finviz Elite + TradingView Live",
     "bullish": [
@@ -3314,7 +3314,7 @@
   ],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.2",
-    "updated_at": "2026-12-22 | 11:06:31 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+    "updated_at": "2026-12-22 | 11:21:34 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -3340,13 +3340,13 @@
     "source_health": {
       "finviz_elite": {
         "status": "ok",
-        "ok": 7,
+        "ok": 10,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
-        "status": "idle",
-        "ok": 0,
+        "status": "ok",
+        "ok": 2,
         "err": 0,
         "last_error": ""
       },
@@ -3470,6 +3470,56 @@
     "near_misses": []
   },
   "news": [
+    {
+      "symbol": "AAPL",
+      "exchange": "NASDAQ",
+      "title": "هل يجب عليك شراء أسهم Magnificent Seven الأفضل أداءً لعام 2026؟",
+      "title_en": "Should You Buy the Best-Performing Magnificent Seven Stock of 2026?",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-22 | 10:45 AM",
+      "link": "https://www.fool.com/investing/2026/12/22/should-you-buy-the-best-performing-magnificent-seven-stock-of-2026/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "NVDA",
+      "exchange": "NASDAQ",
+      "title": "حصل سهم Nvidia للتو على ثاني أفضل يوم له في عام 2026. فهل انتهى الأسوأ؟",
+      "title_en": "Nvidia Stock Just Had Its Second-Best Day of 2026. Is the Worst Over?",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-22 | 10:28 AM",
+      "link": "https://www.fool.com/investing/2026/12/22/nvidia-stock-just-had-its-second-best-day-of-2026-is-the-worst-over/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "MU",
+      "exchange": "NASDAQ",
+      "title": "هل خطة إعادة شراء أسهم ميكرون الضخمة تجعل السهم عملية شراء؟ إليك ما قد يقوله وارن بافيت.",
+      "title_en": "Does Micron’s Massive Share Repurchase Plan Make the Stock a Buy? Here’s What Warren Buffett Might Have Said.",
+      "sentiment": "negative",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-22 | 10:21 AM",
+      "link": "https://www.fool.com/investing/2026/12/22/does-micron-s-massive-share-repurchase-plan-make-the-stock-a-buy-here-s-what-warren-buffett-might-have-said/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "DNBBY",
+      "exchange": "",
+      "title": "’’INVL Asset Management‘‘ ينقر على Martynas Samulionis وAndrius Načajus – عائلات الأشخاص والأشخاص الآخرين في منطقة الأساس الجديدة",
+      "title_en": "„INVL Asset Management“ vadovu taps Martynas Samulionis, Andrius Načajus – valdybos nariu ir susitelks į naujų fondų kūrimą regione",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-22 | 10:15 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/22/3425760/0/lt/invl-asset-management-vadovu-taps-martynas-samulionis-andrius-na%C4%8Dajus-valdybos-nariu-ir-susitelks-%C4%AF-nauj%C5%B3-fond%C5%B3-k%C5%ABrim%C4%85-regione.html"
+    },
+    {
+      "symbol": "ITRG",
+      "exchange": "AMEX",
+      "title": "3 أشياء يجب أن يعرفها المستثمرون حول الربع الثالث من Integra",
+      "title_en": "3 Things Investors Should Know About Integra's Q3",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-22 | 10:05 AM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/22/integra-resources-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
     {
       "symbol": "ENVMY",
       "exchange": "",
@@ -3659,56 +3709,6 @@
       "publisher": "The Motley Fool",
       "published_at": "2026-12-22 | 04:44 AM",
       "link": "https://www.fool.com/earnings/takeaways/2026/12/21/mamas-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "SRTS",
-      "exchange": "NASDAQ",
-      "title": "3 أشياء يجب معرفتها حول السؤال الثالث لشركة Sensus Healthcare",
-      "title_en": "3 Things to Know About Sensus Healthcare's Q3",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-22 | 04:32 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/21/sensus-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "GOOG",
-      "exchange": "NASDAQ",
-      "title": "هل سيتم شراء سهم Alphabet بعد أن تعادل Gemini من Google مع Claude Opus في اختبار الذكاء الاصطناعي بحوالي ثلث التكلفة؟",
-      "title_en": "Is Alphabet Stock a Buy After Google's Gemini Tied Claude Opus on an AI Test at About a Third of the Cost?",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-22 | 04:23 AM",
-      "link": "https://www.fool.com/investing/2026/12/21/is-alphabet-stock-a-buy-after-google-s-gemini-tied-claude-opus-on-an-ai-test-at-about-a-third-of-the-cost/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "AAPL",
-      "exchange": "NASDAQ",
-      "title": "إليك ما أفعله للتحضير للسوق الهابطة التالية",
-      "title_en": "Here's What I'm Doing to Prepare for the Next Bear Market",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-22 | 04:23 AM",
-      "link": "https://www.fool.com/investing/2026/12/21/here-s-what-i-m-doing-to-prepare-for-the-next-bear-market/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "DGX",
-      "exchange": "",
-      "title": "يكشف خرق بيانات Quest Diagnostics المعلومات الشخصية: شركة Murphy Law Firm تحقق في المطالبات القانونية",
-      "title_en": "Quest Diagnostics Data Breach Exposes Personal Information: Murphy Law Firm Investigates Legal Claims",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-22 | 04:18 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/22/3425721/0/en/quest-diagnostics-data-breach-exposes-personal-information-murphy-law-firm-investigates-legal-claims.html"
-    },
-    {
-      "symbol": "RBLX",
-      "exchange": "",
-      "title": "لماذا سحق سهم Roblox السوق يوم الاثنين",
-      "title_en": "Why Roblox Stock Crushed the Market on Monday",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-22 | 04:16 AM",
-      "link": "https://www.fool.com/investing/2026/12/21/why-roblox-stock-crushed-the-market-on-monday/?source=iedfolrf0000001"
     }
   ],
   "ipos": [
