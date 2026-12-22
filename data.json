@@ -7,21 +7,21 @@
   },
   "date": "2026-12-22",
   "ny_date": "2026-12-21",
-  "updated_at": "2026-12-22 | 07:03:19 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
-  "updated_ts": 1797912202,
+  "updated_at": "2026-12-22 | 07:18:22 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "updated_ts": 1797913123,
   "stale_warn_after_sec": 600,
   "session_code": "closed",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "source_health": {
     "finviz_elite": {
       "status": "ok",
-      "ok": 7,
+      "ok": 10,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
-      "status": "idle",
-      "ok": 0,
+      "status": "ok",
+      "ok": 2,
       "err": 0,
       "last_error": ""
     },
@@ -58,7 +58,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "07:03:22 AM",
+    "updated_at": "07:18:25 AM",
     "session_code": "closed",
     "source": "Finviz Elite + TradingView Live",
     "bullish": [
@@ -3314,7 +3314,7 @@
   ],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.2",
-    "updated_at": "2026-12-22 | 07:03:19 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+    "updated_at": "2026-12-22 | 07:18:22 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -3340,13 +3340,13 @@
     "source_health": {
       "finviz_elite": {
         "status": "ok",
-        "ok": 7,
+        "ok": 10,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
-        "status": "idle",
-        "ok": 0,
+        "status": "ok",
+        "ok": 2,
         "err": 0,
         "last_error": ""
       },
@@ -3543,6 +3543,26 @@
     "near_misses": []
   },
   "news": [
+    {
+      "symbol": "VLRS",
+      "exchange": "NYSE",
+      "title": "تعلن شركة Volaris عن القرار الصادر عن الجلسة العامة للجنة الوطنية المكسيكية لمكافحة الاحتكار",
+      "title_en": "Volaris Announces Resolution Issued by the Plenary of the Mexican National Antitrust Commission",
+      "sentiment": "positive",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-22 | 06:38 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/22/3425731/0/en/volaris-announces-resolution-issued-by-the-plenary-of-the-mexican-national-antitrust-commission.html"
+    },
+    {
+      "symbol": "TENB",
+      "exchange": "",
+      "title": "دعوة شتاء دافئ من \"مدينة الشمس المشرقة والزهور\" الصينية: افتتاح مهرجان Panzhihua Sunshine Wellness لعام 2026",
+      "title_en": "A Warm Winter Invitation from China's \"City of Sunshine and Flowers\": 2026 Panzhihua Sunshine Wellness Festival Opens",
+      "sentiment": "positive",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-22 | 06:37 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/22/3425730/0/en/a-warm-winter-invitation-from-china-s-city-of-sunshine-and-flowers-2026-panzhihua-sunshine-wellness-festival-opens.html"
+    },
     {
       "symbol": "ORCL",
       "exchange": "NYSE",
@@ -3762,26 +3782,6 @@
       "publisher": "GlobeNewswire Inc.",
       "published_at": "2026-12-22 | 03:51 AM",
       "link": "https://www.globenewswire.com/news-release/2026/12/22/3425715/32719/en/now-class-action-notice-robbins-llp-reminds-investors-of-the-lead-plaintiff-deadline-in-the-servicenow-inc-class-action-lawsuit.html"
-    },
-    {
-      "symbol": "EVTC",
-      "exchange": "",
-      "title": "إيفرتيك: 3 نقاط رئيسية للمستثمرين على المدى الطويل",
-      "title_en": "Evertec: 3 Key Takeaways for Long-Term Investors",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-22 | 03:45 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/21/evertec-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "RCAT",
-      "exchange": "NASDAQ",
-      "title": "القط الأحمر سيشارك في مؤتمر نيدهام للنمو",
-      "title_en": "Red Cat to Participate in the Needham Growth Conference",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-22 | 03:42 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/22/3425712/0/en/red-cat-to-participate-in-the-needham-growth-conference.html"
     }
   ],
   "ipos": [
