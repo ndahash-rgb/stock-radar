@@ -7,21 +7,21 @@
   },
   "date": "2026-12-23",
   "ny_date": "2026-12-22",
-  "updated_at": "2026-12-23 | 07:03:16 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
-  "updated_ts": 1797998600,
+  "updated_at": "2026-12-23 | 07:18:20 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "updated_ts": 1797999525,
   "stale_warn_after_sec": 600,
   "session_code": "closed",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "source_health": {
     "finviz_elite": {
       "status": "ok",
-      "ok": 9,
+      "ok": 12,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
-      "status": "idle",
-      "ok": 0,
+      "status": "ok",
+      "ok": 3,
       "err": 0,
       "last_error": ""
     },
@@ -58,7 +58,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "07:03:20 AM",
+    "updated_at": "07:18:24 AM",
     "session_code": "closed",
     "source": "Finviz Elite + TradingView Live",
     "bullish": [
@@ -4548,7 +4548,7 @@
   ],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.2",
-    "updated_at": "2026-12-23 | 07:03:16 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+    "updated_at": "2026-12-23 | 07:18:20 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -4574,13 +4574,13 @@
     "source_health": {
       "finviz_elite": {
         "status": "ok",
-        "ok": 9,
+        "ok": 12,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
-        "status": "idle",
-        "ok": 0,
+        "status": "ok",
+        "ok": 3,
         "err": 0,
         "last_error": ""
       },
@@ -4778,6 +4778,86 @@
   },
   "news": [
     {
+      "symbol": "NXH",
+      "exchange": "NASDAQ",
+      "title": "3 نصائح أساسية يجب على المستثمرين معرفتها حول مخزون معلومات الجوار",
+      "title_en": "3 Key Takeaways Investors Should Know About Neighborhood Intelligence Stock",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-23 | 06:38 AM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/22/3-key-takeaways-investors-should-know-about-neighborhood-intelligence-stock/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "FRVO",
+      "exchange": "",
+      "title": "مستثمرو الطرح العام الأولي لشركة Fervo Energy (FRVO): Kahn Swick & Foti ينبه المساهمين إلى دعوى جماعية - الموعد النهائي للمدعي الرئيسي هو 19 يناير 2027",
+      "title_en": "Fervo Energy (FRVO) IPO Investors: Kahn Swick & Foti Alerts Shareholders to Class Action — Lead Plaintiff Deadline January 19, 2027",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-23 | 06:26 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/23/3426561/6713/en/fervo-energy-frvo-ipo-investors-kahn-swick-foti-alerts-shareholders-to-class-action-lead-plaintiff-deadline-january-19-2027.html"
+    },
+    {
+      "symbol": "VGT",
+      "exchange": "",
+      "title": "التنبؤ: سيكون هذا هو سعر صندوق Vanguard's Chip-Heavy Tech ETF بحلول نهاية عام 2027",
+      "title_en": "Prediction: This Will Be the Price of Vanguard's Chip-Heavy Tech ETF by the End of 2027",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-23 | 06:23 AM",
+      "link": "https://www.fool.com/investing/2026/12/22/prediction-this-will-be-the-price-of-vanguard-s-chip-heavy-tech-etf-by-the-end-of-2027/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "QNT",
+      "exchange": "",
+      "title": "بيعت أسهم الحوسبة الكمومية. هل يشترون لعام 2027؟",
+      "title_en": "Quantum Computing Stocks Sold Off. Are They Buys for 2027?",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-23 | 06:23 AM",
+      "link": "https://www.fool.com/investing/2026/12/22/quantum-computing-stocks-sold-off-are-they-buys-for-2027/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "FNKO",
+      "exchange": "NASDAQ",
+      "title": "Funko Stock: 3 نصائح رئيسية يجب على المستثمرين معرفتها",
+      "title_en": "Funko Stock: 3 Key Takeaways Investors Should Know",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-23 | 06:19 AM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/22/funko-stock-3-key-takeaways-investors-should-know/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "BE",
+      "exchange": "",
+      "title": "انسَ توربينات الغاز: يوفر هذا المخزون مسارًا أسرع لقوة مركز بيانات الذكاء الاصطناعي",
+      "title_en": "Forget Gas Turbines: This Stock Offers a Faster Path to AI Data Center Power",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-23 | 06:15 AM",
+      "link": "https://www.fool.com/investing/2026/12/22/forget-gas-turbines-this-stock-offers-a-faster-path-to-ai-data-center-power/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "MDLN",
+      "exchange": "NASDAQ",
+      "title": "مستثمرو Medline (MDLN): Kahn Swick & Foti ينبه المساهمين إلى دعوى جماعية - الموعد النهائي للمدعي الرئيسي هو 25 يناير 2027",
+      "title_en": "Medline (MDLN) Investors: Kahn Swick & Foti Alerts Shareholders to Class Action — Lead Plaintiff Deadline January 25, 2027",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-23 | 06:03 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/23/3426559/6713/en/medline-mdln-investors-kahn-swick-foti-alerts-shareholders-to-class-action-lead-plaintiff-deadline-january-25-2027.html"
+    },
+    {
+      "symbol": "TCOM",
+      "exchange": "",
+      "title": "مستثمرو Trip.com (TCOM): Kahn Swick & Foti ينبه المساهمين إلى دعوى جماعية - الموعد النهائي للمدعي الرئيسي هو 29 يناير 2027",
+      "title_en": "Trip.com (TCOM) Investors: Kahn Swick & Foti Alerts Shareholders to Class Action — Lead Plaintiff Deadline January 29, 2027",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-23 | 06:01 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/23/3426558/6713/en/trip-com-tcom-investors-kahn-swick-foti-alerts-shareholders-to-class-action-lead-plaintiff-deadline-january-29-2027.html"
+    },
+    {
       "symbol": "BA",
       "exchange": "NYSE",
       "title": "مستثمرو Boeing (BA): Kahn Swick & Foti ينبه المساهمين إلى دعوى جماعية - الموعد النهائي للمدعي الرئيسي هو 2 فبراير 2027",
@@ -4946,86 +5026,6 @@
       "publisher": "GlobeNewswire Inc.",
       "published_at": "2026-12-23 | 03:34 AM",
       "link": "https://www.globenewswire.com/news-release/2026/12/23/3426542/673/en/j-b-hunt-investor-news-if-you-have-suffered-losses-in-j-b-hunt-transport-services-inc-you-are-encouraged-to-contact-the-rosen-law-firm-about-your-rights.html"
-    },
-    {
-      "symbol": "SYK",
-      "exchange": "",
-      "title": "تنبيه مستثمر SYK: قد يسعى مستثمرو شركة Stryker الذين يعانون من خسائر كبيرة إلى قيادة الدعوى الجماعية لشركة Stryker - قانون RGRD",
-      "title_en": "SYK INVESTOR ALERT: Stryker Corporation Investors with Substantial Losses May Seek to Lead the Stryker Class Action Lawsuit – RGRD Law",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-23 | 03:31 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/23/3426541/0/en/syk-investor-alert-stryker-corporation-investors-with-substantial-losses-may-seek-to-lead-the-stryker-class-action-lawsuit-rgrd-law.html"
-    },
-    {
-      "symbol": "AAPL",
-      "exchange": "NASDAQ",
-      "title": "Apple مقابل Broadcom: ما هو السهم الأفضل للشراء لعام 2027؟",
-      "title_en": "Apple vs. Broadcom: Which Stock Is a Better Buy for 2027?",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-23 | 03:16 AM",
-      "link": "https://www.fool.com/coverage/better-buy/2026/12/22/apple-vs-broadcom-which-stock-is-a-better-buy-for-2027/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "AAPL",
-      "exchange": "NASDAQ",
-      "title": "شركة Apple تسير على الطريق الصحيح لتصبح أفضل أسهم \"السبعة العظماء\" لعام 2026. التاريخ يقول ما يفعله قائد العام عادة بعد ذلك.",
-      "title_en": "Apple Is on Track to Be the Best \"Magnificent Seven\" Stock of 2026. History Says What the Year's Leader Usually Does Next.",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-23 | 03:16 AM",
-      "link": "https://www.fool.com/investing/2026/12/22/apple-is-on-track-to-be-the-best-magnificent-seven-stock-of-2026-history-says-what-the-year-s-leader-usually-does-next/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "FLO",
-      "exchange": "NYSE",
-      "title": "لماذا تغلبت أسهم الزهور والأغذية على السوق يوم الثلاثاء",
-      "title_en": "Why Flowers Foods Stock Trounced the Market on Tuesday",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-23 | 03:09 AM",
-      "link": "https://www.fool.com/investing/2026/12/22/why-flowers-foods-stock-trounced-the-market-on-tuesday/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "FMC",
-      "exchange": "NYSE",
-      "title": "يتمتع حاملو أسهم FMC بالحقوق - إذا خسرت أموالك أثناء الاستثمار في شركة FMC، فاتصل بشركة Robbins LLP للحصول على معلومات حول استرداد خسائرك",
-      "title_en": "FMC Stockholders Have Rights – If You Lost Money Investing in FMC Corporation Contact Robbins LLP for Information About Recovering Your Losses",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-23 | 03:08 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/23/3426539/32719/en/fmc-stockholders-have-rights-if-you-lost-money-investing-in-fmc-corporation-contact-robbins-llp-for-information-about-recovering-your-losses.html"
-    },
-    {
-      "symbol": "BABA",
-      "exchange": "",
-      "title": "يتمتع حاملو أسهم BABA بالحقوق - إذا خسرت أموالك أثناء الاستثمار في Alibaba Group Holdings Limited، فاتصل بشركة Robbins LLP للحصول على معلومات حول استرداد خسائرك",
-      "title_en": "BABA Stockholders Have Rights – If You Lost Money Investing in Alibaba Group Holdings Limited Contact Robbins LLP for Information About Recovering Your Losses",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-23 | 03:06 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/23/3426538/32719/en/baba-stockholders-have-rights-if-you-lost-money-investing-in-alibaba-group-holdings-limited-contact-robbins-llp-for-information-about-recovering-your-losses.html"
-    },
-    {
-      "symbol": "MESO",
-      "exchange": "NASDAQ",
-      "title": "شركة Mesoblast تدمج عمليات التصنيع الجديدة لتعزيز إنتاج Rexlemestrocel-L",
-      "title_en": "Mesoblast to Integrate New Manufacturing Processes to Enhance Rexlemestrocel-L Production",
-      "sentiment": "positive",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-23 | 02:58 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/22/3426537/0/en/mesoblast-to-integrate-new-manufacturing-processes-to-enhance-rexlemestrocel-l-production.html"
-    },
-    {
-      "symbol": "SRXH",
-      "exchange": "AMEX",
-      "title": "روزن، محامو المحاكمات الوطنية، يشجعون مستثمري شركة SRX Global Inc. f/k/a SRx Health Solutions, Inc. على الحصول على المشورة قبل الموعد النهائي المهم في دعوى جماعية للأوراق المالية - SRXH",
-      "title_en": "ROSEN, NATIONAL TRIAL LAWYERS, Encourages SRX Global Inc. f/k/a SRx Health Solutions, Inc. Investors to Secure Counsel Before Important Deadline in Securities Class Action - SRXH",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-23 | 02:54 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/22/3426536/673/en/rosen-national-trial-lawyers-encourages-srx-global-inc-f-k-a-srx-health-solutions-inc-investors-to-secure-counsel-before-important-deadline-in-securities-class-action-srxh.html"
     }
   ],
   "ipos": [
