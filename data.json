@@ -7,21 +7,21 @@
   },
   "date": "2026-12-23",
   "ny_date": "2026-12-22",
-  "updated_at": "2026-12-23 | 06:02:21 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
-  "updated_ts": 1797994945,
+  "updated_at": "2026-12-23 | 06:17:25 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "updated_ts": 1797995869,
   "stale_warn_after_sec": 600,
   "session_code": "closed",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "source_health": {
     "finviz_elite": {
       "status": "ok",
-      "ok": 9,
+      "ok": 12,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
-      "status": "idle",
-      "ok": 0,
+      "status": "ok",
+      "ok": 3,
       "err": 0,
       "last_error": ""
     },
@@ -58,7 +58,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "06:02:25 AM",
+    "updated_at": "06:17:29 AM",
     "session_code": "closed",
     "source": "Finviz Elite + TradingView Live",
     "bullish": [
@@ -4548,7 +4548,7 @@
   ],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.2",
-    "updated_at": "2026-12-23 | 06:02:21 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+    "updated_at": "2026-12-23 | 06:17:25 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -4574,13 +4574,13 @@
     "source_health": {
       "finviz_elite": {
         "status": "ok",
-        "ok": 9,
+        "ok": 12,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
-        "status": "idle",
-        "ok": 0,
+        "status": "ok",
+        "ok": 3,
         "err": 0,
         "last_error": ""
       },
@@ -4778,6 +4778,76 @@
   },
   "news": [
     {
+      "symbol": "BA",
+      "exchange": "NYSE",
+      "title": "مستثمرو Boeing (BA): Kahn Swick & Foti ينبه المساهمين إلى دعوى جماعية - الموعد النهائي للمدعي الرئيسي هو 2 فبراير 2027",
+      "title_en": "Boeing (BA) Investors: Kahn Swick & Foti Alerts Shareholders to Class Action — Lead Plaintiff Deadline February 2, 2027",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-23 | 05:52 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/23/3426556/6713/en/boeing-ba-investors-kahn-swick-foti-alerts-shareholders-to-class-action-lead-plaintiff-deadline-february-2-2027.html"
+    },
+    {
+      "symbol": "EG",
+      "exchange": "",
+      "title": "إشعار Everest Group, Ltd. بتاريخ 28 ديسمبر 2026، الموعد النهائي لتقديم الطلبات لرفع دعوى جماعية - اتصل بـ Lewis Kahn, Esq. في Kahn Swick & Foti, LLC، قبل الموعد النهائي لتقديم الطلبات",
+      "title_en": "Everest Group, Ltd. Notice of December 28, 2026 Application Deadline for Class Action Lawsuit - Contact Lewis Kahn, Esq. at Kahn Swick & Foti, LLC, Before Application Deadline",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-23 | 05:51 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/23/3426555/6713/en/everest-group-ltd-notice-of-december-28-2026-application-deadline-for-class-action-lawsuit-contact-lewis-kahn-esq-at-kahn-swick-foti-llc-before-application-deadline.html"
+    },
+    {
+      "symbol": "BABA",
+      "exchange": "",
+      "title": "إشعار محدود لمجموعة Alibaba Group Holding بتاريخ 19 يناير 2027، الموعد النهائي لتقديم الطلبات لرفع دعوى جماعية - اتصل بـ Lewis Kahn, Esq. في Kahn Swick & Foti, LLC، قبل الموعد النهائي لتقديم الطلبات",
+      "title_en": "Alibaba Group Holding Limited Notice of January 19, 2027 Application Deadline for Class Action Lawsuit - Contact Lewis Kahn, Esq. at Kahn Swick & Foti, LLC, Before Application Deadline",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-23 | 05:43 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/23/3426554/6713/en/alibaba-group-holding-limited-notice-of-january-19-2027-application-deadline-for-class-action-lawsuit-contact-lewis-kahn-esq-at-kahn-swick-foti-llc-before-application-deadline.html"
+    },
+    {
+      "symbol": "BIP",
+      "exchange": "",
+      "title": "توافق Brookfield على بيع البنية التحتية للقوس إلى ولاية أستراليا الغربية",
+      "title_en": "Brookfield Agrees to Sell Arc Infrastructure to the State of Western Australia",
+      "sentiment": "positive",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-23 | 05:40 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/23/3426552/0/en/brookfield-agrees-to-sell-arc-infrastructure-to-the-state-of-western-australia.html"
+    },
+    {
+      "symbol": "MSTR",
+      "exchange": "NASDAQ",
+      "title": "يعارض مايكل سايلور من الإستراتيجية الترقية الإلزامية بعد الكم للبيتكوين. هذا هو السبب في أنه [على صواب/خطأ].",
+      "title_en": "Strategy's Michael Saylor Opposes a Mandatory Post-Quantum Upgrade For Bitcoin. Here's Why He's [Right/Wrong].",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-23 | 05:30 AM",
+      "link": "https://www.fool.com/investing/2026/12/22/strategy-s-michael-saylor-opposes-a-mandatory-post-quantum-upgrade-for-bitcoin-here-s-why-he-s-right-wrong/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "AMZN",
+      "exchange": "NASDAQ",
+      "title": "5 أسهم أنا متحمس لامتلاكها في عام 2027",
+      "title_en": "5 Stocks I'm Most Excited to Own in 2027",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-23 | 05:30 AM",
+      "link": "https://www.fool.com/investing/2026/12/22/5-stocks-im-most-excited-to-own-in-2027/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "DXLG",
+      "exchange": "NASDAQ",
+      "title": "تذكّر مجموعة Destination XL المساهمين بقيود التحويل الواردة في ميثاق الشركة والتي تهدف إلى حماية الأصول الضريبية القيمة",
+      "title_en": "Destination XL Group Reminds Stockholders of Transfer Restrictions in the Company’s Charter Designed to Protect Valuable Tax Assets",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-23 | 05:18 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/23/3426551/0/en/destination-xl-group-reminds-stockholders-of-transfer-restrictions-in-the-company-s-charter-designed-to-protect-valuable-tax-assets.html"
+    },
+    {
       "symbol": "AVGO",
       "exchange": "NASDAQ",
       "title": "أفضل 10 أسهم للشراء في عام 2027",
@@ -4956,76 +5026,6 @@
       "publisher": "GlobeNewswire Inc.",
       "published_at": "2026-12-23 | 02:54 AM",
       "link": "https://www.globenewswire.com/news-release/2026/12/22/3426536/673/en/rosen-national-trial-lawyers-encourages-srx-global-inc-f-k-a-srx-health-solutions-inc-investors-to-secure-counsel-before-important-deadline-in-securities-class-action-srxh.html"
-    },
-    {
-      "symbol": "BENF",
-      "exchange": "NASDAQ",
-      "title": "أخبار المستثمر المستفيد: إذا تعرضت لخسائر في شركة Benenificent، فنحن نشجعك على الاتصال بمكتب Rosen للمحاماة بشأن حقوقك",
-      "title_en": "Beneficient Investor News: If You Have Suffered Losses in Beneficient, You Are Encouraged to Contact The Rosen Law Firm About Your Rights",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-23 | 02:54 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/22/3426535/673/en/beneficient-investor-news-if-you-have-suffered-losses-in-beneficient-you-are-encouraged-to-contact-the-rosen-law-firm-about-your-rights.html"
-    },
-    {
-      "symbol": "SNDK",
-      "exchange": "NASDAQ",
-      "title": "لماذا انخفض سهم سانديسك اليوم؟",
-      "title_en": "Why Sandisk Stock Plunged Today",
-      "sentiment": "negative",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-23 | 02:40 AM",
-      "link": "https://www.fool.com/investing/2026/12/22/why-sandisk-stock-plunged-today/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "FRVO",
-      "exchange": "",
-      "title": "يتمتع حاملو أسهم FRVO بالحقوق - إذا خسرت أموالك أثناء الاستثمار في شركة Fervo Energy، فاتصل بشركة Robbins LLP للحصول على معلومات حول استرداد خسائرك",
-      "title_en": "FRVO Stockholders Have Rights – If You Lost Money Investing in Fervo Energy Company Contact Robbins LLP for Information About Recovering Your Losses",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-23 | 02:40 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/22/3426534/32719/en/frvo-stockholders-have-rights-if-you-lost-money-investing-in-fervo-energy-company-contact-robbins-llp-for-information-about-recovering-your-losses.html"
-    },
-    {
-      "symbol": "AQST",
-      "exchange": "NASDAQ",
-      "title": "3 أشياء يجب أن يعرفها المستثمرون عن أرباح Aquestive",
-      "title_en": "3 Things Investors Should Know About Aquestive's Earnings",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-23 | 02:35 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/22/aquestive-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "HRL",
-      "exchange": "",
-      "title": "فرصة لا تتكرر إلا مرة واحدة كل عقد: التداول الأول لملك الأرباح عند أدنى سعر له منذ عام 2013",
-      "title_en": "A Once-in-a-Decade Opportunity: 1 Dividend King Trading at Its Lowest Price Since 2013",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-23 | 02:30 AM",
-      "link": "https://www.fool.com/investing/2026/12/22/a-once-in-a-decade-opportunity-1-dividend-king-trading-at-its-lowest-price-since-2013/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "TENX",
-      "exchange": "NASDAQ",
-      "title": "الموعد النهائي المهم لـ TENX: ROSEN، مستشار المستثمرين الموثوق بهم، يشجع مستثمري Tenax Therapeutics, Inc. على الحصول على المشورة قبل الموعد النهائي المهم في 28 ديسمبر في الدعوى الجماعية للأوراق المالية - TENX",
-      "title_en": "TENX IMPORTANT DEADLINE: ROSEN, TRUSTED INVESTOR COUNSEL, Encourages Tenax Therapeutics, Inc. Investors to Secure Counsel Before Important December 28 Deadline in Securities Class Action - TENX",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-23 | 02:19 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/22/3426531/673/en/tenx-important-deadline-rosen-trusted-investor-counsel-encourages-tenax-therapeutics-inc-investors-to-secure-counsel-before-important-december-28-deadline-in-securities-class-actio.html"
-    },
-    {
-      "symbol": "EPD",
-      "exchange": "",
-      "title": "أفضل اختياراتي من بين أسهم خطوط الأنابيب عالية الإنتاجية لعام 2027",
-      "title_en": "My Top Picks Among Ultra-High-Yield Pipeline Stocks for 2027",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-23 | 02:15 AM",
-      "link": "https://www.fool.com/investing/2026/12/22/my-top-picks-among-ultra-high-yield-pipeline-stocks-for-2027/?source=iedfolrf0000001"
     }
   ],
   "ipos": [
