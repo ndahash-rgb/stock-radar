@@ -7,21 +7,21 @@
   },
   "date": "2026-12-23",
   "ny_date": "2026-12-22",
-  "updated_at": "2026-12-23 | 05:01:27 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
-  "updated_ts": 1797991291,
+  "updated_at": "2026-12-23 | 05:16:32 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "updated_ts": 1797992215,
   "stale_warn_after_sec": 600,
   "session_code": "closed",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "source_health": {
     "finviz_elite": {
       "status": "ok",
-      "ok": 9,
+      "ok": 12,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
-      "status": "idle",
-      "ok": 0,
+      "status": "ok",
+      "ok": 3,
       "err": 0,
       "last_error": ""
     },
@@ -58,7 +58,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "05:01:31 AM",
+    "updated_at": "05:16:36 AM",
     "session_code": "closed",
     "source": "Finviz Elite + TradingView Live",
     "bullish": [
@@ -4548,7 +4548,7 @@
   ],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.2",
-    "updated_at": "2026-12-23 | 05:01:27 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+    "updated_at": "2026-12-23 | 05:16:32 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -4574,13 +4574,13 @@
     "source_health": {
       "finviz_elite": {
         "status": "ok",
-        "ok": 9,
+        "ok": 12,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
-        "status": "idle",
-        "ok": 0,
+        "status": "ok",
+        "ok": 3,
         "err": 0,
         "last_error": ""
       },
@@ -4777,6 +4777,56 @@
     "near_misses": []
   },
   "news": [
+    {
+      "symbol": "AVGO",
+      "exchange": "NASDAQ",
+      "title": "أفضل 10 أسهم للشراء في عام 2027",
+      "title_en": "My 10 Top Stocks to Buy in 2027",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-23 | 05:00 AM",
+      "link": "https://www.fool.com/investing/2026/12/22/my-10-top-stocks-to-buy-in-2027/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "INTC",
+      "exchange": "NASDAQ",
+      "title": "Intel vs. Qualcomm: ما هو السهم الأفضل للشراء لعام 2027؟",
+      "title_en": "Intel vs. Qualcomm: Which Stock Is a Better Buy for 2027?",
+      "sentiment": "negative",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-23 | 05:00 AM",
+      "link": "https://www.fool.com/coverage/better-buy/2026/12/22/intel-vs-qualcomm-which-stock-is-a-better-buy-for-2027/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "MNKD",
+      "exchange": "NASDAQ",
+      "title": "3 نصائح أساسية يجب على المستثمرين معرفتها حول أسهم MannKind",
+      "title_en": "3 Key Takeaways Investors Should Know About MannKind Stock",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-23 | 04:42 AM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/22/3-key-takeaways-investors-should-know-about-mannkind-stock/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "BARK",
+      "exchange": "NYSE",
+      "title": "سهم BARK: 3 نصائح رئيسية يجب على المستثمرين معرفتها",
+      "title_en": "BARK Stock: 3 Key Takeaways Investors Should Know",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-23 | 04:11 AM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/22/bark-stock-3-key-takeaways-investors-should-know/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "MLYS",
+      "exchange": "NASDAQ",
+      "title": "لماذا تعثر سهم Mineralys اليوم بعد ارتفاعه يوم الاثنين",
+      "title_en": "Why Mineralys Stock Stumbled Today After Soaring on Monday",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-23 | 04:09 AM",
+      "link": "https://www.fool.com/investing/2026/12/22/why-mineralys-stock-stumbled-today-after-soaring-on-monday/?source=iedfolrf0000001"
+    },
     {
       "symbol": "CLEV",
       "exchange": "",
@@ -4976,56 +5026,6 @@
       "publisher": "The Motley Fool",
       "published_at": "2026-12-23 | 02:15 AM",
       "link": "https://www.fool.com/investing/2026/12/22/my-top-picks-among-ultra-high-yield-pipeline-stocks-for-2027/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "O",
-      "exchange": "",
-      "title": "أنا أملك هذين الصندوقين من صناديق الاستثمار العقارية وأخطط للاحتفاظ بهما إلى الأبد",
-      "title_en": "I Own These 2 REITs and Plan to Hold Them Forever",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-23 | 02:15 AM",
-      "link": "https://www.fool.com/investing/2026/12/22/i-own-these-2-reits-and-plan-to-hold-them-forever/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "ALHC",
-      "exchange": "NASDAQ",
-      "title": "(NASDAQ: ALHC) المستثمرون: رفع دعوى جماعية - الموعد النهائي للمدعي الرئيسي 19 فبراير 2027 - اتصل بـ Bronstein, Gewirtz & Grossman",
-      "title_en": "Alignment Healthcare, Inc. (NASDAQ: ALHC) Investors: Class Action Lawsuit Filed – Lead Plaintiff Deadline February 19, 2027 – Contact Bronstein, Gewirtz & Grossman",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-23 | 02:08 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/22/3426529/9788/en/alignment-healthcare-inc-nasdaq-alhc-investors-class-action-lawsuit-filed-lead-plaintiff-deadline-february-19-2027-contact-bronstein-gewirtz-grossman.html"
-    },
-    {
-      "symbol": "TIGR",
-      "exchange": "NASDAQ",
-      "title": "هل أنت مهتم بقيادة فئة TIGR؟ اتصل بشركة Robbins LLP قبل الموعد النهائي المحدد في 28 ديسمبر 2026 بشأن العمل كمدعي رئيسي في دعوى التقاضي الخاصة بشركة UP Fintech Holding Limited للأوراق المالية",
-      "title_en": "Interested in Leading the TIGR Class Action? Contact Robbins LLP Before the December 28, 2026, Deadline About Serving as Lead Plaintiff in the UP Fintech Holding Limited Securities Litigation",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-23 | 02:08 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/22/3426530/32719/en/interested-in-leading-the-tigr-class-action-contact-robbins-llp-before-the-december-28-2026-deadline-about-serving-as-lead-plaintiff-in-the-up-fintech-holding-limited-securities-li.html"
-    },
-    {
-      "symbol": "SEDG",
-      "exchange": "NASDAQ",
-      "title": "SolarEdge: 3 نصائح أساسية للمستثمرين على المدى الطويل",
-      "title_en": "SolarEdge: 3 Key Takeaways for Long-Term Investors",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-23 | 02:05 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/22/solaredge-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "MDXG",
-      "exchange": "NASDAQ",
-      "title": "تعلن شركتا MIMEDX وSanara MedTech عن إنهاء فترة انتظار لجنة التجارة الفيدرالية (FTC) فيما يتعلق باستحواذ MIMEDX المقترح على Sanara MedTech",
-      "title_en": "MIMEDX and Sanara MedTech Announce Termination of FTC Waiting Period in Connection with MIMEDX’s Proposed Acquisition of Sanara MedTech",
-      "sentiment": "positive",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-23 | 02:00 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/22/3426524/0/en/mimedx-and-sanara-medtech-announce-termination-of-ftc-waiting-period-in-connection-with-mimedx-s-proposed-acquisition-of-sanara-medtech.html"
     }
   ],
   "ipos": [
