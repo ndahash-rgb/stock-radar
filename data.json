@@ -7,21 +7,21 @@
   },
   "date": "2026-12-23",
   "ny_date": "2026-12-23",
-  "updated_at": "2026-12-23 | 09:50:35 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
-  "updated_ts": 1798008655,
+  "updated_at": "2026-12-23 | 10:05:56 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+  "updated_ts": 1798009560,
   "stale_warn_after_sec": 600,
   "session_code": "closed",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "source_health": {
     "finviz_elite": {
       "status": "ok",
-      "ok": 12,
+      "ok": 9,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
-      "status": "ok",
-      "ok": 3,
+      "status": "idle",
+      "ok": 0,
       "err": 0,
       "last_error": ""
     },
@@ -58,7 +58,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "09:50:39 AM",
+    "updated_at": "10:06:00 AM",
     "session_code": "closed",
     "source": "Finviz Elite + TradingView Live",
     "bullish": [
@@ -156,7 +156,7 @@
         "volume": "193.00M",
         "vol_num": 192999782,
         "float": "186.46M",
-        "mcap": "133.18M",
+        "mcap": "133.17M",
         "signal": "Top Gainers",
         "signal_ar": "أعلى الرابحين"
       },
@@ -198,7 +198,7 @@
         "volume": "6.02M",
         "vol_num": 6016178,
         "float": "42.58M",
-        "mcap": "68.26M",
+        "mcap": "89.93M",
         "signal": "Top Gainers",
         "signal_ar": "أعلى الرابحين"
       },
@@ -324,7 +324,7 @@
         "volume": "114K",
         "vol_num": 113630,
         "float": "22.76M",
-        "mcap": "268.07M",
+        "mcap": "268.08M",
         "signal": "New High",
         "signal_ar": "قمة جديدة"
       },
@@ -380,7 +380,7 @@
         "volume": "193.00M",
         "vol_num": 192999782,
         "float": "186.46M",
-        "mcap": "133.18M",
+        "mcap": "133.17M",
         "signal": "Unusual Volume",
         "signal_ar": "سيولة شاذة"
       },
@@ -592,7 +592,7 @@
         "volume": "352K",
         "vol_num": 352178,
         "float": "1.02M",
-        "mcap": "1.00M",
+        "mcap": "990K",
         "signal": "Top Losers",
         "signal_ar": "أكبر الخاسرين"
       },
@@ -620,7 +620,7 @@
         "volume": "381K",
         "vol_num": 380782,
         "float": "2.89M",
-        "mcap": "7.43M",
+        "mcap": "7.44M",
         "signal": "Top Losers",
         "signal_ar": "أكبر الخاسرين"
       },
@@ -788,7 +788,7 @@
         "volume": "17.17M",
         "vol_num": 17172677,
         "float": "16.88M",
-        "mcap": "2.38M",
+        "mcap": "2.39M",
         "signal": "New Low",
         "signal_ar": "قاع جديد"
       },
@@ -4548,7 +4548,7 @@
   ],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.2",
-    "updated_at": "2026-12-23 | 09:50:35 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+    "updated_at": "2026-12-23 | 10:05:56 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -4574,13 +4574,13 @@
     "source_health": {
       "finviz_elite": {
         "status": "ok",
-        "ok": 12,
+        "ok": 9,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
-        "status": "ok",
-        "ok": 3,
+        "status": "idle",
+        "ok": 0,
         "err": 0,
         "last_error": ""
       },
