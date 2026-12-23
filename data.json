@@ -7,21 +7,21 @@
   },
   "date": "2026-12-23",
   "ny_date": "2026-12-23",
-  "updated_at": "2026-12-23 | 08:04:10 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
-  "updated_ts": 1798002254,
+  "updated_at": "2026-12-23 | 08:19:14 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "updated_ts": 1798003178,
   "stale_warn_after_sec": 600,
   "session_code": "closed",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "source_health": {
     "finviz_elite": {
       "status": "ok",
-      "ok": 9,
+      "ok": 12,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
-      "status": "idle",
-      "ok": 0,
+      "status": "ok",
+      "ok": 3,
       "err": 0,
       "last_error": ""
     },
@@ -58,7 +58,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "08:04:14 AM",
+    "updated_at": "08:19:19 AM",
     "session_code": "closed",
     "source": "Finviz Elite + TradingView Live",
     "bullish": [
@@ -4548,7 +4548,7 @@
   ],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.2",
-    "updated_at": "2026-12-23 | 08:04:10 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+    "updated_at": "2026-12-23 | 08:19:14 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -4574,13 +4574,13 @@
     "source_health": {
       "finviz_elite": {
         "status": "ok",
-        "ok": 9,
+        "ok": 12,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
-        "status": "idle",
-        "ok": 0,
+        "status": "ok",
+        "ok": 3,
         "err": 0,
         "last_error": ""
       },
@@ -4704,6 +4704,26 @@
     "near_misses": []
   },
   "news": [
+    {
+      "symbol": "CRAUY",
+      "exchange": "",
+      "title": "LEPAS L8 PHEV تحصل على إشادة كبيرة في فئة \"أفضل سيارة هجينة قابلة للشحن\" في حفل توزيع جوائز السيارات الكهربائية المستقلة لعام 2027",
+      "title_en": "LEPAS L8 PHEV Highly Commended in the ‘Best Plug-In Hybrid’ Category at The Independent EV Awards 2027",
+      "sentiment": "positive",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-23 | 07:53 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/23/3426563/0/en/lepas-l8-phev-highly-commended-in-the-best-plug-in-hybrid-category-at-the-independent-ev-awards-2027.html"
+    },
+    {
+      "symbol": "AMZN",
+      "exchange": "NASDAQ",
+      "title": "أفضل 4 أسهم يمكنك امتلاكها خلال العقد القادم",
+      "title_en": "The 4 Best Stocks to Own for the Coming Decade",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-23 | 07:41 AM",
+      "link": "https://www.fool.com/investing/2026/12/22/the-4-best-stocks-to-own-for-the-coming-decade/?source=iedfolrf0000001"
+    },
     {
       "symbol": "NXH",
       "exchange": "NASDAQ",
@@ -4933,26 +4953,6 @@
       "publisher": "The Motley Fool",
       "published_at": "2026-12-23 | 03:45 AM",
       "link": "https://www.fool.com/investing/2026/12/22/lululemon-vs-nike-which-beaten-down-stock-is-the-better-buy-for-2027/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "FMC",
-      "exchange": "NYSE",
-      "title": "لماذا تخبط سهم FMC اليوم",
-      "title_en": "Why FMC Stock Flopped Today",
-      "sentiment": "negative",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-23 | 03:43 AM",
-      "link": "https://www.fool.com/investing/2026/12/22/why-fmc-stock-flopped-today/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "JBHT",
-      "exchange": "",
-      "title": "أخبار المستثمر J.B. Hunt: إذا تعرضت لخسائر في شركة J.B. Hunt Transport Services, Inc.، فنحن نشجعك على الاتصال بمكتب Rosen Law Firm بشأن حقوقك",
-      "title_en": "J.B. Hunt Investor News: If You Have Suffered Losses in J.B. Hunt Transport Services, Inc., You Are Encouraged to Contact The Rosen Law Firm About Your Rights",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-23 | 03:34 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/23/3426542/673/en/j-b-hunt-investor-news-if-you-have-suffered-losses-in-j-b-hunt-transport-services-inc-you-are-encouraged-to-contact-the-rosen-law-firm-about-your-rights.html"
     }
   ],
   "ipos": [
