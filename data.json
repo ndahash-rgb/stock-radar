@@ -7,21 +7,21 @@
   },
   "date": "2026-12-23",
   "ny_date": "2026-12-23",
-  "updated_at": "2026-12-23 | 10:05:56 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
-  "updated_ts": 1798009560,
+  "updated_at": "2026-12-23 | 10:21:00 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "updated_ts": 1798010487,
   "stale_warn_after_sec": 600,
   "session_code": "closed",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "source_health": {
     "finviz_elite": {
       "status": "ok",
-      "ok": 9,
+      "ok": 12,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
-      "status": "idle",
-      "ok": 0,
+      "status": "ok",
+      "ok": 3,
       "err": 0,
       "last_error": ""
     },
@@ -50,15 +50,15 @@
       "last_error": ""
     },
     "translator": {
-      "status": "idle",
+      "status": "down",
       "ok": 0,
-      "err": 0,
-      "last_error": ""
+      "err": 1,
+      "last_error": "all_fallbacks_failed"
     }
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "10:06:00 AM",
+    "updated_at": "10:21:04 AM",
     "session_code": "closed",
     "source": "Finviz Elite + TradingView Live",
     "bullish": [
@@ -4548,7 +4548,7 @@
   ],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.2",
-    "updated_at": "2026-12-23 | 10:05:56 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+    "updated_at": "2026-12-23 | 10:21:00 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -4574,13 +4574,13 @@
     "source_health": {
       "finviz_elite": {
         "status": "ok",
-        "ok": 9,
+        "ok": 12,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
-        "status": "idle",
-        "ok": 0,
+        "status": "ok",
+        "ok": 3,
         "err": 0,
         "last_error": ""
       },
@@ -4609,10 +4609,10 @@
         "last_error": ""
       },
       "translator": {
-        "status": "idle",
+        "status": "down",
         "ok": 0,
-        "err": 0,
-        "last_error": ""
+        "err": 1,
+        "last_error": "all_fallbacks_failed"
       }
     },
     "edge_telemetry": {
@@ -4704,6 +4704,46 @@
     "near_misses": []
   },
   "news": [
+    {
+      "symbol": "PLTR",
+      "exchange": "NASDAQ",
+      "title": "هل يعتبر سهم Palantir بمثابة شراء لأنه يقترب من مستوى قياسي؟",
+      "title_en": "Is Palantir Stock a Buy as It Nears a Record High?",
+      "sentiment": "negative",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-23 | 09:45 AM",
+      "link": "https://www.fool.com/investing/2026/12/23/is-palantir-stock-a-buy-as-it-nears-a-record-high/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "RKLB",
+      "exchange": "NASDAQ",
+      "title": "نجاح المهمة: Rocket Lab يسلم إطلاق LOXSAT ومهمة المركبة الفضائية لشركة Eta Space وNASA",
+      "title_en": "MISSION SUCCESS: Rocket Lab Delivers LOXSAT Launch and Spacecraft Mission for Eta Space & NASA",
+      "sentiment": "positive",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-23 | 09:35 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/23/3426569/0/en/mission-success-rocket-lab-delivers-loxsat-launch-and-spacecraft-mission-for-eta-space-nasa.html"
+    },
+    {
+      "symbol": "BABA",
+      "exchange": "",
+      "title": "CICC يفوز بجائزة أفضل بنك آسيوي لهذا العام من IFR Asia ويستعيد المركز الأول في الاكتتاب في الأسهم الخارجية",
+      "title_en": "CICC Wins IFR Asia's Asian Bank of the Year and Reclaims Top Spot in Offshore Equity Underwriting",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-23 | 09:18 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/23/3426568/0/en/cicc-wins-ifr-asia-s-asian-bank-of-the-year-and-reclaims-top-spot-in-offshore-equity-underwriting.html"
+    },
+    {
+      "symbol": "BABA",
+      "exchange": "",
+      "title": "中金公司荣获IFR Asia亚洲年度最佳投行，境外股权承销业务重夺榜首",
+      "title_en": "中金公司荣获IFR Asia亚洲年度最佳投行，境外股权承销业务重夺榜首",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-23 | 09:18 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/23/3426568/0/zh-hans/%E4%B8%AD%E9%87%91%E5%85%AC%E5%8F%B8%E8%8D%A3%E8%8E%B7ifr-asia%E4%BA%9A%E6%B4%B2%E5%B9%B4%E5%BA%A6%E6%9C%80%E4%BD%B3%E6%8A%95%E8%A1%8C-%E5%A2%83%E5%A4%96%E8%82%A1%E6%9D%83%E6%89%BF%E9%94%80%E4%B8%9A%E5%8A%A1%E9%87%8D%E5%A4%BA%E6%A6%9C%E9%A6%96.html"
+    },
     {
       "symbol": "NKE",
       "exchange": "NYSE",
@@ -4913,46 +4953,6 @@
       "publisher": "The Motley Fool",
       "published_at": "2026-12-23 | 04:42 AM",
       "link": "https://www.fool.com/earnings/takeaways/2026/12/22/3-key-takeaways-investors-should-know-about-mannkind-stock/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "BARK",
-      "exchange": "NYSE",
-      "title": "سهم BARK: 3 نصائح رئيسية يجب على المستثمرين معرفتها",
-      "title_en": "BARK Stock: 3 Key Takeaways Investors Should Know",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-23 | 04:11 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/22/bark-stock-3-key-takeaways-investors-should-know/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "MLYS",
-      "exchange": "NASDAQ",
-      "title": "لماذا تعثر سهم Mineralys اليوم بعد ارتفاعه يوم الاثنين",
-      "title_en": "Why Mineralys Stock Stumbled Today After Soaring on Monday",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-23 | 04:09 AM",
-      "link": "https://www.fool.com/investing/2026/12/22/why-mineralys-stock-stumbled-today-after-soaring-on-monday/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "CLEV",
-      "exchange": "",
-      "title": "تُصدر شركة Concrete Leveling Systems, Inc. تصحيحًا لتحديث الشركة",
-      "title_en": "Concrete Leveling Systems, Inc. Issues Correction to Corporate Update",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-23 | 03:56 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/23/3426545/0/en/concrete-leveling-systems-inc-issues-correction-to-corporate-update.html"
-    },
-    {
-      "symbol": "AZTA",
-      "exchange": "",
-      "title": "أخبار المستثمرين: Azenta, Inc.: إذا تعرضت لخسائر في شركة Azenta, Inc.، فنحن نشجعك على الاتصال بمكتب Rosen للمحاماة بشأن حقوقك",
-      "title_en": "Azenta, Inc. Investor News: If You Have Suffered Losses in Azenta, Inc., You Are Encouraged to Contact The Rosen Law Firm About Your Rights",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-23 | 03:47 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/23/3426544/673/en/azenta-inc-investor-news-if-you-have-suffered-losses-in-azenta-inc-you-are-encouraged-to-contact-the-rosen-law-firm-about-your-rights.html"
     }
   ],
   "ipos": [
