@@ -7,21 +7,21 @@
   },
   "date": "2026-12-23",
   "ny_date": "2026-12-22",
-  "updated_at": "2026-12-23 | 04:00:30 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
-  "updated_ts": 1797987634,
+  "updated_at": "2026-12-23 | 04:15:35 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "updated_ts": 1797988562,
   "stale_warn_after_sec": 600,
   "session_code": "closed",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "source_health": {
     "finviz_elite": {
       "status": "ok",
-      "ok": 9,
+      "ok": 12,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
       "status": "ok",
-      "ok": 1,
+      "ok": 3,
       "err": 0,
       "last_error": ""
     },
@@ -58,7 +58,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "04:00:34 AM",
+    "updated_at": "04:15:39 AM",
     "session_code": "closed",
     "source": "Finviz Elite + TradingView Live",
     "bullish": [
@@ -1215,7 +1215,7 @@
         "weight": 7,
         "price": 574.32,
         "change_pct": -1.22,
-        "rvol": 0.7
+        "rvol": 0.71
       },
       {
         "symbol": "RTX",
@@ -1269,7 +1269,7 @@
         "weight": 36,
         "price": 134.93,
         "change_pct": -4.6,
-        "rvol": 0.71
+        "rvol": 0.72
       },
       {
         "symbol": "AAPL",
@@ -4548,7 +4548,7 @@
   ],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.2",
-    "updated_at": "2026-12-23 | 04:00:30 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+    "updated_at": "2026-12-23 | 04:15:35 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -4574,13 +4574,13 @@
     "source_health": {
       "finviz_elite": {
         "status": "ok",
-        "ok": 9,
+        "ok": 12,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
         "status": "ok",
-        "ok": 1,
+        "ok": 3,
         "err": 0,
         "last_error": ""
       },
@@ -4778,6 +4778,116 @@
   },
   "news": [
     {
+      "symbol": "CLEV",
+      "exchange": "",
+      "title": "تُصدر شركة Concrete Leveling Systems, Inc. تصحيحًا لتحديث الشركة",
+      "title_en": "Concrete Leveling Systems, Inc. Issues Correction to Corporate Update",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-23 | 03:56 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/23/3426545/0/en/concrete-leveling-systems-inc-issues-correction-to-corporate-update.html"
+    },
+    {
+      "symbol": "AZTA",
+      "exchange": "",
+      "title": "أخبار المستثمرين: Azenta, Inc.: إذا تعرضت لخسائر في شركة Azenta, Inc.، فنحن نشجعك على الاتصال بمكتب Rosen للمحاماة بشأن حقوقك",
+      "title_en": "Azenta, Inc. Investor News: If You Have Suffered Losses in Azenta, Inc., You Are Encouraged to Contact The Rosen Law Firm About Your Rights",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-23 | 03:47 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/23/3426544/673/en/azenta-inc-investor-news-if-you-have-suffered-losses-in-azenta-inc-you-are-encouraged-to-contact-the-rosen-law-firm-about-your-rights.html"
+    },
+    {
+      "symbol": "LULU",
+      "exchange": "",
+      "title": "Lululemon vs. Nike: ما هي الأسهم المتعثرة التي تعتبر الأفضل للشراء لعام 2027؟",
+      "title_en": "Lululemon vs. Nike: Which Beaten-Down Stock Is the Better Buy for 2027?",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-23 | 03:45 AM",
+      "link": "https://www.fool.com/investing/2026/12/22/lululemon-vs-nike-which-beaten-down-stock-is-the-better-buy-for-2027/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "FMC",
+      "exchange": "NYSE",
+      "title": "لماذا تخبط سهم FMC اليوم",
+      "title_en": "Why FMC Stock Flopped Today",
+      "sentiment": "negative",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-23 | 03:43 AM",
+      "link": "https://www.fool.com/investing/2026/12/22/why-fmc-stock-flopped-today/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "JBHT",
+      "exchange": "",
+      "title": "أخبار المستثمر J.B. Hunt: إذا تعرضت لخسائر في شركة J.B. Hunt Transport Services, Inc.، فنحن نشجعك على الاتصال بمكتب Rosen Law Firm بشأن حقوقك",
+      "title_en": "J.B. Hunt Investor News: If You Have Suffered Losses in J.B. Hunt Transport Services, Inc., You Are Encouraged to Contact The Rosen Law Firm About Your Rights",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-23 | 03:34 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/23/3426542/673/en/j-b-hunt-investor-news-if-you-have-suffered-losses-in-j-b-hunt-transport-services-inc-you-are-encouraged-to-contact-the-rosen-law-firm-about-your-rights.html"
+    },
+    {
+      "symbol": "SYK",
+      "exchange": "",
+      "title": "تنبيه مستثمر SYK: قد يسعى مستثمرو شركة Stryker الذين يعانون من خسائر كبيرة إلى قيادة الدعوى الجماعية لشركة Stryker - قانون RGRD",
+      "title_en": "SYK INVESTOR ALERT: Stryker Corporation Investors with Substantial Losses May Seek to Lead the Stryker Class Action Lawsuit – RGRD Law",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-23 | 03:31 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/23/3426541/0/en/syk-investor-alert-stryker-corporation-investors-with-substantial-losses-may-seek-to-lead-the-stryker-class-action-lawsuit-rgrd-law.html"
+    },
+    {
+      "symbol": "AAPL",
+      "exchange": "NASDAQ",
+      "title": "Apple مقابل Broadcom: ما هو السهم الأفضل للشراء لعام 2027؟",
+      "title_en": "Apple vs. Broadcom: Which Stock Is a Better Buy for 2027?",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-23 | 03:16 AM",
+      "link": "https://www.fool.com/coverage/better-buy/2026/12/22/apple-vs-broadcom-which-stock-is-a-better-buy-for-2027/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "AAPL",
+      "exchange": "NASDAQ",
+      "title": "شركة Apple تسير على الطريق الصحيح لتصبح أفضل أسهم \"السبعة العظماء\" لعام 2026. التاريخ يقول ما يفعله قائد العام عادة بعد ذلك.",
+      "title_en": "Apple Is on Track to Be the Best \"Magnificent Seven\" Stock of 2026. History Says What the Year's Leader Usually Does Next.",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-23 | 03:16 AM",
+      "link": "https://www.fool.com/investing/2026/12/22/apple-is-on-track-to-be-the-best-magnificent-seven-stock-of-2026-history-says-what-the-year-s-leader-usually-does-next/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "FLO",
+      "exchange": "NYSE",
+      "title": "لماذا تغلبت أسهم الزهور والأغذية على السوق يوم الثلاثاء",
+      "title_en": "Why Flowers Foods Stock Trounced the Market on Tuesday",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-23 | 03:09 AM",
+      "link": "https://www.fool.com/investing/2026/12/22/why-flowers-foods-stock-trounced-the-market-on-tuesday/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "FMC",
+      "exchange": "NYSE",
+      "title": "يتمتع حاملو أسهم FMC بالحقوق - إذا خسرت أموالك أثناء الاستثمار في شركة FMC، فاتصل بشركة Robbins LLP للحصول على معلومات حول استرداد خسائرك",
+      "title_en": "FMC Stockholders Have Rights – If You Lost Money Investing in FMC Corporation Contact Robbins LLP for Information About Recovering Your Losses",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-23 | 03:08 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/23/3426539/32719/en/fmc-stockholders-have-rights-if-you-lost-money-investing-in-fmc-corporation-contact-robbins-llp-for-information-about-recovering-your-losses.html"
+    },
+    {
+      "symbol": "BABA",
+      "exchange": "",
+      "title": "يتمتع حاملو أسهم BABA بالحقوق - إذا خسرت أموالك أثناء الاستثمار في Alibaba Group Holdings Limited، فاتصل بشركة Robbins LLP للحصول على معلومات حول استرداد خسائرك",
+      "title_en": "BABA Stockholders Have Rights – If You Lost Money Investing in Alibaba Group Holdings Limited Contact Robbins LLP for Information About Recovering Your Losses",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-23 | 03:06 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/23/3426538/32719/en/baba-stockholders-have-rights-if-you-lost-money-investing-in-alibaba-group-holdings-limited-contact-robbins-llp-for-information-about-recovering-your-losses.html"
+    },
+    {
       "symbol": "MESO",
       "exchange": "NASDAQ",
       "title": "شركة Mesoblast تدمج عمليات التصنيع الجديدة لتعزيز إنتاج Rexlemestrocel-L",
@@ -4916,116 +5026,6 @@
       "publisher": "GlobeNewswire Inc.",
       "published_at": "2026-12-23 | 02:00 AM",
       "link": "https://www.globenewswire.com/news-release/2026/12/22/3426524/0/en/mimedx-and-sanara-medtech-announce-termination-of-ftc-waiting-period-in-connection-with-mimedx-s-proposed-acquisition-of-sanara-medtech.html"
-    },
-    {
-      "symbol": "NOW",
-      "exchange": "",
-      "title": "مستثمرو NOW: اتصل بشركة Kirby McInerney LLP بشأن دعوى الاحتيال في الأوراق المالية المرفوعة نيابة عن المساهمين في ServiceNow, Inc.",
-      "title_en": "NOW INVESTORS: Contact Kirby McInerney LLP About the Securities Fraud Lawsuit Filed on Behalf of ServiceNow, Inc. Shareholders",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-23 | 02:00 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/22/3426523/937/en/now-investors-contact-kirby-mcinerney-llp-about-the-securities-fraud-lawsuit-filed-on-behalf-of-servicenow-inc-shareholders.html"
-    },
-    {
-      "symbol": "BABA",
-      "exchange": "",
-      "title": "تقوم شركة Kirby McInerney LLP بتنبيه المستثمرين الذين استحوذوا على مجموعة Alibaba Group Holding Limited BABA Securities بين 23 مايو 2024 و11 نوفمبر 2026 بشأن الدعوى القضائية المعلقة",
-      "title_en": "Kirby McInerney LLP Alerts Investors Who Acquired Alibaba Group Holding Limited BABA Securities Between May 23, 2024 and November 11, 2026 of Pending Lawsuit",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-23 | 02:00 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/22/3426525/937/en/kirby-mcinerney-llp-alerts-investors-who-acquired-alibaba-group-holding-limited-baba-securities-between-may-23-2024-and-november-11-2026-of-pending-lawsuit.html"
-    },
-    {
-      "symbol": "SYK",
-      "exchange": "",
-      "title": "تنبيه مستثمر من SYK: تحث شركة Hagens Berman شركة Stryker Corporation (NYSE: SYK) المستثمرين الذين يعانون من خسائر كبيرة على الاتصال بالشركة قبل الموعد النهائي للمدعي الرئيسي في 22 فبراير 2027",
-      "title_en": "SYK INVESTOR ALERT: Hagens Berman Urges Stryker Corporation (NYSE: SYK) Investors with Substantial Losses to Contact Firm Ahead of Feb. 22, 2027 Lead Plaintiff Deadline",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-23 | 01:59 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/22/3426522/32716/en/syk-investor-alert-hagens-berman-urges-stryker-corporation-nyse-syk-investors-with-substantial-losses-to-contact-firm-ahead-of-feb-22-2027-lead-plaintiff-deadline.html"
-    },
-    {
-      "symbol": "SPCX",
-      "exchange": "NASDAQ",
-      "title": "سوق الأسهم اليوم، 22 ديسمبر: انخفاض SpaceX مع بيع أسهم التكنولوجيا وسط العودة التاريخية لـ Starship",
-      "title_en": "Stock Market Today, Dec. 22: SpaceX Falls as Tech Stocks Sell Off Amid Starship's Historic Return",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-23 | 01:57 AM",
-      "link": "https://www.fool.com/coverage/stock-market-today/2026/12/22/stock-market-today-dec-22-spacex-falls-as-tech-stocks-sell-off-amid-starship-s-historic-return/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "CAT",
-      "exchange": "NYSE",
-      "title": "(NYSE: CAT) المستثمرون: رفع دعوى جماعية - الموعد النهائي للمدعي الرئيسي هو 19 فبراير 2027 - اتصل بـ Bronstein, Gewirtz & Grossman",
-      "title_en": "Caterpillar Inc. (NYSE: CAT) Investors: Class Action Lawsuit Filed – Lead Plaintiff Deadline February 19, 2027 – Contact Bronstein, Gewirtz & Grossman",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-23 | 01:55 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/22/3426521/9788/en/caterpillar-inc-nyse-cat-investors-class-action-lawsuit-filed-lead-plaintiff-deadline-february-19-2027-contact-bronstein-gewirtz-grossman.html"
-    },
-    {
-      "symbol": "NVDA",
-      "exchange": "NASDAQ",
-      "title": "سوق الأسهم اليوم، 22 ديسمبر: تعثر أسهم الذكاء الاصطناعي مع إقرار الكونجرس لقيود شاملة على الرقائق الصينية",
-      "title_en": "Stock Market Today, Dec. 22: AI Stocks Tumble as Congress Passes Sweeping China Chip Restrictions",
-      "sentiment": "negative",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-23 | 01:54 AM",
-      "link": "https://www.fool.com/coverage/stock-market-today/2026/12/22/stock-market-today-dec-22-ai-stocks-tumble-as-congress-passes-sweeping-china-chip-restrictions/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "ANT",
-      "exchange": "NASDAQ",
-      "title": "سوق العملات المشفرة اليوم، 22 ديسمبر: ارتفاع عملة البيتكوين بنسبة 10%، وارتفاع Zcash بما يقرب من 20% مع إصدار Anthropic لأبحاث جديدة حول أمن العملات المشفرة",
-      "title_en": "Crypto Market Today, Dec. 22: Bitcoin Climbs 10%, Zcash Surges Nearly 20% as Anthropic Releases New Crypto Security Research",
-      "sentiment": "negative",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-23 | 01:49 AM",
-      "link": "https://www.fool.com/coverage/stock-market-today/2026/12/22/crypto-market-today-dec-22-bitcoin-climbs-10-zcash-surges-nearly-20-as-anthropic-releases-new-crypto-security-research/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "ALHC",
-      "exchange": "NASDAQ",
-      "title": "تنبيه للمستثمر: شركة Pomerantz للمحاماة تذكر المستثمرين الذين تكبدوا خسائر في استثماراتهم في Alignment Healthcare, Inc. بالدعوى الجماعية والمواعيد النهائية القادمة - ALHC",
-      "title_en": "INVESTOR ALERT: Pomerantz Law Firm Reminds Investors with Losses on their Investment in Alignment Healthcare, Inc. of Class Action Lawsuit and Upcoming Deadlines – ALHC",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-23 | 01:47 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/22/3426520/1087/en/investor-alert-pomerantz-law-firm-reminds-investors-with-losses-on-their-investment-in-alignment-healthcare-inc-of-class-action-lawsuit-and-upcoming-deadlines-alhc.html"
-    },
-    {
-      "symbol": "LULU",
-      "exchange": "",
-      "title": "لقد انهارت أسهم Lululemon بأكثر من 50٪ في عام 2026. هل هذا شراء؟",
-      "title_en": "Lululemon Stock Has Crashed More Than 50% in 2026. Is It a Buy?",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-23 | 01:45 AM",
-      "link": "https://www.fool.com/investing/2026/12/22/lululemon-stock-has-lost-more-than-half-its-value-in-2026-is-it-a-buy/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "HZN",
-      "exchange": "",
-      "title": "أسهم المرافق الثلاثة المفضلة لدي للشراء لعام 2027",
-      "title_en": "My 3 Favorite Utility Stocks to Buy for 2027",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-23 | 01:45 AM",
-      "link": "https://www.fool.com/investing/2026/12/22/my-3-favorite-utility-stocks-to-buy-for-2027/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "NTES",
-      "exchange": "",
-      "title": "حجم سوق ألعاب MOBA على الأجهزة المحمولة سيصل إلى 12.11 مليار دولار أمريكي بحلول عام 2033 بمعدل نمو سنوي مركب يبلغ 6.35%، مدفوعًا بتزايد اعتماد الهواتف الذكية - Verified Market Research®",
-      "title_en": "Mobile MOBA Games Market Size to Reach USD 12.11 Billion by 2033 at a 6.35% CAGR, Driven by Rising Smartphone Adoption – Verified Market Research®",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-23 | 01:45 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/22/3426519/0/en/mobile-moba-games-market-size-to-reach-usd-12-11-billion-by-2033-at-a-6-35-cagr-driven-by-rising-smartphone-adoption-verified-market-research.html"
     }
   ],
   "ipos": [
