@@ -7,21 +7,21 @@
   },
   "date": "2026-12-23",
   "ny_date": "2026-12-23",
-  "updated_at": "2026-12-23 | 11:06:55 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
-  "updated_ts": 1798013219,
+  "updated_at": "2026-12-23 | 11:21:59 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "updated_ts": 1798014147,
   "stale_warn_after_sec": 600,
   "session_code": "closed",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "source_health": {
     "finviz_elite": {
       "status": "ok",
-      "ok": 9,
+      "ok": 12,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
-      "status": "idle",
-      "ok": 0,
+      "status": "ok",
+      "ok": 3,
       "err": 0,
       "last_error": ""
     },
@@ -58,7 +58,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "11:06:59 AM",
+    "updated_at": "11:22:04 AM",
     "session_code": "closed",
     "source": "Finviz Elite + TradingView Live",
     "bullish": [
@@ -4548,7 +4548,7 @@
   ],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.2",
-    "updated_at": "2026-12-23 | 11:06:55 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+    "updated_at": "2026-12-23 | 11:21:59 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -4574,13 +4574,13 @@
     "source_health": {
       "finviz_elite": {
         "status": "ok",
-        "ok": 9,
+        "ok": 12,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
-        "status": "idle",
-        "ok": 0,
+        "status": "ok",
+        "ok": 3,
         "err": 0,
         "last_error": ""
       },
@@ -4705,6 +4705,56 @@
   },
   "news": [
     {
+      "symbol": "DAL",
+      "exchange": "",
+      "title": "سوق صيانة خطوط الطائرات سيصل إلى 39.49 مليار دولار أمريكي بحلول عام 2034 بمعدل نمو سنوي مركب 5.36% مع ارتفاع الطلب على استخدام الطائرات وتحديث الصيانة | تقرير حصري من شركة إنسايت بارتنرز",
+      "title_en": "Aircraft Line Maintenance Market to Reach US$ 39.49 Billion by 2034 at 5.36% CAGR as Rising Aircraft Utilization and Maintenance Modernization Drive Demand | Exclusive Report by The Insight Partners",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-23 | 10:58 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/23/3426580/0/en/aircraft-line-maintenance-market-to-reach-us-39-49-billion-by-2034-at-5-36-cagr-as-rising-aircraft-utilization-and-maintenance-modernization-drive-demand-exclusive-report-by-the-in.html"
+    },
+    {
+      "symbol": "EPC",
+      "exchange": "",
+      "title": "3 أشياء يجب معرفتها عن أرباح Edgewell المالية للربع الرابع",
+      "title_en": "3 Things to Know About Edgewell's Fiscal Q4 Earnings",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-23 | 10:57 AM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/23/edgewell-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "DAL",
+      "exchange": "",
+      "title": "أنفقت شركة بيركشاير التابعة لجريج أبيل 308.4 مليون دولار على شركة دلتا في 3 أيام وتمتلك الآن أكثر من 10% من شركة الطيران",
+      "title_en": "Greg Abel's Berkshire Spent $308.4 Million on Delta in 3 Days and Now Owns More Than 10% of the Airline",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-23 | 10:45 AM",
+      "link": "https://www.fool.com/investing/2026/12/23/greg-abel-s-berkshire-spent-usd308-4-million-on-delta-in-3-days-and-now-owns-more-than-10-of-the-airline/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "GOOG",
+      "exchange": "NASDAQ",
+      "title": "41Caijing تنضم إلى المؤتمر العالمي للذكاء الاصطناعي (GAIC) لعام 2026 في شنتشن كشريك",
+      "title_en": "41Caijing Joins the 2026 Global AI Conference (GAIC) in Shenzhen as a Partner",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-23 | 10:36 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/23/3426578/0/en/41caijing-joins-the-2026-global-ai-conference-gaic-in-shenzhen-as-a-partner.html"
+    },
+    {
+      "symbol": "NVDA",
+      "exchange": "NASDAQ",
+      "title": "شاركت Nvidia في تصميم خادم 72-GPU لأقمار SpaceX الصناعية. إليك ما يعنيه ذلك بالنسبة لمستثمري شركة تصنيع الرقائق.",
+      "title_en": "Nvidia Co-Designed a 72-GPU Server for SpaceX Satellites. Here’s What That Means for the Chipmaker's Investors.",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-23 | 10:20 AM",
+      "link": "https://www.fool.com/investing/2026/12/23/nvidia-co-designed-a-72-gpu-server-for-spacex-satellites-here-s-what-that-means-for-the-chipmaker-s-investors/?source=iedfolrf0000001"
+    },
+    {
       "symbol": "PLTR",
       "exchange": "NASDAQ",
       "title": "هل يعتبر سهم Palantir بمثابة شراء لأنه يقترب من مستوى قياسي؟",
@@ -4737,7 +4787,7 @@
     {
       "symbol": "BABA",
       "exchange": "",
-      "title": "中金公司荣获IFR Asia亚洲年度最佳投行，境外股权承销业务重夺榜首",
+      "title": "فازت شركة تشاينا إنترناشيونال كابيتال كوربوريشن بجائزة أفضل بنك استثماري في آسيا لعام 2023 من مجلة IFR Asia، واستعادت مكانتها في صدارة أعمال الاكتتاب في الأسهم الخارجية",
       "title_en": "中金公司荣获IFR Asia亚洲年度最佳投行，境外股权承销业务重夺榜首",
       "sentiment": "neutral",
       "publisher": "GlobeNewswire Inc.",
@@ -4903,56 +4953,6 @@
       "publisher": "The Motley Fool",
       "published_at": "2026-12-23 | 05:30 AM",
       "link": "https://www.fool.com/investing/2026/12/22/strategy-s-michael-saylor-opposes-a-mandatory-post-quantum-upgrade-for-bitcoin-here-s-why-he-s-right-wrong/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "AMZN",
-      "exchange": "NASDAQ",
-      "title": "5 أسهم أنا متحمس لامتلاكها في عام 2027",
-      "title_en": "5 Stocks I'm Most Excited to Own in 2027",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-23 | 05:30 AM",
-      "link": "https://www.fool.com/investing/2026/12/22/5-stocks-im-most-excited-to-own-in-2027/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "DXLG",
-      "exchange": "NASDAQ",
-      "title": "تذكّر مجموعة Destination XL المساهمين بقيود التحويل الواردة في ميثاق الشركة والتي تهدف إلى حماية الأصول الضريبية القيمة",
-      "title_en": "Destination XL Group Reminds Stockholders of Transfer Restrictions in the Company’s Charter Designed to Protect Valuable Tax Assets",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-23 | 05:18 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/23/3426551/0/en/destination-xl-group-reminds-stockholders-of-transfer-restrictions-in-the-company-s-charter-designed-to-protect-valuable-tax-assets.html"
-    },
-    {
-      "symbol": "AVGO",
-      "exchange": "NASDAQ",
-      "title": "أفضل 10 أسهم للشراء في عام 2027",
-      "title_en": "My 10 Top Stocks to Buy in 2027",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-23 | 05:00 AM",
-      "link": "https://www.fool.com/investing/2026/12/22/my-10-top-stocks-to-buy-in-2027/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "INTC",
-      "exchange": "NASDAQ",
-      "title": "Intel vs. Qualcomm: ما هو السهم الأفضل للشراء لعام 2027؟",
-      "title_en": "Intel vs. Qualcomm: Which Stock Is a Better Buy for 2027?",
-      "sentiment": "negative",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-23 | 05:00 AM",
-      "link": "https://www.fool.com/coverage/better-buy/2026/12/22/intel-vs-qualcomm-which-stock-is-a-better-buy-for-2027/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "MNKD",
-      "exchange": "NASDAQ",
-      "title": "3 نصائح أساسية يجب على المستثمرين معرفتها حول أسهم MannKind",
-      "title_en": "3 Key Takeaways Investors Should Know About MannKind Stock",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-23 | 04:42 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/22/3-key-takeaways-investors-should-know-about-mannkind-stock/?source=iedfolrf0000001"
     }
   ],
   "ipos": [
