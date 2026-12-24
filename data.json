@@ -7,8 +7,8 @@
   },
   "date": "2026-12-24",
   "ny_date": "2026-12-24",
-  "updated_at": "2026-12-24 | 09:00:58 PM بتوقيت السعودية (أفتر-آورز (After-Hours • إغلاق مبكر 1:00م NY) • بث لحظي ⚡)",
-  "updated_ts": 1798135284,
+  "updated_at": "2026-12-24 | 09:08:52 PM بتوقيت السعودية (أفتر-آورز (After-Hours • إغلاق مبكر 1:00م NY) • بث لحظي ⚡)",
+  "updated_ts": 1798135756,
   "stale_warn_after_sec": 600,
   "session_code": "after",
   "session": "أفتر-آورز (After-Hours • إغلاق مبكر 1:00م NY)",
@@ -21,13 +21,13 @@
     },
     "polygon": {
       "status": "ok",
-      "ok": 6,
+      "ok": 4,
       "err": 0,
       "last_error": ""
     },
     "yahoo_yf": {
       "status": "ok",
-      "ok": 3,
+      "ok": 2,
       "err": 0,
       "last_error": ""
     },
@@ -58,7 +58,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "09:01:24 PM",
+    "updated_at": "09:09:16 PM",
     "session_code": "after",
     "source": "TradingView Extended Live",
     "bullish": [],
@@ -69,169 +69,169 @@
         "exchange": "NASDAQ",
         "sector": "COMMUNICATION",
         "weight": 23,
-        "price": 292.77,
-        "change_pct": 1.16,
-        "rvol": 0.26
+        "price": 293.11,
+        "change_pct": 1.27,
+        "rvol": 0.27
       },
       {
         "symbol": "META",
         "exchange": "NASDAQ",
         "sector": "COMMUNICATION",
         "weight": 18,
-        "price": 736.12,
-        "change_pct": 0.81,
-        "rvol": 0.26
+        "price": 736.78,
+        "change_pct": 0.9,
+        "rvol": 0.27
       },
       {
         "symbol": "NFLX",
         "exchange": "NASDAQ",
         "sector": "COMMUNICATION",
         "weight": 9,
-        "price": 65.56,
-        "change_pct": 1.25,
-        "rvol": 0.25
+        "price": 65.57,
+        "change_pct": 1.27,
+        "rvol": 0.27
       },
       {
         "symbol": "DIS",
         "exchange": "NYSE",
         "sector": "COMMUNICATION",
         "weight": 6,
-        "price": 136.04,
+        "price": 136.05,
         "change_pct": 0.82,
-        "rvol": 0.15
+        "rvol": 0.16
       },
       {
         "symbol": "TMUS",
         "exchange": "NASDAQ",
         "sector": "COMMUNICATION",
         "weight": 6,
-        "price": 172.67,
-        "change_pct": 1.88,
-        "rvol": 0.15
+        "price": 172.82,
+        "change_pct": 1.97,
+        "rvol": 0.16
       },
       {
         "symbol": "VZ",
         "exchange": "NYSE",
         "sector": "COMMUNICATION",
         "weight": 5,
-        "price": 51.38,
-        "change_pct": 1.01,
-        "rvol": 0.23
+        "price": 51.3,
+        "change_pct": 0.86,
+        "rvol": 0.25
       },
       {
         "symbol": "AMZN",
         "exchange": "NASDAQ",
         "sector": "CONSUMER CYCLICAL",
         "weight": 23,
-        "price": 273.27,
-        "change_pct": 0.01,
-        "rvol": 0.21
+        "price": 274.23,
+        "change_pct": 0.36,
+        "rvol": 0.22
       },
       {
         "symbol": "TSLA",
         "exchange": "NASDAQ",
         "sector": "CONSUMER CYCLICAL",
         "weight": 16,
-        "price": 393.25,
-        "change_pct": -0.2,
-        "rvol": 0.35
+        "price": 393.98,
+        "change_pct": -0.01,
+        "rvol": 0.36
       },
       {
         "symbol": "HD",
         "exchange": "NYSE",
         "sector": "CONSUMER CYCLICAL",
         "weight": 9,
-        "price": 332.62,
-        "change_pct": 0.37,
-        "rvol": 0.12
+        "price": 331.94,
+        "change_pct": 0.16,
+        "rvol": 0.13
       },
       {
         "symbol": "MCD",
         "exchange": "NYSE",
         "sector": "CONSUMER CYCLICAL",
         "weight": 6,
-        "price": 286.66,
-        "change_pct": 0.64,
-        "rvol": 0.16
+        "price": 286.72,
+        "change_pct": 0.66,
+        "rvol": 0.17
       },
       {
         "symbol": "BKNG",
         "exchange": "NASDAQ",
         "sector": "CONSUMER CYCLICAL",
         "weight": 5,
-        "price": 152.96,
-        "change_pct": 1.15,
-        "rvol": 0.19
+        "price": 152.91,
+        "change_pct": 1.12,
+        "rvol": 0.2
       },
       {
         "symbol": "WMT",
         "exchange": "NASDAQ",
         "sector": "CONSUMER DEFENSIVE",
         "weight": 12,
-        "price": 124.6,
-        "change_pct": 1.01,
-        "rvol": 0.16
+        "price": 124.57,
+        "change_pct": 0.99,
+        "rvol": 0.17
       },
       {
         "symbol": "COST",
         "exchange": "NASDAQ",
         "sector": "CONSUMER DEFENSIVE",
         "weight": 10,
-        "price": 1052.36,
+        "price": 1052.28,
         "change_pct": 0.55,
-        "rvol": 0.17
+        "rvol": 0.18
       },
       {
         "symbol": "PG",
         "exchange": "NYSE",
         "sector": "CONSUMER DEFENSIVE",
         "weight": 9,
-        "price": 175.98,
-        "change_pct": 0.49,
-        "rvol": 0.13
+        "price": 176.06,
+        "change_pct": 0.53,
+        "rvol": 0.14
       },
       {
         "symbol": "KO",
         "exchange": "NYSE",
         "sector": "CONSUMER DEFENSIVE",
         "weight": 7,
-        "price": 94.1,
-        "change_pct": 0.54,
-        "rvol": 0.18
+        "price": 94.01,
+        "change_pct": 0.45,
+        "rvol": 0.2
       },
       {
         "symbol": "XOM",
         "exchange": "NYSE",
         "sector": "ENERGY",
         "weight": 11,
-        "price": 160.0,
-        "change_pct": 0.52,
-        "rvol": 0.18
+        "price": 159.97,
+        "change_pct": 0.5,
+        "rvol": 0.23
       },
       {
         "symbol": "CVX",
         "exchange": "NYSE",
         "sector": "ENERGY",
         "weight": 8,
-        "price": 209.91,
-        "change_pct": 0.68,
-        "rvol": 0.15
+        "price": 209.69,
+        "change_pct": 0.57,
+        "rvol": 0.16
       },
       {
         "symbol": "COP",
         "exchange": "NYSE",
         "sector": "ENERGY",
         "weight": 5,
-        "price": 136.35,
-        "change_pct": 0.72,
-        "rvol": 0.2
+        "price": 136.1,
+        "change_pct": 0.54,
+        "rvol": 0.21
       },
       {
         "symbol": "BRK-B",
         "exchange": "NYSE",
         "sector": "FINANCIAL",
         "weight": 16,
-        "price": 587.46,
+        "price": 587.48,
         "change_pct": 0.35,
         "rvol": 0.12
       },
@@ -240,27 +240,27 @@
         "exchange": "NYSE",
         "sector": "FINANCIAL",
         "weight": 14,
-        "price": 311.63,
-        "change_pct": 0.85,
-        "rvol": 0.13
+        "price": 311.35,
+        "change_pct": 0.76,
+        "rvol": 0.14
       },
       {
         "symbol": "V",
         "exchange": "NYSE",
         "sector": "FINANCIAL",
         "weight": 11,
-        "price": 446.69,
-        "change_pct": 1.35,
-        "rvol": 0.21
+        "price": 446.58,
+        "change_pct": 1.32,
+        "rvol": 0.22
       },
       {
         "symbol": "MA",
         "exchange": "NYSE",
         "sector": "FINANCIAL",
         "weight": 10,
-        "price": 683.42,
-        "change_pct": 1.49,
-        "rvol": 0.18
+        "price": 683.59,
+        "change_pct": 1.52,
+        "rvol": 0.2
       },
       {
         "symbol": "BAC",
@@ -269,133 +269,133 @@
         "weight": 8,
         "price": 47.4,
         "change_pct": 1.08,
-        "rvol": 0.2
+        "rvol": 0.21
       },
       {
         "symbol": "GS",
         "exchange": "NYSE",
         "sector": "FINANCIAL",
         "weight": 6,
-        "price": 819.89,
+        "price": 819.82,
         "change_pct": 0.52,
-        "rvol": 0.16
+        "rvol": 0.18
       },
       {
         "symbol": "MS",
         "exchange": "NYSE",
         "sector": "FINANCIAL",
         "weight": 6,
-        "price": 168.78,
-        "change_pct": 0.63,
-        "rvol": 0.14
+        "price": 168.59,
+        "change_pct": 0.52,
+        "rvol": 0.15
       },
       {
         "symbol": "LLY",
         "exchange": "NYSE",
         "sector": "HEALTHCARE",
         "weight": 15,
-        "price": 1347.17,
-        "change_pct": 1.35,
-        "rvol": 0.21
+        "price": 1346.63,
+        "change_pct": 1.31,
+        "rvol": 0.23
       },
       {
         "symbol": "UNH",
         "exchange": "NYSE",
         "sector": "HEALTHCARE",
         "weight": 11,
-        "price": 350.04,
-        "change_pct": 1.08,
-        "rvol": 0.24
+        "price": 350.02,
+        "change_pct": 1.07,
+        "rvol": 0.25
       },
       {
         "symbol": "JNJ",
         "exchange": "NYSE",
         "sector": "HEALTHCARE",
         "weight": 9,
-        "price": 257.63,
-        "change_pct": 0.57,
-        "rvol": 0.11
+        "price": 257.48,
+        "change_pct": 0.51,
+        "rvol": 0.12
       },
       {
         "symbol": "ABBV",
         "exchange": "NYSE",
         "sector": "HEALTHCARE",
         "weight": 8,
-        "price": 292.59,
-        "change_pct": 0.64,
-        "rvol": 0.12
+        "price": 292.34,
+        "change_pct": 0.55,
+        "rvol": 0.13
       },
       {
         "symbol": "MRK",
         "exchange": "NYSE",
         "sector": "HEALTHCARE",
         "weight": 7,
-        "price": 138.85,
-        "change_pct": 0.7,
-        "rvol": 0.11
+        "price": 138.93,
+        "change_pct": 0.76,
+        "rvol": 0.12
       },
       {
         "symbol": "PFE",
         "exchange": "NYSE",
         "sector": "HEALTHCARE",
         "weight": 5,
-        "price": 26.73,
-        "change_pct": 1.04,
-        "rvol": 0.17
+        "price": 26.7,
+        "change_pct": 0.93,
+        "rvol": 0.18
       },
       {
         "symbol": "GE",
         "exchange": "NYSE",
         "sector": "INDUSTRIALS",
         "weight": 8,
-        "price": 360.3,
-        "change_pct": 1.19,
-        "rvol": 0.21
+        "price": 360.01,
+        "change_pct": 1.11,
+        "rvol": 0.22
       },
       {
         "symbol": "CAT",
         "exchange": "NYSE",
         "sector": "INDUSTRIALS",
         "weight": 7,
-        "price": 589.26,
-        "change_pct": 0.49,
-        "rvol": 0.18
+        "price": 588.15,
+        "change_pct": 0.3,
+        "rvol": 0.19
       },
       {
         "symbol": "RTX",
         "exchange": "NYSE",
         "sector": "INDUSTRIALS",
         "weight": 6,
-        "price": 211.18,
-        "change_pct": 0.85,
-        "rvol": 0.22
+        "price": 211.11,
+        "change_pct": 0.82,
+        "rvol": 0.24
       },
       {
         "symbol": "BA",
         "exchange": "NYSE",
         "sector": "INDUSTRIALS",
         "weight": 5,
-        "price": 161.86,
-        "change_pct": 0.42,
-        "rvol": 0.22
+        "price": 162.0,
+        "change_pct": 0.5,
+        "rvol": 0.23
       },
       {
         "symbol": "UBER",
         "exchange": "NYSE",
         "sector": "INDUSTRIALS",
         "weight": 5,
-        "price": 61.58,
-        "change_pct": 0.59,
-        "rvol": 0.18
+        "price": 61.59,
+        "change_pct": 0.61,
+        "rvol": 0.2
       },
       {
         "symbol": "PLD",
         "exchange": "NYSE",
         "sector": "REAL ESTATE",
         "weight": 6,
-        "price": 133.14,
+        "price": 133.13,
         "change_pct": 1.09,
-        "rvol": 0.1
+        "rvol": 0.11
       },
       {
         "symbol": "AMT",
@@ -404,133 +404,133 @@
         "weight": 5,
         "price": 203.87,
         "change_pct": 1.34,
-        "rvol": 0.12
+        "rvol": 0.13
       },
       {
         "symbol": "NVDA",
         "exchange": "NASDAQ",
         "sector": "TECHNOLOGY",
         "weight": 36,
-        "price": 141.47,
-        "change_pct": 0.47,
-        "rvol": 0.34
+        "price": 141.38,
+        "change_pct": 0.4,
+        "rvol": 0.36
       },
       {
         "symbol": "AAPL",
         "exchange": "NASDAQ",
         "sector": "TECHNOLOGY",
         "weight": 35,
-        "price": 344.88,
-        "change_pct": 0.72,
-        "rvol": 0.13
+        "price": 345.22,
+        "change_pct": 0.81,
+        "rvol": 0.14
       },
       {
         "symbol": "MSFT",
         "exchange": "NASDAQ",
         "sector": "TECHNOLOGY",
         "weight": 33,
-        "price": 464.39,
-        "change_pct": 0.91,
-        "rvol": 0.13
+        "price": 464.73,
+        "change_pct": 0.98,
+        "rvol": 0.14
       },
       {
         "symbol": "AVGO",
         "exchange": "NASDAQ",
         "sector": "TECHNOLOGY",
         "weight": 17,
-        "price": 398.33,
-        "change_pct": -0.33,
-        "rvol": 0.16
+        "price": 398.9,
+        "change_pct": -0.19,
+        "rvol": 0.17
       },
       {
         "symbol": "ORCL",
         "exchange": "NYSE",
         "sector": "TECHNOLOGY",
         "weight": 10,
-        "price": 119.83,
-        "change_pct": 1.7,
-        "rvol": 0.16
+        "price": 119.74,
+        "change_pct": 1.63,
+        "rvol": 0.17
       },
       {
         "symbol": "AMD",
         "exchange": "NASDAQ",
         "sector": "TECHNOLOGY",
         "weight": 9,
-        "price": 482.25,
-        "change_pct": -1.1,
-        "rvol": 0.26
+        "price": 481.78,
+        "change_pct": -1.2,
+        "rvol": 0.28
       },
       {
         "symbol": "PLTR",
         "exchange": "NASDAQ",
         "sector": "TECHNOLOGY",
         "weight": 8,
-        "price": 207.87,
-        "change_pct": 0.02,
-        "rvol": 0.22
+        "price": 208.38,
+        "change_pct": 0.26,
+        "rvol": 0.23
       },
       {
         "symbol": "CRM",
         "exchange": "NYSE",
         "sector": "TECHNOLOGY",
         "weight": 8,
-        "price": 156.42,
-        "change_pct": 1.7,
-        "rvol": 0.28
+        "price": 156.27,
+        "change_pct": 1.61,
+        "rvol": 0.29
       },
       {
         "symbol": "CSCO",
         "exchange": "NASDAQ",
         "sector": "TECHNOLOGY",
         "weight": 7,
-        "price": 132.63,
-        "change_pct": 1.17,
-        "rvol": 0.13
+        "price": 132.95,
+        "change_pct": 1.42,
+        "rvol": 0.14
       },
       {
         "symbol": "MU",
         "exchange": "NASDAQ",
         "sector": "TECHNOLOGY",
         "weight": 6,
-        "price": 764.88,
-        "change_pct": -0.8,
-        "rvol": 0.29
+        "price": 763.64,
+        "change_pct": -0.96,
+        "rvol": 0.31
       },
       {
         "symbol": "IBM",
         "exchange": "NYSE",
         "sector": "TECHNOLOGY",
         "weight": 6,
-        "price": 284.45,
-        "change_pct": 1.56,
-        "rvol": 0.16
+        "price": 284.11,
+        "change_pct": 1.44,
+        "rvol": 0.17
       },
       {
         "symbol": "INTC",
         "exchange": "NASDAQ",
         "sector": "TECHNOLOGY",
         "weight": 5,
-        "price": 57.18,
-        "change_pct": -1.41,
-        "rvol": 0.28
+        "price": 57.02,
+        "change_pct": -1.68,
+        "rvol": 0.3
       },
       {
         "symbol": "NEE",
         "exchange": "NYSE",
         "sector": "UTILITIES",
         "weight": 6,
-        "price": 83.96,
-        "change_pct": 0.51,
-        "rvol": 0.16
+        "price": 83.84,
+        "change_pct": 0.37,
+        "rvol": 0.18
       },
       {
         "symbol": "SO",
         "exchange": "NYSE",
         "sector": "UTILITIES",
         "weight": 5,
-        "price": 94.29,
-        "change_pct": 0.92,
-        "rvol": 0.15
+        "price": 94.28,
+        "change_pct": 0.9,
+        "rvol": 0.17
       }
     ]
   },
@@ -7184,7 +7184,7 @@
   ],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.2",
-    "updated_at": "2026-12-24 | 09:00:58 PM بتوقيت السعودية (أفتر-آورز (After-Hours • إغلاق مبكر 1:00م NY) • بث لحظي ⚡)",
+    "updated_at": "2026-12-24 | 09:08:52 PM بتوقيت السعودية (أفتر-آورز (After-Hours • إغلاق مبكر 1:00م NY) • بث لحظي ⚡)",
     "session_code": "after",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -7195,7 +7195,7 @@
       "ai_min_score_pre": 78.0,
       "crowd_5m_dvol_reg": 28000.0,
       "crowd_15m_dvol_reg": 65000.0,
-      "batch_5m_prefetched_tickers": 4,
+      "batch_5m_prefetched_tickers": 2,
       "indexed_floats_count": 3091,
       "confirmed_floats_count": 3024,
       "tape_ring_tracked_tickers": 1412,
@@ -7218,13 +7218,13 @@
       },
       "polygon": {
         "status": "ok",
-        "ok": 6,
+        "ok": 4,
         "err": 0,
         "last_error": ""
       },
       "yahoo_yf": {
         "status": "ok",
-        "ok": 3,
+        "ok": 2,
         "err": 0,
         "last_error": ""
       },
@@ -7255,8 +7255,8 @@
     },
     "edge_telemetry": {
       "log_file": "logs/candidates_2026-12-24.jsonl",
-      "total_tracked_today": 748,
-      "naive_top_rvol_now": null,
+      "total_tracked_today": 751,
+      "naive_top_rvol_now": "NUCL",
       "cohorts": [
         {
           "cohort": "🎯 مختارات مساراتك",
@@ -7280,7 +7280,7 @@
         },
         {
           "cohort": "⚡ مرجع أعلى RVOL البسيط",
-          "count": 9,
+          "count": 11,
           "n_15m": 9,
           "avg_15m": 0.12,
           "n_30m": 9,
@@ -7290,7 +7290,7 @@
         },
         {
           "cohort": "🛡️ المرفوضون بالفلاتر",
-          "count": 726,
+          "count": 729,
           "n_15m": 707,
           "avg_15m": -1.51,
           "n_30m": 696,
@@ -7345,6 +7345,15 @@
           "saved_from_drop_pct": 63.4
         },
         {
+          "reason_code": "float_missing_or_high",
+          "rejected_count": 37,
+          "n_30m": 35,
+          "avg_30m_pct": -0.66,
+          "n_60m": 35,
+          "avg_60m_pct": -0.48,
+          "saved_from_drop_pct": 62.9
+        },
+        {
           "reason_code": "gain_out_of_range",
           "rejected_count": 36,
           "n_30m": 34,
@@ -7352,15 +7361,6 @@
           "n_60m": 31,
           "avg_60m_pct": -2.33,
           "saved_from_drop_pct": 85.3
-        },
-        {
-          "reason_code": "float_missing_or_high",
-          "rejected_count": 35,
-          "n_30m": 35,
-          "avg_30m_pct": -0.66,
-          "n_60m": 35,
-          "avg_60m_pct": -0.48,
-          "saved_from_drop_pct": 62.9
         },
         {
           "reason_code": "opening_bell_shield",
@@ -7401,8 +7401,8 @@
       ]
     },
     "funnel": {
-      "universe_total": 47,
-      "in_price_and_gain_window": 0,
+      "universe_total": 45,
+      "in_price_and_gain_window": 1,
       "passed_liquidity_and_rvol": 0,
       "ai_shortlist_evaluated": 0,
       "qualified_count": 0,
@@ -7410,12 +7410,42 @@
       "open_seats_before_scan": 1,
       "rotations_used_session": 0,
       "rejected_by_reason": {
-        "gain_out_of_range": 7,
-        "no_extended_session_print": 36,
-        "price_out_of_range": 1
+        "price_out_of_range": 2,
+        "gain_out_of_range": 14,
+        "float_missing_or_high": 1,
+        "no_extended_session_print": 26
       }
     },
-    "market_benchmark": [],
+    "market_benchmark": [
+      {
+        "symbol": "NUCL",
+        "exchange": "NASDAQ",
+        "price": 3.64,
+        "change_pct": 2.54,
+        "volume": "965K",
+        "dollar_vol": 3513525,
+        "rvol": 4.07,
+        "float": "13.05M",
+        "float_vel_1m_pct": 0.0,
+        "float_vel_3m_pct": 0.0,
+        "user_radar_decision": "— غير مختار",
+        "gemini_decision": "❌ فلوت مرتفع (13.05M > 12.00M)"
+      },
+      {
+        "symbol": "CLRB",
+        "exchange": "NASDAQ",
+        "price": 1.211,
+        "change_pct": 2.19,
+        "volume": "122K",
+        "dollar_vol": 147608,
+        "rvol": 0.04,
+        "float": "9.86M",
+        "float_vel_1m_pct": 0.0,
+        "float_vel_3m_pct": 0.0,
+        "user_radar_decision": "— غير مختار",
+        "gemini_decision": "⏹️ أُغلق سابقاً في سجل اليوم"
+      }
+    ],
     "near_misses": []
   },
   "news": [
