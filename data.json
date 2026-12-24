@@ -7,21 +7,21 @@
   },
   "date": "2026-12-24",
   "ny_date": "2026-12-23",
-  "updated_at": "2026-12-24 | 04:15:17 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
-  "updated_ts": 1798074920,
+  "updated_at": "2026-12-24 | 04:30:21 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "updated_ts": 1798075851,
   "stale_warn_after_sec": 600,
   "session_code": "closed",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "source_health": {
     "finviz_elite": {
       "status": "ok",
-      "ok": 7,
+      "ok": 10,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
       "status": "ok",
-      "ok": 2,
+      "ok": 4,
       "err": 0,
       "last_error": ""
     },
@@ -58,7 +58,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "04:15:20 AM",
+    "updated_at": "04:30:24 AM",
     "session_code": "closed",
     "source": "Finviz Elite + TradingView Live",
     "bullish": [
@@ -6822,7 +6822,7 @@
   ],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.2",
-    "updated_at": "2026-12-24 | 04:15:17 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+    "updated_at": "2026-12-24 | 04:30:21 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -6848,13 +6848,13 @@
     "source_health": {
       "finviz_elite": {
         "status": "ok",
-        "ok": 7,
+        "ok": 10,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
         "status": "ok",
-        "ok": 2,
+        "ok": 4,
         "err": 0,
         "last_error": ""
       },
@@ -7052,6 +7052,106 @@
   },
   "news": [
     {
+      "symbol": "AADX",
+      "exchange": "NYSE",
+      "title": "تعلن شركة Gainey McKenna & Egleston عن رفع دعوى قضائية جماعية ضد شركة Applied Aerospace & Defense, Inc. (AADX)",
+      "title_en": "Gainey McKenna & Egleston Announces A Class Action Lawsuit Has Been Filed Against Applied Aerospace & Defense, Inc. (AADX)",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-24 | 04:00 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/24/3427183/10782/en/gainey-mckenna-egleston-announces-a-class-action-lawsuit-has-been-filed-against-applied-aerospace-defense-inc-aadx.html"
+    },
+    {
+      "symbol": "SYK",
+      "exchange": "",
+      "title": "تعلن شركة Gainey McKenna & Egleston عن رفع دعوى قضائية جماعية ضد شركة Stryker Corporation (SYK)",
+      "title_en": "Gainey McKenna & Egleston Announces A Class Action Lawsuit Has Been Filed Against Stryker Corporation (SYK)",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-24 | 04:00 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/24/3427184/10782/en/gainey-mckenna-egleston-announces-a-class-action-lawsuit-has-been-filed-against-stryker-corporation-syk.html"
+    },
+    {
+      "symbol": "CBRS",
+      "exchange": "",
+      "title": "تعلن شركة Gainey McKenna & Egleston عن رفع دعوى قضائية جماعية ضد شركة Cerebras Systems Inc. (CBRS)",
+      "title_en": "Gainey McKenna & Egleston Announces A Class Action Lawsuit Has Been Filed Against Cerebras Systems Inc. (CBRS)",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-24 | 04:00 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/24/3427185/10782/en/gainey-mckenna-egleston-announces-a-class-action-lawsuit-has-been-filed-against-cerebras-systems-inc-cbrs.html"
+    },
+    {
+      "symbol": "SA",
+      "exchange": "",
+      "title": "لماذا كان Seabridge Gold سهمًا ذهبيًا يوم الأربعاء",
+      "title_en": "Why Seabridge Gold Was a Golden Stock on Wednesday",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-24 | 03:45 AM",
+      "link": "https://www.fool.com/investing/2026/12/23/why-seabridge-gold-was-a-golden-stock-on-wednesday/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "RPC",
+      "exchange": "NYSE",
+      "title": "3 أشياء يجب أن يعرفها المستثمرون عن أرباح Ridgepost Capital",
+      "title_en": "3 Things Investors Should Know About Ridgepost Capital's Earnings",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-24 | 03:42 AM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/23/ridgepost-capital-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "MU",
+      "exchange": "NASDAQ",
+      "title": "التنبؤ: هذا هو سعر سهم ميكرون الذي أتوقعه في نهاية عام 2028",
+      "title_en": "Prediction: Here's the Micron Stock Price I Expect at the End of 2028",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-24 | 03:23 AM",
+      "link": "https://www.fool.com/investing/2026/12/23/prediction-here-s-the-micron-stock-price-i-expect-at-the-end-of-2028/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "CTVA",
+      "exchange": "",
+      "title": "تنبيه المستثمر من CTVA: قد يسعى المستثمرون الذين يعانون من خسائر كبيرة إلى قيادة دعوى Corteva الجماعية - قانون RGRD",
+      "title_en": "CTVA INVESTOR ALERT: Corteva, Inc. Investors with Substantial Losses May Seek to Lead the Corteva Class Action Lawsuit – RGRD Law",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-24 | 03:14 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/24/3427182/0/en/ctva-investor-alert-corteva-inc-investors-with-substantial-losses-may-seek-to-lead-the-corteva-class-action-lawsuit-rgrd-law.html"
+    },
+    {
+      "symbol": "HUBG",
+      "exchange": "NASDAQ",
+      "title": "لماذا انخفض سهم Hub Group بنسبة 12٪ تقريبًا اليوم؟",
+      "title_en": "Why Hub Group Stock Dived by Almost 12% Today",
+      "sentiment": "negative",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-24 | 03:11 AM",
+      "link": "https://www.fool.com/investing/2026/12/23/why-hub-group-stock-dived-by-almost-12-today/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "TEX",
+      "exchange": "",
+      "title": "سوق خدمات صيانة وإصلاح وفحص الرافعات سيصل إلى 7.98 مليار دولار أمريكي بحلول عام 2033 بمعدل نمو سنوي مركب 6.08%، مدفوعًا بارتفاع نشاط البناء والبنية التحتية - أبحاث السوق المعتمدة",
+      "title_en": "Crane Maintenance, Repair and Inspection Services Market to Reach USD 7.98 Billion by 2033 at a 6.08% CAGR, Driven by Rising Construction and Infrastructure Activity - Verified Market Research®",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-24 | 03:10 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/24/3427181/0/en/crane-maintenance-repair-and-inspection-services-market-to-reach-usd-7-98-billion-by-2033-at-a-6-08-cagr-driven-by-rising-construction-and-infrastructure-activity-verified-market-r.html"
+    },
+    {
+      "symbol": "ABR",
+      "exchange": "NYSE",
+      "title": "موعد نهائي مهم لـ ABR: تشجع شركة ROSEN، مستشارة المستثمرين الموثوقين، شركة Arbor Realty Trust, Inc. المستثمرين الذين لديهم خسائر تزيد عن 100 ألف دولار أمريكي على الحصول على استشارة قبل الموعد النهائي المهم في 8 يناير في الدعوى الجماعية للأوراق المالية - ABR",
+      "title_en": "ABR IMPORTANT DEADLINE: ROSEN, TRUSTED INVESTOR COUNSEL, Encourages Arbor Realty Trust, Inc. Investors with Losses in Excess of $100K to Secure Counsel Before Important January 8 Deadline in Securities Class Action - ABR",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-24 | 03:06 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/24/3427180/673/en/abr-important-deadline-rosen-trusted-investor-counsel-encourages-arbor-realty-trust-inc-investors-with-losses-in-excess-of-100k-to-secure-counsel-before-important-january-8-deadlin.html"
+    },
+    {
       "symbol": "NOW",
       "exchange": "",
       "title": "روزن، أحد كبار المحامين القضائيين، يشجع مستثمري شركة ServiceNow, Inc. على الحصول على المشورة قبل الموعد النهائي المهم في الدعوى الجماعية للأوراق المالية - الآن",
@@ -7200,106 +7300,6 @@
       "publisher": "The Motley Fool",
       "published_at": "2026-12-24 | 01:30 AM",
       "link": "https://www.fool.com/investing/2026/12/23/is-abbvie-the-next-big-weight-loss-stock/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "BA",
-      "exchange": "NYSE",
-      "title": "روزن، مستشار المستثمرين الموثوقين، يشجع مستثمري شركة بوينغ على الحصول على المشورة قبل الموعد النهائي المهم في الدعوى القضائية الجماعية للأوراق المالية - بكالوريوس",
-      "title_en": "ROSEN, TRUSTED INVESTOR COUNSEL, Encourages The Boeing Company Investors to Secure Counsel Before Important Deadline in Securities Class Action Lawsuit - BA",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-24 | 01:24 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/23/3427166/673/en/rosen-trusted-investor-counsel-encourages-the-boeing-company-investors-to-secure-counsel-before-important-deadline-in-securities-class-action-lawsuit-ba.html"
-    },
-    {
-      "symbol": "CVRX",
-      "exchange": "NASDAQ",
-      "title": "الموعد النهائي المهم لـ CVRX: يشجع ROSEN، مستشار المحاكمة الوطني، شركة CVRx, Inc. المستثمرين الذين لديهم خسائر تزيد عن 100 ألف دولار أمريكي على تأمين المشورة قبل الموعد النهائي المهم في دعوى فئة الأوراق المالية - CVRX",
-      "title_en": "CVRX IMPORTANT DEADLINE: ROSEN, NATIONAL TRIAL COUNSEL, Encourages CVRx, Inc. Investors with Losses in Excess of $100K to Secure Counsel Before Important Deadline in Securities Class Action - CVRX",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-24 | 01:18 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/23/3427165/673/en/cvrx-important-deadline-rosen-national-trial-counsel-encourages-cvrx-inc-investors-with-losses-in-excess-of-100k-to-secure-counsel-before-important-deadline-in-securities-class-act.html"
-    },
-    {
-      "symbol": "TSLX",
-      "exchange": "NYSE",
-      "title": "ما تقوله أرباح Sixth Street الأخيرة عن أعمالها",
-      "title_en": "What Sixth Street's Latest Earnings Say About Its Business",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-24 | 01:15 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/23/what-sixth-street-s-latest-earnings-say-about-its-business/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "AXP",
-      "exchange": "",
-      "title": "أفضل 3 أسهم للعودة للشراء لعام 2027",
-      "title_en": "The 3 Best Comeback Stocks to Buy for 2027",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-24 | 01:12 AM",
-      "link": "https://www.fool.com/investing/2026/12/23/the-3-best-comeback-stocks-to-buy-for-2027/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "ANT",
-      "exchange": "NASDAQ",
-      "title": "لماذا ارتفعت الأسهم البشرية اليوم",
-      "title_en": "Why Anthropic Stock Surged Today",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-24 | 01:12 AM",
-      "link": "https://www.fool.com/investing/2026/12/23/why-anthropic-stock-surged-today/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "FSTR",
-      "exchange": "",
-      "title": "3 وجبات سريعة يمكن أن تشكل قصة L.B. عزز",
-      "title_en": "3 Takeaways That Could Shape the Story for L.B. Foster",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-24 | 01:12 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/23/3-takeaways-that-could-shape-the-story-for-l-b-foster/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "OKLO",
-      "exchange": "",
-      "title": "يستهدف مفاعل أورورا الأول في أوكلو عام 2028. فيما يلي المعالم التنظيمية التي تحدد ما إذا كان سيصل إلى هناك أم لا.",
-      "title_en": "Oklo's First Aurora Reactor Targets 2028. Here Are the Regulatory Milestones That Decide Whether It Gets There.",
-      "sentiment": "negative",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-24 | 01:12 AM",
-      "link": "https://www.fool.com/investing/2026/12/23/oklos-first-aurora-reactor-targets-late-2027-here-are-the-regulatory-milestones-that-decide-whether-it-gets-there/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "PSQL",
-      "exchange": "NASDAQ",
-      "title": "باسكال سيشارك في مؤتمرات المستثمرين القادمة",
-      "title_en": "Pasqal to Participate in Upcoming Investor Conferences",
-      "sentiment": "positive",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-24 | 01:00 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/23/3427155/0/en/pasqal-to-participate-in-upcoming-investor-conferences.html"
-    },
-    {
-      "symbol": "AAUC",
-      "exchange": "",
-      "title": "تعلن شركة Allied Gold عن موافقة TSX على العرض العادي لجهة إصدار الدورة وتقدم تحديث Kurmuk Ramp-Up",
-      "title_en": "Allied Gold Announces TSX Approval of Normal Course Issuer Bid and Provides Kurmuk Ramp-Up Update",
-      "sentiment": "positive",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-24 | 01:00 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/23/3427152/0/en/allied-gold-announces-tsx-approval-of-normal-course-issuer-bid-and-provides-kurmuk-ramp-up-update.html"
-    },
-    {
-      "symbol": "RWAX",
-      "exchange": "",
-      "title": "تعلن شركة TAP Real Estate Technologies عن إنهاء دعوى التقاضي بشأن المشتقات المالية للمساهمين",
-      "title_en": "TAP Real Estate Technologies Announces Dismissal of Legacy Shareholder Derivative Litigation",
-      "sentiment": "positive",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-24 | 01:00 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/23/3427151/0/en/tap-real-estate-technologies-announces-dismissal-of-legacy-shareholder-derivative-litigation.html"
     }
   ],
   "ipos": [
