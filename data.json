@@ -7,21 +7,21 @@
   },
   "date": "2026-12-24",
   "ny_date": "2026-12-23",
-  "updated_at": "2026-12-24 | 05:46:47 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
-  "updated_ts": 1798080410,
+  "updated_at": "2026-12-24 | 06:01:51 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "updated_ts": 1798081337,
   "stale_warn_after_sec": 600,
   "session_code": "closed",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "source_health": {
     "finviz_elite": {
       "status": "ok",
-      "ok": 7,
+      "ok": 10,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
       "status": "ok",
-      "ok": 2,
+      "ok": 4,
       "err": 0,
       "last_error": ""
     },
@@ -58,7 +58,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "05:46:50 AM",
+    "updated_at": "06:01:54 AM",
     "session_code": "closed",
     "source": "Finviz Elite + TradingView Live",
     "bullish": [
@@ -6822,7 +6822,7 @@
   ],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.2",
-    "updated_at": "2026-12-24 | 05:46:47 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+    "updated_at": "2026-12-24 | 06:01:51 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -6848,13 +6848,13 @@
     "source_health": {
       "finviz_elite": {
         "status": "ok",
-        "ok": 7,
+        "ok": 10,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
         "status": "ok",
-        "ok": 2,
+        "ok": 4,
         "err": 0,
         "last_error": ""
       },
@@ -7052,6 +7052,66 @@
   },
   "news": [
     {
+      "symbol": "OUT",
+      "exchange": "",
+      "title": "3 نقاط أساسية يجب على المستثمرين معرفتها حول مخزون الوسائط في OUTFRONT",
+      "title_en": "3 Key Takeaways Investors Should Know About OUTFRONT Media Stock",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-24 | 05:38 AM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/23/3-key-takeaways-investors-should-know-about-outfront-media-stock/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "LIVN",
+      "exchange": "",
+      "title": "3 نقاط رئيسية من إعلان أرباح LivaNova للربع الثالث",
+      "title_en": "3 Key Takeaways From LivaNova's Q3 Earnings Call",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-24 | 05:21 AM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/23/livanova-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "BE",
+      "exchange": "",
+      "title": "Bloom Energy مقابل Plug Power: ما هو مخزون خلايا الوقود الأفضل للشراء لعام 2027؟",
+      "title_en": "Bloom Energy vs. Plug Power: Which Fuel Cell Stock Is the Better Buy for 2027?",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-24 | 05:15 AM",
+      "link": "https://www.fool.com/investing/2026/12/23/bloom-energy-vs-plug-power-which-fuel-cell-stock-is-the-better-buy-for-2027/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "NVDA",
+      "exchange": "NASDAQ",
+      "title": "هذا هو المكان الذي ستكون فيه Nvidia بحلول عام 2030",
+      "title_en": "Here's Where Nvidia Will Be by 2030",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-24 | 05:15 AM",
+      "link": "https://www.fool.com/investing/2026/12/23/heres-where-nvidia-will-be-by-2030/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "UAMY",
+      "exchange": "NYSE",
+      "title": "لماذا ذبل مخزون الأنتيمون في الولايات المتحدة يوم الأربعاء",
+      "title_en": "Why United States Antimony Stock Wilted on Wedensday",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-24 | 05:05 AM",
+      "link": "https://www.fool.com/investing/2026/12/23/why-united-states-antimony-stock-wilted-on-wedensday/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "CVE",
+      "exchange": "",
+      "title": "Cenovus: 3 نقاط رئيسية للمستثمرين على المدى الطويل",
+      "title_en": "Cenovus: 3 Key Takeaways for Long-Term Investors",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-24 | 05:00 AM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/23/cenovus-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
       "symbol": "SPCX",
       "exchange": "NASDAQ",
       "title": "استعادت شركة SpaceX للتو مركبة فضائية كاملة للمرة الأولى. إليك ما أعتقد أنه يستحق السهم.",
@@ -7240,66 +7300,6 @@
       "publisher": "GlobeNewswire Inc.",
       "published_at": "2026-12-24 | 02:17 AM",
       "link": "https://www.globenewswire.com/news-release/2026/12/23/3427175/0/en/montage-international-announces-plans-to-expand-its-portfolio-with-acquisition-of-luxury-wellness-brand-sensei.html"
-    },
-    {
-      "symbol": "BE",
-      "exchange": "",
-      "title": "يمكن أن يكون مخزون طاقة الذكاء الاصطناعي هذا بمثابة تذكرتك إلى حالة المليونير",
-      "title_en": "This AI Power Stock Could Be Your Ticket to Millionaire Status",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-24 | 02:14 AM",
-      "link": "https://www.fool.com/investing/2026/12/23/this-ai-power-stock-could-be-your-ticket-to-millionaire-status/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "SKHY",
-      "exchange": "NASDAQ",
-      "title": "تقول SK Hynix أن ذاكرتها AI قد بيعت لمدة 3 سنوات. وإليك كيف يمكن للمستثمرين الأمريكيين شراء الأسهم فعليًا.",
-      "title_en": "SK Hynix Says Its AI Memory Is Sold Out for 3 Years. Here's How U.S. Investors Can Actually Buy the Stock.",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-24 | 02:14 AM",
-      "link": "https://www.fool.com/investing/2026/12/23/sk-hynix-says-its-ai-memory-is-sold-out-for-3-years-here-s-how-u-s-investors-can-actually-buy-the-stock/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "SGHC",
-      "exchange": "",
-      "title": "ما أكده المسؤولون التنفيذيون في Super Group في آخر مكالمة للأرباح",
-      "title_en": "What Super Group's Executives Emphasized on the Latest Earnings Call",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-24 | 02:10 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/23/what-super-group-s-executives-emphasized-on-the-latest-earnings-call/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "DXLG",
-      "exchange": "NASDAQ",
-      "title": "يستمر مجلس إدارة مجموعة Destination XL في التوصية بعدم دمج FullBeauty",
-      "title_en": "Destination XL Group Board Continues to Recommend Against FullBeauty Merger",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-24 | 02:01 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/23/3427174/0/en/destination-xl-group-board-continues-to-recommend-against-fullbeauty-merger.html"
-    },
-    {
-      "symbol": "NVDA",
-      "exchange": "NASDAQ",
-      "title": "سوق الأسهم اليوم، 23 ديسمبر: ارتفاع Nvidia بعد تقارير عن طلب شرائح SpaceX بقيمة 250 مليار دولار",
-      "title_en": "Stock Market Today, Dec. 23: Nvidia Rises on Reports of $250 Billion SpaceX Chip Order",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-24 | 01:50 AM",
-      "link": "https://www.fool.com/coverage/stock-market-today/2026/12/23/stock-market-today-dec-23-nvidia-rises-on-reports-of-usd250-billion-spacex-chip-order/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "ANET",
-      "exchange": "",
-      "title": "Arista Networks vs. IBM: ما هو السهم الأفضل للشراء لعام 2027؟",
-      "title_en": "Arista Networks vs. IBM: Which Stock Is a Better Buy for 2027?",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-24 | 01:50 AM",
-      "link": "https://www.fool.com/coverage/better-buy/2026/12/23/arista-networks-vs-ibm-which-stock-is-a-better-buy-for-2027/?source=iedfolrf0000001"
     }
   ],
   "ipos": [
