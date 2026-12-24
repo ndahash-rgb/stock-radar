@@ -7,21 +7,21 @@
   },
   "date": "2026-12-25",
   "ny_date": "2026-12-24",
-  "updated_at": "2026-12-25 | 02:01:23 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
-  "updated_ts": 1798153286,
+  "updated_at": "2026-12-25 | 02:16:26 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "updated_ts": 1798154214,
   "stale_warn_after_sec": 600,
   "session_code": "closed",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "source_health": {
     "finviz_elite": {
       "status": "ok",
-      "ok": 7,
+      "ok": 10,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
       "status": "ok",
-      "ok": 2,
+      "ok": 4,
       "err": 0,
       "last_error": ""
     },
@@ -58,7 +58,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "02:01:26 AM",
+    "updated_at": "02:16:30 AM",
     "session_code": "closed",
     "source": "Finviz Elite + TradingView Live",
     "bullish": [
@@ -8032,7 +8032,7 @@
   ],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.2",
-    "updated_at": "2026-12-25 | 02:01:23 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+    "updated_at": "2026-12-25 | 02:16:26 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -8058,13 +8058,13 @@
     "source_health": {
       "finviz_elite": {
         "status": "ok",
-        "ok": 7,
+        "ok": 10,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
         "status": "ok",
-        "ok": 2,
+        "ok": 4,
         "err": 0,
         "last_error": ""
       },
@@ -8262,6 +8262,126 @@
   },
   "news": [
     {
+      "symbol": "PARR",
+      "exchange": "",
+      "title": "3 رؤى حول ربحية شركة Par Pacific من أحدث مكالمة أرباح لها",
+      "title_en": "3 Insights Into Par Pacific's Profitability From It's Latest Earnings Call",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-25 | 01:45 AM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/24/3-insights-into-par-pacific-s-profitability-from-it-s-latest-earnings-call/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "CAT",
+      "exchange": "NYSE",
+      "title": "تشجع كابلان فوكس مستثمري شركة Caterpillar Inc. (رمزها في بورصة نيويورك: CAT) الذين تكبدوا خسائر على الاتصال بالشركة قبل 19 فبراير 2027",
+      "title_en": "Kaplan Fox Encourages Investors of Caterpillar Inc. (NYSE: CAT) Who Suffered Losses to Contact the Firm Before February 19, 2027",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-25 | 01:45 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/24/3427359/1020/en/kaplan-fox-encourages-investors-of-caterpillar-inc-nyse-cat-who-suffered-losses-to-contact-the-firm-before-february-19-2027.html"
+    },
+    {
+      "symbol": "MU",
+      "exchange": "NASDAQ",
+      "title": "سيصل حجم سوق محركات الأقراص ذات الحالة الثابتة للمؤسسات إلى 37.1 مليار دولار أمريكي بحلول عام 2033 بمعدل نمو سنوي مركب يبلغ 10.4%، مدفوعًا بالذكاء الاصطناعي والطلب على مراكز البيانات السحابية - أبحاث السوق المعتمدة",
+      "title_en": "Enterprise SSD Market Size to Reach USD 37.1 Billion by 2033 at a 10.4% CAGR, Driven by AI and Cloud Data Center Demand - Verified Market Research®",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-25 | 01:34 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/24/3427358/0/en/enterprise-ssd-market-size-to-reach-usd-37-1-billion-by-2033-at-a-10-4-cagr-driven-by-ai-and-cloud-data-center-demand-verified-market-research.html"
+    },
+    {
+      "symbol": "AXP",
+      "exchange": "",
+      "title": "أسهم أمريكان إكسبريس: هل ترتفع معدلات تأخر سداد بطاقات الائتمان؟",
+      "title_en": "American Express Stock: Are Credit Card Delinquencies Rising?",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-25 | 01:30 AM",
+      "link": "https://www.fool.com/investing/2026/12/24/american-express-stock-are-credit-card-delinquencies-rising/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "TSQ",
+      "exchange": "NYSE",
+      "title": "هل لا يزال نمو Townsquare Media يسير على الطريق الصحيح؟ 3 الوجبات السريعة الأرباح",
+      "title_en": "Is Townsquare Media's Growth Still on Track? 3 Earnings Takeaways",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-25 | 01:30 AM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/24/is-townsquare-media-s-growth-still-on-track-3-earnings-takeaways/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "ALHC",
+      "exchange": "NASDAQ",
+      "title": "تشجع كابلان فوكس المستثمرين في شركة Alignment Healthcare, Inc. (NASDAQ: ALHC) الذين تكبدوا خسائر على الاتصال بالشركة قبل 19 فبراير 2027",
+      "title_en": "Kaplan Fox Encourages Investors of Alignment Healthcare, Inc. (NASDAQ: ALHC) Who Suffered Losses to Contact the Firm Before February 19, 2027",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-25 | 01:30 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/24/3427356/1020/en/kaplan-fox-encourages-investors-of-alignment-healthcare-inc-nasdaq-alhc-who-suffered-losses-to-contact-the-firm-before-february-19-2027.html"
+    },
+    {
+      "symbol": "IBIT",
+      "exchange": "",
+      "title": "سوق العملات المشفرة اليوم، 24 ديسمبر: صعود عملة البيتكوين والإيثريوم وسولانا مع انتشار التفاؤل بالعطلة في وول ستريت إلى العملات المشفرة",
+      "title_en": "Crypto Market Today, Dec. 24: Bitcoin, Ethereum, and Solana Climb as Wall Street's Holiday Optimism Spills Into Crypto",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-25 | 01:21 AM",
+      "link": "https://www.fool.com/coverage/stock-market-today/2026/12/24/crypto-market-today-dec-24-bitcoin-ethereum-and-solana-climb-as-wall-street-s-holiday-optimism-spills-into-crypto/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "MRNA",
+      "exchange": "NASDAQ",
+      "title": "أعلن الرئيس التنفيذي لشركة Moderna Stéphane Bancel للتو عن أخبار رائعة للمستثمرين",
+      "title_en": "Moderna CEO Stéphane Bancel Just Announced Great News for Investors",
+      "sentiment": "negative",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-25 | 01:15 AM",
+      "link": "https://www.fool.com/investing/2026/12/24/moderna-ceo-stephane-bancel-just-announced-great-news-for-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "GXO",
+      "exchange": "",
+      "title": "ربع، ثلاثة أدلة: ما تكشفه أرباح GXO Logistics",
+      "title_en": "One Quarter, Three Clues: What GXO Logistics' Earnings Reveal",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-25 | 01:15 AM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/24/one-quarter-three-clues-what-gxo-logistics-earnings-reveal/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "RIOT",
+      "exchange": "",
+      "title": "3 إشارات مهمة من إعلان أرباح شركة Riot الأخير",
+      "title_en": "3 Important Signals From Riot's Latest Earnings Call",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-25 | 01:15 AM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/24/3-important-signals-from-riot-s-latest-earnings-call/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "TBLA",
+      "exchange": "NASDAQ",
+      "title": "ما يقوله الربع الأخير من تبولة عن مستقبلها",
+      "title_en": "What Taboola's Latest Quarter Says About Its Future",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-25 | 01:10 AM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/24/what-taboola-s-latest-quarter-says-about-its-future/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "NVDA",
+      "exchange": "NASDAQ",
+      "title": "سوق الأسهم اليوم، 24 ديسمبر: ارتفاع أسهم Nvidia حيث تفيد التقارير أن SpaceX تخطط لإنفاق 250 مليار دولار على شرائح الذكاء الاصطناعي",
+      "title_en": "Stock Market Today, Dec. 24: Nvidia Stock Climbs as SpaceX Reportedly Plans $250 Billion AI Chip Spending Spree",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-25 | 01:04 AM",
+      "link": "https://www.fool.com/coverage/stock-market-today/2026/12/24/stock-market-today-dec-24-nvidia-stock-climbs-as-spacex-reportedly-plans-usd250-billion-ai-chip-spending-spree/?source=iedfolrf0000001"
+    },
+    {
       "symbol": "MDLN",
       "exchange": "NASDAQ",
       "title": "إشعار المساهمين في MDLN: تم تنبيه مستثمري شركة Medline Inc. إلى الموعد النهائي للمدعي الرئيسي في 25 يناير 2027 في دعوى جماعية للاحتيال في الأوراق المالية - HBSS",
@@ -8390,126 +8510,6 @@
       "publisher": "GlobeNewswire Inc.",
       "published_at": "2026-12-25 | 12:13 AM",
       "link": "https://www.globenewswire.com/news-release/2026/12/24/3427351/673/en/intc-deadline-rosen-a-trusted-and-leading-law-firm-encourages-intel-corporation-investors-to-secure-counsel-before-important-deadline-in-securities-class-action-lawsuit-intc.html"
-    },
-    {
-      "symbol": "UEC",
-      "exchange": "",
-      "title": "يقوم Greenridge Exploration بإغلاق التمويل المتدفق",
-      "title_en": "Greenridge Exploration Closes Flow-Through Financing",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-25 | 12:05 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/24/3427350/0/en/greenridge-exploration-closes-flow-through-financing.html"
-    },
-    {
-      "symbol": "TSM",
-      "exchange": "",
-      "title": "ليس نفيديا. ليس من برودكوم. يتم دفع هذا السهم في كلتا الحالتين في حرب شرائح الذكاء الاصطناعي.",
-      "title_en": "Not Nvidia. Not Broadcom. This Stock Gets Paid Either Way in the AI Chip War.",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-25 | 12:00 AM",
-      "link": "https://www.fool.com/investing/2026/12/24/not-nvidia-not-broadcom-this-stock-gets-paid-either-way-in-the-ai-chip-war/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "MU",
-      "exchange": "NASDAQ",
-      "title": "كشفت ميكرون للتو عن سبب استمرار نقص ذاكرة الذكاء الاصطناعي لفترة أطول من المتوقع",
-      "title_en": "Micron Just Revealed Why the AI Memory Shortage Could Last Longer Than Expected",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-25 | 12:00 AM",
-      "link": "https://www.fool.com/investing/2026/12/24/micron-just-revealed-why-the-ai-memory-shortage-could-last-longer-than-expected/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "AAPL",
-      "exchange": "NASDAQ",
-      "title": "طريقة Apple الجديدة للدفع مقابل iPhone يمكن أن تحافظ على الترقيات القادمة في عام 2027",
-      "title_en": "Apple's New Way to Pay for an iPhone Could Keep Upgrades Coming in 2027",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-25 | 12:00 AM",
-      "link": "https://www.fool.com/investing/2026/12/24/apple-s-new-way-to-pay-for-an-iphone-could-keep-upgrades-coming-in-2027/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "MLCO",
-      "exchange": "NASDAQ",
-      "title": "القصة وراء أرباح ميلكو الأخيرة: 3 وجبات سريعة",
-      "title_en": "The Story Behind Melco's Latest Earnings: 3 Takeaways",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-25 | 12:00 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/24/melco-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "BAFN",
-      "exchange": "NASDAQ",
-      "title": "تعلن شركة BayFirst Financial Corp. عن المنح التحفيزية بموجب قاعدة الإدراج في بورصة ناسداك رقم 5635(ج)(4)",
-      "title_en": "BayFirst Financial Corp. Announces Inducement Grants Under Nasdaq Listing Rule 5635(c)(4)",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-25 | 12:00 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/24/3427349/0/en/bayfirst-financial-corp-announces-inducement-grants-under-nasdaq-listing-rule-5635-c-4.html"
-    },
-    {
-      "symbol": "NYAX",
-      "exchange": "",
-      "title": "\"ناياكس\" تعلن النتائج الأولية لطرح الأوراق المالية في إسرائيل للمستثمرين المؤهلين",
-      "title_en": "Nayax Announces Preliminary Results of Notes Offering in Israel to Qualified Investors",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-24 | 11:53 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/24/3427346/0/en/nayax-announces-preliminary-results-of-notes-offering-in-israel-to-qualified-investors.html"
-    },
-    {
-      "symbol": "INOD",
-      "exchange": "",
-      "title": "روزن، مستشار المستثمرين العالمي، يشجع مستثمري شركة Innodata Inc. على الحصول على المشورة قبل الموعد النهائي المهم في الدعوى الجماعية للأوراق المالية - INOD",
-      "title_en": "ROSEN, GLOBAL INVESTOR COUNSEL, Encourages Innodata Inc. Investors to Secure Counsel Before Important Deadline in Securities Class Action Lawsuit - INOD",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-24 | 11:46 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/24/3427345/673/en/rosen-global-investor-counsel-encourages-innodata-inc-investors-to-secure-counsel-before-important-deadline-in-securities-class-action-lawsuit-inod.html"
-    },
-    {
-      "symbol": "ARCB",
-      "exchange": "",
-      "title": "3 أشياء تكشفها أرباح ArcBest عن الفصل التالي",
-      "title_en": "3 Things ArcBest's Earnings Reveal About Its Next Chapter",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-24 | 11:45 PM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/24/3-things-arcbest-s-earnings-reveal-about-its-next-chapter/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "SPCX",
-      "exchange": "NASDAQ",
-      "title": "التنبؤ: استثمار بقيمة 10000 دولار أمريكي في SpaceX الآن سيكون ذا قيمة كبيرة بحلول نهاية عام 2027 إذا أضاف 20 جيجاوات من القدرة الحاسوبية",
-      "title_en": "Prediction: A $10,000 Investment in SpaceX Made Now Would Be Worth This Much by the End of 2027 if It Adds 20 Gigawatts of Compute Capacity",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-24 | 11:45 PM",
-      "link": "https://www.fool.com/investing/2026/12/24/prediction-a-usd10-000-investment-in-spacex-made-now-would-be-worth-this-much-by-year-end-if-it-adds-20-gigawatts-of-compute-capacity/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "KO",
-      "exchange": "NYSE",
-      "title": "الأسهم الموزعة للأرباح النهائية لعام 2027",
-      "title_en": "The Ultimate Set-It-and-Forget-It Dividend Stock for 2027",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-24 | 11:30 PM",
-      "link": "https://www.fool.com/investing/2026/12/24/the-ultimate-set-it-and-forget-it-dividend-stock-for-2027/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "BUR",
-      "exchange": "NYSE",
-      "title": "ما الذي تغير في بورفورد كابيتال الربع الأخير؟ 3 الوجبات السريعة الرئيسية",
-      "title_en": "What Changed at Burford Capital Last Quarter? 3 Key Takeaways",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-24 | 11:30 PM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/24/what-changed-at-burford-capital-last-quarter-3-key-takeaways/?source=iedfolrf0000001"
     }
   ],
   "ipos": [
