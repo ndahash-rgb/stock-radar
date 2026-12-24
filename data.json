@@ -7,21 +7,21 @@
   },
   "date": "2026-12-24",
   "ny_date": "2026-12-23",
-  "updated_at": "2026-12-24 | 05:16:21 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
-  "updated_ts": 1798078585,
+  "updated_at": "2026-12-24 | 05:31:25 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "updated_ts": 1798079507,
   "stale_warn_after_sec": 600,
   "session_code": "closed",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "source_health": {
     "finviz_elite": {
       "status": "ok",
-      "ok": 7,
+      "ok": 10,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
       "status": "ok",
-      "ok": 2,
+      "ok": 4,
       "err": 0,
       "last_error": ""
     },
@@ -58,7 +58,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "05:16:25 AM",
+    "updated_at": "05:31:28 AM",
     "session_code": "closed",
     "source": "Finviz Elite + TradingView Live",
     "bullish": [
@@ -6822,7 +6822,7 @@
   ],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.2",
-    "updated_at": "2026-12-24 | 05:16:21 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+    "updated_at": "2026-12-24 | 05:31:25 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -6848,13 +6848,13 @@
     "source_health": {
       "finviz_elite": {
         "status": "ok",
-        "ok": 7,
+        "ok": 10,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
         "status": "ok",
-        "ok": 2,
+        "ok": 4,
         "err": 0,
         "last_error": ""
       },
@@ -7092,6 +7092,16 @@
       "link": "https://www.fool.com/investing/2026/12/23/why-vera-therapeutics-stock-crushed-it-today/?source=iedfolrf0000001"
     },
     {
+      "symbol": "GOOG",
+      "exchange": "NASDAQ",
+      "title": "ROSEN، شركة محاماة طويلة الأمد، تشجع شركة Alphabet Inc. المستثمرين على تأمين المشورة في دعوى جماعية للأوراق المالية - GOOGL، GOOG، GOOGM، GOOGN",
+      "title_en": "ROSEN, A LONGSTANDING LAW FIRM, Encourages Alphabet Inc. Investors to Secure Counsel in Securities Class Action – GOOGL, GOOG, GOOGM, GOOGN",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-24 | 04:02 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/24/3427186/673/en/rosen-a-longstanding-law-firm-encourages-alphabet-inc-investors-to-secure-counsel-in-securities-class-action-googl-goog-googm-googn.html"
+    },
+    {
       "symbol": "AADX",
       "exchange": "NYSE",
       "title": "تعلن شركة Gainey McKenna & Egleston عن رفع دعوى قضائية جماعية ضد شركة Applied Aerospace & Defense, Inc. (AADX)",
@@ -7290,16 +7300,6 @@
       "publisher": "The Motley Fool",
       "published_at": "2026-12-24 | 01:50 AM",
       "link": "https://www.fool.com/coverage/better-buy/2026/12/23/arista-networks-vs-ibm-which-stock-is-a-better-buy-for-2027/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "UNM",
-      "exchange": "",
-      "title": "أحدث مكالمة ربع سنوية لـ Unum: 3 تفاصيل مهمة",
-      "title_en": "Unum's Latest Quarterly Call: 3 Important Details",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-24 | 01:50 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/23/unum-s-latest-quarterly-call-3-important-details/?source=iedfolrf0000001"
     }
   ],
   "ipos": [
