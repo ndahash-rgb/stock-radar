@@ -7,21 +7,21 @@
   },
   "date": "2026-12-24",
   "ny_date": "2026-12-24",
-  "updated_at": "2026-12-24 | 09:50:33 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
-  "updated_ts": 1798095036,
+  "updated_at": "2026-12-24 | 10:05:36 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "updated_ts": 1798095956,
   "stale_warn_after_sec": 600,
   "session_code": "closed",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "source_health": {
     "finviz_elite": {
       "status": "ok",
-      "ok": 7,
+      "ok": 10,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
       "status": "ok",
-      "ok": 2,
+      "ok": 4,
       "err": 0,
       "last_error": ""
     },
@@ -58,7 +58,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "09:50:36 AM",
+    "updated_at": "10:05:40 AM",
     "session_code": "closed",
     "source": "Finviz Elite + TradingView Live",
     "bullish": [
@@ -6822,7 +6822,7 @@
   ],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.2",
-    "updated_at": "2026-12-24 | 09:50:33 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+    "updated_at": "2026-12-24 | 10:05:36 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -6848,13 +6848,13 @@
     "source_health": {
       "finviz_elite": {
         "status": "ok",
-        "ok": 7,
+        "ok": 10,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
         "status": "ok",
-        "ok": 2,
+        "ok": 4,
         "err": 0,
         "last_error": ""
       },
@@ -6978,6 +6978,36 @@
     "near_misses": []
   },
   "news": [
+    {
+      "symbol": "MFG",
+      "exchange": "",
+      "title": "المعاملات في الأسهم الخاصة",
+      "title_en": "Transaction in Own Shares",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-24 | 10:00 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/24/3427199/0/en/transaction-in-own-shares.html"
+    },
+    {
+      "symbol": "NFLX",
+      "exchange": "NASDAQ",
+      "title": "4 أسباب تجعل Netflix الرابح الأكبر في عام 2027",
+      "title_en": "4 Reasons Netflix Could Be a Big Winner in 2027",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-24 | 09:29 AM",
+      "link": "https://www.fool.com/investing/2026/12/24/4-reasons-netflix-could-be-a-big-winner-in-2027/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "GOOG",
+      "exchange": "NASDAQ",
+      "title": "رقم واحد يخبرني أن أسهم شركة Alphabet لم تكن رخيصة إلى هذا الحد من قبل. ولكن هناك صيد.",
+      "title_en": "1 Number Tells Me Alphabet's Stock Has Never Been This Cheap Before. But There's a Catch.",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-24 | 09:29 AM",
+      "link": "https://www.fool.com/investing/2026/12/24/1-number-tells-me-alphabets-stock-has-never-been-this-cheap-before-but-there-s-a-catch/?source=iedfolrf0000001"
+    },
     {
       "symbol": "AMZN",
       "exchange": "NASDAQ",
@@ -7197,36 +7227,6 @@
       "publisher": "The Motley Fool",
       "published_at": "2026-12-24 | 05:38 AM",
       "link": "https://www.fool.com/earnings/takeaways/2026/12/23/3-key-takeaways-investors-should-know-about-outfront-media-stock/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "HAS",
-      "exchange": "",
-      "title": "حجم سوق المقتنيات العالمية سيصل إلى 535.53 مليار دولار أمريكي بحلول عام 2033 بمعدل نمو سنوي مركب 6.94%، مدفوعًا بالطلب على العناصر النادرة والمحدودة الإصدار - Verified Market Research®",
-      "title_en": "Global Collectibles Market Size to Reach USD 535.53 Billion by 2033 at a 6.94% CAGR, Driven by Demand for Rare and Limited-Edition Items - Verified Market Research®",
-      "sentiment": "positive",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-24 | 05:28 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/24/3427190/0/en/global-collectibles-market-size-to-reach-usd-535-53-billion-by-2033-at-a-6-94-cagr-driven-by-demand-for-rare-and-limited-edition-items-verified-market-research.html"
-    },
-    {
-      "symbol": "LIVN",
-      "exchange": "",
-      "title": "3 نقاط رئيسية من إعلان أرباح LivaNova للربع الثالث",
-      "title_en": "3 Key Takeaways From LivaNova's Q3 Earnings Call",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-24 | 05:21 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/23/livanova-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "BE",
-      "exchange": "",
-      "title": "Bloom Energy مقابل Plug Power: ما هو مخزون خلايا الوقود الأفضل للشراء لعام 2027؟",
-      "title_en": "Bloom Energy vs. Plug Power: Which Fuel Cell Stock Is the Better Buy for 2027?",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-24 | 05:15 AM",
-      "link": "https://www.fool.com/investing/2026/12/23/bloom-energy-vs-plug-power-which-fuel-cell-stock-is-the-better-buy-for-2027/?source=iedfolrf0000001"
     }
   ],
   "ipos": [
