@@ -7,21 +7,21 @@
   },
   "date": "2026-12-24",
   "ny_date": "2026-12-23",
-  "updated_at": "2026-12-24 | 06:47:44 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
-  "updated_ts": 1798084067,
+  "updated_at": "2026-12-24 | 07:02:48 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "updated_ts": 1798084994,
   "stale_warn_after_sec": 600,
   "session_code": "closed",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "source_health": {
     "finviz_elite": {
       "status": "ok",
-      "ok": 7,
+      "ok": 10,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
       "status": "ok",
-      "ok": 2,
+      "ok": 4,
       "err": 0,
       "last_error": ""
     },
@@ -58,7 +58,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "06:47:47 AM",
+    "updated_at": "07:02:51 AM",
     "session_code": "closed",
     "source": "Finviz Elite + TradingView Live",
     "bullish": [
@@ -6822,7 +6822,7 @@
   ],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.2",
-    "updated_at": "2026-12-24 | 06:47:44 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+    "updated_at": "2026-12-24 | 07:02:48 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -6848,13 +6848,13 @@
     "source_health": {
       "finviz_elite": {
         "status": "ok",
-        "ok": 7,
+        "ok": 10,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
         "status": "ok",
-        "ok": 2,
+        "ok": 4,
         "err": 0,
         "last_error": ""
       },
@@ -7052,6 +7052,76 @@
   },
   "news": [
     {
+      "symbol": "CGAU",
+      "exchange": "",
+      "title": "تعلن شركة Liberty Gold عن استثمارات استراتيجية بقيمة 32 مليون دولار أمريكي وتعيين شركة Macquarie كمرتب رئيسي للديون لمرفق تمويل المشروع بقيمة 300 مليون دولار أمريكي",
+      "title_en": "Liberty Gold Announces US$32 Million in Strategic Investments and Appointment of Macquarie as Lead Debt Arranger for a US$300 Million Project Finance Facility",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-24 | 06:47 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/24/3427194/0/en/liberty-gold-announces-us-32-million-in-strategic-investments-and-appointment-of-macquarie-as-lead-debt-arranger-for-a-us-300-million-project-finance-facility.html"
+    },
+    {
+      "symbol": "RIVN",
+      "exchange": "",
+      "title": "ريفيان تعلن عن تسليمات الربع الرابع في أوائل يناير هذا هو الرقم الذي سيغير رأيي بشأن السهم.",
+      "title_en": "Rivian Reports Fourth-Quarter Deliveries in Early January. Here's the Number That Would Change My Mind About the Stock.",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-24 | 06:45 AM",
+      "link": "https://www.fool.com/investing/2026/12/23/rivian-reports-fourth-quarter-deliveries-in-early-january-heres-the-number-that-would-change-my-mind-about-the-stock/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "CME",
+      "exchange": "",
+      "title": "CME مقابل PayPal: ما هو السهم الأفضل للشراء لعام 2027؟",
+      "title_en": "CME vs. PayPal: Which Stock Is a Better Buy for 2027?",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-24 | 06:30 AM",
+      "link": "https://www.fool.com/coverage/better-buy/2026/12/23/cme-vs-paypal-which-stock-is-a-better-buy-for-2027/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "SNDK",
+      "exchange": "NASDAQ",
+      "title": "هل سيتم شراء سهم Sandisk بحوالي 70٪ أقل من ذروته في يونيو؟",
+      "title_en": "Is Sandisk Stock a Buy at About 70% Below Its June Peak?",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-24 | 06:30 AM",
+      "link": "https://www.fool.com/investing/2026/12/23/is-sandisk-stock-a-buy-at-about-70-below-its-june-peak/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "PEP",
+      "exchange": "NASDAQ",
+      "title": "PepsiCo vs. Starbucks: ما هو السهم الأفضل للشراء لعام 2027؟",
+      "title_en": "PepsiCo vs. Starbucks: Which Stock Is a Better Buy for 2027?",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-24 | 06:30 AM",
+      "link": "https://www.fool.com/coverage/better-buy/2026/12/23/pepsico-vs-starbucks-which-stock-is-a-better-buy-for-2027/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "AFL",
+      "exchange": "",
+      "title": "سهم Aflac: 3 نصائح رئيسية يجب على المستثمرين معرفتها",
+      "title_en": "Aflac Stock: 3 Key Takeaways Investors Should Know",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-24 | 06:29 AM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/23/aflac-stock-3-key-takeaways-investors-should-know/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "ALL",
+      "exchange": "",
+      "title": "Allstate Stock: 3 نقاط رئيسية يجب على المستثمرين معرفتها",
+      "title_en": "Allstate Stock: 3 Key Takeaways Investors Should Know",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-24 | 06:07 AM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/23/allstate-stock-3-key-takeaways-investors-should-know/?source=iedfolrf0000001"
+    },
+    {
       "symbol": "OUT",
       "exchange": "",
       "title": "3 نقاط أساسية يجب على المستثمرين معرفتها حول مخزون الوسائط في OUTFRONT",
@@ -7230,76 +7300,6 @@
       "publisher": "The Motley Fool",
       "published_at": "2026-12-24 | 03:23 AM",
       "link": "https://www.fool.com/investing/2026/12/23/prediction-here-s-the-micron-stock-price-i-expect-at-the-end-of-2028/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "CTVA",
-      "exchange": "",
-      "title": "تنبيه المستثمر من CTVA: قد يسعى المستثمرون الذين يعانون من خسائر كبيرة إلى قيادة دعوى Corteva الجماعية - قانون RGRD",
-      "title_en": "CTVA INVESTOR ALERT: Corteva, Inc. Investors with Substantial Losses May Seek to Lead the Corteva Class Action Lawsuit – RGRD Law",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-24 | 03:14 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/24/3427182/0/en/ctva-investor-alert-corteva-inc-investors-with-substantial-losses-may-seek-to-lead-the-corteva-class-action-lawsuit-rgrd-law.html"
-    },
-    {
-      "symbol": "HUBG",
-      "exchange": "NASDAQ",
-      "title": "لماذا انخفض سهم Hub Group بنسبة 12٪ تقريبًا اليوم؟",
-      "title_en": "Why Hub Group Stock Dived by Almost 12% Today",
-      "sentiment": "negative",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-24 | 03:11 AM",
-      "link": "https://www.fool.com/investing/2026/12/23/why-hub-group-stock-dived-by-almost-12-today/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "TEX",
-      "exchange": "",
-      "title": "سوق خدمات صيانة وإصلاح وفحص الرافعات سيصل إلى 7.98 مليار دولار أمريكي بحلول عام 2033 بمعدل نمو سنوي مركب 6.08%، مدفوعًا بارتفاع نشاط البناء والبنية التحتية - أبحاث السوق المعتمدة",
-      "title_en": "Crane Maintenance, Repair and Inspection Services Market to Reach USD 7.98 Billion by 2033 at a 6.08% CAGR, Driven by Rising Construction and Infrastructure Activity - Verified Market Research®",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-24 | 03:10 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/24/3427181/0/en/crane-maintenance-repair-and-inspection-services-market-to-reach-usd-7-98-billion-by-2033-at-a-6-08-cagr-driven-by-rising-construction-and-infrastructure-activity-verified-market-r.html"
-    },
-    {
-      "symbol": "ABR",
-      "exchange": "NYSE",
-      "title": "موعد نهائي مهم لـ ABR: تشجع شركة ROSEN، مستشارة المستثمرين الموثوقين، شركة Arbor Realty Trust, Inc. المستثمرين الذين لديهم خسائر تزيد عن 100 ألف دولار أمريكي على الحصول على استشارة قبل الموعد النهائي المهم في 8 يناير في الدعوى الجماعية للأوراق المالية - ABR",
-      "title_en": "ABR IMPORTANT DEADLINE: ROSEN, TRUSTED INVESTOR COUNSEL, Encourages Arbor Realty Trust, Inc. Investors with Losses in Excess of $100K to Secure Counsel Before Important January 8 Deadline in Securities Class Action - ABR",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-24 | 03:06 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/24/3427180/673/en/abr-important-deadline-rosen-trusted-investor-counsel-encourages-arbor-realty-trust-inc-investors-with-losses-in-excess-of-100k-to-secure-counsel-before-important-january-8-deadlin.html"
-    },
-    {
-      "symbol": "NOW",
-      "exchange": "",
-      "title": "روزن، أحد كبار المحامين القضائيين، يشجع مستثمري شركة ServiceNow, Inc. على الحصول على المشورة قبل الموعد النهائي المهم في الدعوى الجماعية للأوراق المالية - الآن",
-      "title_en": "ROSEN, LEADING TRIAL ATTORNEYS, Encourages ServiceNow, Inc. Investors to Secure Counsel Before Important Deadline in Securities Class Action - NOW",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-24 | 02:43 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/23/3427178/673/en/rosen-leading-trial-attorneys-encourages-servicenow-inc-investors-to-secure-counsel-before-important-deadline-in-securities-class-action-now.html"
-    },
-    {
-      "symbol": "MU",
-      "exchange": "NASDAQ",
-      "title": "SK Hynix أو Micron أو Sandisk: ما هو أرخص مخزون ذاكرة؟",
-      "title_en": "SK Hynix, Micron, or Sandisk: Which Is the Cheapest Memory Stock?",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-24 | 02:20 AM",
-      "link": "https://www.fool.com/investing/2026/12/23/sk-hynix-micron-or-sandisk-which-is-the-cheapest-memory-stock/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "RTX",
-      "exchange": "NYSE",
-      "title": "تفتتح NAED برنامجًا جامعيًا عبر الإنترنت لتدريب المهندسين الذين سيعملون على تشغيل الجيل القادم من الأقمار الصناعية على خطوط الخلايا الفضائية الترادفية PV-1 وPV-2",
-      "title_en": "NAED Opens Online University Program to Train the Engineers Who Will Power the Next Generation of Satellites on Its PV-1 and PV-2 Tandem Space Cell Lines",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-24 | 02:20 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/23/3427176/0/en/naed-opens-online-university-program-to-train-the-engineers-who-will-power-the-next-generation-of-satellites-on-its-pv-1-and-pv-2-tandem-space-cell-lines.html"
     }
   ],
   "ipos": [
