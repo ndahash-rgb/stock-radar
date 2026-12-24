@@ -7,21 +7,21 @@
   },
   "date": "2026-12-24",
   "ny_date": "2026-12-24",
-  "updated_at": "2026-12-24 | 10:51:21 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
-  "updated_ts": 1798098684,
+  "updated_at": "2026-12-24 | 11:06:24 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "updated_ts": 1798099604,
   "stale_warn_after_sec": 600,
   "session_code": "closed",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "source_health": {
     "finviz_elite": {
       "status": "ok",
-      "ok": 7,
+      "ok": 10,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
       "status": "ok",
-      "ok": 2,
+      "ok": 4,
       "err": 0,
       "last_error": ""
     },
@@ -58,7 +58,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "10:51:24 AM",
+    "updated_at": "11:06:28 AM",
     "session_code": "closed",
     "source": "Finviz Elite + TradingView Live",
     "bullish": [
@@ -6822,7 +6822,7 @@
   ],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.2",
-    "updated_at": "2026-12-24 | 10:51:21 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+    "updated_at": "2026-12-24 | 11:06:24 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -6848,13 +6848,13 @@
     "source_health": {
       "finviz_elite": {
         "status": "ok",
-        "ok": 7,
+        "ok": 10,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
         "status": "ok",
-        "ok": 2,
+        "ok": 4,
         "err": 0,
         "last_error": ""
       },
@@ -6978,6 +6978,26 @@
     "near_misses": []
   },
   "news": [
+    {
+      "symbol": "LPLA",
+      "exchange": "",
+      "title": "التنبؤ: سينتهي مؤشر S&P 500 عام 2027 عند هذا المستوى (تلميح: أسهم الذكاء الاصطناعي ستقرر ذلك)",
+      "title_en": "Prediction: The S&P 500 Will End 2027 at This Level (Hint: AI Stocks Will Decide It)",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-24 | 10:45 AM",
+      "link": "https://www.fool.com/investing/2026/12/24/prediction-the-s-and-p-500-will-end-2027-at-this-level-hint-ai-stocks-decide-it/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "NVDA",
+      "exchange": "NASDAQ",
+      "title": "هل يمكن أن ينخفض سهم Nvidia حقًا إلى 62 دولارًا للسهم؟",
+      "title_en": "Could Nvidia Stock Really Fall to $62 a Share?",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-24 | 10:17 AM",
+      "link": "https://www.fool.com/investing/2026/12/24/could-nvidia-stock-really-fall-to-62-a-share/?source=iedfolrf0000001"
+    },
     {
       "symbol": "MFG",
       "exchange": "",
@@ -7207,26 +7227,6 @@
       "publisher": "The Motley Fool",
       "published_at": "2026-12-24 | 06:29 AM",
       "link": "https://www.fool.com/earnings/takeaways/2026/12/23/aflac-stock-3-key-takeaways-investors-should-know/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "ALL",
-      "exchange": "",
-      "title": "Allstate Stock: 3 نقاط رئيسية يجب على المستثمرين معرفتها",
-      "title_en": "Allstate Stock: 3 Key Takeaways Investors Should Know",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-24 | 06:07 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/23/allstate-stock-3-key-takeaways-investors-should-know/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "OUT",
-      "exchange": "",
-      "title": "3 نقاط أساسية يجب على المستثمرين معرفتها حول مخزون الوسائط في OUTFRONT",
-      "title_en": "3 Key Takeaways Investors Should Know About OUTFRONT Media Stock",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-24 | 05:38 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/23/3-key-takeaways-investors-should-know-about-outfront-media-stock/?source=iedfolrf0000001"
     }
   ],
   "ipos": [
