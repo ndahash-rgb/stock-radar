@@ -6,22 +6,22 @@
     "above_3_usd_pct": 0.5
   },
   "date": "2026-12-24",
-  "ny_date": "2026-12-23",
-  "updated_at": "2026-12-24 | 07:48:38 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
-  "updated_ts": 1798087722,
+  "ny_date": "2026-12-24",
+  "updated_at": "2026-12-24 | 08:03:42 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "updated_ts": 1798088658,
   "stale_warn_after_sec": 600,
   "session_code": "closed",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "source_health": {
     "finviz_elite": {
       "status": "ok",
-      "ok": 7,
+      "ok": 10,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
       "status": "ok",
-      "ok": 2,
+      "ok": 4,
       "err": 0,
       "last_error": ""
     },
@@ -58,7 +58,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "07:48:41 AM",
+    "updated_at": "08:03:45 AM",
     "session_code": "closed",
     "source": "Finviz Elite + TradingView Live",
     "bullish": [
@@ -6822,7 +6822,7 @@
   ],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.2",
-    "updated_at": "2026-12-24 | 07:48:38 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+    "updated_at": "2026-12-24 | 08:03:42 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -6848,13 +6848,13 @@
     "source_health": {
       "finviz_elite": {
         "status": "ok",
-        "ok": 7,
+        "ok": 10,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
         "status": "ok",
-        "ok": 2,
+        "ok": 4,
         "err": 0,
         "last_error": ""
       },
@@ -6890,49 +6890,49 @@
       }
     },
     "edge_telemetry": {
-      "log_file": "logs/candidates_2026-12-23.jsonl",
-      "total_tracked_today": 976,
+      "log_file": "logs/candidates_2026-12-24.jsonl",
+      "total_tracked_today": 0,
       "naive_top_rvol_now": null,
       "cohorts": [
         {
           "cohort": "🎯 مختارات مساراتك",
-          "count": 18,
-          "n_15m": 18,
-          "avg_15m": -0.17,
-          "n_30m": 18,
-          "avg_30m": 1.12,
-          "n_60m": 18,
-          "avg_60m": 1.88
+          "count": 0,
+          "n_15m": 0,
+          "avg_15m": null,
+          "n_30m": 0,
+          "avg_30m": null,
+          "n_60m": 0,
+          "avg_60m": null
         },
         {
           "cohort": "🤖 مختارات قناص جيميناي",
-          "count": 30,
-          "n_15m": 30,
-          "avg_15m": 2.95,
-          "n_30m": 30,
-          "avg_30m": 5.47,
-          "n_60m": 30,
-          "avg_60m": 5.51
+          "count": 0,
+          "n_15m": 0,
+          "avg_15m": null,
+          "n_30m": 0,
+          "avg_30m": null,
+          "n_60m": 0,
+          "avg_60m": null
         },
         {
           "cohort": "⚡ مرجع أعلى RVOL البسيط",
-          "count": 11,
-          "n_15m": 11,
-          "avg_15m": -2.26,
-          "n_30m": 11,
-          "avg_30m": -3.42,
-          "n_60m": 11,
-          "avg_60m": -2.31
+          "count": 0,
+          "n_15m": 0,
+          "avg_15m": null,
+          "n_30m": 0,
+          "avg_30m": null,
+          "n_60m": 0,
+          "avg_60m": null
         },
         {
           "cohort": "🛡️ المرفوضون بالفلاتر",
-          "count": 934,
-          "n_15m": 921,
-          "avg_15m": -1.33,
-          "n_30m": 911,
-          "avg_30m": -1.79,
-          "n_60m": 880,
-          "avg_60m": -2.4
+          "count": 0,
+          "n_15m": 0,
+          "avg_15m": null,
+          "n_30m": 0,
+          "avg_30m": null,
+          "n_60m": 0,
+          "avg_60m": null
         }
       ],
       "score_buckets": [
@@ -6949,92 +6949,19 @@
           "closed_trades": 1,
           "win_rate_pct": 0.0,
           "avg_trade_pct": -6.24,
-          "fwd_30m_n": 1,
-          "avg_30m_pct": -12.5
+          "fwd_30m_n": 0,
+          "avg_30m_pct": null
         },
         {
           "bucket": "85+ (درجة النخبة A+)",
           "closed_trades": 99,
           "win_rate_pct": 22.2,
           "avg_trade_pct": -0.68,
-          "fwd_30m_n": 53,
-          "avg_30m_pct": 3.0
+          "fwd_30m_n": 0,
+          "avg_30m_pct": null
         }
       ],
-      "filter_audit": [
-        {
-          "reason_code": "low_dollar_vol",
-          "rejected_count": 612,
-          "n_30m": 598,
-          "avg_30m_pct": -2.15,
-          "n_60m": 577,
-          "avg_60m_pct": -2.92,
-          "saved_from_drop_pct": 82.4
-        },
-        {
-          "reason_code": "low_rvol",
-          "rejected_count": 113,
-          "n_30m": 110,
-          "avg_30m_pct": -0.48,
-          "n_60m": 106,
-          "avg_60m_pct": -0.87,
-          "saved_from_drop_pct": 68.2
-        },
-        {
-          "reason_code": "float_missing_or_high",
-          "rejected_count": 66,
-          "n_30m": 65,
-          "avg_30m_pct": -0.71,
-          "n_60m": 63,
-          "avg_60m_pct": -0.51,
-          "saved_from_drop_pct": 75.4
-        },
-        {
-          "reason_code": "gain_out_of_range",
-          "rejected_count": 42,
-          "n_30m": 39,
-          "avg_30m_pct": -1.63,
-          "n_60m": 38,
-          "avg_60m_pct": -2.07,
-          "saved_from_drop_pct": 79.5
-        },
-        {
-          "reason_code": "crowd_tape_gate",
-          "rejected_count": 25,
-          "n_30m": 23,
-          "avg_30m_pct": -0.84,
-          "n_60m": 23,
-          "avg_60m_pct": -2.25,
-          "saved_from_drop_pct": 82.6
-        },
-        {
-          "reason_code": "insufficient_session_bars",
-          "rejected_count": 23,
-          "n_30m": 23,
-          "avg_30m_pct": -2.09,
-          "n_60m": 22,
-          "avg_60m_pct": -2.29,
-          "saved_from_drop_pct": 91.3
-        },
-        {
-          "reason_code": "opening_bell_shield",
-          "rejected_count": 18,
-          "n_30m": 18,
-          "avg_30m_pct": -0.19,
-          "n_60m": 18,
-          "avg_60m_pct": -2.18,
-          "saved_from_drop_pct": 38.9
-        },
-        {
-          "reason_code": "sec_toxic_filing",
-          "rejected_count": 5,
-          "n_30m": 5,
-          "avg_30m_pct": -5.13,
-          "n_60m": 4,
-          "avg_60m_pct": -2.72,
-          "saved_from_drop_pct": 100.0
-        }
-      ]
+      "filter_audit": []
     },
     "funnel": {
       "universe_total": 0,
@@ -7051,6 +6978,116 @@
     "near_misses": []
   },
   "news": [
+    {
+      "symbol": "INTC",
+      "exchange": "NASDAQ",
+      "title": "يقال إن عمالقة التكنولوجيا الصينيين ملتزمون بشراء أكثر من مليوني شريحة إنتل الجديدة. إليك ما أفكر به في السهم الآن.",
+      "title_en": "Chinese Tech Giants Reportedly Committed to Buy Over 2 Million of Intel's New Chips. Here's What I Think of the Stock Now.",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-24 | 07:34 AM",
+      "link": "https://www.fool.com/investing/2026/12/23/chinese-tech-giants-reportedly-committed-to-buy-over-2-million-of-intel-s-new-chips-here-s-what-i-think-of-the-stock-now/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "CRAUY",
+      "exchange": "",
+      "title": "LEPAS L8 PHEV في فئة \"أفضل سيارة هجينة قابلة للشحن\" ضمن جوائز The Independent EV لعام 2027",
+      "title_en": "LEPAS L8 PHEV Meraih Kepujian Tinggi dalam Kategori ‘Best Plug-In Hybrid’ di The Independent EV Awards 2027",
+      "sentiment": "positive",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-24 | 07:27 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/24/3427196/0/ms/lepas-l8-phev-meraih-kepujian-tinggi-dalam-kategori-best-plug-in-hybrid-di-the-independent-ev-awards-2027.html"
+    },
+    {
+      "symbol": "CRAUY",
+      "exchange": "",
+      "title": "تمت الإشادة بسيارة لي باس L8 PHEV بشكل كبير في فئة \"أفضل سيارة هجينة قابلة للشحن\" في \"جوائز السيارات الكهربائية المستقلة لعام 2027\"",
+      "title_en": "レパスL8 PHEV、「インディペンデント EV アワード2027」の「ベスト・プラグイン・ハイブリット」部門において高く評価される",
+      "sentiment": "positive",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-24 | 07:27 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/24/3427196/0/ja/%E3%83%AC%E3%83%91%E3%82%B9l8-phev-%E3%82%A4%E3%83%B3%E3%83%87%E3%82%A3%E3%83%9A%E3%83%B3%E3%83%87%E3%83%B3%E3%83%88-ev-%E3%82%A2%E3%83%AF%E3%83%BC%E3%83%892027-%E3%81%AE-%E3%83%99%E3%82%B9%E3%83%88-%E3%83%97%E3%83%A9%E3%82%B0%E3%82%A4%E3%83%B3-%E3%83%8F%E3%82%A4%E3%83%96%E3%83%AA%E3%83%83%E3%83%88-%E9%83%A8%E9%96%80%E3%81%AB%E3%81%8A%E3%81%84%E3%81%A6%E9%AB%98%E3%81%8F%E8%A9%95%E4%BE%A1%E3%81%95%E3%82%8C%E3%82%8B.html"
+    },
+    {
+      "symbol": "CRAUY",
+      "exchange": "",
+      "title": "레파스 L8 PHEV، '2027 أفضل سيارات الدفع الرباعي' أفضل ما في الأمر هذا هو",
+      "title_en": "레파스 L8 PHEV, ‘2027 인디펜던트 전기차 어워즈’ 최우수 플러그인 하이브리드 부문 우수상 수상",
+      "sentiment": "positive",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-24 | 07:27 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/24/3427196/0/ko/%EB%A0%88%ED%8C%8C%EC%8A%A4-l8-phev-2027-%EC%9D%B8%EB%94%94%ED%8E%9C%EB%8D%98%ED%8A%B8-%EC%A0%84%EA%B8%B0%EC%B0%A8-%EC%96%B4%EC%9B%8C%EC%A6%88-%EC%B5%9C%EC%9A%B0%EC%88%98-%ED%94%8C%EB%9F%AC%EA%B7%B8%EC%9D%B8-%ED%95%98%EC%9D%B4%EB%B8%8C%EB%A6%AC%EB%93%9C-%EB%B6%80%EB%AC%B8-%EC%9A%B0%EC%88%98%EC%83%81-%EC%88%98%EC%83%81.html"
+    },
+    {
+      "symbol": "CRAUY",
+      "exchange": "",
+      "title": "حصلت LEPAS L8 PHEV على تنويه خاص في فئة \"أفضل هجين\" من جوائز The Independent EV Awards 2027",
+      "title_en": "LEPAS L8 PHEV recibe una mención especial en la categoría “Mejor híbrido enchufable” de los premios The Independent EV Awards 2027",
+      "sentiment": "positive",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-24 | 07:27 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/24/3427196/0/es/lepas-l8-phev-recibe-una-menci%C3%B3n-especial-en-la-categor%C3%ADa-mejor-h%C3%ADbrido-enchufable-de-los-premios-the-independent-ev-awards-2027.html"
+    },
+    {
+      "symbol": "CRAUY",
+      "exchange": "",
+      "title": "نموذج LEPAS L8 PHEV يشرح لك فئة منتجات \"المركبة الهجينة التي تعمل بالهجين أفضل\" سن 2027",
+      "title_en": "דגם LEPAS L8 PHEV זכה לציון לשבח בקטגוריית \"הרכב ההיברידי הנטען הטוב ביותר\" בפרסי הרכב החשמלי של העיתון האינדפנדנט לשנת 2027",
+      "sentiment": "positive",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-24 | 07:27 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/24/3427196/0/he/%D7%93%D7%92%D7%9D-lepas-l8-phev-%D7%96%D7%9B%D7%94-%D7%9C%D7%A6%D7%99%D7%95%D7%9F-%D7%9C%D7%A9%D7%91%D7%97-%D7%91%D7%A7%D7%98%D7%92%D7%95%D7%A8%D7%99%D7%99%D7%AA-%D7%94%D7%A8%D7%9B%D7%91-%D7%94%D7%94%D7%99%D7%91%D7%A8%D7%99%D7%93%D7%99-%D7%94%D7%A0%D7%98%D7%A2%D7%9F-%D7%94%D7%98%D7%95%D7%91-%D7%91%D7%99%D7%95%D7%AA%D7%A8-%D7%91%D7%A4%D7%A8%D7%A1%D7%99-%D7%94%D7%A8%D7%9B%D7%91-%D7%94%D7%97%D7%A9%D7%9E%D7%9C%D7%99-%D7%A9%D7%9C-%D7%94%D7%A2%D7%99%D7%AA%D7%95%D7%9F-%D7%94%D7%90%D7%99%D7%A0%D7%93%D7%A4%D7%A0%D7%93%D7%A0%D7%98-%D7%9C%D7%A9%D7%A0%D7%AA-2027.html"
+    },
+    {
+      "symbol": "CRAUY",
+      "exchange": "",
+      "title": "حصلت سيارة LEPAS L8 PHEV على إشارة خاصة في الفئة «أفضل سيارة هجينة قابلة لإعادة الشحن» خلال جوائز السيارات الكهربائية المستقلة لعام 2027",
+      "title_en": "Le LEPAS L8 PHEV reçoit une mention spéciale dans la catégorie « Meilleur hybride rechargeable » lors des Independent EV Awards 2027",
+      "sentiment": "positive",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-24 | 07:27 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/24/3427196/0/fr/le-lepas-l8-phev-re%C3%A7oit-une-mention-sp%C3%A9ciale-dans-la-cat%C3%A9gorie-meilleur-hybride-rechargeable-lors-des-independent-ev-awards-2027.html"
+    },
+    {
+      "symbol": "CRAUY",
+      "exchange": "",
+      "title": "أفضل سيارة LEPAS L8 PHEV \"الجائزة الكبرى لهذا العام هي جوائز EV المستقلة 2027\"",
+      "title_en": "LEPAS L8 PHEV ได้รับคำชื่นชมเป็นพิเศษในสาขา \"รถยนต์ปลั๊กอินไฮบริดยอดเยี่ยม\" จาก The Independent EV Awards 2027",
+      "sentiment": "positive",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-24 | 07:27 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/24/3427196/0/th/lepas-l8-phev-%E0%B9%84%E0%B8%94%E0%B9%89%E0%B8%A3%E0%B8%B1%E0%B8%9A%E0%B8%84%E0%B8%B3%E0%B8%8A%E0%B8%B7%E0%B9%88%E0%B8%99%E0%B8%8A%E0%B8%A1%E0%B9%80%E0%B8%9B%E0%B9%87%E0%B8%99%E0%B8%9E%E0%B8%B4%E0%B9%80%E0%B8%A8%E0%B8%A9%E0%B9%83%E0%B8%99%E0%B8%AA%E0%B8%B2%E0%B8%82%E0%B8%B2-%E0%B8%A3%E0%B8%96%E0%B8%A2%E0%B8%99%E0%B8%95%E0%B9%8C%E0%B8%9B%E0%B8%A5%E0%B8%B1%E0%B9%8A%E0%B8%81%E0%B8%AD%E0%B8%B4%E0%B8%99%E0%B9%84%E0%B8%AE%E0%B8%9A%E0%B8%A3%E0%B8%B4%E0%B8%94%E0%B8%A2%E0%B8%AD%E0%B8%94%E0%B9%80%E0%B8%A2%E0%B8%B5%E0%B9%88%E0%B8%A2%E0%B8%A1-%E0%B8%88%E0%B8%B2%E0%B8%81-the-independent-ev-awards-2027.html"
+    },
+    {
+      "symbol": "CRAUY",
+      "exchange": "",
+      "title": "LEPAS L8 PHEV تم تقييمه في فئة \"Plug-In Hybrid Terbaik\" في جوائز The Independent EV 2027",
+      "title_en": "LEPAS L8 PHEV Mendapat Apresiasi Tinggi dalam Kategori ‘Plug-In Hybrid Terbaik’ pada The Independent EV Awards 2027",
+      "sentiment": "positive",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-24 | 07:27 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/24/3427196/0/id/lepas-l8-phev-mendapat-apresiasi-tinggi-dalam-kategori-plug-in-hybrid-terbaik-pada-the-independent-ev-awards-2027.html"
+    },
+    {
+      "symbol": "CRAUY",
+      "exchange": "",
+      "title": "حصلت LEPAS L8 PHEV على جوائز EV المستقلة لعام 2027 وهي إحدى أفضل السيارات الهجينة في فئة \"أفضل سيارة هجينة قابلة للشحن\"",
+      "title_en": "Der LEPAS L8 PHEV erhält bei den Independent EV Awards 2027 eine besondere Auszeichnung in der Kategorie „Best Plug-In Hybrid“",
+      "sentiment": "positive",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-24 | 07:27 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/24/3427196/0/de/der-lepas-l8-phev-erh%C3%A4lt-bei-den-independent-ev-awards-2027-eine-besondere-auszeichnung-in-der-kategorie-best-plug-in-hybrid.html"
+    },
+    {
+      "symbol": "CRAUY",
+      "exchange": "",
+      "title": "تم تقديم LEPAS L8 PHEV في فئة \"Melhor Híbrido Plug-In\" في جوائز EV المستقلة لعام 2027",
+      "title_en": "LEPAS L8 PHEV Recebe Menção Honrosa na Categoria \"Melhor Híbrido Plug-In\" no Independent EV Awards 2027",
+      "sentiment": "positive",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-24 | 07:27 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/24/3427196/0/pt/lepas-l8-phev-recebe-men%C3%A7%C3%A3o-honrosa-na-categoria-melhor-h%C3%ADbrido-plug-in-no-independent-ev-awards-2027.html"
+    },
     {
       "symbol": "CGAU",
       "exchange": "",
@@ -7190,116 +7227,6 @@
       "publisher": "The Motley Fool",
       "published_at": "2026-12-24 | 05:00 AM",
       "link": "https://www.fool.com/earnings/takeaways/2026/12/23/cenovus-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "SPCX",
-      "exchange": "NASDAQ",
-      "title": "استعادت شركة SpaceX للتو مركبة فضائية كاملة للمرة الأولى. إليك ما أعتقد أنه يستحق السهم.",
-      "title_en": "SpaceX Just Recovered an Entire Starship for the First Time. Here's What I Think It's Worth to the Stock.",
-      "sentiment": "negative",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-24 | 04:53 AM",
-      "link": "https://www.fool.com/investing/2026/12/23/spacex-just-recovered-an-entire-starship-for-the-first-time-here-s-what-i-think-it-s-worth-to-the-stock/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "ATS",
-      "exchange": "NYSE",
-      "title": "المنشطات الأمفيتامينية: 3 نقاط رئيسية للمستثمرين على المدى الطويل",
-      "title_en": "ATS: 3 Key Takeaways for Long-Term Investors",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-24 | 04:51 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/23/ats-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "IGIC",
-      "exchange": "",
-      "title": "التأمين العام الدولي: 3 نصائح من أرباح الربع الثالث",
-      "title_en": "International General Insurance: 3 Takeaways From Q3 Earnings",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-24 | 04:33 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/23/international-general-insurance-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "VERA",
-      "exchange": "",
-      "title": "لماذا سحقها سهم Vera Therapeutics اليوم",
-      "title_en": "Why Vera Therapeutics Stock Crushed it Today",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-24 | 04:24 AM",
-      "link": "https://www.fool.com/investing/2026/12/23/why-vera-therapeutics-stock-crushed-it-today/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "GOOG",
-      "exchange": "NASDAQ",
-      "title": "ROSEN، شركة محاماة طويلة الأمد، تشجع شركة Alphabet Inc. المستثمرين على تأمين المشورة في دعوى جماعية للأوراق المالية - GOOGL، GOOG، GOOGM، GOOGN",
-      "title_en": "ROSEN, A LONGSTANDING LAW FIRM, Encourages Alphabet Inc. Investors to Secure Counsel in Securities Class Action – GOOGL, GOOG, GOOGM, GOOGN",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-24 | 04:02 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/24/3427186/673/en/rosen-a-longstanding-law-firm-encourages-alphabet-inc-investors-to-secure-counsel-in-securities-class-action-googl-goog-googm-googn.html"
-    },
-    {
-      "symbol": "AADX",
-      "exchange": "NYSE",
-      "title": "تعلن شركة Gainey McKenna & Egleston عن رفع دعوى قضائية جماعية ضد شركة Applied Aerospace & Defense, Inc. (AADX)",
-      "title_en": "Gainey McKenna & Egleston Announces A Class Action Lawsuit Has Been Filed Against Applied Aerospace & Defense, Inc. (AADX)",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-24 | 04:00 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/24/3427183/10782/en/gainey-mckenna-egleston-announces-a-class-action-lawsuit-has-been-filed-against-applied-aerospace-defense-inc-aadx.html"
-    },
-    {
-      "symbol": "SYK",
-      "exchange": "",
-      "title": "تعلن شركة Gainey McKenna & Egleston عن رفع دعوى قضائية جماعية ضد شركة Stryker Corporation (SYK)",
-      "title_en": "Gainey McKenna & Egleston Announces A Class Action Lawsuit Has Been Filed Against Stryker Corporation (SYK)",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-24 | 04:00 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/24/3427184/10782/en/gainey-mckenna-egleston-announces-a-class-action-lawsuit-has-been-filed-against-stryker-corporation-syk.html"
-    },
-    {
-      "symbol": "CBRS",
-      "exchange": "",
-      "title": "تعلن شركة Gainey McKenna & Egleston عن رفع دعوى قضائية جماعية ضد شركة Cerebras Systems Inc. (CBRS)",
-      "title_en": "Gainey McKenna & Egleston Announces A Class Action Lawsuit Has Been Filed Against Cerebras Systems Inc. (CBRS)",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-24 | 04:00 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/24/3427185/10782/en/gainey-mckenna-egleston-announces-a-class-action-lawsuit-has-been-filed-against-cerebras-systems-inc-cbrs.html"
-    },
-    {
-      "symbol": "SA",
-      "exchange": "",
-      "title": "لماذا كان Seabridge Gold سهمًا ذهبيًا يوم الأربعاء",
-      "title_en": "Why Seabridge Gold Was a Golden Stock on Wednesday",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-24 | 03:45 AM",
-      "link": "https://www.fool.com/investing/2026/12/23/why-seabridge-gold-was-a-golden-stock-on-wednesday/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "RPC",
-      "exchange": "NYSE",
-      "title": "3 أشياء يجب أن يعرفها المستثمرون عن أرباح Ridgepost Capital",
-      "title_en": "3 Things Investors Should Know About Ridgepost Capital's Earnings",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-24 | 03:42 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/23/ridgepost-capital-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "MU",
-      "exchange": "NASDAQ",
-      "title": "التنبؤ: هذا هو سعر سهم ميكرون الذي أتوقعه في نهاية عام 2028",
-      "title_en": "Prediction: Here's the Micron Stock Price I Expect at the End of 2028",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-24 | 03:23 AM",
-      "link": "https://www.fool.com/investing/2026/12/23/prediction-here-s-the-micron-stock-price-i-expect-at-the-end-of-2028/?source=iedfolrf0000001"
     }
   ],
   "ipos": [
