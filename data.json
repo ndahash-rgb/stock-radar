@@ -7,21 +7,21 @@
   },
   "date": "2026-12-24",
   "ny_date": "2026-12-24",
-  "updated_at": "2026-12-24 | 12:07:13 PM بتوقيت السعودية (بري-ماركت (Pre-Market • إغلاق مبكر 1:00م NY))",
-  "updated_ts": 1798103280,
+  "updated_at": "2026-12-24 | 12:13:02 PM بتوقيت السعودية (بري-ماركت (Pre-Market • إغلاق مبكر 1:00م NY) • بث لحظي ⚡)",
+  "updated_ts": 1798103608,
   "stale_warn_after_sec": 600,
   "session_code": "pre",
   "session": "بري-ماركت (Pre-Market • إغلاق مبكر 1:00م NY)",
   "source_health": {
     "finviz_elite": {
       "status": "ok",
-      "ok": 14,
+      "ok": 10,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
       "status": "ok",
-      "ok": 14,
+      "ok": 10,
       "err": 0,
       "last_error": ""
     },
@@ -32,20 +32,20 @@
       "last_error": ""
     },
     "sec_edgar": {
-      "status": "ok",
-      "ok": 3,
+      "status": "idle",
+      "ok": 0,
       "err": 0,
       "last_error": ""
     },
     "ibkr_ftp": {
-      "status": "degraded",
-      "ok": 1,
-      "err": 1,
-      "last_error": "[Errno 113] No route to host"
+      "status": "idle",
+      "ok": 0,
+      "err": 0,
+      "last_error": ""
     },
     "tradingview": {
       "status": "ok",
-      "ok": 14,
+      "ok": 15,
       "err": 0,
       "last_error": ""
     },
@@ -58,7 +58,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "12:07:43 PM",
+    "updated_at": "12:13:28 PM",
     "session_code": "pre",
     "source": "TradingView Extended Live",
     "bullish": [],
@@ -2413,8 +2413,149 @@
       "closed": true
     }
   ],
-  "ai_stocks": [],
+  "ai_stocks": [
+    {
+      "symbol": "JDZG",
+      "exchange": "NASDAQ",
+      "rt_price_verified": true,
+      "price_source": "finviz_elite",
+      "day_change_pct": 17.55,
+      "name": "Jiade Ltd",
+      "price": 1.74,
+      "track": "gemini",
+      "trigger_mode": "wave1",
+      "stop_pct_label": "-4.5%",
+      "grade": "A+",
+      "status": "🚀 ولادة الموجة 1 — فوليوم 5د 10.5x (+18% + عصر شورت/فلوت)",
+      "session": "pre",
+      "early_5m_ignition": true,
+      "vol_spike_5m": 10.5,
+      "short_squeeze": true,
+      "has_catalyst": false,
+      "room_pct": 10.9,
+      "r1": 1.93,
+      "breakdown_head": 2.66,
+      "rsi": 23.4,
+      "ma20": 1.576,
+      "vwap": 1.643,
+      "ema9_5m": 1.647,
+      "rvol": 3.66,
+      "float": "280K",
+      "volume": "175K",
+      "dollar_vol": 304021.5,
+      "float_rotation": 0.62,
+      "float_vel_1m_pct": 1.37,
+      "float_vel_3m_pct": 4.85,
+      "former_runner": true,
+      "max_spike": 98.0,
+      "ce_exchange": "nasdaq",
+      "entry": 1.74,
+      "stop": 1.662,
+      "target10": 2.001,
+      "target20": 2.262,
+      "target30": 2.784,
+      "score": 100.0,
+      "confidence_grade": "A+ (اقتناص ولادة الموجة 1)",
+      "forecast": "انفجرت سيولة الـ 5 دقائق (10.5x فوق القاعدة الهادئة) مخترقة النطاق الضيق أعلى VWAP ($1.643) وEMA9 ($1.647) مع ضغط شورت (0 متاح / فائدة —)؛ اقتناص مبكر يستهدف $2.001 (+15%) ثم $2.262 (+30%) و$2.784 (+60%) بوقف مرن عند $1.662 (-4.5%).",
+      "sector": "Education & Training Services",
+      "scanned_at": "12:13 PM",
+      "news": [
+        {
+          "title": "تعلن شركة JIADE LIMITED عن تسعير العرض المباشر المسجل بقيمة 1.2 مليون دولار أمريكي",
+          "title_en": "JIADE LIMITED Announces Pricing of $1.2 Million Registered Direct Offering",
+          "sentiment": "neutral",
+          "publisher": "GlobeNewswire Inc.",
+          "published_at": "2026-11-09 | 09:53 PM",
+          "link": "https://www.globenewswire.com/news-release/2026/11/09/3398882/0/en/jiade-limited-announces-pricing-of-1-2-million-registered-direct-offering.html"
+        },
+        {
+          "title": "تعلن شركة JIADE LIMITED عن إغلاق عرض مباشر مسجل إضافي بقيمة 8.64 مليون دولار",
+          "title_en": "JIADE LIMITED Announces Closing of Additional $8.64 Million Registered Direct Offering",
+          "sentiment": "positive",
+          "publisher": "GlobeNewswire Inc.",
+          "published_at": "2026-06-02 | 01:30 AM",
+          "link": "https://www.globenewswire.com/news-release/2026/06/01/3304786/0/en/JIADE-LIMITED-Announces-Closing-of-Additional-8-64-Million-Registered-Direct-Offering.html"
+        },
+        {
+          "title": "ما الذي يحدث مع أسهم Jiade Ltd. يوم الثلاثاء؟",
+          "title_en": "What's Going On With Jiade Ltd. Shares On Tuesday?",
+          "sentiment": "negative",
+          "publisher": "Benzinga",
+          "published_at": "2026-04-14 | 07:45 PM",
+          "link": "https://www.benzinga.com/markets/small-cap/26/04/51812116/whats-going-on-with-education-services-firm-jiade-shares-on-tuesday?utm_source=benzinga_taxonomy&utm_medium=rss_feed_free&utm_content=taxonomy_rss&utm_campaign=channel"
+        }
+      ],
+      "short_avail": "0",
+      "short_avail_num": 0,
+      "borrow_fee": "—",
+      "borrow_fee_num": null,
+      "be_armed": false,
+      "hw_armed": false,
+      "hybrid_targets": {
+        "t1": 1.915,
+        "t1_pct": 10.1,
+        "t1_tag": "مقاومة $1.93 + 2R",
+        "t2": 2.232,
+        "t2_pct": 28.3,
+        "t2_tag": "حاجز $2.25",
+        "t3": 2.697,
+        "t3_pct": 55.0,
+        "t3_tag": "امتداد موجي",
+        "r1": 1.93,
+        "psych_wall": 2.0,
+        "r2_multiple": 1.897,
+        "fib_1618": 2.192
+      },
+      "smart_exit_1m": null
+    }
+  ],
   "ai_history": [
+    {
+      "symbol": "JDZG",
+      "engine_version": "v5.2",
+      "exchange": "NASDAQ",
+      "track": "gemini",
+      "grade": "A+",
+      "score": 100.0,
+      "session": "pre",
+      "session_label": "بري-ماركت",
+      "date": "2026-12-24",
+      "ny_date": "2026-12-24",
+      "scanned_at": "12:13 PM",
+      "scanned_ts": 1798103607,
+      "last_done_bar_ts": 0,
+      "done_recent_ts": [],
+      "done_sig_1m_ts": [],
+      "signal_price": 1.74,
+      "entry": 1.74,
+      "ref_price": 1.74,
+      "peak_price": 1.74,
+      "done_peak_price": 1.74,
+      "trough_price": 1.74,
+      "done_trough_price": 1.74,
+      "filled_at_entry": true,
+      "be_armed": false,
+      "hw_armed": false,
+      "hit_t1": false,
+      "hit_t2": false,
+      "hit_t3": false,
+      "done_be_armed": false,
+      "done_hw_armed": false,
+      "done_hit_t1": false,
+      "done_hit_t2": false,
+      "done_hit_t3": false,
+      "stop": 1.662,
+      "target10": 2.001,
+      "target20": 2.262,
+      "target30": 2.784,
+      "current_price": 1.74,
+      "change_pct": 0.0,
+      "max_pct": 0.0,
+      "min_pct": 0.0,
+      "status": "نشط",
+      "closed": false,
+      "trigger_mode": "wave1"
+    },
     {
       "symbol": "DKI",
       "engine_version": "v5.2",
@@ -5974,7 +6115,7 @@
   ],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.2",
-    "updated_at": "2026-12-24 | 12:07:13 PM بتوقيت السعودية (بري-ماركت (Pre-Market • إغلاق مبكر 1:00م NY))",
+    "updated_at": "2026-12-24 | 12:13:02 PM بتوقيت السعودية (بري-ماركت (Pre-Market • إغلاق مبكر 1:00م NY) • بث لحظي ⚡)",
     "session_code": "pre",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -5988,8 +6129,8 @@
       "batch_5m_prefetched_tickers": 5,
       "indexed_floats_count": 3091,
       "confirmed_floats_count": 3019,
-      "tape_ring_tracked_tickers": 1349,
-      "daily_bars_cached_tickers": 1353,
+      "tape_ring_tracked_tickers": 1350,
+      "daily_bars_cached_tickers": 1354,
       "feeds_configured": {
         "finviz_elite": true,
         "polygon_starter": true,
@@ -6002,13 +6143,13 @@
     "source_health": {
       "finviz_elite": {
         "status": "ok",
-        "ok": 14,
+        "ok": 10,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
         "status": "ok",
-        "ok": 14,
+        "ok": 10,
         "err": 0,
         "last_error": ""
       },
@@ -6019,20 +6160,20 @@
         "last_error": ""
       },
       "sec_edgar": {
-        "status": "ok",
-        "ok": 3,
+        "status": "idle",
+        "ok": 0,
         "err": 0,
         "last_error": ""
       },
       "ibkr_ftp": {
-        "status": "degraded",
-        "ok": 1,
-        "err": 1,
-        "last_error": "[Errno 113] No route to host"
+        "status": "idle",
+        "ok": 0,
+        "err": 0,
+        "last_error": ""
       },
       "tradingview": {
         "status": "ok",
-        "ok": 14,
+        "ok": 15,
         "err": 0,
         "last_error": ""
       },
@@ -6060,7 +6201,7 @@
         },
         {
           "cohort": "🤖 مختارات قناص جيميناي",
-          "count": 0,
+          "count": 1,
           "n_15m": 0,
           "avg_15m": null,
           "n_30m": 0,
@@ -6080,7 +6221,7 @@
         },
         {
           "cohort": "🛡️ المرفوضون بالفلاتر",
-          "count": 8,
+          "count": 7,
           "n_15m": 0,
           "avg_15m": null,
           "n_30m": 0,
@@ -6117,22 +6258,22 @@
       ],
       "filter_audit": [
         {
-          "reason_code": "crowd_tape_gate",
-          "rejected_count": 3,
-          "n_30m": 0,
-          "avg_30m_pct": null,
-          "n_60m": 0,
-          "avg_60m_pct": null,
-          "saved_from_drop_pct": null
-        },
-        {
           "reason_code": "low_dollar_vol",
           "rejected_count": 3,
           "n_30m": 0,
           "avg_30m_pct": null,
           "n_60m": 0,
           "avg_60m_pct": null,
-          "saved_from_drop_pct": null
+          "saved_from_drop_pct": 100.0
+        },
+        {
+          "reason_code": "crowd_tape_gate",
+          "rejected_count": 2,
+          "n_30m": 0,
+          "avg_30m_pct": null,
+          "n_60m": 0,
+          "avg_60m_pct": null,
+          "saved_from_drop_pct": 50.0
         },
         {
           "reason_code": "low_rvol",
@@ -6141,7 +6282,7 @@
           "avg_30m_pct": null,
           "n_60m": 0,
           "avg_60m_pct": null,
-          "saved_from_drop_pct": null
+          "saved_from_drop_pct": 100.0
         },
         {
           "reason_code": "float_missing_or_high",
@@ -6150,99 +6291,100 @@
           "avg_30m_pct": null,
           "n_60m": 0,
           "avg_60m_pct": null,
-          "saved_from_drop_pct": null
+          "saved_from_drop_pct": 0.0
         }
       ]
     },
     "funnel": {
-      "universe_total": 55,
+      "universe_total": 56,
       "in_price_and_gain_window": 8,
       "passed_liquidity_and_rvol": 3,
       "ai_shortlist_evaluated": 3,
-      "qualified_count": 0,
-      "selected_count": 0,
+      "qualified_count": 1,
+      "selected_count": 1,
       "open_seats_before_scan": 1,
       "rotations_used_session": 0,
       "rejected_by_reason": {
-        "low_dollar_vol": 3,
         "price_out_of_range": 1,
-        "low_rvol": 1,
+        "low_dollar_vol": 3,
+        "gain_out_of_range": 4,
         "float_missing_or_high": 1,
-        "no_extended_session_print": 44,
-        "gain_out_of_range": 2,
-        "crowd_tape_gate": 3
+        "low_rvol": 1,
+        "no_extended_session_print": 43,
+        "vwap_or_ema9": 1,
+        "weak_5m_candle": 1
       }
     },
     "market_benchmark": [
       {
         "symbol": "CLRB",
         "exchange": "NASDAQ",
-        "price": 0.78,
-        "change_pct": 33.68,
-        "volume": "7.67M",
-        "dollar_vol": 5983641,
-        "rvol": 223.81,
+        "price": 0.74,
+        "change_pct": 26.84,
+        "volume": "8.17M",
+        "dollar_vol": 6045665,
+        "rvol": 237.9,
         "float": "9.86M",
-        "float_vel_1m_pct": 0.0,
-        "float_vel_3m_pct": 0.0,
+        "float_vel_1m_pct": 0.58,
+        "float_vel_3m_pct": 2.3,
         "user_radar_decision": "— غير مختار",
-        "gemini_decision": "❌ بوابة نبض السيولة: weak_15m_crowd($0<$35,000)"
+        "gemini_decision": "❌ السعر تحت الـ VWAP (-5.2%)"
       },
       {
         "symbol": "CMRC",
         "exchange": "NASDAQ",
-        "price": 4.09,
-        "change_pct": 25.85,
-        "volume": "51K",
-        "dollar_vol": 208500,
-        "rvol": 1.04,
+        "price": 4.08,
+        "change_pct": 25.54,
+        "volume": "54K",
+        "dollar_vol": 218423,
+        "rvol": 1.09,
         "float": "73.87M",
         "float_vel_1m_pct": 0.0,
         "float_vel_3m_pct": 0.0,
         "user_radar_decision": "— غير مختار",
-        "gemini_decision": "❌ سيولة نسبية ضعيفة (RVOL 1.0x < 1.8x)"
+        "gemini_decision": "❌ سيولة نسبية ضعيفة (RVOL 1.1x < 1.8x)"
       },
       {
         "symbol": "RGP",
         "exchange": "NASDAQ",
-        "price": 2.48,
-        "change_pct": 22.77,
-        "volume": "717K",
-        "dollar_vol": 1778862,
-        "rvol": 7.96,
+        "price": 2.51,
+        "change_pct": 24.42,
+        "volume": "812K",
+        "dollar_vol": 2037219,
+        "rvol": 9.01,
         "float": "31.70M",
-        "float_vel_1m_pct": 0.0,
-        "float_vel_3m_pct": 0.0,
+        "float_vel_1m_pct": 0.06,
+        "float_vel_3m_pct": 0.22,
         "user_radar_decision": "— غير مختار",
         "gemini_decision": "❌ فلوت مرتفع (31.70M > 12.00M)"
       },
       {
         "symbol": "EHGO",
         "exchange": "NASDAQ",
-        "price": 3.44,
-        "change_pct": 22.42,
-        "volume": "455K",
-        "dollar_vol": 1565630,
-        "rvol": 4.32,
+        "price": 3.49,
+        "change_pct": 24.14,
+        "volume": "627K",
+        "dollar_vol": 2187633,
+        "rvol": 5.95,
         "float": "1.10M",
-        "float_vel_1m_pct": 0.0,
-        "float_vel_3m_pct": 0.0,
+        "float_vel_1m_pct": 2.75,
+        "float_vel_3m_pct": 6.82,
         "user_radar_decision": "— غير مختار",
-        "gemini_decision": "❌ بوابة نبض السيولة: weak_15m_crowd($0<$35,000)"
+        "gemini_decision": "❌ شمعة 5د سلبية أو ذيل علوي طويل (موقع الإغلاق 100%)"
       },
       {
         "symbol": "JDZG",
         "exchange": "NASDAQ",
-        "price": 1.7,
-        "change_pct": 15.54,
-        "volume": "153K",
-        "dollar_vol": 260930,
-        "rvol": 3.22,
+        "price": 1.74,
+        "change_pct": 17.55,
+        "volume": "175K",
+        "dollar_vol": 304022,
+        "rvol": 3.66,
         "float": "280K",
-        "float_vel_1m_pct": 0.0,
-        "float_vel_3m_pct": 0.0,
+        "float_vel_1m_pct": 1.37,
+        "float_vel_3m_pct": 4.85,
         "user_radar_decision": "— غير مختار",
-        "gemini_decision": "❌ بوابة نبض السيولة: weak_15m_crowd($0<$35,000)"
+        "gemini_decision": "✅ مختار (wave1 • 100.0)"
       },
       {
         "symbol": "FFR",
@@ -6259,64 +6401,54 @@
         "gemini_decision": "❌ سيولة دولارية منخفضة ($19,300 < $110,000)"
       },
       {
-        "symbol": "SHMD",
-        "exchange": "NASDAQ",
-        "price": 2.73,
-        "change_pct": 4.6,
-        "volume": "24K",
-        "dollar_vol": 65277,
-        "rvol": 0.42,
-        "float": "6.33M",
-        "float_vel_1m_pct": 0.0,
-        "float_vel_3m_pct": 0.0,
-        "user_radar_decision": "— غير مختار",
-        "gemini_decision": "❌ سيولة دولارية منخفضة ($65,277 < $110,000)"
-      },
-      {
         "symbol": "MEDS",
         "exchange": "NASDAQ",
         "price": 0.55,
         "change_pct": 3.87,
         "volume": "49K",
-        "dollar_vol": 27015,
+        "dollar_vol": 27030,
         "rvol": 0.32,
         "float": "6.58M",
         "float_vel_1m_pct": 0.0,
         "float_vel_3m_pct": 0.0,
         "user_radar_decision": "— غير مختار",
-        "gemini_decision": "❌ سيولة دولارية منخفضة ($27,015 < $110,000)"
+        "gemini_decision": "❌ سيولة دولارية منخفضة ($27,030 < $110,000)"
+      },
+      {
+        "symbol": "SHMD",
+        "exchange": "NASDAQ",
+        "price": 2.7,
+        "change_pct": 3.45,
+        "volume": "25K",
+        "dollar_vol": 67273,
+        "rvol": 0.44,
+        "float": "6.33M",
+        "float_vel_1m_pct": 0.0,
+        "float_vel_3m_pct": 0.0,
+        "user_radar_decision": "— غير مختار",
+        "gemini_decision": "❌ سيولة دولارية منخفضة ($67,273 < $110,000)"
       }
     ],
     "near_misses": [
       {
         "symbol": "CLRB",
         "exchange": "NASDAQ",
-        "price": 0.78,
-        "change_pct": 33.68,
-        "rvol": 223.81,
+        "price": 0.74,
+        "change_pct": 26.84,
+        "rvol": 237.9,
         "score": null,
-        "reason_code": "crowd_tape_gate",
-        "block_reason": "بوابة نبض السيولة: weak_15m_crowd($0<$35,000)"
+        "reason_code": "vwap_or_ema9",
+        "block_reason": "السعر تحت الـ VWAP (-5.2%)"
       },
       {
         "symbol": "EHGO",
         "exchange": "NASDAQ",
-        "price": 3.44,
-        "change_pct": 22.42,
-        "rvol": 4.32,
+        "price": 3.49,
+        "change_pct": 24.14,
+        "rvol": 5.95,
         "score": null,
-        "reason_code": "crowd_tape_gate",
-        "block_reason": "بوابة نبض السيولة: weak_15m_crowd($0<$35,000)"
-      },
-      {
-        "symbol": "JDZG",
-        "exchange": "NASDAQ",
-        "price": 1.7,
-        "change_pct": 15.54,
-        "rvol": 3.22,
-        "score": null,
-        "reason_code": "crowd_tape_gate",
-        "block_reason": "بوابة نبض السيولة: weak_15m_crowd($0<$35,000)"
+        "reason_code": "weak_5m_candle",
+        "block_reason": "شمعة 5د سلبية أو ذيل علوي طويل (موقع الإغلاق 100%)"
       }
     ]
   },
