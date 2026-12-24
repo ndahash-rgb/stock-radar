@@ -7,21 +7,21 @@
   },
   "date": "2026-12-24",
   "ny_date": "2026-12-23",
-  "updated_at": "2026-12-24 | 04:45:51 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
-  "updated_ts": 1798076754,
+  "updated_at": "2026-12-24 | 05:00:55 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "updated_ts": 1798077681,
   "stale_warn_after_sec": 600,
   "session_code": "closed",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "source_health": {
     "finviz_elite": {
       "status": "ok",
-      "ok": 7,
+      "ok": 10,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
       "status": "ok",
-      "ok": 2,
+      "ok": 4,
       "err": 0,
       "last_error": ""
     },
@@ -58,7 +58,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "04:45:54 AM",
+    "updated_at": "05:00:58 AM",
     "session_code": "closed",
     "source": "Finviz Elite + TradingView Live",
     "bullish": [
@@ -6822,7 +6822,7 @@
   ],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.2",
-    "updated_at": "2026-12-24 | 04:45:51 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+    "updated_at": "2026-12-24 | 05:00:55 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -6848,13 +6848,13 @@
     "source_health": {
       "finviz_elite": {
         "status": "ok",
-        "ok": 7,
+        "ok": 10,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
         "status": "ok",
-        "ok": 2,
+        "ok": 4,
         "err": 0,
         "last_error": ""
       },
@@ -7051,6 +7051,46 @@
     "near_misses": []
   },
   "news": [
+    {
+      "symbol": "SPCX",
+      "exchange": "NASDAQ",
+      "title": "استعادت شركة SpaceX للتو مركبة فضائية كاملة للمرة الأولى. إليك ما أعتقد أنه يستحق السهم.",
+      "title_en": "SpaceX Just Recovered an Entire Starship for the First Time. Here's What I Think It's Worth to the Stock.",
+      "sentiment": "negative",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-24 | 04:53 AM",
+      "link": "https://www.fool.com/investing/2026/12/23/spacex-just-recovered-an-entire-starship-for-the-first-time-here-s-what-i-think-it-s-worth-to-the-stock/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "ATS",
+      "exchange": "NYSE",
+      "title": "المنشطات الأمفيتامينية: 3 نقاط رئيسية للمستثمرين على المدى الطويل",
+      "title_en": "ATS: 3 Key Takeaways for Long-Term Investors",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-24 | 04:51 AM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/23/ats-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "IGIC",
+      "exchange": "",
+      "title": "التأمين العام الدولي: 3 نصائح من أرباح الربع الثالث",
+      "title_en": "International General Insurance: 3 Takeaways From Q3 Earnings",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-24 | 04:33 AM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/23/international-general-insurance-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "VERA",
+      "exchange": "",
+      "title": "لماذا سحقها سهم Vera Therapeutics اليوم",
+      "title_en": "Why Vera Therapeutics Stock Crushed it Today",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-24 | 04:24 AM",
+      "link": "https://www.fool.com/investing/2026/12/23/why-vera-therapeutics-stock-crushed-it-today/?source=iedfolrf0000001"
+    },
     {
       "symbol": "AADX",
       "exchange": "NYSE",
@@ -7260,46 +7300,6 @@
       "publisher": "The Motley Fool",
       "published_at": "2026-12-24 | 01:50 AM",
       "link": "https://www.fool.com/earnings/takeaways/2026/12/23/unum-s-latest-quarterly-call-3-important-details/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "STIM",
-      "exchange": "NASDAQ",
-      "title": "3 نقاط مهمة أثارتها دعوة أرباح شركة Neuronetics",
-      "title_en": "3 Important Points Raised by Neuronetics' Earnings Call",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-24 | 01:45 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/23/3-important-points-raised-by-neuronetics-earnings-call/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "RCAT",
-      "exchange": "NASDAQ",
-      "title": "روزن، المستشار العالمي الأعلى تصنيفًا، يشجع المستثمرين في شركة Red Cat Holdings, Inc. على الحصول على المشورة قبل الموعد النهائي المهم في الدعوى الجماعية للأوراق المالية - RCAT",
-      "title_en": "ROSEN, TOP RANKED GLOBAL COUNSEL, Encourages Red Cat Holdings, Inc. Investors to Secure Counsel Before Important Deadline in Securities Class Action - RCAT",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-24 | 01:44 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/23/3427173/673/en/rosen-top-ranked-global-counsel-encourages-red-cat-holdings-inc-investors-to-secure-counsel-before-important-deadline-in-securities-class-action-rcat.html"
-    },
-    {
-      "symbol": "WMT",
-      "exchange": "NASDAQ",
-      "title": "سوق متاجر الخصم العالمية ستصل إلى 935 مليار دولار أمريكي بحلول عام 2033 بمعدل نمو سنوي مركب قدره 5.7%، مدفوعًا بانخفاض الطلب على الضروريات اليومية - أبحاث السوق المعتمدة",
-      "title_en": "Global Discount Stores Market to Reach USD 935 Billion by 2033 at a 5.7% CAGR, Driven by Low-Price Demand for Everyday Necessities - Verified Market Research®",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-24 | 01:41 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/23/3427169/0/en/global-discount-stores-market-to-reach-usd-935-billion-by-2033-at-a-5-7-cagr-driven-by-low-price-demand-for-everyday-necessities-verified-market-research.html"
-    },
-    {
-      "symbol": "ABBV",
-      "exchange": "NYSE",
-      "title": "هل شركة AbbVie هي الأسهم الكبيرة القادمة لإنقاص الوزن؟",
-      "title_en": "Is AbbVie the Next Big Weight Loss Stock?",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-24 | 01:30 AM",
-      "link": "https://www.fool.com/investing/2026/12/23/is-abbvie-the-next-big-weight-loss-stock/?source=iedfolrf0000001"
     }
   ],
   "ipos": [
