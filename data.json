@@ -7,21 +7,21 @@
   },
   "date": "2026-12-24",
   "ny_date": "2026-12-23",
-  "updated_at": "2026-12-24 | 06:17:17 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
-  "updated_ts": 1798082241,
+  "updated_at": "2026-12-24 | 06:32:21 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "updated_ts": 1798083164,
   "stale_warn_after_sec": 600,
   "session_code": "closed",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "source_health": {
     "finviz_elite": {
       "status": "ok",
-      "ok": 7,
+      "ok": 10,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
       "status": "ok",
-      "ok": 2,
+      "ok": 4,
       "err": 0,
       "last_error": ""
     },
@@ -58,7 +58,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "06:17:21 AM",
+    "updated_at": "06:32:25 AM",
     "session_code": "closed",
     "source": "Finviz Elite + TradingView Live",
     "bullish": [
@@ -6822,7 +6822,7 @@
   ],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.2",
-    "updated_at": "2026-12-24 | 06:17:17 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+    "updated_at": "2026-12-24 | 06:32:21 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -6848,13 +6848,13 @@
     "source_health": {
       "finviz_elite": {
         "status": "ok",
-        "ok": 7,
+        "ok": 10,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
         "status": "ok",
-        "ok": 2,
+        "ok": 4,
         "err": 0,
         "last_error": ""
       },
@@ -7060,6 +7060,16 @@
       "publisher": "The Motley Fool",
       "published_at": "2026-12-24 | 05:38 AM",
       "link": "https://www.fool.com/earnings/takeaways/2026/12/23/3-key-takeaways-investors-should-know-about-outfront-media-stock/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "HAS",
+      "exchange": "",
+      "title": "حجم سوق المقتنيات العالمية سيصل إلى 535.53 مليار دولار أمريكي بحلول عام 2033 بمعدل نمو سنوي مركب 6.94%، مدفوعًا بالطلب على العناصر النادرة والمحدودة الإصدار - Verified Market Research®",
+      "title_en": "Global Collectibles Market Size to Reach USD 535.53 Billion by 2033 at a 6.94% CAGR, Driven by Demand for Rare and Limited-Edition Items - Verified Market Research®",
+      "sentiment": "positive",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-24 | 05:28 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/24/3427190/0/en/global-collectibles-market-size-to-reach-usd-535-53-billion-by-2033-at-a-6-94-cagr-driven-by-demand-for-rare-and-limited-edition-items-verified-market-research.html"
     },
     {
       "symbol": "LIVN",
@@ -7290,16 +7300,6 @@
       "publisher": "GlobeNewswire Inc.",
       "published_at": "2026-12-24 | 02:20 AM",
       "link": "https://www.globenewswire.com/news-release/2026/12/23/3427176/0/en/naed-opens-online-university-program-to-train-the-engineers-who-will-power-the-next-generation-of-satellites-on-its-pv-1-and-pv-2-tandem-space-cell-lines.html"
-    },
-    {
-      "symbol": "ORCL",
-      "exchange": "NYSE",
-      "title": "تعلن شركة Montage International عن خطط لتوسيع محفظتها من خلال الاستحواذ على العلامة التجارية الفاخرة للعناية بالصحة Sensei",
-      "title_en": "Montage International Announces Plans to Expand Its Portfolio With Acquisition of Luxury Wellness Brand Sensei",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-24 | 02:17 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/23/3427175/0/en/montage-international-announces-plans-to-expand-its-portfolio-with-acquisition-of-luxury-wellness-brand-sensei.html"
     }
   ],
   "ipos": [
