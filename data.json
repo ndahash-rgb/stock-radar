@@ -7,21 +7,21 @@
   },
   "date": "2026-12-25",
   "ny_date": "2026-12-25",
-  "updated_at": "2026-12-25 | 09:39:26 AM بتوقيت السعودية (السوق مغلق (عطلة رسمية للسوق الأمريكي))",
-  "updated_ts": 1798180786,
+  "updated_at": "2026-12-25 | 09:54:46 AM بتوقيت السعودية (السوق مغلق (عطلة رسمية للسوق الأمريكي) • بث لحظي ⚡)",
+  "updated_ts": 1798181689,
   "stale_warn_after_sec": 600,
   "session_code": "closed",
   "session": "السوق مغلق (عطلة رسمية للسوق الأمريكي)",
   "source_health": {
     "finviz_elite": {
       "status": "ok",
-      "ok": 10,
+      "ok": 7,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
       "status": "ok",
-      "ok": 4,
+      "ok": 2,
       "err": 0,
       "last_error": ""
     },
@@ -58,7 +58,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "09:39:29 AM",
+    "updated_at": "09:54:49 AM",
     "session_code": "closed",
     "source": "Finviz Elite + TradingView Live",
     "bullish": [
@@ -72,7 +72,7 @@
         "volume": "21.88M",
         "vol_num": 21883204,
         "float": "530K",
-        "mcap": "2.38M",
+        "mcap": "2.37M",
         "signal": "Top Gainers",
         "signal_ar": "أعلى الرابحين"
       },
@@ -100,7 +100,7 @@
         "volume": "214.98M",
         "vol_num": 214983038,
         "float": "23.65M",
-        "mcap": "18.09M",
+        "mcap": "18.08M",
         "signal": "Top Gainers",
         "signal_ar": "أعلى الرابحين"
       },
@@ -128,7 +128,7 @@
         "volume": "5.64M",
         "vol_num": 5642329,
         "float": "13.05M",
-        "mcap": "105.07M",
+        "mcap": "105.08M",
         "signal": "Top Gainers",
         "signal_ar": "أعلى الرابحين"
       },
@@ -142,7 +142,7 @@
         "volume": "8.49M",
         "vol_num": 8488959,
         "float": "31.70M",
-        "mcap": "99.60M",
+        "mcap": "99.59M",
         "signal": "Top Gainers",
         "signal_ar": "أعلى الرابحين"
       },
@@ -296,7 +296,7 @@
         "volume": "21K",
         "vol_num": 21085,
         "float": "11.43M",
-        "mcap": "172.75M",
+        "mcap": "100.19M",
         "signal": "New High",
         "signal_ar": "قمة جديدة"
       },
@@ -352,7 +352,7 @@
         "volume": "214.98M",
         "vol_num": 214983038,
         "float": "23.65M",
-        "mcap": "18.09M",
+        "mcap": "18.08M",
         "signal": "Unusual Volume",
         "signal_ar": "سيولة شاذة"
       },
@@ -478,7 +478,7 @@
         "volume": "85K",
         "vol_num": 85412,
         "float": "620K",
-        "mcap": "3.75M",
+        "mcap": "3.74M",
         "signal": "Overbought",
         "signal_ar": "تشبع شرائي"
       },
@@ -718,7 +718,7 @@
         "volume": "6.32M",
         "vol_num": 6324218,
         "float": "38.58M",
-        "mcap": "2.14M",
+        "mcap": "2.82M",
         "signal": "New Low",
         "signal_ar": "قاع جديد"
       },
@@ -830,7 +830,7 @@
         "volume": "6.32M",
         "vol_num": 6324218,
         "float": "38.58M",
-        "mcap": "2.14M",
+        "mcap": "2.82M",
         "signal": "Oversold",
         "signal_ar": "تشبع بيعي"
       },
@@ -858,7 +858,7 @@
         "volume": "2.28M",
         "vol_num": 2278616,
         "float": "48.71M",
-        "mcap": "23.56M",
+        "mcap": "23.57M",
         "signal": "Oversold",
         "signal_ar": "تشبع بيعي"
       },
@@ -886,7 +886,7 @@
         "volume": "310K",
         "vol_num": 310031,
         "float": "100.64M",
-        "mcap": "942.65M",
+        "mcap": "942.64M",
         "signal": "Oversold",
         "signal_ar": "تشبع بيعي"
       },
@@ -8032,7 +8032,7 @@
   ],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.2",
-    "updated_at": "2026-12-25 | 09:39:26 AM بتوقيت السعودية (السوق مغلق (عطلة رسمية للسوق الأمريكي))",
+    "updated_at": "2026-12-25 | 09:54:46 AM بتوقيت السعودية (السوق مغلق (عطلة رسمية للسوق الأمريكي) • بث لحظي ⚡)",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -8058,13 +8058,13 @@
     "source_health": {
       "finviz_elite": {
         "status": "ok",
-        "ok": 10,
+        "ok": 7,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
         "status": "ok",
-        "ok": 4,
+        "ok": 2,
         "err": 0,
         "last_error": ""
       },
