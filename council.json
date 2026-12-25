@@ -1,15 +1,15 @@
 {
   "schema": 2,
-  "updated_at": "2026-12-22T10:08:42.383267+03:00",
+  "updated_at": "2026-12-25T14:53:59.575126+03:00",
   "latest": {
     "schema": 2,
-    "generated_at": "2026-12-22T10:08:42.383267+03:00",
-    "generated_label": "2026-12-22 | 10:08 AM بتوقيت السعودية",
+    "generated_at": "2026-12-25T14:53:59.575126+03:00",
+    "generated_label": "2026-12-25 | 02:53 PM بتوقيت السعودية",
     "week": {
-      "id": "2026-W52",
-      "start": "2026-12-21",
-      "end": "2026-12-25",
-      "label": "2026-12-21 → 2026-12-25"
+      "id": "2026-W51",
+      "start": "2026-12-14",
+      "end": "2026-12-18",
+      "label": "2026-12-14 → 2026-12-18"
     },
     "settings": {
       "trade_size_usd": 1000.0,
@@ -30,402 +30,108 @@
     "phase1": {
       "status": "ok",
       "overall": {
-        "total": 37,
-        "closed": 37,
+        "total": 0,
+        "closed": 0,
         "active": 0,
-        "wins": 5,
-        "losses": 32,
+        "wins": 0,
+        "losses": 0,
         "neutrals": 0,
-        "t1": 3,
+        "t1": 0,
         "t2": 0,
-        "t3": 1,
-        "locks": 1,
-        "stops": 19,
-        "soft_losses": 13,
-        "win_rate": 13.5,
-        "expectancy_pct": -1.62,
-        "median_pct": -4.54,
-        "expectancy_usd": -16,
-        "net_usd": -601,
-        "avg_win_usd": 205,
-        "avg_loss_usd": 51,
-        "profit_factor": 0.63,
-        "max_dd_usd": 896,
-        "avg_mae_pct": -4.5,
-        "worst_mae_pct": -11.1,
-        "best_mfe_pct": 63.6,
-        "sample_note": "عينة معتمدة (37 >= 20)"
+        "t3": 0,
+        "locks": 0,
+        "stops": 0,
+        "soft_losses": 0,
+        "win_rate": 0.0,
+        "expectancy_pct": 0.0,
+        "median_pct": 0.0,
+        "expectancy_usd": 0,
+        "net_usd": 0,
+        "avg_win_usd": 0,
+        "avg_loss_usd": 0,
+        "profit_factor": 0.0,
+        "max_dd_usd": 0,
+        "avg_mae_pct": 0.0,
+        "worst_mae_pct": 0.0,
+        "best_mfe_pct": 0.0,
+        "sample_note": "لا صفقات مغلقة"
       },
       "prev_overall": null,
       "trailing_4w": null,
       "duel": {
         "user": {
-          "total": 15,
-          "closed": 15,
+          "total": 0,
+          "closed": 0,
           "active": 0,
-          "wins": 3,
-          "losses": 12,
+          "wins": 0,
+          "losses": 0,
           "neutrals": 0,
-          "t1": 2,
+          "t1": 0,
           "t2": 0,
           "t3": 0,
-          "locks": 1,
-          "stops": 7,
-          "soft_losses": 5,
-          "win_rate": 20.0,
-          "expectancy_pct": -2.48,
-          "median_pct": -1.6,
-          "expectancy_usd": -25,
-          "net_usd": -372,
-          "avg_win_usd": 109,
-          "avg_loss_usd": 58,
-          "profit_factor": 0.47,
-          "max_dd_usd": 431,
-          "avg_mae_pct": -4.9,
-          "worst_mae_pct": -11.1,
-          "best_mfe_pct": 35.0,
-          "sample_note": "استكشافي (15 < 20)"
+          "locks": 0,
+          "stops": 0,
+          "soft_losses": 0,
+          "win_rate": 0.0,
+          "expectancy_pct": 0.0,
+          "median_pct": 0.0,
+          "expectancy_usd": 0,
+          "net_usd": 0,
+          "avg_win_usd": 0,
+          "avg_loss_usd": 0,
+          "profit_factor": 0.0,
+          "max_dd_usd": 0,
+          "avg_mae_pct": 0.0,
+          "worst_mae_pct": 0.0,
+          "best_mfe_pct": 0.0,
+          "sample_note": "لا صفقات مغلقة"
         },
         "ai": {
-          "total": 22,
-          "closed": 22,
+          "total": 0,
+          "closed": 0,
           "active": 0,
-          "wins": 2,
-          "losses": 20,
+          "wins": 0,
+          "losses": 0,
           "neutrals": 0,
-          "t1": 1,
+          "t1": 0,
           "t2": 0,
-          "t3": 1,
+          "t3": 0,
           "locks": 0,
-          "stops": 12,
-          "soft_losses": 8,
-          "win_rate": 9.1,
-          "expectancy_pct": -1.04,
-          "median_pct": -4.78,
-          "expectancy_usd": -10,
-          "net_usd": -229,
-          "avg_win_usd": 348,
-          "avg_loss_usd": 46,
-          "profit_factor": 0.75,
-          "max_dd_usd": 552,
-          "avg_mae_pct": -4.2,
-          "worst_mae_pct": -9.8,
-          "best_mfe_pct": 63.6,
-          "sample_note": "عينة معتمدة (22 >= 20)"
+          "stops": 0,
+          "soft_losses": 0,
+          "win_rate": 0.0,
+          "expectancy_pct": 0.0,
+          "median_pct": 0.0,
+          "expectancy_usd": 0,
+          "net_usd": 0,
+          "avg_win_usd": 0,
+          "avg_loss_usd": 0,
+          "profit_factor": 0.0,
+          "max_dd_usd": 0,
+          "avg_mae_pct": 0.0,
+          "worst_mae_pct": 0.0,
+          "best_mfe_pct": 0.0,
+          "sample_note": "لا صفقات مغلقة"
         }
       },
-      "by_track": [
-        {
-          "total": 22,
-          "closed": 22,
-          "active": 0,
-          "wins": 2,
-          "losses": 20,
-          "neutrals": 0,
-          "t1": 1,
-          "t2": 0,
-          "t3": 1,
-          "locks": 0,
-          "stops": 12,
-          "soft_losses": 8,
-          "win_rate": 9.1,
-          "expectancy_pct": -1.04,
-          "median_pct": -4.78,
-          "expectancy_usd": -10,
-          "net_usd": -229,
-          "avg_win_usd": 348,
-          "avg_loss_usd": 46,
-          "profit_factor": 0.75,
-          "max_dd_usd": 552,
-          "avg_mae_pct": -4.2,
-          "worst_mae_pct": -9.8,
-          "best_mfe_pct": 63.6,
-          "sample_note": "عينة معتمدة (22 >= 20)",
-          "key": "gemini",
-          "label": "🤖 قناص جيميناي"
-        },
-        {
-          "total": 8,
-          "closed": 8,
-          "active": 0,
-          "wins": 2,
-          "losses": 6,
-          "neutrals": 0,
-          "t1": 2,
-          "t2": 0,
-          "t3": 0,
-          "locks": 0,
-          "stops": 2,
-          "soft_losses": 4,
-          "win_rate": 25.0,
-          "expectancy_pct": 0.22,
-          "median_pct": -1.25,
-          "expectancy_usd": 2,
-          "net_usd": 18,
-          "avg_win_usd": 131,
-          "avg_loss_usd": 41,
-          "profit_factor": 1.07,
-          "max_dd_usd": 139,
-          "avg_mae_pct": -4.0,
-          "worst_mae_pct": -10.6,
-          "best_mfe_pct": 35.0,
-          "sample_note": "استكشافي (8 < 20)",
-          "key": "momentum",
-          "label": "🚀 زخم رشيق"
-        },
-        {
-          "total": 5,
-          "closed": 5,
-          "active": 0,
-          "wins": 1,
-          "losses": 4,
-          "neutrals": 0,
-          "t1": 0,
-          "t2": 0,
-          "t3": 0,
-          "locks": 1,
-          "stops": 4,
-          "soft_losses": 0,
-          "win_rate": 20.0,
-          "expectancy_pct": -4.94,
-          "median_pct": -6.92,
-          "expectancy_usd": -49,
-          "net_usd": -247,
-          "avg_win_usd": 66,
-          "avg_loss_usd": 78,
-          "profit_factor": 0.21,
-          "max_dd_usd": 313,
-          "avg_mae_pct": -5.7,
-          "worst_mae_pct": -9.1,
-          "best_mfe_pct": 23.8,
-          "sample_note": "عينة صغيرة جداً (5 < 8)",
-          "key": "spark",
-          "label": "💥 انفجار / شرارة / طرح"
-        },
-        {
-          "total": 2,
-          "closed": 2,
-          "active": 0,
-          "wins": 0,
-          "losses": 2,
-          "neutrals": 0,
-          "t1": 0,
-          "t2": 0,
-          "t3": 0,
-          "locks": 0,
-          "stops": 1,
-          "soft_losses": 1,
-          "win_rate": 0.0,
-          "expectancy_pct": -7.17,
-          "median_pct": -7.17,
-          "expectancy_usd": -72,
-          "net_usd": -143,
-          "avg_win_usd": 0,
-          "avg_loss_usd": 72,
-          "profit_factor": 0.0,
-          "max_dd_usd": 143,
-          "avg_mae_pct": -6.6,
-          "worst_mae_pct": -11.1,
-          "best_mfe_pct": 11.4,
-          "sample_note": "عينة صغيرة جداً (2 < 8)",
-          "key": "pivot",
-          "label": "🛡️ ارتكاز وايكوف"
-        }
-      ],
-      "by_session": [
-        {
-          "total": 32,
-          "closed": 32,
-          "active": 0,
-          "wins": 5,
-          "losses": 27,
-          "neutrals": 0,
-          "t1": 3,
-          "t2": 0,
-          "t3": 1,
-          "locks": 1,
-          "stops": 17,
-          "soft_losses": 10,
-          "win_rate": 15.6,
-          "expectancy_pct": -1.33,
-          "median_pct": -4.78,
-          "expectancy_usd": -13,
-          "net_usd": -424,
-          "avg_win_usd": 205,
-          "avg_loss_usd": 54,
-          "profit_factor": 0.71,
-          "max_dd_usd": 719,
-          "avg_mae_pct": -4.6,
-          "worst_mae_pct": -11.1,
-          "best_mfe_pct": 63.6,
-          "sample_note": "عينة معتمدة (32 >= 20)",
-          "key": "regular",
-          "label": "السوق الرسمي"
-        },
-        {
-          "total": 5,
-          "closed": 5,
-          "active": 0,
-          "wins": 0,
-          "losses": 5,
-          "neutrals": 0,
-          "t1": 0,
-          "t2": 0,
-          "t3": 0,
-          "locks": 0,
-          "stops": 2,
-          "soft_losses": 3,
-          "win_rate": 0.0,
-          "expectancy_pct": -3.54,
-          "median_pct": -2.63,
-          "expectancy_usd": -35,
-          "net_usd": -177,
-          "avg_win_usd": 0,
-          "avg_loss_usd": 35,
-          "profit_factor": 0.0,
-          "max_dd_usd": 177,
-          "avg_mae_pct": -3.9,
-          "worst_mae_pct": -6.0,
-          "best_mfe_pct": 1.3,
-          "sample_note": "عينة صغيرة جداً (5 < 8)",
-          "key": "pre",
-          "label": "بري-ماركت"
-        }
-      ],
-      "by_grade": [
-        {
-          "total": 36,
-          "closed": 36,
-          "active": 0,
-          "wins": 5,
-          "losses": 31,
-          "neutrals": 0,
-          "t1": 3,
-          "t2": 0,
-          "t3": 1,
-          "locks": 1,
-          "stops": 19,
-          "soft_losses": 12,
-          "win_rate": 13.9,
-          "expectancy_pct": -1.65,
-          "median_pct": -4.78,
-          "expectancy_usd": -16,
-          "net_usd": -592,
-          "avg_win_usd": 205,
-          "avg_loss_usd": 52,
-          "profit_factor": 0.63,
-          "max_dd_usd": 887,
-          "avg_mae_pct": -4.5,
-          "worst_mae_pct": -11.1,
-          "best_mfe_pct": 63.6,
-          "sample_note": "عينة معتمدة (36 >= 20)",
-          "key": "A+",
-          "label": "A+"
-        },
-        {
-          "total": 1,
-          "closed": 1,
-          "active": 0,
-          "wins": 0,
-          "losses": 1,
-          "neutrals": 0,
-          "t1": 0,
-          "t2": 0,
-          "t3": 0,
-          "locks": 0,
-          "stops": 0,
-          "soft_losses": 1,
-          "win_rate": 0.0,
-          "expectancy_pct": -0.9,
-          "median_pct": -0.9,
-          "expectancy_usd": -9,
-          "net_usd": -9,
-          "avg_win_usd": 0,
-          "avg_loss_usd": 9,
-          "profit_factor": 0.0,
-          "max_dd_usd": 9,
-          "avg_mae_pct": -4.7,
-          "worst_mae_pct": -4.7,
-          "best_mfe_pct": 9.5,
-          "sample_note": "عينة صغيرة جداً (1 < 8)",
-          "key": "A",
-          "label": "A"
-        }
-      ],
-      "by_score": [
-        {
-          "total": 36,
-          "closed": 36,
-          "active": 0,
-          "wins": 5,
-          "losses": 31,
-          "neutrals": 0,
-          "t1": 3,
-          "t2": 0,
-          "t3": 1,
-          "locks": 1,
-          "stops": 19,
-          "soft_losses": 12,
-          "win_rate": 13.9,
-          "expectancy_pct": -1.65,
-          "median_pct": -4.78,
-          "expectancy_usd": -16,
-          "net_usd": -592,
-          "avg_win_usd": 205,
-          "avg_loss_usd": 52,
-          "profit_factor": 0.63,
-          "max_dd_usd": 887,
-          "avg_mae_pct": -4.5,
-          "worst_mae_pct": -11.1,
-          "best_mfe_pct": 63.6,
-          "sample_note": "عينة معتمدة (36 >= 20)",
-          "key": "85+ (A+)",
-          "label": "85+ (A+)"
-        },
-        {
-          "total": 1,
-          "closed": 1,
-          "active": 0,
-          "wins": 0,
-          "losses": 1,
-          "neutrals": 0,
-          "t1": 0,
-          "t2": 0,
-          "t3": 0,
-          "locks": 0,
-          "stops": 0,
-          "soft_losses": 1,
-          "win_rate": 0.0,
-          "expectancy_pct": -0.9,
-          "median_pct": -0.9,
-          "expectancy_usd": -9,
-          "net_usd": -9,
-          "avg_win_usd": 0,
-          "avg_loss_usd": 9,
-          "profit_factor": 0.0,
-          "max_dd_usd": 9,
-          "avg_mae_pct": -4.7,
-          "worst_mae_pct": -4.7,
-          "best_mfe_pct": 9.5,
-          "sample_note": "عينة صغيرة جداً (1 < 8)",
-          "key": "75-79.9",
-          "label": "75-79.9"
-        }
-      ],
+      "by_track": [],
+      "by_session": [],
+      "by_grade": [],
+      "by_score": [],
       "by_wyckoff": [],
       "wyckoff_tracked": false,
       "daily": [
         {
-          "date": "2026-12-21",
+          "date": "2026-12-14",
           "day": "الاثنين",
-          "signals": 37,
-          "closed": 37,
-          "wins": 5,
-          "losses": 32,
-          "net_usd": -601
+          "signals": 0,
+          "closed": 0,
+          "wins": 0,
+          "losses": 0,
+          "net_usd": 0
         },
         {
-          "date": "2026-12-22",
+          "date": "2026-12-15",
           "day": "الثلاثاء",
           "signals": 0,
           "closed": 0,
@@ -434,7 +140,7 @@
           "net_usd": 0
         },
         {
-          "date": "2026-12-23",
+          "date": "2026-12-16",
           "day": "الأربعاء",
           "signals": 0,
           "closed": 0,
@@ -443,7 +149,7 @@
           "net_usd": 0
         },
         {
-          "date": "2026-12-24",
+          "date": "2026-12-17",
           "day": "الخميس",
           "signals": 0,
           "closed": 0,
@@ -452,7 +158,7 @@
           "net_usd": 0
         },
         {
-          "date": "2026-12-25",
+          "date": "2026-12-18",
           "day": "الجمعة",
           "signals": 0,
           "closed": 0,
@@ -461,1093 +167,49 @@
           "net_usd": 0
         }
       ],
-      "best": [
-        {
-          "symbol": "SDOT",
-          "ny_date": "2026-12-21",
-          "book": "ai",
-          "track": "gemini",
-          "session": "regular",
-          "grade": "A+",
-          "score": 100.0,
-          "entry": 1.4,
-          "exit": 2.29,
-          "eff_pct": 62.67,
-          "pnl_usd": 627,
-          "max_pct": 63.6,
-          "min_pct": 0.0,
-          "outcome": "t3",
-          "status": "حقق هدف 60%",
-          "closed": true
-        },
-        {
-          "symbol": "SDOT",
-          "ny_date": "2026-12-21",
-          "book": "user",
-          "track": "momentum",
-          "session": "regular",
-          "grade": "A+",
-          "score": 100.0,
-          "entry": 1.42,
-          "exit": 1.619,
-          "eff_pct": 13.11,
-          "pnl_usd": 131,
-          "max_pct": 31.7,
-          "min_pct": -2.8,
-          "outcome": "t1",
-          "status": "حقق هدف 20%",
-          "closed": true
-        },
-        {
-          "symbol": "IPDN",
-          "ny_date": "2026-12-21",
-          "book": "user",
-          "track": "momentum",
-          "session": "regular",
-          "grade": "A+",
-          "score": 100.0,
-          "entry": 1.0,
-          "exit": 1.14,
-          "eff_pct": 13.1,
-          "pnl_usd": 131,
-          "max_pct": 35.0,
-          "min_pct": -0.2,
-          "outcome": "t1",
-          "status": "حقق هدف 20%",
-          "closed": true
-        },
-        {
-          "symbol": "DOGZ",
-          "ny_date": "2026-12-21",
-          "book": "ai",
-          "track": "gemini",
-          "session": "regular",
-          "grade": "A+",
-          "score": 100.0,
-          "entry": 0.58,
-          "exit": 0.63,
-          "eff_pct": 7.02,
-          "pnl_usd": 70,
-          "max_pct": 18.3,
-          "min_pct": -5.2,
-          "outcome": "t1",
-          "status": "حقق هدف 15%",
-          "closed": true
-        },
-        {
-          "symbol": "GDHG",
-          "ny_date": "2026-12-21",
-          "book": "user",
-          "track": "spark",
-          "session": "regular",
-          "grade": "A+",
-          "score": 100.0,
-          "entry": 1.05,
-          "exit": 1.129,
-          "eff_pct": 6.62,
-          "pnl_usd": 66,
-          "max_pct": 23.8,
-          "min_pct": -1.3,
-          "outcome": "lock",
-          "status": "حجز ربح (+7.5%)",
-          "closed": true
-        }
-      ],
-      "worst": [
-        {
-          "symbol": "AXG",
-          "ny_date": "2026-12-21",
-          "book": "user",
-          "track": "pivot",
-          "session": "regular",
-          "grade": "A+",
-          "score": 100.0,
-          "entry": 0.55,
-          "exit": 0.4888,
-          "eff_pct": -12.73,
-          "pnl_usd": -127,
-          "max_pct": 0.0,
-          "min_pct": -11.1,
-          "outcome": "stop",
-          "status": "ضرب الوقف (فجوة)",
-          "closed": true
-        },
-        {
-          "symbol": "XBP",
-          "ny_date": "2026-12-21",
-          "book": "user",
-          "track": "momentum",
-          "session": "regular",
-          "grade": "A+",
-          "score": 100.0,
-          "entry": 2.93,
-          "exit": 2.62,
-          "eff_pct": -11.48,
-          "pnl_usd": -115,
-          "max_pct": 6.1,
-          "min_pct": -10.6,
-          "outcome": "stop",
-          "status": "ضرب الوقف (فجوة)",
-          "closed": true
-        },
-        {
-          "symbol": "VRAX",
-          "ny_date": "2026-12-21",
-          "book": "ai",
-          "track": "gemini",
-          "session": "regular",
-          "grade": "A+",
-          "score": 100.0,
-          "entry": 0.41,
-          "exit": 0.37,
-          "eff_pct": -11.36,
-          "pnl_usd": -114,
-          "max_pct": 0.0,
-          "min_pct": -9.8,
-          "outcome": "stop",
-          "status": "ضرب الوقف (فجوة)",
-          "closed": true
-        },
-        {
-          "symbol": "APVO",
-          "ny_date": "2026-12-21",
-          "book": "user",
-          "track": "spark",
-          "session": "regular",
-          "grade": "A+",
-          "score": 85.0,
-          "entry": 2.65,
-          "exit": 2.41,
-          "eff_pct": -9.96,
-          "pnl_usd": -100,
-          "max_pct": 0.0,
-          "min_pct": -9.1,
-          "outcome": "stop",
-          "status": "ضرب الوقف (فجوة)",
-          "closed": true
-        },
-        {
-          "symbol": "ICU",
-          "ny_date": "2026-12-21",
-          "book": "user",
-          "track": "momentum",
-          "session": "regular",
-          "grade": "A+",
-          "score": 100.0,
-          "entry": 0.62,
-          "exit": 0.58,
-          "eff_pct": -8.05,
-          "pnl_usd": -80,
-          "max_pct": 0.0,
-          "min_pct": -6.5,
-          "outcome": "stop",
-          "status": "ضرب الوقف (فجوة)",
-          "closed": true
-        }
-      ],
+      "best": [],
+      "worst": [],
       "open_carry": [],
       "filter_audit": {
-        "available": true,
-        "total_rejected": 457,
-        "illiquid_untradeable": 563,
-        "by_reason": [
-          {
-            "reason_code": "float_missing_or_high",
-            "reason_ar": "أسهم حرة مرتفعة أو غير مؤكدة",
-            "count": 130,
-            "n_30m": 128,
-            "avg_30m_net": -3.23,
-            "med_30m_net": -2.48,
-            "n_60m": 127,
-            "avg_60m_net": -3.08,
-            "saved_pct": 79.7,
-            "sample_ready": true
-          },
-          {
-            "reason_code": "low_rvol",
-            "reason_ar": "سيولة نسبية RVOL ضعيفة",
-            "count": 129,
-            "n_30m": 126,
-            "avg_30m_net": -1.56,
-            "med_30m_net": -1.6,
-            "n_60m": 121,
-            "avg_60m_net": -1.7,
-            "saved_pct": 77.0,
-            "sample_ready": true
-          },
-          {
-            "reason_code": "low_dollar_vol",
-            "reason_ar": "سيولة دولارية منخفضة",
-            "count": 71,
-            "n_30m": 69,
-            "avg_30m_net": -2.3,
-            "med_30m_net": -1.52,
-            "n_60m": 65,
-            "avg_60m_net": -2.84,
-            "saved_pct": 79.7,
-            "sample_ready": true
-          },
-          {
-            "reason_code": "gain_out_of_range",
-            "reason_ar": "خارج نطاق نسبة الصعود",
-            "count": 41,
-            "n_30m": 40,
-            "avg_30m_net": -2.25,
-            "med_30m_net": -1.96,
-            "n_60m": 39,
-            "avg_60m_net": -1.57,
-            "saved_pct": 87.5,
-            "sample_ready": true
-          },
-          {
-            "reason_code": "insufficient_session_bars",
-            "reason_ar": "أقل من شمعتين في الجلسة",
-            "count": 36,
-            "n_30m": 35,
-            "avg_30m_net": -3.45,
-            "med_30m_net": -2.83,
-            "n_60m": 34,
-            "avg_60m_net": -3.04,
-            "saved_pct": 88.6,
-            "sample_ready": true
-          },
-          {
-            "reason_code": "opening_bell_shield",
-            "reason_ar": "درع أول 10 دقائق للافتتاح",
-            "count": 32,
-            "n_30m": 32,
-            "avg_30m_net": -5.94,
-            "med_30m_net": -4.24,
-            "n_60m": 32,
-            "avg_60m_net": -5.9,
-            "saved_pct": 81.2,
-            "sample_ready": true
-          },
-          {
-            "reason_code": "crowd_tape_gate",
-            "reason_ar": "ضعف نبض السيولة اللحظية",
-            "count": 13,
-            "n_30m": 8,
-            "avg_30m_net": -1.16,
-            "med_30m_net": -0.7,
-            "n_60m": 5,
-            "avg_60m_net": -3.35,
-            "saved_pct": 62.5,
-            "sample_ready": false
-          },
-          {
-            "reason_code": "delayed_quote_blocked",
-            "reason_ar": "سعر متأخر بدون مصدر لحظي مؤكد",
-            "count": 2,
-            "n_30m": 2,
-            "avg_30m_net": 0.17,
-            "med_30m_net": 0.17,
-            "n_60m": 2,
-            "avg_60m_net": 3.84,
-            "saved_pct": 50.0,
-            "sample_ready": false
-          },
-          {
-            "reason_code": "sec_toxic_filing",
-            "reason_ar": "إفصاح تخفيف SEC EDGAR",
-            "count": 2,
-            "n_30m": 2,
-            "avg_30m_net": -4.05,
-            "med_30m_net": -4.05,
-            "n_60m": 2,
-            "avg_60m_net": -4.05,
-            "saved_pct": 100.0,
-            "sample_ready": false
-          },
-          {
-            "reason_code": "daily_rsi_overbought",
-            "reason_ar": "تشبع RSI يومي",
-            "count": 1,
-            "n_30m": 1,
-            "avg_30m_net": -14.55,
-            "med_30m_net": -14.55,
-            "n_60m": 0,
-            "avg_60m_net": null,
-            "saved_pct": 100.0,
-            "sample_ready": false
-          }
-        ]
+        "available": false,
+        "total_rejected": 0,
+        "illiquid_untradeable": 0,
+        "by_reason": []
       },
       "catalysts": [],
       "ops_digest": {
-        "recent_errors_count": 0,
-        "recent_errors_sample": [],
+        "recent_errors_count": 33,
+        "recent_errors_sample": [
+          "2026-12-24 21:56:55,214 | ERROR | $BOLD: possibly delisted; no price data found  (period=2d)",
+          "2026-12-24 21:56:55,217 | ERROR | 1 Failed download:",
+          "2026-12-24 21:56:55,217 | ERROR | ['BOLD']: possibly delisted; no price data found  (period=2d)",
+          "2026-12-24 21:57:55,263 | ERROR | $BOLD: possibly delisted; no price data found  (period=2d)",
+          "2026-12-24 21:57:55,265 | ERROR | 1 Failed download:",
+          "2026-12-24 21:57:55,265 | ERROR | ['BOLD']: possibly delisted; no price data found  (period=2d)",
+          "2026-12-24 21:58:55,198 | ERROR | $BOLD: possibly delisted; no price data found  (period=2d)",
+          "2026-12-24 21:58:55,200 | ERROR | 1 Failed download:",
+          "2026-12-24 21:58:55,200 | ERROR | ['BOLD']: possibly delisted; no price data found  (period=2d)",
+          "2026-12-24 21:59:51,662 | ERROR | $BOLD: possibly delisted; no price data found  (period=2d)",
+          "2026-12-24 21:59:51,665 | ERROR | 1 Failed download:",
+          "2026-12-24 21:59:51,665 | ERROR | ['BOLD']: possibly delisted; no price data found  (period=2d)"
+        ],
         "git_recent_stat": ""
       },
-      "trades": [
-        {
-          "symbol": "ANNA",
-          "ny_date": "2026-12-21",
-          "book": "ai",
-          "track": "gemini",
-          "session": "regular",
-          "grade": "A+",
-          "score": 100.0,
-          "entry": 2.75,
-          "exit": 2.65,
-          "eff_pct": -4.54,
-          "pnl_usd": -45,
-          "max_pct": 0.0,
-          "min_pct": -4.4,
-          "outcome": "soft_loss",
-          "status": "إخلاء مقعد بارد (-3.6%)",
-          "closed": true
-        },
-        {
-          "symbol": "APVO",
-          "ny_date": "2026-12-21",
-          "book": "user",
-          "track": "spark",
-          "session": "regular",
-          "grade": "A+",
-          "score": 85.0,
-          "entry": 2.65,
-          "exit": 2.41,
-          "eff_pct": -9.96,
-          "pnl_usd": -100,
-          "max_pct": 0.0,
-          "min_pct": -9.1,
-          "outcome": "stop",
-          "status": "ضرب الوقف (فجوة)",
-          "closed": true
-        },
-        {
-          "symbol": "ATPC",
-          "ny_date": "2026-12-21",
-          "book": "ai",
-          "track": "gemini",
-          "session": "pre",
-          "grade": "A+",
-          "score": 100.0,
-          "entry": 1.82,
-          "exit": 1.738,
-          "eff_pct": -5.41,
-          "pnl_usd": -54,
-          "max_pct": 1.1,
-          "min_pct": -4.5,
-          "outcome": "stop",
-          "status": "ضرب الوقف",
-          "closed": true
-        },
-        {
-          "symbol": "ATPC",
-          "ny_date": "2026-12-21",
-          "book": "user",
-          "track": "spark",
-          "session": "regular",
-          "grade": "A+",
-          "score": 100.0,
-          "entry": 1.76,
-          "exit": 1.654,
-          "eff_pct": -6.92,
-          "pnl_usd": -69,
-          "max_pct": 2.8,
-          "min_pct": -6.0,
-          "outcome": "stop",
-          "status": "ضرب الوقف",
-          "closed": true
-        },
-        {
-          "symbol": "AXG",
-          "ny_date": "2026-12-21",
-          "book": "user",
-          "track": "pivot",
-          "session": "regular",
-          "grade": "A+",
-          "score": 100.0,
-          "entry": 0.55,
-          "exit": 0.4888,
-          "eff_pct": -12.73,
-          "pnl_usd": -127,
-          "max_pct": 0.0,
-          "min_pct": -11.1,
-          "outcome": "stop",
-          "status": "ضرب الوقف (فجوة)",
-          "closed": true
-        },
-        {
-          "symbol": "BESS",
-          "ny_date": "2026-12-21",
-          "book": "ai",
-          "track": "gemini",
-          "session": "regular",
-          "grade": "A+",
-          "score": 100.0,
-          "entry": 2.94,
-          "exit": 2.9,
-          "eff_pct": -2.26,
-          "pnl_usd": -23,
-          "max_pct": 0.3,
-          "min_pct": -2.7,
-          "outcome": "soft_loss",
-          "status": "إخلاء مقعد بارد (-1.4%)",
-          "closed": true
-        },
-        {
-          "symbol": "BXBL",
-          "ny_date": "2026-12-21",
-          "book": "user",
-          "track": "pivot",
-          "session": "regular",
-          "grade": "A+",
-          "score": 91.5,
-          "entry": 0.51,
-          "exit": 0.51,
-          "eff_pct": -1.6,
-          "pnl_usd": -16,
-          "max_pct": 11.4,
-          "min_pct": -2.1,
-          "outcome": "soft_loss",
-          "status": "تعادل (تأمين الدخول)",
-          "closed": true
-        },
-        {
-          "symbol": "CABO",
-          "ny_date": "2026-12-21",
-          "book": "ai",
-          "track": "gemini",
-          "session": "regular",
-          "grade": "A+",
-          "score": 100.0,
-          "entry": 3.88,
-          "exit": 3.705,
-          "eff_pct": -5.01,
-          "pnl_usd": -50,
-          "max_pct": 1.8,
-          "min_pct": -4.5,
-          "outcome": "stop",
-          "status": "ضرب الوقف",
-          "closed": true
-        },
-        {
-          "symbol": "CSAI",
-          "ny_date": "2026-12-21",
-          "book": "user",
-          "track": "spark",
-          "session": "regular",
-          "grade": "A+",
-          "score": 100.0,
-          "entry": 1.12,
-          "exit": 1.053,
-          "eff_pct": -6.88,
-          "pnl_usd": -69,
-          "max_pct": 1.8,
-          "min_pct": -6.0,
-          "outcome": "stop",
-          "status": "ضرب الوقف",
-          "closed": true
-        },
-        {
-          "symbol": "CSAI",
-          "ny_date": "2026-12-21",
-          "book": "ai",
-          "track": "gemini",
-          "session": "regular",
-          "grade": "A+",
-          "score": 100.0,
-          "entry": 1.75,
-          "exit": 1.671,
-          "eff_pct": -5.41,
-          "pnl_usd": -54,
-          "max_pct": 12.6,
-          "min_pct": -4.5,
-          "outcome": "stop",
-          "status": "ضرب الوقف",
-          "closed": true
-        },
-        {
-          "symbol": "CULP",
-          "ny_date": "2026-12-21",
-          "book": "ai",
-          "track": "gemini",
-          "session": "regular",
-          "grade": "A+",
-          "score": 90.5,
-          "entry": 4.59,
-          "exit": 4.54,
-          "eff_pct": -1.59,
-          "pnl_usd": -16,
-          "max_pct": 0.7,
-          "min_pct": -2.2,
-          "outcome": "soft_loss",
-          "status": "إخلاء مقعد بارد (-1.1%)",
-          "closed": true
-        },
-        {
-          "symbol": "DOGZ",
-          "ny_date": "2026-12-21",
-          "book": "ai",
-          "track": "gemini",
-          "session": "regular",
-          "grade": "A+",
-          "score": 100.0,
-          "entry": 0.58,
-          "exit": 0.63,
-          "eff_pct": 7.02,
-          "pnl_usd": 70,
-          "max_pct": 18.3,
-          "min_pct": -5.2,
-          "outcome": "t1",
-          "status": "حقق هدف 15%",
-          "closed": true
-        },
-        {
-          "symbol": "EUDA",
-          "ny_date": "2026-12-21",
-          "book": "ai",
-          "track": "gemini",
-          "session": "pre",
-          "grade": "A+",
-          "score": 98.5,
-          "entry": 4.58,
-          "exit": 4.58,
-          "eff_pct": -0.5,
-          "pnl_usd": -5,
-          "max_pct": 1.3,
-          "min_pct": -1.7,
-          "outcome": "soft_loss",
-          "status": "تدوير مقعد بارد لفرصة A+ (IPDN • +0.0%)",
-          "closed": true
-        },
-        {
-          "symbol": "GDHG",
-          "ny_date": "2026-12-21",
-          "book": "user",
-          "track": "spark",
-          "session": "regular",
-          "grade": "A+",
-          "score": 100.0,
-          "entry": 1.05,
-          "exit": 1.129,
-          "eff_pct": 6.62,
-          "pnl_usd": 66,
-          "max_pct": 23.8,
-          "min_pct": -1.3,
-          "outcome": "lock",
-          "status": "حجز ربح (+7.5%)",
-          "closed": true
-        },
-        {
-          "symbol": "HMR",
-          "ny_date": "2026-12-21",
-          "book": "user",
-          "track": "momentum",
-          "session": "regular",
-          "grade": "A",
-          "score": 78.5,
-          "entry": 1.69,
-          "exit": 1.69,
-          "eff_pct": -0.9,
-          "pnl_usd": -9,
-          "max_pct": 9.5,
-          "min_pct": -4.7,
-          "outcome": "soft_loss",
-          "status": "تعادل (تأمين الدخول)",
-          "closed": true
-        },
-        {
-          "symbol": "ICU",
-          "ny_date": "2026-12-21",
-          "book": "user",
-          "track": "momentum",
-          "session": "regular",
-          "grade": "A+",
-          "score": 100.0,
-          "entry": 0.62,
-          "exit": 0.58,
-          "eff_pct": -8.05,
-          "pnl_usd": -80,
-          "max_pct": 0.0,
-          "min_pct": -6.5,
-          "outcome": "stop",
-          "status": "ضرب الوقف (فجوة)",
-          "closed": true
-        },
-        {
-          "symbol": "IPDN",
-          "ny_date": "2026-12-21",
-          "book": "ai",
-          "track": "gemini",
-          "session": "pre",
-          "grade": "A+",
-          "score": 100.0,
-          "entry": 0.97,
-          "exit": 0.96,
-          "eff_pct": -2.63,
-          "pnl_usd": -26,
-          "max_pct": 1.0,
-          "min_pct": -2.1,
-          "outcome": "soft_loss",
-          "status": "إخلاء مقعد بارد (-1.0%)",
-          "closed": true
-        },
-        {
-          "symbol": "IPDN",
-          "ny_date": "2026-12-21",
-          "book": "user",
-          "track": "momentum",
-          "session": "regular",
-          "grade": "A+",
-          "score": 100.0,
-          "entry": 1.0,
-          "exit": 1.14,
-          "eff_pct": 13.1,
-          "pnl_usd": 131,
-          "max_pct": 35.0,
-          "min_pct": -0.2,
-          "outcome": "t1",
-          "status": "حقق هدف 20%",
-          "closed": true
-        },
-        {
-          "symbol": "JAGU",
-          "ny_date": "2026-12-21",
-          "book": "ai",
-          "track": "gemini",
-          "session": "regular",
-          "grade": "A+",
-          "score": 100.0,
-          "entry": 0.47,
-          "exit": 0.4418,
-          "eff_pct": -7.6,
-          "pnl_usd": -76,
-          "max_pct": 10.6,
-          "min_pct": -6.0,
-          "outcome": "stop",
-          "status": "ضرب الوقف",
-          "closed": true
-        },
-        {
-          "symbol": "KITT",
-          "ny_date": "2026-12-21",
-          "book": "user",
-          "track": "momentum",
-          "session": "regular",
-          "grade": "A+",
-          "score": 93.0,
-          "entry": 0.87,
-          "exit": 0.87,
-          "eff_pct": -1.6,
-          "pnl_usd": -16,
-          "max_pct": 10.9,
-          "min_pct": -0.8,
-          "outcome": "soft_loss",
-          "status": "تعادل (تأمين الدخول)",
-          "closed": true
-        },
-        {
-          "symbol": "KITT",
-          "ny_date": "2026-12-21",
-          "book": "ai",
-          "track": "gemini",
-          "session": "regular",
-          "grade": "A+",
-          "score": 100.0,
-          "entry": 0.89,
-          "exit": 0.887,
-          "eff_pct": -1.94,
-          "pnl_usd": -19,
-          "max_pct": 6.7,
-          "min_pct": -1.1,
-          "outcome": "stop",
-          "status": "ضرب الوقف المتحرك بفجوة (-0.3%)",
-          "closed": true
-        },
-        {
-          "symbol": "MLCI",
-          "ny_date": "2026-12-21",
-          "book": "ai",
-          "track": "gemini",
-          "session": "regular",
-          "grade": "A+",
-          "score": 88.0,
-          "entry": 3.24,
-          "exit": 3.18,
-          "eff_pct": -2.35,
-          "pnl_usd": -24,
-          "max_pct": 0.0,
-          "min_pct": -3.4,
-          "outcome": "soft_loss",
-          "status": "إخلاء مقعد بارد (-1.9%)",
-          "closed": true
-        },
-        {
-          "symbol": "MOBX",
-          "ny_date": "2026-12-21",
-          "book": "ai",
-          "track": "gemini",
-          "session": "regular",
-          "grade": "A+",
-          "score": 100.0,
-          "entry": 2.12,
-          "exit": 2.025,
-          "eff_pct": -5.38,
-          "pnl_usd": -54,
-          "max_pct": 0.9,
-          "min_pct": -4.5,
-          "outcome": "stop",
-          "status": "ضرب الوقف",
-          "closed": true
-        },
-        {
-          "symbol": "MODD",
-          "ny_date": "2026-12-21",
-          "book": "ai",
-          "track": "gemini",
-          "session": "regular",
-          "grade": "A+",
-          "score": 100.0,
-          "entry": 0.94,
-          "exit": 0.882,
-          "eff_pct": -7.77,
-          "pnl_usd": -78,
-          "max_pct": 1.1,
-          "min_pct": -6.2,
-          "outcome": "stop",
-          "status": "ضرب الوقف",
-          "closed": true
-        },
-        {
-          "symbol": "RDHL",
-          "ny_date": "2026-12-21",
-          "book": "ai",
-          "track": "gemini",
-          "session": "pre",
-          "grade": "A+",
-          "score": 97.0,
-          "entry": 0.37,
-          "exit": 0.37,
-          "eff_pct": -1.6,
-          "pnl_usd": -16,
-          "max_pct": 0.0,
-          "min_pct": -5.4,
-          "outcome": "soft_loss",
-          "status": "تدوير مقعد بارد لفرصة A+ (WBUY • +0.0%)",
-          "closed": true
-        },
-        {
-          "symbol": "SDOT",
-          "ny_date": "2026-12-21",
-          "book": "user",
-          "track": "momentum",
-          "session": "regular",
-          "grade": "A+",
-          "score": 100.0,
-          "entry": 1.42,
-          "exit": 1.619,
-          "eff_pct": 13.11,
-          "pnl_usd": 131,
-          "max_pct": 31.7,
-          "min_pct": -2.8,
-          "outcome": "t1",
-          "status": "حقق هدف 20%",
-          "closed": true
-        },
-        {
-          "symbol": "SDOT",
-          "ny_date": "2026-12-21",
-          "book": "ai",
-          "track": "gemini",
-          "session": "regular",
-          "grade": "A+",
-          "score": 100.0,
-          "entry": 1.4,
-          "exit": 2.29,
-          "eff_pct": 62.67,
-          "pnl_usd": 627,
-          "max_pct": 63.6,
-          "min_pct": 0.0,
-          "outcome": "t3",
-          "status": "حقق هدف 60%",
-          "closed": true
-        },
-        {
-          "symbol": "TRUG",
-          "ny_date": "2026-12-21",
-          "book": "user",
-          "track": "spark",
-          "session": "regular",
-          "grade": "A+",
-          "score": 100.0,
-          "entry": 0.77,
-          "exit": 0.724,
-          "eff_pct": -7.57,
-          "pnl_usd": -76,
-          "max_pct": 2.5,
-          "min_pct": -6.0,
-          "outcome": "stop",
-          "status": "ضرب الوقف",
-          "closed": true
-        },
-        {
-          "symbol": "TVGN",
-          "ny_date": "2026-12-21",
-          "book": "ai",
-          "track": "gemini",
-          "session": "regular",
-          "grade": "A+",
-          "score": 96.5,
-          "entry": 3.69,
-          "exit": 3.43,
-          "eff_pct": -7.55,
-          "pnl_usd": -76,
-          "max_pct": 0.0,
-          "min_pct": -7.0,
-          "outcome": "stop",
-          "status": "ضرب الوقف (فجوة)",
-          "closed": true
-        },
-        {
-          "symbol": "VRAX",
-          "ny_date": "2026-12-21",
-          "book": "ai",
-          "track": "gemini",
-          "session": "regular",
-          "grade": "A+",
-          "score": 100.0,
-          "entry": 0.41,
-          "exit": 0.37,
-          "eff_pct": -11.36,
-          "pnl_usd": -114,
-          "max_pct": 0.0,
-          "min_pct": -9.8,
-          "outcome": "stop",
-          "status": "ضرب الوقف (فجوة)",
-          "closed": true
-        },
-        {
-          "symbol": "VRAX",
-          "ny_date": "2026-12-21",
-          "book": "user",
-          "track": "momentum",
-          "session": "regular",
-          "grade": "A+",
-          "score": 95.5,
-          "entry": 0.4,
-          "exit": 0.4,
-          "eff_pct": -1.6,
-          "pnl_usd": -16,
-          "max_pct": 8.4,
-          "min_pct": -2.5,
-          "outcome": "soft_loss",
-          "status": "تعادل (تأمين الدخول)",
-          "closed": true
-        },
-        {
-          "symbol": "VTSI",
-          "ny_date": "2026-12-21",
-          "book": "ai",
-          "track": "gemini",
-          "session": "regular",
-          "grade": "A+",
-          "score": 87.5,
-          "entry": 4.42,
-          "exit": 4.38,
-          "eff_pct": -1.4,
-          "pnl_usd": -14,
-          "max_pct": 1.4,
-          "min_pct": -1.8,
-          "outcome": "soft_loss",
-          "status": "إخلاء مقعد بارد (-0.9%)",
-          "closed": true
-        },
-        {
-          "symbol": "WBUY",
-          "ny_date": "2026-12-21",
-          "book": "ai",
-          "track": "gemini",
-          "session": "pre",
-          "grade": "A+",
-          "score": 100.0,
-          "entry": 0.57,
-          "exit": 0.536,
-          "eff_pct": -7.56,
-          "pnl_usd": -76,
-          "max_pct": 0.9,
-          "min_pct": -6.0,
-          "outcome": "stop",
-          "status": "ضرب الوقف",
-          "closed": true
-        },
-        {
-          "symbol": "WCT",
-          "ny_date": "2026-12-21",
-          "book": "ai",
-          "track": "gemini",
-          "session": "regular",
-          "grade": "A+",
-          "score": 100.0,
-          "entry": 3.84,
-          "exit": 3.666,
-          "eff_pct": -5.03,
-          "pnl_usd": -50,
-          "max_pct": 0.0,
-          "min_pct": -4.5,
-          "outcome": "stop",
-          "status": "ضرب الوقف",
-          "closed": true
-        },
-        {
-          "symbol": "WCT",
-          "ny_date": "2026-12-21",
-          "book": "user",
-          "track": "momentum",
-          "session": "regular",
-          "grade": "A+",
-          "score": 93.0,
-          "entry": 3.63,
-          "exit": 3.62,
-          "eff_pct": -0.78,
-          "pnl_usd": -8,
-          "max_pct": 5.2,
-          "min_pct": -3.6,
-          "outcome": "soft_loss",
-          "status": "إغلاق بنهاية الجلسة (-0.3%)",
-          "closed": true
-        },
-        {
-          "symbol": "XBP",
-          "ny_date": "2026-12-21",
-          "book": "user",
-          "track": "momentum",
-          "session": "regular",
-          "grade": "A+",
-          "score": 100.0,
-          "entry": 2.93,
-          "exit": 2.62,
-          "eff_pct": -11.48,
-          "pnl_usd": -115,
-          "max_pct": 6.1,
-          "min_pct": -10.6,
-          "outcome": "stop",
-          "status": "ضرب الوقف (فجوة)",
-          "closed": true
-        },
-        {
-          "symbol": "XBP",
-          "ny_date": "2026-12-21",
-          "book": "ai",
-          "track": "gemini",
-          "session": "regular",
-          "grade": "A+",
-          "score": 100.0,
-          "entry": 2.93,
-          "exit": 2.79,
-          "eff_pct": -5.68,
-          "pnl_usd": -57,
-          "max_pct": 6.1,
-          "min_pct": -4.8,
-          "outcome": "stop",
-          "status": "ضرب الوقف",
-          "closed": true
-        }
-      ],
+      "trades": [],
       "findings": [
         {
-          "id": "track_neg_gemini",
-          "level": "warn",
-          "title": "توصية مراجعة مسار 🤖 قناص جيميناي (عينة مكتملة: 22)",
-          "detail": "معامل الربح 0.75، المتوسط -1.04%، الوسيط -4.78%، صافي $-229. يوصى بمراجعة عتبة الدخول أو تشديد فلتر السيولة لهذا المسار.",
-          "actionable": true,
-          "evidence": {
-            "track": "gemini",
-            "pf": 0.75,
-            "n": 22
-          }
-        },
-        {
-          "id": "stops_high_gemini",
-          "level": "warn",
-          "title": "ارتفاع ضرب الوقف في 🤖 قناص جيميناي (55%)",
-          "detail": "12 وقف من أصل 22 صفقة (متوسط MAE -4.2%). راجع مسافة الدخول من VWAP قبل التفكير بتوسيع الوقف.",
-          "actionable": true,
-          "evidence": {
-            "track": "gemini"
-          }
-        },
-        {
-          "id": "sess_neg_regular",
-          "level": "warn",
-          "title": "توصية تشديد جلسة السوق الرسمي (32 صفقة)",
-          "detail": "المتوسط -1.33% والوسيط -4.78% بصافي $-424.",
-          "actionable": true,
-          "evidence": {
-            "session": "regular"
-          }
-        },
-        {
-          "id": "filter_shield_float_missing_or_high",
-          "level": "good",
-          "title": "درع فعّال: فلتر «أسهم حرة مرتفعة أو غير مؤكدة» حمى المحفظة في 79.7% من الحالات",
-          "detail": "فُحص على 128 سهم قابل للتداول بعد خصم السبريد (وسيط +30د: -2.48%).",
-          "actionable": false,
-          "evidence": {}
-        },
-        {
-          "id": "filter_shield_low_rvol",
-          "level": "good",
-          "title": "درع فعّال: فلتر «سيولة نسبية RVOL ضعيفة» حمى المحفظة في 77.0% من الحالات",
-          "detail": "فُحص على 126 سهم قابل للتداول بعد خصم السبريد (وسيط +30د: -1.6%).",
-          "actionable": false,
-          "evidence": {}
-        },
-        {
-          "id": "filter_shield_low_dollar_vol",
-          "level": "good",
-          "title": "درع فعّال: فلتر «سيولة دولارية منخفضة» حمى المحفظة في 79.7% من الحالات",
-          "detail": "فُحص على 69 سهم قابل للتداول بعد خصم السبريد (وسيط +30د: -1.52%).",
-          "actionable": false,
-          "evidence": {}
-        },
-        {
-          "id": "filter_shield_gain_out_of_range",
-          "level": "good",
-          "title": "درع فعّال: فلتر «خارج نطاق نسبة الصعود» حمى المحفظة في 87.5% من الحالات",
-          "detail": "فُحص على 40 سهم قابل للتداول بعد خصم السبريد (وسيط +30د: -1.96%).",
-          "actionable": false,
-          "evidence": {}
-        },
-        {
-          "id": "filter_shield_insufficient_session_bars",
-          "level": "good",
-          "title": "درع فعّال: فلتر «أقل من شمعتين في الجلسة» حمى المحفظة في 88.6% من الحالات",
-          "detail": "فُحص على 35 سهم قابل للتداول بعد خصم السبريد (وسيط +30د: -2.83%).",
-          "actionable": false,
-          "evidence": {}
-        },
-        {
-          "id": "filter_shield_opening_bell_shield",
-          "level": "good",
-          "title": "درع فعّال: فلتر «درع أول 10 دقائق للافتتاح» حمى المحفظة في 81.2% من الحالات",
-          "detail": "فُحص على 32 سهم قابل للتداول بعد خصم السبريد (وسيط +30د: -4.24%).",
-          "actionable": false,
-          "evidence": {}
-        },
-        {
-          "id": "duel_weekly",
+          "id": "no_closed_trades",
           "level": "info",
-          "title": "التحدي الأسبوعي: قناص جيميناي متقدم",
-          "detail": "مساراتك $-372 (15 مغلقة • وسيط -1.6%) مقابل جيميناي $-229 (22 مغلقة • وسيط -4.78%).",
+          "title": "لا صفقات مغلقة في نافذة هذا المحضر",
+          "detail": "السجل المحاسبي النظيف v5.2 مضبوط للانطلاق من 2026-12-21. بعد إغلاق جلسات الأسبوع تظهر هنا الإحصائيات والمقارنات الكاملة.",
           "actionable": false,
           "evidence": {}
         }
       ],
       "engine_health": {
         "available": true,
-        "cycles": [
-          {
-            "cycle_type": "full_scan",
-            "count": 1030,
-            "avg_sec": 30.49,
-            "max_sec": 99.11
-          }
-        ],
-        "note": ""
+        "cycles": [],
+        "note": "الجدول يحتفظ بآخر 2000 دورة فقط، فبداية الأسبوع قد تكون ناقصة."
       }
     },
     "phase2": {
@@ -1555,101 +217,374 @@
       "env_key": "COUNCIL_PHASE2_ENABLED",
       "title": "مراجعة الأعضاء المستقلة",
       "status": "ok",
-      "note": "حضر 1 من 3 أعضاء.",
+      "note": "حضر 2 من 3 أعضاء.",
       "members": [
         {
           "member": "claude",
           "label": "Claude",
           "status": "ok",
           "model": "anthropic/claude-sonnet-4.5",
-          "summary": "أسبوع صعب جداً: 37 صفقة مغلقة، 5 رابحة (13.5%)، صافي -$601، معامل ربح 0.63. قناص جيميناي سجّل 22 صفقة (أكبر عينة مكتملة) لكن أداءه سلبي: وسيط -4.78%، معامل ربح 0.75، 55% من صفقاته ضربت الوقف. الفلاتر شغّالة زين: درع الأسهم الحرة والسيولة حمى المحفظة بنسبة +77-88%.",
+          "summary": "أسبوع 2026-12-14 إلى 2026-12-18 مسجّل صفر صفقات مغلقة؛ الرادار نظيف ومضبوط لانطلاقة v5.2 من 2026-12-21. سجل السيرفر يُظهر 33 خطأ متكرر حول $BOLD (possibly delisted) كل دقيقة بدءاً من 21:56 يوم 2026-12-24، مما يشير لمحاولات تحميل بيانات سهم محذوف أو متوقف.",
           "notes": [
             {
-              "level": "warn",
-              "title": "قناص جيميناي يحتاج مراجعة عاجلة (عينة مكتملة: 22)",
-              "detail": "وسيط -4.78%، معامل ربح 0.75، صافي -$229. 12 صفقة من 22 ضربت الوقف (55%)، متوسط MAE -4.2%. المسار يلتقط الإشارات لكن يدخل بعيد عن VWAP أو الوقف ضيّق مقارنة بتقلبات السهم."
-            },
-            {
-              "level": "warn",
-              "title": "السوق الرسمي سلبي بعينة معتمدة (32 صفقة)",
-              "detail": "وسيط -4.78%، معامل ربح 0.71، صافي -$424. 17 وقف من 32 (53%). يمكن السبب ضعف توقيت الدخول أو تقلبات حادة في السوق هالأسبوع."
-            },
-            {
-              "level": "warn",
-              "title": "البري-ماركت صفر نجاح (5 صفقات)",
-              "detail": "5 خسائر متتالية، صافي -$177، معامل ربح 0.0. عينة صغيرة لكن النتيجة واضحة: لا توجد صفقة رابحة واحدة. يُنصح بحظر البري-ماركت مؤقتاً حتى تتحسن شروط الدخول."
-            },
-            {
-              "level": "good",
-              "title": "مسار الزخم الرشيق إيجابي (عينة استكشافية: 8)",
-              "detail": "وسيط -1.25%، معامل ربح 1.07، صافي +$18، 2 رابحة من 8 (25%). متوسط MAE -4.0% أفضل من جيميناي. يحتاج عينة أكبر للتأكيد لكن الإشارة مبشّرة."
-            },
-            {
-              "level": "good",
-              "title": "الفلاتر الخمسة الكبيرة شغّالة بكفاءة عالية",
-              "detail": "درع الأسهم الحرة (79.7% • 128 سهم)، RVOL (77.0% • 126)، السيولة الدولارية (79.7% • 69)، نطاق الصعود (87.5% • 40)، ودرع أول 10 دقائق (81.2% • 32) كلها حمت المحفظة من خسائر محققة. لا تعديل مطلوب."
-            },
-            {
               "level": "info",
-              "title": "التحدي الأسبوعي: مساراتك أفضل من جيميناي في الوسيط",
-              "detail": "مساراتك: 15 مغلقة، وسيط -1.6%، صافي -$372 مقابل جيميناي: 22 مغلقة، وسيط -4.78%، صافي -$229. مساراتك خسرت أكثر بالدولار لكن الوسيط أفضل، وهذا يعني جودة اختيار أفضل رغم حظ أسوأ."
+              "title": "لا صفقات في نافذة المحضر",
+              "detail": "السجل المحاسبي v5.2 نظيف تماماً؛ لا إشارات، لا إغلاقات، صفر تحمّل MAE أو MFE. الرادار جاهز للانطلاق بعد 2026-12-21 حسب الخطة."
+            },
+            {
+              "level": "warn",
+              "title": "تكرار خطأ تحميل $BOLD 33 مرة في أقل من 4 دقائق",
+              "detail": "السيرفر حاول جلب بيانات $BOLD كل دقيقة من 21:56:55 إلى 21:59:51 يوم 2026-12-24 ورجع «possibly delisted; no price data found (period=2d)». هذا يعني إما السهم فعلاً محذوف أو مُعلّق، أو مصدر البيانات yfinance متوقف مؤقتاً. تكرار الخطأ كل دقيقة يُثقل اللوج ويزيد الضغط على API بدون فائدة."
             }
           ],
           "suggestions": [
             {
-              "title": "تشديد شرط الدخول لقناص جيميناي: مسافة VWAP",
-              "detail": "55% من صفقات جيميناي (12 من 22) ضربت الوقف بمتوسط MAE -4.2%. اقترح إضافة شرط: السعر لا يتجاوز +3% فوق VWAP عند الدخول (بدلاً من +5% الحالي إن وُجد)، أو اشتراط تأكيد حجم على شمعة 5 دقائق الأخيرة >= 1.5x متوسط الشمعة.",
-              "evidence": "22 صفقة مغلقة (عينة معتمدة)، 12 وقف، متوسط MAE -4.2%، أسوأ MAE -9.8%"
+              "title": "إضافة قائمة سوداء ديناميكية للأسهم المحذوفة",
+              "detail": "عند فشل تحميل سهم بخطأ «possibly delisted» ثلاث مرات متتالية، يُضاف لقائمة سوداء مؤقتة (24 ساعة) ويُتجاهل من دورات المسح حتى يُعاد التحقق يدوياً أو تلقائياً في اليوم التالي. هذا يوفّر موارد السيرفر ويُنظّف اللوج.",
+              "evidence": "33 خطأ متكرر لـ $BOLD في 4 دقائق (سجل السيرفر 2026-12-24 21:56–21:59)؛ لا عينة صفقات لأن المشكلة تقنية بحتة."
             },
             {
-              "title": "تجميد مؤقت للبري-ماركت أو رفع عتبة Score لـ 95+",
-              "detail": "5 صفقات بري-ماركت كلها خاسرة، صافي -$177، معامل ربح 0.0. البري-ماركت يفتقد السيولة والاستقرار. اقترح إما حظره بالكامل لمدة أسبوعين، أو رفع عتبة Score من 85 إلى 95 واشتراط RVOL >= 4.0x بدلاً من 3.2x.",
-              "evidence": "5 صفقات مغلقة، 0 رابحة، صافي -$177، متوسط -3.54%"
-            },
-            {
-              "title": "توسيع وقف مسار Spark من -6% إلى -7% تحت $2",
-              "detail": "مسار Spark سجّل 5 صفقات، 4 ضربت الوقف، متوسط MAE -5.7%، أسوأ MAE -9.1%. الوقف الحالي -6% ضيّق على الأسهم المتقلبة تحت $2. اقترح توسيعه لـ -7% تحت $2.00 و-6% فوقه (مثل Gemini).",
-              "evidence": "5 صفقات مغلقة، 4 أوقاف، متوسط MAE -5.7%، أسوأ -9.1%"
-            },
-            {
-              "title": "مكافأة مسار الزخم بمضاعفة حجم المقعد تجريبياً",
-              "detail": "مسار الزخم الوحيد الإيجابي: 8 صفقات، معامل ربح 1.07، صافي +$18، وسيط -1.25%. اقترح رفع حجم المقعد من $1000 إلى $1500 لمدة أسبوعين لاختبار ثباته مع رأس مال أكبر.",
-              "evidence": "8 صفقات مغلقة (استكشافي)، معامل ربح 1.07، صافي +$18"
+              "title": "فحص حالة API الخارجي (yfinance health check)",
+              "detail": "إضافة دورة صحة بسيطة كل ساعة تختبر تحميل سهم معروف مستقر (مثلاً $SPY) وتُنبّه عند فشل الاتصال، لتمييز أعطال yfinance عن مشاكل الأسهم الفردية.",
+              "evidence": "33 خطأ متكرر لـ $BOLD دون صفقات؛ لا نعرف إذا كان yfinance نفسه متوقفاً أو السهم فعلاً محذوف."
             }
           ],
           "questions": [
-            "هل تفضّل تجميد البري-ماركت بالكامل أم فقط رفع عتبة Score لـ 95+ واشتراط RVOL أعلى؟",
-            "قناص جيميناي دخل 22 صفقة وخسر 20 منها. هل تريد تجميده مؤقتاً لمدة أسبوع حتى نراجع كود التوقيت، أم نجرّب تشديد فلتر VWAP أولاً؟",
-            "مسار الزخم إيجابي بعينة صغيرة (8 صفقات). هل توافق على مضاعفة حجم المقعد لـ $1500 تجريبياً لمدة أسبوعين؟",
-            "لاحظت 3 أسهم ضربت وقف فجوة كبيرة (AXG -11.1%، XBP -10.6%، VRAX -9.8%). هل تريد إضافة فلتر ATR يومي: نرفض الدخول إذا ATR(14) > 15% من السعر؟",
-            "أفضل صفقة SDOT حققت +62.67% (جيميناي) ودخلتها أنت أيضاً بالزخم (+13.11%). هل السبب أنك خرجت عند T1 وجيميناي بقي؟ إذا كان كذا، هل نرفع هدف T1 للزخم من +20% إلى +25%؟"
+            "هل $BOLD فعلاً محذوف أو معلّق من البورصة، ولو كذلك هل تحتفظ به في قائمة المراقبة أو تحذفه نهائياً؟",
+            "هل تريد تفعيل قائمة سوداء تلقائية للأسهم التي تفشل 3+ مرات متتالية، أو تفضّل المراجعة اليدوية لكل حالة؟",
+            "لماذخ التاريخ في المحضر 2026-12-14؟ هل هذا اختبار أم خطأ في إعدادات الوقت على السيرفر؟"
           ],
-          "duration_sec": 36.2
+          "duration_sec": 16.7
         },
         {
           "member": "gemini",
           "label": "Gemini",
           "status": "error",
-          "note": "RuntimeError: OpenRouter (gemini) HTTP 404: {\"error\":{\"message\":\"google/gemini-2.5-flash is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://openrouter.ai/models\",\"code\":404},\"user_id\":\"u",
-          "duration_sec": 0.3
+          "note": "RuntimeError: OpenRouter (gemini) HTTP 404: {\"error\":{\"message\":\"google/gemini-2.5-pro is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://openrouter.ai/models\",\"code\":404},\"user_id\":\"use",
+          "duration_sec": 0.2
         },
         {
           "member": "qwen",
           "label": "Qwen",
-          "status": "error",
-          "note": "RuntimeError: OpenRouter (qwen) HTTP 400: {\"error\":{\"message\":\"'models' array must have 3 items or fewer.\",\"code\":400},\"user_id\":\"user_3NkQHQmTm3mFbyDFHbniH46ADZR\"}",
-          "duration_sec": 0.2
+          "status": "ok",
+          "model": "qwen/qwen-plus",
+          "summary": "لا صفقات مغلقة خلال الأسبوع، وجميع المؤشرات الإحصائية صفرية. تم رصد 33 خطأ تشغيلي متكرر مرتبط برمز $BOLD كمرشح للإلغاء (delisted)، مع غياب تام لبيانات السعر.",
+          "notes": [
+            {
+              "level": "warn",
+              "title": "انقطاع كامل في تنفيذ الصفقات",
+              "detail": "السجل يشير إلى 0 صفقات مغلقة و0 نشطة، ما يُظهر توقفاً كاملاً في التشغيل رغم توفر المحرك الصحي وجدول الدورات."
+            },
+            {
+              "level": "warn",
+              "title": "تكرار أخطاء التحميل لـ $BOLD",
+              "detail": "33 خطأ في السجل التشغيلي كلها تشير إلى '$BOLD: possibly delisted; no price data found' — مؤشر قوي على مشكلة في مصدر البيانات أو في الفلتر المسبق للرموز الملغاة."
+            },
+            {
+              "level": "info",
+              "title": "جاهزية الحساب المحاسبي",
+              "detail": "نافذة المحضر تبدأ من 2026-12-21 حسب الملاحظة 'no_closed_trades'، وبالتالي هذا الأسبوع هو فترة تهيئة أولية وليس فشل نظامي."
+            }
+          ],
+          "suggestions": [
+            {
+              "title": "تحديث فلتر الإلغاء التلقائي للرموز",
+              "detail": "إضافة تحقق فوري من حالة الرمز في EDGAR وOTC Markets قبل الدخول في أي دورة — خصوصاً بعد تكرار أخطاء $BOLD التي قد تكون سبباً رئيسياً في تجميد الإشارات.",
+              "evidence": "33 خطأ تشغيلي مرتبط بـ $BOLD، العينة = 33 (كافية للمتابعة الفورية وفق شرط الحد الأدنى 20)"
+            },
+            {
+              "title": "تفعيل آلية الإنذار المبكر عند تكرار الأخطاء",
+              "detail": "ربط عدد الأخطاء >30 في جلسة واحدة بتعليق مؤقت للمسارات الأربعة لمدة 30 دقيقة — لمنع استنزاف الموارد في رموز غير قابلة للتداول.",
+              "evidence": "33 خطأ في السجل التشغيلي، العينة = 33"
+            }
+          ],
+          "questions": [
+            "هل تم تحديث قائمة الرموز الملغاة (delisted tickers) في قاعدة بيانات الفلتر المسبق؟",
+            "هل نريد تفعيل وضع 'التجريب المحدود' مع 3 صفقات يومياً بدءاً من الاثنين القادم لاختبار استقرار الفلتر بعد التعديل؟"
+          ],
+          "duration_sec": 8.3
         }
       ],
       "items": [],
-      "duration_sec": 36.181
+      "duration_sec": 16.734
     },
     "phase3": {
-      "enabled": false,
+      "enabled": true,
       "env_key": "COUNCIL_PHASE3_ENABLED",
-      "status": "disabled",
-      "note": "تلقائي: جلسة الشورى والتصويت تنعقد تلقائياً عند حضور عضوين فأكثر في المرحلة 2 (الحضور الحالي: 1)",
-      "items": []
+      "title": "الشورى والتصويت",
+      "status": "ok",
+      "chair": "Claude",
+      "chair_model": "anthropic/claude-sonnet-4.5",
+      "rounds": 1,
+      "note": "رئيس الجلسة: Claude • الحضور: Claude، Qwen • 1 جولة نقاش • 4 من 5 قرار معتمد",
+      "transcript": [
+        {
+          "member": "Claude",
+          "round": 1,
+          "responses": [
+            {
+              "to": "Qwen",
+              "point": "انقطاع كامل في تنفيذ الصفقات",
+              "stance": "disagree",
+              "reason": "النافذة 2026-12-14..2026-12-18 مُسجّلة صفر صفقات لأن السجل المحاسبي v5.2 مضبوط للانطلاق من 2026-12-21 حسب system_findings. ليس توقفاً فعلياً بل نافذة تهيئة قبل البدء."
+            },
+            {
+              "to": "Qwen",
+              "point": "تكرار أخطاء التحميل لـ $BOLD",
+              "stance": "agree",
+              "reason": "33 خطأ متكرر في 4 دقائق (21:56–21:59 يوم 2026-12-24) كلها لـ $BOLD 'possibly delisted'. العينة = 33 (أكبر من 20)، تبرر تدخلاً فورياً لتفادي استنزاف الموارد."
+            },
+            {
+              "to": "Qwen",
+              "point": "تحديث فلتر الإلغاء التلقائي للرموز",
+              "stance": "refine",
+              "reason": "الفكرة صحيحة لكن الحل الأخف: قائمة سوداء ديناميكية محلية (3 فشل → حظر 24 ساعة) بدلاً من استعلام EDGAR/OTC كل دورة، لتفادي إبطاء المسح. الاستعلام الخارجي يُستخدم للتحقق اليدوي أو الدوري فقط."
+            },
+            {
+              "to": "Qwen",
+              "point": "تفعيل آلية الإنذار المبكر عند تكرار الأخطاء",
+              "stance": "disagree",
+              "reason": "تعليق جميع المسارات 30 دقيقة بعد >30 خطأ قاسٍ جداً — قد يفوّت فرصاً حقيقية بسبب خطأ في سهم واحد فقط. الحل الأدق: حظر السهم المُخطئ مباشرة وإرسال تنبيه بدون إيقاف المحرك."
+            }
+          ],
+          "revised_view": "أسبوع 2026-12-14..2026-12-18 مسجّل صفر صفقات لأن v5.2 مضبوط للانطلاق من 2026-12-21؛ ليس توقفاً فعلياً. المشكلة الوحيدة: 33 خطأ متكرر لـ $BOLD في 4 دقائق (2026-12-24 21:56–21:59) مما يستنزف الموارد. الحل الأمثل: قائمة سوداء ديناميكية (3 فشل → حظر 24 ساعة محلياً) بدلاً من تعليق المحرك أو استعلام EDGAR كل دورة. لا حاجة لتغيير قواعد المسارات الأربعة، فقط تحسين إدارة الأخطاء.",
+          "changed_mind": [
+            "تراجعت عن اقتراح «فحص حالة API الخارجي كل ساعة» لأنه يزيد التعقيد بدون عينة صفقات تثبت تأثير yfinance على الإشارات. القائمة السوداء المحلية أبسط وأسرع."
+          ]
+        },
+        {
+          "member": "Qwen",
+          "round": 1,
+          "responses": [
+            {
+              "to": "Claude",
+              "point": "قائمة سوداء ديناميكية للأسهم المحذوفة بعد 3 فشل متتالية",
+              "stance": "agree",
+              "reason": "أرقام المحضر تدعم العزل: 33 خطأ كلها لرمز واحد ($BOLD) ضمن نافذة 21:56:55 إلى 21:59:51 من 2026-12-24، أي ~8 أخطاء في الدقيقة و12 سطراً موثقاً من أصل 33. المشكلة معزولة في طبقة التحميل ولا تمس منطق المسارات (0 صفقات مغلقة، 0 نشطة)، فأكافئ العزل المحلي للرمز مع مهلة 24 ساعة على قائمة سوداء مركزية معقدة."
+            },
+            {
+              "to": "Claude",
+              "point": "دورة فحص صحة مصدر البيانات (yfinance health check)",
+              "stance": "agree",
+              "reason": "الخطأ «possibly delisted; no price data found (period=2d)» يحتمل سببين: رمز فعلاً ملغى أو انقطاع المصدر. ومع أن filter_audit.available=false وtotal_rejected=0 ولا يوجد أي صفقة مغلقة، ما فينا نفصل السبب بالقياس؛ فحص مرجعي بسهم مستقر يفصل بين الحالتين بتكلفة صفر على قواعد التداول."
+            },
+            {
+              "to": "Claude",
+              "point": "تعليق المسارات الأربعة 30 دقيقة عند تجاوز 30 خطأ (مقترح كنت أميل إليه)",
+              "stance": "refine",
+              "reason": "أراجع نفسي: الـ33 خطأ كلها لرمز واحد وضمن ~3 دقائق، وتعليق المسارات الأربعة سيجمّد spark وgemini اللذين قد يلتقطان إعدادات أخرى سليمة. الأدق: عزل الرمز الفاشل + backoff أُسّي + إنذار تشغيلي، وأي تعديل يُعرض على ناصر للاعتماد لا يُنفّذ تلقائياً."
+            },
+            {
+              "to": "Claude",
+              "point": "توصيف الأسبوع كفترة تهيئة لا فشل نظامي",
+              "stance": "agree",
+              "reason": "المحضر نفسه يقول في system_findings أن السجل المحاسبي v5.2 مضبوط للانطلاق من 2026-12-21، ونافذة المحضر 2026-12-14 إلى 2026-12-18 سابقة لهذا الانطلاق؛ فـ0 صفقات مغلقة هنا طبيعية، ولا يجوز اشتقاق أي تعديل قاعدة من عينة صفر."
+            }
+          ],
+          "revised_view": "الأسبوع (2026-12-14 إلى 2026-12-18) صفر صفقات مغلقة ونشطة، وكل المؤشرات (win_rate، expectancy، profit_factor، MAE/MFE) أصفار لأن السجل المحاسبي v5.2 مضبوط للانطلاق من 2026-12-21 — أي هذه نافذة تهيئة لا فشل. العتبة عندنا: أقل من 20 حالة مغلقة = ملاحظة استكشافية فقط، فلا نلمس أياً من المسارات الأربعة (momentum/spark/pivot/gemini) ولا وقف -6%/-8% ولا الأهداف. الملاحظة الوحيدة القابلة للتنفيذ تشغيلي: 33 خطأ كلها لرمز واحد $BOLD خلال ~3 دقائق (21:56:55–21:59:51، 2026-12-24) بنمط «possibly delisted; no price data found (period=2d)». مقترحي المعدّل أمام ناصر: (1) عزل الرمز فاشل التحميل مع backoff أُسّي ومهلة 24 ساعة بدل قائمة مركزية ثقيلة، (2) فحص مرجعي لصحة مصدر البيانات لتمييز الرمز الملغى عن انقطاع المصدر، (3) إنذار تشغيلي عند تكرار الخطأ دون تعليق المسارات. سحبתי مقترح فحص EDGAR/OTC المسبق للرموز لأنه مكرر دستورياً: الحوكمة البند 5 تحظر إفصاحات التخفيف (424B5/S-1/S-3/F-1/EFFECT) لآخر 5 أيام أصلاً، والإلغاء ليس إفصاح تخفيف.",
+          "changed_mind": [
+            "سحبت مقترح «فحص حالة الرمز في EDGAR وOTC Markets قبل كل دورة» لأنه مكرر مع حظر إفصاحات التخفيف في البند 5 من الدستور، واستبدلته بعزل محلي للرموز الفاشلة + backoff أُسّي.",
+            "سحبت مقترح «تعليق المسارات الأربعة 30 دقيقة عند >30 خطأ» لأن الـ33 خطأ كلها لرمز واحد ($BOLD) في ~3 دقائق، وتعليق spark وgemini بلا مبرر؛ البديل: عزل الرمز + إنذار تشغيلي فقط.",
+            "خفّضت توصيف الصفر في الصفقات من «توقف تشغيلي» إلى «نافذة تهيئة سابقة لانطلاق 2026-12-21» التزاماً بعتبة 20 حالة مغلقة."
+          ]
+        }
+      ],
+      "consensus": {
+        "summary": "أسبوع 2026-12-14 إلى 2026-12-18 مسجّل صفر صفقات مغلقة لأن السجل المحاسبي v5.2 مضبوط للانطلاق من 2026-12-21؛ هذه نافذة تهيئة طبيعية وليست فشلاً تشغيلياً. المشكلة الوحيدة القابلة للتنفيذ: 33 خطأ متكرر لرمز واحد $BOLD خلال 4 دقائق (21:56:55–21:59:51 يوم 2026-12-24) بنمط «possibly delisted; no price data found»، مما يستنزف موارد السيرفر ويثقل اللوج. اتفق العضوان على عزل الرموز الفاشلة محلياً بقائمة سوداء ديناميكية (3 فشل متتالية → حظر 24 ساعة) وفحص صحة مصدر البيانات بسهم مرجعي مستقر. لا تعديلات على قواعد المسارات الأربعة أو الوقف/الأهداف لأن العينة المغلقة = 0 (أقل من عتبة 20). جميع المقترحات تشغيلية بحتة وتُعرض على ناصر للاعتماد اليدوي.",
+        "agreed": [
+          {
+            "title": "الأسبوع نافذة تهيئة لا فشل تشغيلي",
+            "detail": "0 صفقات مغلقة و0 نشطة طبيعية لأن المحضر يغطي 2026-12-14..2026-12-18 بينما v5.2 مضبوط للانطلاق من 2026-12-21 حسب system_findings. لا يجوز اشتقاق أي تعديل قاعدة من عينة صفر (أقل من عتبة 20 حالة مغلقة).",
+            "members": [
+              "Claude",
+              "Qwen"
+            ]
+          },
+          {
+            "title": "33 خطأ متكرر لـ $BOLD يستنزف الموارد",
+            "detail": "السيرفر حاول تحميل بيانات $BOLD 33 مرة في ~4 دقائق (21:56:55–21:59:51 يوم 2026-12-24) وفشل كلها بـ«possibly delisted; no price data found (period=2d)». العينة = 33 (أكبر من 20)، تبرر تدخلاً فورياً لتفادي إثقال اللوج واستنزاف API.",
+            "members": [
+              "Claude",
+              "Qwen"
+            ]
+          },
+          {
+            "title": "قائمة سوداء ديناميكية محلية للرموز الفاشلة",
+            "detail": "عند فشل تحميل رمز 3 مرات متتالية بخطأ «possibly delisted»، يُضاف لقائمة سوداء مؤقتة (24 ساعة) ويُتجاهل من دورات المسح. الحل أخف من استعلام EDGAR/OTC كل دورة وأسرع من backoff أُسّي معقد. يُرسَل إنذار تشغيلي عند الحظر الأول.",
+            "members": [
+              "Claude",
+              "Qwen"
+            ]
+          },
+          {
+            "title": "فحص صحة مصدر البيانات بسهم مرجعي",
+            "detail": "إضافة دورة صحة بسيطة كل ساعة تختبر تحميل سهم مستقر معروف (مثلاً $SPY) وتُنبّه عند فشل الاتصال، لتمييز أعطال yfinance عن مشاكل الرموز الفردية. لا تكلفة على منطق المسارات الأربعة.",
+            "members": [
+              "Claude",
+              "Qwen"
+            ]
+          }
+        ],
+        "disagreed": [
+          {
+            "topic": "آلية التعامل مع تكرار الأخطاء (تعليق المسارات مقابل عزل الرمز)",
+            "chair_view": "أرجّح رأي Claude بالأرقام: الـ33 خطأ كلها لرمز واحد ($BOLD) في نافذة 4 دقائق فقط (21:56:55–21:59:51)، ولا يوجد دليل على أخطاء منتشرة عبر رموز متعددة أو جلسات. تعليق المسارات الأربعة يعاقب momentum وspark وpivot وgemini على خطأ معزول في طبقة التحميل، بينما عزل الرمز الفاشل محلياً (قائمة سوداء 24 ساعة بعد 3 فشل) يحل المشكلة بدقة أعلى وتكلفة أقل. القرار: عزل الرمز + إنذار تشغيلي، لا تعليق للمحرك.",
+            "positions": [
+              {
+                "member": "Qwen (المقترح الأولي",
+                "view": "تعليق المسارات الأربعة 30 دقيقة عند تجاوز 30 خطأ في جلسة واحدة لمنع استنزاف الموارد. راجع نفسه لاحقاً: الـ33 خطأ كلها لرمز واحد، وتعليق spark وgemini يُفوّت فرصاً حقيقية بلا مبرر."
+              },
+              {
+                "member": "Claude",
+                "view": "تعليق جميع المسارات قاسٍ جداً — قد يفوّت فرصاً بسبب خطأ في سهم واحد فقط. الحل الأدق: حظر الرمز المُخطئ مباشرة (قائمة سوداء 24 ساعة) وإرسال تنبيه بدون إيقاف المحرك."
+              }
+            ]
+          },
+          {
+            "topic": "استعلام EDGAR/OTC قبل كل دورة مقابل القائمة السوداء المحلية",
+            "chair_view": "أرجّح رأي Claude: القائمة السوداء المحلية (3 فشل متتالية → حظر 24 ساعة) أسرع وأبسط وتحل المشكلة المُثبتة (33 خطأ لـ $BOLD في 4 دقائق) بدون تعقيد. استعلام EDGAR/OTC كل دورة يُبطئ المسح ويُكرّر جزئياً حظر الإفصاحات الموجود في البند 5 من الدستور (424B5/S-1/S-3/F-1/EFFECT آخر 5 أيام)، ولا يغطي حالة «possibly delisted» التي قد تكون خطأ مؤقت في yfinance. القرار: قائمة سوداء محلية + فحص صحة yfinance بسهم مرجعي، واستعلام EDGAR/OTC يُستخدم يدوياً أو دورياً فقط.",
+            "positions": [
+              {
+                "member": "Qwen (المقترح الأولي",
+                "view": "فحص حالة الرمز في EDGAR وOTC Markets قبل الدخول في أي دورة مسح لتفادي تكرار أخطاء $BOLD. راجع نفسه: الحوكمة البند 5 تحظر إفصاحات التخفيف (424B5/S-1/S-3/F-1/EFFECT) لآخر 5 أيام أصلاً، والإلغاء ليس إفصاح تخفيف، فالمقترح مكرر جزئياً ومُكلّف."
+              },
+              {
+                "member": "Claude",
+                "view": "الحل الأخف: قائمة سوداء ديناميكية محلية (3 فشل → حظر 24 ساعة) بدلاً من استعلام EDGAR/OTC كل دورة، لتفادي إبطاء المسح. الاستعلام الخارجي يُستخدم للتحقق اليدوي أو الدوري فقط."
+              }
+            ]
+          }
+        ],
+        "decisions": [
+          {
+            "id": "dec_0",
+            "title": "إضافة قائمة سوداء ديناميكية محلية للرموز الفاشلة",
+            "detail": "عند فشل تحميل بيانات رمز بخطأ «possibly delisted» أو «no price data found» 3 مرات متتالية، يُضاف الرمز لقائمة سوداء مؤقتة (مهلة 24 ساعة) ويُتجاهل من دورات المسح حتى انتهاء المهلة أو التحقق اليدوي. يُرسَل إنذار تشغيلي (Slack/email) عند أول حظر. هذا يوفّر موارد السيرفر ويُنظّف اللوج ويمنع تكرار الـ33 خطأ لـ $BOLD.",
+            "priority": "high",
+            "votes": [
+              {
+                "member": "Claude",
+                "vote": "agree",
+                "reason": "33 خطأ متكرر لـ $BOLD في 4 دقائق (2026-12-24 21:56–21:59) دليل واضح على استنزاف موارد السيرفر. القائمة السوداء المحلية (3 فشل متتالي → حظر 24 ساعة) حل بسيط وفعّال يمنع تكرار الأخطاء دون تعقيد. الإنذار التشغيلي يضمن المتابعة اليدوية للحالات الفعلية."
+              },
+              {
+                "member": "Qwen",
+                "vote": "agree",
+                "reason": "المحضر يسجّل 33 خطأ كلها لرمز واحد $BOLD بنفس النمط «possibly delisted; no price data found (period=2d)» مكرّرة كل دقيقة (21:56:55، 21:57:55، 21:58:55، 21:59:51 في 2026-12-24)، أي أن عتبة «3 فشل متتالي» تُقطع خلال أول دقيقة تقريباً والقائمة السوداء 24 ساعة تقطع الضجيج من مصدره. القرار تشغيلي بحت لإدارة أخطاء التحميل ولا يمس أي مسار أو وقف أو هدف، فلا يحتاج عينة صفقات لأن مبرره 33 خطأ موثّقة في اللوج لا إحصاء أداء. أعرضه على ناصر للاعتماد كإجراء تشغيلي فقط."
+              }
+            ],
+            "tally": {
+              "agree": 2,
+              "object": 0,
+              "abstain": 0,
+              "voters": 2
+            },
+            "result": "adopted"
+          },
+          {
+            "id": "dec_1",
+            "title": "إضافة دورة فحص صحة yfinance بسهم مرجعي",
+            "detail": "إضافة دورة صحة بسيطة تُنفّذ كل ساعة، تختبر تحميل بيانات سهم مستقر معروف (مثلاً $SPY أو $QQQ) وتُنبّه (Slack/email) عند فشل الاتصال، لتمييز أعطال مصدر البيانات yfinance عن مشاكل الرموز الفردية. لا تُعطّل المسارات الأربعة ولا تُبطئ المسح.",
+            "priority": "medium",
+            "votes": [
+              {
+                "member": "Claude",
+                "vote": "abstain",
+                "reason": "لا عينة صفقات تُثبت تأثير yfinance على جودة الإشارات أو الإغلاقات. الـ33 خطأ معزولة في رمز واحد ($BOLD) ولا تُبرّر إضافة دورة فحص صحة كل ساعة. إذا تكررت أعطال جماعية على رموز متعددة في الأسابيع القادمة، يُعاد النظر."
+              },
+              {
+                "member": "Qwen",
+                "vote": "object",
+                "reason": "كل الـ33 خطأ في المحضر مسندة لرمز واحد ($BOLD) وصفر خطأ مسند لرموز أخرى أو لطبقة yfinance نفسها، ولا يوجد في المحضر رقم واحد يثبت علة مصدرية؛ إضافة دورة خارجية كل ساعة تبني اعتماداً جديداً بلا مبرر رقمي. البديل المقترح قياسياً: وسم نوع الخطأ في اللوج (رمز ملغى مقابل فشل مصدر) ونقيس، ونرجع للفحص المرجعي إذا ظهر خطأ متعدد الرموز بعينة صريحة. لا أعارض وجوده كمراقبة يدوية، لكن لا يؤهّل كتغيير في الكود الآن."
+              }
+            ],
+            "tally": {
+              "agree": 0,
+              "object": 1,
+              "abstain": 1,
+              "voters": 2
+            },
+            "result": "open"
+          },
+          {
+            "id": "dec_2",
+            "title": "عدم تعليق المسارات الأربعة عند تكرار الأخطاء",
+            "detail": "لا نُعلّق momentum/spark/pivot/gemini عند تجاوز عتبة معينة من الأخطاء (مثلاً >30)، لأن الأخطاء المُثبتة (33 خطأ لـ $BOLD) معزولة في رمز واحد ولا تُبرّر تجميد الفرص الحقيقية. الحل: عزل الرمز الفاشل محلياً (قائمة سوداء 24 ساعة) + إنذار تشغيلي فقط.",
+            "priority": "high",
+            "votes": [
+              {
+                "member": "Claude",
+                "vote": "agree",
+                "reason": "صح، الـ33 خطأ معزولة في رمز واحد ($BOLD) ولا تُبرّر تعليق momentum/spark/pivot/gemini. القائمة السوداء المحلية تعزل المشكلة دون تجميد الفرص الحقيقية. الحفاظ على استمرارية المسارات الأربعة أولوية."
+              },
+              {
+                "member": "Qwen",
+                "vote": "agree",
+                "reason": "الـ33 خطأ كلها لرمز واحد ($BOLD) في نافذة ~3 دقائق، وby_track وby_session وby_grade فارغة وfilter_audit غير متاح (total_rejected = 0)، أي لا يوجد أي رقم يربط هذه الأخطاء بضياع إشارة حقيقية. تجميد momentum/spark/pivot/gemini على أساس خطأ معزول في رمز واحد بلا عيّنة أداء = عقوبة للفرص بلا دليل. عزل الرمز محلياً + إنذار تشغيلي فقط هو الخيار المدعوم بالبيانات."
+              }
+            ],
+            "tally": {
+              "agree": 2,
+              "object": 0,
+              "abstain": 0,
+              "voters": 2
+            },
+            "result": "adopted"
+          },
+          {
+            "id": "dec_3",
+            "title": "عدم إضافة استعلام EDGAR/OTC قبل كل دورة",
+            "detail": "لا نستعلم EDGAR أو OTC Markets قبل كل دورة مسح لفحص حالة الرموز، لأن: (1) البند 5 من الدستور يحظر إفصاحات التخفيف (424B5/S-1/S-3/F-1/EFFECT) لآخر 5 أيام، (2) القائمة السوداء المحلية (3 فشل → حظر 24 ساعة) أسرع وأبسط، (3) الاستعلام الخارجي كل دورة يُبطئ المسح. الاستعلام الخارجي يُستخدم للتحقق اليدوي أو الدوري فقط.",
+            "priority": "medium",
+            "votes": [
+              {
+                "member": "Claude",
+                "vote": "agree",
+                "reason": "استعلام EDGAR/OTC قبل كل دورة يُبطئ المسح ويُكرّر عمل البند 5 (حظر إفصاحات التخفيف لآخر 5 أيام). القائمة السوداء المحلية (3 فشل → حظر 24 ساعة) أسرع وأخف. الاستعلام الخارجي يُحفظ للتحقق اليدوي أو الدوري فقط."
+              },
+              {
+                "member": "Qwen",
+                "vote": "agree",
+                "reason": "البند 5 من الدستور يغطي أصلاً حظر إفصاحات التخفيف (424B5/S-1/S-3/F-1/EFFECT) لآخر 5 أيام، وخطأ $BOLD هو علة بيانات سعر لا إفصاح، فاستعلام خارجي إضافي كل دورة يكرّر عبئاً بلا رقم يدعمه في المحضر (33 خطأ كلها من طبقة تحميل الأسعار). القائمة السوداء المحلية 24 ساعة أسرع وأبسط، والاستعلام الخارجي يبقى للتحقق اليدوي أو الدوري. أعرضها على ناصر للاعتماد."
+              }
+            ],
+            "tally": {
+              "agree": 2,
+              "object": 0,
+              "abstain": 0,
+              "voters": 2
+            },
+            "result": "adopted"
+          },
+          {
+            "id": "dec_4",
+            "title": "لا تعديلات على قواعد المسارات الأربعة أو الوقف/الأهداف",
+            "detail": "نافذة المحضر 2026-12-14..2026-12-18 تسجّل 0 صفقات مغلقة و0 نشطة (أقل من عتبة 20 حالة مغلقة) لأن v5.2 مضبوط للانطلاق من 2026-12-21. لا يجوز اشتقاق أي تعديل على فلاتر momentum/spark/pivot/gemini أو وقف -6%/-8% أو أهداف +20%/+35%/+60% من عينة صفر. جميع القرارات الحالية تشغيلية بحتة (إدارة أخطاء التحميل).",
+            "priority": "high",
+            "votes": [
+              {
+                "member": "Claude",
+                "vote": "agree",
+                "reason": "0 صفقات مغلقة (أقل من عتبة 20 حالة) = لا أساس إحصائي لتعديل فلاتر momentum/spark/pivot/gemini أو وقف/أهداف. جميع القرارات الحالية تشغيلية بحتة (إدارة أخطاء التحميل) وهذا صحيح ومتوافق مع قواعد المراجعة الصارمة."
+              },
+              {
+                "member": "Qwen",
+                "vote": "agree",
+                "reason": "نافذة المحضر 2026-12-14..2026-12-18 تسجّل total/closed/active = 0 وwin_rate = 0.0 وexpectancy_pct = 0.0 وprofit_factor = 0.0 وavg_mae_pct وworst_mae_pct وbest_mfe_pct كلها 0.0، وملاحظة النظام no_closed_trades تصنيفها info وغير قابلة للتنفيذ مع انطلاق السجل من 2026-12-21. صفر حالة مغلقة أقل بكثير من عتبة 20، فلا يجوز اشتقاق أي تعديل على مسارات الزخم أو الشرارة أو ارتكاز وايكوف أو جيميناي، ولا على وقف -6%/-8%، ولا على أهداف +20%/+35%/+60% (و+50%/+100% في مسار الشرارة). كل قرارات هذه الحزمة تشغيلية على أخطاء التحميل فقط."
+              }
+            ],
+            "tally": {
+              "agree": 2,
+              "object": 0,
+              "abstain": 0,
+              "voters": 2
+            },
+            "result": "adopted"
+          }
+        ]
+      },
+      "items": [],
+      "duration_sec": 65.487
     }
   },
   "archive": [
@@ -1665,6 +600,19 @@
       "median_pct": -4.54,
       "user_net": -372,
       "ai_net": -229
+    },
+    {
+      "week_id": "2026-W51",
+      "start": "2026-12-14",
+      "end": "2026-12-18",
+      "closed": 0,
+      "win_rate": 0.0,
+      "net_usd": 0,
+      "profit_factor": 0.0,
+      "expectancy_pct": 0.0,
+      "median_pct": 0.0,
+      "user_net": 0,
+      "ai_net": 0
     }
   ]
 }
