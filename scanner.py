@@ -101,6 +101,8 @@ MAX_PRICE_SPARK_IPO = 18.0           # سقف سعر طروحات اليوم ا�
 
 # الحصص الديناميكية حسب الجلسة: تقليص البري-ماركت (حد أقصى 2 بلا ارتكاز) ورفع السوق الرسمي (حتى 5 نخبوية مرنة)
 MAX_RADAR_TOTAL = 5
+PIVOT_TRACK_FROZEN = True            # تجميد مؤقت لمسار ارتكاز وايكوف: لا مرشحين ولا صفقات جديدة (المفتوحة تُتابع حتى إغلاقها)
+MAX_USER_TRADES_PER_DAY = 5          # سقف صفقات المستخدم الجديدة في اليوم (بتوقيت NY، كل الجلسات). لا يشمل قناص جيميناي
 MAX_RADAR_MOMENTUM = 3
 MAX_RADAR_PIVOT = 2
 MAX_RADAR_SPARK = 3
@@ -517,6 +519,20 @@ def is_opening_bell_chaos(session_code, ny_mins=None):
         ny_now = datetime.now(NY_TZ)
         ny_mins = ny_now.hour * 60 + ny_now.minute
     return 570 <= ny_mins < 580
+
+
+def _filters_v6():
+    """استيراد متأخر لأن filters_v6 يستورد scanner؛ والتسجيل يمنع نسخة ثانية عند التشغيل بـ python scanner.py"""
+    import sys
+    sys.modules.setdefault("scanner", sys.modules[__name__])
+    import filters_v6
+    return filters_v6
+
+
+def user_trades_left_today(history, ny_today_str):
+    """كم صفقة جديدة بقيت للمستخدم اليوم ضمن السقف اليومي"""
+    used = sum(1 for h in (history or []) if (h.get("ny_date") or h.get("date")) == ny_today_str)
+    return max(0, MAX_USER_TRADES_PER_DAY - used)
 
 
 def get_max_concurrent_open(session_code, book_mode="user"):
@@ -4267,6 +4283,10 @@ def get_candidate_list(session):
             item["is_ipo_today"] = True
         combined[sym] = item
 
+    # 1ب. فرز v6 السريع: change|15 >= 2% مع RVOL
+    for item in _filters_v6().fetch_awakening_movers(session):
+        combined.setdefault(item["symbol"], item)
+
     # 2. Finviz Elite Real-Time Screener (يكمل الفلوت والقطاع وإشارة Unusual Volume وطرح اليوم)
     for item in fetch_finviz_elite_candidates(session):
         sym = item["symbol"]
@@ -6108,6 +6128,7 @@ def register_book_signals(history, qualified_stocks, today_str, session_code="re
     max_open_concurrent = get_max_concurrent_open(session_code, book_mode=book_mode)
     if open_now_count >= max_open_concurrent:
         return clean_hist
+    trades_left = user_trades_left_today(clean_hist, ny_today) if book_mode == "user" else MAX_HISTORY_ITEMS
 
     now_ts = int(dt_ny.astimezone(timezone.utc).timestamp())
     last_sig_ts = max([int(h.get("scanned_ts") or 0) for h in today_sess_entries], default=0)
@@ -6116,7 +6137,7 @@ def register_book_signals(history, qualified_stocks, today_str, session_code="re
     added_this_cycle = 0
     ranked_q = sorted(qualified_stocks or [], key=lambda x: float(x.get("score") or 0.0), reverse=True)
     for s in ranked_q:
-        if open_now_count >= max_open_concurrent:
+        if open_now_count >= max_open_concurrent or added_this_cycle >= trades_left:
             break
         sym_sig = str(s.get("symbol") or "").strip().upper()
         if not sym_sig or sym_sig in open_any_date_syms:
@@ -6140,7 +6161,7 @@ def register_book_signals(history, qualified_stocks, today_str, session_code="re
             continue
 
         trk_s = "gemini" if book_mode == "ai" else (s.get("track") or "momentum")
-        if session_code in ("pre", "after") and trk_s == "pivot":
+        if trk_s == "pivot" and (PIVOT_TRACK_FROZEN or session_code in ("pre", "after")):
             continue
         if dead_intraday_zone and trk_s in ("momentum", "spark", "gemini"):
             continue
@@ -6708,7 +6729,7 @@ def pin_user_open_seats_and_fill(candidates, prev_stocks, history, session, ny_t
 
     pinned = []
     trk_counts = {"momentum": 0, "pivot": 0, "spark": 0}
-    for h in open_session_trades[:max_tot]:
+    for h in open_session_trades[:max(max_tot, MAX_RADAR_TOTAL)]:  # تخفيض المقاعد في السوق الضعيف لا يخفي صفقة مفتوحة
         sym_h = h["symbol"]
         card = cand_map.get(sym_h) or pool_map.get(sym_h) or prev_map.get(sym_h) or _reconstruct_card_from_history(h)
         card = dict(card)
@@ -6718,7 +6739,7 @@ def pin_user_open_seats_and_fill(candidates, prev_stocks, history, session, ny_t
         t_c = card.get("track") or "momentum"
         trk_counts[t_c] = trk_counts.get(t_c, 0) + 1
 
-    remaining_slots = max(0, max_tot - len(pinned))
+    remaining_slots = min(max(0, max_tot - len(pinned)), user_trades_left_today(history, ny_today_str))
     if remaining_slots <= 0:
         return sync_cards_with_open_history(pinned, history)
 
@@ -6756,7 +6777,7 @@ def build_user_upgrade_bench_alerts(bench_pool, history, session, ny_today_str, 
         return []
     dt_ny = ny_now or datetime.now(NY_TZ)
     ny_mins = dt_ny.hour * 60 + dt_ny.minute
-    if is_dead_zone_for_new_intraday(scode, ny_mins, ny_dt=dt_ny):
+    if is_dead_zone_for_new_intraday(scode, ny_mins, ny_dt=dt_ny) or user_trades_left_today(history, ny_today_str) <= 0:
         return []
 
     max_tot = int(session.get("max_total") or MAX_RADAR_TOTAL)
@@ -6858,6 +6879,7 @@ def fetch_candidates(session, incumbent_syms=None, history=None):
     TODAY_IPO_META.clear()
     TODAY_IPO_WATCH_LIST.clear()
     inc_set = set(incumbent_syms or ())
+    open_trade_syms = {h.get("symbol") for h in (history or []) if not h.get("closed")}
     build_ticker_memory(history or [])
     refresh_iwm_regime(session["code"])
     print(f"[SESSION] Active market session: {session['label']}")
@@ -7175,7 +7197,7 @@ def fetch_candidates(session, incumbent_syms=None, history=None):
                     track = "pivot"
                     status = f"ارتكاز LPS / إعادة اختبار{tag}"
 
-            if track is None:
+            if track is None or (track == "pivot" and PIVOT_TRACK_FROZEN and sym not in open_trade_syms):
                 continue
 
             float_num = get_float_num(sym, item.get("marketCap"), price)
@@ -7308,6 +7330,11 @@ def fetch_candidates(session, incumbent_syms=None, history=None):
         if s.get("rsi") is None:
             s["rsi"] = "—"
         filtered_pool.append(s)
+
+    # فلاتر v6 تمنع الدخول الجديد فقط؛ الصفقات المفتوحة تبقى حتى تُغلقها قواعد الخروج
+    fresh_pool, v6_rejected = _filters_v6().apply_filters_v6([s for s in filtered_pool if s["symbol"] not in open_trade_syms], session)
+    HARD_DISQUALIFIED_SYMS.update(x["symbol"] for x in v6_rejected)
+    filtered_pool = [s for s in filtered_pool if s["symbol"] in open_trade_syms] + fresh_pool
 
     selected = select_and_rank_stocks(filtered_pool, session, incumbent_syms=inc_set)
     selected = translate_stock_news(selected)
@@ -8508,6 +8535,9 @@ def run_scan_cycle(include_slow_tabs=True, prev_data_override=None):
     t_ksa = now_ksa()
     today_str = t_ksa.strftime("%Y-%m-%d")
     session = get_market_session()
+    if session["code"] != "closed":
+        # QQQ/IWM تحت SMA20 يرفع درجة القبول ويقلل المقاعد لمسارات المستخدم
+        session = _filters_v6().apply_market_regime(session)
     live_tag = " • بث لحظي ⚡" if not include_slow_tabs else ""
     updated_str = f"{t_ksa.strftime('%Y-%m-%d | %I:%M:%S %p')} بتوقيت السعودية ({session['label']}{live_tag})"
 
