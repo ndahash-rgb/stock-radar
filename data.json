@@ -7,21 +7,21 @@
   },
   "date": "2026-12-25",
   "ny_date": "2026-12-24",
-  "updated_at": "2026-12-25 | 03:02:18 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
-  "updated_ts": 1798156943,
+  "updated_at": "2026-12-25 | 03:17:23 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "updated_ts": 1798157865,
   "stale_warn_after_sec": 600,
   "session_code": "closed",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "source_health": {
     "finviz_elite": {
       "status": "ok",
-      "ok": 7,
+      "ok": 10,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
       "status": "ok",
-      "ok": 2,
+      "ok": 4,
       "err": 0,
       "last_error": ""
     },
@@ -58,7 +58,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "03:02:23 AM",
+    "updated_at": "03:17:26 AM",
     "session_code": "closed",
     "source": "Finviz Elite + TradingView Live",
     "bullish": [
@@ -8032,7 +8032,7 @@
   ],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.2",
-    "updated_at": "2026-12-25 | 03:02:18 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+    "updated_at": "2026-12-25 | 03:17:23 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -8058,13 +8058,13 @@
     "source_health": {
       "finviz_elite": {
         "status": "ok",
-        "ok": 7,
+        "ok": 10,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
         "status": "ok",
-        "ok": 2,
+        "ok": 4,
         "err": 0,
         "last_error": ""
       },
@@ -8261,6 +8261,56 @@
     "near_misses": []
   },
   "news": [
+    {
+      "symbol": "TCOM",
+      "exchange": "",
+      "title": "روزن، المستشار الرائد للمستثمرين، يشجع مستثمري مجموعة Trip.com المحدودة على الحصول على استشارة قبل الموعد النهائي المهم في الدعوى الجماعية للأوراق المالية - TCOM",
+      "title_en": "ROSEN, LEADING INVESTOR COUNSEL, Encourages Trip.com Group Limited Investors to Secure Counsel Before Important Deadline in Securities Class Action - TCOM",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-25 | 02:59 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/24/3427364/673/en/rosen-leading-investor-counsel-encourages-trip-com-group-limited-investors-to-secure-counsel-before-important-deadline-in-securities-class-action-tcom.html"
+    },
+    {
+      "symbol": "AADX",
+      "exchange": "NYSE",
+      "title": "تشجع شركة ROSEN، وهي شركة وطنية رائدة، مستثمري شركة Applied Aerospace & Defense, Inc. على الحصول على المشورة قبل الموعد النهائي المهم في الدعوى الجماعية للأوراق المالية - AADX",
+      "title_en": "ROSEN, A LEADING NATIONAL FIRM, Encourages Applied Aerospace & Defense, Inc. Investors to Secure Counsel Before Important Deadline in Securities Class Action - AADX",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-25 | 02:56 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/24/3427363/673/en/rosen-a-leading-national-firm-encourages-applied-aerospace-defense-inc-investors-to-secure-counsel-before-important-deadline-in-securities-class-action-aadx.html"
+    },
+    {
+      "symbol": "LULU",
+      "exchange": "",
+      "title": "الموعد النهائي لـ LULU: روزن، مستشار المستثمرين رفيع المستوى، يشجع شركة lululemon Athletica Inc. يجب على المستثمرين الحصول على المشورة قبل الموعد النهائي المهم في 4 يناير في دعوى جماعية للأوراق المالية - LULU",
+      "title_en": "LULU DEADLINE: ROSEN, TOP-RANKED INVESTOR COUNSEL, Encourages lululemon athletica inc. Investors to Secure Counsel Before Important January 4 Deadline in Securities Class Action - LULU",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-25 | 02:50 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/24/3427362/673/en/lulu-deadline-rosen-top-ranked-investor-counsel-encourages-lululemon-athletica-inc-investors-to-secure-counsel-before-important-january-4-deadline-in-securities-class-action-lulu.html"
+    },
+    {
+      "symbol": "VZ",
+      "exchange": "NYSE",
+      "title": "نادرًا ما كان لدى Verizon عام جيد بهذا الشكل. يقول التاريخ ما تميل أسهمه إلى القيام به بعد ذلك.",
+      "title_en": "Verizon Has Rarely Had a Year This Good. History Says What Its Stock Tends to Do Next.",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-25 | 02:43 AM",
+      "link": "https://www.fool.com/investing/2026/12/24/verizon-has-rarely-had-a-year-this-good-history-says-what-its-stock-tends-to-do-next/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "DIS",
+      "exchange": "NYSE",
+      "title": "Avengers: Doomsday تم افتتاحه بمبلغ 977 مليون دولار، وتحصل ديزني على أمواله بعد فترة طويلة من انتهاء الاعتمادات",
+      "title_en": "Avengers: Doomsday Opened to $977 Million, and Disney Gets Paid Long After the Credits Roll",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-25 | 02:43 AM",
+      "link": "https://www.fool.com/investing/2026/12/24/avengers-doomsday-opened-to-usd977-million-and-disney-gets-paid-long-after-the-credits-roll/?source=iedfolrf0000001"
+    },
     {
       "symbol": "PARR",
       "exchange": "",
@@ -8460,56 +8510,6 @@
       "publisher": "The Motley Fool",
       "published_at": "2026-12-25 | 12:30 AM",
       "link": "https://www.fool.com/earnings/takeaways/2026/12/24/did-qnity-deliver-3-takeaways-from-it-s-latest-earnings/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "LEU",
-      "exchange": "",
-      "title": "Centrus Energy مقابل Nano Nuclear: ما هو المخزون النووي الذي لديه مسار أوضح في عام 2027؟",
-      "title_en": "Centrus Energy vs. Nano Nuclear: Which Nuclear Stock Has the Clearer Path in 2027?",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-25 | 12:30 AM",
-      "link": "https://www.fool.com/investing/2026/12/24/centrus-energy-vs-nano-nuclear-which-nuclear-stock-has-the-clearer-path-in-2027/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "YDKG",
-      "exchange": "NASDAQ",
-      "title": "تلقت Yueda Digital Holding إشعارًا من بورصة ناسداك بخصوص الحد الأدنى لمتطلبات سعر العرض",
-      "title_en": "Yueda Digital Holding Receives Nasdaq Notice Regarding Minimum Bid Price Requirement",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-25 | 12:30 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/24/3427352/0/en/yueda-digital-holding-receives-nasdaq-notice-regarding-minimum-bid-price-requirement.html"
-    },
-    {
-      "symbol": "UPS",
-      "exchange": "",
-      "title": "هل يعتبر شراء أسهم UPS أفضل من شراء سندات الخزانة لمدة عام واحد لعام 2027؟",
-      "title_en": "Is UPS Stock a Better Buy Than a 1-Year Treasury for 2027?",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-25 | 12:18 AM",
-      "link": "https://www.fool.com/investing/2026/12/24/is-ups-stock-a-better-buy-than-a-1-year-treasury-for-2027/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "SDRL",
-      "exchange": "",
-      "title": "3 نقاط أساسية من إعلان أرباح Seadrill",
-      "title_en": "3 Key Points From Seadrill's Earnings Call",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-25 | 12:15 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/24/3-key-points-from-seadrill-s-earnings-call/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "INTC",
-      "exchange": "NASDAQ",
-      "title": "الموعد النهائي لـ INTC: ROSEN، شركة محاماة موثوقة ورائدة، تشجع مستثمري شركة Intel على الحصول على استشارة قبل الموعد النهائي المهم في دعوى قضائية جماعية للأوراق المالية - INTC",
-      "title_en": "INTC DEADLINE: ROSEN, A TRUSTED AND LEADING LAW FIRM, Encourages Intel Corporation Investors to Secure Counsel Before Important Deadline in Securities Class Action Lawsuit - INTC",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-25 | 12:13 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/24/3427351/673/en/intc-deadline-rosen-a-trusted-and-leading-law-firm-encourages-intel-corporation-investors-to-secure-counsel-before-important-deadline-in-securities-class-action-lawsuit-intc.html"
     }
   ],
   "ipos": [
