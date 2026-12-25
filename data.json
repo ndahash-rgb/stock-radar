@@ -7,21 +7,21 @@
   },
   "date": "2026-12-25",
   "ny_date": "2026-12-25",
-  "updated_at": "2026-12-25 | 11:08:57 PM بتوقيت السعودية (السوق مغلق (عطلة رسمية للسوق الأمريكي) • بث لحظي ⚡)",
-  "updated_ts": 1798229340,
+  "updated_at": "2026-12-25 | 11:24:00 PM بتوقيت السعودية (السوق مغلق (عطلة رسمية للسوق الأمريكي))",
+  "updated_ts": 1798230264,
   "stale_warn_after_sec": 600,
   "session_code": "closed",
   "session": "السوق مغلق (عطلة رسمية للسوق الأمريكي)",
   "source_health": {
     "finviz_elite": {
       "status": "ok",
-      "ok": 7,
+      "ok": 10,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
       "status": "ok",
-      "ok": 2,
+      "ok": 4,
       "err": 0,
       "last_error": ""
     },
@@ -58,7 +58,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "11:09:00 PM",
+    "updated_at": "11:24:04 PM",
     "session_code": "closed",
     "source": "Finviz Elite + TradingView Live",
     "bullish": [
@@ -8032,7 +8032,7 @@
   ],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.2",
-    "updated_at": "2026-12-25 | 11:08:57 PM بتوقيت السعودية (السوق مغلق (عطلة رسمية للسوق الأمريكي) • بث لحظي ⚡)",
+    "updated_at": "2026-12-25 | 11:24:00 PM بتوقيت السعودية (السوق مغلق (عطلة رسمية للسوق الأمريكي))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -8058,13 +8058,13 @@
     "source_health": {
       "finviz_elite": {
         "status": "ok",
-        "ok": 7,
+        "ok": 10,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
         "status": "ok",
-        "ok": 2,
+        "ok": 4,
         "err": 0,
         "last_error": ""
       },
@@ -8188,6 +8188,66 @@
     "near_misses": []
   },
   "news": [
+    {
+      "symbol": "AMZN",
+      "exchange": "NASDAQ",
+      "title": "هل يجب عليك شراء أسهم أمازون بعد أسرع نمو لمبيعات العطلات لتجار التجزئة في الولايات المتحدة منذ عام 2022؟",
+      "title_en": "Should You Buy Amazon Stock After U.S. Retailers' Fastest Holiday Sales Growth Since 2022?",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-25 | 10:51 PM",
+      "link": "https://www.fool.com/investing/2026/12/25/should-you-buy-amazon-stock-after-u-s-retailers-fastest-holiday-sales-growth-since-2022/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "KO",
+      "exchange": "NYSE",
+      "title": "3 أسباب لشراء أسهم كوكا كولا قبل عام 2027",
+      "title_en": "3 Reasons to Buy Coca-Cola Stock Before 2027",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-25 | 10:45 PM",
+      "link": "https://www.fool.com/investing/2026/12/25/3-reasons-to-buy-coca-cola-stock-before-2027/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "CBRS",
+      "exchange": "",
+      "title": "(NASDAQ: CBRS) مستثمرو الاكتتاب العام: رفع دعوى جماعية - الموعد النهائي للمدعي الرئيسي 22 فبراير 2027 - اتصل بـ Bronstein, Gewirtz & Grossman",
+      "title_en": "Cerebras Systems Inc. (NASDAQ: CBRS) IPO Investors: Class Action Lawsuit Filed – Lead Plaintiff Deadline February 22, 2027 – Contact Bronstein, Gewirtz & Grossman",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-25 | 10:39 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/25/3427432/9788/en/cerebras-systems-inc-nasdaq-cbrs-ipo-investors-class-action-lawsuit-filed-lead-plaintiff-deadline-february-22-2027-contact-bronstein-gewirtz-grossman.html"
+    },
+    {
+      "symbol": "SPY",
+      "exchange": "",
+      "title": "قال وارن بافيت إن هذا هو أفضل استثمار لمعظم الناس، ويمكن أن يحول 500 دولار شهريًا إلى 1.7 مليون دولار",
+      "title_en": "Warren Buffett Said This Is the Best Investment for Most People, and It Could Turn $500 per Month Into $1.7 Million",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-25 | 10:30 PM",
+      "link": "https://www.fool.com/investing/2026/12/25/warren-buffett-said-this-is-the-best-investment-for-most-people-and-it-could-turn-usd500-per-month-into-usd1-7-million/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "SKHY",
+      "exchange": "NASDAQ",
+      "title": "أخبار المستثمرين: شركة SK hynix Inc.: إذا تعرضت لخسائر في شركة SK hynix Inc. (NASDAQ: SKHY)، فنحن نشجعك على الاتصال بمكتب Rosen Law Firm بخصوص حقوقك",
+      "title_en": "SK hynix Inc. Investor News: If You Have Suffered Losses in SK hynix Inc. (NASDAQ: SKHY), You Are Encouraged to Contact The Rosen Law Firm About Your Rights",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-25 | 10:21 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/25/3427431/673/en/sk-hynix-inc-investor-news-if-you-have-suffered-losses-in-sk-hynix-inc-nasdaq-skhy-you-are-encouraged-to-contact-the-rosen-law-firm-about-your-rights.html"
+    },
+    {
+      "symbol": "MU",
+      "exchange": "NASDAQ",
+      "title": "ميكرون ارتفع بنسبة 225% في العام الماضي. هل نافذة شراء السهم مغلقة؟",
+      "title_en": "Micron Is Up 225% in the Past Year. Has the Window to Buy the Stock Closed?",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-25 | 10:06 PM",
+      "link": "https://www.fool.com/investing/2026/12/25/micron-is-up-225-in-the-past-year-has-the-window-to-buy-the-stock-closed/?source=iedfolrf0000001"
+    },
     {
       "symbol": "DKNG",
       "exchange": "",
@@ -8377,66 +8437,6 @@
       "publisher": "The Motley Fool",
       "published_at": "2026-12-25 | 07:30 PM",
       "link": "https://www.fool.com/coverage/better-buy/2026/12/25/dutch-bros-vs-chipotle-mexican-grill-which-stock-is-a-better-buy-for-2027/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "PG",
-      "exchange": "NYSE",
-      "title": "تتسارع تقلبات السوق مع اقتراب العام من نهايته. 3 أسهم استهلاكية لديها ما يلزم لمواجهة العاصفة",
-      "title_en": "Market Volatility Is Accelerating as the Year Nears a Close. 3 Consumer Stocks That Have What It Takes to Weather the Storm.",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-25 | 07:30 PM",
-      "link": "https://www.fool.com/investing/2026/12/25/market-volatility-is-accelerating-as-the-year-nears-a-close-3-consumer-stocks-that-have-what-it-takes-to-weather-the-storm/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "SPCX",
-      "exchange": "NASDAQ",
-      "title": "إذن، يمتلك طفلك أسهم SpaceX في حساب ترامب. الآن ماذا؟",
-      "title_en": "So Your Kid Owns SpaceX Stock in a Trump Account. Now What?",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-25 | 07:15 PM",
-      "link": "https://www.fool.com/investing/2026/12/25/so-your-kid-owns-spacex-stock-in-a-trump-account-what-now/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "META",
-      "exchange": "NASDAQ",
-      "title": "يُطلق متجر WestNord عرض التسوق المنزلي الخاص به، مما يعيد العروض التوضيحية المباشرة للمنتجات إلى غرفة المعيشة",
-      "title_en": "WestNord Shop Launches Its Own Home Shopping Show, Bringing Live Product Demos Back to the Living Room",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-25 | 07:15 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/25/3427420/0/en/westnord-shop-launches-its-own-home-shopping-show-bringing-live-product-demos-back-to-the-living-room.html"
-    },
-    {
-      "symbol": "LKQ",
-      "exchange": "",
-      "title": "أخبار المستثمر في LKQ: إذا تعرضت لخسائر في شركة LKQ، فنحن نشجعك على الاتصال بمكتب Rosen للمحاماة بشأن حقوقك",
-      "title_en": "LKQ Investor News: If You Have Suffered Losses in LKQ Corporation, You Are Encouraged to Contact The Rosen Law Firm About Your Rights",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-25 | 07:10 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/25/3427419/673/en/lkq-investor-news-if-you-have-suffered-losses-in-lkq-corporation-you-are-encouraged-to-contact-the-rosen-law-firm-about-your-rights.html"
-    },
-    {
-      "symbol": "NOW",
-      "exchange": "",
-      "title": "ServiceNow مقابل Palantir: ما هو مخزون برامج الذكاء الاصطناعي الذي يعد استثمارًا أفضل لعام 2027؟",
-      "title_en": "ServiceNow vs. Palantir: Which AI Software Stock Is a Better Investment for 2027?",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-25 | 07:08 PM",
-      "link": "https://www.fool.com/coverage/better-buy/2026/12/25/servicenow-vs-palantir-which-ai-software-stock-is-a-better-investment-for-2027/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "FRMM",
-      "exchange": "NASDAQ",
-      "title": "أسواق المنتدى تخفض توقعات الإيرادات لعام 2026",
-      "title_en": "Forum Markets Lowers Its 2026 Revenue Outlook",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-25 | 06:47 PM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/25/forum-markets-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
     }
   ],
   "ipos": [
