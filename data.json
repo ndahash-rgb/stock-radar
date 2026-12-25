@@ -7,21 +7,21 @@
   },
   "date": "2026-12-25",
   "ny_date": "2026-12-25",
-  "updated_at": "2026-12-25 | 06:04:29 PM بتوقيت السعودية (السوق مغلق (عطلة رسمية للسوق الأمريكي) • بث لحظي ⚡)",
-  "updated_ts": 1798211072,
+  "updated_at": "2026-12-25 | 06:19:33 PM بتوقيت السعودية (السوق مغلق (عطلة رسمية للسوق الأمريكي))",
+  "updated_ts": 1798212002,
   "stale_warn_after_sec": 600,
   "session_code": "closed",
   "session": "السوق مغلق (عطلة رسمية للسوق الأمريكي)",
   "source_health": {
     "finviz_elite": {
       "status": "ok",
-      "ok": 7,
+      "ok": 11,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
       "status": "ok",
-      "ok": 2,
+      "ok": 4,
       "err": 0,
       "last_error": ""
     },
@@ -58,7 +58,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "06:04:32 PM",
+    "updated_at": "06:19:37 PM",
     "session_code": "closed",
     "source": "Finviz Elite + TradingView Live",
     "bullish": [
@@ -8032,7 +8032,7 @@
   ],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.2",
-    "updated_at": "2026-12-25 | 06:04:29 PM بتوقيت السعودية (السوق مغلق (عطلة رسمية للسوق الأمريكي) • بث لحظي ⚡)",
+    "updated_at": "2026-12-25 | 06:19:33 PM بتوقيت السعودية (السوق مغلق (عطلة رسمية للسوق الأمريكي))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -8044,8 +8044,8 @@
       "crowd_5m_dvol_reg": 28000.0,
       "crowd_15m_dvol_reg": 65000.0,
       "batch_5m_prefetched_tickers": 0,
-      "indexed_floats_count": 3006,
-      "confirmed_floats_count": 2938,
+      "indexed_floats_count": 3005,
+      "confirmed_floats_count": 2937,
       "tape_ring_tracked_tickers": 0,
       "daily_bars_cached_tickers": 0,
       "feeds_configured": {
@@ -8058,13 +8058,13 @@
     "source_health": {
       "finviz_elite": {
         "status": "ok",
-        "ok": 7,
+        "ok": 11,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
         "status": "ok",
-        "ok": 2,
+        "ok": 4,
         "err": 0,
         "last_error": ""
       },
@@ -8188,6 +8188,106 @@
     "near_misses": []
   },
   "news": [
+    {
+      "symbol": "TNK",
+      "exchange": "",
+      "title": "Teekay Group Q3: ناقلة النقد تتجاوز 1.4 مليار دولار",
+      "title_en": "Teekay Group Q3: Tanker Cash Tops $1.4 Billion",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-25 | 05:54 PM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/25/teekay-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "PLTK",
+      "exchange": "NASDAQ",
+      "title": "إطلاق برنامج Patriot Social في يوم عيد الميلاد",
+      "title_en": "Patriot Social Launches on Christmas Day",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-25 | 05:50 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/25/3427414/0/en/patriot-social-launches-on-christmas-day.html"
+    },
+    {
+      "symbol": "CTVA",
+      "exchange": "",
+      "title": "ما كشفته مكالمة كورتيفا للربع الثالث عن البرازيل",
+      "title_en": "What Corteva's Q3 Call Revealed About Brazil",
+      "sentiment": "negative",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-25 | 05:43 PM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/25/corteva-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "YSWY",
+      "exchange": "NASDAQ",
+      "title": "Yesway's Q3: مزيج الديزل وعمالة المتجر الأصغر حجمًا",
+      "title_en": "Yesway's Q3: Diesel Mix and Leaner Store Labor",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-25 | 05:33 PM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/25/yesway-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "GOOG",
+      "exchange": "NASDAQ",
+      "title": "هل سيتم شراء أسهم بيركشاير هاثاواي في عام 2027؟",
+      "title_en": "Is Berkshire Hathaway Stock a Buy Heading Into 2027?",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-25 | 05:26 PM",
+      "link": "https://www.fool.com/investing/2026/12/25/is-berkshire-hathaway-stock-a-buy-heading-into-2027/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "NIQ",
+      "exchange": "",
+      "title": "NIQ Q3: شراكة Google وإعادة الشراء الجديدة",
+      "title_en": "NIQ Q3: Google Partnership and a New Buyback",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-25 | 05:22 PM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/25/niq-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "QQQ",
+      "exchange": "",
+      "title": "Invesco QQQ في 5 سنوات: ما يمكن أن تنمو إليه حصة بقيمة 10000 دولار",
+      "title_en": "Invesco QQQ in 5 Years: What a $10,000 Stake Could Grow Into",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-25 | 05:16 PM",
+      "link": "https://www.fool.com/investing/2026/12/25/invesco-qqq-in-5-years-what-a-usd10-000-stake-could-grow-into/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "SHIP",
+      "exchange": "NASDAQ",
+      "title": "دفع أسطول Capesize لشركة Seanergy: 3 وجبات سريعة",
+      "title_en": "Seanergy's Capesize Fleet Push: 3 Takeaways",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-25 | 05:12 PM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/25/seanergy-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "GOOG",
+      "exchange": "NASDAQ",
+      "title": "Alphabet vs. Amazon: أي شركة عملاقة للذكاء الاصطناعي هي الأفضل للشراء لعام 2027؟",
+      "title_en": "Alphabet vs. Amazon: Which AI Giant Is the Better Buy for 2027?",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-25 | 05:06 PM",
+      "link": "https://www.fool.com/investing/2026/12/25/alphabet-vs-amazon-which-ai-giant-is-the-better-buy-for-2027/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "SPCX",
+      "exchange": "NASDAQ",
+      "title": "تم طرح SpaceX للعامة لمدة 6 أشهر. إليك ما يستحقه استثمار الاكتتاب العام الأولي بقيمة 1000 دولار الآن - وما سيأتي بعد ذلك.",
+      "title_en": "SpaceX Has Been Public for 6 Months. Here's What a $1,000 IPO Investment Is Worth Now -- and What Comes Next.",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-25 | 05:06 PM",
+      "link": "https://www.fool.com/investing/2026/12/25/spacex-public-6-months-what-1000-ipo-investment-worth-now-what-comes-next/?source=iedfolrf0000001"
+    },
     {
       "symbol": "IPWR",
       "exchange": "NASDAQ",
@@ -8327,96 +8427,6 @@
       "publisher": "The Motley Fool",
       "published_at": "2026-12-25 | 03:37 PM",
       "link": "https://www.fool.com/earnings/takeaways/2026/12/25/birchtech-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "VNQ",
-      "exchange": "",
-      "title": "هل تبحث عن استثمارات الدخل؟ أنظر إلى هذا القطاع.",
-      "title_en": "Looking for Income Investments? Look at This Sector.",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-25 | 03:35 PM",
-      "link": "https://www.fool.com/investing/2026/12/25/looking-for-income-investments-look-at-this-sector/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "DFLI",
-      "exchange": "NASDAQ",
-      "title": "Dragonfly Energy Q3: ارتفاع النقل بالشاحنات وانخفاض مبيعات المركبات الترفيهية",
-      "title_en": "Dragonfly Energy Q3: Trucking Up, RV Sales Down",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-25 | 03:26 PM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/25/dragonfly-energy-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "MNTN",
-      "exchange": "NYSE",
-      "title": "الموعد النهائي لشركة MNTN, INC.: ROSEN، مستشار المستثمرين المهرة، يشجع مستثمري MNTN, Inc. على الحصول على المشورة قبل الموعد النهائي المهم في الدعوى الجماعية للأوراق المالية التي رفعتها الشركة لأول مرة - MNTN",
-      "title_en": "MNTN, INC. DEADLINE: ROSEN, SKILLED INVESTOR COUNSEL, Encourages MNTN, Inc. Investors to Secure Counsel Before Important Deadline in Securities Class Action First Filed by the Firm - MNTN",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-25 | 03:21 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/25/3427407/673/en/mntn-inc-deadline-rosen-skilled-investor-counsel-encourages-mntn-inc-investors-to-secure-counsel-before-important-deadline-in-securities-class-action-first-filed-by-the-firm-mntn.html"
-    },
-    {
-      "symbol": "AMD",
-      "exchange": "NASDAQ",
-      "title": "AMD مقابل Nvidia: مقياس واحد يُظهر الشراء الأفضل لعام 2027",
-      "title_en": "AMD vs. Nvidia: 1 Metric Shows the Better Buy for 2027",
-      "sentiment": "negative",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-25 | 03:17 PM",
-      "link": "https://www.fool.com/investing/2026/12/25/amd-vs-nvidia-1-metric-shows-the-better-buy-for-2027/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "AMS",
-      "exchange": "AMEX",
-      "title": "المستشفى الأمريكي المشترك، السؤال الثالث: 3 أشياء يجب معرفتها",
-      "title_en": "American Shared Hospital Q3: 3 Things to Know",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-25 | 03:12 PM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/25/american-shared-hospital-services-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "FRHC",
-      "exchange": "",
-      "title": "وكالة موديز تؤكد تصنيف بنك فريدوم هولدنج كورب",
-      "title_en": "Moody’s Affirms Freedom Holding Corp. Bank’s Rating",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-25 | 02:49 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/25/3427405/0/en/moody-s-affirms-freedom-holding-corp-bank-s-rating.html"
-    },
-    {
-      "symbol": "RACE",
-      "exchange": "",
-      "title": "3 أسهم لعام 2027 مع خنادق لا يمكن للذكاء الاصطناعي نسخها",
-      "title_en": "3 Stocks for 2027 With Moats AI Can't Copy",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-25 | 02:45 PM",
-      "link": "https://www.fool.com/investing/2026/12/25/3-stocks-for-2027-with-moats-ai-can-t-copy/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "LULU",
-      "exchange": "",
-      "title": "تنبيه للمساهمين: تعلن شركة Bronstein Gewirtz & Grossman, LLC عن دعوى جماعية ضد شركة Lululemon Athletica Inc. (NASDAQ: LULU) — نشجع المستثمرين الذين تكبدوا خسائر على الاتصال بالشركة",
-      "title_en": "SHAREHOLDER ALERT: Bronstein Gewirtz & Grossman, LLC Announces Class Action Against Lululemon Athletica Inc. (NASDAQ: LULU) — Investors Who Suffered Losses Are Encouraged to Contact the Firm",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-25 | 02:45 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/25/3427404/9788/en/shareholder-alert-bronstein-gewirtz-grossman-llc-announces-class-action-against-lululemon-athletica-inc-nasdaq-lulu-investors-who-suffered-losses-are-encouraged-to-contact-the-firm.html"
-    },
-    {
-      "symbol": "EG",
-      "exchange": "",
-      "title": "تنبيه للمساهمين: تعلن شركة Bronstein Gewirtz & Grossman, LLC عن دعوى جماعية ضد شركة Everest Group, Ltd. (رمزها في بورصة نيويورك: EG) — نشجع المستثمرين الذين تكبدوا خسائر على الاتصال بالشركة",
-      "title_en": "SHAREHOLDER ALERT: Bronstein Gewirtz & Grossman, LLC Announces Class Action Against Everest Group, Ltd. (NYSE: EG) — Investors Who Suffered Losses Are Encouraged to Contact the Firm",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-25 | 02:45 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/25/3427403/9788/en/shareholder-alert-bronstein-gewirtz-grossman-llc-announces-class-action-against-everest-group-ltd-nyse-eg-investors-who-suffered-losses-are-encouraged-to-contact-the-firm.html"
     }
   ],
   "ipos": [
