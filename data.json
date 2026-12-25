@@ -7,21 +7,21 @@
   },
   "date": "2026-12-26",
   "ny_date": "2026-12-25",
-  "updated_at": "2026-12-26 | 12:09:48 AM بتوقيت السعودية (السوق مغلق (عطلة رسمية للسوق الأمريكي) • بث لحظي ⚡)",
-  "updated_ts": 1798232991,
+  "updated_at": "2026-12-26 | 12:24:52 AM بتوقيت السعودية (السوق مغلق (عطلة رسمية للسوق الأمريكي))",
+  "updated_ts": 1798233918,
   "stale_warn_after_sec": 600,
   "session_code": "closed",
   "session": "السوق مغلق (عطلة رسمية للسوق الأمريكي)",
   "source_health": {
     "finviz_elite": {
       "status": "ok",
-      "ok": 7,
+      "ok": 10,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
       "status": "ok",
-      "ok": 2,
+      "ok": 4,
       "err": 0,
       "last_error": ""
     },
@@ -58,7 +58,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "12:09:51 AM",
+    "updated_at": "12:24:55 AM",
     "session_code": "closed",
     "source": "Finviz Elite + TradingView Live",
     "bullish": [
@@ -8032,7 +8032,7 @@
   ],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.2",
-    "updated_at": "2026-12-26 | 12:09:48 AM بتوقيت السعودية (السوق مغلق (عطلة رسمية للسوق الأمريكي) • بث لحظي ⚡)",
+    "updated_at": "2026-12-26 | 12:24:52 AM بتوقيت السعودية (السوق مغلق (عطلة رسمية للسوق الأمريكي))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -8044,8 +8044,8 @@
       "crowd_5m_dvol_reg": 28000.0,
       "crowd_15m_dvol_reg": 65000.0,
       "batch_5m_prefetched_tickers": 0,
-      "indexed_floats_count": 2974,
-      "confirmed_floats_count": 2907,
+      "indexed_floats_count": 2971,
+      "confirmed_floats_count": 2904,
       "tape_ring_tracked_tickers": 0,
       "daily_bars_cached_tickers": 0,
       "feeds_configured": {
@@ -8058,13 +8058,13 @@
     "source_health": {
       "finviz_elite": {
         "status": "ok",
-        "ok": 7,
+        "ok": 10,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
         "status": "ok",
-        "ok": 2,
+        "ok": 4,
         "err": 0,
         "last_error": ""
       },
@@ -8188,6 +8188,66 @@
     "near_misses": []
   },
   "news": [
+    {
+      "symbol": "QS",
+      "exchange": "NASDAQ",
+      "title": "QuantumScape مقابل الطاقة الصلبة: ما هو مخزون البطاريات الأقل خطورة؟",
+      "title_en": "QuantumScape vs. Solid Power: Which Battery Stock Is Less Risky?",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-25 | 11:53 PM",
+      "link": "https://www.fool.com/investing/2026/12/25/quantumscape-vs-solid-power-which-battery-stock-is-less-risky/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "ANT",
+      "exchange": "NASDAQ",
+      "title": "انضمت Anthropic للتو إلى مؤشر Nasdaq-100 بينما تم طرد CoreWeave. هذا هو المنتج الذي سأشتريه لعام 2027.",
+      "title_en": "Anthropic Just Joined the Nasdaq-100 While CoreWeave Was Kicked Out. Here's the 1 I'd Buy for 2027.",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-25 | 11:39 PM",
+      "link": "https://www.fool.com/investing/2026/12/25/anthropic-just-joined-the-nasdaq-100-while-coreweave-was-kicked-out-here-s-the-1-i-d-buy-for-2027/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "ASAN",
+      "exchange": "NYSE",
+      "title": "حجم سوق تطبيقات المخطط الرقمي سيصل إلى 3.72 مليار دولار أمريكي بحلول عام 2033 بمعدل نمو سنوي مركب قدره 12.48% مع تسارع العمل عن بعد والمختلط - أبحاث السوق المعتمدة",
+      "title_en": "Digital Planner App Market Size to Reach USD 3.72 Billion by 2033 at a 12.48% CAGR as Remote and Hybrid Work Accelerates - Verified Market Research®",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-25 | 11:39 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/25/3427435/0/en/digital-planner-app-market-size-to-reach-usd-3-72-billion-by-2033-at-a-12-48-cagr-as-remote-and-hybrid-work-accelerates-verified-market-research.html"
+    },
+    {
+      "symbol": "SYK",
+      "exchange": "",
+      "title": "مستثمرو شركة Stryker Corporation (NYSE: SYK): رفع دعوى جماعية - الموعد النهائي للمدعي الرئيسي 22 فبراير 2027 - اتصل بـ Bronstein, Gewirtz & Grossman",
+      "title_en": "Stryker Corporation (NYSE: SYK) Investors: Class Action Lawsuit Filed – Lead Plaintiff Deadline February 22, 2027 – Contact Bronstein, Gewirtz & Grossman",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-25 | 11:32 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/25/3427434/9788/en/stryker-corporation-nyse-syk-investors-class-action-lawsuit-filed-lead-plaintiff-deadline-february-22-2027-contact-bronstein-gewirtz-grossman.html"
+    },
+    {
+      "symbol": "NVDA",
+      "exchange": "NASDAQ",
+      "title": "التوقع: ستتخذ أسهم Nvidia هذه الخطوة بعد تقرير أرباحها التالي، وفقًا للتاريخ",
+      "title_en": "Prediction: Nvidia Stock Will Make This Move After Its Next Earnings Report, According to History",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-25 | 11:08 PM",
+      "link": "https://www.fool.com/investing/2026/12/25/prediction-nvidia-stock-will-make-this-move-after-its-next-earnings-report-according-to-history/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "LNZNY",
+      "exchange": "",
+      "title": "من المتوقع أن يصل حجم سوق صناعة النسيج إلى 1,611 مليار دولار أمريكي بحلول عام 2033 بمعدل نمو سنوي مركب يبلغ 4.30%، مدفوعًا بارتفاع الطلب على الملابس والسلع النسيجية - Verified Market Research®",
+      "title_en": "Textile Industry Market Size to Reach USD 1,611 Billion by 2033 at a 4.30% CAGR, Driven by Rising Demand for Clothing and Textile Goods - Verified Market Research®",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-25 | 11:07 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/25/3427433/0/en/textile-industry-market-size-to-reach-usd-1-611-billion-by-2033-at-a-4-30-cagr-driven-by-rising-demand-for-clothing-and-textile-goods-verified-market-research.html"
+    },
     {
       "symbol": "AMZN",
       "exchange": "NASDAQ",
@@ -8377,73 +8437,13 @@
       "publisher": "The Motley Fool",
       "published_at": "2026-12-25 | 08:43 PM",
       "link": "https://www.fool.com/investing/2026/12/25/the-best-4-stocks-to-own-for-2027-that-aren-t-nvidia/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "FRVO",
-      "exchange": "",
-      "title": "تُخطر كابلان فوكس مستثمري شركة Fervo Energy (NASDAQ: FRVO) بالموعد النهائي لإجراءات الاحتيال في الأوراق المالية في 19 يناير 2027",
-      "title_en": "Kaplan Fox Notifies Investors of Fervo Energy Company (NASDAQ: FRVO) of a Securities Fraud Class Action Deadline on January 19, 2027",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-25 | 08:40 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/25/3427422/1020/en/kaplan-fox-notifies-investors-of-fervo-energy-company-nasdaq-frvo-of-a-securities-fraud-class-action-deadline-on-january-19-2027.html"
-    },
-    {
-      "symbol": "SNDK",
-      "exchange": "NASDAQ",
-      "title": "1 مخزون ذاكرة AI بدون تفكير يمكن شراؤه بقبضة اليد هذا الشهر",
-      "title_en": "1 No-Brainer AI Memory Stock to Buy Hand Over Fist This Month",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-25 | 08:30 PM",
-      "link": "https://www.fool.com/investing/2026/12/25/1-no-brainer-ai-memory-stock-to-buy-hand-over-fist-this-month/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "YRD",
-      "exchange": "NYSE",
-      "title": "تنبه كابلان فوكس مستثمري شركة Yiren Digital Ltd (المدرجة في بورصة نيويورك تحت الرمز NYSE: YRD) إلى الموعد النهائي القادم وهو 28 ديسمبر 2026 في الدعوى الجماعية للأوراق المالية",
-      "title_en": "Kaplan Fox Alerts Investors of Yiren Digital Ltd. (NYSE: YRD) to an Upcoming Deadline of December 28, 2026 in the Securities Class Action",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-25 | 08:30 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/25/3427421/1020/en/kaplan-fox-alerts-investors-of-yiren-digital-ltd-nyse-yrd-to-an-upcoming-deadline-of-december-28-2026-in-the-securities-class-action.html"
-    },
-    {
-      "symbol": "VOO",
-      "exchange": "",
-      "title": "هل جاء رالي سانتا في وقت مبكر؟ ارتفع مؤشر S&P 500 بنسبة 6.6% منذ 15 ديسمبر.",
-      "title_en": "Did the Santa Rally Come Early? The S&P 500 Is Up 6.6% Since Dec. 15.",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-25 | 08:00 PM",
-      "link": "https://www.fool.com/investing/2026/12/25/did-the-santa-rally-come-early-the-s-and-p-500-is-up-6-6-since-dec-15/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "AOSL",
-      "exchange": "",
-      "title": "3 نقاط أساسية يجب على المستثمرين معرفتها حول أسهم ألفا وأوميغا لأشباه الموصلات",
-      "title_en": "3 Key Takeaways Investors Should Know About Alpha and Omega Semiconductor Stock",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-25 | 07:48 PM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/25/3-key-takeaways-investors-should-know-about-alpha-and-omega-semiconductor-stock/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "BROS",
-      "exchange": "",
-      "title": "Dutch Bros vs. Chipotle Mexican Grill: ما هو السهم الأفضل للشراء لعام 2027؟",
-      "title_en": "Dutch Bros vs. Chipotle Mexican Grill: Which Stock Is a Better Buy for 2027?",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-25 | 07:30 PM",
-      "link": "https://www.fool.com/coverage/better-buy/2026/12/25/dutch-bros-vs-chipotle-mexican-grill-which-stock-is-a-better-buy-for-2027/?source=iedfolrf0000001"
     }
   ],
   "ipos": [
     {
       "symbol": "SGLY",
       "company": "Compower Ltd",
-      "date": "2026-12-25",
+      "date": "2026-12-26",
       "priceRange": "السعر الحالي: $4.24",
       "exchange": "إدراج جديد",
       "tv_exchange": "NASDAQ",
@@ -8452,7 +8452,7 @@
     {
       "symbol": "CLRB",
       "company": "Cellectar Biosciences Inc",
-      "date": "2026-12-25",
+      "date": "2026-12-26",
       "priceRange": "السعر الحالي: $1.20",
       "exchange": "إدراج جديد",
       "tv_exchange": "NASDAQ",
@@ -8461,7 +8461,7 @@
     {
       "symbol": "WNW",
       "company": "Meiwu Technology Company Ltd",
-      "date": "2026-12-25",
+      "date": "2026-12-26",
       "priceRange": "السعر الحالي: $1.05",
       "exchange": "إدراج جديد",
       "tv_exchange": "NASDAQ",
@@ -8470,7 +8470,7 @@
     {
       "symbol": "AXNX",
       "company": "Axonex AI Group Ltd",
-      "date": "2026-12-25",
+      "date": "2026-12-26",
       "priceRange": "السعر الحالي: $1.63",
       "exchange": "إدراج جديد",
       "tv_exchange": "NASDAQ",
@@ -8479,7 +8479,7 @@
     {
       "symbol": "TEAD",
       "company": "Teads Holding Co",
-      "date": "2026-12-25",
+      "date": "2026-12-26",
       "priceRange": "السعر الحالي: $0.18",
       "exchange": "إدراج جديد",
       "tv_exchange": "NASDAQ",
@@ -8488,7 +8488,7 @@
     {
       "symbol": "TAOP",
       "company": "Taoping Inc",
-      "date": "2026-12-25",
+      "date": "2026-12-26",
       "priceRange": "السعر الحالي: $0.29",
       "exchange": "إدراج جديد",
       "tv_exchange": "NASDAQ",
@@ -8497,7 +8497,7 @@
     {
       "symbol": "FBLG",
       "company": "FibroBiologics Inc",
-      "date": "2026-12-25",
+      "date": "2026-12-26",
       "priceRange": "السعر الحالي: $0.03",
       "exchange": "إدراج جديد",
       "tv_exchange": "NASDAQ",
@@ -8506,7 +8506,7 @@
     {
       "symbol": "NUCL",
       "company": "Eagle Nuclear Energy Corp",
-      "date": "2026-12-25",
+      "date": "2026-12-26",
       "priceRange": "السعر الحالي: $3.54",
       "exchange": "إدراج جديد",
       "tv_exchange": "NASDAQ",
@@ -8515,7 +8515,7 @@
     {
       "symbol": "REBN",
       "company": "Reborn Coffee Inc",
-      "date": "2026-12-25",
+      "date": "2026-12-26",
       "priceRange": "السعر الحالي: $1.02",
       "exchange": "إدراج جديد",
       "tv_exchange": "NASDAQ",
@@ -8524,7 +8524,7 @@
     {
       "symbol": "RGP",
       "company": "Resources Connection Inc",
-      "date": "2026-12-25",
+      "date": "2026-12-26",
       "priceRange": "السعر الحالي: $2.87",
       "exchange": "إدراج جديد",
       "tv_exchange": "NASDAQ",
@@ -8533,7 +8533,7 @@
     {
       "symbol": "MWYN",
       "company": "Marwynn Holdings Inc",
-      "date": "2026-12-25",
+      "date": "2026-12-26",
       "priceRange": "السعر الحالي: $1.05",
       "exchange": "إدراج جديد",
       "tv_exchange": "NASDAQ",
@@ -8542,7 +8542,7 @@
     {
       "symbol": "LGVN",
       "company": "Longeveron Inc",
-      "date": "2026-12-25",
+      "date": "2026-12-26",
       "priceRange": "السعر الحالي: $1.69",
       "exchange": "إدراج جديد",
       "tv_exchange": "NASDAQ",
@@ -8551,7 +8551,7 @@
     {
       "symbol": "CBUS",
       "company": "Cibus Inc",
-      "date": "2026-12-25",
+      "date": "2026-12-26",
       "priceRange": "السعر الحالي: $0.67",
       "exchange": "إدراج جديد",
       "tv_exchange": "NASDAQ",
@@ -8560,7 +8560,7 @@
     {
       "symbol": "HCAC",
       "company": "Hall Chadwick Acquisition Corp",
-      "date": "2026-12-25",
+      "date": "2026-12-26",
       "priceRange": "السعر الحالي: $7.80",
       "exchange": "إدراج جديد",
       "tv_exchange": "NASDAQ",
@@ -8569,7 +8569,7 @@
     {
       "symbol": "JDZG",
       "company": "Jiade Ltd",
-      "date": "2026-12-25",
+      "date": "2026-12-26",
       "priceRange": "السعر الحالي: $1.98",
       "exchange": "إدراج جديد",
       "tv_exchange": "NASDAQ",
@@ -8578,7 +8578,7 @@
     {
       "symbol": "JUNS",
       "company": "Jupiter Neurosciences Inc",
-      "date": "2026-12-25",
+      "date": "2026-12-26",
       "priceRange": "السعر الحالي: $3.91",
       "exchange": "إدراج جديد",
       "tv_exchange": "NASDAQ",
@@ -8587,7 +8587,7 @@
     {
       "symbol": "MBOT",
       "company": "Microbot Medical Inc",
-      "date": "2026-12-25",
+      "date": "2026-12-26",
       "priceRange": "السعر الحالي: $0.73",
       "exchange": "إدراج جديد",
       "tv_exchange": "NASDAQ",
@@ -8596,7 +8596,7 @@
     {
       "symbol": "SPWR",
       "company": "SunPower Inc",
-      "date": "2026-12-25",
+      "date": "2026-12-26",
       "priceRange": "السعر الحالي: $7.19",
       "exchange": "إدراج جديد",
       "tv_exchange": "NASDAQ",
@@ -8605,7 +8605,7 @@
     {
       "symbol": "MSTR",
       "company": "Strategy Inc",
-      "date": "2026-12-25",
+      "date": "2026-12-26",
       "priceRange": "أبرز تحرك Nasdaq-100 (7.31%)",
       "exchange": "Nasdaq-100",
       "tv_exchange": "NASDAQ",
@@ -8614,7 +8614,7 @@
     {
       "symbol": "AXON",
       "company": "Axon Enterprise Inc",
-      "date": "2026-12-25",
+      "date": "2026-12-26",
       "priceRange": "أبرز تحرك Nasdaq-100 (3.92%)",
       "exchange": "Nasdaq-100",
       "tv_exchange": "NASDAQ",
@@ -8623,7 +8623,7 @@
     {
       "symbol": "ANT",
       "company": "Anthropic PBC",
-      "date": "2026-12-25",
+      "date": "2026-12-26",
       "priceRange": "أبرز تحرك Nasdaq-100 (2.71%)",
       "exchange": "Nasdaq-100",
       "tv_exchange": "NASDAQ",
@@ -8632,7 +8632,7 @@
     {
       "symbol": "WDAY",
       "company": "Workday Inc",
-      "date": "2026-12-25",
+      "date": "2026-12-26",
       "priceRange": "أبرز تحرك Nasdaq-100 (2.62%)",
       "exchange": "Nasdaq-100",
       "tv_exchange": "NASDAQ",
@@ -8641,7 +8641,7 @@
     {
       "symbol": "ADBE",
       "company": "Adobe Inc",
-      "date": "2026-12-25",
+      "date": "2026-12-26",
       "priceRange": "أبرز تحرك Nasdaq-100 (2.07%)",
       "exchange": "Nasdaq-100",
       "tv_exchange": "NASDAQ",
@@ -8650,7 +8650,7 @@
     {
       "symbol": "TMUS",
       "company": "T-Mobile US Inc",
-      "date": "2026-12-25",
+      "date": "2026-12-26",
       "priceRange": "أبرز تحرك Nasdaq-100 (2.01%)",
       "exchange": "Nasdaq-100",
       "tv_exchange": "NASDAQ",
@@ -8659,7 +8659,7 @@
     {
       "symbol": "INTU",
       "company": "Intuit Inc",
-      "date": "2026-12-25",
+      "date": "2026-12-26",
       "priceRange": "أبرز تحرك Nasdaq-100 (1.94%)",
       "exchange": "Nasdaq-100",
       "tv_exchange": "NASDAQ",
