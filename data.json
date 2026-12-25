@@ -7,21 +7,21 @@
   },
   "date": "2026-12-25",
   "ny_date": "2026-12-25",
-  "updated_at": "2026-12-25 | 08:06:22 PM بتوقيت السعودية (السوق مغلق (عطلة رسمية للسوق الأمريكي) • بث لحظي ⚡)",
-  "updated_ts": 1798218386,
+  "updated_at": "2026-12-25 | 08:21:26 PM بتوقيت السعودية (السوق مغلق (عطلة رسمية للسوق الأمريكي))",
+  "updated_ts": 1798219310,
   "stale_warn_after_sec": 600,
   "session_code": "closed",
   "session": "السوق مغلق (عطلة رسمية للسوق الأمريكي)",
   "source_health": {
     "finviz_elite": {
       "status": "ok",
-      "ok": 7,
+      "ok": 10,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
       "status": "ok",
-      "ok": 2,
+      "ok": 4,
       "err": 0,
       "last_error": ""
     },
@@ -58,7 +58,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "08:06:26 PM",
+    "updated_at": "08:21:30 PM",
     "session_code": "closed",
     "source": "Finviz Elite + TradingView Live",
     "bullish": [
@@ -8032,7 +8032,7 @@
   ],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.2",
-    "updated_at": "2026-12-25 | 08:06:22 PM بتوقيت السعودية (السوق مغلق (عطلة رسمية للسوق الأمريكي) • بث لحظي ⚡)",
+    "updated_at": "2026-12-25 | 08:21:26 PM بتوقيت السعودية (السوق مغلق (عطلة رسمية للسوق الأمريكي))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -8044,8 +8044,8 @@
       "crowd_5m_dvol_reg": 28000.0,
       "crowd_15m_dvol_reg": 65000.0,
       "batch_5m_prefetched_tickers": 0,
-      "indexed_floats_count": 2996,
-      "confirmed_floats_count": 2928,
+      "indexed_floats_count": 2994,
+      "confirmed_floats_count": 2926,
       "tape_ring_tracked_tickers": 0,
       "daily_bars_cached_tickers": 0,
       "feeds_configured": {
@@ -8058,13 +8058,13 @@
     "source_health": {
       "finviz_elite": {
         "status": "ok",
-        "ok": 7,
+        "ok": 10,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
         "status": "ok",
-        "ok": 2,
+        "ok": 4,
         "err": 0,
         "last_error": ""
       },
@@ -8188,6 +8188,86 @@
     "near_misses": []
   },
   "news": [
+    {
+      "symbol": "VOO",
+      "exchange": "",
+      "title": "هل جاء رالي سانتا في وقت مبكر؟ ارتفع مؤشر S&P 500 بنسبة 6.6% منذ 15 ديسمبر.",
+      "title_en": "Did the Santa Rally Come Early? The S&P 500 Is Up 6.6% Since Dec. 15.",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-25 | 08:00 PM",
+      "link": "https://www.fool.com/investing/2026/12/25/did-the-santa-rally-come-early-the-s-and-p-500-is-up-6-6-since-dec-15/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "AOSL",
+      "exchange": "",
+      "title": "3 نقاط أساسية يجب على المستثمرين معرفتها حول أسهم ألفا وأوميغا لأشباه الموصلات",
+      "title_en": "3 Key Takeaways Investors Should Know About Alpha and Omega Semiconductor Stock",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-25 | 07:48 PM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/25/3-key-takeaways-investors-should-know-about-alpha-and-omega-semiconductor-stock/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "BROS",
+      "exchange": "",
+      "title": "Dutch Bros vs. Chipotle Mexican Grill: ما هو السهم الأفضل للشراء لعام 2027؟",
+      "title_en": "Dutch Bros vs. Chipotle Mexican Grill: Which Stock Is a Better Buy for 2027?",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-25 | 07:30 PM",
+      "link": "https://www.fool.com/coverage/better-buy/2026/12/25/dutch-bros-vs-chipotle-mexican-grill-which-stock-is-a-better-buy-for-2027/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "PG",
+      "exchange": "NYSE",
+      "title": "تتسارع تقلبات السوق مع اقتراب العام من نهايته. 3 أسهم استهلاكية لديها ما يلزم لمواجهة العاصفة",
+      "title_en": "Market Volatility Is Accelerating as the Year Nears a Close. 3 Consumer Stocks That Have What It Takes to Weather the Storm.",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-25 | 07:30 PM",
+      "link": "https://www.fool.com/investing/2026/12/25/market-volatility-is-accelerating-as-the-year-nears-a-close-3-consumer-stocks-that-have-what-it-takes-to-weather-the-storm/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "SPCX",
+      "exchange": "NASDAQ",
+      "title": "إذن، يمتلك طفلك أسهم SpaceX في حساب ترامب. الآن ماذا؟",
+      "title_en": "So Your Kid Owns SpaceX Stock in a Trump Account. Now What?",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-25 | 07:15 PM",
+      "link": "https://www.fool.com/investing/2026/12/25/so-your-kid-owns-spacex-stock-in-a-trump-account-what-now/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "META",
+      "exchange": "NASDAQ",
+      "title": "يُطلق متجر WestNord عرض التسوق المنزلي الخاص به، مما يعيد العروض التوضيحية المباشرة للمنتجات إلى غرفة المعيشة",
+      "title_en": "WestNord Shop Launches Its Own Home Shopping Show, Bringing Live Product Demos Back to the Living Room",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-25 | 07:15 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/25/3427420/0/en/westnord-shop-launches-its-own-home-shopping-show-bringing-live-product-demos-back-to-the-living-room.html"
+    },
+    {
+      "symbol": "LKQ",
+      "exchange": "",
+      "title": "أخبار المستثمر في LKQ: إذا تعرضت لخسائر في شركة LKQ، فنحن نشجعك على الاتصال بمكتب Rosen للمحاماة بشأن حقوقك",
+      "title_en": "LKQ Investor News: If You Have Suffered Losses in LKQ Corporation, You Are Encouraged to Contact The Rosen Law Firm About Your Rights",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-25 | 07:10 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/25/3427419/673/en/lkq-investor-news-if-you-have-suffered-losses-in-lkq-corporation-you-are-encouraged-to-contact-the-rosen-law-firm-about-your-rights.html"
+    },
+    {
+      "symbol": "NOW",
+      "exchange": "",
+      "title": "ServiceNow مقابل Palantir: ما هو مخزون برامج الذكاء الاصطناعي الذي يعد استثمارًا أفضل لعام 2027؟",
+      "title_en": "ServiceNow vs. Palantir: Which AI Software Stock Is a Better Investment for 2027?",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-25 | 07:08 PM",
+      "link": "https://www.fool.com/coverage/better-buy/2026/12/25/servicenow-vs-palantir-which-ai-software-stock-is-a-better-investment-for-2027/?source=iedfolrf0000001"
+    },
     {
       "symbol": "FRMM",
       "exchange": "NASDAQ",
@@ -8357,76 +8437,6 @@
       "publisher": "The Motley Fool",
       "published_at": "2026-12-25 | 05:22 PM",
       "link": "https://www.fool.com/earnings/takeaways/2026/12/25/niq-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "QQQ",
-      "exchange": "",
-      "title": "Invesco QQQ في 5 سنوات: ما يمكن أن تنمو إليه حصة بقيمة 10000 دولار",
-      "title_en": "Invesco QQQ in 5 Years: What a $10,000 Stake Could Grow Into",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-25 | 05:16 PM",
-      "link": "https://www.fool.com/investing/2026/12/25/invesco-qqq-in-5-years-what-a-usd10-000-stake-could-grow-into/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "SHIP",
-      "exchange": "NASDAQ",
-      "title": "دفع أسطول Capesize لشركة Seanergy: 3 وجبات سريعة",
-      "title_en": "Seanergy's Capesize Fleet Push: 3 Takeaways",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-25 | 05:12 PM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/25/seanergy-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "GOOG",
-      "exchange": "NASDAQ",
-      "title": "Alphabet vs. Amazon: أي شركة عملاقة للذكاء الاصطناعي هي الأفضل للشراء لعام 2027؟",
-      "title_en": "Alphabet vs. Amazon: Which AI Giant Is the Better Buy for 2027?",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-25 | 05:06 PM",
-      "link": "https://www.fool.com/investing/2026/12/25/alphabet-vs-amazon-which-ai-giant-is-the-better-buy-for-2027/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "SPCX",
-      "exchange": "NASDAQ",
-      "title": "تم طرح SpaceX للعامة لمدة 6 أشهر. إليك ما يستحقه استثمار الاكتتاب العام الأولي بقيمة 1000 دولار الآن - وما سيأتي بعد ذلك.",
-      "title_en": "SpaceX Has Been Public for 6 Months. Here's What a $1,000 IPO Investment Is Worth Now -- and What Comes Next.",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-25 | 05:06 PM",
-      "link": "https://www.fool.com/investing/2026/12/25/spacex-public-6-months-what-1000-ipo-investment-worth-now-what-comes-next/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "IPWR",
-      "exchange": "NASDAQ",
-      "title": "3 أشياء يجب معرفتها عن السؤال الثالث لـ Ideal Power",
-      "title_en": "3 Things to Know About Ideal Power's Q3",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-25 | 04:51 PM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/25/ideal-power-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "DMRC",
-      "exchange": "NASDAQ",
-      "title": "Digimarc Q3: طلبات بطاقات الهدايا تنمو مع انخفاض ARR",
-      "title_en": "Digimarc Q3: Gift Card Orders Grow as ARR Falls",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-25 | 04:40 PM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/25/digimarc-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "USAR",
-      "exchange": "NASDAQ",
-      "title": "مخزون الأرض النادرة في الولايات المتحدة الأمريكية ينخفض ​​بنسبة 42% في عام 2026. صفقة أم فخ؟",
-      "title_en": "USA Rare Earth Stock Is Down 42% in 2026. Bargain or Trap?",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-25 | 04:30 PM",
-      "link": "https://www.fool.com/investing/2026/12/25/usa-rare-earth-is-down-42-in-2026-bargain-or-trap/?source=iedfolrf0000001"
     }
   ],
   "ipos": [
