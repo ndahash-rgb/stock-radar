@@ -7,21 +7,21 @@
   },
   "date": "2026-12-25",
   "ny_date": "2026-12-25",
-  "updated_at": "2026-12-25 | 01:57:58 PM بتوقيت السعودية (السوق مغلق (عطلة رسمية للسوق الأمريكي) • بث لحظي ⚡)",
-  "updated_ts": 1798196281,
+  "updated_at": "2026-12-25 | 02:13:01 PM بتوقيت السعودية (السوق مغلق (عطلة رسمية للسوق الأمريكي))",
+  "updated_ts": 1798197208,
   "stale_warn_after_sec": 600,
   "session_code": "closed",
   "session": "السوق مغلق (عطلة رسمية للسوق الأمريكي)",
   "source_health": {
     "finviz_elite": {
       "status": "ok",
-      "ok": 7,
+      "ok": 10,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
       "status": "ok",
-      "ok": 2,
+      "ok": 4,
       "err": 0,
       "last_error": ""
     },
@@ -58,7 +58,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "01:58:01 PM",
+    "updated_at": "02:13:05 PM",
     "session_code": "closed",
     "source": "Finviz Elite + TradingView Live",
     "bullish": [
@@ -8032,7 +8032,7 @@
   ],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.2",
-    "updated_at": "2026-12-25 | 01:57:58 PM بتوقيت السعودية (السوق مغلق (عطلة رسمية للسوق الأمريكي) • بث لحظي ⚡)",
+    "updated_at": "2026-12-25 | 02:13:01 PM بتوقيت السعودية (السوق مغلق (عطلة رسمية للسوق الأمريكي))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -8058,13 +8058,13 @@
     "source_health": {
       "finviz_elite": {
         "status": "ok",
-        "ok": 7,
+        "ok": 10,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
         "status": "ok",
-        "ok": 2,
+        "ok": 4,
         "err": 0,
         "last_error": ""
       },
@@ -8188,6 +8188,86 @@
     "near_misses": []
   },
   "news": [
+    {
+      "symbol": "SNDK",
+      "exchange": "NASDAQ",
+      "title": "إليك ما أعتقد أن قيمة سهم Sandisk ستستحقه عندما ينتهي عام 2028",
+      "title_en": "Here's What I Think Sandisk Stock Will Be Worth When 2028 Ends",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-25 | 01:53 PM",
+      "link": "https://www.fool.com/investing/2026/12/25/here-s-what-i-think-sandisk-stock-will-be-worth-when-2028-ends/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "UVV",
+      "exchange": "",
+      "title": "تعرف على 5 من ملوك الأرباح الأعلى عائدًا (وأعلى عمليات الشراء التي قمت بها قبل عام 2027)",
+      "title_en": "Meet 5 of the Highest-Yielding Dividend Kings (and My Top Buy Before 2027)",
+      "sentiment": "negative",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-25 | 01:43 PM",
+      "link": "https://www.fool.com/investing/2026/12/25/meet-5-highest-yielding-dividend-kings-my-top-buy-before-2027/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "ANT",
+      "exchange": "NASDAQ",
+      "title": "Anthropic vs. SpaceX: ما هو السهم الأفضل للشراء؟",
+      "title_en": "Anthropic vs. SpaceX: Which Stock Is the Better Buy?",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-25 | 01:43 PM",
+      "link": "https://www.fool.com/investing/2026/12/25/anthropic-vs-spacex-which-stock-is-the-better-buy/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "PCT",
+      "exchange": "NASDAQ",
+      "title": "روزن، المستشار الرائد للمستثمرين، يشجع المستثمرين في شركة PureCycle Technologies, Inc. على الحصول على المشورة قبل الموعد النهائي المهم في الدعوى الجماعية للأوراق المالية - معاهدة التعاون بشأن البراءات",
+      "title_en": "ROSEN, LEADING INVESTOR COUNSEL, Encourages PureCycle Technologies, Inc. Investors to Secure Counsel Before Important Deadline in Securities Class Action - PCT",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-25 | 01:16 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/25/3427395/673/en/rosen-leading-investor-counsel-encourages-purecycle-technologies-inc-investors-to-secure-counsel-before-important-deadline-in-securities-class-action-pct.html"
+    },
+    {
+      "symbol": "NVDA",
+      "exchange": "NASDAQ",
+      "title": "4 أسهم بارتفاع يزيد عن 50% للشراء قبل عام 2027، وفقًا لوول ستريت",
+      "title_en": "4 Stocks With Over 50% Upside to Buy Before 2027, According to Wall Street",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-25 | 01:12 PM",
+      "link": "https://www.fool.com/investing/2026/12/25/4-stocks-with-50-upside-buy-before-2027-wall-street/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "NVDA",
+      "exchange": "NASDAQ",
+      "title": "اثنان من أسهم الذكاء الاصطناعي (AI) بارتفاع يزيد عن 50٪، وفقًا لوول ستريت",
+      "title_en": "2 Artificial Intelligence (AI) Stocks With Over 50% Upside, According to Wall Street",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-25 | 01:09 PM",
+      "link": "https://www.fool.com/investing/2026/12/25/artificial-intelligence-ai-stocks-with-upside-wall-street-nvidia-marvell/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "KLAC",
+      "exchange": "NASDAQ",
+      "title": "لا تستطيع Nvidia وMicron إنتاج شرائح الذكاء الاصطناعي بدون هذين المخزونين من النمو. وإليك لماذا يمكن أن ترتفع في عام 2027.",
+      "title_en": "Nvidia and Micron Can't Make AI Chips Without These 2 Growth Stocks. Here's Why They Could Soar in 2027.",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-25 | 01:09 PM",
+      "link": "https://www.fool.com/investing/2026/12/25/nvidia-and-micron-can-t-make-ai-chips-without-these-2-growth-stocks-here-s-why-they-could-soar-in-2027/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "MCD",
+      "exchange": "NYSE",
+      "title": "إليك مقدار أسهم ماكدونالدز التي ستحتاجها لجمع أرباح بقيمة 1200 دولار في عام 2027",
+      "title_en": "Here's How Much McDonald's Stock You Would Need to Collect $1,200 in Dividends in 2027",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-25 | 01:09 PM",
+      "link": "https://www.fool.com/investing/2026/12/25/here-s-how-much-mcdonald-s-stock-you-would-need-to-collect-usd1-200-in-dividends-in-2027/?source=iedfolrf0000001"
+    },
     {
       "symbol": "PANW",
       "exchange": "NASDAQ",
@@ -8357,86 +8437,6 @@
       "publisher": "The Motley Fool",
       "published_at": "2026-12-25 | 09:15 AM",
       "link": "https://www.fool.com/earnings/takeaways/2026/12/25/3-key-insights-investors-should-know-about-brightview-stock/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "AVGO",
-      "exchange": "NASDAQ",
-      "title": "مايكل بوري اشترى للتو أسهم Broadcom وخرج من Nvidia. إليك ما أفكر فيه بشأن Broadcom.",
-      "title_en": "Michael Burry Just Bought Broadcom Stock and Got Out of Nvidia. Here's What I Think About Broadcom.",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-25 | 09:11 AM",
-      "link": "https://www.fool.com/investing/2026/12/25/michael-burry-just-bought-broadcom-stock-and-got-out-of-nvidia-here-s-what-i-think-about-broadcom/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "CRAUY",
-      "exchange": "",
-      "title": "تقدم LEPAS CARE خدمات مخصصة إلى جنوب شرق آسيا",
-      "title_en": "LEPAS CARE Brings Tailored Services to Southeast Asia",
-      "sentiment": "positive",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-25 | 08:43 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/25/3427376/0/en/lepas-care-brings-tailored-services-to-southeast-asia.html"
-    },
-    {
-      "symbol": "PINS",
-      "exchange": "",
-      "title": "Pinterest vs. Snap: ما هي أسهم الوسائط الاجتماعية الأفضل للشراء لعام 2027؟",
-      "title_en": "Pinterest vs. Snap: Which Social Media Stock Is a Better Buy for 2027?",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-25 | 08:38 AM",
-      "link": "https://www.fool.com/coverage/better-buy/2026/12/25/pinterest-vs-snap-which-social-media-stock-is-a-better-buy-for-2027/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "MU",
-      "exchange": "NASDAQ",
-      "title": "هل العقود الأطول تجعل أسهم ميكرون قابلة للشراء؟",
-      "title_en": "Do Longer Contracts Make Micron Stock a Buy?",
-      "sentiment": "negative",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-25 | 08:17 AM",
-      "link": "https://www.fool.com/investing/2026/12/25/do-longer-contracts-make-micron-stock-a-buy/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "BRK.A",
-      "exchange": "",
-      "title": "وارن بافيت يقارن أسعار الفائدة بالجاذبية. لا يزال سهم بيركشاير هاثاواي يرتفع في عام 2022 مع ارتفاع بنك الاحتياطي الفيدرالي 7 مرات.",
-      "title_en": "Warren Buffett Compared Interest Rates to Gravity. Berkshire Hathaway Stock Still Rose in 2022 as the Fed Hiked 7 Times.",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-25 | 06:30 AM",
-      "link": "https://www.fool.com/investing/2026/12/24/warren-buffett-compared-interest-rates-to-gravity-berkshire-hathaway-stock-still-rose-in-2022-as-the-fed-hiked-7-times/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "CLVT",
-      "exchange": "NYSE",
-      "title": "علماء BGI يتألقون في قائمة الباحثين الأكثر استشهادًا لعام 2026",
-      "title_en": "BGI Scientists Shine Brightly in 2026 Highly Cited Researchers List",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-25 | 06:10 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/25/3427373/0/en/bgi-scientists-shine-brightly-in-2026-highly-cited-researchers-list.html"
-    },
-    {
-      "symbol": "NKE",
-      "exchange": "NYSE",
-      "title": "حجم سوق ملابس الشارع العالمية سيصل إلى 266.74 مليار دولار أمريكي بحلول عام 2033 بمعدل نمو سنوي مركب 3.58%، مدفوعًا باتجاهات الموضة لدى الشباب وثقافة الأحذية الرياضية | أبحاث السوق المعتمدة®",
-      "title_en": "Global Streetwear Market Size to Reach USD 266.74 Billion by 2033 at a 3.58% CAGR, Driven by Youth Fashion Trends and Sneaker Culture | Verified Market Research®",
-      "sentiment": "positive",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-25 | 06:00 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/25/3427372/0/en/global-streetwear-market-size-to-reach-usd-266-74-billion-by-2033-at-a-3-58-cagr-driven-by-youth-fashion-trends-and-sneaker-culture-verified-market-research.html"
-    },
-    {
-      "symbol": "CRAUY",
-      "exchange": "",
-      "title": "السلامة هي أفضل هدية لعيد الميلاد: LEPAS تحمي كل رحلة بأمان شامل",
-      "title_en": "Safety Is the Best Christmas Gift: LEPAS Protects Every Journey with Comprehensive Safety",
-      "sentiment": "positive",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-25 | 05:49 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/25/3427371/0/en/safety-is-the-best-christmas-gift-lepas-protects-every-journey-with-comprehensive-safety.html"
     }
   ],
   "ipos": [
