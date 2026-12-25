@@ -7,21 +7,21 @@
   },
   "date": "2026-12-25",
   "ny_date": "2026-12-25",
-  "updated_at": "2026-12-25 | 05:03:35 PM بتوقيت السعودية (السوق مغلق (عطلة رسمية للسوق الأمريكي) • بث لحظي ⚡)",
-  "updated_ts": 1798207418,
+  "updated_at": "2026-12-25 | 05:18:38 PM بتوقيت السعودية (السوق مغلق (عطلة رسمية للسوق الأمريكي))",
+  "updated_ts": 1798208343,
   "stale_warn_after_sec": 600,
   "session_code": "closed",
   "session": "السوق مغلق (عطلة رسمية للسوق الأمريكي)",
   "source_health": {
     "finviz_elite": {
       "status": "ok",
-      "ok": 7,
+      "ok": 10,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
       "status": "ok",
-      "ok": 2,
+      "ok": 4,
       "err": 0,
       "last_error": ""
     },
@@ -58,7 +58,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "05:03:38 PM",
+    "updated_at": "05:18:42 PM",
     "session_code": "closed",
     "source": "Finviz Elite + TradingView Live",
     "bullish": [
@@ -8032,7 +8032,7 @@
   ],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.2",
-    "updated_at": "2026-12-25 | 05:03:35 PM بتوقيت السعودية (السوق مغلق (عطلة رسمية للسوق الأمريكي) • بث لحظي ⚡)",
+    "updated_at": "2026-12-25 | 05:18:38 PM بتوقيت السعودية (السوق مغلق (عطلة رسمية للسوق الأمريكي))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -8058,13 +8058,13 @@
     "source_health": {
       "finviz_elite": {
         "status": "ok",
-        "ok": 7,
+        "ok": 10,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
         "status": "ok",
-        "ok": 2,
+        "ok": 4,
         "err": 0,
         "last_error": ""
       },
@@ -8188,6 +8188,96 @@
     "near_misses": []
   },
   "news": [
+    {
+      "symbol": "IPWR",
+      "exchange": "NASDAQ",
+      "title": "3 أشياء يجب معرفتها عن السؤال الثالث لـ Ideal Power",
+      "title_en": "3 Things to Know About Ideal Power's Q3",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-25 | 04:51 PM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/25/ideal-power-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "DMRC",
+      "exchange": "NASDAQ",
+      "title": "Digimarc Q3: طلبات بطاقات الهدايا تنمو مع انخفاض ARR",
+      "title_en": "Digimarc Q3: Gift Card Orders Grow as ARR Falls",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-25 | 04:40 PM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/25/digimarc-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "USAR",
+      "exchange": "NASDAQ",
+      "title": "مخزون الأرض النادرة في الولايات المتحدة الأمريكية ينخفض ​​بنسبة 42% في عام 2026. صفقة أم فخ؟",
+      "title_en": "USA Rare Earth Stock Is Down 42% in 2026. Bargain or Trap?",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-25 | 04:30 PM",
+      "link": "https://www.fool.com/investing/2026/12/25/usa-rare-earth-is-down-42-in-2026-bargain-or-trap/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "NVDA",
+      "exchange": "NASDAQ",
+      "title": "اختار مستثمرو التجزئة في Robinhood أسهمهم المفضلة لعام 2027: إنها رخيصة تاريخيًا، ولكنها تأتي بمكاسب هائلة",
+      "title_en": "Robinhood's Retail Investors Have Picked Their Favorite Stock for 2027: It's Historically Cheap, but Comes With an Enormous Catch",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-25 | 04:21 PM",
+      "link": "https://www.fool.com/investing/2026/12/25/robinhood-retail-investors-picked-favorite-stock-for-2027-its-historically-cheap-but-has-enormous-catch/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "STT",
+      "exchange": "",
+      "title": "النموذج 8.3 – شركة دي سي سي للطاقة",
+      "title_en": "Form 8.3 - DCC Energy plc",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-25 | 04:21 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/25/3427411/0/en/form-8-3-dcc-energy-plc.html"
+    },
+    {
+      "symbol": "INTZ",
+      "exchange": "NASDAQ",
+      "title": "التطفل Q3: 3 وجبات سريعة حول النمو والنقد",
+      "title_en": "Intrusion's Q3: 3 Takeaways on Growth and Cash",
+      "sentiment": "negative",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-25 | 04:19 PM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/25/intrusion-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "IDN",
+      "exchange": "NASDAQ",
+      "title": "Intellicheck يظل مربحًا في الربع الثالث",
+      "title_en": "Intellicheck Stays Profitable in Q3",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-25 | 04:09 PM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/25/intellicheck-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "HD",
+      "exchange": "NYSE",
+      "title": "Home Depot مقابل Lowe's: ما هي الأسهم الموزعة الأفضل للشراء خلال العقد القادم؟",
+      "title_en": "Home Depot vs. Lowe's: Which Dividend Stock Is the Better Buy for the Next Decade?",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-25 | 04:08 PM",
+      "link": "https://www.fool.com/investing/2026/12/25/home-depot-vs-lowes-which-dividend-stock-better-buy-for-next-decade/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "SCBFY",
+      "exchange": "",
+      "title": "عملة البيتكوين تنخفض لعام 2026. هل هي شراء لعام 2027؟",
+      "title_en": "Bitcoin Is Down for 2026. Is It a Buy for 2027?",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-25 | 04:08 PM",
+      "link": "https://www.fool.com/investing/2026/12/25/bitcoin-is-down-for-2026-is-it-a-buy-for-2027/?source=iedfolrf0000001"
+    },
     {
       "symbol": "AMZN",
       "exchange": "NASDAQ",
@@ -8327,106 +8417,6 @@
       "publisher": "GlobeNewswire Inc.",
       "published_at": "2026-12-25 | 02:45 PM",
       "link": "https://www.globenewswire.com/news-release/2026/12/25/3427403/9788/en/shareholder-alert-bronstein-gewirtz-grossman-llc-announces-class-action-against-everest-group-ltd-nyse-eg-investors-who-suffered-losses-are-encouraged-to-contact-the-firm.html"
-    },
-    {
-      "symbol": "NVDA",
-      "exchange": "NASDAQ",
-      "title": "تنبيه للمساهمين: تعلن شركة Bronstein Gewirtz & Grossman, LLC عن دعوى جماعية ضد شركة NVIDIA Corporation (NASDAQ: NVDA) — نشجع المستثمرين الذين تكبدوا خسائر على الاتصال بالشركة",
-      "title_en": "SHAREHOLDER ALERT: Bronstein Gewirtz & Grossman, LLC Announces Class Action Against NVIDIA Corporation (NASDAQ: NVDA) — Investors Who Suffered Losses Are Encouraged to Contact the Firm",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-25 | 02:45 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/25/3427402/9788/en/shareholder-alert-bronstein-gewirtz-grossman-llc-announces-class-action-against-nvidia-corporation-nasdaq-nvda-investors-who-suffered-losses-are-encouraged-to-contact-the-firm.html"
-    },
-    {
-      "symbol": "CAT",
-      "exchange": "NYSE",
-      "title": "(NYSE: CAT) المستثمرون: رفع دعوى جماعية - الموعد النهائي للمدعي الرئيسي هو 19 فبراير 2027 - اتصل بـ Bronstein, Gewirtz & Grossman",
-      "title_en": "Caterpillar Inc. (NYSE: CAT) Investors: Class Action Lawsuit Filed – Lead Plaintiff Deadline February 19, 2027 – Contact Bronstein, Gewirtz & Grossman",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-25 | 02:45 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/25/3427400/9788/en/caterpillar-inc-nyse-cat-investors-class-action-lawsuit-filed-lead-plaintiff-deadline-february-19-2027-contact-bronstein-gewirtz-grossman.html"
-    },
-    {
-      "symbol": "INTC",
-      "exchange": "NASDAQ",
-      "title": "المستثمرون في شركة Intel Corporation (NASDAQ: INTC): برونشتاين وجويرتز وغروسمان يرفعون دعوى قضائية جماعية - الموعد النهائي للمدعي الرئيسي هو 12 يناير 2027",
-      "title_en": "Intel Corporation (NASDAQ: INTC) Investors: Bronstein, Gewirtz & Grossman Files Class Action Lawsuit – Lead Plaintiff Deadline January 12, 2027",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-25 | 02:45 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/25/3427401/9788/en/intel-corporation-nasdaq-intc-investors-bronstein-gewirtz-grossman-files-class-action-lawsuit-lead-plaintiff-deadline-january-12-2027.html"
-    },
-    {
-      "symbol": "ALHC",
-      "exchange": "NASDAQ",
-      "title": "(NASDAQ: ALHC) المستثمرون: رفع دعوى جماعية - الموعد النهائي للمدعي الرئيسي 19 فبراير 2027 - اتصل بـ Bronstein, Gewirtz & Grossman",
-      "title_en": "Alignment Healthcare, Inc. (NASDAQ: ALHC) Investors: Class Action Lawsuit Filed – Lead Plaintiff Deadline February 19, 2027 – Contact Bronstein, Gewirtz & Grossman",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-25 | 02:45 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/25/3427399/9788/en/alignment-healthcare-inc-nasdaq-alhc-investors-class-action-lawsuit-filed-lead-plaintiff-deadline-february-19-2027-contact-bronstein-gewirtz-grossman.html"
-    },
-    {
-      "symbol": "TRON",
-      "exchange": "NASDAQ",
-      "title": "HTX تطلق التداول الفوري لأسهم شركة Tron المُرمزة، مما يعزز العلاقات بين نظام TRON البيئي وأسواق رأس المال الأمريكية",
-      "title_en": "HTX Launches Spot Trading for Tokenized Tron Inc. Stock, Strengthening Ties Between the TRON Ecosystem and US Capital Markets",
-      "sentiment": "positive",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-25 | 02:25 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/25/3427398/0/en/htx-launches-spot-trading-for-tokenized-tron-inc-stock-strengthening-ties-between-the-tron-ecosystem-and-us-capital-markets.html"
-    },
-    {
-      "symbol": "ORCL",
-      "exchange": "NYSE",
-      "title": "هل يعرف مايكل بوري نجم The Big Short شيئًا لا تعرفه وول ستريت؟ المستثمر المحترم يرى فقط \"مكانًا صغيرًا إلى حد ما\" لنماذج الذكاء الاصطناعي الرائدة خلال 5 سنوات",
-      "title_en": "Does 'The Big Short's' Michael Burry Know Something Wall Street Doesn't? The Esteemed Investor Sees Only 'a Fairly Small Place' for Frontier Artificial Intelligence (AI) Models in 5 Years",
-      "sentiment": "negative",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-25 | 02:22 PM",
-      "link": "https://www.fool.com/investing/2026/12/25/does-the-big-short-s-michael-burry-know-something-wall-street-doesn-t-the-esteemed-investor-sees-only-a-fairly-small-place-for-frontier-artificial-intelligence-ai-models-in-5-years/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "SNDK",
-      "exchange": "NASDAQ",
-      "title": "إليك ما أعتقد أن قيمة سهم Sandisk ستستحقه عندما ينتهي عام 2028",
-      "title_en": "Here's What I Think Sandisk Stock Will Be Worth When 2028 Ends",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-25 | 01:53 PM",
-      "link": "https://www.fool.com/investing/2026/12/25/here-s-what-i-think-sandisk-stock-will-be-worth-when-2028-ends/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "UVV",
-      "exchange": "",
-      "title": "تعرف على 5 من ملوك الأرباح الأعلى عائدًا (وأعلى عمليات الشراء التي قمت بها قبل عام 2027)",
-      "title_en": "Meet 5 of the Highest-Yielding Dividend Kings (and My Top Buy Before 2027)",
-      "sentiment": "negative",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-25 | 01:43 PM",
-      "link": "https://www.fool.com/investing/2026/12/25/meet-5-highest-yielding-dividend-kings-my-top-buy-before-2027/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "ANT",
-      "exchange": "NASDAQ",
-      "title": "Anthropic vs. SpaceX: ما هو السهم الأفضل للشراء؟",
-      "title_en": "Anthropic vs. SpaceX: Which Stock Is the Better Buy?",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-25 | 01:43 PM",
-      "link": "https://www.fool.com/investing/2026/12/25/anthropic-vs-spacex-which-stock-is-the-better-buy/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "PCT",
-      "exchange": "NASDAQ",
-      "title": "روزن، المستشار الرائد للمستثمرين، يشجع المستثمرين في شركة PureCycle Technologies, Inc. على الحصول على المشورة قبل الموعد النهائي المهم في الدعوى الجماعية للأوراق المالية - معاهدة التعاون بشأن البراءات",
-      "title_en": "ROSEN, LEADING INVESTOR COUNSEL, Encourages PureCycle Technologies, Inc. Investors to Secure Counsel Before Important Deadline in Securities Class Action - PCT",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-25 | 01:16 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/25/3427395/673/en/rosen-leading-investor-counsel-encourages-purecycle-technologies-inc-investors-to-secure-counsel-before-important-deadline-in-securities-class-action-pct.html"
     }
   ],
   "ipos": [
