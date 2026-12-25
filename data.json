@@ -7,21 +7,21 @@
   },
   "date": "2026-12-25",
   "ny_date": "2026-12-25",
-  "updated_at": "2026-12-25 | 09:07:18 AM بتوقيت السعودية (السوق مغلق (عطلة رسمية للسوق الأمريكي) • بث لحظي ⚡)",
-  "updated_ts": 1798178842,
+  "updated_at": "2026-12-25 | 09:22:22 AM بتوقيت السعودية (السوق مغلق (عطلة رسمية للسوق الأمريكي))",
+  "updated_ts": 1798179762,
   "stale_warn_after_sec": 600,
   "session_code": "closed",
   "session": "السوق مغلق (عطلة رسمية للسوق الأمريكي)",
   "source_health": {
     "finviz_elite": {
       "status": "ok",
-      "ok": 7,
+      "ok": 10,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
       "status": "ok",
-      "ok": 2,
+      "ok": 4,
       "err": 0,
       "last_error": ""
     },
@@ -58,7 +58,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "09:07:22 AM",
+    "updated_at": "09:22:25 AM",
     "session_code": "closed",
     "source": "Finviz Elite + TradingView Live",
     "bullish": [
@@ -8032,7 +8032,7 @@
   ],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.2",
-    "updated_at": "2026-12-25 | 09:07:18 AM بتوقيت السعودية (السوق مغلق (عطلة رسمية للسوق الأمريكي) • بث لحظي ⚡)",
+    "updated_at": "2026-12-25 | 09:22:22 AM بتوقيت السعودية (السوق مغلق (عطلة رسمية للسوق الأمريكي))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -8058,13 +8058,13 @@
     "source_health": {
       "finviz_elite": {
         "status": "ok",
-        "ok": 7,
+        "ok": 10,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
         "status": "ok",
-        "ok": 2,
+        "ok": 4,
         "err": 0,
         "last_error": ""
       },
@@ -8188,6 +8188,36 @@
     "near_misses": []
   },
   "news": [
+    {
+      "symbol": "CRAUY",
+      "exchange": "",
+      "title": "تقدم LEPAS CARE خدمات مخصصة إلى جنوب شرق آسيا",
+      "title_en": "LEPAS CARE Brings Tailored Services to Southeast Asia",
+      "sentiment": "positive",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-25 | 08:43 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/25/3427376/0/en/lepas-care-brings-tailored-services-to-southeast-asia.html"
+    },
+    {
+      "symbol": "PINS",
+      "exchange": "",
+      "title": "Pinterest vs. Snap: ما هي أسهم الوسائط الاجتماعية الأفضل للشراء لعام 2027؟",
+      "title_en": "Pinterest vs. Snap: Which Social Media Stock Is a Better Buy for 2027?",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-25 | 08:38 AM",
+      "link": "https://www.fool.com/coverage/better-buy/2026/12/25/pinterest-vs-snap-which-social-media-stock-is-a-better-buy-for-2027/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "MU",
+      "exchange": "NASDAQ",
+      "title": "هل العقود الأطول تجعل أسهم ميكرون قابلة للشراء؟",
+      "title_en": "Do Longer Contracts Make Micron Stock a Buy?",
+      "sentiment": "negative",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-25 | 08:17 AM",
+      "link": "https://www.fool.com/investing/2026/12/25/do-longer-contracts-make-micron-stock-a-buy/?source=iedfolrf0000001"
+    },
     {
       "symbol": "BRK.A",
       "exchange": "",
@@ -8407,36 +8437,6 @@
       "publisher": "The Motley Fool",
       "published_at": "2026-12-25 | 02:43 AM",
       "link": "https://www.fool.com/investing/2026/12/24/verizon-has-rarely-had-a-year-this-good-history-says-what-its-stock-tends-to-do-next/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "DIS",
-      "exchange": "NYSE",
-      "title": "Avengers: Doomsday تم افتتاحه بمبلغ 977 مليون دولار، وتحصل ديزني على أمواله بعد فترة طويلة من انتهاء الاعتمادات",
-      "title_en": "Avengers: Doomsday Opened to $977 Million, and Disney Gets Paid Long After the Credits Roll",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-25 | 02:43 AM",
-      "link": "https://www.fool.com/investing/2026/12/24/avengers-doomsday-opened-to-usd977-million-and-disney-gets-paid-long-after-the-credits-roll/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "PARR",
-      "exchange": "",
-      "title": "3 رؤى حول ربحية شركة Par Pacific من أحدث مكالمة أرباح لها",
-      "title_en": "3 Insights Into Par Pacific's Profitability From It's Latest Earnings Call",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-25 | 01:45 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/24/3-insights-into-par-pacific-s-profitability-from-it-s-latest-earnings-call/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "CAT",
-      "exchange": "NYSE",
-      "title": "تشجع كابلان فوكس مستثمري شركة Caterpillar Inc. (رمزها في بورصة نيويورك: CAT) الذين تكبدوا خسائر على الاتصال بالشركة قبل 19 فبراير 2027",
-      "title_en": "Kaplan Fox Encourages Investors of Caterpillar Inc. (NYSE: CAT) Who Suffered Losses to Contact the Firm Before February 19, 2027",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-25 | 01:45 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/24/3427359/1020/en/kaplan-fox-encourages-investors-of-caterpillar-inc-nyse-cat-who-suffered-losses-to-contact-the-firm-before-february-19-2027.html"
     }
   ],
   "ipos": [
