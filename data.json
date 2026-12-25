@@ -7,21 +7,21 @@
   },
   "date": "2026-12-25",
   "ny_date": "2026-12-25",
-  "updated_at": "2026-12-25 | 07:05:27 PM بتوقيت السعودية (السوق مغلق (عطلة رسمية للسوق الأمريكي) • بث لحظي ⚡)",
-  "updated_ts": 1798214730,
+  "updated_at": "2026-12-25 | 07:20:30 PM بتوقيت السعودية (السوق مغلق (عطلة رسمية للسوق الأمريكي))",
+  "updated_ts": 1798215658,
   "stale_warn_after_sec": 600,
   "session_code": "closed",
   "session": "السوق مغلق (عطلة رسمية للسوق الأمريكي)",
   "source_health": {
     "finviz_elite": {
       "status": "ok",
-      "ok": 7,
+      "ok": 11,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
       "status": "ok",
-      "ok": 2,
+      "ok": 4,
       "err": 0,
       "last_error": ""
     },
@@ -58,7 +58,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "07:05:30 PM",
+    "updated_at": "07:20:34 PM",
     "session_code": "closed",
     "source": "Finviz Elite + TradingView Live",
     "bullish": [
@@ -8032,7 +8032,7 @@
   ],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.2",
-    "updated_at": "2026-12-25 | 07:05:27 PM بتوقيت السعودية (السوق مغلق (عطلة رسمية للسوق الأمريكي) • بث لحظي ⚡)",
+    "updated_at": "2026-12-25 | 07:20:30 PM بتوقيت السعودية (السوق مغلق (عطلة رسمية للسوق الأمريكي))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -8044,8 +8044,8 @@
       "crowd_5m_dvol_reg": 28000.0,
       "crowd_15m_dvol_reg": 65000.0,
       "batch_5m_prefetched_tickers": 0,
-      "indexed_floats_count": 2998,
-      "confirmed_floats_count": 2930,
+      "indexed_floats_count": 2997,
+      "confirmed_floats_count": 2929,
       "tape_ring_tracked_tickers": 0,
       "daily_bars_cached_tickers": 0,
       "feeds_configured": {
@@ -8058,13 +8058,13 @@
     "source_health": {
       "finviz_elite": {
         "status": "ok",
-        "ok": 7,
+        "ok": 11,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
         "status": "ok",
-        "ok": 2,
+        "ok": 4,
         "err": 0,
         "last_error": ""
       },
@@ -8188,6 +8188,116 @@
     "near_misses": []
   },
   "news": [
+    {
+      "symbol": "FRMM",
+      "exchange": "NASDAQ",
+      "title": "أسواق المنتدى تخفض توقعات الإيرادات لعام 2026",
+      "title_en": "Forum Markets Lowers Its 2026 Revenue Outlook",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-25 | 06:47 PM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/25/forum-markets-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "TE",
+      "exchange": "NYSE",
+      "title": "أرباح T1 Energy للربع الثالث: 3 أشياء يجب معرفتها",
+      "title_en": "T1 Energy's Q3 Earnings: 3 Things to Know",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-25 | 06:36 PM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/25/t1-energy-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "VOO",
+      "exchange": "",
+      "title": "إذا كانت السوق الهابطة قادمة، فإن التاريخ يقول إن المستثمرين الذين يتجنبون هذا الخطأ الأول سيفوزون",
+      "title_en": "If a Bear Market Is Coming, History Says Investors Who Avoid This 1 Mistake Will Win Out",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-25 | 06:30 PM",
+      "link": "https://www.fool.com/investing/2026/12/25/if-a-bear-market-is-coming-history-says-investors-who-avoid-this-1-mistake-will-win-out/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "SMR",
+      "exchange": "NYSE",
+      "title": "هل يجب على مستثمري NuScale القلق بشأن الانقسام العكسي في عام 2027؟",
+      "title_en": "Should NuScale Investors Worry About a Reverse Split in 2027?",
+      "sentiment": "negative",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-25 | 06:30 PM",
+      "link": "https://www.fool.com/investing/2026/12/25/should-nuscale-investors-worry-about-reverse-stock-split-2027/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "BRUN",
+      "exchange": "NASDAQ",
+      "title": "ارتفعت إيرادات Boost Run للربع الثالث إلى 39.9 مليون دولار",
+      "title_en": "Boost Run Q3 Revenue Jumps to $39.9 Million",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-25 | 06:26 PM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/25/boost-run-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "LIND",
+      "exchange": "",
+      "title": "تقوم شركة Halper Sadeh LLC بالتحقيق فيما إذا كانت LIND وPAG وLITE تحصل على صفقات عادلة لمساهميها",
+      "title_en": "Halper Sadeh LLC is Investigating Whether LIND, PAG, LITE are Obtaining Fair Deals for their Shareholders",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-25 | 06:23 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/25/3427416/0/en/halper-sadeh-llc-is-investigating-whether-lind-pag-lite-are-obtaining-fair-deals-for-their-shareholders.html"
+    },
+    {
+      "symbol": "ANT",
+      "exchange": "NASDAQ",
+      "title": "ارتفعت إيرادات شركة أنثروبيك بنسبة 1200% في تسعة أشهر، لكن الخسارة أيضًا بلغت 104 مليارات دولار. هل يستحق سهمها الشراء لعام 2027؟",
+      "title_en": "Anthropic’s Revenue Grew 1,200% in Nine Months, but So Did a $104 Billion Loss. Is Its Stock Worth Buying for 2027?",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-25 | 06:22 PM",
+      "link": "https://www.fool.com/investing/2026/12/25/anthropic-s-revenue-grew-1-200-in-nine-months-but-so-did-a-usd104-billion-loss-is-its-stock-worth-buying-for-2027/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "ZS",
+      "exchange": "",
+      "title": "تقوم شركة Halper Sadeh LLC بالتحقيق فيما إذا كانت ZS وTRMK قد حصلتا على صفقات عادلة لمساهميهما",
+      "title_en": "Halper Sadeh LLC is Investigating Whether ZS and TRMK are Obtaining Fair Deals for their Shareholders",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-25 | 06:20 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/25/3427415/0/en/halper-sadeh-llc-is-investigating-whether-zs-and-trmk-are-obtaining-fair-deals-for-their-shareholders.html"
+    },
+    {
+      "symbol": "XE",
+      "exchange": "NASDAQ",
+      "title": "X-Energy's Q3: تصريح مبكر وصفقة مكونة من 12 وحدة",
+      "title_en": "X-Energy's Q3: An Early Permit and a 12-Unit Deal",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-25 | 06:15 PM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/25/x-energy-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "PENG",
+      "exchange": "",
+      "title": "أنا أشتري هذا السهم الأول من الذكاء الاصطناعي في عام 2027",
+      "title_en": "I'm Buying This 1 AI Stock in 2027",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-25 | 06:13 PM",
+      "link": "https://www.fool.com/investing/2026/12/25/i-m-buying-this-1-ai-stock-in-2027/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "AIRO",
+      "exchange": "NASDAQ",
+      "title": "الربع الثالث من Airo Group: تراكم الطائرات بدون طيار يتجاوز 200 مليون دولار",
+      "title_en": "Airo Group's Q3: Drone Backlog Tops $200 Million",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-25 | 06:04 PM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/25/airo-group-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
     {
       "symbol": "TNK",
       "exchange": "",
@@ -8317,116 +8427,6 @@
       "publisher": "The Motley Fool",
       "published_at": "2026-12-25 | 04:30 PM",
       "link": "https://www.fool.com/investing/2026/12/25/usa-rare-earth-is-down-42-in-2026-bargain-or-trap/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "NVDA",
-      "exchange": "NASDAQ",
-      "title": "اختار مستثمرو التجزئة في Robinhood أسهمهم المفضلة لعام 2027: إنها رخيصة تاريخيًا، ولكنها تأتي بمكاسب هائلة",
-      "title_en": "Robinhood's Retail Investors Have Picked Their Favorite Stock for 2027: It's Historically Cheap, but Comes With an Enormous Catch",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-25 | 04:21 PM",
-      "link": "https://www.fool.com/investing/2026/12/25/robinhood-retail-investors-picked-favorite-stock-for-2027-its-historically-cheap-but-has-enormous-catch/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "STT",
-      "exchange": "",
-      "title": "النموذج 8.3 – شركة دي سي سي للطاقة",
-      "title_en": "Form 8.3 - DCC Energy plc",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-25 | 04:21 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/25/3427411/0/en/form-8-3-dcc-energy-plc.html"
-    },
-    {
-      "symbol": "INTZ",
-      "exchange": "NASDAQ",
-      "title": "التطفل Q3: 3 وجبات سريعة حول النمو والنقد",
-      "title_en": "Intrusion's Q3: 3 Takeaways on Growth and Cash",
-      "sentiment": "negative",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-25 | 04:19 PM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/25/intrusion-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "IDN",
-      "exchange": "NASDAQ",
-      "title": "Intellicheck يظل مربحًا في الربع الثالث",
-      "title_en": "Intellicheck Stays Profitable in Q3",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-25 | 04:09 PM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/25/intellicheck-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "HD",
-      "exchange": "NYSE",
-      "title": "Home Depot مقابل Lowe's: ما هي الأسهم الموزعة الأفضل للشراء خلال العقد القادم؟",
-      "title_en": "Home Depot vs. Lowe's: Which Dividend Stock Is the Better Buy for the Next Decade?",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-25 | 04:08 PM",
-      "link": "https://www.fool.com/investing/2026/12/25/home-depot-vs-lowes-which-dividend-stock-better-buy-for-next-decade/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "SCBFY",
-      "exchange": "",
-      "title": "عملة البيتكوين تنخفض لعام 2026. هل هي شراء لعام 2027؟",
-      "title_en": "Bitcoin Is Down for 2026. Is It a Buy for 2027?",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-25 | 04:08 PM",
-      "link": "https://www.fool.com/investing/2026/12/25/bitcoin-is-down-for-2026-is-it-a-buy-for-2027/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "AMZN",
-      "exchange": "NASDAQ",
-      "title": "Tokiever تطلق مكمل فيتامين D3 K2 الذي يحتوي على 5000 وحدة دولية من فيتامين D3 وAll-Trans MK-7",
-      "title_en": "Tokiever Launches Vitamin D3 K2 Supplement Featuring 5,000 IU of Vitamin D3 and All-Trans MK-7",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-25 | 04:00 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/25/3427410/0/en/tokiever-launches-vitamin-d3-k2-supplement-featuring-5-000-iu-of-vitamin-d3-and-all-trans-mk-7.html"
-    },
-    {
-      "symbol": "INUV",
-      "exchange": "AMEX",
-      "title": "الربع الثالث لشركة Inuvo: ما يجب أن يعرفه المستثمرون",
-      "title_en": "Inuvo's Third Quarter: What Investors Should Know",
-      "sentiment": "negative",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-25 | 03:48 PM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/25/inuvo-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "AVGO",
-      "exchange": "NASDAQ",
-      "title": "2 مخزون شرائح الذكاء الاصطناعي (AI) الذي سيتم تحميله قبل عام 2027",
-      "title_en": "2 Bargain Artificial Intelligence (AI) Chip Stocks to Load Up on Before 2027",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-25 | 03:44 PM",
-      "link": "https://www.fool.com/investing/2026/12/25/2-bargain-artificial-intelligence-ai-chip-stocks-to-load-up-on-before-2027/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "CRWV",
-      "exchange": "NASDAQ",
-      "title": "انخفض سعر CoreWeave بأكثر من 20% في عام 2026. هل هو شراء لعام 2027 أم فخ قيمة؟",
-      "title_en": "CoreWeave Is Down Over 20% in 2026. Is It a Buy for 2027 or a Value Trap?",
-      "sentiment": "negative",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-25 | 03:44 PM",
-      "link": "https://www.fool.com/investing/2026/12/25/coreweave-is-down-over-20-in-2026-is-it-a-buy-for-2027-or-a-value-trap/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "BCHT",
-      "exchange": "AMEX",
-      "title": "أرباح Birchtech للربع الثالث: 3 وجبات سريعة",
-      "title_en": "Birchtech Q3 Earnings: 3 Takeaways",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-25 | 03:37 PM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/25/birchtech-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
     }
   ],
   "ipos": [
