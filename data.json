@@ -7,21 +7,21 @@
   },
   "date": "2026-12-25",
   "ny_date": "2026-12-24",
-  "updated_at": "2026-12-25 | 07:05:41 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
-  "updated_ts": 1798171545,
+  "updated_at": "2026-12-25 | 07:20:45 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "updated_ts": 1798172467,
   "stale_warn_after_sec": 600,
   "session_code": "closed",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "source_health": {
     "finviz_elite": {
       "status": "ok",
-      "ok": 7,
+      "ok": 10,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
       "status": "ok",
-      "ok": 2,
+      "ok": 4,
       "err": 0,
       "last_error": ""
     },
@@ -58,7 +58,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "07:05:44 AM",
+    "updated_at": "07:20:48 AM",
     "session_code": "closed",
     "source": "Finviz Elite + TradingView Live",
     "bullish": [
@@ -8032,7 +8032,7 @@
   ],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.2",
-    "updated_at": "2026-12-25 | 07:05:41 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+    "updated_at": "2026-12-25 | 07:20:45 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -8058,13 +8058,13 @@
     "source_health": {
       "finviz_elite": {
         "status": "ok",
-        "ok": 7,
+        "ok": 10,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
         "status": "ok",
-        "ok": 2,
+        "ok": 4,
         "err": 0,
         "last_error": ""
       },
@@ -8261,6 +8261,26 @@
     "near_misses": []
   },
   "news": [
+    {
+      "symbol": "BRK.A",
+      "exchange": "",
+      "title": "وارن بافيت يقارن أسعار الفائدة بالجاذبية. لا يزال سهم بيركشاير هاثاواي يرتفع في عام 2022 مع ارتفاع بنك الاحتياطي الفيدرالي 7 مرات.",
+      "title_en": "Warren Buffett Compared Interest Rates to Gravity. Berkshire Hathaway Stock Still Rose in 2022 as the Fed Hiked 7 Times.",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-25 | 06:30 AM",
+      "link": "https://www.fool.com/investing/2026/12/24/warren-buffett-compared-interest-rates-to-gravity-berkshire-hathaway-stock-still-rose-in-2022-as-the-fed-hiked-7-times/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "CLVT",
+      "exchange": "NYSE",
+      "title": "علماء BGI يتألقون في قائمة الباحثين الأكثر استشهادًا لعام 2026",
+      "title_en": "BGI Scientists Shine Brightly in 2026 Highly Cited Researchers List",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-25 | 06:10 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/25/3427373/0/en/bgi-scientists-shine-brightly-in-2026-highly-cited-researchers-list.html"
+    },
     {
       "symbol": "NKE",
       "exchange": "NYSE",
@@ -8490,26 +8510,6 @@
       "publisher": "GlobeNewswire Inc.",
       "published_at": "2026-12-25 | 01:45 AM",
       "link": "https://www.globenewswire.com/news-release/2026/12/24/3427359/1020/en/kaplan-fox-encourages-investors-of-caterpillar-inc-nyse-cat-who-suffered-losses-to-contact-the-firm-before-february-19-2027.html"
-    },
-    {
-      "symbol": "MU",
-      "exchange": "NASDAQ",
-      "title": "سيصل حجم سوق محركات الأقراص ذات الحالة الثابتة للمؤسسات إلى 37.1 مليار دولار أمريكي بحلول عام 2033 بمعدل نمو سنوي مركب يبلغ 10.4%، مدفوعًا بالذكاء الاصطناعي والطلب على مراكز البيانات السحابية - أبحاث السوق المعتمدة",
-      "title_en": "Enterprise SSD Market Size to Reach USD 37.1 Billion by 2033 at a 10.4% CAGR, Driven by AI and Cloud Data Center Demand - Verified Market Research®",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-25 | 01:34 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/24/3427358/0/en/enterprise-ssd-market-size-to-reach-usd-37-1-billion-by-2033-at-a-10-4-cagr-driven-by-ai-and-cloud-data-center-demand-verified-market-research.html"
-    },
-    {
-      "symbol": "AXP",
-      "exchange": "",
-      "title": "أسهم أمريكان إكسبريس: هل ترتفع معدلات تأخر سداد بطاقات الائتمان؟",
-      "title_en": "American Express Stock: Are Credit Card Delinquencies Rising?",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-25 | 01:30 AM",
-      "link": "https://www.fool.com/investing/2026/12/24/american-express-stock-are-credit-card-delinquencies-rising/?source=iedfolrf0000001"
     }
   ],
   "ipos": [
