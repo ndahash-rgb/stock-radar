@@ -7,21 +7,21 @@
   },
   "date": "2026-12-25",
   "ny_date": "2026-12-24",
-  "updated_at": "2026-12-25 | 06:04:51 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
-  "updated_ts": 1798167894,
+  "updated_at": "2026-12-25 | 06:19:55 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "updated_ts": 1798168817,
   "stale_warn_after_sec": 600,
   "session_code": "closed",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "source_health": {
     "finviz_elite": {
       "status": "ok",
-      "ok": 7,
+      "ok": 10,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
       "status": "ok",
-      "ok": 2,
+      "ok": 4,
       "err": 0,
       "last_error": ""
     },
@@ -58,7 +58,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "06:04:54 AM",
+    "updated_at": "06:19:58 AM",
     "session_code": "closed",
     "source": "Finviz Elite + TradingView Live",
     "bullish": [
@@ -8032,7 +8032,7 @@
   ],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.2",
-    "updated_at": "2026-12-25 | 06:04:51 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+    "updated_at": "2026-12-25 | 06:19:55 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -8058,13 +8058,13 @@
     "source_health": {
       "finviz_elite": {
         "status": "ok",
-        "ok": 7,
+        "ok": 10,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
         "status": "ok",
-        "ok": 2,
+        "ok": 4,
         "err": 0,
         "last_error": ""
       },
@@ -8261,6 +8261,56 @@
     "near_misses": []
   },
   "news": [
+    {
+      "symbol": "NKE",
+      "exchange": "NYSE",
+      "title": "حجم سوق ملابس الشارع العالمية سيصل إلى 266.74 مليار دولار أمريكي بحلول عام 2033 بمعدل نمو سنوي مركب 3.58%، مدفوعًا باتجاهات الموضة لدى الشباب وثقافة الأحذية الرياضية | أبحاث السوق المعتمدة®",
+      "title_en": "Global Streetwear Market Size to Reach USD 266.74 Billion by 2033 at a 3.58% CAGR, Driven by Youth Fashion Trends and Sneaker Culture | Verified Market Research®",
+      "sentiment": "positive",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-25 | 06:00 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/25/3427372/0/en/global-streetwear-market-size-to-reach-usd-266-74-billion-by-2033-at-a-3-58-cagr-driven-by-youth-fashion-trends-and-sneaker-culture-verified-market-research.html"
+    },
+    {
+      "symbol": "CRAUY",
+      "exchange": "",
+      "title": "السلامة هي أفضل هدية لعيد الميلاد: LEPAS تحمي كل رحلة بأمان شامل",
+      "title_en": "Safety Is the Best Christmas Gift: LEPAS Protects Every Journey with Comprehensive Safety",
+      "sentiment": "positive",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-25 | 05:49 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/25/3427371/0/en/safety-is-the-best-christmas-gift-lepas-protects-every-journey-with-comprehensive-safety.html"
+    },
+    {
+      "symbol": "TSLA",
+      "exchange": "NASDAQ",
+      "title": "تتوقع وول ستريت أن تقوم تسلا بتسليم حوالي 479.600 مركبة في الربع الرابع. هذا هو الرقم الذي سيجعل عام 2026 عاماً قياسياً",
+      "title_en": "Wall Street Expects Tesla to Deliver About 479,600 Vehicles in Q4. This Is the Number That Would Make 2026 a Record Year.",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-25 | 05:45 AM",
+      "link": "https://www.fool.com/investing/2026/12/24/wall-street-expects-tesla-to-deliver-about-479-600-vehicles-in-q4-this-is-the-number-that-would-make-2026-a-record-year/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "NVDA",
+      "exchange": "NASDAQ",
+      "title": "قال Jensen Huang للتو إن خطة تأجير شرائح Nvidia سوف \"تصبح رائعة\" للمساهمين. هذا هو المكان الذي أقف فيه على الأسهم.",
+      "title_en": "Jensen Huang Just Said Nvidia's Chip Rental Plan Will \"Turn Out Fantastic\" for Shareholders. Here's Where I Stand on the Stock.",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-25 | 05:17 AM",
+      "link": "https://www.fool.com/investing/2026/12/24/jensen-huang-just-said-nvidia-s-chip-rental-plan-will-turn-out-fantastic-for-shareholders-here-s-where-i-stand-on-the-stock/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "EOSE",
+      "exchange": "NASDAQ",
+      "title": "لماذا ارتفع سهم Eos Energy Enterprises بنسبة 17٪ اليوم",
+      "title_en": "Why Eos Energy Enterprises  Stock Soared 17% Higher Today",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-25 | 05:04 AM",
+      "link": "https://www.fool.com/investing/2026/12/24/why-eos-energy-stock-soared-17-higher-today/?source=iedfolrf0000001"
+    },
     {
       "symbol": "GVAI",
       "exchange": "NASDAQ",
@@ -8460,56 +8510,6 @@
       "publisher": "The Motley Fool",
       "published_at": "2026-12-25 | 01:30 AM",
       "link": "https://www.fool.com/investing/2026/12/24/american-express-stock-are-credit-card-delinquencies-rising/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "TSQ",
-      "exchange": "NYSE",
-      "title": "هل لا يزال نمو Townsquare Media يسير على الطريق الصحيح؟ 3 الوجبات السريعة الأرباح",
-      "title_en": "Is Townsquare Media's Growth Still on Track? 3 Earnings Takeaways",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-25 | 01:30 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/24/is-townsquare-media-s-growth-still-on-track-3-earnings-takeaways/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "ALHC",
-      "exchange": "NASDAQ",
-      "title": "تشجع كابلان فوكس المستثمرين في شركة Alignment Healthcare, Inc. (NASDAQ: ALHC) الذين تكبدوا خسائر على الاتصال بالشركة قبل 19 فبراير 2027",
-      "title_en": "Kaplan Fox Encourages Investors of Alignment Healthcare, Inc. (NASDAQ: ALHC) Who Suffered Losses to Contact the Firm Before February 19, 2027",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-25 | 01:30 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/24/3427356/1020/en/kaplan-fox-encourages-investors-of-alignment-healthcare-inc-nasdaq-alhc-who-suffered-losses-to-contact-the-firm-before-february-19-2027.html"
-    },
-    {
-      "symbol": "IBIT",
-      "exchange": "",
-      "title": "سوق العملات المشفرة اليوم، 24 ديسمبر: صعود عملة البيتكوين والإيثريوم وسولانا مع انتشار التفاؤل بالعطلة في وول ستريت إلى العملات المشفرة",
-      "title_en": "Crypto Market Today, Dec. 24: Bitcoin, Ethereum, and Solana Climb as Wall Street's Holiday Optimism Spills Into Crypto",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-25 | 01:21 AM",
-      "link": "https://www.fool.com/coverage/stock-market-today/2026/12/24/crypto-market-today-dec-24-bitcoin-ethereum-and-solana-climb-as-wall-street-s-holiday-optimism-spills-into-crypto/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "MRNA",
-      "exchange": "NASDAQ",
-      "title": "أعلن الرئيس التنفيذي لشركة Moderna Stéphane Bancel للتو عن أخبار رائعة للمستثمرين",
-      "title_en": "Moderna CEO Stéphane Bancel Just Announced Great News for Investors",
-      "sentiment": "negative",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-25 | 01:15 AM",
-      "link": "https://www.fool.com/investing/2026/12/24/moderna-ceo-stephane-bancel-just-announced-great-news-for-investors/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "GXO",
-      "exchange": "",
-      "title": "ربع، ثلاثة أدلة: ما تكشفه أرباح GXO Logistics",
-      "title_en": "One Quarter, Three Clues: What GXO Logistics' Earnings Reveal",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-25 | 01:15 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/24/one-quarter-three-clues-what-gxo-logistics-earnings-reveal/?source=iedfolrf0000001"
     }
   ],
   "ipos": [
