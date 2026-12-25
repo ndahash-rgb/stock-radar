@@ -7,21 +7,21 @@
   },
   "date": "2026-12-25",
   "ny_date": "2026-12-24",
-  "updated_at": "2026-12-25 | 05:04:01 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
-  "updated_ts": 1798164244,
+  "updated_at": "2026-12-25 | 05:19:04 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "updated_ts": 1798165167,
   "stale_warn_after_sec": 600,
   "session_code": "closed",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "source_health": {
     "finviz_elite": {
       "status": "ok",
-      "ok": 7,
+      "ok": 10,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
       "status": "ok",
-      "ok": 2,
+      "ok": 4,
       "err": 0,
       "last_error": ""
     },
@@ -58,7 +58,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "05:04:04 AM",
+    "updated_at": "05:19:08 AM",
     "session_code": "closed",
     "source": "Finviz Elite + TradingView Live",
     "bullish": [
@@ -8032,7 +8032,7 @@
   ],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.2",
-    "updated_at": "2026-12-25 | 05:04:01 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+    "updated_at": "2026-12-25 | 05:19:04 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -8058,13 +8058,13 @@
     "source_health": {
       "finviz_elite": {
         "status": "ok",
-        "ok": 7,
+        "ok": 10,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
         "status": "ok",
-        "ok": 2,
+        "ok": 4,
         "err": 0,
         "last_error": ""
       },
@@ -8261,6 +8261,56 @@
     "near_misses": []
   },
   "news": [
+    {
+      "symbol": "GVAI",
+      "exchange": "NASDAQ",
+      "title": "تخطط GoodVision AI لإنشاء شبكة من مصانع الذكاء الاصطناعي النموذجية في المواقع التي بها توصيلات طاقة موجودة",
+      "title_en": "GoodVision AI Plans a Network of Modular AI Factories at Sites With Existing Power Connections",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-25 | 04:58 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/25/3427370/0/en/goodvision-ai-plans-a-network-of-modular-ai-factories-at-sites-with-existing-power-connections.html"
+    },
+    {
+      "symbol": "NFLX",
+      "exchange": "NASDAQ",
+      "title": "انخفض سهم Netflix بنسبة 33% في عام 2026. فهل يتم الشراء أخيرًا؟",
+      "title_en": "Netflix Stock Fell 33% in 2026. Is It Finally a Buy?",
+      "sentiment": "negative",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-25 | 04:51 AM",
+      "link": "https://www.fool.com/investing/2026/12/24/netflix-stock-fell-33-in-2026-is-it-finally-a-buy/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "SYK",
+      "exchange": "",
+      "title": "روزن، المستشار الرائد للمستثمرين، يشجع مستثمري شركة سترايكر على الحصول على المشورة قبل الموعد النهائي المهم في الدعوى الجماعية للأوراق المالية - SYK",
+      "title_en": "ROSEN, LEADING INVESTOR COUNSEL, Encourages Stryker Corporation Investors to Secure Counsel Before Important Deadline in Securities Class Action - SYK",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-25 | 04:31 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/25/3427369/673/en/rosen-leading-investor-counsel-encourages-stryker-corporation-investors-to-secure-counsel-before-important-deadline-in-securities-class-action-syk.html"
+    },
+    {
+      "symbol": "GSHD",
+      "exchange": "NASDAQ",
+      "title": "لماذا انخفض سهم Goosehead للتأمين يوم الخميس",
+      "title_en": "Why Goosehead Insurance Stock Tumbled on Thursday",
+      "sentiment": "negative",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-25 | 04:24 AM",
+      "link": "https://www.fool.com/investing/2026/12/24/why-goosehead-insurance-stock-tumbled-on-thursday/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "SNDK",
+      "exchange": "NASDAQ",
+      "title": "أين سيكون سهم سانديسك بنهاية عام 2027؟",
+      "title_en": "Where Will Sandisk Stock Be by the End of 2027?",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-25 | 04:15 AM",
+      "link": "https://www.fool.com/investing/2026/12/24/where-will-sandisk-stock-be-by-the-end-of-2027/?source=iedfolrf0000001"
+    },
     {
       "symbol": "LEN",
       "exchange": "",
@@ -8460,56 +8510,6 @@
       "publisher": "The Motley Fool",
       "published_at": "2026-12-25 | 01:15 AM",
       "link": "https://www.fool.com/earnings/takeaways/2026/12/24/one-quarter-three-clues-what-gxo-logistics-earnings-reveal/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "RIOT",
-      "exchange": "",
-      "title": "3 إشارات مهمة من إعلان أرباح شركة Riot الأخير",
-      "title_en": "3 Important Signals From Riot's Latest Earnings Call",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-25 | 01:15 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/24/3-important-signals-from-riot-s-latest-earnings-call/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "TBLA",
-      "exchange": "NASDAQ",
-      "title": "ما يقوله الربع الأخير من تبولة عن مستقبلها",
-      "title_en": "What Taboola's Latest Quarter Says About Its Future",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-25 | 01:10 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/24/what-taboola-s-latest-quarter-says-about-its-future/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "NVDA",
-      "exchange": "NASDAQ",
-      "title": "سوق الأسهم اليوم، 24 ديسمبر: ارتفاع أسهم Nvidia حيث تفيد التقارير أن SpaceX تخطط لإنفاق 250 مليار دولار على شرائح الذكاء الاصطناعي",
-      "title_en": "Stock Market Today, Dec. 24: Nvidia Stock Climbs as SpaceX Reportedly Plans $250 Billion AI Chip Spending Spree",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-25 | 01:04 AM",
-      "link": "https://www.fool.com/coverage/stock-market-today/2026/12/24/stock-market-today-dec-24-nvidia-stock-climbs-as-spacex-reportedly-plans-usd250-billion-ai-chip-spending-spree/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "MDLN",
-      "exchange": "NASDAQ",
-      "title": "إشعار المساهمين في MDLN: تم تنبيه مستثمري شركة Medline Inc. إلى الموعد النهائي للمدعي الرئيسي في 25 يناير 2027 في دعوى جماعية للاحتيال في الأوراق المالية - HBSS",
-      "title_en": "MDLN SHAREHOLDER NOTICE: Medline Inc. Investors Alerted to Jan. 25, 2027 Lead Plaintiff Deadline in Securities Fraud Class Action - HBSS",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-25 | 12:58 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/24/3427354/32716/en/mdln-shareholder-notice-medline-inc-investors-alerted-to-jan-25-2027-lead-plaintiff-deadline-in-securities-fraud-class-action-hbss.html"
-    },
-    {
-      "symbol": "ANT",
-      "exchange": "NASDAQ",
-      "title": "سوق الأسهم اليوم، 24 ديسمبر: الأسهم البشرية تبلغ مستوى قياسيًا، مما يضع تقييمها البالغ 2 تريليون دولار تحت المجهر",
-      "title_en": "Stock Market Today, Dec. 24: Anthropic Stock Hits Record High, Putting Its $2 Trillion Valuation in Focus",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-25 | 12:48 AM",
-      "link": "https://www.fool.com/coverage/stock-market-today/2026/12/24/stock-market-today-dec-24-anthropic-stock-hits-record-high-putting-its-usd2-trillion-valuation-in-focus/?source=iedfolrf0000001"
     }
   ],
   "ipos": [
