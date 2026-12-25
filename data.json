@@ -7,21 +7,21 @@
   },
   "date": "2026-12-25",
   "ny_date": "2026-12-25",
-  "updated_at": "2026-12-25 | 11:56:21 AM بتوقيت السعودية (السوق مغلق (عطلة رسمية للسوق الأمريكي) • بث لحظي ⚡)",
-  "updated_ts": 1798188985,
+  "updated_at": "2026-12-25 | 12:11:25 PM بتوقيت السعودية (السوق مغلق (عطلة رسمية للسوق الأمريكي))",
+  "updated_ts": 1798189905,
   "stale_warn_after_sec": 600,
   "session_code": "closed",
   "session": "السوق مغلق (عطلة رسمية للسوق الأمريكي)",
   "source_health": {
     "finviz_elite": {
       "status": "ok",
-      "ok": 7,
+      "ok": 10,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
       "status": "ok",
-      "ok": 2,
+      "ok": 4,
       "err": 0,
       "last_error": ""
     },
@@ -58,7 +58,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "11:56:25 AM",
+    "updated_at": "12:11:28 PM",
     "session_code": "closed",
     "source": "Finviz Elite + TradingView Live",
     "bullish": [
@@ -8032,7 +8032,7 @@
   ],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.2",
-    "updated_at": "2026-12-25 | 11:56:21 AM بتوقيت السعودية (السوق مغلق (عطلة رسمية للسوق الأمريكي) • بث لحظي ⚡)",
+    "updated_at": "2026-12-25 | 12:11:25 PM بتوقيت السعودية (السوق مغلق (عطلة رسمية للسوق الأمريكي))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -8044,8 +8044,8 @@
       "crowd_5m_dvol_reg": 28000.0,
       "crowd_15m_dvol_reg": 65000.0,
       "batch_5m_prefetched_tickers": 0,
-      "indexed_floats_count": 3066,
-      "confirmed_floats_count": 2998,
+      "indexed_floats_count": 3063,
+      "confirmed_floats_count": 2996,
       "tape_ring_tracked_tickers": 0,
       "daily_bars_cached_tickers": 0,
       "feeds_configured": {
@@ -8058,13 +8058,13 @@
     "source_health": {
       "finviz_elite": {
         "status": "ok",
-        "ok": 7,
+        "ok": 10,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
         "status": "ok",
-        "ok": 2,
+        "ok": 4,
         "err": 0,
         "last_error": ""
       },
@@ -8188,6 +8188,26 @@
     "near_misses": []
   },
   "news": [
+    {
+      "symbol": "SHAK",
+      "exchange": "",
+      "title": "Shake Shack Stock: 3 نصائح رئيسية يجب على المستثمرين معرفتها",
+      "title_en": "Shake Shack Stock: 3 Key Takeaways Investors Should Know",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-25 | 11:46 AM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/25/shake-shack-stock-3-key-takeaways-investors-should-know/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "NVDA",
+      "exchange": "NASDAQ",
+      "title": "ما هي نسبة السعر إلى الربحية الجيدة؟ كيفية معرفة ما إذا كانت قيمة السهم مبالغ فيها في عام 2027",
+      "title_en": "What Is a Good P/E Ratio? How to Tell if a Stock Is Overvalued in 2027.",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-25 | 11:30 AM",
+      "link": "https://www.fool.com/investing/2026/12/25/what-is-a-good-p-e-ratio-how-to-tell-if-a-stock-is-overvalued-in-2027/?source=iedfolrf0000001"
+    },
     {
       "symbol": "KMB",
       "exchange": "",
@@ -8417,26 +8437,6 @@
       "publisher": "GlobeNewswire Inc.",
       "published_at": "2026-12-25 | 03:45 AM",
       "link": "https://www.globenewswire.com/news-release/2026/12/25/3427366/0/en/throat-pastilles-and-cough-drops-market-size-to-reach-usd-6-97-billion-by-2033-at-a-5-78-cagr-driven-by-rising-use-of-otc-throat-care-products-verified-market-research.html"
-    },
-    {
-      "symbol": "LAZ",
-      "exchange": "",
-      "title": "تتوقع توقعات لازارد لعام 2027 انخفاض التوقعات بشأن ازدهار الذكاء الاصطناعي وارتفاع أسعار الفائدة",
-      "title_en": "Lazard's 2027 Outlook Sees Lower Expectations for AI Boom, Higher Interest Rates",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-25 | 03:30 AM",
-      "link": "https://www.fool.com/investing/2026/12/24/lazard-s-2027-outlook-sees-lower-expectations-for-ai-boom-higher-interest-rates/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "NEE",
-      "exchange": "NYSE",
-      "title": "3 مخزونات من الطاقة المتجددة تم تصميمها لعالم يتسم بالطلب على الطاقة والذكاء الاصطناعي وإجهاد الشبكة",
-      "title_en": "3 Renewable Energy Stocks Built for a World of AI Power Demand and Grid Strain",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-25 | 03:15 AM",
-      "link": "https://www.fool.com/investing/2026/12/24/3-renewable-energy-stocks-built-for-a-world-of-ai-power-demand-and-grid-strain/?source=iedfolrf0000001"
     }
   ],
   "ipos": [
