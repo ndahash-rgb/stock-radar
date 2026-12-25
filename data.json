@@ -7,21 +7,21 @@
   },
   "date": "2026-12-25",
   "ny_date": "2026-12-24",
-  "updated_at": "2026-12-25 | 04:03:09 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
-  "updated_ts": 1798160593,
+  "updated_at": "2026-12-25 | 04:18:13 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "updated_ts": 1798161517,
   "stale_warn_after_sec": 600,
   "session_code": "closed",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "source_health": {
     "finviz_elite": {
       "status": "ok",
-      "ok": 7,
+      "ok": 10,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
       "status": "ok",
-      "ok": 2,
+      "ok": 4,
       "err": 0,
       "last_error": ""
     },
@@ -58,7 +58,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "04:03:13 AM",
+    "updated_at": "04:18:17 AM",
     "session_code": "closed",
     "source": "Finviz Elite + TradingView Live",
     "bullish": [
@@ -8032,7 +8032,7 @@
   ],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.2",
-    "updated_at": "2026-12-25 | 04:03:09 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+    "updated_at": "2026-12-25 | 04:18:13 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -8058,13 +8058,13 @@
     "source_health": {
       "finviz_elite": {
         "status": "ok",
-        "ok": 7,
+        "ok": 10,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
         "status": "ok",
-        "ok": 2,
+        "ok": 4,
         "err": 0,
         "last_error": ""
       },
@@ -8262,6 +8262,66 @@
   },
   "news": [
     {
+      "symbol": "LEN",
+      "exchange": "",
+      "title": "الموعد النهائي لـ LEN: روزن، مستشار حقوق المستثمر الذي يحظى بتقدير كبير، يشجع مستثمري شركة Lennar على الحصول على المشورة قبل الموعد النهائي المهم في دعوى جماعية للأوراق المالية - LEN",
+      "title_en": "LEN DEADLINE: ROSEN, HIGHLY REGARDED INVESTOR RIGHTS COUNSEL, Encourages Lennar Corporation Investors to Secure Counsel Before Important Deadline in Securities Class Action - LEN",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-25 | 03:55 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/25/3427367/673/en/len-deadline-rosen-highly-regarded-investor-rights-counsel-encourages-lennar-corporation-investors-to-secure-counsel-before-important-deadline-in-securities-class-action-len.html"
+    },
+    {
+      "symbol": "SPY",
+      "exchange": "",
+      "title": "يُظهر استطلاع فيديليتي أن الأمريكيين متفائلون بشأن سوق الأسهم لعام 2027",
+      "title_en": "Fidelity Survey Shows Americans Are Bullish on the Stock Market for 2027",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-25 | 03:45 AM",
+      "link": "https://www.fool.com/investing/2026/12/24/fidelity-survey-shows-americans-are-bullish-on-the-stock-market-for-2027/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "HLN",
+      "exchange": "",
+      "title": "سيصل حجم سوق أقراص الحلق وقطرات السعال إلى 6.97 مليار دولار أمريكي بحلول عام 2033 بمعدل نمو سنوي مركب يبلغ 5.78%، مدفوعًا بزيادة استخدام منتجات العناية بالحلق المتاحة دون وصفة طبية - أبحاث السوق المؤكدة",
+      "title_en": "Throat Pastilles and Cough Drops Market Size to Reach USD 6.97 Billion by 2033 at a 5.78% CAGR, Driven by Rising Use of OTC Throat Care Products – Verified Market Research",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-25 | 03:45 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/25/3427366/0/en/throat-pastilles-and-cough-drops-market-size-to-reach-usd-6-97-billion-by-2033-at-a-5-78-cagr-driven-by-rising-use-of-otc-throat-care-products-verified-market-research.html"
+    },
+    {
+      "symbol": "LAZ",
+      "exchange": "",
+      "title": "تتوقع توقعات لازارد لعام 2027 انخفاض التوقعات بشأن ازدهار الذكاء الاصطناعي وارتفاع أسعار الفائدة",
+      "title_en": "Lazard's 2027 Outlook Sees Lower Expectations for AI Boom, Higher Interest Rates",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-25 | 03:30 AM",
+      "link": "https://www.fool.com/investing/2026/12/24/lazard-s-2027-outlook-sees-lower-expectations-for-ai-boom-higher-interest-rates/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "NEE",
+      "exchange": "NYSE",
+      "title": "3 مخزونات من الطاقة المتجددة تم تصميمها لعالم يتسم بالطلب على الطاقة والذكاء الاصطناعي وإجهاد الشبكة",
+      "title_en": "3 Renewable Energy Stocks Built for a World of AI Power Demand and Grid Strain",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-25 | 03:15 AM",
+      "link": "https://www.fool.com/investing/2026/12/24/3-renewable-energy-stocks-built-for-a-world-of-ai-power-demand-and-grid-strain/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "USAR",
+      "exchange": "NASDAQ",
+      "title": "لماذا ارتفعت مخزونات الأرض النادرة في الولايات المتحدة الأمريكية اليوم بعد أن كانت منخفضة في البداية",
+      "title_en": "Why USA Rare Earth Stock Rose Today After Initially Being Down Big",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-25 | 03:15 AM",
+      "link": "https://www.fool.com/investing/2026/12/24/why-usa-rare-earth-stock-rose-today-after-initially-being-down-big/?source=iedfolrf0000001"
+    },
+    {
       "symbol": "TCOM",
       "exchange": "",
       "title": "روزن، المستشار الرائد للمستثمرين، يشجع مستثمري مجموعة Trip.com المحدودة على الحصول على استشارة قبل الموعد النهائي المهم في الدعوى الجماعية للأوراق المالية - TCOM",
@@ -8450,66 +8510,6 @@
       "publisher": "The Motley Fool",
       "published_at": "2026-12-25 | 12:48 AM",
       "link": "https://www.fool.com/coverage/stock-market-today/2026/12/24/stock-market-today-dec-24-anthropic-stock-hits-record-high-putting-its-usd2-trillion-valuation-in-focus/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "EPD",
-      "exchange": "",
-      "title": "الرقم الأول الذي أراقبه لمعرفة ما إذا كانت منتجات المؤسسات يمكنها الاستمرار في رفع عوائدها في عام 2027",
-      "title_en": "The 1 Number I'm Watching to See if Enterprise Products Can Keep Raising Its Payout in 2027",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-25 | 12:45 AM",
-      "link": "https://www.fool.com/investing/2026/12/24/the-1-number-im-watching-to-see-if-enterprise-products-can-keep-raising-its-payout-in-2027/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "ECX",
-      "exchange": "NASDAQ",
-      "title": "ما وراء الأرقام الرئيسية: 3 نصائح من أرباح ECARX Holdings",
-      "title_en": "Beyond the Headline Numbers: 3 Takeaways From ECARX Holdings' Earnings",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-25 | 12:45 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/24/beyond-the-headline-numbers-3-takeaways-from-ecarx-holdings-earnings/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "AAPL",
-      "exchange": "NASDAQ",
-      "title": "التوقع: استثمار بقيمة 12000 دولار في شركة Apple الآن سيستحق هذا المبلغ بحلول نهاية عام 2027",
-      "title_en": "Prediction: A $12,000 Investment in Apple Now Will Be Worth This Much by the End of 2027",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-25 | 12:37 AM",
-      "link": "https://www.fool.com/investing/2026/12/24/prediction-a-usd12-000-investment-in-apple-now-will-be-worth-this-much-by-the-end-of-2027/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "RGP",
-      "exchange": "NASDAQ",
-      "title": "سوق الأسهم اليوم، 24 ديسمبر: تستمر الأسهم في الارتفاع مع تخفيف التوترات التجارية مما يؤدي إلى ارتفاع سانتا كلوز",
-      "title_en": "Stock Market Today, Dec. 24: Stocks Keep Climbing as Easing Trade Tensions Fuel a Santa Claus Rally",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-25 | 12:37 AM",
-      "link": "https://www.fool.com/coverage/stock-market-today/2026/12/24/stock-market-today-dec-24-stocks-keep-climbing-as-easing-trade-tensions-fuel-a-santa-claus-rally/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "VOO",
-      "exchange": "",
-      "title": "شركات التكنولوجيا الكبرى تسحب السوق إلى الأسفل. إليك سبب أهمية ذلك لمحفظة صناديق الاستثمار المتداولة (ETF) الخاصة بك.",
-      "title_en": "Big Tech Is Dragging the Market Lower. Here's Why That Matters for Your ETF Portfolio.",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-25 | 12:37 AM",
-      "link": "https://www.fool.com/investing/2026/12/24/big-tech-is-dragging-the-market-lower-heres-why-that-matters-for-your-etf-portfolio/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "Q",
-      "exchange": "",
-      "title": "هل قامت شركة Qnity بالتسليم؟ 3 الوجبات السريعة من آخر أرباحها",
-      "title_en": "Did Qnity Deliver? 3 Takeaways From It's Latest Earnings",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-25 | 12:30 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/24/did-qnity-deliver-3-takeaways-from-it-s-latest-earnings/?source=iedfolrf0000001"
     }
   ],
   "ipos": [
