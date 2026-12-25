@@ -7,21 +7,21 @@
   },
   "date": "2026-12-26",
   "ny_date": "2026-12-25",
-  "updated_at": "2026-12-26 | 01:10:42 AM بتوقيت السعودية (السوق مغلق (عطلة رسمية للسوق الأمريكي) • بث لحظي ⚡)",
-  "updated_ts": 1798236649,
+  "updated_at": "2026-12-26 | 01:25:49 AM بتوقيت السعودية (السوق مغلق (عطلة رسمية للسوق الأمريكي))",
+  "updated_ts": 1798237586,
   "stale_warn_after_sec": 600,
   "session_code": "closed",
   "session": "السوق مغلق (عطلة رسمية للسوق الأمريكي)",
   "source_health": {
     "finviz_elite": {
       "status": "ok",
-      "ok": 14,
+      "ok": 10,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
       "status": "ok",
-      "ok": 2,
+      "ok": 12,
       "err": 0,
       "last_error": ""
     },
@@ -58,7 +58,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "01:10:49 AM",
+    "updated_at": "01:25:52 AM",
     "session_code": "closed",
     "source": "Finviz Elite + TradingView Live",
     "bullish": [
@@ -8032,7 +8032,7 @@
   ],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.2",
-    "updated_at": "2026-12-26 | 01:10:42 AM بتوقيت السعودية (السوق مغلق (عطلة رسمية للسوق الأمريكي) • بث لحظي ⚡)",
+    "updated_at": "2026-12-26 | 01:25:49 AM بتوقيت السعودية (السوق مغلق (عطلة رسمية للسوق الأمريكي))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -8044,8 +8044,8 @@
       "crowd_5m_dvol_reg": 28000.0,
       "crowd_15m_dvol_reg": 65000.0,
       "batch_5m_prefetched_tickers": 0,
-      "indexed_floats_count": 56,
-      "confirmed_floats_count": 54,
+      "indexed_floats_count": 64,
+      "confirmed_floats_count": 62,
       "tape_ring_tracked_tickers": 0,
       "daily_bars_cached_tickers": 0,
       "feeds_configured": {
@@ -8058,13 +8058,13 @@
     "source_health": {
       "finviz_elite": {
         "status": "ok",
-        "ok": 14,
+        "ok": 10,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
         "status": "ok",
-        "ok": 2,
+        "ok": 12,
         "err": 0,
         "last_error": ""
       },
@@ -8189,6 +8189,136 @@
   },
   "news": [
     {
+      "symbol": "DAL",
+      "exchange": "",
+      "title": "هل يعرف جريج أبيل شيئًا لا تعرفه وول ستريت؟ الرئيس التنفيذي لشركة بيركشاير هاثاواي يتراكم في أسهم دورية كلاسيكية مع بدء المستثمرين في القلق بشأن الاقتصاد",
+      "title_en": "Does Greg Abel Know Something That Wall Street Doesn't? The Berkshire Hathaway CEO Is Piling Into a Classically Cycical Stock As Investors Begin to Worry About the Economy",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-26 | 12:45 AM",
+      "link": "https://www.fool.com/investing/2026/12/25/does-greg-abel-know-something-that-wall-street-doesn-t-the-berkshire-hathaway-ceo-is-piling-into-a-classically-cycical-stock-as-some-investors-begin-to-worry-about-the-economy/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "JNJ",
+      "exchange": "NYSE",
+      "title": "إذا كان انهيار سوق الأسهم قادمًا، فإن أسهم الرعاية الصحية الثلاثة هذه هي أذكى الأماكن للاختباء",
+      "title_en": "If a Stock Market Crash Is Coming, These 3 Healthcare Stocks Are the Smartest Places to Hide",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-26 | 12:30 AM",
+      "link": "https://www.fool.com/investing/2026/12/25/if-a-stock-market-crash-is-coming-these-3-healthcare-stocks-are-the-smartest-place-to-hide/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "XRX",
+      "exchange": "NASDAQ",
+      "title": "أخبار مستثمري Xerox: إذا تعرضت لخسائر في شركة Xerox Holdings Corporation (NASDAQ: XRX)، فنحن نشجعك على الاتصال بمكتب Rosen للمحاماة بخصوص حقوقك",
+      "title_en": "Xerox Investor News: If You Have Suffered Losses in Xerox Holdings Corporation (NASDAQ: XRX), You Are Encouraged to Contact The Rosen Law Firm About Your Rights",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-26 | 12:23 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/25/3427449/673/en/xerox-investor-news-if-you-have-suffered-losses-in-xerox-holdings-corporation-nasdaq-xrx-you-are-encouraged-to-contact-the-rosen-law-firm-about-your-rights.html"
+    },
+    {
+      "symbol": "NTDOY",
+      "exchange": "",
+      "title": "سيصل حجم سوق ألعاب Otome إلى 48.36 مليار دولار أمريكي بحلول عام 2033 بمعدل نمو سنوي مركب قدره 13.40%، مدفوعًا بتزايد جمهور الألعاب من الإناث واعتماد الهواتف الذكية - Verified Market Research®",
+      "title_en": "Otome Games Market Size to Reach USD 48.36 Billion by 2033 at a 13.40% CAGR, Driven by Growing Female Gaming Audiences and Smartphone Adoption - Verified Market Research®",
+      "sentiment": "positive",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-26 | 12:17 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/25/3427448/0/en/otome-games-market-size-to-reach-usd-48-36-billion-by-2033-at-a-13-40-cagr-driven-by-growing-female-gaming-audiences-and-smartphone-adoption-verified-market-research.html"
+    },
+    {
+      "symbol": "CPB",
+      "exchange": "",
+      "title": "كامبل تخفض أرباحها بنسبة 36% لسداد ديونها. هل السهم يستحق الشراء مع دفع تعويضات أصغر؟",
+      "title_en": "Campbell's Cut Its Dividend by 36% to Pay Down Debt. Is the Stock Worth Buying With the Smaller Payout?",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-26 | 12:16 AM",
+      "link": "https://www.fool.com/investing/2026/12/25/campbell-s-cut-its-dividend-by-36-to-pay-down-debt-is-the-stock-worth-buying-with-the-smaller-payout/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "DIS",
+      "exchange": "NYSE",
+      "title": "أسهم ديزني: شراء أو بيع أو الاحتفاظ بها في عام 2027؟",
+      "title_en": "Disney Stock: Buy, Sell, or Hold in 2027?",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-26 | 12:16 AM",
+      "link": "https://www.fool.com/investing/2026/12/25/disney-stock-buy-sell-or-hold-in-2027/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "IVA",
+      "exchange": "NASDAQ",
+      "title": "إشعار تحقيق IVA: يتم إخطار المستثمرين في Inventiva S.A. بالتحقيق المعلق في الأوراق المالية - اتصل بقانون BFA إذا تعرضت لخسائر",
+      "title_en": "IVA Investigation Notice: Inventiva S.A. Investors are Notified of the Pending Securities Investigation – Contact BFA Law if You Suffered Losses",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-26 | 12:07 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/25/3427442/0/en/iva-investigation-notice-inventiva-s-a-investors-are-notified-of-the-pending-securities-investigation-contact-bfa-law-if-you-suffered-losses.html"
+    },
+    {
+      "symbol": "CACC",
+      "exchange": "",
+      "title": "إشعار المساهمين في CACC: يتم إخطار المساهمين في قبول الائتمان بالتحقيق المعلق في مجلس الإدارة بعد تسوية بقيمة 700 مليون دولار مع AGs - اتصل بقانون منتدى بواو الاسيوى إذا كنت",
+      "title_en": "CACC Shareholder Notice: Credit Acceptance Shareholders are Notified of the Pending Investigation into the Board after $700 Million Settlement with AGs – Contact BFA Law if You",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-26 | 12:07 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/25/3427439/0/en/cacc-shareholder-notice-credit-acceptance-shareholders-are-notified-of-the-pending-investigation-into-the-board-after-700-million-settlement-with-ags-contact-bfa-law-if-you.html"
+    },
+    {
+      "symbol": "KGC",
+      "exchange": "",
+      "title": "إشعار فئة KGC: تم إخطار مستثمري Kinross Gold بالدعوى الجماعية للاحتيال في الأوراق المالية المعلقة والموعد النهائي القادم في 5 يناير - اتصل بقانون منتدى بواو الاسيوى إذا تعرضت لخسائر",
+      "title_en": "KGC Class Notice: Kinross Gold Investors are Notified of the Pending Securities Fraud Class Action and Upcoming January 5 Deadline – Contact BFA Law if You Suffered Losses",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-26 | 12:07 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/25/3427443/0/en/kgc-class-notice-kinross-gold-investors-are-notified-of-the-pending-securities-fraud-class-action-and-upcoming-january-5-deadline-contact-bfa-law-if-you-suffered-losses.html"
+    },
+    {
+      "symbol": "AUR",
+      "exchange": "",
+      "title": "إشعار التحقيق في AUR: يتم إخطار مستثمري Aurora بالتحقيق المعلق في الاحتيال في الأوراق المالية - اتصل بقانون منتدى بواو الاسيوى إذا تعرضت لخسائر",
+      "title_en": "AUR Investigation Notice: Aurora Investors are Notified of the Pending Securities Fraud Investigation – Contact BFA Law if You Suffered Losses",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-26 | 12:07 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/25/3427441/0/en/aur-investigation-notice-aurora-investors-are-notified-of-the-pending-securities-fraud-investigation-contact-bfa-law-if-you-suffered-losses.html"
+    },
+    {
+      "symbol": "CDNL",
+      "exchange": "NASDAQ",
+      "title": "إشعار تحقيق CDNL: يتم إخطار مستثمري Cardinal Infrastructure بالتحقيق المعلق في الأوراق المالية - اتصل بقانون BFA إذا تعرضت لخسائر",
+      "title_en": "CDNL Investigation Notice: Cardinal Infrastructure Investors are Notified of the Pending Securities Investigation – Contact BFA Law if You Suffered Losses",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-26 | 12:07 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/25/3427440/0/en/cdnl-investigation-notice-cardinal-infrastructure-investors-are-notified-of-the-pending-securities-investigation-contact-bfa-law-if-you-suffered-losses.html"
+    },
+    {
+      "symbol": "ALHC",
+      "exchange": "NASDAQ",
+      "title": "إشعار التحقيق في ALHC: يتم إخطار مستثمري Alignment Healthcare بالتحقيق المعلق في الاحتيال في الأوراق المالية - اتصل بقانون BFA إذا تعرضت لخسائر",
+      "title_en": "ALHC Investigation Notice: Alignment Healthcare Investors are Notified of the Pending Securities Fraud Investigation – Contact BFA Law if You Suffered Losses",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-26 | 12:07 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/25/3427437/0/en/alhc-investigation-notice-alignment-healthcare-investors-are-notified-of-the-pending-securities-fraud-investigation-contact-bfa-law-if-you-suffered-losses.html"
+    },
+    {
+      "symbol": "NOW",
+      "exchange": "",
+      "title": "إشعار فئة NOW: يتم إخطار مستثمري ServiceNow بالدعوى الجماعية للاحتيال في الأوراق المالية المعلقة والموعد النهائي القادم في 9 فبراير - اتصل بقانون منتدى بواو الاسيوى إذا تعرضت لخسائر",
+      "title_en": "NOW Class Notice: ServiceNow Investors are Notified of the Pending Securities Fraud Class Action and Upcoming February 9 Deadline – Contact BFA Law if You Suffered Losses",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-26 | 12:07 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/25/3427438/0/en/now-class-notice-servicenow-investors-are-notified-of-the-pending-securities-fraud-class-action-and-upcoming-february-9-deadline-contact-bfa-law-if-you-suffered-losses.html"
+    },
+    {
       "symbol": "QS",
       "exchange": "NASDAQ",
       "title": "QuantumScape مقابل الطاقة الصلبة: ما هو مخزون البطاريات الأقل خطورة؟",
@@ -8307,136 +8437,6 @@
       "publisher": "The Motley Fool",
       "published_at": "2026-12-25 | 10:06 PM",
       "link": "https://www.fool.com/investing/2026/12/25/micron-is-up-225-in-the-past-year-has-the-window-to-buy-the-stock-closed/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "DKNG",
-      "exchange": "",
-      "title": "أخبار المستثمر لشركة DraftKings Inc.: إذا تعرضت لخسائر في شركة DraftKings Inc. (NASDAQ: DKNG)، فنحن نشجعك على الاتصال بمكتب Rosen للمحاماة بخصوص حقوقك",
-      "title_en": "DraftKings Inc. Investor News: If You Have Suffered Losses in DraftKings Inc. (NASDAQ: DKNG), You Are Encouraged to Contact The Rosen Law Firm About Your Rights",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-25 | 09:43 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/25/3427430/673/en/draftkings-inc-investor-news-if-you-have-suffered-losses-in-draftkings-inc-nasdaq-dkng-you-are-encouraged-to-contact-the-rosen-law-firm-about-your-rights.html"
-    },
-    {
-      "symbol": "FRHC",
-      "exchange": "",
-      "title": "تحقق كابلان فوكس فيما إذا كانت شركة Freedom Holding Corp. (NASDAQ: FRHC) قد انتهكت قوانين الأوراق المالية الفيدرالية",
-      "title_en": "Kaplan Fox is Investigating Whether Freedom Holding Corp. (NASDAQ: FRHC) Violated the Federal Securities Laws",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-25 | 09:40 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/25/3427429/1020/en/kaplan-fox-is-investigating-whether-freedom-holding-corp-nasdaq-frhc-violated-the-federal-securities-laws.html"
-    },
-    {
-      "symbol": "PLTK",
-      "exchange": "NASDAQ",
-      "title": "رسالة نهاية اليوم",
-      "title_en": "End of Day Message",
-      "sentiment": "positive",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-25 | 09:35 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/25/3427428/0/en/end-of-day-message.html"
-    },
-    {
-      "symbol": "BA",
-      "exchange": "NYSE",
-      "title": "تعلن كابلان فوكس أنها رفعت دعوى جماعية للأوراق المالية ضد شركة بوينغ (رمزها في بورصة نيويورك: BA) - الموعد النهائي هو 2 فبراير 2027",
-      "title_en": "Kaplan Fox Announces It Has Filed a Securities Class Action Against The Boeing Company (NYSE: BA) – Deadline is February 2, 2027",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-25 | 09:30 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/25/3427427/1020/en/kaplan-fox-announces-it-has-filed-a-securities-class-action-against-the-boeing-company-nyse-ba-deadline-is-february-2-2027.html"
-    },
-    {
-      "symbol": "NVDA",
-      "exchange": "NASDAQ",
-      "title": "أفضل 3 أسهم للشراء قبل العام الجديد",
-      "title_en": "The 3 Best Stocks to Buy Before the New Year",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-25 | 09:29 PM",
-      "link": "https://www.fool.com/investing/2026/12/25/the-3-best-stocks-to-buy-before-the-new-year/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "CLF",
-      "exchange": "NYSE",
-      "title": "لماذا ارتفع سهم كليفلاند كليفس هذا الأسبوع",
-      "title_en": "Why Cleveland-Cliffs Stock Surged This Week",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-25 | 09:20 PM",
-      "link": "https://www.fool.com/coverage/market-movers/2026/12/25/why-cleveland-cliffs-stock-surged-this-week/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "TCOM",
-      "exchange": "",
-      "title": "تنبه كابلان فوكس المستثمرين إلى دعوى جماعية للأوراق المالية ضد شركة Trip.com Group Limited (NASDAQ: TCOM) - الموعد النهائي هو 25 يناير 2027",
-      "title_en": "Kaplan Fox Alerts Investors of a Securities Class Action Against Trip.com Group Limited (NASDAQ: TCOM) – Deadline is January 25, 2027",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-25 | 09:20 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/25/3427426/1020/en/kaplan-fox-alerts-investors-of-a-securities-class-action-against-trip-com-group-limited-nasdaq-tcom-deadline-is-january-25-2027.html"
-    },
-    {
-      "symbol": "NVEC",
-      "exchange": "",
-      "title": "أخبار مستثمري شركة NVE: إذا تعرضت لخسائر في شركة NVE Corporation (NASDAQ: NVEC)، فنحن نشجعك على الاتصال بمكتب Rosen للمحاماة بخصوص حقوقك",
-      "title_en": "NVE Corporation Investor News: If You Have Suffered Losses in NVE Corporation (NASDAQ: NVEC), You Are Encouraged to Contact The Rosen Law Firm About Your Rights",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-25 | 09:16 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/25/3427425/673/en/nve-corporation-investor-news-if-you-have-suffered-losses-in-nve-corporation-nasdaq-nvec-you-are-encouraged-to-contact-the-rosen-law-firm-about-your-rights.html"
-    },
-    {
-      "symbol": "GM",
-      "exchange": "NASDAQ",
-      "title": "Advisor Insights — مقدمة إليك من The Motley Fool",
-      "title_en": "Advisor Insights — Brought to You By The Motley Fool",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-25 | 09:15 PM",
-      "link": "https://www.fool.com/retirement/advisor/2026/12/25/advisor-insights-brought-to-you-by-the-motley-fool/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "BRK.A",
-      "exchange": "",
-      "title": "ننسى الأبجدية: أكبر فرصة للذكاء الاصطناعي لشركة بيركشاير هاثاواي قد تكون مختبئة على مرأى من الجميع",
-      "title_en": "Forget Alphabet: Berkshire Hathaway's Biggest AI Opportunity Might Be Hiding in Plain Sight",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-25 | 09:15 PM",
-      "link": "https://www.fool.com/investing/2026/12/25/forget-alphabet-berkshire-hathaway-s-biggest-ai-opportunity-might-be-hiding-in-plain-sight/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "VTV",
-      "exchange": "",
-      "title": "3 صناديق استثمار متداولة سأشتريها في عام 2027 وأحتفظ بها لمدة العشرين عامًا القادمة",
-      "title_en": "3 ETFs I'm Buying in 2027 and Holding for the Next 20 Years",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-25 | 09:00 PM",
-      "link": "https://www.fool.com/investing/2026/12/25/3-etfs-im-buying-in-2027-and-holding-for-the-next-20-years/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "MNTN",
-      "exchange": "NYSE",
-      "title": "تُخطر كابلان فوكس مستثمري شركة MNTN, Inc. (المدرجة في بورصة نيويورك تحت الرمز NYSE: MNTN) بالموعد النهائي لاتخاذ إجراءات جماعية بشأن الاحتيال في الأوراق المالية في 19 يناير 2027",
-      "title_en": "Kaplan Fox Notifies Investors of MNTN, Inc. (NYSE: MNTN) of a Securities Fraud Class Action Deadline on January 19, 2027",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-25 | 08:50 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/25/3427423/1020/en/kaplan-fox-notifies-investors-of-mntn-inc-nyse-mntn-of-a-securities-fraud-class-action-deadline-on-january-19-2027.html"
-    },
-    {
-      "symbol": "AXP",
-      "exchange": "",
-      "title": "أفضل 4 أسهم يمكنك امتلاكها لعام 2027 وليست Nvidia",
-      "title_en": "The Best 4 Stocks to Own for 2027 That Aren't Nvidia",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-25 | 08:43 PM",
-      "link": "https://www.fool.com/investing/2026/12/25/the-best-4-stocks-to-own-for-2027-that-aren-t-nvidia/?source=iedfolrf0000001"
     }
   ],
   "ipos": [
@@ -8465,7 +8465,7 @@
       "priceRange": "السعر الحالي: $1.05",
       "exchange": "إدراج جديد",
       "tv_exchange": "NASDAQ",
-      "float": "26.06M"
+      "float": "23.66M"
     },
     {
       "symbol": "AXNX",
@@ -8474,7 +8474,7 @@
       "priceRange": "السعر الحالي: $1.63",
       "exchange": "إدراج جديد",
       "tv_exchange": "NASDAQ",
-      "float": "3.93M"
+      "float": "7.32M"
     },
     {
       "symbol": "TEAD",
@@ -8492,7 +8492,7 @@
       "priceRange": "السعر الحالي: $0.29",
       "exchange": "إدراج جديد",
       "tv_exchange": "NASDAQ",
-      "float": "2.25M"
+      "float": "3.20M"
     },
     {
       "symbol": "FBLG",
@@ -8519,7 +8519,7 @@
       "priceRange": "السعر الحالي: $1.02",
       "exchange": "إدراج جديد",
       "tv_exchange": "NASDAQ",
-      "float": "6.08M"
+      "float": "6.10M"
     },
     {
       "symbol": "RGP",
@@ -8537,7 +8537,7 @@
       "priceRange": "السعر الحالي: $1.05",
       "exchange": "إدراج جديد",
       "tv_exchange": "NASDAQ",
-      "float": "13.00M"
+      "float": "14.14M"
     },
     {
       "symbol": "LGVN",
@@ -8555,7 +8555,7 @@
       "priceRange": "السعر الحالي: $0.67",
       "exchange": "إدراج جديد",
       "tv_exchange": "NASDAQ",
-      "float": "47.03M"
+      "float": "50.24M"
     },
     {
       "symbol": "HCAC",
@@ -8573,7 +8573,7 @@
       "priceRange": "السعر الحالي: $1.98",
       "exchange": "إدراج جديد",
       "tv_exchange": "NASDAQ",
-      "float": "284K"
+      "float": "280K"
     },
     {
       "symbol": "JUNS",
@@ -8591,7 +8591,7 @@
       "priceRange": "السعر الحالي: $0.73",
       "exchange": "إدراج جديد",
       "tv_exchange": "NASDAQ",
-      "float": "61.03M"
+      "float": "64.48M"
     },
     {
       "symbol": "SPWR",
@@ -8600,7 +8600,7 @@
       "priceRange": "السعر الحالي: $7.19",
       "exchange": "إدراج جديد",
       "tv_exchange": "NASDAQ",
-      "float": "6.27M"
+      "float": "226.55M"
     },
     {
       "symbol": "MSTR",
