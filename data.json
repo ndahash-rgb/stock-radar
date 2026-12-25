@@ -7,21 +7,21 @@
   },
   "date": "2026-12-25",
   "ny_date": "2026-12-25",
-  "updated_at": "2026-12-25 | 03:01:55 PM بتوقيت السعودية (السوق مغلق (عطلة رسمية للسوق الأمريكي) • بث لحظي ⚡)",
-  "updated_ts": 1798200119,
+  "updated_at": "2026-12-25 | 03:16:59 PM بتوقيت السعودية (السوق مغلق (عطلة رسمية للسوق الأمريكي))",
+  "updated_ts": 1798201044,
   "stale_warn_after_sec": 600,
   "session_code": "closed",
   "session": "السوق مغلق (عطلة رسمية للسوق الأمريكي)",
   "source_health": {
     "finviz_elite": {
       "status": "ok",
-      "ok": 7,
+      "ok": 10,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
       "status": "ok",
-      "ok": 2,
+      "ok": 4,
       "err": 0,
       "last_error": ""
     },
@@ -58,7 +58,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "03:01:59 PM",
+    "updated_at": "03:17:02 PM",
     "session_code": "closed",
     "source": "Finviz Elite + TradingView Live",
     "bullish": [
@@ -8032,7 +8032,7 @@
   ],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.2",
-    "updated_at": "2026-12-25 | 03:01:55 PM بتوقيت السعودية (السوق مغلق (عطلة رسمية للسوق الأمريكي) • بث لحظي ⚡)",
+    "updated_at": "2026-12-25 | 03:16:59 PM بتوقيت السعودية (السوق مغلق (عطلة رسمية للسوق الأمريكي))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -8058,13 +8058,13 @@
     "source_health": {
       "finviz_elite": {
         "status": "ok",
-        "ok": 7,
+        "ok": 10,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
         "status": "ok",
-        "ok": 2,
+        "ok": 4,
         "err": 0,
         "last_error": ""
       },
@@ -8188,6 +8188,106 @@
     "near_misses": []
   },
   "news": [
+    {
+      "symbol": "FRHC",
+      "exchange": "",
+      "title": "وكالة موديز تؤكد تصنيف بنك فريدوم هولدنج كورب",
+      "title_en": "Moody’s Affirms Freedom Holding Corp. Bank’s Rating",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-25 | 02:49 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/25/3427405/0/en/moody-s-affirms-freedom-holding-corp-bank-s-rating.html"
+    },
+    {
+      "symbol": "RACE",
+      "exchange": "",
+      "title": "3 أسهم لعام 2027 مع خنادق لا يمكن للذكاء الاصطناعي نسخها",
+      "title_en": "3 Stocks for 2027 With Moats AI Can't Copy",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-25 | 02:45 PM",
+      "link": "https://www.fool.com/investing/2026/12/25/3-stocks-for-2027-with-moats-ai-can-t-copy/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "LULU",
+      "exchange": "",
+      "title": "تنبيه للمساهمين: تعلن شركة Bronstein Gewirtz & Grossman, LLC عن دعوى جماعية ضد شركة Lululemon Athletica Inc. (NASDAQ: LULU) — نشجع المستثمرين الذين تكبدوا خسائر على الاتصال بالشركة",
+      "title_en": "SHAREHOLDER ALERT: Bronstein Gewirtz & Grossman, LLC Announces Class Action Against Lululemon Athletica Inc. (NASDAQ: LULU) — Investors Who Suffered Losses Are Encouraged to Contact the Firm",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-25 | 02:45 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/25/3427404/9788/en/shareholder-alert-bronstein-gewirtz-grossman-llc-announces-class-action-against-lululemon-athletica-inc-nasdaq-lulu-investors-who-suffered-losses-are-encouraged-to-contact-the-firm.html"
+    },
+    {
+      "symbol": "EG",
+      "exchange": "",
+      "title": "تنبيه للمساهمين: تعلن شركة Bronstein Gewirtz & Grossman, LLC عن دعوى جماعية ضد شركة Everest Group, Ltd. (رمزها في بورصة نيويورك: EG) — نشجع المستثمرين الذين تكبدوا خسائر على الاتصال بالشركة",
+      "title_en": "SHAREHOLDER ALERT: Bronstein Gewirtz & Grossman, LLC Announces Class Action Against Everest Group, Ltd. (NYSE: EG) — Investors Who Suffered Losses Are Encouraged to Contact the Firm",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-25 | 02:45 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/25/3427403/9788/en/shareholder-alert-bronstein-gewirtz-grossman-llc-announces-class-action-against-everest-group-ltd-nyse-eg-investors-who-suffered-losses-are-encouraged-to-contact-the-firm.html"
+    },
+    {
+      "symbol": "NVDA",
+      "exchange": "NASDAQ",
+      "title": "تنبيه للمساهمين: تعلن شركة Bronstein Gewirtz & Grossman, LLC عن دعوى جماعية ضد شركة NVIDIA Corporation (NASDAQ: NVDA) — نشجع المستثمرين الذين تكبدوا خسائر على الاتصال بالشركة",
+      "title_en": "SHAREHOLDER ALERT: Bronstein Gewirtz & Grossman, LLC Announces Class Action Against NVIDIA Corporation (NASDAQ: NVDA) — Investors Who Suffered Losses Are Encouraged to Contact the Firm",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-25 | 02:45 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/25/3427402/9788/en/shareholder-alert-bronstein-gewirtz-grossman-llc-announces-class-action-against-nvidia-corporation-nasdaq-nvda-investors-who-suffered-losses-are-encouraged-to-contact-the-firm.html"
+    },
+    {
+      "symbol": "CAT",
+      "exchange": "NYSE",
+      "title": "(NYSE: CAT) المستثمرون: رفع دعوى جماعية - الموعد النهائي للمدعي الرئيسي هو 19 فبراير 2027 - اتصل بـ Bronstein, Gewirtz & Grossman",
+      "title_en": "Caterpillar Inc. (NYSE: CAT) Investors: Class Action Lawsuit Filed – Lead Plaintiff Deadline February 19, 2027 – Contact Bronstein, Gewirtz & Grossman",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-25 | 02:45 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/25/3427400/9788/en/caterpillar-inc-nyse-cat-investors-class-action-lawsuit-filed-lead-plaintiff-deadline-february-19-2027-contact-bronstein-gewirtz-grossman.html"
+    },
+    {
+      "symbol": "INTC",
+      "exchange": "NASDAQ",
+      "title": "المستثمرون في شركة Intel Corporation (NASDAQ: INTC): برونشتاين وجويرتز وغروسمان يرفعون دعوى قضائية جماعية - الموعد النهائي للمدعي الرئيسي هو 12 يناير 2027",
+      "title_en": "Intel Corporation (NASDAQ: INTC) Investors: Bronstein, Gewirtz & Grossman Files Class Action Lawsuit – Lead Plaintiff Deadline January 12, 2027",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-25 | 02:45 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/25/3427401/9788/en/intel-corporation-nasdaq-intc-investors-bronstein-gewirtz-grossman-files-class-action-lawsuit-lead-plaintiff-deadline-january-12-2027.html"
+    },
+    {
+      "symbol": "ALHC",
+      "exchange": "NASDAQ",
+      "title": "(NASDAQ: ALHC) المستثمرون: رفع دعوى جماعية - الموعد النهائي للمدعي الرئيسي 19 فبراير 2027 - اتصل بـ Bronstein, Gewirtz & Grossman",
+      "title_en": "Alignment Healthcare, Inc. (NASDAQ: ALHC) Investors: Class Action Lawsuit Filed – Lead Plaintiff Deadline February 19, 2027 – Contact Bronstein, Gewirtz & Grossman",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-25 | 02:45 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/25/3427399/9788/en/alignment-healthcare-inc-nasdaq-alhc-investors-class-action-lawsuit-filed-lead-plaintiff-deadline-february-19-2027-contact-bronstein-gewirtz-grossman.html"
+    },
+    {
+      "symbol": "TRON",
+      "exchange": "NASDAQ",
+      "title": "HTX تطلق التداول الفوري لأسهم شركة Tron المُرمزة، مما يعزز العلاقات بين نظام TRON البيئي وأسواق رأس المال الأمريكية",
+      "title_en": "HTX Launches Spot Trading for Tokenized Tron Inc. Stock, Strengthening Ties Between the TRON Ecosystem and US Capital Markets",
+      "sentiment": "positive",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-25 | 02:25 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/25/3427398/0/en/htx-launches-spot-trading-for-tokenized-tron-inc-stock-strengthening-ties-between-the-tron-ecosystem-and-us-capital-markets.html"
+    },
+    {
+      "symbol": "ORCL",
+      "exchange": "NYSE",
+      "title": "هل يعرف مايكل بوري نجم The Big Short شيئًا لا تعرفه وول ستريت؟ المستثمر المحترم يرى فقط \"مكانًا صغيرًا إلى حد ما\" لنماذج الذكاء الاصطناعي الرائدة خلال 5 سنوات",
+      "title_en": "Does 'The Big Short's' Michael Burry Know Something Wall Street Doesn't? The Esteemed Investor Sees Only 'a Fairly Small Place' for Frontier Artificial Intelligence (AI) Models in 5 Years",
+      "sentiment": "negative",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-25 | 02:22 PM",
+      "link": "https://www.fool.com/investing/2026/12/25/does-the-big-short-s-michael-burry-know-something-wall-street-doesn-t-the-esteemed-investor-sees-only-a-fairly-small-place-for-frontier-artificial-intelligence-ai-models-in-5-years/?source=iedfolrf0000001"
+    },
     {
       "symbol": "SNDK",
       "exchange": "NASDAQ",
@@ -8327,116 +8427,6 @@
       "publisher": "The Motley Fool",
       "published_at": "2026-12-25 | 12:10 PM",
       "link": "https://www.fool.com/investing/2026/12/25/meet-the-artificial-intelligence-ai-stock-that-could-double-in-2027-according-to-wall-street/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "LIND",
-      "exchange": "",
-      "title": "إشعار اندماج LIND: يتم إخطار المساهمين في Lindblad Expeditions بالتحقيق المعلق في صفقة دمج 41.00 دولارًا لكل سهم - اتصل بقانون منتدى بواو الاسيوى إذا كنت تمتلك أسهمًا",
-      "title_en": "LIND Merger Notice: Lindblad Expeditions Shareholders are Notified of the Pending Investigation into the $41.00 per Share Merger Deal – Contact BFA Law if You Own Shares",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-25 | 12:07 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/25/3427389/0/en/lind-merger-notice-lindblad-expeditions-shareholders-are-notified-of-the-pending-investigation-into-the-41-00-per-share-merger-deal-contact-bfa-law-if-you-own-shares.html"
-    },
-    {
-      "symbol": "FUN",
-      "exchange": "NYSE",
-      "title": "إشعار تحقيق ممتع: يتم إخطار مستثمري Six Flags بالتحقيق المعلق في الاحتيال في الأوراق المالية - اتصل بقانون منتدى بواو الاسيوى إذا تعرضت لخسائر",
-      "title_en": "FUN Investigation Notice: Six Flags Investors are Notified of the Pending Securities Fraud Investigation – Contact BFA Law if You Suffered Losses",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-25 | 12:07 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/25/3427388/0/en/fun-investigation-notice-six-flags-investors-are-notified-of-the-pending-securities-fraud-investigation-contact-bfa-law-if-you-suffered-losses.html"
-    },
-    {
-      "symbol": "MDLN",
-      "exchange": "NASDAQ",
-      "title": "إشعار فئة MDLN: يتم إخطار مستثمري Medline بالدعوى الجماعية للاحتيال في الأوراق المالية المعلقة والموعد النهائي القادم في 25 يناير - اتصل بقانون منتدى بواو الاسيوى إذا تعرضت لخسائر",
-      "title_en": "MDLN Class Notice: Medline Investors are Notified of the Pending Securities Fraud Class Action and Upcoming January 25 Deadline – Contact BFA Law if You Suffered Losses",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-25 | 12:07 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/25/3427391/0/en/mdln-class-notice-medline-investors-are-notified-of-the-pending-securities-fraud-class-action-and-upcoming-january-25-deadline-contact-bfa-law-if-you-suffered-losses.html"
-    },
-    {
-      "symbol": "DOX",
-      "exchange": "",
-      "title": "إشعار تحقيق DOX: يتم إخطار مستثمري Amdocs بالتحقيق المعلق في الاحتيال في الأوراق المالية - اتصل بقانون منتدى بواو الاسيوى إذا تعرضت لخسائر",
-      "title_en": "DOX Investigation Notice: Amdocs Investors are Notified of the Pending Securities Fraud Investigation – Contact BFA Law if You Suffered Losses",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-25 | 12:07 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/25/3427390/0/en/dox-investigation-notice-amdocs-investors-are-notified-of-the-pending-securities-fraud-investigation-contact-bfa-law-if-you-suffered-losses.html"
-    },
-    {
-      "symbol": "JD",
-      "exchange": "",
-      "title": "فوتشو تبني \"مخزن الحبوب البحري\": تساعد المعايير المحسنة المنتجات المائية المميزة على الوصول إلى الأسواق العالمية",
-      "title_en": "Fuzhou builds a \"Maritime Granary\": upgraded standards help signature aquatic products tap global markets",
-      "sentiment": "positive",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-25 | 12:01 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/25/3427387/0/en/fuzhou-builds-a-maritime-granary-upgraded-standards-help-signature-aquatic-products-tap-global-markets.html"
-    },
-    {
-      "symbol": "SHAK",
-      "exchange": "",
-      "title": "Shake Shack Stock: 3 نصائح رئيسية يجب على المستثمرين معرفتها",
-      "title_en": "Shake Shack Stock: 3 Key Takeaways Investors Should Know",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-25 | 11:46 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/25/shake-shack-stock-3-key-takeaways-investors-should-know/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "NVDA",
-      "exchange": "NASDAQ",
-      "title": "ما هي نسبة السعر إلى الربحية الجيدة؟ كيفية معرفة ما إذا كانت قيمة السهم مبالغ فيها في عام 2027",
-      "title_en": "What Is a Good P/E Ratio? How to Tell if a Stock Is Overvalued in 2027.",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-25 | 11:30 AM",
-      "link": "https://www.fool.com/investing/2026/12/25/what-is-a-good-p-e-ratio-how-to-tell-if-a-stock-is-overvalued-in-2027/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "KMB",
-      "exchange": "",
-      "title": "سهم كيمبرلي كلارك: 3 نقاط رئيسية يجب على المستثمرين معرفتها",
-      "title_en": "Kimberly-Clark Stock: 3 Key Takeaways Investors Should Know",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-25 | 10:24 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/25/kimberly-clark-stock-3-key-takeaways-investors-should-know/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "BEKAY",
-      "exchange": "",
-      "title": "بيكارت: تحديث بشأن Liquiditeitsovereenkomst",
-      "title_en": "Bekaert: Update over de Liquiditeitsovereenkomst",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-25 | 10:15 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/25/3427384/0/nl/bekaert-update-over-de-liquiditeitsovereenkomst.html"
-    },
-    {
-      "symbol": "BEKAY",
-      "exchange": "",
-      "title": "بيكارت: تحديث بشأن اتفاقية السيولة",
-      "title_en": "Bekaert: Update on the Liquidity Agreement",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-25 | 10:15 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/25/3427384/0/en/bekaert-update-on-the-liquidity-agreement.html"
-    },
-    {
-      "symbol": "BV",
-      "exchange": "NYSE",
-      "title": "3 رؤى رئيسية يجب أن يعرفها المستثمرون عن سهم BrightView",
-      "title_en": "3 Key Insights Investors Should Know About BrightView Stock",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-25 | 09:15 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/25/3-key-insights-investors-should-know-about-brightview-stock/?source=iedfolrf0000001"
     }
   ],
   "ipos": [
