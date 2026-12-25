@@ -7,21 +7,21 @@
   },
   "date": "2026-12-25",
   "ny_date": "2026-12-25",
-  "updated_at": "2026-12-25 | 04:02:47 PM بتوقيت السعودية (السوق مغلق (عطلة رسمية للسوق الأمريكي) • بث لحظي ⚡)",
-  "updated_ts": 1798203771,
+  "updated_at": "2026-12-25 | 04:17:51 PM بتوقيت السعودية (السوق مغلق (عطلة رسمية للسوق الأمريكي))",
+  "updated_ts": 1798204691,
   "stale_warn_after_sec": 600,
   "session_code": "closed",
   "session": "السوق مغلق (عطلة رسمية للسوق الأمريكي)",
   "source_health": {
     "finviz_elite": {
       "status": "ok",
-      "ok": 7,
+      "ok": 10,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
       "status": "ok",
-      "ok": 2,
+      "ok": 4,
       "err": 0,
       "last_error": ""
     },
@@ -58,7 +58,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "04:02:51 PM",
+    "updated_at": "04:17:54 PM",
     "session_code": "closed",
     "source": "Finviz Elite + TradingView Live",
     "bullish": [
@@ -8032,7 +8032,7 @@
   ],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.2",
-    "updated_at": "2026-12-25 | 04:02:47 PM بتوقيت السعودية (السوق مغلق (عطلة رسمية للسوق الأمريكي) • بث لحظي ⚡)",
+    "updated_at": "2026-12-25 | 04:17:51 PM بتوقيت السعودية (السوق مغلق (عطلة رسمية للسوق الأمريكي))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -8058,13 +8058,13 @@
     "source_health": {
       "finviz_elite": {
         "status": "ok",
-        "ok": 7,
+        "ok": 10,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
         "status": "ok",
-        "ok": 2,
+        "ok": 4,
         "err": 0,
         "last_error": ""
       },
@@ -8188,6 +8188,106 @@
     "near_misses": []
   },
   "news": [
+    {
+      "symbol": "AMZN",
+      "exchange": "NASDAQ",
+      "title": "Tokiever تطلق مكمل فيتامين D3 K2 الذي يحتوي على 5000 وحدة دولية من فيتامين D3 وAll-Trans MK-7",
+      "title_en": "Tokiever Launches Vitamin D3 K2 Supplement Featuring 5,000 IU of Vitamin D3 and All-Trans MK-7",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-25 | 04:00 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/25/3427410/0/en/tokiever-launches-vitamin-d3-k2-supplement-featuring-5-000-iu-of-vitamin-d3-and-all-trans-mk-7.html"
+    },
+    {
+      "symbol": "INUV",
+      "exchange": "AMEX",
+      "title": "الربع الثالث لشركة Inuvo: ما يجب أن يعرفه المستثمرون",
+      "title_en": "Inuvo's Third Quarter: What Investors Should Know",
+      "sentiment": "negative",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-25 | 03:48 PM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/25/inuvo-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "AVGO",
+      "exchange": "NASDAQ",
+      "title": "2 مخزون شرائح الذكاء الاصطناعي (AI) الذي سيتم تحميله قبل عام 2027",
+      "title_en": "2 Bargain Artificial Intelligence (AI) Chip Stocks to Load Up on Before 2027",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-25 | 03:44 PM",
+      "link": "https://www.fool.com/investing/2026/12/25/2-bargain-artificial-intelligence-ai-chip-stocks-to-load-up-on-before-2027/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "CRWV",
+      "exchange": "NASDAQ",
+      "title": "انخفض سعر CoreWeave بأكثر من 20% في عام 2026. هل هو شراء لعام 2027 أم فخ قيمة؟",
+      "title_en": "CoreWeave Is Down Over 20% in 2026. Is It a Buy for 2027 or a Value Trap?",
+      "sentiment": "negative",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-25 | 03:44 PM",
+      "link": "https://www.fool.com/investing/2026/12/25/coreweave-is-down-over-20-in-2026-is-it-a-buy-for-2027-or-a-value-trap/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "BCHT",
+      "exchange": "AMEX",
+      "title": "أرباح Birchtech للربع الثالث: 3 وجبات سريعة",
+      "title_en": "Birchtech Q3 Earnings: 3 Takeaways",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-25 | 03:37 PM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/25/birchtech-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "VNQ",
+      "exchange": "",
+      "title": "هل تبحث عن استثمارات الدخل؟ أنظر إلى هذا القطاع.",
+      "title_en": "Looking for Income Investments? Look at This Sector.",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-25 | 03:35 PM",
+      "link": "https://www.fool.com/investing/2026/12/25/looking-for-income-investments-look-at-this-sector/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "DFLI",
+      "exchange": "NASDAQ",
+      "title": "Dragonfly Energy Q3: ارتفاع النقل بالشاحنات وانخفاض مبيعات المركبات الترفيهية",
+      "title_en": "Dragonfly Energy Q3: Trucking Up, RV Sales Down",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-25 | 03:26 PM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/25/dragonfly-energy-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "MNTN",
+      "exchange": "NYSE",
+      "title": "الموعد النهائي لشركة MNTN, INC.: ROSEN، مستشار المستثمرين المهرة، يشجع مستثمري MNTN, Inc. على الحصول على المشورة قبل الموعد النهائي المهم في الدعوى الجماعية للأوراق المالية التي رفعتها الشركة لأول مرة - MNTN",
+      "title_en": "MNTN, INC. DEADLINE: ROSEN, SKILLED INVESTOR COUNSEL, Encourages MNTN, Inc. Investors to Secure Counsel Before Important Deadline in Securities Class Action First Filed by the Firm - MNTN",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-25 | 03:21 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/25/3427407/673/en/mntn-inc-deadline-rosen-skilled-investor-counsel-encourages-mntn-inc-investors-to-secure-counsel-before-important-deadline-in-securities-class-action-first-filed-by-the-firm-mntn.html"
+    },
+    {
+      "symbol": "AMD",
+      "exchange": "NASDAQ",
+      "title": "AMD مقابل Nvidia: مقياس واحد يُظهر الشراء الأفضل لعام 2027",
+      "title_en": "AMD vs. Nvidia: 1 Metric Shows the Better Buy for 2027",
+      "sentiment": "negative",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-25 | 03:17 PM",
+      "link": "https://www.fool.com/investing/2026/12/25/amd-vs-nvidia-1-metric-shows-the-better-buy-for-2027/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "AMS",
+      "exchange": "AMEX",
+      "title": "المستشفى الأمريكي المشترك، السؤال الثالث: 3 أشياء يجب معرفتها",
+      "title_en": "American Shared Hospital Q3: 3 Things to Know",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-25 | 03:12 PM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/25/american-shared-hospital-services-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001"
+    },
     {
       "symbol": "FRHC",
       "exchange": "",
@@ -8327,106 +8427,6 @@
       "publisher": "GlobeNewswire Inc.",
       "published_at": "2026-12-25 | 01:16 PM",
       "link": "https://www.globenewswire.com/news-release/2026/12/25/3427395/673/en/rosen-leading-investor-counsel-encourages-purecycle-technologies-inc-investors-to-secure-counsel-before-important-deadline-in-securities-class-action-pct.html"
-    },
-    {
-      "symbol": "NVDA",
-      "exchange": "NASDAQ",
-      "title": "4 أسهم بارتفاع يزيد عن 50% للشراء قبل عام 2027، وفقًا لوول ستريت",
-      "title_en": "4 Stocks With Over 50% Upside to Buy Before 2027, According to Wall Street",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-25 | 01:12 PM",
-      "link": "https://www.fool.com/investing/2026/12/25/4-stocks-with-50-upside-buy-before-2027-wall-street/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "NVDA",
-      "exchange": "NASDAQ",
-      "title": "اثنان من أسهم الذكاء الاصطناعي (AI) بارتفاع يزيد عن 50٪، وفقًا لوول ستريت",
-      "title_en": "2 Artificial Intelligence (AI) Stocks With Over 50% Upside, According to Wall Street",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-25 | 01:09 PM",
-      "link": "https://www.fool.com/investing/2026/12/25/artificial-intelligence-ai-stocks-with-upside-wall-street-nvidia-marvell/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "KLAC",
-      "exchange": "NASDAQ",
-      "title": "لا تستطيع Nvidia وMicron إنتاج شرائح الذكاء الاصطناعي بدون هذين المخزونين من النمو. وإليك لماذا يمكن أن ترتفع في عام 2027.",
-      "title_en": "Nvidia and Micron Can't Make AI Chips Without These 2 Growth Stocks. Here's Why They Could Soar in 2027.",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-25 | 01:09 PM",
-      "link": "https://www.fool.com/investing/2026/12/25/nvidia-and-micron-can-t-make-ai-chips-without-these-2-growth-stocks-here-s-why-they-could-soar-in-2027/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "MCD",
-      "exchange": "NYSE",
-      "title": "إليك مقدار أسهم ماكدونالدز التي ستحتاجها لجمع أرباح بقيمة 1200 دولار في عام 2027",
-      "title_en": "Here's How Much McDonald's Stock You Would Need to Collect $1,200 in Dividends in 2027",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-25 | 01:09 PM",
-      "link": "https://www.fool.com/investing/2026/12/25/here-s-how-much-mcdonald-s-stock-you-would-need-to-collect-usd1-200-in-dividends-in-2027/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "PANW",
-      "exchange": "NASDAQ",
-      "title": "1 يقول أحد المحللين إن الأمن السيبراني هو \"الفائز بالذكاء الاصطناعي في كل السيناريوهات تقريبًا\".  إليك أفضل اختيارين لعام 2027.",
-      "title_en": "1 Analyst Says Cybersecurity Is an \"AI Winner in Nearly Every Scenario.\"  Here Are 2 Top Picks for 2027.",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-25 | 12:45 PM",
-      "link": "https://www.fool.com/investing/2026/12/25/1-analyst-says-cybersecurity-is-an-ai-winner-in-nearly-every-scenario-here-are-2-top-picks-for-2027/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "SCHD",
-      "exchange": "",
-      "title": "تقديري لسعر نهاية عام 2027 لصندوق Schwab's Dividend ETF بعد مكاسبه الكبيرة في عام 2026",
-      "title_en": "My End-of-2027 Price Estimate for Schwab's Dividend ETF After Its Big 2026 Gain",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-25 | 12:23 PM",
-      "link": "https://www.fool.com/investing/2026/12/25/my-end-of-2027-price-estimate-for-schwab-s-dividend-etf-after-its-big-2026-gain/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "MRVL",
-      "exchange": "",
-      "title": "3 أسهم رابحة في الذكاء الاصطناعي ستتضاعف في عام 2027",
-      "title_en": "3 Winning AI Stocks to Double Up On for 2027",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-25 | 12:23 PM",
-      "link": "https://www.fool.com/investing/2026/12/25/3-winning-ai-stocks-to-double-up-on-for-2027-anthropic-marvell-amazon/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "SAFRY",
-      "exchange": "",
-      "title": "سافران توقع صفقة استحواذ بقيمة 570 مليون دولار لشركة تصنيع أجزاء المحرك",
-      "title_en": "Safran Signs $570 Million Aquisition For Engine-Parts Maker",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-25 | 12:20 PM",
-      "link": "https://www.fool.com/investing/2026/12/25/safran-signs-570-million-aquisition-for-engine-parts-maker/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "META",
-      "exchange": "NASDAQ",
-      "title": "1 سهم \"Magnificent Seven\" للشراء قبل عام 2027، و1 للبيع",
-      "title_en": "1 \"Magnificent Seven\" Stock to Buy Ahead of 2027, and 1 to Sell",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-25 | 12:10 PM",
-      "link": "https://www.fool.com/investing/2026/12/25/1-magnificent-seven-stock-buy-ahead-of-2027-1-to-sell/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "NBIS",
-      "exchange": "NASDAQ",
-      "title": "تعرف على مخزون الذكاء الاصطناعي الذي يمكن أن يتضاعف في عام 2027، وفقًا لوول ستريت",
-      "title_en": "Meet the Artificial Intelligence (AI) Stock That Could Double in 2027, According to Wall Street",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-25 | 12:10 PM",
-      "link": "https://www.fool.com/investing/2026/12/25/meet-the-artificial-intelligence-ai-stock-that-could-double-in-2027-according-to-wall-street/?source=iedfolrf0000001"
     }
   ],
   "ipos": [
