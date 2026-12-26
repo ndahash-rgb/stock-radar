@@ -19,15 +19,13 @@ sudo chown -R "$RUN_USER":"$RUN_USER" "$APP_DIR"
 # إذا تم تشغيل السكربت من داخل مجلد يحتوي الملفات ننسخها، وإلا نسحبها تلقائياً من مستودع GitHub
 if [ -f "./scanner.py" ] && [ -f "./radar_daemon.py" ]; then
   echo "📦 نسخ ملفات المحرك المحلية إلى $APP_DIR ..."
-  cp -f ./scanner.py ./radar_daemon.py ./requirements.txt "$APP_DIR/"
-  [ -f "./weekly_council.py" ] && cp -f ./weekly_council.py "$APP_DIR/"
+  cp -f ./*.py ./requirements.txt "$APP_DIR/"
   [ -f "./data.json" ] && [ ! -f "$APP_DIR/data.json" ] && cp -f ./data.json "$APP_DIR/"
 else
   echo "🌐 سحب أحدث نسخة من مستودع $REPO_URL ..."
   TMP_CLONE="$(mktemp -d)"
   git clone --depth 1 "$REPO_URL" "$TMP_CLONE"
-  cp -f "$TMP_CLONE/scanner.py" "$TMP_CLONE/radar_daemon.py" "$TMP_CLONE/requirements.txt" "$APP_DIR/"
-  [ -f "$TMP_CLONE/weekly_council.py" ] && cp -f "$TMP_CLONE/weekly_council.py" "$APP_DIR/"
+  cp -f "$TMP_CLONE"/*.py "$TMP_CLONE/requirements.txt" "$APP_DIR/"
   [ -f "$TMP_CLONE/data.json" ] && [ ! -f "$APP_DIR/data.json" ] && cp -f "$TMP_CLONE/data.json" "$APP_DIR/"
   rm -rf "$TMP_CLONE"
 fi
@@ -77,7 +75,7 @@ cat << 'EOF' >> "$APP_DIR/.env"
 COUNCIL_PUSH_GITHUB=1
 COUNCIL_TELEGRAM=1
 COUNCIL_CLEAN_START=2026-12-21
-COUNCIL_ACCEPTED_VERSIONS=v5.1,v5.2
+COUNCIL_ACCEPTED_VERSIONS=v5.1,v5.2,v6.8
 COUNCIL_MIN_SAMPLE=20
 COUNCIL_WYCKOFF_GATE=20
 # 🏛️ الخيار الأسهل بمفتاح واحد: ضع OPENROUTER_API_KEY فقط فيشتغل Claude و Gemini و Qwen معاً

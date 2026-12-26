@@ -53,7 +53,8 @@ SEC_TICKERS_TTL_SEC = 86400
 SEC_UNVERIFIED = "SEC_UNVERIFIED"    # تعذّر فحص SEC: السهم يمر مع هذا الوسم ولا يُرفض
 SPLIT_REG_WARNING = "SPLIT_REG_180D" # تقسيم عكسي مع تسجيل أسهم خلال 180 يوماً: السهم يمر مع هذا الوسم
 
-MIN_VWAP_DIST_PCT = -1.0             # نفس حد scanner.py
+MIN_VWAP_DIST_PCT = 0.0              # قرار المجلس: لا دخول تحت VWAP
+MAX_VWAP_DIST_PCT = 5.5              # قرار المجلس: لا مطاردة فوق +5.5%
 MAX_EMA9_EXT_PCT = 6.0               # السعر أعلى من EMA9 (5د) بأكثر من هذا = فوق قمة ممتدة
 TAIL_WICK_FRAC, TAIL_RANGE_MULT, TAIL_VOL_MULT, TAIL_PRIOR_BARS = 0.5, 2.0, 2.0, 20
 
@@ -501,7 +502,9 @@ def check_execution_intel(price, bars, card):
     if isinstance(card, dict):
         sym = card.get("symbol") or card.get("ticker") or ""
         vw = float(card.get("vwap") or 0.0)
-    res = _ei_v64.evaluate_execution_intel(sym, price, vw, bars, card, check_bagholder_online=False)
+    sess = card.get("session") if isinstance(card, dict) else None
+    sess_bars = sc._filter_bars_for_session(bars, sess) or bars   # ORB يحتاج أول 3 شموع من الجلسة لا من البري-ماركت
+    res = _ei_v64.evaluate_execution_intel(sym, price, vw, sess_bars, card, check_bagholder_online=False)
     if not res.get("ok"):
         if isinstance(card, dict):
             card["reject_reason_code"] = res.get("code", "execution_intel_reject")
@@ -517,16 +520,14 @@ def check_execution_intel(price, bars, card):
 
 
 def check_vwap(price, bars, card):
-    limit = 14.0 if card.get("is_ipo_today") else (
-        sc.MAX_EXPLOSION_VWAP_EXT_PCT if card.get("is_explosion_squeeze") else sc.MAX_VWAP_EXTENSION_PCT)
-    label = f"البعد عن VWAP بين {MIN_VWAP_DIST_PCT:g}% و +{limit:g}%"
+    label = f"البعد عن VWAP بين {MIN_VWAP_DIST_PCT:g}% و +{MAX_VWAP_DIST_PCT:g}%"
     vwap = session_vwap(bars) or _num(card.get("vwap"))
     if not vwap or not price:
         return _check("vwap", label, UNKNOWN, "لا يوجد حجم كافٍ لحساب VWAP")
     dist = (price / vwap - 1) * 100
     if isinstance(card, dict):
         card["vwap_dist_pct"] = round(dist, 2)
-    ok = 0.0 <= dist <= 5.5
+    ok = MIN_VWAP_DIST_PCT <= dist <= MAX_VWAP_DIST_PCT
     return _check("vwap", label, PASS if ok else FAIL, f"{dist:+.1f}% (السعر {price:g}، VWAP {vwap:.4g})")
 
 

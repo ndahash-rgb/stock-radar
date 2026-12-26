@@ -136,7 +136,7 @@ def _get_watched_or_open_syms():
                 cols = {r[1] for r in cur.execute(f"PRAGMA table_info({tb})").fetchall()}
                 scol = "symbol" if "symbol" in cols else ("ticker" if "ticker" in cols else None)
                 if scol and "closed" in cols:
-                    for (s,) in cur.execute(f"SELECT {scol} FROM {tb} WHERE closed=0 OR outcome='active'").fetchall():
+                    for (s,) in cur.execute(f"SELECT {scol} FROM {tb} WHERE closed=0").fetchall():
                         if s:
                             watched.add(str(s).upper().lstrip("$"))
             con.close()
@@ -340,6 +340,12 @@ def check_ticker_wire(sym):
     return bool(tox), tox, cat, spl
 
 
+def check_wire_shield(sym):
+    """الصيغة التي يستدعيها finviz_explosion_v66 و vcp_pivot"""
+    toxic, info, _, _ = check_ticker_wire(sym)
+    return {"toxic": toxic, "info": info}
+
+
 def _self_test():
     reto_hl = "ReTo Eco-Solutions, Inc. (NASDAQ: RETO) Announces Pricing of $6.0 Million Registered Direct Offering and Concurrent Private Placement of Zero-Cash Exercise Warrants"
     assert "RETO" in extract_tickers(reto_hl) and TOXIC_PAT.search(reto_hl)
@@ -347,6 +353,7 @@ def _self_test():
     assert "RETO" in extract_tickers(split_hl) and SPLIT_PAT.search(split_hl)
     fda_hl = "Acme Bio (NASDAQ: ACME) Receives FDA Approval for Lead Oncology Drug"
     assert "ACME" in extract_tickers(fda_hl) and CATALYST_PAT.search(fda_hl) and not TOXIC_PAT.search(fda_hl)
+    assert check_wire_shield("ZZZZ")["toxic"] is False
     print("[WIRE_SHIELD SELF-TEST] RETO dilution, split & FDA catalyst regex passed!")
     st = poll_once()
     print("[WIRE_SHIELD LIVE POLL]", json.dumps(st, ensure_ascii=False))

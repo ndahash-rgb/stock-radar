@@ -658,7 +658,7 @@
             <option value="all">كل الاستراتيجيات</option>
             <option value="momentum">زخم</option>
             <option value="spark">الانفجار / الشرارة / الطرح</option>
-            <option value="pivot">ارتكاز وايكوف</option>
+            <option value="pivot">ارتكاز VCP</option>
             <option value="gemini">قناص جيميناي</option>
           </select>
           <select class="select-ctrl" id="perf-session-select">
@@ -987,13 +987,14 @@
       score_below_min: 'التقييم أقل من عتبة الدرجة A',
       sec_toxic_filing: 'إفصاح تخفيف SEC EDGAR',
       vwap_or_ema9: 'كسر أو ابتعاد عن VWAP / EMA9',
+      explosive_candle: 'دخول بعد شمعة 8%+',
       weak_5m_candle: 'شمعة 5د سلبية / ذيل علوي'
     };
 
     const TRACK_LABELS = {
       momentum: '🚀 زخم رشيق',
       spark: '💥 انفجار / شرارة / طرح',
-      pivot: '🛡️ ارتكاز وايكوف',
+      pivot: '🛡️ ارتكاز VCP',
       gemini: '🤖 قناص جيميناي'
     };
 
@@ -1516,6 +1517,7 @@
                 '<span class="grade-badge ' + gradeCls + '">' + esc(grade) + '</span>' +
                 (s.locked_open_seat ? '<span class="locked-seat-pill">🔒 مقعد نشط مثبت</span>' : '') +
                 '<span class="track-tag ' + tagCls + '">' + esc(TRACK_LABELS[trk] || trk) + '</span>' +
+                (s.quiet_start ? '<span class="track-tag tag-pivot" title="فجوة افتتاح أقل من 4% ثم كسر قمة اليوم قبل 2:00 ظهراً نيويورك">🌅 بداية هادئة</span>' : '') +
               '</div>' +
               '<div class="comp-name">' + esc(s.name || sym) + ' • ' + esc(s.sector || 'غير محدد') + '</div>' +
             '</div>' +
@@ -2356,11 +2358,11 @@
     function councilStatsTable(title, list, firstCol) {
       if (!list || !list.length) return '';
       let h = '<div class="council-sec">' + title + '</div><div class="table-box"><table class="data-tbl" style="min-width:680px;"><thead><tr>' +
-        '<th>' + firstCol + '</th><th>إشارات</th><th>مغلقة</th><th>نسبة النجاح</th><th>معامل الربح</th><th>المتوسط</th><th>الوسيط</th><th>الصافي</th><th>MAE</th><th>العينة</th></tr></thead><tbody>';
+        '<th>' + firstCol + '</th><th>إشارات</th><th>مغلقة</th><th>نسبة النجاح</th><th>معامل الربح</th><th>المتوسط</th><th title="1R = الوقف الأصلي مع الانزلاق">متوسط R</th><th>الوسيط</th><th>الصافي</th><th>MAE</th><th>العينة</th></tr></thead><tbody>';
       list.forEach(function (r) {
         h += '<tr><td><b>' + esc(r.label || r.key) + '</b></td><td>' + r.total + '</td><td>' + r.closed + '</td>' +
           '<td class="txt-cyan">' + Number(r.win_rate).toFixed(1) + '% <span class="txt-muted" style="font-size:0.72rem;">(' + r.wins + 'ر/' + r.losses + 'خ/' + r.neutrals + 'ت)</span></td>' +
-          '<td class="txt-amber">' + cPf(r.profit_factor) + '</td><td>' + cPct(r.expectancy_pct) + '</td><td>' + cPct(r.median_pct ?? r.expectancy_pct) + '</td><td>' + cUsd(r.net_usd) + '</td>' +
+          '<td class="txt-amber">' + cPf(r.profit_factor) + '</td><td>' + cPct(r.expectancy_pct) + '</td><td>' + (r.expectancy_r == null ? '—' : '<span dir="ltr">' + (r.expectancy_r > 0 ? '+' : '') + Number(r.expectancy_r).toFixed(2) + 'R</span>') + '</td><td>' + cPct(r.median_pct ?? r.expectancy_pct) + '</td><td>' + cUsd(r.net_usd) + '</td>' +
           '<td class="txt-muted">' + Number(r.avg_mae_pct).toFixed(1) + '%</td><td class="txt-muted" style="font-size:0.74rem;">' + esc(r.sample_note) + '</td></tr>';
       });
       return h + '</tbody></table></div>';
@@ -2531,6 +2533,7 @@
       }
 
       h += councilStatsTable('🧭 حسب المسار', P.by_track, 'المسار');
+      h += councilStatsTable('🌅 بداية هادئة مقابل الباقي', P.by_quiet, 'الوسم');
       h += councilStatsTable('🕐 حسب الجلسة', P.by_session, 'الجلسة');
       h += councilStatsTable('🏷️ حسب الدرجة', P.by_grade, 'الدرجة');
       h += councilStatsTable('🔢 حسب فئة النقاط', P.by_score, 'النقاط');
@@ -3128,9 +3131,9 @@ document.addEventListener('DOMContentLoaded',function(){
               if(s && (it.safe_shares_2k || it.price)){
                 if(!it.safe_plan_label && it.price){
                   var ep = parseFloat(it.price)||0;
-                  var sp = parseFloat(it.stop_loss)||(ep*0.962);
-                  if(ep > 0){
-                    var rsk = Math.max((ep - sp) + ep*0.005, ep*0.015);
+                  var sp = parseFloat(it.stop)||0;
+                  if(ep > 0 && sp > 0 && sp < ep){
+                    var rsk = Math.max((ep - sp) + ep*(ep < 1 ? 0.016 : ep <= 3 ? 0.009 : 0.005), ep*0.015);
                     var sh = Math.max(1, Math.min(Math.floor(30/rsk), Math.floor(1000/ep)));
                     it.safe_plan_label = 'درع $2K: اشتر ' + sh + ' سهم ($' + Math.round(sh*ep) + ') | أقصى خسارة -$' + Math.round(sh*rsk);
                   }
@@ -3544,7 +3547,7 @@ document.addEventListener('DOMContentLoaded',function(){
 <script>
 (function(){
   var MAP = {
-    "ارتكاز": "ارتداد قاع فوق VWAP.",
+    "ارتكاز": "قاعدة هادئة 50 دقيقة ثم كسر قمة اليوم.",
     "لحظي": "اختراق فوري بسيولة عالية."
   };
   function applyShortDescs(){

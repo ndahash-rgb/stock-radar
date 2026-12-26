@@ -199,7 +199,7 @@ MAX_PRICE_SPARK_IPO = 18.0           # سقف سعر طروحات اليوم ا�
 
 # الحصص الديناميكية حسب الجلسة: تقليص البري-ماركت (حد أقصى 2 بلا ارتكاز) ورفع السوق الرسمي (حتى 5 نخبوية مرنة)
 MAX_RADAR_TOTAL = 5
-PIVOT_TRACK_FROZEN = True            # تجميد مؤقت لمسار ارتكاز وايكوف: لا مرشحين ولا صفقات جديدة (المفتوحة تُتابع حتى إغلاقها)
+PIVOT_TRACK_FROZEN = True            # يجمّد وايكوف الكلاسيكي فقط (قرار المجلس). ارتكاز VCP الجديد يعمل ويُسجل بمسار pivot مع vcp_breakout
 MAX_USER_TRADES_PER_DAY = 5          # سقف صفقات المستخدم الجديدة في اليوم (بتوقيت NY، كل الجلسات). لا يشمل قناص جيميناي
 MAX_RADAR_MOMENTUM = 3
 MAX_RADAR_PIVOT = 2
@@ -2401,12 +2401,133 @@ def _recalc_momentum_levels_after_vwap(s, true_vwap):
         s["target30"] = round_px(new_entry * t3_m)
 
 
+def _max_daily_vol_60d(sym, today_ny_str):
+    """أعلى فوليوم يومي في آخر 60 جلسة قبل اليوم، من كاش الشموع اليومية بلا تنزيل إضافي"""
+    try:
+        df = extract_symbol_df(_LAST_UNIVERSE_CTX.get("batch_df"), sym)
+        vols = _safe_series(df, "Volume")
+        prior = [float(v) for i, v in vols.items() if pd.Timestamp(i).strftime("%Y-%m-%d") < today_ny_str]
+        return int(max(prior[-60:], default=0))
+    except Exception:
+        return 0
+
+
+def attach_capital_plan(cards):
+    """حجم درع الـ $2,000 من دخول ووقف البطاقة الفعليين (نفس أرقام سجل الصفقات)"""
+    if _cap_shield is None:
+        return cards
+    for s in cards or []:
+        for k in ("safe_shares_2k", "safe_pos_usd", "safe_risk_usd", "safe_est_win_usd", "safe_plan_label", "stop_loss", "stop_pct"):
+            s.pop(k, None)
+        entry, stop = parse_num(s.get("entry")) or 0.0, parse_num(s.get("stop")) or 0.0
+        if entry <= 0 or not (0 < stop < entry):
+            continue
+        plan = _capital_plan(s, entry, stop)
+        s.update({"stop_loss": stop, "stop_pct": round((stop / entry - 1.0) * 100.0, 2),
+                  "safe_shares_2k": plan["shares"], "safe_pos_usd": plan["pos_usd"], "safe_risk_usd": plan["risk_usd"],
+                  "safe_est_win_usd": plan["est_win_usd"], "safe_plan_label": plan["plan_label"]})
+    return cards
+
+
+def _capital_plan(s, entry, stop):
+    flt = parse_shares_str(s.get("float")) or 0.0
+    half = bool(s.get("post_split_watch") or s.get("wire_reverse_split_watch") or 0 < flt < 1_500_000)
+    return _cap_shield.compute_safe_size(entry, stop, post_split_risk=half)
+
+
+def _update_small_cap_regime(items, session):
+    """حرارة السوق من كل الأسهم الصاعدة التي رصدها TradingView، قبل الفلاتر، حتى تشمل ما انكسر تحت VWAP"""
+    if _regime_v68 is None or session.get("code") != "regular":
+        return
+    rows = []
+    for it in items or []:
+        px, vw = parse_num(it.get("live_price")), parse_num(it.get("vwap_hint"))
+        if px and vw and vw > 0:
+            rows.append({"symbol": it.get("symbol"), "price": px, "change_pct": it.get("live_pct"),
+                         "volume": it.get("live_vol"), "vwap_dist_pct": (px / vw - 1.0) * 100.0})
+    st = _regime_v68.evaluate_market_regime(rows)
+    print(f"[REGIME v6.8] {st['regime']} (n={st['sample_size']}, {st['follow_through_pct']}%)")
+
+
+def _vcp_stop_pct(s, price):
+    """مسافة وقف VCP الهيكلي من سعر الدخول، ضمن حدود vcp_pivot.py (3% إلى 8%). None إذا لم يكن اختراق VCP"""
+    stop = parse_num(s.get("vcp_stop_price")) if s.get("vcp_breakout") else None
+    if not stop or not price or price <= 0:
+        return None
+    return round(min(_vcp_engine.STOP_MAX_PCT, max(_vcp_engine.STOP_MIN_PCT, (price - stop) / price * 100.0)), 2)
+
+
+EXPLOSIVE_CANDLE_PCT = 8.0             # طلب ناصر: لا دخول جديد بعد شمعة 5د صعدت 8% أو أكثر
+
+
+def explosive_candle_pct(today_bars, live_price, ny_now):
+    """أكبر صعود (من الفتح) في الشمعة الجارية أو التي قبلها مباشرة. 0 إذا لم توجد شمعة 8%+، فالمنع ينتهي خلال 5 إلى 10 دقائق"""
+    best = 0.0
+    for i, b in enumerate(today_bars or []):
+        age = (ny_now - b["dt_ny"]).total_seconds()
+        op = float(b.get("open") or 0)
+        if op <= 0 or not 0 <= age < 600:
+            continue
+        close = float(b["close"])
+        if age < 300 and i == len(today_bars) - 1:
+            close = max(close, float(live_price or 0))
+        best = max(best, (close / op - 1.0) * 100.0)
+    return round(best, 1) if best >= EXPLOSIVE_CANDLE_PCT - 1e-6 else 0.0
+
+
+QUIET_START_MAX_GAP_PCT = 4.0          # فجوة الافتتاح الرسمي أقل من 4%
+QUIET_START_CUTOFF_MIN = 14 * 60       # قبل 2:00 ظهراً بتوقيت نيويورك
+QUIET_START_BONUS = 4.0                # ترتيب فقط: لا يمنع أي سهم. الدليل ضعيف (41 يوماً) ويُراجع في مجلس السبت
+
+
+def quiet_start_check(reg_bars, prev_close, price, ny_mins):
+    """«بداية هادئة»: افتتح بفجوة < 4%، ثم كسر قمة شموع الجلسة الرسمية السابقة، قبل 2:00 ظهراً. يرجع (الوسم، الفجوة%)"""
+    if not reg_bars or not prev_close or prev_close <= 0:
+        return False, None
+    first = reg_bars[0]
+    if first["dt_ny"].hour * 60 + first["dt_ny"].minute > 575:   # شمعة الافتتاح ناقصة، فلا نخمّن الفجوة
+        return False, None
+    gap = round((float(first.get("open") or first["close"]) / prev_close - 1.0) * 100.0, 2)
+    prior = reg_bars[:-1]
+    ok = (gap < QUIET_START_MAX_GAP_PCT and 570 <= ny_mins < QUIET_START_CUTOFF_MIN and len(prior) >= 3
+          and price >= max(float(b["high"]) for b in prior))
+    return bool(ok), gap
+
+
+def _is_classic_pivot(h):
+    """ارتكاز وايكوف القديم متعدد الأيام. صفقة VCP لحظية وتتبع جلستها مثل الزخم"""
+    return h.get("track") == "pivot" and not h.get("vcp_breakout")
+
+
+def show_vcp_as_pivot(cards, history):
+    """داخل المحرك يبقى السهم زخماً أو انفجاراً ليمر بنفس الفحوص، وعند العرض والتنبيه يظهر كارتكاز VCP"""
+    open_map = {h["symbol"]: h for h in history or [] if h.get("symbol") and not h.get("closed")}
+    for s in cards or []:
+        h = open_map.get(s.get("symbol"))
+        if s.get("track") in ("momentum", "spark") and (h.get("vcp_breakout") if h else s.get("vcp_breakout")):
+            s.update(base_track=s["track"], track="pivot", track_label="ارتكاز VCP")
+    return cards
+
+
+def _v6_entry_block(s):
+    """سبب يمنع فتح صفقة جديدة الآن في أي من السجلين، أو نص فارغ"""
+    sym = s.get("symbol")
+    if s.get("reject_reason_code"):
+        return s["reject_reason_code"]
+    if _wire_shield is not None and _wire_shield.check_ticker_wire(sym)[0]:
+        return "sec_toxic_filing"
+    if _ei_engine is not None:
+        halt = _ei_engine.check_halt_status(sym)
+        if halt.get("blocked"):
+            return halt.get("code")
+    return ""
+
+
 def enrich_with_intraday_vwap(stocks):
     # [V6.6 Merge Finviz 3-Track Explosion Candidates into Live 5m VWAP Verification]
     if _fvz_engine is not None and isinstance(stocks, list):
         try:
             _fvz_map = _fvz_engine.get_finviz_candidates()
-            _existing_syms = {str(x.get("symbol") or x.get("ticker") or "").upper() for x in stocks if isinstance(x, dict)}
             for _x in stocks:
                 if isinstance(_x, dict):
                     _xs = str(_x.get("symbol") or _x.get("ticker") or "").upper()
@@ -2420,17 +2541,13 @@ def enrich_with_intraday_vwap(stocks):
                             _x["floatShares"] = _fc["fv_float"]
                             _x["float_shares"] = _fc["fv_float"]
                         _x["score"] = min(99, int(float(_x.get("score") or 78)) + int(_fc.get("fv_bonus") or 6))
-            for _new_c in _fvz_engine.get_candidate_List_for_scanner(max_items=20):
-                if _new_c["symbol"] not in _existing_syms:
-                    stocks.append(_new_c)
-                    _existing_syms.add(_new_c["symbol"])
         except Exception:
             pass
     # [V6.3 Assign Top-Gainer Rank before 5m loop]
     try:
         _ranked_v63 = sorted(
-            [x for x in (stocks or []) if isinstance(x, dict)],
-            key=lambda x: float(x.get("changesPercentage") or x.get("change_pct") or x.get("chg_pct") or 0.0),
+            [x for x in (stocks or []) if isinstance(x, dict) and not x.get("is_incumbent")],
+            key=lambda x: float(parse_num(x.get("day_change_pct")) or 0.0),
             reverse=True,
         )
         for _idx_r63, _it_r63 in enumerate(_ranked_v63, 1):
@@ -2452,6 +2569,8 @@ def enrich_with_intraday_vwap(stocks):
 
     for s in stocks:
         sym = s["symbol"]
+        for _k_v68 in ("reject_reason_code", "reject_reason", "sec_toxic", "vcp_status", "vcp_breakout"):
+            s.pop(_k_v68, None)
         if not s.get("exchange"):
             s["exchange"] = normalize_exchange("", symbol=sym)
         sess_c = s.get("session", "regular")
@@ -2641,98 +2760,52 @@ def enrich_with_intraday_vwap(stocks):
                     rot_15m_pct = ((burst_15m_vol / f_num_s) * 100.0) if (f_num_s and f_num_s > 0) else 0.0
                     dist_vwap_now = ((live_prc - true_vwap) / true_vwap) * 100.0 if true_vwap > 0 else 0.0
                     s["vwap_dist_pct"] = round(dist_vwap_now, 2)
-                    # [V6.5 $2,000 Capital Preservation Sizer]
-                    if _cap_shield is not None:
-                        _flt_m = float(s.get("float_shares") or s.get("floatShares") or 0.0)
-                        _is_low_post_split = bool(s.get("post_split_watch")) or (0 < _flt_m < 1_500_000)
-                        _cplan = _cap_shield.compute_safe_size(live_prc, s.get("stop_loss") or (live_prc * 0.962), post_split_risk=_is_low_post_split)
-                        s["safe_shares_2k"] = _cplan["shares"]
-                        s["safe_pos_usd"] = _cplan["pos_usd"]
-                        s["safe_risk_usd"] = _cplan["risk_usd"]
-                        s["safe_est_win_usd"] = _cplan["est_win_usd"]
-                        s["safe_plan_label"] = _cplan["plan_label"]
-                    # [V6.4 Execution Intel: LULD Halts, 60d Bagholder Wall, 15m ORB & 0.5% Slippage Reality]
+                    # محركات v6.2 إلى v6.4 على شموع اليوم الفعلية. الرفض يُسجل هنا، و fetch_candidates يُسقط السهم
+                    _v68_bars = [{"o": float(b.get("open") or b["close"]), "h": float(b["high"]), "l": float(b["low"]),
+                                  "c": float(b["close"]), "v": float(b.get("volume") or 0)} for b in today_bars]
+                    _v68_sess = _v68_bars[-len(sess_bars):] if sess_bars and sess_bars[-1] is today_bars[-1] else _v68_bars
+                    if not s.get("max_60d_vol"):
+                        s["max_60d_vol"] = _max_daily_vol_60d(sym, today_ny_str)
+
+                    def _v68_reject(res):
+                        s.setdefault("reject_reason_code", res.get("code"))
+                        s.setdefault("reject_reason", res.get("reason"))
+
+                    _boom = explosive_candle_pct(today_bars, live_prc, ny_now) if is_live_sess and is_today_actual else 0.0
+                    if _boom:
+                        _v68_reject({"code": "explosive_candle", "reason": f"شمعة 5د صعدت {_boom:.1f}%، والدخول بعدها مطاردة"})
                     if _ei_engine is not None:
-                        _ei_bars = []
-                        try:
-                            _df5_ei = locals().get("sub") if "sub" in locals() else (locals().get("df_sym") if "df_sym" in locals() else None)
-                            if _df5_ei is not None and hasattr(_df5_ei, "tail"):
-                                for _, _re5 in _df5_ei.tail(24).iterrows():
-                                    _ei_bars.append({"o": float(_re5.get("Open", 0) or 0), "h": float(_re5.get("High", 0) or 0), "l": float(_re5.get("Low", 0) or 0), "c": float(_re5.get("Close", 0) or 0), "v": float(_re5.get("Volume", 0) or 0)})
-                        except Exception:
-                            _ei_bars = []
-                        _ei_res = _ei_engine.evaluate_execution_intel(s.get("symbol") or s.get("ticker"), live_prc, true_vwap, _ei_bars, s, check_bagholder_online=True)
-                        if not _ei_res.get("ok"):
-                            s["reject_reason_code"] = _ei_res.get("code")
-                            s["reject_reason"] = _ei_res.get("reason")
-                            if isinstance(_ei_res.get("bagholder_wall"), dict):
-                                s["bagholder_wall_price"] = _ei_res["bagholder_wall"].get("wall_price")
-                            continue
-                        s["realistic_entry"] = _ei_res.get("realistic_entry")
-                        s["net_rr_after_slippage"] = _ei_res.get("net_rr_after_slippage")
-                        s["is_orb_15m"] = bool(_ei_res.get("is_orb_15m"))
-                        s["orb_high"] = _ei_res.get("orb_high")
+                        _ei_res = _ei_engine.evaluate_execution_intel(sym, live_prc, true_vwap, _v68_sess, s, check_bagholder_online=True)
                         if isinstance(_ei_res.get("bagholder_wall"), dict) and _ei_res["bagholder_wall"].get("wall_price"):
-                            s["bagholder_wall_price"] = _ei_res["bagholder_wall"].get("wall_price")
-                        if _ei_res.get("score_bonus"):
-                            s["score"] = min(99, int(float(s.get("score") or 78)) + int(_ei_res["score_bonus"]))
-                    # [V6.3 Reddit Momentum: 50% Retrace Kill, 2% Chase, $0.30 Stop Cap, HVD & 9PM Chop]
+                            s["bagholder_wall_price"] = _ei_res["bagholder_wall"]["wall_price"]
+                        if _ei_res.get("ok"):
+                            s["realistic_entry"] = _ei_res.get("realistic_entry")
+                            s["net_rr_after_slippage"] = _ei_res.get("net_rr_after_slippage")
+                            s["is_orb_15m"] = bool(_ei_res.get("is_orb_15m"))
+                            s["orb_high"] = _ei_res.get("orb_high")
+                        else:
+                            _v68_reject(_ei_res)
+                    if _vcp_engine is not None and sess_c == "regular" and is_today_actual:   # اختُبر في السوق الرسمي فقط
+                        _vres = _vcp_engine.evaluate_vcp_pivot(_v68_sess, live_prc, true_vwap, s)
+                        s["vcp_status"] = _vres.get("status")
+                        s["vcp_reason"] = _vres.get("reason")
+                        if _vres.get("status") in ("TRIGGERED", "COILING"):
+                            for _vk in ("trigger_price", "stop_price", "stop_pct", "contraction_pct", "dryup_ratio"):
+                                s[f"vcp_{_vk}"] = _vres.get(_vk)
+                        # يُسجل ويُعرض كارتكاز VCP (register_book_signals و show_vcp_as_pivot)
+                        s["vcp_breakout"] = (_vres.get("status") == "TRIGGERED")
+                        s["vcp_score_bonus"] = int(_vres.get("score_bonus") or 0) if s["vcp_breakout"] else 0
                     if _rm_engine is not None:
-                        _rm_bars = []
-                        try:
-                            _df5_rm = locals().get("sub") if "sub" in locals() else (locals().get("df_sym") if "df_sym" in locals() else None)
-                            if _df5_rm is not None and hasattr(_df5_rm, "tail"):
-                                for _, _rr in _df5_rm.tail(20).iterrows():
-                                    _rm_bars.append({"o": float(_rr.get("Open", 0) or 0), "h": float(_rr.get("High", 0) or 0), "l": float(_rr.get("Low", 0) or 0), "c": float(_rr.get("Close", 0) or 0), "v": float(_rr.get("Volume", 0) or 0)})
-                        except Exception:
-                            _rm_bars = []
-                        _rm_res = _rm_engine.evaluate_reddit_momentum_guards(s.get("symbol") or s.get("ticker"), live_prc, _rm_bars, s, check_hvd_online=True)
+                        _rm_res = _rm_engine.evaluate_reddit_momentum_guards(sym, live_prc, _v68_bars, s, check_hvd_online=False)
                         s["retrace_from_hod_pct"] = _rm_res.get("retrace_pct", 0.0)
-                        if not _rm_res.get("ok"):
-                            s["reject_reason_code"] = _rm_res.get("code")
-                            s["reject_reason"] = _rm_res.get("reason")
-                            continue
-                        s["is_hvd"] = bool(_rm_res.get("is_hvd"))
-                        s["hvd_ratio"] = _rm_res.get("hvd_ratio", 0.0)
-                        s["is_top5_gainer"] = bool(_rm_res.get("is_top5"))
-                        if s.get("strategy_track") != "pivot" and _rm_res.get("capped_stop_price"):
-                            s["stop_loss"] = _rm_res["capped_stop_price"]
-                            s["stop_pct"] = -abs(float(_rm_res.get("capped_stop_pct") or 5.0))
-                        if _rm_res.get("score_bonus"):
-                            s["score"] = min(99, int(float(s.get("score") or 78)) + int(_rm_res["score_bonus"]))
-                    # [V6.2 VCP Pocket Pivot & Coiling Radar]
-                    if _vcp_engine is not None:
-                        _bars_list_v62 = []
-                        try:
-                            _df5 = locals().get("sub") if "sub" in locals() else (locals().get("df_sym") if "df_sym" in locals() else None)
-                            if _df5 is not None and hasattr(_df5, "tail"):
-                                for _, _r5 in _df5.tail(14).iterrows():
-                                    _bars_list_v62.append({"o": float(_r5.get("Open", 0) or 0), "h": float(_r5.get("High", 0) or 0), "l": float(_r5.get("Low", 0) or 0), "c": float(_r5.get("Close", 0) or 0), "v": float(_r5.get("Volume", 0) or 0)})
-                        except Exception:
-                            _bars_list_v62 = []
-                        if not _bars_list_v62 and isinstance(s.get("bars_5m"), list):
-                            _bars_list_v62 = s["bars_5m"]
-                        if len(_bars_list_v62) >= 8:
-                            _vres = _vcp_engine.evaluate_vcp_pivot(_bars_list_v62, live_prc, true_vwap, s)
-                            s["vcp_status"] = _vres.get("status")
-                            s["vcp_reason"] = _vres.get("reason")
-                            if _vres.get("status") == "COILING" and not s.get("sec_toxic"):
-                                _vcp_engine.notify_vcp_coiling_ready(s.get("symbol") or s.get("ticker"), live_prc, _vres, s)
-                            if _vres.get("status") in ("TRIGGERED", "COILING"):
-                                s["vcp_trigger_price"] = _vres.get("trigger_price")
-                                s["vcp_stop_price"] = _vres.get("stop_price")
-                                s["vcp_stop_pct"] = _vres.get("stop_pct")
-                                s["vcp_contraction_pct"] = _vres.get("contraction_pct")
-                                s["vcp_dryup_ratio"] = _vres.get("dryup_ratio")
-                            if _vres.get("status") == "TRIGGERED" and not s.get("sec_toxic"):
-                                s["strategy_track"] = "pivot"
-                                s["track"] = "pivot"
-                                s["track_label"] = "ارتكاز VCP الصاعد"
-                                s["stop_loss"] = _vres.get("stop_price")
-                                s["stop_pct"] = -abs(float(_vres.get("stop_pct") or 3.5))
-                                s["score"] = min(99, int(float(s.get("score") or 78)) + int(_vres.get("score_bonus") or 8))
+                        if _rm_res.get("ok"):
+                            s["is_hvd"] = bool(_rm_res.get("is_hvd"))
+                            s["hvd_ratio"] = _rm_res.get("hvd_ratio", 0.0)
+                            s["is_top5_gainer"] = bool(_rm_res.get("is_top5"))
+                        else:
+                            _v68_reject(_rm_res)
                     if _wire_shield is not None:
-                        _w_tox, _w_ti, _w_ci, _w_si = _wire_shield.check_ticker_wire(s.get("symbol") or s.get("ticker"))
+                        _w_tox, _w_ti, _w_ci, _w_si = _wire_shield.check_ticker_wire(sym)
                         if _w_ci:
                             s["wire_catalyst"] = _w_ci.get("title", "")[:140]
                         if _w_si:
@@ -2740,12 +2813,13 @@ def enrich_with_intraday_vwap(stocks):
                         if _w_tox:
                             s["sec_toxic"] = True
                             s["wire_toxic_headline"] = _w_ti.get("title", "")[:160]
-                            continue
+                            _v68_reject({"code": "sec_toxic_filing", "reason": s["wire_toxic_headline"]})
+                    if s.get("vcp_status") == "COILING" and not s.get("reject_reason_code"):
+                        _vcp_engine.notify_vcp_coiling_ready(sym, live_prc, _vres, s)
                     s["fill_rvol"] = round(float(parse_num(s.get("rvol") or s.get("rvol_pace") or 0.0) or 0.0), 2)
-                    _pc_v61 = float(parse_num(s.get("prev_close") or s.get("prevClose") or 0.0) or 0.0)
-                    _op_v61 = float(parse_num(s.get("open") or locals().get("first_active_open") or 0.0) or 0.0)
-                    if _pc_v61 > 0 and _op_v61 > 0:
-                        s["gap_open_pct"] = round(((_op_v61 - _pc_v61) / _pc_v61) * 100.0, 2)
+                    s["quiet_start"], s["gap_open_pct"] = quiet_start_check(
+                        _filter_bars_for_session(active_bars, "regular") if sess_c == "regular" and is_today_actual else [],
+                        prev_c, live_prc, ny_mins_now)
 
                     vel_1m_s = float(s.get("float_vel_1m_pct") or 0.0)
                     vel_3m_s = float(s.get("float_vel_3m_pct") or 0.0)
@@ -2794,8 +2868,11 @@ def enrich_with_intraday_vwap(stocks):
                         elif s.get("track") == "momentum":
                             s["status"] = f"🚀 بداية زخم حية ({' • '.join(tags_5m)})"
 
-                    s["intraday_5m_bonus"] = bonus_5m
+                    s["intraday_5m_bonus"] = bonus_5m + (s.get("vcp_score_bonus") or 0 if s.get("vcp_breakout") else 0) + (QUIET_START_BONUS if s.get("quiet_start") else 0.0)
                     _recalc_momentum_levels_after_vwap(s, true_vwap)
+                    _vcp_pct = _vcp_stop_pct(s, parse_num(s.get("entry")))
+                    if _vcp_pct and not s.get("is_incumbent"):
+                        s["stop"] = round_px(float(s["entry"]) * (1.0 - _vcp_pct / 100.0))
                 else:
                     at_session_dead_low = (today_high > today_low * 1.015) and (live_prc <= today_low * 1.004)
                     below_vwap_bleeding = (true_vwap > 0 and live_prc < true_vwap * 0.992)
@@ -4526,6 +4603,11 @@ def get_candidate_list(session):
     for item in _filters_v6().fetch_awakening_movers(session):
         combined.setdefault(item["symbol"], item)
 
+    # 1ج. فرز Finviz الثلاثي v6.6 (متأخر 15 دقيقة، والسعر الفوري يتأكد لاحقاً)
+    if _fvz_engine is not None:
+        for item in _fvz_engine.get_items_for_scanner():
+            combined.setdefault(item["symbol"], item)
+
     # 2. Finviz Elite Real-Time Screener (يكمل الفلوت والقطاع وإشارة Unusual Volume وطرح اليوم)
     for item in fetch_finviz_elite_candidates(session):
         sym = item["symbol"]
@@ -6207,7 +6289,7 @@ def _infer_session_from_ksa_time(scanned_at_str, date_str=None):
         return "regular"
 
 
-def _get_book_tier_params(track, base_price, book_mode="user"):
+def _get_book_tier_params(track, base_price, book_mode="user", vcp_stop_pct=None):
     """إرجاع معاملات الوقف والأهداف وسلالم التأمين الموحدة لأي صفقة (مسارات المستخدم أو قناص جيميناي)"""
     if book_mode == "ai" or track == "gemini":
         t1_m, t2_m, t3_m = AI_TARGETS_MULT
@@ -6225,8 +6307,10 @@ def _get_book_tier_params(track, base_price, book_mode="user"):
             "lbl_t3": "حقق هدف 60%",
         }
     is_spark = (track == "spark")
-    is_intraday = track in ("momentum", "spark")
+    is_intraday = track in ("momentum", "spark") or bool(vcp_stop_pct)
     stop_mult = SPARK_STOP_MULT if is_spark else (MOMENTUM_STOP_MULT if track == "momentum" else PIVOT_STOP_MULT)
+    if vcp_stop_pct:   # ارتكاز VCP: لحظي بلا تبييت، بوقفه الهيكلي
+        stop_mult = 1.0 - float(vcp_stop_pct) / 100.0
     t1_m, t2_m, t3_m = get_track_target_mults(track)
     return {
         "is_intraday": is_intraday,
@@ -6360,12 +6444,17 @@ def register_book_signals(history, qualified_stocks, today_str, session_code="re
         h for h in clean_hist
         if (h.get("ny_date") or h.get("date")) == ny_today and h.get("session") == session_code
     ]
-    open_now_count = sum(1 for h in clean_hist if not h.get("closed") and (h.get("session") == session_code or (h.get("track") == "pivot" and session_code == "regular")))
+    open_now_count = sum(1 for h in clean_hist if not h.get("closed") and (h.get("session") == session_code or (_is_classic_pivot(h) and session_code == "regular")))
     stops_today_sess = sum(1 for h in today_sess_entries if "الوقف" in str(h.get("status") or ""))
     stop_limit_cb = 2 if book_mode == "ai" else CIRCUIT_BREAKER_STOPS
     req_min_grade_score = MIN_GRADE_A_PLUS_SCORE if stops_today_sess >= stop_limit_cb else MIN_GRADE_A_SCORE
     max_open_concurrent = get_max_concurrent_open(session_code, book_mode=book_mode)
     if open_now_count >= max_open_concurrent:
+        return clean_hist
+    if book_mode == "user" and _cap_shield is not None and _cap_shield.breaker_hit(clean_hist, ny_today):
+        pnl_today = _cap_shield.realized_today_usd(clean_hist, ny_today)
+        print(f"[DAILY BREAKER] No new user trades today: realized ${pnl_today}")
+        _cap_shield.notify_breaker_once(ny_today, pnl_today)
         return clean_hist
     trades_left = user_trades_left_today(clean_hist, ny_today) if book_mode == "user" else MAX_HISTORY_ITEMS
 
@@ -6405,6 +6494,11 @@ def register_book_signals(history, qualified_stocks, today_str, session_code="re
         if dead_intraday_zone and trk_s in ("momentum", "spark", "gemini"):
             continue
 
+        block = _v6_entry_block(s)
+        if block:
+            print(f"[V6.8 ENTRY BLOCK] {sym_sig} ({book_mode}): {block}")
+            continue
+
         key = (sym_sig, ny_today)
         if key not in existing_keys:
             rt_ok, base, resolved_src = _resolve_realtime_entry_price(
@@ -6422,14 +6516,16 @@ def register_book_signals(history, qualified_stocks, today_str, session_code="re
             s["rt_price_verified"] = True
             s["price_source"] = resolved_src
 
-            params = _get_book_tier_params(trk_s, base, book_mode=book_mode)
+            vcp_pct = _vcp_stop_pct(s, base) if book_mode == "user" else None
+            trk_rec = "pivot" if vcp_pct else trk_s
+            params = _get_book_tier_params(trk_rec, base, book_mode=book_mode, vcp_stop_pct=vcp_pct)
             sess_c = s.get("session") if s.get("session") in ("pre", "regular", "after") else session_code
             sess_lbl = SESSION_LABELS_AR.get(sess_c, "السوق الرسمي")
             rec = {
                 "symbol": sym_sig,
                 "engine_version": CURRENT_ACCT_VERSION,
                 "exchange": normalize_exchange(s.get("exchange") or s.get("ce_exchange"), symbol=sym_sig),
-                "track": trk_s,
+                "track": trk_rec,
                 "grade": "A+" if s_score >= MIN_GRADE_A_PLUS_SCORE else "A",
                 "score": round(s_score, 1),
                 "session": sess_c,
@@ -6470,6 +6566,15 @@ def register_book_signals(history, qualified_stocks, today_str, session_code="re
                 "status": "نشط",
                 "closed": False,
             }
+            if _cap_shield is not None:
+                plan = _capital_plan(s, base, rec["stop"])
+                rec.update(plan_shares=plan["shares"], plan_pos_usd=plan["pos_usd"], plan_risk_usd=plan["risk_usd"])
+            rec["init_stop_pct"] = round((1.0 - params["stop_mult"]) * 100.0, 2)
+            if book_mode == "user" and sess_c == "regular":
+                rec["quiet_start"] = bool(s.get("quiet_start"))
+                rec["gap_open_pct"] = s.get("gap_open_pct")
+            if vcp_pct:
+                rec.update(vcp_breakout=True, vcp_stop_pct=vcp_pct, vcp_base_track=trk_s)
             if book_mode == "ai":
                 rec["trigger_mode"] = s.get("trigger_mode") or ("wave1" if s.get("early_5m_ignition") else "wave2")
             clean_hist.insert(0, rec)
@@ -6547,7 +6652,7 @@ def update_trade_book(history, qualified_stocks, today_str, session_code="regula
         base = round_px(float(h.get("ref_price") or h.get("signal_price") or h.get("entry") or 1.0))
         if base <= 0:
             base = 1.0
-        params = _get_book_tier_params(trk_h, base, book_mode=book_mode)
+        params = _get_book_tier_params(trk_h, base, book_mode=book_mode, vcp_stop_pct=h.get("vcp_stop_pct"))
         is_intraday = params["is_intraday"]
 
         sig_sched = get_ny_market_schedule(sig_ny_date)
@@ -6893,7 +6998,7 @@ def is_valid_aplus_rotation_challenger(cand, stag_eff_score):
 def _reconstruct_card_from_history(h):
     """بناء كرت عرض متكامل لصفقة مفتوحة في مستوانا إذا غابت مؤقتاً عن المسح اللحظي لضمان عدم اختفائها من الشاشة"""
     sym = h["symbol"]
-    trk = h.get("track") or "momentum"
+    trk = h.get("vcp_base_track") or h.get("track") or "momentum"
     px = round_px(h.get("current_price") or h.get("entry") or h.get("signal_price") or 1.0)
     return {
         "symbol": sym,
@@ -6953,7 +7058,7 @@ def pin_user_open_seats_and_fill(candidates, prev_stocks, history, session, ny_t
         if not sym_h or h.get("closed") or sym_h in seen_open:
             continue
         trk_h = h.get("track") or "momentum"
-        if trk_h == "pivot":
+        if _is_classic_pivot(h):
             if scode != "regular" or max_piv <= 0:
                 continue
         else:
@@ -7025,7 +7130,7 @@ def build_user_upgrade_bench_alerts(bench_pool, history, session, ny_today_str, 
         if not h.get("closed")
         and (
             (h.get("ny_date") == ny_today_str and h.get("session") == scode)
-            or (h.get("track") == "pivot" and scode == "regular")
+            or (_is_classic_pivot(h) and scode == "regular")
         )
     ]
     if len(open_sess) < max_tot:
@@ -7125,6 +7230,7 @@ def fetch_candidates(session, incumbent_syms=None, history=None):
     res = get_candidate_list(session)
     if not res:
         return []
+    _update_small_cap_regime(res, session)
 
     valid_items = {}
     for item in res:
@@ -7508,6 +7614,10 @@ def fetch_candidates(session, incumbent_syms=None, history=None):
             HARD_DISQUALIFIED_SYMS.add(s["symbol"])
             print(f"[CROWD TAPE SHIELD] Dropped {s['symbol']} -> {s.get('dead_reason', 'inactive_tape')}")
             continue
+        if s.get("reject_reason_code") and s["symbol"] not in open_trade_syms:
+            HARD_DISQUALIFIED_SYMS.add(s["symbol"])
+            print(f"[V6.8 REJECT] {s['symbol']} -> {s['reject_reason_code']}: {s.get('reject_reason')}")
+            continue
         if s.get("track") == "spark" and s.get("needs_5m_confirm") and not s.get("early_5m_ignition"):
             HARD_DISQUALIFIED_SYMS.add(s["symbol"])
             continue
@@ -7740,6 +7850,10 @@ def evaluate_ai_second_wave_candidate(sym, item, price, prev_close, day_change_p
         return _record_ai_reject(audit_out, "vwap_or_ema9", "كسر EMA9 والـ VWAP لحظياً")
     if not vwap_rising and dist_vwap_pct < 0.5:
         return _record_ai_reject(audit_out, "vwap_or_ema9", "اتجاه VWAP هابط")
+
+    boom_ai = explosive_candle_pct(today_bars, price, ny_now) if scode != "closed" else 0.0
+    if boom_ai:
+        return _record_ai_reject(audit_out, "explosive_candle", f"شمعة 5د صعدت {boom_ai:.1f}%، والدخول بعدها مطاردة")
 
     last_b = today_bars[-1]
     bar_age_sec = max(0.0, (ny_now - last_b["dt_ny"]).total_seconds()) if scode != "closed" else 300.0
@@ -8835,6 +8949,10 @@ def run_scan_cycle(include_slow_tabs=True, prev_data_override=None):
                 sym = x.get("symbol")
                 if not sym or sym in closed_today_syms:
                     continue
+                if x.get("base_track"):   # بطاقة VCP: نعيدها لمسارها الداخلي
+                    x = {**x, "track": x["base_track"]}
+                    x.pop("base_track")
+                    x.pop("track_label", None)
                 if x.get("track") == "pivot" and session.get("max_pivot", 0) <= 0:
                     continue
                 if x.get("track") in ("momentum", "spark") and x.get("session") != session["code"]:
@@ -8852,7 +8970,7 @@ def run_scan_cycle(include_slow_tabs=True, prev_data_override=None):
                 ):
                     if h_open.get("track") == "pivot" and session.get("max_pivot", 0) <= 0:
                         continue
-                    if h_open.get("track") in ("momentum", "spark") and h_open.get("session") != session["code"]:
+                    if not _is_classic_pivot(h_open) and h_open.get("session") != session["code"]:
                         continue
                     incumbent_syms.add(sym_o)
 
@@ -8880,6 +8998,8 @@ def run_scan_cycle(include_slow_tabs=True, prev_data_override=None):
         ai_history = register_ai_signals(ai_history, ai_stocks, today_str, session["code"])
         ai_stocks = sync_cards_with_open_history(ai_stocks, ai_history)
         ai_stocks = enrich_final_cards_advisories(ai_stocks, ai_history, session, batch_df_daily=daily_ctx_df)
+        attach_capital_plan(stocks)
+        attach_capital_plan(ai_stocks)
 
     if is_pre_launch_window:
         market_pulse = {"updated_at": t_ksa.strftime("%I:%M:%S %p"), "session_code": "closed", "source": "بانتظار افتتاح الاثنين 2026-12-21", "bullish": [], "bearish": [], "heatmap": []}
@@ -8914,6 +9034,7 @@ def run_scan_cycle(include_slow_tabs=True, prev_data_override=None):
     except Exception as e:
         print(f"[EDGE TELEMETRY] Warning: {e}")
 
+    show_vcp_as_pivot(stocks, history)
     now_epoch_ts = int(datetime.now(timezone.utc).timestamp())
     src_health_now = get_source_health_summary()
     output = {
@@ -8928,6 +9049,12 @@ def run_scan_cycle(include_slow_tabs=True, prev_data_override=None):
         "session": session["label"],
         "source_health": src_health_now,
         "circuit_breaker_aplus": bool(stops_today_u >= CIRCUIT_BREAKER_STOPS),
+        "capital_shield": {} if _cap_shield is None else {
+            "realized_today_usd": _cap_shield.realized_today_usd(history, ny_today_str),
+            "daily_max_loss_usd": _cap_shield.DAILY_MAX_LOSS,
+            "breaker_hit": _cap_shield.breaker_hit(history, ny_today_str),
+        },
+        "small_cap_regime": {} if _regime_v68 is None else _regime_v68.get_current_regime(),
         "market_pulse": market_pulse,
         "challenge_started_ts": challenge_started_ts,
         "challenge_started_at": challenge_started_at,

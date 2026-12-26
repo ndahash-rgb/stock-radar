@@ -10,19 +10,19 @@ FINVIZ_TRACKS = {
     "coil": {
         "badge": "💣 Finviz مضغوط تحت القمة",
         "label": "Pre-Explosion Coil (<5% from 20d High, Float <10M)",
-        "url": "https://finviz.com/screener.ashx?v=152&f=sh_avgvol_o100,sh_float_u10,sh_price_o1,sh_price_u10,ta_highlow20d_b0to5h,ta_sma20_pa&ft=4&o=-relvol",
+        "url": "https://finviz.com/screener.ashx?v=152&f=sh_avgvol_o100,sh_float_u10,sh_price_o1,sh_price_u10,ta_highlow20d_b0to5h,ta_sma20_pa&ft=4&o=-relvol&c=1,2,3,4,25,30,64,65,66,67",
         "bonus": 6,
     },
     "ignition": {
         "badge": "🚀 Finviz سيولة انفجار حي",
         "label": "Live RVOL Ignition (Float <10M, RVOL >2x, +3%+)",
-        "url": "https://finviz.com/screener.ashx?v=152&f=sh_curvol_o200,sh_float_u10,sh_price_o1,sh_price_u10,sh_relvol_o2,ta_change_u3&ft=4&o=-relvol",
+        "url": "https://finviz.com/screener.ashx?v=152&f=sh_curvol_o200,sh_float_u10,sh_price_o1,sh_price_u10,sh_relvol_o2,ta_change_u3&ft=4&o=-relvol&c=1,2,3,4,25,30,64,65,66,67",
         "bonus": 9,
     },
     "squeeze": {
         "badge": "🔥 Finviz كمين عصر شورت",
         "label": "High-Short Float Squeeze (Short >15%, Float <20M, +5%+)",
-        "url": "https://finviz.com/screener.ashx?v=152&f=sh_float_u20,sh_price_o1,sh_price_u15,sh_relvol_o1.5,sh_short_o15,ta_perf_d5u&ft=4&o=-shortinterestshare",
+        "url": "https://finviz.com/screener.ashx?v=152&f=sh_float_u20,sh_price_o1,sh_price_u15,sh_relvol_o1.5,sh_short_o15,ta_perf_d5u&ft=4&o=-shortinterestshare&c=1,2,3,4,25,30,64,65,66,67",
         "bonus": 10,
     },
 }
@@ -59,6 +59,34 @@ def _parse_num_unit(raw):
         return 0.0
 
 
+# أسماء أعمدة Finviz الجديدة (data-column-id) بعد استبدال الجدول بعناصر div
+_FV_NEW_COLS = {"industry": "industry", "price": "price", "change": "change", "volume": "volume",
+                "relativeVolume": "rel volume", "sharesFloat": "float", "shortInterestShare": "short float"}
+
+
+def _iter_rows(page_html):
+    """يعيد (الرمز، قيم الأعمدة) من صيغة Finviz الجديدة، أو من الجدول القديم إذا رجع"""
+    for block in re.split(r'<div class="fv-table_row"', page_html)[1:]:
+        m = re.search(r'data-ticker="([A-Z]{1,5})"', block)
+        if m:
+            cells = re.findall(r'data-column-id="([^"]+)"[^>]*>(.*?)</div>', block, flags=re.S)
+            yield m.group(1), {_FV_NEW_COLS[k]: re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", _html.unescape(v))).strip()
+                               for k, v in cells if k in _FV_NEW_COLS}
+    yield from _iter_legacy_rows(page_html)
+
+
+def _iter_legacy_rows(page_html):
+    header = []
+    for tr in re.findall(r"<tr[^>]*>(.*?)</tr>", page_html, flags=re.S | re.I):
+        vals = [re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", _html.unescape(x))).strip()
+                for x in re.findall(r"<t[hd][^>]*>(.*?)</t[hd]>", tr, flags=re.S | re.I)]
+        m = re.search(r"quote\.ashx\?t=([A-Z]{1,5})(?:[^A-Z]|$)", tr)
+        if m:
+            yield m.group(1), dict(zip(header, vals))
+        elif "ticker" in [v.lower() for v in vals]:
+            header = [v.lower() for v in vals]
+
+
 def parse_finviz_html(page_html):
     """
     Robustly extracts ticker rows + available metrics (Industry, Float, Short Float, Rel Volume, Price, Change, Volume)
@@ -67,41 +95,14 @@ def parse_finviz_html(page_html):
     if not page_html:
         return []
 
-    # Locate header columns if table headers exist so v=152 custom columns map cleanly
     rows_out = []
     seen = set()
-
-    # Split by table rows containing quote.ashx?t=SYM
-    tr_blocks = re.findall(r"<tr[^>]*>(.*?)</tr>", page_html, flags=re.S | re.I)
-    header_map = {}
-
-    for tr in tr_blocks:
-        if "quote.ashx?t=" not in tr:
-            # Check if this is the screener column header row
-            ths = re.findall(r"<t[hd][^>]*>(.*?)</t[hd]>", tr, flags=re.S | re.I)
-            clean_ths = [re.sub(r"<[^>]+>", "", _html.unescape(x)).strip().lower() for x in ths]
-            if "ticker" in clean_ths and ("price" in clean_ths or "float" in clean_ths or "volume" in clean_ths):
-                header_map = {name: idx for idx, name in enumerate(clean_ths)}
-            continue
-
-        m_sym = re.search(r"quote\.ashx\?t=([A-Z]{1,5})(?:[^A-Z]|$)", tr)
-        if not m_sym:
-            continue
-        sym = m_sym.group(1).upper()
+    for sym, vals in _iter_rows(page_html):
         if sym in seen:
             continue
 
-        tds = re.findall(r"<td[^>]*>(.*?)</td>", tr, flags=re.S | re.I)
-        vals = [re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", _html.unescape(x))).strip() for x in tds]
-        if not vals:
-            continue
-
         def _col(names, default=""):
-            for nm in names:
-                idx = header_map.get(nm)
-                if idx is not None and 0 <= idx < len(vals):
-                    return vals[idx]
-            return default
+            return next((vals[n] for n in names if vals.get(n)), default)
 
         industry = _col(("industry", "sector"), "")
         if any(bw in industry.lower() for bw in BANNED_INDUSTRY_WORDS):
@@ -171,6 +172,8 @@ def poll_finviz_once():
             if resp.status_code == 200 and resp.text:
                 parsed = parse_finviz_html(resp.text)
                 cnt = len(parsed)
+                if not any(True for _ in _iter_rows(resp.text)) and not re.search(r"\b0 Total", resp.text):
+                    print(f"[FINVIZ] {tkey}: page loaded but no rows parsed; layout may have changed")
                 for row in parsed:
                     sym = row["symbol"]
                     if _is_blocked_by_shields(sym):
@@ -200,7 +203,7 @@ def poll_finviz_once():
             try:
                 import capital_shield_v65
                 low_flt = (0 < item.get("fv_float", 0) < 1_500_000)
-                plan = capital_shield_v65.compute_safe_size(item["fv_price"], round(item["fv_price"] * 0.962, 4), post_split_risk=low_flt)
+                plan = capital_shield_v65.compute_safe_size(item["fv_price"], 0, post_split_risk=low_flt)
                 item["safe_plan_label"] = plan.get("plan_label", "")
             except Exception:
                 pass
@@ -256,32 +259,17 @@ def get_finviz_candidates():
     return dict(_CACHE.get("candidates") or {})
 
 
-def get_candidate_List_for_scanner(max_items=25):
-    """Returns dict records formatted cleanly so scanner.py can inject missing Finviz tickers into live 5m VWAP checks."""
-    cands = list(get_finviz_candidates().values())
-    cands.sort(key=lambda x: (len(x.get("fv_tracks", [])), x.get("fv_rvol", 0), x.get("fv_short_pct", 0)), reverse=True)
-    out = []
-    for c in cands[:max_items]:
-        if c.get("fv_price", 0) >= 1.0:
-            out.append({
-                "symbol": c["symbol"],
-                "ticker": c["symbol"],
-                "price": c["fv_price"],
-                "changesPercentage": c.get("fv_change_pct", 0.0),
-                "change_pct": c.get("fv_change_pct", 0.0),
-                "volume": c.get("fv_volume", 0),
-                "rvol": c.get("fv_rvol", 0.0),
-                "floatShares": c.get("fv_float", 0),
-                "float_shares": c.get("fv_float", 0),
-                "short_float_pct": c.get("fv_short_pct", 0.0),
-                "finviz_badge": c.get("fv_primary_badge", ""),
-                "finviz_tracks": c.get("fv_tracks", []),
-                "finviz_bonus": c.get("fv_bonus", 6),
-                "strategy_track": "explosion",
-                "track": "explosion",
-                "source": "finviz_v66",
-            })
-    return out
+def get_items_for_scanner(max_items=20):
+    """بنفس شكل عناصر get_candidate_list حتى تمر على كل فحوص scanner.py مثل أي سهم آخر"""
+    cands = sorted(get_finviz_candidates().values(),
+                   key=lambda x: (len(x.get("fv_tracks", [])), x.get("fv_rvol", 0), x.get("fv_short_pct", 0)), reverse=True)
+    return [{
+        "symbol": c["symbol"], "companyName": c["symbol"], "exchangeShortName": "",
+        "industry": c.get("industry") or "غير محدد", "sector": c.get("industry") or "غير محدد",
+        "marketCap": None, "float_num": c.get("fv_float") or None,
+        "live_price": c["fv_price"], "live_pct": c.get("fv_change_pct"), "live_vol": c.get("fv_volume") or 0,
+        "rvol_fv": c.get("fv_rvol") or None, "rt_confirmed": False,
+    } for c in cands if c.get("fv_price", 0) >= 1.0][:max_items]
 
 
 def _self_test():
@@ -297,6 +285,13 @@ def _self_test():
     rows = parse_finviz_html(mock_html)
     assert len(rows) == 1 and rows[0]["symbol"] == "ABCD", f"Parser test failed: {rows}"
     assert rows[0]["fv_float"] == 4_200_000 and rows[0]["fv_short_pct"] == 22.5, f"Unit parse failed: {rows[0]}"
+
+    new_html = '''<div class="fv-table_row" data-row-key="WXYZ"><div data-column-id="ticker" data-ticker="WXYZ"><a>W</a><a>WXYZ</a></div>
+      <div data-column-id="industry">Software</div><div data-column-id="sharesFloat">3.93M</div><div data-column-id="shortInterestShare">4.10%</div>
+      <div data-column-id="relativeVolume">38.31</div><div data-column-id="price"><span>1.63</span></div><div data-column-id="change">81.01%</div>
+      <div data-column-id="volume">18,430,035</div></div>'''
+    n = parse_finviz_html(new_html)
+    assert len(n) == 1 and n[0]["fv_float"] == 3_930_000 and n[0]["fv_rvol"] == 38.31 and n[0]["fv_volume"] == 18_430_035, n
 
     # 2) Live Finviz 3-track poll test right now from VPS
     live_res = poll_finviz_once()

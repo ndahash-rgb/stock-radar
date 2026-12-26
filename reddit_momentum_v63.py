@@ -1,14 +1,20 @@
 import time
 from datetime import datetime, timezone, timedelta
+from zoneinfo import ZoneInfo
 import yfinance as yf
 
 _HVD_CACHE = {}  # sym -> (max_60d_vol, exp_ts)
 
 
 def _f(val, default=0.0):
+    """يقبل الأرقام ونصوص scanner.py مثل "2.40M" و "850K" """
     try:
         if val is None:
             return default
+        if isinstance(val, str):
+            t = val.strip().upper().replace(",", "").rstrip("%")
+            mult = {"K": 1e3, "M": 1e6, "B": 1e9}.get(t[-1:], 1.0)
+            return float(t[:-1] if mult != 1.0 else t) * mult
         return float(val)
     except Exception:
         return default
@@ -43,12 +49,12 @@ def get_60d_max_daily_volume(sym):
 
 def is_midday_chop_ksa(now_ksa=None):
     """
-    9:00 PM to 11:35 PM KSA corresponds to 1:00 PM - 3:35 PM ET (winter) / 2:00 PM - 4:00 PM ET.
+    1:00 PM - 3:35 PM ET = 9:00 PM to 11:35 PM KSA in winter, one hour earlier in summer.
     Reddit algo rule: kill mediocre momentum entries after 9:00 PM KSA unless Top-5 Gainer / HVD / VCP.
     """
-    dt = now_ksa or datetime.now(timezone(timedelta(hours=3)))
+    dt = (now_ksa or datetime.now(timezone.utc)).astimezone(ZoneInfo("America/New_York"))
     mins = dt.hour * 60 + dt.minute
-    return (21 * 60) <= mins <= (23 * 60 + 35)
+    return (13 * 60) <= mins <= (15 * 60 + 35)
 
 
 def evaluate_reddit_momentum_guards(sym, live_price, bars_5m, card=None, check_hvd_online=True, now_ksa=None):

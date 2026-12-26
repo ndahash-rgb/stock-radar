@@ -74,7 +74,7 @@ COUNCIL_JSON_PATH = os.getenv("COUNCIL_JSON_PATH") or os.path.join(
 )
 
 CLEAN_PERF_START = os.getenv("COUNCIL_CLEAN_START", "2026-12-21")
-ACCEPTED_ACCT_VERS = {v.strip() for v in os.getenv("COUNCIL_ACCEPTED_VERSIONS", "v5.1,v5.2").split(",") if v.strip()}
+ACCEPTED_ACCT_VERS = {v.strip() for v in os.getenv("COUNCIL_ACCEPTED_VERSIONS", "v5.1,v5.2").split(",") if v.strip()} | {"v6.8"}   # v6.8 دائماً، حتى لو بقي .env القديم
 TRADE_SIZE_USD = float(os.getenv("COUNCIL_TRADE_SIZE_USD", "1000"))
 MIN_SAMPLE = int(os.getenv("COUNCIL_MIN_SAMPLE", "20"))            # حد أدنى 20 حالة قبل إصدار توصية تغيير قاعدة
 EXPLORATORY_SAMPLE = int(os.getenv("COUNCIL_EXPLORATORY_MIN", "8"))
@@ -161,7 +161,7 @@ def redact_secrets(text):
 TRACK_LABELS = {
     "momentum": "🚀 زخم رشيق",
     "spark": "💥 انفجار / شرارة / طرح",
-    "pivot": "🛡️ ارتكاز وايكوف",
+    "pivot": "🛡️ ارتكاز",
     "gemini": "🤖 قناص جيميناي",
 }
 SESSION_LABELS = {"pre": "بري-ماركت", "regular": "السوق الرسمي", "after": "أفتر-آورز"}
@@ -185,6 +185,7 @@ REASON_AR = {
     "score_below_min": "التقييم أقل من عتبة الدرجة A",
     "sec_toxic_filing": "إفصاح تخفيف SEC EDGAR",
     "vwap_or_ema9": "كسر أو ابتعاد عن VWAP / EMA9",
+    "explosive_candle": "دخول بعد شمعة 8%+",
     "weak_5m_candle": "شمعة 5د سلبية / ذيل علوي",
 }
 AR_DAYS = ["الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت", "الأحد"]
@@ -225,6 +226,25 @@ def effective_pct(h):
     return round(raw - slippage_pct(h), 3)
 
 
+def risk_pct(h):
+    """مخاطرة الصفقة عند الدخول: مسافة الوقف الأصلي + الانزلاق، فضربة الوقف العادية = -1R"""
+    stop = _num(h.get("init_stop_pct")) or _num(h.get("vcp_stop_pct"))
+    if not stop:   # صفقات قبل حفظ الوقف الأصلي
+        px = _num(h.get("ref_price")) or _num(h.get("entry")) or 1.5
+        trk = h.get("track")
+        stop = 8.0 if trk == "pivot" else (4.5 if trk == "gemini" and px >= 1.5 else 6.0)
+    return stop + slippage_pct(h)
+
+
+def r_multiple(h):
+    return round(effective_pct(h) / risk_pct(h), 2)
+
+
+def quiet_key(h):
+    q = h.get("quiet_start")
+    return None if q is None else ("quiet" if q else "other")
+
+
 def classify_outcome(h):
     if not h.get("closed"):
         return "active"
@@ -263,6 +283,7 @@ def calc_stats(rows):
     best_mfe = 0.0
     chron = []
     eff_list = []
+    r_list = []
     for h in sorted(rows, key=lambda x: _num(x.get("scanned_ts"))):
         s["total"] += 1
         if not h.get("closed"):
@@ -272,6 +293,7 @@ def calc_stats(rows):
         out = classify_outcome(h)
         eff = effective_pct(h)
         eff_list.append(eff)
+        r_list.append(r_multiple(h))
         pnl = eff / 100.0 * TRADE_SIZE_USD
         mae = min(0.0, _num(h.get("min_pct")))
         mae_sum += mae
@@ -307,6 +329,8 @@ def calc_stats(rows):
     s["win_rate"] = round(s["wins"] / c * 100.0, 1) if c else 0.0
     s["expectancy_pct"] = round(pct_sum / c, 2) if c else 0.0
     s["median_pct"] = round(float(statistics.median(eff_list)), 2) if eff_list else 0.0
+    s["expectancy_r"] = round(sum(r_list) / c, 2) if c else 0.0
+    s["net_r"] = round(sum(r_list), 1)
     s["expectancy_usd"] = round(net / c) if c else 0
     s["net_usd"] = round(net)
     s["avg_win_usd"] = round(gross_p / s["wins"]) if s["wins"] else 0
@@ -610,6 +634,8 @@ def trade_brief(h):
         "entry": _num(h.get("ref_price")) or _num(h.get("entry")) or _num(h.get("signal_price")),
         "exit": _num(h.get("current_price")),
         "eff_pct": eff,
+        "r": r_multiple(h) if h.get("closed") else None,
+        "quiet_start": h.get("quiet_start"),
         "pnl_usd": round(eff / 100.0 * TRADE_SIZE_USD) if h.get("closed") else None,
         "max_pct": round(_num(h.get("max_pct")), 1),
         "min_pct": round(min(0.0, _num(h.get("min_pct"))), 1),
@@ -792,6 +818,8 @@ def run_phase1(conn, mon, fri, week_id):
     by_score = group_stats(rows, score_bucket)
     by_wyckoff = group_stats(rows, wyckoff_key, {"green": "🟢 أخضر", "prep": "🟡 تجهيز", "red": "🔴 أحمر", "other": "أخرى"})
 
+    by_quiet = group_stats(rows, quiet_key, {"quiet": "🌅 بداية هادئة", "other": "بدون الوسم"})
+
     closed = [h for h in rows if h.get("closed")]
     closed_sorted = sorted(closed, key=effective_pct, reverse=True)
     best = [trade_brief(h) for h in closed_sorted[:5]]
@@ -814,6 +842,7 @@ def run_phase1(conn, mon, fri, week_id):
         "by_grade": by_grade,
         "by_score": by_score,
         "by_wyckoff": by_wyckoff,
+        "by_quiet": by_quiet,
         "wyckoff_tracked": bool(by_wyckoff),
         "daily": daily_series(rows, mon),
         "best": best,
@@ -854,8 +883,8 @@ RADAR_STRATEGY_CONSTITUTION = (
     "وقف -6%، أهداف +20%/+35%/+60% (تأمين الدخول عند +7% وحجز +6.5% عند +12%).\n"
     "2) مسار الانفجار والشرارة والطرح (spark): السعر $0.20-$5.50 (الطروحات حتى $18)، الأسهم الحرة <=10M، اختراق قاعدة هادئة بفوليوم 5د >=3.2x أو تدوير أسهم حرة انفجاري، "
     "وقف -6%، أهداف +20%/+50%/+100%.\n"
-    "3) مسار ارتكاز وايكوف الحي (pivot): يعمل في السوق الرسمي فقط (مجمّد 0 صفقات في البري-ماركت والأفتر-آورز)، السعر $0.40-$4.80، الأسهم الحرة <=18M، "
-    "Wilder RSI بين 14 و37، درع ضد التسييل الأحمر (>=30% تدوير تحت VWAP)، استرجاع حي لـ VWAP/EMA9 على 5د، وقف -8%، أهداف +20%/+35%/+60%.\n"
+    "3) مسار ارتكاز VCP (pivot): وايكوف الكلاسيكي مجمّد. البديل في السوق الرسمي فقط: قاعدة 50 دقيقة (<=7%، ونصفها الثاني أضيق) بجفاف فوليوم (<=65%) فوق VWAP وEMA20 ثم كسر قمة اليوم بفوليوم >=2x، "
+    "لأسهم اجتازت شروط الزخم أو الشرارة، وقف هيكلي -3% إلى -8%، أهداف +20%/+35%/+60%، ويُغلق بنهاية الجلسة بلا تبييت.\n"
     "4) قناص جيميناي الثلاثي (gemini): يلتقط ولادة الموجة 1 أو كمين تهدئة الموجة 2 أو علم تدوير الأسهم الحرة، وقف -6% تحت $1.50 و-4.5% فوقه، أهداف +15%/+30%/+60%.\n"
     "5) الحوكمة والمحاسبة: حظر أول 10 دقائق من الافتتاح الرسمي، حظر إفصاحات التخفيف في SEC EDGAR لآخر 5 أيام (424B5/S-1/S-3/F-1/EFFECT)، "
     "إغلاق صفقات البري والرسمي عند جرس 4:00م NY، احتساب انزلاق الفجوات min(open,stop) وخصم السبريد ذهاباً وإياباً."
@@ -980,7 +1009,7 @@ def _phase_enabled(env_name, auto_condition):
 def compact_report_for_ai(phase1, week):
     keep = {k: phase1.get(k) for k in (
         "overall", "prev_overall", "trailing_4w", "duel", "by_track", "by_session",
-        "by_grade", "by_score", "by_wyckoff", "daily", "best", "worst", "open_carry",
+        "by_grade", "by_score", "by_wyckoff", "by_quiet", "daily", "best", "worst", "open_carry",
         "filter_audit", "catalysts", "ops_digest", "findings", "engine_health"
     )}
     keep["trades"] = (phase1.get("trades") or [])[:COUNCIL_AI_MAX_TRADES]
@@ -989,6 +1018,8 @@ def compact_report_for_ai(phase1, week):
         "trade_size_usd": TRADE_SIZE_USD,
         "slippage_tiers_pct": SLIPPAGE_CFG,
         "win_rate": "الرابحة ÷ كل المغلقة",
+        "r_multiple": "النتيجة الصافية ÷ (الوقف الأصلي + الانزلاق)؛ ضربة الوقف العادية = -1R",
+        "quiet_start": "وسم: فجوة افتتاح < 4% وكسر قمة اليوم قبل 2:00 ظهراً NY، يرفع الترتيب 4 نقاط ولا يمنع سهماً",
         "min_sample_for_rule_change": MIN_SAMPLE,
         "wyckoff_gate": WYCKOFF_GATE_SAMPLE,
     }
@@ -1328,6 +1359,7 @@ def run_phase3(phase1, phase2, conn, mon, fri):
         "by_track": phase1.get("by_track"),
         "by_session": phase1.get("by_session"),
         "by_grade": phase1.get("by_grade"),
+        "by_quiet": phase1.get("by_quiet"),
         "filter_audit": phase1.get("filter_audit"),
         "catalysts": phase1.get("catalysts"),
         "ops_digest": phase1.get("ops_digest"),
@@ -1686,6 +1718,9 @@ def run_self_tests():
     # AAA net = 21.6 - 1.6 = +20.0% | BBB net = -6.0 - 0.9 = -6.9% | CCC net = 10.5 - 0.5 = +10.0% => median = +10.0%
     assert st["closed"] == 3 and st["wins"] == 2 and st["losses"] == 1
     assert st["median_pct"] == 10.0, f"Expected median 10.0, got {st['median_pct']}"
+
+    assert [r_multiple(h) for h in sample_rows] == [2.63, -1.0, 1.54], [r_multiple(h) for h in sample_rows]
+    assert st["net_r"] == 3.2 and quiet_key({}) is None and quiet_key({"quiet_start": True}) == "quiet"
 
     leak = "Error calling https://api.polygon.io/v2?apiKey=SECRET123 Bearer sk-or-v1-abcdef1234567890123456 and sk-ant-api03-12345678901234567890"
     red = redact_secrets(leak)

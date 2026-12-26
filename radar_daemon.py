@@ -551,12 +551,15 @@ def format_new_signal_alert(s, is_ai=False):
             header = f"🟣 <b>شرارة سيولة مبكرة — {sym}</b>{ign_tag}"
         t_labels = ("+20%", "+50%", "+100%")
     elif trk == "pivot":
-        header = f"🟢 <b>ارتكاز وايكوف حي — {sym}</b>"
+        header = f"🟢 <b>اختراق ارتكاز VCP — {sym}</b>"
         t_labels = ("+20%", "+35%", "+60%")
     else:
         ign_tag = " 🚀 <b>بداية موجة!</b>" if s.get("early_5m_ignition") else ""
         header = f"🟠 <b>انطلاقة زخم رشيق — {sym}</b>{ign_tag}"
         t_labels = ("+20%", "+35%", "+60%")
+
+    if s.get("quiet_start") and not is_ai:
+        header += " 🌅 <b>بداية هادئة</b>"
 
     price = s.get("price", "—")
     entry = s.get("entry", "—")
@@ -579,6 +582,7 @@ def format_new_signal_alert(s, is_ai=False):
         f"📊 الفلوت: <b>{flt}</b> | الفوليوم: <b>{vol}</b> | RVOL: <b>{rvol}x</b>",
         f"🩳 الشورت المتاح: <b>{sh_av}</b> | الفائدة: <b>{sh_fee}</b>",
         f"🎯 الدخول: <b>${entry}</b> | الوقف: <b>${stop}</b>",
+        *([f"🛡️ {_esc_tg(s['safe_plan_label'])}"] if s.get("safe_plan_label") else []),
         f"🚀 الأهداف: {t_labels[0]} <b>${t1}</b> | {t_labels[1]} <b>${t2}</b> | {t_labels[2]} <b>${t3}</b>",
         f"📈 <a href=\"{tv_url}\">افتح شارت {sym} في TradingView</a>"
     ]
@@ -607,10 +611,13 @@ def diff_and_notify(prev_data, new_data):
     prev_u_keys = {(h.get("symbol"), h.get("ny_date") or h.get("date")) for h in (prev_data.get("history") or [])}
     prev_ai_keys = {(h.get("symbol"), h.get("ny_date") or h.get("date")) for h in (prev_data.get("ai_history") or [])}
 
+    breaker_on = bool((new_data.get("capital_shield") or {}).get("breaker_hit"))
     for s in (new_data.get("stocks") or []):
         sym = s.get("symbol")
         if sym and (sym, ny_td) not in prev_u_keys:
             changed = True
+            if breaker_on:
+                continue   # قاطع -$60 مفعّل: لا تنبيه شراء جديد
             if claim_alert_once(f"NEW_USER:{ny_td}:{sym}"):
                 send_telegram_message(format_new_signal_alert(s, is_ai=False))
 
@@ -619,7 +626,8 @@ def diff_and_notify(prev_data, new_data):
         if sym and (sym, ny_td) not in prev_ai_keys:
             changed = True
             if claim_alert_once(f"NEW_AI:{ny_td}:{sym}"):
-                send_telegram_message(format_new_signal_alert(s, is_ai=True))
+                warn = "🛑 <b>قاطع الخسارة اليومي مفعّل في رادارك</b>\n" if breaker_on else ""
+                send_telegram_message(warn + format_new_signal_alert(s, is_ai=True))
 
     for w in (new_data.get("ipo_watch") or []):
         w_sym = w.get("symbol")

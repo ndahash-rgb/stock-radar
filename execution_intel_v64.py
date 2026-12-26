@@ -1,6 +1,7 @@
 import json, logging, os, re, sqlite3, statistics, threading, time, xml.etree.ElementTree as ET
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
+from zoneinfo import ZoneInfo
 import requests
 import yfinance as yf
 
@@ -15,9 +16,14 @@ _BAG_CACHE = {}  # sym -> (info_dict, exp_ts)
 
 
 def _f(val, default=0.0):
+    """يقبل الأرقام ونصوص scanner.py مثل "2.40M" و "850K" """
     try:
         if val is None:
             return default
+        if isinstance(val, str):
+            t = val.strip().upper().replace(",", "").rstrip("%")
+            mult = {"K": 1e3, "M": 1e6, "B": 1e9}.get(t[-1:], 1.0)
+            return float(t[:-1] if mult != 1.0 else t) * mult
         return float(val)
     except Exception:
         return default
@@ -53,7 +59,7 @@ def _watched_syms():
                 cols = {r[1] for r in cur.execute(f"PRAGMA table_info({tb})").fetchall()}
                 scol = "symbol" if "symbol" in cols else ("ticker" if "ticker" in cols else None)
                 if scol and "closed" in cols:
-                    for (s,) in cur.execute(f"SELECT {scol} FROM {tb} WHERE closed=0 OR outcome='active'").fetchall():
+                    for (s,) in cur.execute(f"SELECT {scol} FROM {tb} WHERE closed=0").fetchall():
                         if s:
                             out.add(str(s).upper().lstrip("$"))
             con.close()
@@ -333,9 +339,9 @@ def evaluate_execution_intel(sym, live_price, vwap, bars_5m, card=None, check_ba
             if h > 0 and l > 0 and c > 0:
                 bars.append({"o": o or c, "h": h, "l": l, "c": c, "v": max(v, 0.0), "ts": ts})
 
-    dt_ksa = now_ksa or datetime.now(timezone(timedelta(hours=3)))
-    ksa_mins = dt_ksa.hour * 60 + dt_ksa.minute
-    is_regular = (17 * 60 + 30) <= ksa_mins < (24 * 60)
+    dt_ny = (now_ksa or datetime.now(timezone.utc)).astimezone(ZoneInfo("America/New_York"))
+    ny_mins = dt_ny.hour * 60 + dt_ny.minute
+    is_regular = 570 <= ny_mins < 960
 
     # 2. Micro-Cap Execution Reality: Last 5m Dollar Volume & Illiquid Wick-Spread Trap
     if len(bars) >= 2:
@@ -364,7 +370,7 @@ def evaluate_execution_intel(sym, live_price, vwap, bars_5m, card=None, check_ba
 
     # Slippage-adjusted entry (+0.5% realistic fill penalty on micro-caps)
     realistic_entry = round(prc * 1.005, 4)
-    stop_prc = _f(card.get("stop_loss")) or round(prc * 0.95, 4)
+    stop_prc = _f(card.get("stop")) or round(prc * 0.94, 4)
     target1_prc = round(prc * 1.15, 4)
     eff_risk = max(realistic_entry - stop_prc, prc * 0.01)
     eff_reward = max(target1_prc * 0.9975 - realistic_entry, 0.0)
@@ -394,10 +400,10 @@ def evaluate_execution_intel(sym, live_price, vwap, bars_5m, card=None, check_ba
                 "bagholder_wall": bag_wall,
             }
 
-    # 4. 15-Minute Opening Range Breakout (15m ORB) — Regular Session after first 15 mins (5:45 PM - 7:30 PM KSA)
+    # 4. 15-Minute Opening Range Breakout (15m ORB) — Regular Session after first 15 mins (9:45 - 11:45 AM ET)
     is_orb_15m = False
     orb_high = 0.0
-    if is_regular and (17 * 60 + 45) <= ksa_mins <= (19 * 60 + 45) and len(bars) >= 4:
+    if is_regular and 585 <= ny_mins <= 705 and len(bars) >= 4:
         # Select regular-session bars if timestamps exist, else use the session bars starting from first 3 bars
         or_bars = bars[:3]
         orb_high = round(max(b["h"] for b in or_bars), 4)

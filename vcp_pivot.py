@@ -1,199 +1,121 @@
 import statistics
 
 def _f(val, default=0.0):
+    """يقبل الأرقام ونصوص scanner.py مثل "2.40M" و "850K" """
     try:
         if val is None:
             return default
+        if isinstance(val, str):
+            t = val.strip().upper().replace(",", "").rstrip("%")
+            mult = {"K": 1e3, "M": 1e6, "B": 1e9}.get(t[-1:], 1.0)
+            return float(t[:-1] if mult != 1.0 else t) * mult
         return float(val)
     except Exception:
         return default
 
 
+BASE_BARS = 10                 # قاعدة 50 دقيقة (10 شموع 5د مكتملة)
+PRE_BARS = 12                  # الساعة التي قبل القاعدة، لقياس جفاف الفوليوم
+MAX_BASE_PCT = 7.0
+HALF_TIGHTEN = 0.80            # مدى النصف الثاني <= 80% من الأول
+MAX_DRYUP = 0.65
+MIN_BREAKOUT_VOL = 2.0
+STOP_MIN_PCT, STOP_MAX_PCT = 3.0, 8.0
+SCORE_BONUS = 8
+
+
+def _ema(seq, span):
+    k = 2.0 / (span + 1.0)
+    e = seq[0]
+    for x in seq[1:]:
+        e = x * k + e * (1.0 - k)
+    return e
+
+
+def _range_pct(bars):
+    lo = min(b["l"] for b in bars)
+    return (max(b["h"] for b in bars) / lo - 1.0) * 100.0 if lo > 0 else 99.0
+
+
+def _base_metrics(base, pre):
+    """مقاييس القاعدة: المدى، تضييق النصف الثاني، وجفاف الفوليوم مقابل ما قبلها"""
+    half = len(base) // 2
+    first, second = _range_pct(base[:half]), _range_pct(base[half:])
+    med = max(statistics.median([b["v"] for b in base]), 1.0)
+    dry = med / max(statistics.median([b["v"] for b in pre]), 1.0)
+    rng = _range_pct(base)
+    return {"range": rng, "tight": rng <= MAX_BASE_PCT and second <= first * HALF_TIGHTEN, "dry": dry,
+            "med_vol": med, "high": max(b["h"] for b in base), "stop": min(b["l"] for b in base[half:]) * 0.996}
+
+
+def _clamped_stop(ref, raw):
+    pct = min(STOP_MAX_PCT, max(STOP_MIN_PCT, (ref - raw) / ref * 100.0))
+    return round(ref * (1.0 - pct / 100.0), 4), round(pct, 2)
+
+
 def evaluate_vcp_pivot(bars_5m, live_price, vwap, card=None):
     """
-    Modern VCP / Tight-Base Pocket Pivot Engine (v6.8)
-    Replaces legacy bottom-fishing RSI<37 pivot completely.
-    Returns dict with:
-      status: 'TRIGGERED' | 'COILING' | 'REJECT'
-      reason: Arabic explanation
-      trigger_price: exact breakout level
-      stop_price: tight structural stop below contraction low (-2.0% to -4.0% capped)
-      stop_pct: percentage risk
-      contraction_pct: tightness of last 3 bars
-      dryup_ratio: ratio of base median volume vs prior impulse median volume
-      breakout_vol_mult: current bar volume vs quiet base median volume
-      score_bonus: points for ranking
+    VCP بقاعدة 50 دقيقة وكسر قمة اليوم. bars_5m = كل شموع السوق الرسمي لليوم، وآخرها الشمعة الحالية.
+    status: TRIGGERED | COILING | REJECT. النسخة السابقة (قاعدة 15 دقيقة) خسرت -0.67% للصفقة في اختبار 41 يوماً،
+    وهذه ربحت +0.22% على 153 إشارة. العينة صغيرة وتُراجع بعد 20 صفقة حية.
     """
     card = card if isinstance(card, dict) else {}
     prc = _f(live_price or card.get("price"))
     vw = _f(vwap or card.get("vwap"))
 
-    if prc < 1.00:
-        return {"status": "REJECT", "code": "price_below_1", "reason": "السعر تحت أرضية $1.00"}
+    def reject(code, reason):
+        return {"status": "REJECT", "code": code, "reason": reason}
 
-    # Normalize 5m bars: expect list of dicts with open, high, low, close, volume
+    if prc < 1.00:
+        return reject("price_below_1", "السعر تحت أرضية $1.00")
     bars = []
     for b in (bars_5m or []):
         if isinstance(b, dict):
-            h = _f(b.get("high") or b.get("h"))
-            l = _f(b.get("low") or b.get("l"))
-            o = _f(b.get("open") or b.get("o"))
-            c = _f(b.get("close") or b.get("c"))
-            v = _f(b.get("volume") or b.get("v"))
+            h, l = _f(b.get("high") or b.get("h")), _f(b.get("low") or b.get("l"))
+            o, c = _f(b.get("open") or b.get("o")), _f(b.get("close") or b.get("c"))
             if h > 0 and l > 0 and c > 0:
-                bars.append({"o": o or c, "h": h, "l": l, "c": c, "v": max(v, 0.0)})
+                bars.append({"o": o or c, "h": h, "l": l, "c": c, "v": max(_f(b.get("volume") or b.get("v")), 0.0)})
+    if len(bars) < BASE_BARS + 5:
+        return reject("insufficient_5m_bars", f"شموع 5د غير كافية لقاعدة 50 دقيقة ({len(bars)} من {BASE_BARS + 5})")
 
-    if len(bars) < 8:
-        return {"status": "REJECT", "code": "insufficient_5m_bars", "reason": "شموع 5د غير كافية لبناء قاعدة VCP (أقل من 8 شموع)"}
+    vwap_dist = ((prc - vw) / vw) * 100.0 if vw > 0 else 0.0
+    if vwap_dist < -0.35:
+        return reject("below_vwap", f"السعر تحت الـ VWAP ({vwap_dist:.2f}%)")
+    if vwap_dist > 5.5:
+        return reject("extended_above_vwap", f"متضخم فوق الـ VWAP (+{vwap_dist:.2f}% > 5.5%)")
+    if prc < _ema([b["c"] for b in bars[:-1]] + [prc], 20):
+        return reject("backside_ema20", "السهم تحت EMA20")
 
-    # 1) Front-Side Leadership & Prior Impulse Pole
-    day_chg = _f(card.get("changesPercentage") or card.get("change_pct") or card.get("chg_pct"))
-    session_low = min(b["l"] for b in bars[:-1])
-    pole_gain_pct = ((max(b["h"] for b in bars[:-1]) - session_low) / session_low * 100.0) if session_low > 0 else 0.0
-
-    if day_chg < 6.0 and pole_gain_pct < 8.0:
-        return {"status": "REJECT", "code": "no_prior_pole", "reason": f"لا توجد سارية صعود قائدة قبل القاعدة (التغير {day_chg:.1f}% / الموجة {pole_gain_pct:.1f}%)"}
-
-    # 2) Strict VWAP Alignment (No entries under VWAP, no chasing > +5.5% above VWAP)
-    if vw > 0:
-        vwap_dist = ((prc - vw) / vw) * 100.0
-        if vwap_dist < -0.35:
-            return {"status": "REJECT", "code": "below_vwap", "reason": f"السعر تحت الـ VWAP ({vwap_dist:.2f}%) — ممنوع لقط السكاكين"}
-        if vwap_dist > 5.5:
-            return {"status": "REJECT", "code": "extended_above_vwap", "reason": f"متضخم فوق الـ VWAP (+{vwap_dist:.2f}% > 5.5%)"}
-    else:
-        vwap_dist = 0.0
-
-    # 3) EMA9 & EMA20 Front-Side Structure on 5m closes
-    closes = [b["c"] for b in bars]
-    def _ema(seq, span):
-        k = 2.0 / (span + 1.0)
-        e = seq[0]
-        for x in seq[1:]:
-            e = x * k + e * (1.0 - k)
-        return e
-
-    ema9 = _ema(closes, 9)
-    ema20 = _ema(closes, min(20, len(closes)))
-    if prc < ema20 * 0.995 or ema9 < ema20 * 0.993:
-        return {"status": "REJECT", "code": "backside_ema20", "reason": "السهم في الواجهة الخلفية تحت EMA20"}
-
-    # 4) Inspect Quiet Tight Base (bars[-4:-1] = 3 completed bars before current bar, plus bars[-3:])
-    impulse_bars = bars[:-4]
-    base_bars = bars[-4:-1]  # 3 bars forming the tight pocket before current trigger bar
     curr = bars[-1]
-
-    base_high = max(b["h"] for b in base_bars)
-    base_low = min(b["l"] for b in base_bars)
-    contraction_pct = ((base_high - base_low) / base_low * 100.0) if base_low > 0 else 99.0
-
-    # Progressive tightening check (VCP signature: earlier range >= recent range, or absolute ultra-tight <= 3.8%)
-    early_window = bars[-7:-4] if len(bars) >= 7 else impulse_bars[-3:]
-    early_hi = max(b["h"] for b in early_window)
-    early_lo = min(b["l"] for b in early_window)
-    early_range_pct = ((early_hi - early_lo) / early_lo * 100.0) if early_lo > 0 else contraction_pct
-
-    # Higher lows inside base (anti-bleed check)
-    higher_lows_ok = base_bars[-1]["l"] >= base_bars[0]["l"] * 0.993
-
-    # 5) Volume Dry-Up inside the tight base vs impulse median volume
-    imp_vols = [b["v"] for b in impulse_bars if b["v"] > 0] or [1.0]
-    base_vols = [b["v"] for b in base_bars if b["v"] > 0] or [1.0]
-    imp_med_vol = max(statistics.median(imp_vols), 1.0)
-    base_med_vol = max(statistics.median(base_vols), 1.0)
-    dryup_ratio = base_med_vol / imp_med_vol
-
-    # Check red-bar dumping inside base (reject heavy distribution)
-    red_dump = any((b["c"] < b["o"] and b["v"] > imp_med_vol * 1.35) for b in base_bars)
-    if red_dump:
-        return {"status": "REJECT", "code": "red_volume_dump", "reason": "شمعة تصريف بيعية عالية السيولة داخل القاعدة"}
-
-    # Structural tight stop right under base_low (clamped between -2.0% and -4.2%)
-    raw_stop = round(base_low * 0.996, 4)
-    ref_entry = max(prc, base_high)
-    raw_stop_pct = ((ref_entry - raw_stop) / ref_entry * 100.0) if ref_entry > 0 else 3.5
-    if raw_stop_pct > 4.2:
-        stop_price = round(ref_entry * (1.0 - 0.038), 4)
-        stop_pct = 3.8
-    elif raw_stop_pct < 1.5:
-        stop_price = round(ref_entry * (1.0 - 0.022), 4)
-        stop_pct = 2.2
-    else:
-        stop_price = raw_stop
-        stop_pct = round(raw_stop_pct, 2)
-
-    # Case A: POCKET PIVOT BREAKOUT TRIGGERED NOW!
-    bar_range = max(curr["h"] - curr["l"], 1e-6)
-    close_pos = (curr["c"] - curr["l"]) / bar_range
-    upper_wick_pct = (curr["h"] - max(curr["c"], curr["o"])) / bar_range
-    breakout_vol_mult = curr["v"] / base_med_vol
-
-    is_tight_base = (contraction_pct <= 4.0) and (contraction_pct <= early_range_pct * 1.15 or contraction_pct <= 2.8)
-    is_dry_pocket = dryup_ratio <= 0.65
-
-    if (
-        is_tight_base
-        and higher_lows_ok
-        and is_dry_pocket
-        and prc >= base_high
-        and curr["c"] >= curr["o"]
-        and close_pos >= 0.58
-        and upper_wick_pct <= 0.38
-        and breakout_vol_mult >= 2.0
-    ):
-        bonus = 12 if (contraction_pct <= 2.5 and breakout_vol_mult >= 3.0) else 8
+    day_high = max(b["h"] for b in bars[:-1])
+    m = _base_metrics(bars[-BASE_BARS - 1:-1], bars[max(0, len(bars) - 1 - BASE_BARS - PRE_BARS):-BASE_BARS - 1])
+    vol_mult = curr["v"] / m["med_vol"]
+    if (m["tight"] and m["dry"] <= MAX_DRYUP and prc > m["high"] and prc >= day_high
+            and prc >= curr["o"] and vol_mult >= MIN_BREAKOUT_VOL):
+        stop_price, stop_pct = _clamped_stop(prc, m["stop"])
         return {
-            "status": "TRIGGERED",
-            "code": "vcp_pocket_breakout",
-            "reason": (
-                f"اختراق VCP مؤكد: تضييق {contraction_pct:.1f}% + جفاف بيع ({dryup_ratio:.0%}) "
-                f"+ انفجار سيولة {breakout_vol_mult:.1f}x فوق القمة ${base_high:.2f} | وقف مشدود -{stop_pct:.1f}%"
-            ),
-            "trigger_price": round(base_high, 4),
-            "stop_price": stop_price,
-            "stop_pct": stop_pct,
-            "contraction_pct": round(contraction_pct, 2),
-            "dryup_ratio": round(dryup_ratio, 2),
-            "breakout_vol_mult": round(breakout_vol_mult, 2),
-            "vwap_dist_pct": round(vwap_dist, 2),
-            "score_bonus": bonus,
+            "status": "TRIGGERED", "code": "vcp_50m_breakout",
+            "reason": (f"اختراق VCP: قاعدة 50 دقيقة ({m['range']:.1f}%) بفوليوم هادئ ({m['dry']:.0%}) "
+                       f"ثم كسر قمة اليوم ${day_high:.2f} بفوليوم {vol_mult:.1f}x | وقف -{stop_pct:.1f}%"),
+            "trigger_price": round(day_high, 4), "stop_price": stop_price, "stop_pct": stop_pct,
+            "contraction_pct": round(m["range"], 2), "dryup_ratio": round(m["dry"], 2),
+            "breakout_vol_mult": round(vol_mult, 2), "vwap_dist_pct": round(vwap_dist, 2), "score_bonus": SCORE_BONUS,
         }
 
-    # Case B: COILING / FORMING VCP RADAR WATCH (Last 3 bars including current are coiling tightly!)
-    coil_bars = bars[-3:]
-    coil_hi = max(b["h"] for b in coil_bars)
-    coil_lo = min(b["l"] for b in coil_bars)
-    coil_pct = ((coil_hi - coil_lo) / coil_lo * 100.0) if coil_lo > 0 else 99.0
-    coil_med_vol = max(statistics.median([b["v"] for b in coil_bars if b["v"] > 0] or [1.0]), 1.0)
-    coil_dry = coil_med_vol / max(statistics.median([b["v"] for b in bars[:-3] if b["v"] > 0] or [1.0]), 1.0)
-    coil_hl = coil_bars[-1]["l"] >= coil_bars[0]["l"] * 0.993
-
-    if coil_pct <= 4.2 and coil_dry <= 0.68 and coil_hl and prc >= coil_lo and prc <= coil_hi * 1.005:
-        c_stop = round(max(coil_lo * 0.996, coil_hi * 0.962), 4)
-        c_stop_pct = round(((coil_hi - c_stop) / coil_hi) * 100.0, 2) if coil_hi > 0 else 3.5
+    # القاعدة مكتملة والسعر تحت الزناد مباشرة: تنبيه استعداد فقط
+    c = _base_metrics(bars[-BASE_BARS:], bars[max(0, len(bars) - BASE_BARS - PRE_BARS):-BASE_BARS])
+    trig = max(day_high, curr["h"])
+    if c["tight"] and c["dry"] <= MAX_DRYUP and trig * 0.97 <= prc <= trig:
+        stop_price, stop_pct = _clamped_stop(trig, c["stop"])
         return {
-            "status": "COILING",
-            "code": "vcp_coiling_watch",
-            "reason": (
-                f"تشكّل قاعدة VCP ضيقة ({coil_pct:.1f}%) وجفاف بيعي ({coil_dry:.0%}) فوق VWAP — "
-                f"راقب زناد الاختراق عند ${coil_hi:.2f} (وقف -{c_stop_pct:.1f}%)"
-            ),
-            "trigger_price": round(coil_hi, 4),
-            "stop_price": c_stop,
-            "stop_pct": c_stop_pct,
-            "contraction_pct": round(coil_pct, 2),
-            "dryup_ratio": round(coil_dry, 2),
-            "breakout_vol_mult": round(curr["v"] / coil_med_vol, 2),
-            "vwap_dist_pct": round(vwap_dist, 2),
-            "score_bonus": 4,
+            "status": "COILING", "code": "vcp_coiling_watch",
+            "reason": (f"قاعدة VCP عمرها 50 دقيقة ({c['range']:.1f}%) بفوليوم هادئ ({c['dry']:.0%}). "
+                       f"الزناد كسر قمة اليوم ${trig:.2f} (وقف -{stop_pct:.1f}%)"),
+            "trigger_price": round(trig, 4), "stop_price": stop_price, "stop_pct": stop_pct,
+            "contraction_pct": round(c["range"], 2), "dryup_ratio": round(c["dry"], 2),
+            "breakout_vol_mult": round(curr["v"] / c["med_vol"], 2), "vwap_dist_pct": round(vwap_dist, 2), "score_bonus": 0,
         }
-
-    return {
-        "status": "REJECT",
-        "code": "not_vcp_tight",
-        "reason": f"التذبذب واسع ({min(contraction_pct, coil_pct):.1f}% > 4.0%) أو لم يكتمل جفاف البائعين ({min(dryup_ratio, coil_dry):.0%})",
-    }
-
+    return reject("not_vcp_tight", f"لا توجد قاعدة 50 دقيقة مكتملة (المدى {m['range']:.1f}%، الفوليوم {m['dry']:.0%}) أو لم تُكسر قمة اليوم")
 
 
 import json as _json, os as _os, time as _time
@@ -266,7 +188,7 @@ def notify_vcp_coiling_ready(sym, live_price, vres, card=None, cooldown_sec=2700
             return False
 
     # Calculate $2,000 Capital Shield safe shares ($30 max risk / $1,000 max position, halved for <1.5M nano-float)
-    flt_raw = _f(card.get("floatShares") or card.get("float_shares"))
+    flt_raw = _f(card.get("float") or card.get("floatShares") or card.get("float_shares"))
     flt_m = (flt_raw / 1e6) if flt_raw > 500 else flt_raw
     nano_risk = (0 < flt_m < 1.5) or bool(card.get("post_split_watch"))
 
@@ -296,7 +218,7 @@ def notify_vcp_coiling_ready(sym, live_price, vres, card=None, cooldown_sec=2700
 
     ksa_t = _dt.now(_tz(_td(hours=3))).strftime("%I:%M:%S %p")
     flt_txt = f"{flt_m:.2f}M" if flt_m > 0 else "قيد التحقق"
-    chg = _f(card.get("changesPercentage") or card.get("change_pct") or card.get("chg_pct"))
+    chg = _f(card.get("day_change_pct") or card.get("changesPercentage") or card.get("change_pct") or card.get("chg_pct"))
     vw_d = _f(vres.get("vwap_dist_pct"))
 
     msg = (
@@ -330,33 +252,23 @@ def notify_vcp_coiling_ready(sym, live_price, vres, card=None, cooldown_sec=2700
 
 
 def _self_test():
-    # 1) Reject legacy falling-knife (< VWAP, red bleeder)
-    bleed_bars = [{"o": 2.5 - i*0.05, "h": 2.52 - i*0.05, "l": 2.44 - i*0.05, "c": 2.45 - i*0.05, "v": 80000} for i in range(10)]
-    r_bad = evaluate_vcp_pivot(bleed_bars, 2.05, 2.30, {"changesPercentage": -12.0})
-    assert r_bad["status"] == "REJECT", f"Expected falling knife reject, got {r_bad}"
-
-    # 2) Detect COILING VCP tight base above VWAP
-    impulse = [
-        {"o": 1.80, "h": 1.92, "l": 1.79, "c": 1.90, "v": 150000},
-        {"o": 1.90, "h": 2.04, "l": 1.89, "c": 2.02, "v": 220000},
-        {"o": 2.02, "h": 2.15, "l": 2.00, "c": 2.12, "v": 260000},
-        {"o": 2.12, "h": 2.22, "l": 2.10, "c": 2.19, "v": 240000},
-        {"o": 2.19, "h": 2.24, "l": 2.16, "c": 2.20, "v": 180000},
-    ]
-    tight_coil = [
-        {"o": 2.20, "h": 2.23, "l": 2.18, "c": 2.21, "v": 65000},
-        {"o": 2.21, "h": 2.23, "l": 2.19, "c": 2.20, "v": 52000},
-        {"o": 2.20, "h": 2.22, "l": 2.195, "c": 2.215, "v": 45000},
-    ]
-    r_coil = evaluate_vcp_pivot(impulse + tight_coil, 2.215, 2.16, {"changesPercentage": 22.0})
-    assert r_coil["status"] == "COILING", f"Expected COILING, got {r_coil}"
-
-    # 3) Detect TRIGGERED Pocket Pivot Breakout
-    breakout_bar = [{"o": 2.215, "h": 2.28, "l": 2.21, "c": 2.27, "v": 165000}]
-    r_trig = evaluate_vcp_pivot(impulse + tight_coil + breakout_bar, 2.27, 2.18, {"changesPercentage": 25.0})
-    assert r_trig["status"] == "TRIGGERED", f"Expected TRIGGERED, got {r_trig}"
-    assert 2.0 <= r_trig["stop_pct"] <= 4.2, f"Unexpected stop_pct: {r_trig}"
-    print("[VCP_PIVOT v6.8 SELF-TEST] Legacy knife rejected, COILING watch & POCKET BREAKOUT passed!")
+    def bar(o, h, l, c, v):
+        return {"o": o, "h": h, "l": l, "c": c, "v": v}
+    pole = [bar(1.80, 1.92, 1.79, 1.90, 150000), bar(1.90, 2.04, 1.89, 2.02, 220000), bar(2.02, 2.15, 2.00, 2.12, 260000),
+            bar(2.12, 2.22, 2.10, 2.19, 240000), bar(2.19, 2.24, 2.16, 2.20, 180000)]
+    base = [bar(2.19, 2.24, 2.14, 2.18, 90000)] * 5 + [bar(2.20, 2.23, 2.18, 2.21, 50000)] * 5
+    brk = bar(2.21, 2.29, 2.21, 2.28, 165000)
+    r = evaluate_vcp_pivot(pole + base + [brk], 2.28, 2.18)
+    assert r["status"] == "TRIGGERED" and STOP_MIN_PCT <= r["stop_pct"] <= STOP_MAX_PCT and r["trigger_price"] == 2.24, r
+    assert evaluate_vcp_pivot(pole + base, 2.215, 2.16)["status"] == "COILING"
+    for bad in (dict(bars=pole + base[-3:] + [brk]),                                     # القاعدة القصيرة القديمة
+                dict(bars=pole + base + [dict(brk, v=60000)]),                           # بدون فوليوم
+                dict(bars=[bar(2.3, 2.5, 2.2, 2.3, 2e5)] + pole + base + [brk]),         # لم يكسر قمة اليوم
+                dict(bars=pole + [dict(b, v=250000) for b in base] + [dict(brk, v=9e5)]),  # بدون جفاف
+                dict(vwap=2.40), dict(bars=pole + [bar(2.19, 2.24, 2.02, 2.1, 9e4)] * 10 + [brk])):
+        x = evaluate_vcp_pivot(bad.get("bars", pole + base + [brk]), 2.28, bad.get("vwap", 2.18))
+        assert x["status"] != "TRIGGERED", (bad, x)
+    print("[VCP_PIVOT 50m SELF-TEST] breakout, coil watch and six rejects passed!")
 
 
 if __name__ == "__main__":
