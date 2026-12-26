@@ -832,13 +832,13 @@ def run_phase1(conn, mon, fri, week_id):
 
 COUNCIL_CLAUDE_MODEL = os.getenv("COUNCIL_CLAUDE_MODEL", "claude-opus-5-5").strip()
 COUNCIL_CLAUDE_EFFORT = os.getenv("COUNCIL_CLAUDE_EFFORT", "high").strip()
-COUNCIL_GEMINI_MODEL = os.getenv("COUNCIL_GEMINI_MODEL", "gemini-2.5-flash").strip()
+COUNCIL_GEMINI_MODEL = os.getenv("COUNCIL_GEMINI_MODEL", "gemini-2.5-pro").strip()
 COUNCIL_QWEN_MODEL = os.getenv("COUNCIL_QWEN_MODEL", "qwen-plus").strip()
 COUNCIL_QWEN_BASE_URL = os.getenv("COUNCIL_QWEN_BASE_URL", "https://dashscope-intl.aliyuncs.com/compatible-mode/v1").strip().rstrip("/")
 
 OPENROUTER_BASE_URL = os.getenv("OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1").strip().rstrip("/")
 OPENROUTER_CLAUDE_MODEL = os.getenv("OPENROUTER_CLAUDE_MODEL", "anthropic/claude-sonnet-4.5").strip()
-OPENROUTER_GEMINI_MODEL = os.getenv("OPENROUTER_GEMINI_MODEL", "google/gemini-2.5-flash").strip()
+OPENROUTER_GEMINI_MODEL = os.getenv("OPENROUTER_GEMINI_MODEL", "google/gemini-helium").strip()
 OPENROUTER_QWEN_MODEL = os.getenv("OPENROUTER_QWEN_MODEL", "qwen/qwen3-235b-a22b").strip()
 
 COUNCIL_CHAIR = os.getenv("COUNCIL_CHAIR", "claude").strip().lower()
@@ -996,6 +996,8 @@ def compact_report_for_ai(phase1, week):
 
 
 def _extract_json(text):
+    # V61_STRIP_THINK
+    text = re.sub(r"<think>[\s\S]*?</think>", "", str(text or "")).strip()
     t = (text or "").strip()
     if t.startswith("```"):
         t = re.sub(r"^```(?:json)?\s*", "", t, flags=re.I)
@@ -1032,8 +1034,8 @@ def _get_openrouter_catalog():
 def _pick_openrouter_candidates(member_name):
     configured = {
         "claude": [OPENROUTER_CLAUDE_MODEL, "anthropic/claude-opus-4.1", "anthropic/claude-sonnet-4.5", "anthropic/claude-3.7-sonnet"],
-        "gemini": [OPENROUTER_GEMINI_MODEL, "google/gemini-2.5-flash", "google/gemini-2.5-pro", "google/gemini-2.0-flash-001"],
-        "qwen": [OPENROUTER_QWEN_MODEL, "qwen/qwen3-235b-a22b", "qwen/qwen-max", "qwen/qwen-plus", "qwen/qwen-2.5-72b-instruct"],
+        "gemini": [OPENROUTER_GEMINI_MODEL, "google/gemini-4-neon", "google/gemini-4-hydrogen"],
+        "qwen": [OPENROUTER_QWEN_MODEL, "qwen/qwen3-235b-a22b", "qwen/qwen-plus"],
     }[member_name]
     cat = _get_openrouter_catalog()
     if not cat:
@@ -1067,13 +1069,13 @@ def _ask_openrouter(member_name, system, user, schema_hint):
     prompt_user = user + "\n\nأعد النتيجة بصيغة JSON فقط مطابقة تماماً لهذا الشكل:\n" + schema_hint
     body = {
         "model": cands[0],
-        "models": cands,
+        "models": list(dict.fromkeys(cands))[:3],
         "messages": [
             {"role": "system", "content": system},
             {"role": "user", "content": prompt_user},
         ],
         "response_format": {"type": "json_object"},
-        "max_tokens": 8000,
+        "max_tokens": 8192,
     }
     r = requests.post(url, headers=headers, json=body, timeout=COUNCIL_AI_TIMEOUT)
     if r.status_code != 200:
@@ -1153,7 +1155,7 @@ def _ask_claude_direct(system, user, schema, schema_hint):
 def _ask_gemini_direct(system, user, schema_hint):
     if not requests:
         raise RuntimeError("مكتبة requests غير مثبتة")
-    models_to_try = [COUNCIL_GEMINI_MODEL, "gemini-2.5-flash", "gemini-2.5-pro", "gemini-2.0-flash"]
+    models_to_try = [COUNCIL_GEMINI_MODEL, "gemini-2.5-pro", "gemini-2.5-flash"]
     models_to_try = list(dict.fromkeys([m for m in models_to_try if m]))
 
     body = {
@@ -1211,7 +1213,7 @@ def _ask_qwen_direct(system, user, schema_hint):
                 {"role": "user", "content": user + "\n\nالشكل المطلوب بالضبط (JSON فقط):\n" + schema_hint},
             ],
             "response_format": {"type": "json_object"},
-            "max_tokens": 8000,
+            "max_tokens": 8192,
         }
         r = requests.post(url, headers={"Authorization": f"Bearer {QWEN_API_KEY}", "Content-Type": "application/json"},
                           json=body, timeout=COUNCIL_AI_TIMEOUT)
