@@ -7,8 +7,8 @@
   },
   "date": "2026-12-26",
   "ny_date": "2026-12-26",
-  "updated_at": "2026-12-26 | 04:59:46 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
-  "updated_ts": 1798293619,
+  "updated_at": "2026-12-26 | 05:00:45 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "updated_ts": 1798293677,
   "stale_warn_after_sec": 600,
   "session_code": "closed",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
@@ -58,7 +58,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "04:59:49 PM",
+    "updated_at": "05:00:48 PM",
     "session_code": "closed",
     "source": "Finviz Elite + TradingView Live",
     "bullish": [
@@ -1401,7 +1401,7 @@
   "ai_history": [],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v6.8",
-    "updated_at": "2026-12-26 | 04:59:46 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+    "updated_at": "2026-12-26 | 05:00:45 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$1.00 - $5.50",
@@ -1557,6 +1557,56 @@
     "near_misses": []
   },
   "news": [
+    {
+      "symbol": "OKTA",
+      "exchange": "",
+      "title": "Okta مقابل Palantir Technologies: ما هو مخزون برامج البنية التحتية الأفضل للشراء لعام 2027؟",
+      "title_en": "Okta vs. Palantir Technologies: Which Infrastructure Software Stock Is a Better Buy for 2027?",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-26 | 04:35 PM",
+      "link": "https://www.fool.com/coverage/better-buy/2026/12/26/okta-vs-palantir-technologies-which-infrastructure-software-stock-is-a-better-buy-for-2027/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "NKE",
+      "exchange": "NYSE",
+      "title": "متى يجب عليك بيع الأسهم؟ 5 علامات على أن الوقت قد حان للمضي قدمًا في عام 2027",
+      "title_en": "When Should You Sell a Stock? 5 Signs It's Time to Move On in 2027",
+      "sentiment": "negative",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-26 | 04:32 PM",
+      "link": "https://www.fool.com/investing/2026/12/26/when-should-you-sell-a-stock-5-signs-it-s-time-to-move-on-in-2027/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "SCHD",
+      "exchange": "",
+      "title": "SCHD مقابل DGRO: ما هو صندوق توزيعات الأرباح الذي يمكن أن يولد المزيد من الدخل السلبي بحلول عام 2036؟",
+      "title_en": "SCHD vs. DGRO: Which Dividend ETF Could Generate More Passive Income by 2036?",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-26 | 04:08 PM",
+      "link": "https://www.fool.com/investing/2026/12/26/schd-vs-dgro-which-dividend-etf-could-generate-more-passive-income-by-2036/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "BMNP",
+      "exchange": "",
+      "title": "لقد انتهى Bitmine من شراء Ethereum. لهذا السبب لا أشتري Bitmine.",
+      "title_en": "Bitmine Is Done Buying Ethereum. That's Why I'm Not Buying Bitmine.",
+      "sentiment": "negative",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-26 | 04:08 PM",
+      "link": "https://www.fool.com/investing/2026/12/26/bitmine-is-done-buying-ethereum-that-s-why-i-m-not-buying-bitmine/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "QNT",
+      "exchange": "",
+      "title": "Quantinuum vs. IonQ: ما هو سهم الحوسبة الكمومية الأفضل للشراء؟",
+      "title_en": "Quantinuum vs. IonQ: Which Quantum Computing Stock Is the Better Buy?",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-26 | 04:08 PM",
+      "link": "https://www.fool.com/investing/2026/12/26/quantinuum-vs-ionq-which-quantum-computing-stock-is-the-better-buy/?source=iedfolrf0000001"
+    },
     {
       "symbol": "VOYG",
       "exchange": "NYSE",
@@ -1756,56 +1806,6 @@
       "publisher": "The Motley Fool",
       "published_at": "2026-12-26 | 01:02 PM",
       "link": "https://www.fool.com/investing/2026/12/26/wall-street-s-2027-wish-list-3-healthcare-stocks-worth-unwrapping-now/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "ANT",
-      "exchange": "NASDAQ",
-      "title": "أين سيكون المخزون الأنثروبي خلال 5 سنوات؟",
-      "title_en": "Where Will Anthropic Stock Be in 5 Years?",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-26 | 12:19 PM",
-      "link": "https://www.fool.com/investing/2026/12/26/where-will-anthropic-stock-be-in-5-years/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "SPCX",
-      "exchange": "NASDAQ",
-      "title": "التنبؤ: هذا هو المكان الذي سيتم فيه تداول أسهم SpaceX بعد عامين من الآن",
-      "title_en": "Prediction: This Is Where SpaceX Shares Will Trade 2 Years From Now",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-26 | 12:19 PM",
-      "link": "https://www.fool.com/investing/2026/12/26/prediction-this-is-where-spacex-shares-will-trade-2-years-from-now/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "NVDA",
-      "exchange": "NASDAQ",
-      "title": "أفضل 4 أسهم في الذكاء الاصطناعي يجب شراؤها قبل بدء ارتفاع 2027",
-      "title_en": "My Top 4 AI Stocks to Buy Before the 2027 Rally Begins",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-26 | 12:02 PM",
-      "link": "https://www.fool.com/investing/2026/12/26/my-top-4-ai-stocks-to-buy-before-the-2027-rally-begins/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "SPCX",
-      "exchange": "NASDAQ",
-      "title": "قد تستحق شركة SpaceX هذا القدر من القيمة إذا انطلقت مراكز بياناتها الفضائية التي تعمل بنظام Nvidia",
-      "title_en": "SpaceX Could Be Worth This Much if Its Nvidia-Powered Space Data Centers Take Off",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-26 | 11:30 AM",
-      "link": "https://www.fool.com/investing/2026/12/26/spacex-could-be-worth-this-much-if-its-nvidia-powered-space-data-centers-take-off/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "GENK",
-      "exchange": "NASDAQ",
-      "title": "3 نصائح أساسية يجب أن يعرفها المستثمرون عن مجموعة مطاعم GEN",
-      "title_en": "3 Key Takeaways Investors Should Know About GEN Restaurant Group",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-26 | 11:14 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/26/3-key-takeaways-investors-should-know-about-gen-restaurant-group/?source=iedfolrf0000001"
     }
   ],
   "ipos": [
