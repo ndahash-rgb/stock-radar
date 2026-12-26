@@ -1,4 +1,4 @@
-# Stock Radar Production VPS Engine — Elite v4
+# Stock Radar Production VPS Engine — Elite v6.1
 # Architecture: US-East Dedicated VPS + SQLite (WAL) + WebSockets + 15s Hot-Shortlist Pulse + 60s Full Discovery + Async GitHub Sync
 import os
 import sys
@@ -34,8 +34,8 @@ SCAN_INTERVAL_ACTIVE_SEC = int(os.getenv("SCAN_INTERVAL_SEC", "60"))       # م�
 HOT_PULSE_INTERVAL_SEC = int(os.getenv("HOT_PULSE_SEC", "15"))             # نبض فوري كل 15 ثانية للصفقات المفتوحة وطروحات اليوم (مثل SMJF)
 SCAN_INTERVAL_CLOSED_SEC = int(os.getenv("CLOSED_INTERVAL_SEC", "900"))    # كل 15 دقيقة وقت إغلاق السوق
 SLOW_TABS_REFRESH_SEC = int(os.getenv("SLOW_TABS_SEC", "1200"))            # تحديث الأخبار العامة والأرباح كل 20 دقيقة
-GITHUB_SYNC_MIN_SEC = int(os.getenv("GITHUB_SYNC_SEC", "420"))             # مزامنة دورية مع GitHub Pages كل 7 دقائق (وفورية عند أي إشارة أو هدف ضمن السقف)
-GITHUB_MAX_PUSHES_PER_HOUR = max(1, int(os.getenv("GITHUB_MAX_PUSHES_PER_HOUR", "9")))  # GitHub Pages: حد مرن 10 بناءات/ساعة
+GITHUB_SYNC_MIN_SEC = int(os.getenv("GITHUB_SYNC_SEC", "420"))             # مزامنة دورية مع Nginx Live VPS + GitHub Sync كل 7 دقائق (وفورية عند أي إشارة أو هدف ضمن السقف)
+GITHUB_MAX_PUSHES_PER_HOUR = max(1, int(os.getenv("GITHUB_MAX_PUSHES_PER_HOUR", "9")))  # Nginx Live VPS + GitHub Sync: حد مرن 10 بناءات/ساعة
 
 POLYGON_WS_KEY = (os.getenv("POLYGON_API_KEY") or os.getenv("MASSIVE_API_KEY") or "").strip()
 POLYGON_WS_URL = (os.getenv("POLYGON_WS_URL") or "wss://socket.polygon.io/stocks").strip()
@@ -746,7 +746,7 @@ def enqueue_github_sync(data_obj):
 
 def github_sync_worker():
     """
-    دفع data.json ضمن سقف ثابت لعدد الدفعات في الساعة (نافذة منزلقة) لاحترام حد بناء GitHub Pages.
+    دفع data.json ضمن سقف ثابت لعدد الدفعات في الساعة (نافذة منزلقة) لاحترام حد بناء Nginx Live VPS + GitHub Sync.
     أي لقطات تصل أثناء امتلاء النافذة تُدمج: تُحفظ أحدث لقطة فقط وتُدفع فور توفر مقعد.
     """
     push_times = deque()
@@ -1210,10 +1210,10 @@ def run_forever():
 
     if TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID:
         send_telegram_message(
-            "⚡ <b>اشتغل سيرفر رادار النخبة الدائم (US-East VPS • Elite v4)</b>\n"
+            "⚡ <b>اشتغل سيرفر رادار النخبة الدائم (US-East VPS • Elite v6.1)</b>\n"
             f"• مسح السوق الشامل: كل <b>{SCAN_INTERVAL_ACTIVE_SEC} ثانية</b>\n"
             f"• النبض الساخن للصفقات والطروحات (SMJF): كل <b>{HOT_PULSE_INTERVAL_SEC} ثانية</b> + WebSockets\n"
-            "• التخزين الدائم: <b>SQLite WAL</b> + مزامنة خلفية مع GitHub Pages."
+            "• التخزين الدائم: <b>SQLite WAL</b> + بث Nginx المباشر (0s) + درع الوكالات اللحظي (30ث)"
         )
 
     last_slow_ts = 0.0
