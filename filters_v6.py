@@ -1,3 +1,4 @@
+import vcp_pivot as _vcp_v62
 # Stock Radar Filters v6 — طبقة فلاتر إضافية فوق scanner.py (لا تعدّل scanner.py ولا تفتح صفقات)
 """
 البنود الخمسة:
@@ -965,3 +966,20 @@ if __name__ == "__main__":
         explain_rejection(args[0], *args[1:2])
     else:
         print("python filters_v6.py TICKER [momentum|spark|pivot] | --awake | --self-test")
+
+
+def evaluate_card_vcp(price, bars, card):
+    vw = 0.0
+    if isinstance(card, dict):
+        vw = float(card.get("vwap") or 0.0)
+    res = _vcp_v62.evaluate_vcp_pivot(bars, price, vw, card)
+    if isinstance(card, dict):
+        card["vcp_status"] = res.get("status")
+        card["vcp_reason"] = res.get("reason")
+        if res.get("trigger_price"):
+            card["vcp_trigger_price"] = res["trigger_price"]
+            card["vcp_stop_price"] = res["stop_price"]
+            card["vcp_stop_pct"] = res["stop_pct"]
+            card["vcp_contraction_pct"] = res["contraction_pct"]
+            card["vcp_dryup_ratio"] = res["dryup_ratio"]
+    return res
