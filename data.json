@@ -7,21 +7,21 @@
   },
   "date": "2026-12-26",
   "ny_date": "2026-12-26",
-  "updated_at": "2026-12-26 | 05:38:19 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
-  "updated_ts": 1798295920,
+  "updated_at": "2026-12-26 | 05:53:40 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+  "updated_ts": 1798296823,
   "stale_warn_after_sec": 600,
   "session_code": "closed",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "source_health": {
     "finviz_elite": {
       "status": "ok",
-      "ok": 12,
+      "ok": 8,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
-      "status": "ok",
-      "ok": 2,
+      "status": "idle",
+      "ok": 0,
       "err": 0,
       "last_error": ""
     },
@@ -45,7 +45,7 @@
     },
     "tradingview": {
       "status": "ok",
-      "ok": 4,
+      "ok": 3,
       "err": 0,
       "last_error": ""
     },
@@ -58,7 +58,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "05:38:24 PM",
+    "updated_at": "05:53:43 PM",
     "session_code": "closed",
     "source": "Finviz Elite + TradingView Live",
     "bullish": [
@@ -1401,7 +1401,7 @@
   "ai_history": [],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v6.8",
-    "updated_at": "2026-12-26 | 05:38:19 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+    "updated_at": "2026-12-26 | 05:53:40 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$1.00 - $5.50",
@@ -1413,8 +1413,8 @@
       "crowd_5m_dvol_reg": 28000.0,
       "crowd_15m_dvol_reg": 65000.0,
       "batch_5m_prefetched_tickers": 0,
-      "indexed_floats_count": 64,
-      "confirmed_floats_count": 62,
+      "indexed_floats_count": 62,
+      "confirmed_floats_count": 60,
       "tape_ring_tracked_tickers": 0,
       "daily_bars_cached_tickers": 0,
       "feeds_configured": {
@@ -1427,13 +1427,13 @@
     "source_health": {
       "finviz_elite": {
         "status": "ok",
-        "ok": 12,
+        "ok": 8,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
-        "status": "ok",
-        "ok": 2,
+        "status": "idle",
+        "ok": 0,
         "err": 0,
         "last_error": ""
       },
@@ -1457,7 +1457,7 @@
       },
       "tradingview": {
         "status": "ok",
-        "ok": 4,
+        "ok": 3,
         "err": 0,
         "last_error": ""
       },
