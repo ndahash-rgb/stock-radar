@@ -3318,5 +3318,53 @@ document.addEventListener('DOMContentLoaded',function(){
 })();
 </script>
 <!-- [/V6.9.2_GEMINI_PILL_MATCH] -->
+<!-- [V6.9.3_GEMINI_ROBOT_PILL] -->
+<style id="v693Style">
+  #v690GeminiBtn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    height: 36px !important;
+    padding: 0 16px !important;
+    margin: 0 5px !important;
+    border-radius: 999px !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+    background: #1b2432 !important;
+    color: #e5e7eb !important;
+    border: 1px solid #334155 !important;
+    box-shadow: none !important;
+    cursor: pointer !important;
+  }
+  #v690GeminiBtn:hover {
+    background: #233044 !important;
+    border-color: #10b981 !important;
+    color: #ffffff !important;
+  }
+  #v690GeminiBtn.active {
+    background: #0f6d5c !important;
+    border-color: #10b981 !important;
+    color: #ffffff !important;
+  }
+</style>
+<script>
+(function(){
+  function styleGeminiRobot(){
+    var gem = document.getElementById("v690GeminiBtn");
+    if(!gem) return;
+    gem.removeAttribute("style");
+    gem.innerHTML = '<span aria-hidden="true">🤖</span><span>جيميناي</span>';
+  }
+  if(document.readyState === "loading"){
+    document.addEventListener("DOMContentLoaded", function(){ styleGeminiRobot(); setTimeout(styleGeminiRobot, 500); });
+  } else {
+    styleGeminiRobot(); setTimeout(styleGeminiRobot, 500);
+  }
+})();
+</script>
+<!-- [/V6.9.3_GEMINI_ROBOT_PILL] -->
 </body>
 </html>
