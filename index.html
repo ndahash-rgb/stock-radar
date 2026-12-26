@@ -3408,67 +3408,77 @@ document.addEventListener('DOMContentLoaded',function(){
 })();
 </script>
 <!-- [/V6.9.3_GEMINI_ROBOT_PILL] -->
-<!-- [V6.9.5_FILTER_NOTES] -->
-<style id="v695Style">
-  .v695-legend {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 14px;
-    margin-top: 8px;
-    padding: 8px 12px;
-    border-radius: 12px;
-    background: rgba(15, 23, 42, 0.72);
-    border: 1px solid rgba(51, 65, 85, 0.65);
-    font-size: 12px;
-    color: #cbd5e1;
+
+<!-- [V6.9.6_CLEAR_LEGEND] -->
+<style id="v696Style">
+  #v695Legend { display: none !important; }
+  .v696-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 8px;
+    margin-top: 10px;
     direction: rtl;
   }
-  .v695-legend b { color: #f8fafc; }
+  .v696-item {
+    background: rgba(15, 23, 42, 0.92);
+    border: 1px solid rgba(71, 85, 105, 0.55);
+    border-right: 3px solid #10b981;
+    border-radius: 10px;
+    padding: 8px 11px;
+    line-height: 1.5;
+  }
+  .v696-title {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #f8fafc;
+    margin-bottom: 2px;
+  }
+  .v696-desc {
+    display: block;
+    font-size: 12px;
+    color: #cbd5e1;
+  }
 </style>
 <script>
 (function(){
-  var NOTES = {
-    "الكل": "كل الأسهم المؤهلة فوق $1.00",
-    "جيميناي": "ترشيحات ومراجعة الذكاء الاصطناعي",
-    "الزخم الرشيق": "اختراق سريع بسيولة وحجم عالٍ",
-    "الانفجار والشرارة والطرح": "قفزات مفاجئة أو طروحات جديدة",
-    "ارتكاز VCP الصاعد": "تضييق تذبذب قبل الانطلاق"
-  };
+  var ITEMS = [
+    { k: "الكل", d: "يعرض كل الأسهم المؤهلة فوق $1.00 بدون عزل مسار." },
+    { k: "جيميناي", d: "ترشيحات ومراجعة الذكاء الاصطناعي المدمجة مع الرادار." },
+    { k: "الزخم الرشيق", d: "اختراق سريع بسيولة وحجم تداول مرتفع وفوق VWAP." },
+    { k: "الانفجار والشرارة والطرح", d: "قفزات مفاجئة أو طروحات جديدة مع حذر من التخفيف." },
+    { k: "ارتكاز VCP الصاعد", d: "تضييق تذبذب وتجميع قبل محاولة الاختراق." }
+  ];
 
-  function addFilterNotes(){
+  function renderClearLegend(){
+    var old = document.getElementById("v695Legend");
+    if(old) old.remove();
+
     var bar = Array.from(document.querySelectorAll("div, section")).find(function(el){
       var t = (el.textContent || "");
       return t.indexOf("الكل") !== -1 && t.indexOf("الزخم الرشيق") !== -1 && t.indexOf("ارتكاز VCP الصاعد") !== -1 && el.children.length <= 16;
     });
     if(!bar) return;
 
-    bar.querySelectorAll("button, a").forEach(function(btn){
-      var txt = (btn.textContent || "").replace(/\s+/g, " ").trim();
-      Object.keys(NOTES).forEach(function(k){
-        if(txt.indexOf(k) !== -1){
-          btn.setAttribute("title", k + ": " + NOTES[k]);
-        }
-      });
-    });
-
-    if(!document.getElementById("v695Legend")){
-      var leg = document.createElement("div");
-      leg.id = "v695Legend";
-      leg.className = "v695-legend";
-      leg.innerHTML = Object.keys(NOTES).map(function(k){
-        return '<span><b>' + k + ':</b> ' + NOTES[k] + '</span>';
-      }).join(" • ");
-      bar.insertAdjacentElement("afterend", leg);
+    var grid = document.getElementById("v696Legend");
+    if(!grid){
+      grid = document.createElement("div");
+      grid.id = "v696Legend";
+      grid.className = "v696-grid";
+      grid.innerHTML = ITEMS.map(function(it){
+        return '<div class="v696-item"><span class="v696-title">' + it.k + '</span><span class="v696-desc">' + it.d + '</span></div>';
+      }).join("");
+      bar.insertAdjacentElement("afterend", grid);
     }
   }
 
   if(document.readyState === "loading"){
-    document.addEventListener("DOMContentLoaded", function(){ addFilterNotes(); setTimeout(addFilterNotes, 400); });
+    document.addEventListener("DOMContentLoaded", function(){ renderClearLegend(); setTimeout(renderClearLegend, 400); });
   } else {
-    addFilterNotes(); setTimeout(addFilterNotes, 400);
+    renderClearLegend(); setTimeout(renderClearLegend, 400);
   }
 })();
 </script>
-<!-- [/V6.9.5_FILTER_NOTES] -->
+<!-- [/V6.9.6_CLEAR_LEGEND] -->
 </body>
 </html>
