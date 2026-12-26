@@ -7,21 +7,21 @@
   },
   "date": "2026-12-26",
   "ny_date": "2026-12-26",
-  "updated_at": "2026-12-26 | 01:51:15 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
-  "updated_ts": 1798282279,
+  "updated_at": "2026-12-26 | 02:06:19 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "updated_ts": 1798283202,
   "stale_warn_after_sec": 600,
   "session_code": "closed",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "source_health": {
     "finviz_elite": {
       "status": "ok",
-      "ok": 7,
+      "ok": 10,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
       "status": "ok",
-      "ok": 2,
+      "ok": 4,
       "err": 0,
       "last_error": ""
     },
@@ -58,7 +58,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "01:51:19 PM",
+    "updated_at": "02:06:23 PM",
     "session_code": "closed",
     "source": "Finviz Elite + TradingView Live",
     "bullish": [
@@ -8032,7 +8032,7 @@
   ],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.2",
-    "updated_at": "2026-12-26 | 01:51:15 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+    "updated_at": "2026-12-26 | 02:06:19 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -8058,13 +8058,13 @@
     "source_health": {
       "finviz_elite": {
         "status": "ok",
-        "ok": 7,
+        "ok": 10,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
         "status": "ok",
-        "ok": 2,
+        "ok": 4,
         "err": 0,
         "last_error": ""
       },
@@ -8188,6 +8188,56 @@
     "near_misses": []
   },
   "news": [
+    {
+      "symbol": "ANT",
+      "exchange": "NASDAQ",
+      "title": "هل اشترت شركة Anthropic بسعر الاكتتاب العام الأولي البالغ 83 دولارًا؟ إليك ما تعتقد وول ستريت أن قيمة أسهم الذكاء الاصطناعي ستكون ذات قيمة بحلول نهاية عام 2027.",
+      "title_en": "Bought Anthropic at Its $83 IPO Price? Here's What Wall Street Thinks the AI Stock Will Be Worth by the End of 2027.",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-26 | 01:28 PM",
+      "link": "https://www.fool.com/investing/2026/12/26/bought-anthropic-at-its-usd83-ipo-price-here-s-what-wall-street-thinks-the-ai-stock-will-be-worth-by-the-end-of-2027/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "NVDA",
+      "exchange": "NASDAQ",
+      "title": "سهم Nvidia: محللو وول ستريت يخفضون أهداف الأسعار. وقت البيع؟",
+      "title_en": "Nvidia Stock: Wall Street Analysts Are Cutting Price Targets. Time to Sell?",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-26 | 01:12 PM",
+      "link": "https://www.fool.com/investing/2026/12/26/nvidia-stock-wall-street-analysts-cut-price-targets-sell/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "WMT",
+      "exchange": "NASDAQ",
+      "title": "Walmart هي إحدى الشركات العشرة الأوائل القابضة في صندوق Vanguard’s Value ETF. هل لا يزال السهم ذا قيمة؟",
+      "title_en": "Walmart Is a Top-10 Holding in Vanguard's Value ETF. Is the Stock Still a Value?",
+      "sentiment": "negative",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-26 | 01:05 PM",
+      "link": "https://www.fool.com/investing/2026/12/26/walmart-is-a-top-10-holding-in-vanguards-value-etf-is-the-stock-still-a-value/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "NVDA",
+      "exchange": "NASDAQ",
+      "title": "هل يجب أن تنسى Nvidia وتشتري أسهم أشباه الموصلات الأخرى ذات الذكاء الاصطناعي بدلاً من ذلك؟",
+      "title_en": "Should You Forget Nvidia and Buy This Other AI Semiconductor Stock Instead?",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-26 | 01:02 PM",
+      "link": "https://www.fool.com/investing/2026/12/26/should-you-forget-nvidia-and-buy-this-other-ai-semiconductor-stocks-instead/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "VRTX",
+      "exchange": "NASDAQ",
+      "title": "قائمة أمنيات وول ستريت لعام 2027: 3 أسهم للرعاية الصحية تستحق الكشف عنها الآن",
+      "title_en": "Wall Street's 2027 Wish List: 3 Healthcare Stocks Worth Unwrapping Now",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-26 | 01:02 PM",
+      "link": "https://www.fool.com/investing/2026/12/26/wall-street-s-2027-wish-list-3-healthcare-stocks-worth-unwrapping-now/?source=iedfolrf0000001"
+    },
     {
       "symbol": "ANT",
       "exchange": "NASDAQ",
@@ -8387,56 +8437,6 @@
       "publisher": "GlobeNewswire Inc.",
       "published_at": "2026-12-26 | 02:40 AM",
       "link": "https://www.globenewswire.com/news-release/2026/12/25/3427456/673/en/tenx-important-deadline-rosen-a-global-and-leading-law-firm-encourages-tenax-therapeutics-inc-investors-to-secure-counsel-before-important-december-28-deadline-in-securities-class-.html"
-    },
-    {
-      "symbol": "RSP",
-      "exchange": "",
-      "title": "تلقى صندوق S&P 500 ETF ذو الوزن المتساوي 16.5 مليار دولار من أموال المستثمرين الجديدة في عام 2026. هل يجب عليك شرائه في عام 2027؟",
-      "title_en": "This Equal-Weight S&P 500 ETF Received $16.5 Billion of New Investor Money in 2026. Should You Buy It in 2027?",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-26 | 02:30 AM",
-      "link": "https://www.fool.com/investing/2026/12/25/this-equal-weight-s-and-p-500-etf-received-usd16-5-billion-of-new-investor-money-in-2026-should-you-buy-it-in-2027/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "ANGI",
-      "exchange": "NASDAQ",
-      "title": "حجم سوق الخدمات اليدوية سيصل إلى 3.30 مليار دولار أمريكي بحلول عام 2033، وسينمو بمعدل نمو سنوي مركب قدره 10.23% نتيجة الطلب المتزايد على الصيانة والإصلاح المنزلي المريح - أبحاث السوق المعتمدة",
-      "title_en": "Handyman Services Market Size to Reach USD 3.30 Billion by 2033, Growing at a 10.23% CAGR on Rising Demand for Convenient Home Maintenance and Repair - Verified Market Research®",
-      "sentiment": "positive",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-26 | 02:22 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/25/3427455/0/en/handyman-services-market-size-to-reach-usd-3-30-billion-by-2033-growing-at-a-10-23-cagr-on-rising-demand-for-convenient-home-maintenance-and-repair-verified-market-research.html"
-    },
-    {
-      "symbol": "AGNC",
-      "exchange": "",
-      "title": "سيدفع مبلغ 10000 دولار أمريكي من أسهم AGNC حوالي 1767 دولارًا أمريكيًا في عام 2027 إذا احتفظت بأرباح بقيمة 0.12 دولار أمريكي",
-      "title_en": "$10,000 in AGNC Stock Would Pay About $1,767 in 2027 if Its $0.12 Dividend Holds",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-26 | 02:02 AM",
-      "link": "https://www.fool.com/investing/2026/12/25/usd10000-agnc-stock-pay-usd1767-in-2027-if-12-cent-per-share-dividend-holds/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "VKTX",
-      "exchange": "NASDAQ",
-      "title": "ليس إيلي ليلي. ليس نوفو نورديسك. قد يكون هذا هو الفائز الأكبر في الموجة القادمة من أدوية السمنة",
-      "title_en": "Not Eli Lilly. Not Novo Nordisk. This Could Be the Biggest Winner of the Next Wave of Obesity Drugs",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-26 | 01:45 AM",
-      "link": "https://www.fool.com/investing/2026/12/25/not-eli-lilly-not-novo-nordisk-this-could-be-the-biggest-winner-of-the-next-wave-of-obesity-drugs/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "NEE",
-      "exchange": "NYSE",
-      "title": "إليك ما ستدفعه لك شركة NextEra Energy بقيمة 10000 دولار أمريكي على شكل أرباح في عام 2027",
-      "title_en": "Here's What $10,000 in NextEra Energy Would Pay You in Dividends in 2027",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-26 | 01:30 AM",
-      "link": "https://www.fool.com/investing/2026/12/25/heres-what-10000-in-nextera-energy-would-pay-you-in-dividends-in-2027/?source=iedfolrf0000001"
     }
   ],
   "ipos": [
