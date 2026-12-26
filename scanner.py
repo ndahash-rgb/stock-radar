@@ -1,4 +1,4 @@
-# Stock Radar Scanner v6.6 — Telemetry, MAE (min_pct), Rejected-Outcome Archive, Source Health & Self-Test Edition (Incremental Trade Accounting, NYSE/Nasdaq Holiday Calendar, Atomic I/O & Daily Cache)
+# Stock Radar Scanner v6.8 — Telemetry, MAE (min_pct), Rejected-Outcome Archive, Source Health & Self-Test Edition (Incremental Trade Accounting, NYSE/Nasdaq Holiday Calendar, Atomic I/O & Daily Cache)
 import os
 import re
 import io
@@ -106,6 +106,13 @@ try:
 except Exception:
     _fvz_engine = None
 # [/V6.6_FINVIZ_EXPLOSION]
+# [V6.8_REGIME_TIMESTOP]
+try:
+    import regime_timestop_v68 as _regime_v68
+    _regime_v68.start_regime_timestop_daemon()
+except Exception:
+    _regime_v68 = None
+# [/V6.8_REGIME_TIMESTOP]
 from urllib.parse import quote
 from datetime import datetime, timezone, timedelta
 from zoneinfo import ZoneInfo
@@ -153,8 +160,8 @@ KSA_TZ = timezone(timedelta(hours=3))
 NY_TZ = ZoneInfo("America/New_York")
 
 PERF_START_DATE = "2026-12-21"  # بدء السجل المحاسبي النظيف v4.8 من أول جلسة تداول (الاثنين 2026-12-21) لعزل الحسابات القديمة
-CURRENT_ACCT_VERSION = "v6.6"   # وسم المحاسبة المتحفظة + طبقة الرصد والأرشفة (MAE & Rejected Outcomes)
-ACCEPTED_ACCT_VERSIONS = {"v5.1", "v6.6"}
+CURRENT_ACCT_VERSION = "v6.8"   # وسم المحاسبة المتحفظة + طبقة الرصد والأرشفة (MAE & Rejected Outcomes)
+ACCEPTED_ACCT_VERSIONS = {"v5.1", "v6.8"}
 LOGS_DIR = "logs"
 STALE_DATA_WARN_SEC = int(os.getenv("STALE_DATA_WARN_SEC", "600"))  # متوافق مع مزامنة GitHub Pages كل 7 دقائق (420ث + هامش بناء)
 
@@ -6283,7 +6290,7 @@ def _active_stop_for_state(levels, st):
 
 def _step_price_bar(bo, bh, bl, bc, levels, st, allow_tier_arming=True):
     """
-    محرك معالجة الشموع المتحفظ المعتمد بعد تدقيق Claude + Codex (v6.6):
+    محرك معالجة الشموع المتحفظ المعتمد بعد تدقيق Claude + Codex (v6.8):
     1) تنفيذ أوامر الوقف بواقعية الفجوات السعرية: exit_px = min(bar_open, active_stop).
     2) تسجيل أسوأ هبوط بعد الدخول (trough_price -> min_pct / MAE) بجانب أعلى قمة (peak_price -> max_pct / MFE).
     3) تسليح الوقف المتحرك للشموع التالية فقط، وعدم تلويث الحالة بالشمعة الجارية غير المكتملة.
@@ -8137,7 +8144,7 @@ def fetch_ai_challenger_picks(session, prev_ai_stocks, ai_history, ny_today_str,
     if not valid_items:
         funnel_counts["selected_count"] = len(kept_prev[:max_open_slots])
         _LAST_GEMINI_REFERENCE = {
-            "engine_version": "Gemini Triple-Sniper v6.6",
+            "engine_version": "Gemini Triple-Sniper v6.8",
             "funnel": funnel_counts,
             "decision_ledger": decision_ledger,
             "universe_rows": [],
@@ -8305,7 +8312,7 @@ def fetch_ai_challenger_picks(session, prev_ai_stocks, ai_history, ny_today_str,
                 decision_ledger[sym] = f"❌ {r_det}"
                 rejected_candidates_meta.append(audit_info)
         except Exception as e:
-            print(f"[GEMINI SNIPER v6.6] Eval error ({sym}): {e}")
+            print(f"[GEMINI SNIPER v6.8] Eval error ({sym}): {e}")
             _bump_reject("eval_exception")
             decision_ledger[sym] = f"⚠️ خطأ فحص فرعي: {e}"
             continue
@@ -8377,7 +8384,7 @@ def fetch_ai_challenger_picks(session, prev_ai_stocks, ai_history, ny_today_str,
 
     funnel_counts["selected_count"] = len(final_ai)
     _LAST_GEMINI_REFERENCE = {
-        "engine_version": "Gemini Triple-Sniper v6.6",
+        "engine_version": "Gemini Triple-Sniper v6.8",
         "funnel": funnel_counts,
         "decision_ledger": decision_ledger,
         "reason_code_ledger": reason_code_ledger,
@@ -8385,7 +8392,7 @@ def fetch_ai_challenger_picks(session, prev_ai_stocks, ai_history, ny_today_str,
         "universe_rows": universe_snapshot_rows,
         "near_misses": near_misses
     }
-    print(f"[GEMINI SNIPER v6.6] Selected {len(final_ai)} elite picks (Qualified: {len(ai_qualified)} | Shortlist: {len(ai_top_slice)} | Open seats before: {remaining_bullets})")
+    print(f"[GEMINI SNIPER v6.8] Selected {len(final_ai)} elite picks (Qualified: {len(ai_qualified)} | Shortlist: {len(ai_top_slice)} | Open seats before: {remaining_bullets})")
     return final_ai
 
 
@@ -8401,7 +8408,7 @@ def _append_jsonl_safe(filepath, record_obj):
 
 def update_candidate_outcome_telemetry(session, user_stocks, ai_stocks, history, ai_history, ny_today_str, now_ts=None, price_lookup_override=None):
     """
-    محرك القياس العلمي للميزة الحقيقية (v6.6 — Claude Point #1):
+    محرك القياس العلمي للميزة الحقيقية (v6.8 — Claude Point #1):
     1) يحفظ كل المرشحين (المختارين في مساراتك، المختارين في جيميناي، المرفوضين مع رمز الفلتر، ومرجع أعلى RVOL البسيط) في logs/candidates_YYYY-MM-DD.jsonl.
     2) يقيس عائد كل سهم بعد 15 و30 و60 دقيقة من لحظة رصده (بما في ذلك سحب أسعار الأسهم المرفوضة التي خرجت من قائمة الرابحين لمنع انحياز البقاء).
     3) يبني ملخص edge_telemetry الحي لعرضه في تبويب «مرجع جيميناي» ومقارنة فئات الدرجة (75-80 / 80-85 / 85+).
@@ -8716,7 +8723,7 @@ def build_gemini_reference_report(session, user_stocks, ai_stocks, updated_str, 
         })
 
     return {
-        "engine_version": ref_raw.get("engine_version", "Gemini Triple-Sniper v6.6"),
+        "engine_version": ref_raw.get("engine_version", "Gemini Triple-Sniper v6.8"),
         "updated_at": updated_str,
         "session_code": session.get("code", "regular"),
         "calibration_meta": {
@@ -8797,7 +8804,7 @@ def run_scan_cycle(include_slow_tabs=True, prev_data_override=None):
         ai_stocks = []
         upgrade_alerts = []
         _LAST_GEMINI_REFERENCE.update({
-            "engine_version": "Gemini Triple-Sniper v6.6",
+            "engine_version": "Gemini Triple-Sniper v6.8",
             "funnel": {
                 "universe_total": 0,
                 "in_price_and_gain_window": 0,
@@ -9008,7 +9015,7 @@ def run_builtin_self_tests():
     assert estimate_roundtrip_slippage_pct(0.75) == 1.6
     assert estimate_roundtrip_slippage_pct(2.00) == 0.9
     assert estimate_roundtrip_slippage_pct(4.20) == 0.5
-    print("✅ [SELF-TEST] All v6.6 accounting, gap-slippage, MAE, Dec 24/25 schedule & hardening tests passed!")
+    print("✅ [SELF-TEST] All v6.8 accounting, gap-slippage, MAE, Dec 24/25 schedule & hardening tests passed!")
     return True
 
 
@@ -9024,7 +9031,7 @@ def build_clean_slate_payload():
 
     _LAST_GEMINI_REFERENCE.clear()
     _LAST_GEMINI_REFERENCE.update({
-        "engine_version": "Gemini Triple-Sniper v6.6",
+        "engine_version": "Gemini Triple-Sniper v6.8",
         "funnel": {
             "universe_total": 0,
             "in_price_and_gain_window": 0,
