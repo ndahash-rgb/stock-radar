@@ -451,6 +451,28 @@ def check_front_side_and_trigger(price, bars, card):
     return _check("front_side", label, PASS, f"واجهة أمامية فوق EMA20 ({ema20:.4g}) وزناد مفعل")
 
 
+import wire_shield as _ws_v61
+
+def check_wire_shield(price, bars, card):
+    label = "درع الوكالات اللحظي (GlobeNewswire / PR Newswire)"
+    sym = ""
+    if isinstance(card, dict):
+        sym = card.get("symbol") or card.get("ticker") or ""
+    is_tox, tox, cat, spl = _ws_v61.check_ticker_wire(sym)
+    if is_tox and tox:
+        if isinstance(card, dict):
+            card["wire_toxic"] = tox.get("title", "")
+            card["reject_reason_code"] = "sec_toxic_filing"
+        return _check("wire_shield", label, FAIL, f"حظر طرح/تخفيف فوري ({tox.get('source')}): {tox.get('match')}")
+    if isinstance(card, dict):
+        if cat:
+            card["wire_catalyst"] = f"{cat.get('source')}: {cat.get('title', '')[:120]}"
+        if spl:
+            card["wire_reverse_split_watch"] = f"{spl.get('match')} ({spl.get('ts')})"
+    note = f"محفز حي: {cat.get('match')}" if cat else "سليم من أخبار الطروحات اللحظية"
+    return _check("wire_shield", label, PASS, note)
+
+
 def check_vwap(price, bars, card):
     limit = 14.0 if card.get("is_ipo_today") else (
         sc.MAX_EXPLOSION_VWAP_EXT_PCT if card.get("is_explosion_squeeze") else sc.MAX_VWAP_EXTENSION_PCT)
@@ -713,6 +735,7 @@ def _is_rejecting(c):
 def _v6_checks(card, scode, bars, fs):
     """مولّد من الأرخص للأغلى، حتى يتوقف apply_filters_v6 عند أول رفض"""
     sym, price, ipo = card["symbol"], card["price"], bool(card.get("is_ipo_today"))
+    yield check_wire_shield(price, bars, card)
     yield check_vwap(price, bars, card)
     yield check_front_side_and_trigger(price, bars, card)
     yield check_extended_top(price, bars)
