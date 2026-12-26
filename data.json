@@ -6,22 +6,22 @@
     "above_3_usd_pct": 0.5
   },
   "date": "2026-12-26",
-  "ny_date": "2026-12-25",
-  "updated_at": "2026-12-26 | 07:46:23 AM بتوقيت السعودية (السوق مغلق (عطلة رسمية للسوق الأمريكي) • بث لحظي ⚡)",
-  "updated_ts": 1798260386,
+  "ny_date": "2026-12-26",
+  "updated_at": "2026-12-26 | 08:01:26 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "updated_ts": 1798261314,
   "stale_warn_after_sec": 600,
   "session_code": "closed",
-  "session": "السوق مغلق (عطلة رسمية للسوق الأمريكي)",
+  "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "source_health": {
     "finviz_elite": {
       "status": "ok",
-      "ok": 7,
+      "ok": 10,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
       "status": "ok",
-      "ok": 2,
+      "ok": 4,
       "err": 0,
       "last_error": ""
     },
@@ -58,7 +58,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "07:46:26 AM",
+    "updated_at": "08:01:30 AM",
     "session_code": "closed",
     "source": "Finviz Elite + TradingView Live",
     "bullish": [
@@ -8032,7 +8032,7 @@
   ],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.2",
-    "updated_at": "2026-12-26 | 07:46:23 AM بتوقيت السعودية (السوق مغلق (عطلة رسمية للسوق الأمريكي) • بث لحظي ⚡)",
+    "updated_at": "2026-12-26 | 08:01:26 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -8058,13 +8058,13 @@
     "source_health": {
       "finviz_elite": {
         "status": "ok",
-        "ok": 7,
+        "ok": 10,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
         "status": "ok",
-        "ok": 2,
+        "ok": 4,
         "err": 0,
         "last_error": ""
       },
@@ -8100,7 +8100,7 @@
       }
     },
     "edge_telemetry": {
-      "log_file": "logs/candidates_2026-12-25.jsonl",
+      "log_file": "logs/candidates_2026-12-26.jsonl",
       "total_tracked_today": 0,
       "naive_top_rvol_now": null,
       "cohorts": [
@@ -8188,6 +8188,46 @@
     "near_misses": []
   },
   "news": [
+    {
+      "symbol": "CRAUY",
+      "exchange": "",
+      "title": "تقدم LEPAS CARE خدمات تلبي احتياجات العملاء في جنوب شرق آسيا",
+      "title_en": "LEPAS CARE Hadirkan Layanan Sesuai Kebutuhan Pelanggan di Asia Tenggara",
+      "sentiment": "positive",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-26 | 07:46 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/26/3427471/0/id/lepas-care-hadirkan-layanan-sesuai-kebutuhan-pelanggan-di-asia-tenggara.html"
+    },
+    {
+      "symbol": "CRAUY",
+      "exchange": "",
+      "title": "LEPAS CARE تقدم لك المساعدة في الحصول على أفضل النتائج في هذا الشأن",
+      "title_en": "LEPAS CARE mang đến các dịch vụ phù hợp với nhu cầu tại Đông Nam Á",
+      "sentiment": "positive",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-26 | 07:46 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/26/3427471/0/vi/lepas-care-mang-%C4%91%E1%BA%BFn-c%C3%A1c-d%E1%BB%8Bch-v%E1%BB%A5-ph%C3%B9-h%E1%BB%A3p-v%E1%BB%9Bi-nhu-c%E1%BA%A7u-t%E1%BA%A1i-%C4%91%C3%B4ng-nam-%C3%A1.html"
+    },
+    {
+      "symbol": "CRAUY",
+      "exchange": "",
+      "title": "ليباس كير المزيد من التفاصيل هذا هو المكان المناسب لك",
+      "title_en": "LEPAS CARE ชูบริการที่ตอบโจทย์ตลาดท้องถิ่นในเอเชียตะวันออกเฉียงใต้",
+      "sentiment": "positive",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-26 | 07:46 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/26/3427471/0/th/lepas-care-%E0%B8%8A%E0%B8%B9%E0%B8%9A%E0%B8%A3%E0%B8%B4%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%95%E0%B8%AD%E0%B8%9A%E0%B9%82%E0%B8%88%E0%B8%97%E0%B8%A2%E0%B9%8C%E0%B8%95%E0%B8%A5%E0%B8%B2%E0%B8%94%E0%B8%97%E0%B9%89%E0%B8%AD%E0%B8%87%E0%B8%96%E0%B8%B4%E0%B9%88%E0%B8%99%E0%B9%83%E0%B8%99%E0%B9%80%E0%B8%AD%E0%B9%80%E0%B8%8A%E0%B8%B5%E0%B8%A2%E0%B8%95%E0%B8%B0%E0%B8%A7%E0%B8%B1%E0%B8%99%E0%B8%AD%E0%B8%AD%E0%B8%81%E0%B9%80%E0%B8%89%E0%B8%B5%E0%B8%A2%E0%B8%87%E0%B9%83%E0%B8%95%E0%B9%89.html"
+    },
+    {
+      "symbol": "CRAUY",
+      "exchange": "",
+      "title": "LEPAS CARE تقدم خدمات مخصصة إلى جنوب شرق آسيا",
+      "title_en": "LEPAS CARE Membawa Perkhidmatan yang Disesuaikan ke Asia Tenggara",
+      "sentiment": "positive",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-26 | 07:46 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/26/3427471/0/ms/lepas-care-membawa-perkhidmatan-yang-disesuaikan-ke-asia-tenggara.html"
+    },
     {
       "symbol": "GLW",
       "exchange": "",
@@ -8397,46 +8437,6 @@
       "publisher": "The Motley Fool",
       "published_at": "2026-12-26 | 12:16 AM",
       "link": "https://www.fool.com/investing/2026/12/25/campbell-s-cut-its-dividend-by-36-to-pay-down-debt-is-the-stock-worth-buying-with-the-smaller-payout/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "DIS",
-      "exchange": "NYSE",
-      "title": "أسهم ديزني: شراء أو بيع أو الاحتفاظ بها في عام 2027؟",
-      "title_en": "Disney Stock: Buy, Sell, or Hold in 2027?",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-26 | 12:16 AM",
-      "link": "https://www.fool.com/investing/2026/12/25/disney-stock-buy-sell-or-hold-in-2027/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "IVA",
-      "exchange": "NASDAQ",
-      "title": "إشعار تحقيق IVA: يتم إخطار المستثمرين في Inventiva S.A. بالتحقيق المعلق في الأوراق المالية - اتصل بقانون BFA إذا تعرضت لخسائر",
-      "title_en": "IVA Investigation Notice: Inventiva S.A. Investors are Notified of the Pending Securities Investigation – Contact BFA Law if You Suffered Losses",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-26 | 12:07 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/25/3427442/0/en/iva-investigation-notice-inventiva-s-a-investors-are-notified-of-the-pending-securities-investigation-contact-bfa-law-if-you-suffered-losses.html"
-    },
-    {
-      "symbol": "CACC",
-      "exchange": "",
-      "title": "إشعار المساهمين في CACC: يتم إخطار المساهمين في قبول الائتمان بالتحقيق المعلق في مجلس الإدارة بعد تسوية بقيمة 700 مليون دولار مع AGs - اتصل بقانون منتدى بواو الاسيوى إذا كنت",
-      "title_en": "CACC Shareholder Notice: Credit Acceptance Shareholders are Notified of the Pending Investigation into the Board after $700 Million Settlement with AGs – Contact BFA Law if You",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-26 | 12:07 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/25/3427439/0/en/cacc-shareholder-notice-credit-acceptance-shareholders-are-notified-of-the-pending-investigation-into-the-board-after-700-million-settlement-with-ags-contact-bfa-law-if-you.html"
-    },
-    {
-      "symbol": "KGC",
-      "exchange": "",
-      "title": "إشعار فئة KGC: تم إخطار مستثمري Kinross Gold بالدعوى الجماعية للاحتيال في الأوراق المالية المعلقة والموعد النهائي القادم في 5 يناير - اتصل بقانون منتدى بواو الاسيوى إذا تعرضت لخسائر",
-      "title_en": "KGC Class Notice: Kinross Gold Investors are Notified of the Pending Securities Fraud Class Action and Upcoming January 5 Deadline – Contact BFA Law if You Suffered Losses",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-26 | 12:07 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/25/3427443/0/en/kgc-class-notice-kinross-gold-investors-are-notified-of-the-pending-securities-fraud-class-action-and-upcoming-january-5-deadline-contact-bfa-law-if-you-suffered-losses.html"
     }
   ],
   "ipos": [
