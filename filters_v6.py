@@ -392,6 +392,65 @@ def session_vwap(bars):
     return sum((b.get("vw") or (b["high"] + b["low"] + b["close"]) / 3) * b["volume"] for b in bars) / vol
 
 
+def _extract_ohlc_v61(bars):
+    if bars is None:
+        return []
+    recs = bars.to_dict("records") if hasattr(bars, "to_dict") else (bars if isinstance(bars, (list, tuple)) else [])
+    out = []
+    for b in recs:
+        if isinstance(b, dict):
+            o = _num(b.get("open") if "open" in b else b.get("Open", b.get("o")))
+            h = _num(b.get("high") if "high" in b else b.get("High", b.get("h")))
+            l = _num(b.get("low") if "low" in b else b.get("Low", b.get("l")))
+            c = _num(b.get("close") if "close" in b else b.get("Close", b.get("c")))
+            if c and h and l:
+                out.append((o or c, h, l, c))
+    return out
+
+
+def _ema_series_v61(vals, span):
+    k = 2.0 / (span + 1.0)
+    ema = vals[0]
+    out = [ema]
+    for v in vals[1:]:
+        ema = v * k + ema * (1.0 - k)
+        out.append(ema)
+    return out
+
+
+def check_front_side_and_trigger(price, bars, card):
+    label = "الواجهة الأمامية وزناد 5د (EMA20 + MACD + اختراق)"
+    ohlc = _extract_ohlc_v61(bars)
+    if not price or len(ohlc) < 20:
+        return _check("front_side", label, UNKNOWN, "شموع 5د أقل من 20 لحساب EMA20/MACD")
+    closes = [x[3] for x in ohlc[:-1]] + [float(price)]
+    ema20 = _ema_series_v61(closes, 20)[-1]
+    if float(price) < ema20 * 0.998:
+        return _check("front_side", label, FAIL, f"جانب خلفي: السعر {price:g} تحت EMA20 ({ema20:.4g})")
+    if len(closes) >= 26:
+        ema12 = _ema_series_v61(closes, 12)
+        ema26 = _ema_series_v61(closes, 26)
+        macd_line = [a - b for a, b in zip(ema12, ema26)]
+        sig_line = _ema_series_v61(macd_line, 9)
+        if macd_line[-1] < sig_line[-1]:
+            return _check("front_side", label, FAIL, f"زخم سلبي: MACD ({macd_line[-1]:.4f}) < Signal ({sig_line[-1]:.4f})")
+    _, last_h, last_l, _ = ohlc[-1]
+    cur_h = max(last_h, float(price))
+    cur_l = min(last_l, float(price))
+    rng = cur_h - cur_l
+    if rng > cur_l * 0.015:
+        pos = (float(price) - cur_l) / rng
+        upper_wick = (cur_h - float(price)) / rng
+        if pos < 0.50 or upper_wick > 0.55:
+            return _check("front_side", label, FAIL, f"ضعف إغلاق الشمعة أو ذيل قمة بيعي ({pos*100:.0f}%)")
+    recent = ohlc[-5:-1]
+    pullback_highs = [h for (o, h, l, c) in recent if c <= o]
+    ref_high = min(pullback_highs[-2:]) if pullback_highs else ohlc[-2][1]
+    if float(price) < ref_high * 0.998:
+        return _check("front_side", label, FAIL, f"لم يتفعل زناد الاختراق فوق ({ref_high:.4g})")
+    return _check("front_side", label, PASS, f"واجهة أمامية فوق EMA20 ({ema20:.4g}) وزناد مفعل")
+
+
 def check_vwap(price, bars, card):
     limit = 14.0 if card.get("is_ipo_today") else (
         sc.MAX_EXPLOSION_VWAP_EXT_PCT if card.get("is_explosion_squeeze") else sc.MAX_VWAP_EXTENSION_PCT)
@@ -400,7 +459,9 @@ def check_vwap(price, bars, card):
     if not vwap or not price:
         return _check("vwap", label, UNKNOWN, "لا يوجد حجم كافٍ لحساب VWAP")
     dist = (price / vwap - 1) * 100
-    ok = MIN_VWAP_DIST_PCT <= dist <= limit
+    if isinstance(card, dict):
+        card["vwap_dist_pct"] = round(dist, 2)
+    ok = 0.0 <= dist <= 5.5
     return _check("vwap", label, PASS if ok else FAIL, f"{dist:+.1f}% (السعر {price:g}، VWAP {vwap:.4g})")
 
 
@@ -653,6 +714,7 @@ def _v6_checks(card, scode, bars, fs):
     """مولّد من الأرخص للأغلى، حتى يتوقف apply_filters_v6 عند أول رفض"""
     sym, price, ipo = card["symbol"], card["price"], bool(card.get("is_ipo_today"))
     yield check_vwap(price, bars, card)
+    yield check_front_side_and_trigger(price, bars, card)
     yield check_extended_top(price, bars)
     yield check_float(sym, card.get("track") or "momentum", fs, ipo)
     yield check_spread(sym, scode, price, bars)
