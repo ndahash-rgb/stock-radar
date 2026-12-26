@@ -1,5 +1,5 @@
 {
-  "acct_engine_version": "v6.5",
+  "acct_engine_version": "v6.6",
   "slippage_config": {
     "under_1_usd_pct": 1.6,
     "from_1_to_3_usd_pct": 0.9,
@@ -7,8 +7,8 @@
   },
   "date": "2026-12-26",
   "ny_date": "2026-12-26",
-  "updated_at": "2026-12-26 | 03:54:45 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
-  "updated_ts": 1798289721,
+  "updated_at": "2026-12-26 | 04:03:04 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "updated_ts": 1798290221,
   "stale_warn_after_sec": 600,
   "session_code": "closed",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
@@ -58,7 +58,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "03:54:49 PM",
+    "updated_at": "04:03:07 PM",
     "session_code": "closed",
     "source": "Finviz Elite + TradingView Live",
     "bullish": [
@@ -1390,8 +1390,8 @@
       }
     ]
   },
-  "challenge_started_ts": 1798289603,
-  "challenge_started_at": "2026-12-26 | 03:53 PM بتوقيت السعودية (بداية محاسبة v6.5 النظيفة)",
+  "challenge_started_ts": 1798290174,
+  "challenge_started_at": "2026-12-26 | 04:03 PM بتوقيت السعودية (بداية محاسبة v6.6 النظيفة)",
   "watched_tickers": [],
   "ipo_watch": [],
   "upgrade_alerts": [],
@@ -1400,8 +1400,8 @@
   "ai_stocks": [],
   "ai_history": [],
   "gemini_reference": {
-    "engine_version": "Gemini Triple-Sniper v6.5",
-    "updated_at": "2026-12-26 | 03:54:45 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+    "engine_version": "Gemini Triple-Sniper v6.6",
+    "updated_at": "2026-12-26 | 04:03:04 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$1.00 - $5.50",
@@ -1557,6 +1557,96 @@
     "near_misses": []
   },
   "news": [
+    {
+      "symbol": "VOYG",
+      "exchange": "NYSE",
+      "title": "منحت شركة Voyager Technologies مبلغ 160 مليون دولار لمهمة الهبوط على سطح القمر",
+      "title_en": "Voyager Technologies Awarded $160 Million For Lunar Lander Mission",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-26 | 03:52 PM",
+      "link": "https://www.fool.com/investing/2026/12/26/voyager-technologies-awarded-160-million-for-lunar-lander-mission/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "CAT",
+      "exchange": "NYSE",
+      "title": "شركة ROSEN، شركة محاماة مرموقة ورائدة، تشجع مستثمري شركة Caterpillar Inc. على الحصول على استشارة قبل الموعد النهائي المهم في الدعوى الجماعية للأوراق المالية - CAT",
+      "title_en": "ROSEN, A RANKED AND LEADING LAW FIRM, Encourages Caterpillar Inc. Investors to Secure Counsel Before Important Deadline in Securities Class Action - CAT",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-26 | 03:47 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/26/3427478/673/en/rosen-a-ranked-and-leading-law-firm-encourages-caterpillar-inc-investors-to-secure-counsel-before-important-deadline-in-securities-class-action-cat.html"
+    },
+    {
+      "symbol": "NVDA",
+      "exchange": "NASDAQ",
+      "title": "أخبار الإفطار: أكبر أخطائنا في عام 2026",
+      "title_en": "Breakfast News: Our Biggest Mistakes of 2026",
+      "sentiment": "negative",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-26 | 03:30 PM",
+      "link": "https://www.fool.com/investing/breakfast-news/2026/12/26/breakfast-news/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "GOOG",
+      "exchange": "NASDAQ",
+      "title": "إذا كانت قيمة كل من Anthropic وBroadcom تبلغ 2 تريليون دولار، فإن أسهم Alphabet تعد بمثابة شراء صارخ",
+      "title_en": "If Anthropic and Broadcom Are Both Worth $2 Trillion, Alphabet Stock Is a Screaming Buy",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-26 | 03:30 PM",
+      "link": "https://www.fool.com/investing/2026/12/26/if-anthropic-broadcom-both-worth-usd2-trillion-alphabet-stock-is-screaming-buy/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "CRAUY",
+      "exchange": "",
+      "title": "من فحوصات المصنع إلى أغطية الجسم بالكامل: كيف يتم تجهيز أول مركبات فريلاندر 8 الدولية لدولة الإمارات العربية المتحدة",
+      "title_en": "From Factory Checks to Full-Body Covers: How the First International FREELANDER 8 Vehicles Are Prepared for the UAE",
+      "sentiment": "positive",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-26 | 03:24 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/26/3427477/0/en/from-factory-checks-to-full-body-covers-how-the-first-international-freelander-8-vehicles-are-prepared-for-the-uae.html"
+    },
+    {
+      "symbol": "BBW",
+      "exchange": "NYSE",
+      "title": "الموعد النهائي لـ BUILD-A-BEAR: ROSEN، أول شركة إيداع، تشجع Build-A-Bear Workshop, Inc. المستثمرين الذين لديهم خسائر تزيد عن 100 ألف دولار أمريكي للحصول على المشورة قبل الموعد النهائي المهم في دعوى فئة الأوراق المالية التي رفعتها الشركة لأول مرة - BBW",
+      "title_en": "BUILD-A-BEAR DEADLINE: ROSEN, THE FIRST FILING FIRM, Encourages Build-A-Bear Workshop, Inc. Investors with Losses in Excess of $100K to Secure Counsel Before Important Deadline in Securities Class Action First Filed by the Firm - BBW",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-26 | 03:24 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/26/3427476/673/en/build-a-bear-deadline-rosen-the-first-filing-firm-encourages-build-a-bear-workshop-inc-investors-with-losses-in-excess-of-100k-to-secure-counsel-before-important-deadline-in-securi.html"
+    },
+    {
+      "symbol": "TGT",
+      "exchange": "",
+      "title": "إليك عدد الأسهم المستهدفة التي تحتاجها مقابل 1000 دولار أمريكي من الأرباح السنوية",
+      "title_en": "Here's How Many Shares of Target You'd Need for $1,000 in Yearly Dividends",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-26 | 03:16 PM",
+      "link": "https://www.fool.com/investing/2026/12/26/heres-how-many-shares-of-target-youd-need-for-1000-in-yearly-dividends/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "PTLO",
+      "exchange": "NASDAQ",
+      "title": "الموعد النهائي لبورتيلو: روزن، مستشار المستثمرين المهرة، يشجع مستثمري شركة Portillo على الحصول على المشورة قبل الموعد النهائي المهم في دعوى جماعية للأوراق المالية - PTLO",
+      "title_en": "PORTILLO’S DEADLINE: ROSEN, SKILLED INVESTOR COUNSEL, Encourages Portillo’s Inc. Investors to Secure Counsel Before Important Deadline in Securities Class Action – PTLO",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-26 | 03:14 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/26/3427475/673/en/portillo-s-deadline-rosen-skilled-investor-counsel-encourages-portillo-s-inc-investors-to-secure-counsel-before-important-deadline-in-securities-class-action-ptlo.html"
+    },
+    {
+      "symbol": "LMT",
+      "exchange": "",
+      "title": "هل ستدفع مبيعات 9X مقابل مخزون دفاعي؟ لأن شركة الأسهم الخاصة هذه فعلت ذلك للتو.",
+      "title_en": "Would You Pay 9X Sales for a Defense Stock? Because This Private Equity Firm Just Did.",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-26 | 03:07 PM",
+      "link": "https://www.fool.com/investing/2026/12/26/would-you-pay-9x-sales-for-a-defense-stock-because-this-private-equity-firm-just-did/?source=iedfolrf0000001"
+    },
     {
       "symbol": "NVDA",
       "exchange": "NASDAQ",
@@ -1716,96 +1806,6 @@
       "publisher": "The Motley Fool",
       "published_at": "2026-12-26 | 11:14 AM",
       "link": "https://www.fool.com/earnings/takeaways/2026/12/26/3-key-takeaways-investors-should-know-about-gen-restaurant-group/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "IQMX",
-      "exchange": "",
-      "title": "3 نقاط أساسية يجب أن يعرفها المستثمرون عن مخزون أجهزة الكمبيوتر الكمومية من شركة IQM",
-      "title_en": "3 Key Takeaways Investors Should Know About IQM Quantum Computers Stock",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-26 | 10:43 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/26/3-key-takeaways-investors-should-know-about-iqm-quantum-computers-stock/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "PG",
-      "exchange": "NYSE",
-      "title": "أفضل 4 أسهم يمكنك الاحتفاظ بها إذا أصبح السوق قاسيًا في عام 2027",
-      "title_en": "The 4 Best Stocks to Hold If the Market Gets Rough in 2027",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-26 | 10:26 AM",
-      "link": "https://www.fool.com/investing/2026/12/26/the-4-best-stocks-to-hold-if-the-market-gets-rough-in-2027/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "GOOG",
-      "exchange": "NASDAQ",
-      "title": "انخفض سهم Alphabet بنحو 27% عن سجله القياسي. هذا هو المكان الذي أعتقد أنه سيكون فيه خلال 3 سنوات.",
-      "title_en": "Alphabet Stock Is Down About 27% From Its Record. Here's Where I Think It Will Be in 3 Years.",
-      "sentiment": "negative",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-26 | 08:24 AM",
-      "link": "https://www.fool.com/investing/2026/12/26/alphabet-stock-is-down-about-27-from-its-record-here-s-where-i-think-it-will-be-in-3-years/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "WMT",
-      "exchange": "NASDAQ",
-      "title": "تبلغ تكلفة أسهم Walmart حوالي 3 أضعاف تكلفة أسهم Nvidia مقابل كل دولار من الأرباح. إليك ما أعتقد أنه يستحق.",
-      "title_en": "Walmart Stock Costs About 3 Times as Much as Nvidia's for Every Dollar of Profit. Here's What I Think It's Worth.",
-      "sentiment": "negative",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-26 | 08:04 AM",
-      "link": "https://www.fool.com/investing/2026/12/26/walmart-stock-costs-about-3-times-as-much-as-nvidia-s-for-every-dollar-of-profit-here-s-what-i-think-it-s-worth/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "CRAUY",
-      "exchange": "",
-      "title": "تقدم LEPAS CARE خدمات تلبي احتياجات العملاء في جنوب شرق آسيا",
-      "title_en": "LEPAS CARE Hadirkan Layanan Sesuai Kebutuhan Pelanggan di Asia Tenggara",
-      "sentiment": "positive",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-26 | 07:46 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/26/3427471/0/id/lepas-care-hadirkan-layanan-sesuai-kebutuhan-pelanggan-di-asia-tenggara.html"
-    },
-    {
-      "symbol": "CRAUY",
-      "exchange": "",
-      "title": "LEPAS CARE تقدم لك المساعدة في الحصول على أفضل النتائج في هذا الشأن",
-      "title_en": "LEPAS CARE mang đến các dịch vụ phù hợp với nhu cầu tại Đông Nam Á",
-      "sentiment": "positive",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-26 | 07:46 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/26/3427471/0/vi/lepas-care-mang-%C4%91%E1%BA%BFn-c%C3%A1c-d%E1%BB%8Bch-v%E1%BB%A5-ph%C3%B9-h%E1%BB%A3p-v%E1%BB%9Bi-nhu-c%E1%BA%A7u-t%E1%BA%A1i-%C4%91%C3%B4ng-nam-%C3%A1.html"
-    },
-    {
-      "symbol": "CRAUY",
-      "exchange": "",
-      "title": "ليباس كير المزيد من التفاصيل هذا هو المكان المناسب لك",
-      "title_en": "LEPAS CARE ชูบริการที่ตอบโจทย์ตลาดท้องถิ่นในเอเชียตะวันออกเฉียงใต้",
-      "sentiment": "positive",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-26 | 07:46 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/26/3427471/0/th/lepas-care-%E0%B8%8A%E0%B8%B9%E0%B8%9A%E0%B8%A3%E0%B8%B4%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%95%E0%B8%AD%E0%B8%9A%E0%B9%82%E0%B8%88%E0%B8%97%E0%B8%A2%E0%B9%8C%E0%B8%95%E0%B8%A5%E0%B8%B2%E0%B8%94%E0%B8%97%E0%B9%89%E0%B8%AD%E0%B8%87%E0%B8%96%E0%B8%B4%E0%B9%88%E0%B8%99%E0%B9%83%E0%B8%99%E0%B9%80%E0%B8%AD%E0%B9%80%E0%B8%8A%E0%B8%B5%E0%B8%A2%E0%B8%95%E0%B8%B0%E0%B8%A7%E0%B8%B1%E0%B8%99%E0%B8%AD%E0%B8%AD%E0%B8%81%E0%B9%80%E0%B8%89%E0%B8%B5%E0%B8%A2%E0%B8%87%E0%B9%83%E0%B8%95%E0%B9%89.html"
-    },
-    {
-      "symbol": "CRAUY",
-      "exchange": "",
-      "title": "LEPAS CARE تقدم خدمات مخصصة إلى جنوب شرق آسيا",
-      "title_en": "LEPAS CARE Membawa Perkhidmatan yang Disesuaikan ke Asia Tenggara",
-      "sentiment": "positive",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-26 | 07:46 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/26/3427471/0/ms/lepas-care-membawa-perkhidmatan-yang-disesuaikan-ke-asia-tenggara.html"
-    },
-    {
-      "symbol": "GLW",
-      "exchange": "",
-      "title": "كورنينج لم ترفع أرباحها منذ عام 2023. إليك ما أتوقعه في عام 2027",
-      "title_en": "Corning Hasn't Raised Its Dividend Since 2023. Here's What I Expect in 2027.",
-      "sentiment": "negative",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-26 | 06:52 AM",
-      "link": "https://www.fool.com/investing/2026/12/25/corning-hasn-t-raised-its-dividend-since-2023-here-s-what-i-expect-in-2027/?source=iedfolrf0000001"
     }
   ],
   "ipos": [
