@@ -692,6 +692,7 @@
       <div id="real-vs-paper-strip" class="real-vs-paper-box"></div>
       <div id="perf-kpis" class="kpi-grid"></div>
       <div id="perf-table-container" class="table-box"></div>
+      <div id="liquid-wave2-box"></div>
     </section>
 
     <section class="tab-panel" id="tab-council">
@@ -1873,7 +1874,28 @@
       });
     }
 
+    function renderLiquidWave2() {
+      const box = document.getElementById('liquid-wave2-box');
+      const L = (appData && appData.liquid_wave2) || {};
+      if (!box) return;
+      if (!L.start_day) { box.innerHTML = ''; return; }
+      const s = L.stats || { n: 0 };
+      const pct = function (v) { return '<span dir="ltr" class="' + (v > 0 ? 'txt-green' : 'txt-red') + '">' + (v > 0 ? '+' : '') + Number(v).toFixed(2) + '%</span>'; };
+      let h = '<div class="council-sec">🌊 موجة ثانية سائلة (تجريبي)</div><div class="txt-muted" style="margin-bottom:8px;">' +
+        'أسهم فوق $5 وتداولها فوق مليون سهم. يُحسب بعد إغلاق السوق، وليس تنبيه دخول، ولا يدخل في نتائج الرادار. النسب بعد تكلفة تقديرية 0.12%.<br>' +
+        (s.n ? 'الأيام: <b>' + esc(L.days) + '</b> • الصفقات: <b>' + esc(s.n) + '</b> • الرابحة: <b>' + esc(s.win_rate) + '%</b> • متوسط الصفقة: <b>' + pct(s.avg_pct) + '</b>'
+             : 'الأيام المسجلة: <b>' + esc(L.days) + '</b> • لا صفقات حتى الآن. البداية ' + esc(L.start_day) + '.') + '</div>';
+      if ((L.trades || []).length) {
+        h += '<div class="table-box"><table class="data-tbl"><thead><tr><th>السهم</th><th>اليوم</th><th>الدخول (NY)</th><th>السعر</th><th>الخروج (NY)</th><th>السبب</th><th>النتيجة</th></tr></thead><tbody>' +
+          L.trades.map(function (t) {
+            return '<tr><td><b>' + esc(t.symbol) + '</b></td><td>' + esc(t.ny_date) + '</td><td>' + esc(t.entry_ny) + '</td><td>$' + esc(t.entry) + '</td><td>' + esc(t.exit_ny) + '</td><td>' + esc(t.status) + '</td><td>' + pct(t.net_pct) + '</td></tr>';
+          }).join('') + '</tbody></table></div>';
+      }
+      box.innerHTML = h;
+    }
+
     function renderPerfTab() {
+      renderLiquidWave2();
       const baseBookRows = getCombinedPerfRows();
       document.getElementById('cnt-perf').textContent = baseBookRows.length;
       const rows = getFilteredPerfRows();

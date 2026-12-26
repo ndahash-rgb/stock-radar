@@ -113,6 +113,10 @@ try:
 except Exception:
     _regime_v68 = None
 # [/V6.8_REGIME_TIMESTOP]
+try:
+    import liquid_wave2 as _liquid_wave2
+except Exception:
+    _liquid_wave2 = None
 from urllib.parse import quote
 from datetime import datetime, timezone, timedelta
 from zoneinfo import ZoneInfo
@@ -2457,7 +2461,7 @@ def _vcp_stop_pct(s, price):
     return round(min(_vcp_engine.STOP_MAX_PCT, max(_vcp_engine.STOP_MIN_PCT, (price - stop) / price * 100.0)), 2)
 
 
-RADAR_BUILD = "v6.8-7"                  # يزيد مع كل ملف رفع، ويظهر في رسالة التشغيل و data.json
+RADAR_BUILD = "v6.8-8"                  # يزيد مع كل ملف رفع، ويظهر في رسالة التشغيل و data.json
 EXPLOSIVE_CANDLE_PCT = 8.0             # طلب ناصر: لا دخول جديد بعد شمعة 5د صعدت 8% أو أكثر
 
 
@@ -9076,6 +9080,13 @@ def run_scan_cycle(include_slow_tabs=True, prev_data_override=None):
         print(f"[EDGE TELEMETRY] Warning: {e}")
 
     show_vcp_as_pivot(stocks, history)
+    liquid_wave2 = {}
+    if _liquid_wave2 is not None:
+        try:
+            _liquid_wave2.launch_if_due(get_ny_market_schedule, session["code"])
+            liquid_wave2 = _liquid_wave2.snapshot()
+        except Exception as e:
+            print(f"[LIQUID WAVE2] skipped: {type(e).__name__}: {e}")
     now_epoch_ts = int(datetime.now(timezone.utc).timestamp())
     src_health_now = get_source_health_summary()
     output = {
@@ -9096,6 +9107,7 @@ def run_scan_cycle(include_slow_tabs=True, prev_data_override=None):
             "daily_max_loss_usd": _cap_shield.DAILY_MAX_LOSS,
             "breaker_hit": _cap_shield.breaker_hit(history, ny_today_str),
         },
+        "liquid_wave2": liquid_wave2,
         "small_cap_regime": {} if _regime_v68 is None else _regime_v68.get_current_regime(),
         "market_pulse": market_pulse,
         "challenge_started_ts": challenge_started_ts,
