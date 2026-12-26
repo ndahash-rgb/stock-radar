@@ -487,6 +487,14 @@
       font-size: 0.83rem;
     }
   </style>
+
+<style id="v687HardHide">
+  [id*="source" i][class*="health" i],
+  [class*="sources-health" i],
+  [data-testid*="sources" i],
+  .reset-banner, .epoch-banner { display: none !important; }
+</style>
+
 </head>
 <body class="vault-locked">
   <div id="vault-lock-screen" role="dialog" aria-modal="true">
@@ -3271,5 +3279,27 @@ document.addEventListener('DOMContentLoaded',function(){
 })();
 </script>
 <!-- [/V6.8.6_UNIFIED_CARDS] -->
+<!-- [V6.8.7_HARD_CLEAN] -->
+<script>
+(function(){
+  function cleanRows(){
+    document.querySelectorAll('div, section, header').forEach(function(el){
+      var t = (el.textContent || '').trim();
+      if(t.indexOf('صحة المصادر') !== -1 && t.length < 320 && el.querySelectorAll('button,span,a').length <= 14){
+        el.style.setProperty('display', 'none', 'important');
+      }
+      if(t.indexOf('تم تصفير جميع أسهم ونتائج الأسبوع الماضي') !== -1 && t.length < 320){
+        el.style.setProperty('display', 'none', 'important');
+      }
+    });
+  }
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', function(){ cleanRows(); setTimeout(cleanRows, 500); });
+  } else {
+    cleanRows(); setTimeout(cleanRows, 500);
+  }
+})();
+</script>
+<!-- [/V6.8.7_HARD_CLEAN] -->
 </body>
 </html>
