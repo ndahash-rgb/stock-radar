@@ -7,21 +7,21 @@
   },
   "date": "2026-12-26",
   "ny_date": "2026-12-26",
-  "updated_at": "2026-12-26 | 05:53:40 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
-  "updated_ts": 1798296823,
+  "updated_at": "2026-12-26 | 06:08:43 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "updated_ts": 1798297750,
   "stale_warn_after_sec": 600,
   "session_code": "closed",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "source_health": {
     "finviz_elite": {
       "status": "ok",
-      "ok": 8,
+      "ok": 10,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
-      "status": "idle",
-      "ok": 0,
+      "status": "ok",
+      "ok": 4,
       "err": 0,
       "last_error": ""
     },
@@ -58,7 +58,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "05:53:43 PM",
+    "updated_at": "06:08:47 PM",
     "session_code": "closed",
     "source": "Finviz Elite + TradingView Live",
     "bullish": [
@@ -1401,7 +1401,7 @@
   "ai_history": [],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v6.8",
-    "updated_at": "2026-12-26 | 05:53:40 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+    "updated_at": "2026-12-26 | 06:08:43 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$1.00 - $5.50",
@@ -1413,8 +1413,8 @@
       "crowd_5m_dvol_reg": 28000.0,
       "crowd_15m_dvol_reg": 65000.0,
       "batch_5m_prefetched_tickers": 0,
-      "indexed_floats_count": 62,
-      "confirmed_floats_count": 60,
+      "indexed_floats_count": 64,
+      "confirmed_floats_count": 62,
       "tape_ring_tracked_tickers": 0,
       "daily_bars_cached_tickers": 0,
       "feeds_configured": {
@@ -1427,13 +1427,13 @@
     "source_health": {
       "finviz_elite": {
         "status": "ok",
-        "ok": 8,
+        "ok": 10,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
-        "status": "idle",
-        "ok": 0,
+        "status": "ok",
+        "ok": 4,
         "err": 0,
         "last_error": ""
       },
@@ -1557,6 +1557,86 @@
     "near_misses": []
   },
   "news": [
+    {
+      "symbol": "META",
+      "exchange": "NASDAQ",
+      "title": "ارتفاع منصات Meta بنسبة 23% خلال شهر واحد. هل لا يزال الشراء؟",
+      "title_en": "Meta Platforms Is Up by 23% in 1 Month. Is It Still a Buy?",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-26 | 05:54 PM",
+      "link": "https://www.fool.com/investing/2026/12/26/meta-platforms-is-up-by-23-in-one-month-is-it-still-a-buy/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "GOOG",
+      "exchange": "NASDAQ",
+      "title": "4 أسهم إلى الأبد للشراء الآن لعام 2027",
+      "title_en": "4 Forever Stocks to Buy Right Now for 2027",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-26 | 05:45 PM",
+      "link": "https://www.fool.com/investing/2026/12/26/4-forever-stocks-to-buy-right-now-for-2027/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "WMT",
+      "exchange": "NASDAQ",
+      "title": "إليك عدد أسهم Walmart التي ستحتاجها للحصول على أرباح سنوية بقيمة 1000 دولار",
+      "title_en": "Here's How Many Shares of Walmart You'd Need for $1,000 in Yearly Dividends",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-26 | 05:45 PM",
+      "link": "https://www.fool.com/investing/2026/12/26/how-many-shares-walmart-need-for-1000-yearly-dividends/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "YRD",
+      "exchange": "NYSE",
+      "title": "الموعد النهائي لـ YIREN: تشجع شركة ROSEN، أول شركة إيداع، مستثمري شركة Yiren Digital Ltd على الحصول على المشورة قبل الموعد النهائي المهم في 28 ديسمبر في الدعوى الجماعية للأوراق المالية التي رفعتها الشركة لأول مرة - YRD",
+      "title_en": "YIREN DEADLINE: ROSEN, THE FIRST FILING FIRM, Encourages Yiren Digital Ltd. Investors to Secure Counsel Before Important December 28 Deadline in Securities Class Action First Filed by the Firm - YRD",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-26 | 05:44 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/26/3427484/673/en/yiren-deadline-rosen-the-first-filing-firm-encourages-yiren-digital-ltd-investors-to-secure-counsel-before-important-december-28-deadline-in-securities-class-action-first-filed-by-.html"
+    },
+    {
+      "symbol": "AADX",
+      "exchange": "NYSE",
+      "title": "مكتب Grabar للمحاماة يحقق في المطالبات نيابة عن المساهمين على المدى الطويل في شركة Applied Aerospace & Defense, Inc. (رمزها في بورصة نيويورك: AADX)؛ شركة سيريبراس سيستمز (NASDAQ: CBRS)؛ شركة كورتيفا (رمزها في بورصة نيويورك: CTVA)؛ وشركة سترايكر (رمزها في بورصة نيويورك: SYK). اتصل بنا اليوم.",
+      "title_en": "Grabar Law Office Investigates Claims on Behalf of Long-Term Shareholders of Applied Aerospace & Defense, Inc. (NYSE: AADX); Cerebras Systems Inc. (NASDAQ: CBRS); Corteva, Inc. (NYSE: CTVA); and Stryker Corporation (NYSE: SYK). Contact Us Today!",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-26 | 05:41 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/26/3427482/0/en/grabar-law-office-investigates-claims-on-behalf-of-long-term-shareholders-of-applied-aerospace-defense-inc-nyse-aadx-cerebras-systems-inc-nasdaq-cbrs-corteva-inc-nyse-ctva-and-stry.html"
+    },
+    {
+      "symbol": "SMR",
+      "exchange": "NYSE",
+      "title": "تم رفع دعوى قضائية جماعية بشأن الاحتيال في الأوراق المالية من شركة NuScale Power Corporation (SMR)؛ 11 يناير 2027، الموعد النهائي للمدعي الرئيسي - Kessler Topaz Meltzer & Check, LLP",
+      "title_en": "NuScale Power Corporation (SMR) Securities Fraud Class Action Lawsuit Filed; January 11, 2027, Lead Plaintiff Deadline - Kessler Topaz Meltzer & Check, LLP",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-26 | 05:41 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/26/3427483/0/en/nuscale-power-corporation-smr-securities-fraud-class-action-lawsuit-filed-january-11-2027-lead-plaintiff-deadline-kessler-topaz-meltzer-check-llp.html"
+    },
+    {
+      "symbol": "MRVL",
+      "exchange": "",
+      "title": "ارتفع سهم Marvell Technology بنسبة 80٪ في عام 2026. وهذا هو المكان الذي سيكون فيه السهم في نهاية عام 2027.",
+      "title_en": "Marvell Technology Stock Has Soared 80% in 2026. This Is Where the Stock Will Be at the End of 2027.",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-26 | 05:06 PM",
+      "link": "https://www.fool.com/investing/2026/12/26/marvell-technology-stock-has-soared-80-in-2026-this-is-where-the-stock-will-be-at-the-end-of-2027/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "PEP",
+      "exchange": "NASDAQ",
+      "title": "كل ما يتطلبه الأمر هو استثمار 3000 دولار في كل من هذه الأسهم الثلاثة الموزعة لتوليد 470 دولارًا من الدخل السلبي في عام 2027",
+      "title_en": "All It Takes Is $3,000 Invested in Each of These 3 Dividend Stocks to Generate $470 in Passive Income in 2027",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-26 | 05:06 PM",
+      "link": "https://www.fool.com/coverage/stocks/2026/12/26/usd3000-invested-in-each-3-dividend-stocks-generate-usd470-passive-income-2027-pep-enb-vz/?source=iedfolrf0000001"
+    },
     {
       "symbol": "OKTA",
       "exchange": "",
@@ -1726,86 +1806,6 @@
       "publisher": "The Motley Fool",
       "published_at": "2026-12-26 | 02:27 PM",
       "link": "https://www.fool.com/investing/2026/12/26/should-you-sell-apple-stock-like-warren-buffett-did/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "ALHC",
-      "exchange": "NASDAQ",
-      "title": "روزن، مستشار المستثمرين المعترف به، يشجع المستثمرين في شركة Alignment Healthcare, Inc. على الحصول على المشورة قبل الموعد النهائي المهم في دعوى جماعية للأوراق المالية - ALHC",
-      "title_en": "ROSEN, RECOGNIZED INVESTOR COUNSEL, Encourages Alignment Healthcare, Inc. Investors to Secure Counsel Before Important Deadline in Securities Class Action - ALHC",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-26 | 02:21 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/26/3427473/673/en/rosen-recognized-investor-counsel-encourages-alignment-healthcare-inc-investors-to-secure-counsel-before-important-deadline-in-securities-class-action-alhc.html"
-    },
-    {
-      "symbol": "WM",
-      "exchange": "",
-      "title": "سوق الأوراق المالية يومض 4 علامات تحذيرية في وقت واحد. وإليك كيف يمكنني استثمار 1000 دولار الآن.",
-      "title_en": "The Stock Market Is Flashing 4 Warning Signs At Once. Here's How I'd Invest $1,000 Right Now.",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-26 | 02:16 PM",
-      "link": "https://www.fool.com/investing/2026/12/26/the-stock-market-is-flashing-4-warning-signs-at-once-here-s-how-i-d-invest-usd1-000-right-now/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "ANT",
-      "exchange": "NASDAQ",
-      "title": "هذا هو السعر الذي يصبح عنده شراء أسهم الأنثروبي أمرًا لا يحتاج إلى تفكير بالنسبة لي",
-      "title_en": "Here's the Price at Which Anthropic Stock Becomes a No-Brainer Buy for Me",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-26 | 02:08 PM",
-      "link": "https://www.fool.com/investing/2026/12/26/heres-the-price-at-which-anthropic-stock-becomes-a-no-brainer-buy-for-me/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "ANT",
-      "exchange": "NASDAQ",
-      "title": "هل اشترت شركة Anthropic بسعر الاكتتاب العام الأولي البالغ 83 دولارًا؟ إليك ما تعتقد وول ستريت أن قيمة أسهم الذكاء الاصطناعي ستكون ذات قيمة بحلول نهاية عام 2027.",
-      "title_en": "Bought Anthropic at Its $83 IPO Price? Here's What Wall Street Thinks the AI Stock Will Be Worth by the End of 2027.",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-26 | 01:28 PM",
-      "link": "https://www.fool.com/investing/2026/12/26/bought-anthropic-at-its-usd83-ipo-price-here-s-what-wall-street-thinks-the-ai-stock-will-be-worth-by-the-end-of-2027/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "NVDA",
-      "exchange": "NASDAQ",
-      "title": "سهم Nvidia: محللو وول ستريت يخفضون أهداف الأسعار. وقت البيع؟",
-      "title_en": "Nvidia Stock: Wall Street Analysts Are Cutting Price Targets. Time to Sell?",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-26 | 01:12 PM",
-      "link": "https://www.fool.com/investing/2026/12/26/nvidia-stock-wall-street-analysts-cut-price-targets-sell/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "WMT",
-      "exchange": "NASDAQ",
-      "title": "Walmart هي إحدى الشركات العشرة الأوائل القابضة في صندوق Vanguard’s Value ETF. هل لا يزال السهم ذا قيمة؟",
-      "title_en": "Walmart Is a Top-10 Holding in Vanguard's Value ETF. Is the Stock Still a Value?",
-      "sentiment": "negative",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-26 | 01:05 PM",
-      "link": "https://www.fool.com/investing/2026/12/26/walmart-is-a-top-10-holding-in-vanguards-value-etf-is-the-stock-still-a-value/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "NVDA",
-      "exchange": "NASDAQ",
-      "title": "هل يجب أن تنسى Nvidia وتشتري أسهم أشباه الموصلات الأخرى ذات الذكاء الاصطناعي بدلاً من ذلك؟",
-      "title_en": "Should You Forget Nvidia and Buy This Other AI Semiconductor Stock Instead?",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-26 | 01:02 PM",
-      "link": "https://www.fool.com/investing/2026/12/26/should-you-forget-nvidia-and-buy-this-other-ai-semiconductor-stocks-instead/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "VRTX",
-      "exchange": "NASDAQ",
-      "title": "قائمة أمنيات وول ستريت لعام 2027: 3 أسهم للرعاية الصحية تستحق الكشف عنها الآن",
-      "title_en": "Wall Street's 2027 Wish List: 3 Healthcare Stocks Worth Unwrapping Now",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-26 | 01:02 PM",
-      "link": "https://www.fool.com/investing/2026/12/26/wall-street-s-2027-wish-list-3-healthcare-stocks-worth-unwrapping-now/?source=iedfolrf0000001"
     }
   ],
   "ipos": [
