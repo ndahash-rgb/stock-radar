@@ -7,21 +7,21 @@
   },
   "date": "2026-12-26",
   "ny_date": "2026-12-25",
-  "updated_at": "2026-12-26 | 03:12:42 AM بتوقيت السعودية (السوق مغلق (عطلة رسمية للسوق الأمريكي) • بث لحظي ⚡)",
-  "updated_ts": 1798243965,
+  "updated_at": "2026-12-26 | 03:27:45 AM بتوقيت السعودية (السوق مغلق (عطلة رسمية للسوق الأمريكي))",
+  "updated_ts": 1798244888,
   "stale_warn_after_sec": 600,
   "session_code": "closed",
   "session": "السوق مغلق (عطلة رسمية للسوق الأمريكي)",
   "source_health": {
     "finviz_elite": {
       "status": "ok",
-      "ok": 7,
+      "ok": 10,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
       "status": "ok",
-      "ok": 2,
+      "ok": 4,
       "err": 0,
       "last_error": ""
     },
@@ -58,7 +58,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "03:12:45 AM",
+    "updated_at": "03:27:49 AM",
     "session_code": "closed",
     "source": "Finviz Elite + TradingView Live",
     "bullish": [
@@ -8032,7 +8032,7 @@
   ],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.2",
-    "updated_at": "2026-12-26 | 03:12:42 AM بتوقيت السعودية (السوق مغلق (عطلة رسمية للسوق الأمريكي) • بث لحظي ⚡)",
+    "updated_at": "2026-12-26 | 03:27:45 AM بتوقيت السعودية (السوق مغلق (عطلة رسمية للسوق الأمريكي))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -8058,13 +8058,13 @@
     "source_health": {
       "finviz_elite": {
         "status": "ok",
-        "ok": 7,
+        "ok": 10,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
         "status": "ok",
-        "ok": 2,
+        "ok": 4,
         "err": 0,
         "last_error": ""
       },
@@ -8188,6 +8188,46 @@
     "near_misses": []
   },
   "news": [
+    {
+      "symbol": "TENX",
+      "exchange": "NASDAQ",
+      "title": "الموعد النهائي المهم لـ TENX: ROSEN، شركة محاماة عالمية ورائدة، تشجع المستثمرين في Tenax Therapeutics, Inc. على تأمين المشورة قبل الموعد النهائي المهم في 28 ديسمبر في دعوى فئة الأوراق المالية - TENX",
+      "title_en": "TENX IMPORTANT DEADLINE: ROSEN, A GLOBAL AND LEADING LAW FIRM, Encourages Tenax Therapeutics, Inc. Investors to Secure Counsel Before Important December 28 Deadline in Securities Class Action - TENX",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-26 | 02:40 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/25/3427456/673/en/tenx-important-deadline-rosen-a-global-and-leading-law-firm-encourages-tenax-therapeutics-inc-investors-to-secure-counsel-before-important-december-28-deadline-in-securities-class-.html"
+    },
+    {
+      "symbol": "RSP",
+      "exchange": "",
+      "title": "تلقى صندوق S&P 500 ETF ذو الوزن المتساوي 16.5 مليار دولار من أموال المستثمرين الجديدة في عام 2026. هل يجب عليك شرائه في عام 2027؟",
+      "title_en": "This Equal-Weight S&P 500 ETF Received $16.5 Billion of New Investor Money in 2026. Should You Buy It in 2027?",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-26 | 02:30 AM",
+      "link": "https://www.fool.com/investing/2026/12/25/this-equal-weight-s-and-p-500-etf-received-usd16-5-billion-of-new-investor-money-in-2026-should-you-buy-it-in-2027/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "ANGI",
+      "exchange": "NASDAQ",
+      "title": "حجم سوق الخدمات اليدوية سيصل إلى 3.30 مليار دولار أمريكي بحلول عام 2033، وسينمو بمعدل نمو سنوي مركب قدره 10.23% نتيجة الطلب المتزايد على الصيانة والإصلاح المنزلي المريح - أبحاث السوق المعتمدة",
+      "title_en": "Handyman Services Market Size to Reach USD 3.30 Billion by 2033, Growing at a 10.23% CAGR on Rising Demand for Convenient Home Maintenance and Repair - Verified Market Research®",
+      "sentiment": "positive",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-26 | 02:22 AM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/25/3427455/0/en/handyman-services-market-size-to-reach-usd-3-30-billion-by-2033-growing-at-a-10-23-cagr-on-rising-demand-for-convenient-home-maintenance-and-repair-verified-market-research.html"
+    },
+    {
+      "symbol": "AGNC",
+      "exchange": "",
+      "title": "سيدفع مبلغ 10000 دولار أمريكي من أسهم AGNC حوالي 1767 دولارًا أمريكيًا في عام 2027 إذا احتفظت بأرباح بقيمة 0.12 دولار أمريكي",
+      "title_en": "$10,000 in AGNC Stock Would Pay About $1,767 in 2027 if Its $0.12 Dividend Holds",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-26 | 02:02 AM",
+      "link": "https://www.fool.com/investing/2026/12/25/usd10000-agnc-stock-pay-usd1767-in-2027-if-12-cent-per-share-dividend-holds/?source=iedfolrf0000001"
+    },
     {
       "symbol": "VKTX",
       "exchange": "NASDAQ",
@@ -8397,46 +8437,6 @@
       "publisher": "The Motley Fool",
       "published_at": "2026-12-25 | 11:39 PM",
       "link": "https://www.fool.com/investing/2026/12/25/anthropic-just-joined-the-nasdaq-100-while-coreweave-was-kicked-out-here-s-the-1-i-d-buy-for-2027/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "ASAN",
-      "exchange": "NYSE",
-      "title": "حجم سوق تطبيقات المخطط الرقمي سيصل إلى 3.72 مليار دولار أمريكي بحلول عام 2033 بمعدل نمو سنوي مركب قدره 12.48% مع تسارع العمل عن بعد والمختلط - أبحاث السوق المعتمدة",
-      "title_en": "Digital Planner App Market Size to Reach USD 3.72 Billion by 2033 at a 12.48% CAGR as Remote and Hybrid Work Accelerates - Verified Market Research®",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-25 | 11:39 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/25/3427435/0/en/digital-planner-app-market-size-to-reach-usd-3-72-billion-by-2033-at-a-12-48-cagr-as-remote-and-hybrid-work-accelerates-verified-market-research.html"
-    },
-    {
-      "symbol": "SYK",
-      "exchange": "",
-      "title": "مستثمرو شركة Stryker Corporation (NYSE: SYK): رفع دعوى جماعية - الموعد النهائي للمدعي الرئيسي 22 فبراير 2027 - اتصل بـ Bronstein, Gewirtz & Grossman",
-      "title_en": "Stryker Corporation (NYSE: SYK) Investors: Class Action Lawsuit Filed – Lead Plaintiff Deadline February 22, 2027 – Contact Bronstein, Gewirtz & Grossman",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-25 | 11:32 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/25/3427434/9788/en/stryker-corporation-nyse-syk-investors-class-action-lawsuit-filed-lead-plaintiff-deadline-february-22-2027-contact-bronstein-gewirtz-grossman.html"
-    },
-    {
-      "symbol": "NVDA",
-      "exchange": "NASDAQ",
-      "title": "التوقع: ستتخذ أسهم Nvidia هذه الخطوة بعد تقرير أرباحها التالي، وفقًا للتاريخ",
-      "title_en": "Prediction: Nvidia Stock Will Make This Move After Its Next Earnings Report, According to History",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-25 | 11:08 PM",
-      "link": "https://www.fool.com/investing/2026/12/25/prediction-nvidia-stock-will-make-this-move-after-its-next-earnings-report-according-to-history/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "LNZNY",
-      "exchange": "",
-      "title": "من المتوقع أن يصل حجم سوق صناعة النسيج إلى 1,611 مليار دولار أمريكي بحلول عام 2033 بمعدل نمو سنوي مركب يبلغ 4.30%، مدفوعًا بارتفاع الطلب على الملابس والسلع النسيجية - Verified Market Research®",
-      "title_en": "Textile Industry Market Size to Reach USD 1,611 Billion by 2033 at a 4.30% CAGR, Driven by Rising Demand for Clothing and Textile Goods - Verified Market Research®",
-      "sentiment": "neutral",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-25 | 11:07 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/25/3427433/0/en/textile-industry-market-size-to-reach-usd-1-611-billion-by-2033-at-a-4-30-cagr-driven-by-rising-demand-for-clothing-and-textile-goods-verified-market-research.html"
     }
   ],
   "ipos": [
