@@ -7,21 +7,21 @@
   },
   "date": "2026-12-26",
   "ny_date": "2026-12-25",
-  "updated_at": "2026-12-26 | 06:45:33 AM بتوقيت السعودية (السوق مغلق (عطلة رسمية للسوق الأمريكي) • بث لحظي ⚡)",
-  "updated_ts": 1798256736,
+  "updated_at": "2026-12-26 | 07:00:37 AM بتوقيت السعودية (السوق مغلق (عطلة رسمية للسوق الأمريكي))",
+  "updated_ts": 1798257658,
   "stale_warn_after_sec": 600,
   "session_code": "closed",
   "session": "السوق مغلق (عطلة رسمية للسوق الأمريكي)",
   "source_health": {
     "finviz_elite": {
       "status": "ok",
-      "ok": 7,
+      "ok": 10,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
       "status": "ok",
-      "ok": 2,
+      "ok": 4,
       "err": 0,
       "last_error": ""
     },
@@ -58,7 +58,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "06:45:36 AM",
+    "updated_at": "07:00:40 AM",
     "session_code": "closed",
     "source": "Finviz Elite + TradingView Live",
     "bullish": [
@@ -8032,7 +8032,7 @@
   ],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.2",
-    "updated_at": "2026-12-26 | 06:45:33 AM بتوقيت السعودية (السوق مغلق (عطلة رسمية للسوق الأمريكي) • بث لحظي ⚡)",
+    "updated_at": "2026-12-26 | 07:00:37 AM بتوقيت السعودية (السوق مغلق (عطلة رسمية للسوق الأمريكي))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -8058,13 +8058,13 @@
     "source_health": {
       "finviz_elite": {
         "status": "ok",
-        "ok": 7,
+        "ok": 10,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
         "status": "ok",
-        "ok": 2,
+        "ok": 4,
         "err": 0,
         "last_error": ""
       },
@@ -8188,6 +8188,16 @@
     "near_misses": []
   },
   "news": [
+    {
+      "symbol": "GLW",
+      "exchange": "",
+      "title": "كورنينج لم ترفع أرباحها منذ عام 2023. إليك ما أتوقعه في عام 2027",
+      "title_en": "Corning Hasn't Raised Its Dividend Since 2023. Here's What I Expect in 2027.",
+      "sentiment": "negative",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-26 | 06:52 AM",
+      "link": "https://www.fool.com/investing/2026/12/25/corning-hasn-t-raised-its-dividend-since-2023-here-s-what-i-expect-in-2027/?source=iedfolrf0000001"
+    },
     {
       "symbol": "SYK",
       "exchange": "",
@@ -8427,16 +8437,6 @@
       "publisher": "GlobeNewswire Inc.",
       "published_at": "2026-12-26 | 12:07 AM",
       "link": "https://www.globenewswire.com/news-release/2026/12/25/3427441/0/en/aur-investigation-notice-aurora-investors-are-notified-of-the-pending-securities-fraud-investigation-contact-bfa-law-if-you-suffered-losses.html"
-    },
-    {
-      "symbol": "CDNL",
-      "exchange": "NASDAQ",
-      "title": "إشعار تحقيق CDNL: يتم إخطار مستثمري Cardinal Infrastructure بالتحقيق المعلق في الأوراق المالية - اتصل بقانون BFA إذا تعرضت لخسائر",
-      "title_en": "CDNL Investigation Notice: Cardinal Infrastructure Investors are Notified of the Pending Securities Investigation – Contact BFA Law if You Suffered Losses",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-26 | 12:07 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/25/3427440/0/en/cdnl-investigation-notice-cardinal-infrastructure-investors-are-notified-of-the-pending-securities-investigation-contact-bfa-law-if-you-suffered-losses.html"
     }
   ],
   "ipos": [
