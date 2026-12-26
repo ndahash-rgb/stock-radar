@@ -306,7 +306,7 @@ def get_60d_bagholder_wall(sym):
 # ------------------------------------------------------------------------------
 def evaluate_execution_intel(sym, live_price, vwap, bars_5m, card=None, check_bagholder_online=True, now_ksa=None):
     """
-    Unified evaluator for v6.4:
+    Unified evaluator for v6.5:
       1) Nasdaq Halt & 90s Post-Halt Trap Shield
       2) Micro-Cap 5m Dollar-Volume Liquidity & Spread/Slippage Reality (0.5% slippage-adjusted R:R)
       3) 60-Day Overhead Bagholder Supply Wall check
@@ -485,7 +485,7 @@ def _self_test():
     )
     assert r_orb["ok"] and r_orb["is_orb_15m"], f"Expected 15m ORB pass, got {r_orb}"
     live_poll = poll_halts_once()
-    print("[EXECUTION_INTEL v6.4 SELF-TEST] Halts XML, Thin Liquidity, Bagholder Wall & 15m ORB ALL PASSED!", live_poll)
+    print("[EXECUTION_INTEL v6.5 SELF-TEST] Halts XML, Thin Liquidity, Bagholder Wall & 15m ORB ALL PASSED!", live_poll)
 
 
 if __name__ == "__main__":
