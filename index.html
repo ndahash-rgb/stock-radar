@@ -3408,5 +3408,67 @@ document.addEventListener('DOMContentLoaded',function(){
 })();
 </script>
 <!-- [/V6.9.3_GEMINI_ROBOT_PILL] -->
+<!-- [V6.9.5_FILTER_NOTES] -->
+<style id="v695Style">
+  .v695-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    margin-top: 8px;
+    padding: 8px 12px;
+    border-radius: 12px;
+    background: rgba(15, 23, 42, 0.72);
+    border: 1px solid rgba(51, 65, 85, 0.65);
+    font-size: 12px;
+    color: #cbd5e1;
+    direction: rtl;
+  }
+  .v695-legend b { color: #f8fafc; }
+</style>
+<script>
+(function(){
+  var NOTES = {
+    "الكل": "كل الأسهم المؤهلة فوق $1.00",
+    "جيميناي": "ترشيحات ومراجعة الذكاء الاصطناعي",
+    "الزخم الرشيق": "اختراق سريع بسيولة وحجم عالٍ",
+    "الانفجار والشرارة والطرح": "قفزات مفاجئة أو طروحات جديدة",
+    "ارتكاز VCP الصاعد": "تضييق تذبذب قبل الانطلاق"
+  };
+
+  function addFilterNotes(){
+    var bar = Array.from(document.querySelectorAll("div, section")).find(function(el){
+      var t = (el.textContent || "");
+      return t.indexOf("الكل") !== -1 && t.indexOf("الزخم الرشيق") !== -1 && t.indexOf("ارتكاز VCP الصاعد") !== -1 && el.children.length <= 16;
+    });
+    if(!bar) return;
+
+    bar.querySelectorAll("button, a").forEach(function(btn){
+      var txt = (btn.textContent || "").replace(/\s+/g, " ").trim();
+      Object.keys(NOTES).forEach(function(k){
+        if(txt.indexOf(k) !== -1){
+          btn.setAttribute("title", k + ": " + NOTES[k]);
+        }
+      });
+    });
+
+    if(!document.getElementById("v695Legend")){
+      var leg = document.createElement("div");
+      leg.id = "v695Legend";
+      leg.className = "v695-legend";
+      leg.innerHTML = Object.keys(NOTES).map(function(k){
+        return '<span><b>' + k + ':</b> ' + NOTES[k] + '</span>';
+      }).join(" • ");
+      bar.insertAdjacentElement("afterend", leg);
+    }
+  }
+
+  if(document.readyState === "loading"){
+    document.addEventListener("DOMContentLoaded", function(){ addFilterNotes(); setTimeout(addFilterNotes, 400); });
+  } else {
+    addFilterNotes(); setTimeout(addFilterNotes, 400);
+  }
+})();
+</script>
+<!-- [/V6.9.5_FILTER_NOTES] -->
 </body>
 </html>
