@@ -3257,5 +3257,66 @@ document.addEventListener('DOMContentLoaded',function(){
 })();
 </script>
 <!-- [/V6.9.1_MERGE_REF_CHALLENGE] -->
+<!-- [V6.9.2_GEMINI_PILL_MATCH] -->
+<style id="v692Style">
+  #v690GeminiBtn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    height: 34px !important;
+    padding: 0 14px !important;
+    margin: 0 4px !important;
+    border-radius: 999px !important;
+    font-size: 12.5px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+    background: rgba(15, 23, 42, 0.9) !important;
+    color: #e2e8f0 !important;
+    border: 1px solid rgba(148, 163, 184, 0.25) !important;
+    box-shadow: none !important;
+  }
+  #v690GeminiBtn:hover {
+    border-color: rgba(16, 185, 129, 0.65) !important;
+    color: #ffffff !important;
+  }
+  #v690GeminiBtn.active {
+    background: #0f6d5c !important;
+    border-color: #0f6d5c !important;
+    color: #ffffff !important;
+  }
+</style>
+<script>
+(function(){
+  function matchGeminiStyle(){
+    var gem = document.getElementById("v690GeminiBtn");
+    if(!gem) return;
+    var ref = Array.from(document.querySelectorAll("button, a")).find(function(el){
+      if(el === gem) return false;
+      var t = (el.textContent || "").replace(/\s+/g, " ").trim();
+      return t.indexOf("الزخم الرشيق") !== -1 || t.indexOf("ارتكاز VCP") !== -1;
+    });
+    if(!ref) return;
+    var cs = getComputedStyle(ref);
+    gem.style.fontFamily = cs.fontFamily;
+    gem.style.fontSize = cs.fontSize;
+    gem.style.fontWeight = cs.fontWeight;
+    gem.style.height = cs.height;
+    gem.style.padding = cs.padding;
+    gem.style.borderRadius = cs.borderRadius;
+    gem.style.border = cs.border;
+    if(!gem.classList.contains("active")){
+      gem.style.background = cs.backgroundColor;
+      gem.style.color = cs.color;
+    }
+  }
+  if(document.readyState === "loading"){
+    document.addEventListener("DOMContentLoaded", function(){ matchGeminiStyle(); setTimeout(matchGeminiStyle, 400); });
+  } else {
+    matchGeminiStyle(); setTimeout(matchGeminiStyle, 400);
+  }
+})();
+</script>
+<!-- [/V6.9.2_GEMINI_PILL_MATCH] -->
 </body>
 </html>
