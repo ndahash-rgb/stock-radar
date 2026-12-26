@@ -125,7 +125,7 @@ def _self_test():
     # Case 3: Post-split volatile stock -> halved risk <= $15 & pos <= $500
     p3 = compute_safe_size(4.00, 3.80, post_split_risk=True)
     assert p3["risk_usd"] <= 15.5 and p3["pos_usd"] <= 500.0, f"Failed post-split half size: {p3}"
-    print("[CAPITAL_SHIELD v6.5 SELF-TEST] $2,000 Sizer ($30 Max Risk / $1,000 Max Pos / 11:40PM No-Overnight) PASSED!", p1)
+    print("[CAPITAL_SHIELD v6.6 SELF-TEST] $2,000 Sizer ($30 Max Risk / $1,000 Max Pos / 11:40PM No-Overnight) PASSED!", p1)
 
 
 if __name__ == "__main__":
