@@ -809,6 +809,16 @@ def compute_hot_symbols(data_obj):
     return {x for x in syms if scanner.is_clean_common_ticker(x)}
 
 
+def startup_message():
+    ws_on = bool(WEBSOCKET_ENABLED and websocket is not None and (TWELVEDATA_KEY or POLYGON_WS_KEY))
+    return (
+        f"⚡ <b>اشتغل سيرفر الرادار — النسخة {scanner.RADAR_BUILD}</b>\n"
+        f"• المسح الشامل: كل <b>{SCAN_INTERVAL_ACTIVE_SEC} ثانية</b> وقت السوق، وكل {SCAN_INTERVAL_CLOSED_SEC // 60} دقيقة وهو مغلق\n"
+        f"• متابعة الصفقات المفتوحة: كل <b>{HOT_PULSE_INTERVAL_SEC} ثانية</b> وقت السوق\n"
+        f"• البث اللحظي (WebSocket): {'مفعّل' if ws_on else 'غير مفعّل'}"
+    )
+
+
 def start_realtime_websocket_thread():
     """تشغيل بث WebSocket اللحظي تلقائياً (يدعم Twelve Data أو Polygon / Massive) مع إعادة اتصال تلقائي"""
     if not WEBSOCKET_ENABLED or websocket is None:
@@ -992,7 +1002,7 @@ def run_fast_hot_pulse(curr_data, session):
         if base <= 0 or tick <= 0:
             return
         trk = "gemini" if is_ai else (h.get("track") or "momentum")
-        params = scanner._get_book_tier_params(trk, base, book_mode=("ai" if is_ai else "user"))
+        params = scanner._get_book_tier_params(trk, base, book_mode=("ai" if is_ai else "user"), vcp_stop_pct=h.get("vcp_stop_pct"))
         levels = {
             "base": base,
             "be_trigger": scanner.round_px(base * (1.0 + params["be_pct"] / 100.0)),
@@ -1217,12 +1227,7 @@ def run_forever():
     start_realtime_websocket_thread()
 
     if TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID:
-        send_telegram_message(
-            "⚡ <b>اشتغل سيرفر رادار النخبة الدائم (US-East VPS • Elite v6.8)</b>\n"
-            f"• مسح السوق الشامل: كل <b>{SCAN_INTERVAL_ACTIVE_SEC} ثانية</b>\n"
-            f"• النبض الساخن للصفقات والطروحات (SMJF): كل <b>{HOT_PULSE_INTERVAL_SEC} ثانية</b> + WebSockets\n"
-            "• التخزين الدائم: <b>SQLite WAL</b> + بث Nginx المباشر (0s) + درع الوكالات اللحظي (30ث)"
-        )
+        send_telegram_message(startup_message())
 
     last_slow_ts = 0.0
     last_gh_push_ts = 0.0
