@@ -3446,8 +3446,8 @@ document.addEventListener('DOMContentLoaded',function(){
     { k: "الكل", d: "يعرض كل الأسهم المؤهلة فوق $1.00 بدون عزل مسار." },
     { k: "جيميناي", d: "ترشيحات ومراجعة الذكاء الاصطناعي المدمجة مع الرادار." },
     { k: "زخم", d: "اختراق سريع بسيولة وحجم تداول مرتفع وفوق VWAP." },
-    { k: "لحظي", d: "قفزات مفاجئة أو طروحات جديدة مع حذر من التخفيف." },
-    { k: "ارتكاز", d: "تضييق تذبذب وتجميع قبل محاولة الاختراق." }
+    { k: "لحظي", d: "" },
+    { k: "ارتكاز", d: "" }
   ];
 
   function renderClearLegend(){
@@ -3540,5 +3540,29 @@ document.addEventListener('DOMContentLoaded',function(){
 })();
 </script>
 <!-- [/V6.9.10_PIVOT_LABEL] -->
+<!-- [V6.9.12_SHORT_DESCS] -->
+<script>
+(function(){
+  var MAP = {
+    "ارتكاز": "ارتداد قاع فوق VWAP.",
+    "لحظي": "اختراق فوري بسيولة عالية."
+  };
+  function applyShortDescs(){
+    document.querySelectorAll(".v696-item").forEach(function(item){
+      var tEl = item.querySelector(".v696-title");
+      var dEl = item.querySelector(".v696-desc");
+      if(!tEl || !dEl) return;
+      var k = (tEl.textContent || "").trim();
+      if(MAP[k]) dEl.textContent = MAP[k];
+    });
+  }
+  if(document.readyState === "loading"){
+    document.addEventListener("DOMContentLoaded", function(){ applyShortDescs(); setTimeout(applyShortDescs, 400); });
+  } else {
+    applyShortDescs(); setTimeout(applyShortDescs, 400);
+  }
+})();
+</script>
+<!-- [/V6.9.12_SHORT_DESCS] -->
 </body>
 </html>
