@@ -8,21 +8,21 @@
   },
   "date": "2026-12-26",
   "ny_date": "2026-12-26",
-  "updated_at": "2026-12-26 | 08:14:20 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
-  "updated_ts": 1798305263,
+  "updated_at": "2026-12-26 | 08:29:23 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "updated_ts": 1798306192,
   "stale_warn_after_sec": 600,
   "session_code": "closed",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "source_health": {
     "finviz_elite": {
       "status": "ok",
-      "ok": 7,
+      "ok": 10,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
-      "status": "idle",
-      "ok": 0,
+      "status": "ok",
+      "ok": 2,
       "err": 0,
       "last_error": ""
     },
@@ -82,7 +82,7 @@
     "updated_ksa": "2026-12-26 16:16:58 KSA"
   },
   "market_pulse": {
-    "updated_at": "08:14:23 PM",
+    "updated_at": "08:29:26 PM",
     "session_code": "closed",
     "source": "Finviz Elite + TradingView Live",
     "bullish": [
@@ -1425,7 +1425,7 @@
   "ai_history": [],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v6.8",
-    "updated_at": "2026-12-26 | 08:14:20 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+    "updated_at": "2026-12-26 | 08:29:23 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$1.00 - $5.50",
@@ -1451,13 +1451,13 @@
     "source_health": {
       "finviz_elite": {
         "status": "ok",
-        "ok": 7,
+        "ok": 10,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
-        "status": "idle",
-        "ok": 0,
+        "status": "ok",
+        "ok": 2,
         "err": 0,
         "last_error": ""
       },
@@ -1581,6 +1581,116 @@
     "near_misses": []
   },
   "news": [
+    {
+      "symbol": "RCAT",
+      "exchange": "NASDAQ",
+      "title": "شركة ROSEN، شركة محاماة معترف بها للغاية، تشجع المستثمرين في شركة Red Cat Holdings, Inc. على الحصول على المشورة قبل الموعد النهائي المهم في الدعوى الجماعية للأوراق المالية - RCAT",
+      "title_en": "ROSEN, A HIGHLY RECOGNIZED LAW FIRM, Encourages Red Cat Holdings, Inc. Investors to Secure Counsel Before Important Deadline in Securities Class Action - RCAT",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-26 | 07:59 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/26/3427490/673/en/rosen-a-highly-recognized-law-firm-encourages-red-cat-holdings-inc-investors-to-secure-counsel-before-important-deadline-in-securities-class-action-rcat.html"
+    },
+    {
+      "symbol": "NICE",
+      "exchange": "",
+      "title": "توقعات NICE لعام 2027: الاشتراكات السحابية الأصلية تعزز ريادة السوق حيث تتمتع الأسهم بتقييم جذاب",
+      "title_en": "NICE's 2027 Outlook: Cloud-Native Subscriptions Solidify Market Leadership as Shares Sport an Attractive Valuation",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-26 | 07:46 PM",
+      "link": "https://www.fool.com/coverage/moneyball/2026/12/26/nice-s-2027-outlook-cloud-native-subscriptions-solidify-market-leadership-as-shares-sport-an-attractive-valuation/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "CVRX",
+      "exchange": "NASDAQ",
+      "title": "تنبيه بشأن الموعد النهائي لشركة CVRX: ROSEN، مستشار المستثمر الموثوق، يشجع مستثمري شركة CVRx, Inc. على الحصول على استشارة قبل الموعد النهائي المهم في 8 يناير في دعوى جماعية للأوراق المالية - CVRX",
+      "title_en": "CVRX DEADLINE ALERT: ROSEN, TRUSTED INVESTOR COUNSEL, Encourages CVRx, Inc. Investors to Secure Counsel Before Important January 8 Deadline in Securities Class Action - CVRX",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-26 | 07:31 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/26/3427488/673/en/cvrx-deadline-alert-rosen-trusted-investor-counsel-encourages-cvrx-inc-investors-to-secure-counsel-before-important-january-8-deadline-in-securities-class-action-cvrx.html"
+    },
+    {
+      "symbol": "SPY",
+      "exchange": "",
+      "title": "هل سيصل مؤشر S&P 500 إلى 8500 أو 9000 في عام 2027؟ لا أهتم. هذه الأرقام الثلاثة مهمة أكثر.",
+      "title_en": "Will the S&P 500 Reach 8,500 or 9,000 in 2027? I Don't Care. These 3 Numbers Matter More.",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-26 | 07:30 PM",
+      "link": "https://www.fool.com/investing/2026/12/26/will-the-s-and-p-500-reach-8-500-or-9-000-in-2027-i-don-t-care-these-3-numbers-matter-more/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "SPGI",
+      "exchange": "",
+      "title": "S&P Global أم Visa: ما هي الأسهم المالية الأفضل للشراء لعام 2027؟",
+      "title_en": "S&P Global vs. Visa: Which Financial Stock Is a Better Buy for 2027?",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-26 | 07:30 PM",
+      "link": "https://www.fool.com/coverage/better-buy/2026/12/26/s-and-p-global-vs-visa-which-financial-stock-is-a-better-buy-for-2027/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "JOBY",
+      "exchange": "",
+      "title": "سيحتاج طفرة التاكسي الجوي إلى الكثير من القوة. 3 مخزونات الطاقة التي يمكن أن تستفيد",
+      "title_en": "The Air Taxi Boom Will Need a Lot of Power. 3 Energy Stocks That Could Benefit.",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-26 | 07:30 PM",
+      "link": "https://www.fool.com/investing/2026/12/26/the-air-taxi-boom-will-need-a-lot-of-power-3-energy-stocks-that-could-benefit/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "PFE",
+      "exchange": "NYSE",
+      "title": "أين سيكون مخزون شركة فايزر خلال 12 شهرًا؟",
+      "title_en": "Where Will Pfizer Stock Be in 12 Months?",
+      "sentiment": "negative",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-26 | 07:15 PM",
+      "link": "https://www.fool.com/investing/2026/12/26/where-will-pfizer-stock-be-in-12-months/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "BA",
+      "exchange": "NYSE",
+      "title": "روزن، مستشار المستثمرين العالمي، يشجع مستثمري شركة بوينج على الحصول على المشورة قبل الموعد النهائي المهم في الدعوى القضائية الجماعية للأوراق المالية - بكالوريوس",
+      "title_en": "ROSEN, GLOBAL INVESTOR COUNSEL, Encourages The Boeing Company Investors to Secure Counsel Before Important Deadline in Securities Class Action Lawsuit - BA",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-26 | 07:12 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/26/3427487/673/en/rosen-global-investor-counsel-encourages-the-boeing-company-investors-to-secure-counsel-before-important-deadline-in-securities-class-action-lawsuit-ba.html"
+    },
+    {
+      "symbol": "GOOG",
+      "exchange": "NASDAQ",
+      "title": "تعرف على أكبر 3 أسهم يمتلكها الرئيس دونالد ترامب",
+      "title_en": "Meet President Donald Trump's 3 Largest Stock Holdings",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-26 | 07:06 PM",
+      "link": "https://www.fool.com/investing/2026/12/26/meet-president-donald-trump-3-largest-stock-holdings/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "NIO",
+      "exchange": "NYSE",
+      "title": "NIO مقابل Stellantis: ما هي أسهم شركات تصنيع السيارات التي تعتبر الأفضل للشراء لعام 2027؟",
+      "title_en": "NIO vs. Stellantis: Which Automaker Stock Is a Better Buy for 2027?",
+      "sentiment": "negative",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-26 | 07:04 PM",
+      "link": "https://www.fool.com/coverage/better-buy/2026/12/26/nio-vs-stellantis-which-automaker-stock-is-a-better-buy-for-2027/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "JOBY",
+      "exchange": "",
+      "title": "هل يمكن أن يصبح مبلغ 10,000 دولار أمريكي من أسهم Joby Aviation مليون دولار أو أكثر؟",
+      "title_en": "Could $10,000 in Joby Aviation Stock Become $1 Million or More?",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-26 | 07:04 PM",
+      "link": "https://www.fool.com/investing/2026/12/26/could-10-000-in-joby-aviation-stock-become-usd1-million-or-more/?source=iedfolrf0000001"
+    },
     {
       "symbol": "MP",
       "exchange": "NYSE",
@@ -1720,116 +1830,6 @@
       "publisher": "The Motley Fool",
       "published_at": "2026-12-26 | 05:06 PM",
       "link": "https://www.fool.com/coverage/stocks/2026/12/26/usd3000-invested-in-each-3-dividend-stocks-generate-usd470-passive-income-2027-pep-enb-vz/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "OKTA",
-      "exchange": "",
-      "title": "Okta مقابل Palantir Technologies: ما هو مخزون برامج البنية التحتية الأفضل للشراء لعام 2027؟",
-      "title_en": "Okta vs. Palantir Technologies: Which Infrastructure Software Stock Is a Better Buy for 2027?",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-26 | 04:35 PM",
-      "link": "https://www.fool.com/coverage/better-buy/2026/12/26/okta-vs-palantir-technologies-which-infrastructure-software-stock-is-a-better-buy-for-2027/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "NKE",
-      "exchange": "NYSE",
-      "title": "متى يجب عليك بيع الأسهم؟ 5 علامات على أن الوقت قد حان للمضي قدمًا في عام 2027",
-      "title_en": "When Should You Sell a Stock? 5 Signs It's Time to Move On in 2027",
-      "sentiment": "negative",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-26 | 04:32 PM",
-      "link": "https://www.fool.com/investing/2026/12/26/when-should-you-sell-a-stock-5-signs-it-s-time-to-move-on-in-2027/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "SCHD",
-      "exchange": "",
-      "title": "SCHD مقابل DGRO: ما هو صندوق توزيعات الأرباح الذي يمكن أن يولد المزيد من الدخل السلبي بحلول عام 2036؟",
-      "title_en": "SCHD vs. DGRO: Which Dividend ETF Could Generate More Passive Income by 2036?",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-26 | 04:08 PM",
-      "link": "https://www.fool.com/investing/2026/12/26/schd-vs-dgro-which-dividend-etf-could-generate-more-passive-income-by-2036/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "BMNP",
-      "exchange": "",
-      "title": "لقد انتهى Bitmine من شراء Ethereum. لهذا السبب لا أشتري Bitmine.",
-      "title_en": "Bitmine Is Done Buying Ethereum. That's Why I'm Not Buying Bitmine.",
-      "sentiment": "negative",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-26 | 04:08 PM",
-      "link": "https://www.fool.com/investing/2026/12/26/bitmine-is-done-buying-ethereum-that-s-why-i-m-not-buying-bitmine/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "QNT",
-      "exchange": "",
-      "title": "Quantinuum vs. IonQ: ما هو سهم الحوسبة الكمومية الأفضل للشراء؟",
-      "title_en": "Quantinuum vs. IonQ: Which Quantum Computing Stock Is the Better Buy?",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-26 | 04:08 PM",
-      "link": "https://www.fool.com/investing/2026/12/26/quantinuum-vs-ionq-which-quantum-computing-stock-is-the-better-buy/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "VOYG",
-      "exchange": "NYSE",
-      "title": "منحت شركة Voyager Technologies مبلغ 160 مليون دولار لمهمة الهبوط على سطح القمر",
-      "title_en": "Voyager Technologies Awarded $160 Million For Lunar Lander Mission",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-26 | 03:52 PM",
-      "link": "https://www.fool.com/investing/2026/12/26/voyager-technologies-awarded-160-million-for-lunar-lander-mission/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "CAT",
-      "exchange": "NYSE",
-      "title": "شركة ROSEN، شركة محاماة مرموقة ورائدة، تشجع مستثمري شركة Caterpillar Inc. على الحصول على استشارة قبل الموعد النهائي المهم في الدعوى الجماعية للأوراق المالية - CAT",
-      "title_en": "ROSEN, A RANKED AND LEADING LAW FIRM, Encourages Caterpillar Inc. Investors to Secure Counsel Before Important Deadline in Securities Class Action - CAT",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-26 | 03:47 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/26/3427478/673/en/rosen-a-ranked-and-leading-law-firm-encourages-caterpillar-inc-investors-to-secure-counsel-before-important-deadline-in-securities-class-action-cat.html"
-    },
-    {
-      "symbol": "NVDA",
-      "exchange": "NASDAQ",
-      "title": "أخبار الإفطار: أكبر أخطائنا في عام 2026",
-      "title_en": "Breakfast News: Our Biggest Mistakes of 2026",
-      "sentiment": "negative",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-26 | 03:30 PM",
-      "link": "https://www.fool.com/investing/breakfast-news/2026/12/26/breakfast-news/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "GOOG",
-      "exchange": "NASDAQ",
-      "title": "إذا كانت قيمة كل من Anthropic وBroadcom تبلغ 2 تريليون دولار، فإن أسهم Alphabet تعد بمثابة شراء صارخ",
-      "title_en": "If Anthropic and Broadcom Are Both Worth $2 Trillion, Alphabet Stock Is a Screaming Buy",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-26 | 03:30 PM",
-      "link": "https://www.fool.com/investing/2026/12/26/if-anthropic-broadcom-both-worth-usd2-trillion-alphabet-stock-is-screaming-buy/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "CRAUY",
-      "exchange": "",
-      "title": "من فحوصات المصنع إلى أغطية الجسم بالكامل: كيف يتم تجهيز أول مركبات فريلاندر 8 الدولية لدولة الإمارات العربية المتحدة",
-      "title_en": "From Factory Checks to Full-Body Covers: How the First International FREELANDER 8 Vehicles Are Prepared for the UAE",
-      "sentiment": "positive",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-26 | 03:24 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/26/3427477/0/en/from-factory-checks-to-full-body-covers-how-the-first-international-freelander-8-vehicles-are-prepared-for-the-uae.html"
-    },
-    {
-      "symbol": "BBW",
-      "exchange": "NYSE",
-      "title": "الموعد النهائي لـ BUILD-A-BEAR: ROSEN، أول شركة إيداع، تشجع Build-A-Bear Workshop, Inc. المستثمرين الذين لديهم خسائر تزيد عن 100 ألف دولار أمريكي للحصول على المشورة قبل الموعد النهائي المهم في دعوى فئة الأوراق المالية التي رفعتها الشركة لأول مرة - BBW",
-      "title_en": "BUILD-A-BEAR DEADLINE: ROSEN, THE FIRST FILING FIRM, Encourages Build-A-Bear Workshop, Inc. Investors with Losses in Excess of $100K to Secure Counsel Before Important Deadline in Securities Class Action First Filed by the Firm - BBW",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-26 | 03:24 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/26/3427476/673/en/build-a-bear-deadline-rosen-the-first-filing-firm-encourages-build-a-bear-workshop-inc-investors-with-losses-in-excess-of-100k-to-secure-counsel-before-important-deadline-in-securi.html"
     }
   ],
   "ipos": [
