@@ -610,7 +610,7 @@
         <div class="pill-group" id="radar-track-filters">
           <button type="button" class="filter-pill active" data-track="all">الكل</button>
           <button type="button" class="filter-pill" data-track="momentum">🚀 زخم</button>
-          <button type="button" class="filter-pill" data-track="spark">💥 الانفجار والشرارة والطرح</button>
+          <button type="button" class="filter-pill" data-track="spark">💥 لحظي</button>
           <button type="button" class="filter-pill" data-track="pivot">🛡️ ارتكاز VCP الصاعد</button>
         </div>
         <div style="font-size:0.8rem;color:var(--txt-muted);">الدخول بسعر الإشارة الفعلي ومتزامن لحظياً مع «مستوانا»</div>
@@ -3446,7 +3446,7 @@ document.addEventListener('DOMContentLoaded',function(){
     { k: "الكل", d: "يعرض كل الأسهم المؤهلة فوق $1.00 بدون عزل مسار." },
     { k: "جيميناي", d: "ترشيحات ومراجعة الذكاء الاصطناعي المدمجة مع الرادار." },
     { k: "زخم", d: "اختراق سريع بسيولة وحجم تداول مرتفع وفوق VWAP." },
-    { k: "الانفجار والشرارة والطرح", d: "قفزات مفاجئة أو طروحات جديدة مع حذر من التخفيف." },
+    { k: "لحظي", d: "قفزات مفاجئة أو طروحات جديدة مع حذر من التخفيف." },
     { k: "ارتكاز VCP الصاعد", d: "تضييق تذبذب وتجميع قبل محاولة الاختراق." }
   ];
 
@@ -3500,5 +3500,25 @@ document.addEventListener('DOMContentLoaded',function(){
 })();
 </script>
 <!-- [/V6.9.8_MOMENTUM_SHORT] -->
+<!-- [V6.9.9_LIVE_LABEL] -->
+<script>
+(function(){
+  function renameLive(){
+    document.querySelectorAll("button, a, .v696-title, span").forEach(function(el){
+      if(el.children.length > 2) return;
+      var t = (el.textContent || "");
+      if(t.indexOf("الانفجار والشرارة والطرح") !== -1){
+        el.textContent = t.replace(/الانفجار والشرارة والطرح/g, "لحظي");
+      }
+    });
+  }
+  if(document.readyState === "loading"){
+    document.addEventListener("DOMContentLoaded", function(){ renameLive(); setTimeout(renameLive, 400); });
+  } else {
+    renameLive(); setTimeout(renameLive, 400);
+  }
+})();
+</script>
+<!-- [/V6.9.9_LIVE_LABEL] -->
 </body>
 </html>
