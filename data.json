@@ -7,21 +7,21 @@
   },
   "date": "2026-12-26",
   "ny_date": "2026-12-26",
-  "updated_at": "2026-12-26 | 08:47:17 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
-  "updated_ts": 1798264041,
+  "updated_at": "2026-12-26 | 09:02:21 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "updated_ts": 1798264963,
   "stale_warn_after_sec": 600,
   "session_code": "closed",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "source_health": {
     "finviz_elite": {
       "status": "ok",
-      "ok": 7,
+      "ok": 10,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
       "status": "ok",
-      "ok": 2,
+      "ok": 4,
       "err": 0,
       "last_error": ""
     },
@@ -58,7 +58,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "08:47:21 AM",
+    "updated_at": "09:02:24 AM",
     "session_code": "closed",
     "source": "Finviz Elite + TradingView Live",
     "bullish": [
@@ -8032,7 +8032,7 @@
   ],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.2",
-    "updated_at": "2026-12-26 | 08:47:17 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+    "updated_at": "2026-12-26 | 09:02:21 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -8058,13 +8058,13 @@
     "source_health": {
       "finviz_elite": {
         "status": "ok",
-        "ok": 7,
+        "ok": 10,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
         "status": "ok",
-        "ok": 2,
+        "ok": 4,
         "err": 0,
         "last_error": ""
       },
@@ -8188,6 +8188,26 @@
     "near_misses": []
   },
   "news": [
+    {
+      "symbol": "GOOG",
+      "exchange": "NASDAQ",
+      "title": "انخفض سهم Alphabet بنحو 27% عن سجله القياسي. هذا هو المكان الذي أعتقد أنه سيكون فيه خلال 3 سنوات.",
+      "title_en": "Alphabet Stock Is Down About 27% From Its Record. Here's Where I Think It Will Be in 3 Years.",
+      "sentiment": "negative",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-26 | 08:24 AM",
+      "link": "https://www.fool.com/investing/2026/12/26/alphabet-stock-is-down-about-27-from-its-record-here-s-where-i-think-it-will-be-in-3-years/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "WMT",
+      "exchange": "NASDAQ",
+      "title": "تبلغ تكلفة أسهم Walmart حوالي 3 أضعاف تكلفة أسهم Nvidia مقابل كل دولار من الأرباح. إليك ما أعتقد أنه يستحق.",
+      "title_en": "Walmart Stock Costs About 3 Times as Much as Nvidia's for Every Dollar of Profit. Here's What I Think It's Worth.",
+      "sentiment": "negative",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-26 | 08:04 AM",
+      "link": "https://www.fool.com/investing/2026/12/26/walmart-stock-costs-about-3-times-as-much-as-nvidia-s-for-every-dollar-of-profit-here-s-what-i-think-it-s-worth/?source=iedfolrf0000001"
+    },
     {
       "symbol": "CRAUY",
       "exchange": "",
@@ -8417,26 +8437,6 @@
       "publisher": "GlobeNewswire Inc.",
       "published_at": "2026-12-26 | 12:23 AM",
       "link": "https://www.globenewswire.com/news-release/2026/12/25/3427449/673/en/xerox-investor-news-if-you-have-suffered-losses-in-xerox-holdings-corporation-nasdaq-xrx-you-are-encouraged-to-contact-the-rosen-law-firm-about-your-rights.html"
-    },
-    {
-      "symbol": "NTDOY",
-      "exchange": "",
-      "title": "سيصل حجم سوق ألعاب Otome إلى 48.36 مليار دولار أمريكي بحلول عام 2033 بمعدل نمو سنوي مركب قدره 13.40%، مدفوعًا بتزايد جمهور الألعاب من الإناث واعتماد الهواتف الذكية - Verified Market Research®",
-      "title_en": "Otome Games Market Size to Reach USD 48.36 Billion by 2033 at a 13.40% CAGR, Driven by Growing Female Gaming Audiences and Smartphone Adoption - Verified Market Research®",
-      "sentiment": "positive",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-26 | 12:17 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/25/3427448/0/en/otome-games-market-size-to-reach-usd-48-36-billion-by-2033-at-a-13-40-cagr-driven-by-growing-female-gaming-audiences-and-smartphone-adoption-verified-market-research.html"
-    },
-    {
-      "symbol": "CPB",
-      "exchange": "",
-      "title": "كامبل تخفض أرباحها بنسبة 36% لسداد ديونها. هل السهم يستحق الشراء مع دفع تعويضات أصغر؟",
-      "title_en": "Campbell's Cut Its Dividend by 36% to Pay Down Debt. Is the Stock Worth Buying With the Smaller Payout?",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-26 | 12:16 AM",
-      "link": "https://www.fool.com/investing/2026/12/25/campbell-s-cut-its-dividend-by-36-to-pay-down-debt-is-the-stock-worth-buying-with-the-smaller-payout/?source=iedfolrf0000001"
     }
   ],
   "ipos": [
