@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>رادار الارتكاز والزخم — النخبة v6.8</title>
+  <title>رادار الأسهم</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
@@ -487,12 +487,54 @@
       font-size: 0.83rem;
     }
   </style>
+<!-- [V6.9.4_FONT_TITLE] -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style id="v694FontStyle">
+  html, body, button, input, select, textarea, a, div, span, p, h1, h2, h3, h4, table, th, td {
+    font-family: "IBM Plex Sans Arabic", "Tajawal", "Noto Sans Arabic", system-ui, -apple-system, sans-serif !important;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    font-size: 14px !important;
+    line-height: 1.55 !important;
+    letter-spacing: 0 !important;
+  }
+  button, a, .v690-pill, #v690GeminiBtn {
+    font-variant-numeric: tabular-nums;
+  }
+</style>
+<script>
+(function(){
+  function polishTitleAndFont(){
+    document.title = "رادار الأسهم";
+    document.querySelectorAll("h1, h2, .brand, .app-title, [class*='title']").forEach(function(el){
+      var t = (el.textContent || "").trim();
+      if(t.indexOf("رادار الارتكاز والزخم") !== -1){
+        el.childNodes.forEach(function(n){
+          if(n.nodeType === 3 && n.textContent.indexOf("رادار الارتكاز والزخم") !== -1){
+            n.textContent = n.textContent.replace("رادار الارتكاز والزخم", "رادار الأسهم");
+          }
+        });
+      }
+    });
+  }
+  if(document.readyState === "loading"){
+    document.addEventListener("DOMContentLoaded", function(){ polishTitleAndFont(); setTimeout(polishTitleAndFont, 400); });
+  } else {
+    polishTitleAndFont(); setTimeout(polishTitleAndFont, 400);
+  }
+})();
+</script>
+<!-- [/V6.9.4_FONT_TITLE] -->
 </head>
 <body class="vault-locked">
   <div id="vault-lock-screen" role="dialog" aria-modal="true">
     <form class="vault-card" id="vault-unlock-form" autocomplete="off">
       <div class="vault-icon">🔐</div>
-      <h2 style="margin:0;font-size:1.22rem;font-weight:900;">بوابة رادار الارتكاز والزخم</h2>
+      <h2 style="margin:0;font-size:1.22rem;font-weight:900;">بوابة رادار الأسهم</h2>
       <div style="font-size:0.82rem;color:var(--txt-muted);margin-top:4px;">أدخل رمز الدخول السري (يقبل الأرقام العربية والإنجليزية)</div>
       <input type="password" inputmode="numeric" id="vault-pin-field" class="vault-pin-input" placeholder="••••" maxlength="8" autofocus />
       <label style="display:flex;align-items:center;justify-content:center;gap:7px;margin-top:12px;font-size:0.81rem;color:var(--txt-sub);cursor:pointer;">
@@ -509,7 +551,7 @@
     <header class="top-header">
       <div class="brand-wrap">
         <h1 class="brand-title">
-          <span>📡 رادار الارتكاز والزخم</span>
+          <span>📡 رادار الأسهم</span>
           <span class="version-pill">النخبة v6.8 • الرصد والأمان الكامل</span>
         </h1>
         <div class="meta-strip">
