@@ -7,21 +7,21 @@
   },
   "date": "2026-12-26",
   "ny_date": "2026-12-26",
-  "updated_at": "2026-12-26 | 03:12:37 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
-  "updated_ts": 1798287160,
+  "updated_at": "2026-12-26 | 03:27:40 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "updated_ts": 1798288083,
   "stale_warn_after_sec": 600,
   "session_code": "closed",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "source_health": {
     "finviz_elite": {
       "status": "ok",
-      "ok": 7,
+      "ok": 10,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
-      "status": "idle",
-      "ok": 0,
+      "status": "ok",
+      "ok": 2,
       "err": 0,
       "last_error": ""
     },
@@ -58,7 +58,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "03:12:40 PM",
+    "updated_at": "03:27:43 PM",
     "session_code": "closed",
     "source": "Finviz Elite + TradingView Live",
     "bullish": [
@@ -1401,7 +1401,7 @@
   "ai_history": [],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v6.1",
-    "updated_at": "2026-12-26 | 03:12:37 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+    "updated_at": "2026-12-26 | 03:27:40 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$1.00 - $5.50",
@@ -1427,13 +1427,13 @@
     "source_health": {
       "finviz_elite": {
         "status": "ok",
-        "ok": 7,
+        "ok": 10,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
-        "status": "idle",
-        "ok": 0,
+        "status": "ok",
+        "ok": 2,
         "err": 0,
         "last_error": ""
       },
@@ -1557,6 +1557,66 @@
     "near_misses": []
   },
   "news": [
+    {
+      "symbol": "NVDA",
+      "exchange": "NASDAQ",
+      "title": "قد تصبح شركة SpaceX أكبر عميل لشركة Nvidia في عام 2027. وإليك ما يعنيه ذلك بالنسبة لشركة تصنيع الرقائق.",
+      "title_en": "SpaceX Could Become Nvidia’s Biggest Customer in 2027. Here’s What It Means for the Chipmaker.",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-26 | 02:45 PM",
+      "link": "https://www.fool.com/investing/2026/12/26/spacex-could-become-nvidias-biggest-customer-in-2027-heres-what-it-means-for-the-chipmaker/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "TIGR",
+      "exchange": "NASDAQ",
+      "title": "الموعد النهائي لـ TIGR: ROSEN، أول شركة إيداع، تشجع مستثمري UP Fintech Holding Limited على تأمين المشورة قبل الموعد النهائي المهم في الدعوى الجماعية للأوراق المالية التي رفعتها الشركة لأول مرة - TIGR",
+      "title_en": "TIGR DEADLINE: ROSEN, THE FIRST FILING FIRM, Encourages UP Fintech Holding Limited Investors to Secure Counsel Before Important Deadline in Securities Class Action First Filed by the Firm - TIGR",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-26 | 02:34 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/26/3427474/673/en/tigr-deadline-rosen-the-first-filing-firm-encourages-up-fintech-holding-limited-investors-to-secure-counsel-before-important-deadline-in-securities-class-action-first-filed-by-the-.html"
+    },
+    {
+      "symbol": "AAPL",
+      "exchange": "NASDAQ",
+      "title": "هل يجب عليك بيع أسهم أبل كما فعل وارن بافيت؟",
+      "title_en": "Should You Sell Apple Stock Like Warren Buffett Did?",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-26 | 02:27 PM",
+      "link": "https://www.fool.com/investing/2026/12/26/should-you-sell-apple-stock-like-warren-buffett-did/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "ALHC",
+      "exchange": "NASDAQ",
+      "title": "روزن، مستشار المستثمرين المعترف به، يشجع المستثمرين في شركة Alignment Healthcare, Inc. على الحصول على المشورة قبل الموعد النهائي المهم في دعوى جماعية للأوراق المالية - ALHC",
+      "title_en": "ROSEN, RECOGNIZED INVESTOR COUNSEL, Encourages Alignment Healthcare, Inc. Investors to Secure Counsel Before Important Deadline in Securities Class Action - ALHC",
+      "sentiment": "negative",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-26 | 02:21 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/26/3427473/673/en/rosen-recognized-investor-counsel-encourages-alignment-healthcare-inc-investors-to-secure-counsel-before-important-deadline-in-securities-class-action-alhc.html"
+    },
+    {
+      "symbol": "WM",
+      "exchange": "",
+      "title": "سوق الأوراق المالية يومض 4 علامات تحذيرية في وقت واحد. وإليك كيف يمكنني استثمار 1000 دولار الآن.",
+      "title_en": "The Stock Market Is Flashing 4 Warning Signs At Once. Here's How I'd Invest $1,000 Right Now.",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-26 | 02:16 PM",
+      "link": "https://www.fool.com/investing/2026/12/26/the-stock-market-is-flashing-4-warning-signs-at-once-here-s-how-i-d-invest-usd1-000-right-now/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "ANT",
+      "exchange": "NASDAQ",
+      "title": "هذا هو السعر الذي يصبح عنده شراء أسهم الأنثروبي أمرًا لا يحتاج إلى تفكير بالنسبة لي",
+      "title_en": "Here's the Price at Which Anthropic Stock Becomes a No-Brainer Buy for Me",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-26 | 02:08 PM",
+      "link": "https://www.fool.com/investing/2026/12/26/heres-the-price-at-which-anthropic-stock-becomes-a-no-brainer-buy-for-me/?source=iedfolrf0000001"
+    },
     {
       "symbol": "ANT",
       "exchange": "NASDAQ",
@@ -1746,66 +1806,6 @@
       "publisher": "The Motley Fool",
       "published_at": "2026-12-26 | 06:52 AM",
       "link": "https://www.fool.com/investing/2026/12/25/corning-hasn-t-raised-its-dividend-since-2023-here-s-what-i-expect-in-2027/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "DOX",
-      "exchange": "",
-      "title": "أخبار المستثمر من شركة Amdocs: إذا تعرضت لخسائر في شركة Amdocs Limited (NASDAQ: DOX)، فنحن نشجعك على الاتصال بشركة Rosen Law Firm بشأن حقوقك",
-      "title_en": "Amdocs Investor News: If You Have Suffered Losses in Amdocs Limited (NASDAQ: DOX), You Are Encouraged to Contact The Rosen Law Firm About Your Rights",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-26 | 06:50 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/26/3427466/673/en/amdocs-investor-news-if-you-have-suffered-losses-in-amdocs-limited-nasdaq-dox-you-are-encouraged-to-contact-the-rosen-law-firm-about-your-rights.html"
-    },
-    {
-      "symbol": "SYK",
-      "exchange": "",
-      "title": "تشجع كابلان فوكس مستثمري شركة Stryker Corporation (NYSE: SYK) الذين تكبدوا خسائر على الاتصال بالشركة قبل 22 فبراير 2027",
-      "title_en": "Kaplan Fox Encourages Investors of Stryker Corporation (NYSE: SYK) Who Suffered Losses to Contact the Firm Before February 22, 2027",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-26 | 05:15 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/26/3427461/1020/en/kaplan-fox-encourages-investors-of-stryker-corporation-nyse-syk-who-suffered-losses-to-contact-the-firm-before-february-22-2027.html"
-    },
-    {
-      "symbol": "NABL",
-      "exchange": "NYSE",
-      "title": "مخزون N-able: 3 نقاط أساسية يجب على المستثمرين معرفتها",
-      "title_en": "N-able Stock: 3 Key Takeaways Investors Should Know",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-26 | 04:40 AM",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/25/n-able-stock-3-key-takeaways-investors-should-know/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "VGT",
-      "exchange": "",
-      "title": "صندوق Vanguard's Tech ETF يستبعد 4 أسهم من فئة \"Magnificent Seven\". هذا هو الصندوق الذي سأقترن به في عام 2027.",
-      "title_en": "Vanguard's Tech ETF Leaves Out 4 \"Magnificent Seven\" Stocks. Here's the Fund I'd Pair With It in 2027.",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-26 | 04:31 AM",
-      "link": "https://www.fool.com/investing/2026/12/25/vanguard-s-tech-etf-leaves-out-4-magnificent-seven-stocks-here-s-the-fund-i-d-pair-with-it-in-2027/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "SRXH",
-      "exchange": "AMEX",
-      "title": "روزن، شركة محاماة عالمية رائدة، تشجع مستثمري شركة SRX Global Inc. f/k/a SRx Health Solutions, Inc. على الحصول على المشورة قبل الموعد النهائي المهم في دعوى فئة الأوراق المالية - SRXH",
-      "title_en": "ROSEN, A GLOBAL AND LEADING LAW FIRM, Encourages SRX Global Inc. f/k/a SRx Health Solutions, Inc. Investors to Secure Counsel Before Important Deadline in Securities Class Action - SRXH",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-26 | 03:52 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/26/3427459/673/en/rosen-a-global-and-leading-law-firm-encourages-srx-global-inc-f-k-a-srx-health-solutions-inc-investors-to-secure-counsel-before-important-deadline-in-securities-class-action-srxh.html"
-    },
-    {
-      "symbol": "TENX",
-      "exchange": "NASDAQ",
-      "title": "الموعد النهائي المهم لـ TENX: ROSEN، شركة محاماة عالمية ورائدة، تشجع المستثمرين في Tenax Therapeutics, Inc. على تأمين المشورة قبل الموعد النهائي المهم في 28 ديسمبر في دعوى فئة الأوراق المالية - TENX",
-      "title_en": "TENX IMPORTANT DEADLINE: ROSEN, A GLOBAL AND LEADING LAW FIRM, Encourages Tenax Therapeutics, Inc. Investors to Secure Counsel Before Important December 28 Deadline in Securities Class Action - TENX",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-26 | 02:40 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/25/3427456/673/en/tenx-important-deadline-rosen-a-global-and-leading-law-firm-encourages-tenax-therapeutics-inc-investors-to-secure-counsel-before-important-december-28-deadline-in-securities-class-.html"
     }
   ],
   "ipos": [
