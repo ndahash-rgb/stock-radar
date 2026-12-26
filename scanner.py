@@ -66,6 +66,13 @@ def _safe_yf_download_dg(tickers, *args, **kwargs):
     return _orig_yf_download_dg(tickers, *args, **kwargs)
 yf.download = _safe_yf_download_dg
 # [/V6.1_DELISTED_GUARD]
+# [V6.1_WIRE_SHIELD]
+try:
+    import wire_shield as _wire_shield
+    _wire_shield.start_background_daemon(interval_sec=30)
+except Exception as _e_ws:
+    _wire_shield = None
+# [/V6.1_WIRE_SHIELD]
 from urllib.parse import quote
 from datetime import datetime, timezone, timedelta
 from zoneinfo import ZoneInfo
@@ -2559,6 +2566,16 @@ def enrich_with_intraday_vwap(stocks):
                     rot_15m_pct = ((burst_15m_vol / f_num_s) * 100.0) if (f_num_s and f_num_s > 0) else 0.0
                     dist_vwap_now = ((live_prc - true_vwap) / true_vwap) * 100.0 if true_vwap > 0 else 0.0
                     s["vwap_dist_pct"] = round(dist_vwap_now, 2)
+                    if _wire_shield is not None:
+                        _w_tox, _w_ti, _w_ci, _w_si = _wire_shield.check_ticker_wire(s.get("symbol") or s.get("ticker"))
+                        if _w_ci:
+                            s["wire_catalyst"] = _w_ci.get("title", "")[:140]
+                        if _w_si:
+                            s["post_split_watch"] = True
+                        if _w_tox:
+                            s["sec_toxic"] = True
+                            s["wire_toxic_headline"] = _w_ti.get("title", "")[:160]
+                            continue
                     s["fill_rvol"] = round(float(parse_num(s.get("rvol") or s.get("rvol_pace") or 0.0) or 0.0), 2)
                     _pc_v61 = float(parse_num(s.get("prev_close") or s.get("prevClose") or 0.0) or 0.0)
                     _op_v61 = float(parse_num(s.get("open") or locals().get("first_active_open") or 0.0) or 0.0)
