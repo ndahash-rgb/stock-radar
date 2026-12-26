@@ -53,7 +53,7 @@ def is_midday_chop_ksa(now_ksa=None):
 
 def evaluate_reddit_momentum_guards(sym, live_price, bars_5m, card=None, check_hvd_online=True, now_ksa=None):
     """
-    Applies the 4 Reddit small-cap momentum rules (v6.5):
+    Applies the 4 Reddit small-cap momentum rules (v6.6):
       1. 50% Wave Retracement Kill (reject if retraced > 48% of day's Low->HOD range)
       2. 2% Breakout Chase Guard & $0.30 Max Dollar Stop Cap
       3. HVD (Highest Volume Day vs 60d daily max, >= 1M shares)
@@ -230,7 +230,7 @@ def _self_test():
         check_hvd_online=False, now_ksa=t_midday
     )
     assert not r4["ok"] and r4["code"] == "midday_chop_after_9pm", f"Failed midday chop block: {r4}"
-    print("[REDDIT_MOMENTUM v6.5 SELF-TEST] 50% Retrace Kill, 2% Chase, $0.30 Stop Cap, HVD & 9PM Chop Shield ALL PASSED!")
+    print("[REDDIT_MOMENTUM v6.6 SELF-TEST] 50% Retrace Kill, 2% Chase, $0.30 Stop Cap, HVD & 9PM Chop Shield ALL PASSED!")
 
 
 if __name__ == "__main__":
