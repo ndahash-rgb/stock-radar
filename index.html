@@ -3562,12 +3562,57 @@ document.addEventListener('DOMContentLoaded',function(){
     opacity: 1 !important;
   }
 
+  /* [V6.8_OBSIDIAN_DARK_POLISH] */
+  body:not(.clean-fintech-v67) {
+    background: #0b1120 !important;
+    color: #f1f5f9 !important;
+  }
+  body:not(.clean-fintech-v67) #v67FloatFilterWrap {
+    background: #111827 !important;
+    border: 1px solid #1f2937 !important;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35) !important;
+  }
+  body:not(.clean-fintech-v67) .v67-theme-toggle {
+    background: #1f2937 !important;
+    border-color: #374151 !important;
+    color: #e5e7eb !important;
+  }
+  body:not(.clean-fintech-v67) .v67-card {
+    background: #111827 !important;
+    border: 1px solid #1f2937 !important;
+    border-top: 4px solid #10b981 !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4) !important;
+  }
+  body:not(.clean-fintech-v67) .v67-card.wait-mode { border-top-color: #f59e0b !important; }
+  body:not(.clean-fintech-v67) .v67-card.danger-mode { border-top-color: #ef4444 !important; }
+  body:not(.clean-fintech-v67) .v67-price-box {
+    background: #0f172a !important;
+    border: 1px solid #1e293b !important;
+  }
+  body:not(.clean-fintech-v67) .v67-p-lbl,
+  body:not(.clean-fintech-v67) .v67-subname,
+  body:not(.clean-fintech-v67) .v67-kv-k,
+  body:not(.clean-fintech-v67) .v67-sig-sub { color: #94a3b8 !important; }
+  body:not(.clean-fintech-v67) .v67-st-go { background: rgba(16, 185, 129, 0.18) !important; color: #6ee7b7 !important; border: 1px solid rgba(52, 211, 153, 0.35); }
+  body:not(.clean-fintech-v67) .v67-st-coil { background: rgba(168, 85, 247, 0.2) !important; color: #e9d5ff !important; border: 1px solid rgba(192, 132, 252, 0.35); }
+  body:not(.clean-fintech-v67) .v67-st-wait { background: rgba(245, 158, 11, 0.18) !important; color: #fde68a !important; border: 1px solid rgba(251, 191, 36, 0.35); }
+  body:not(.clean-fintech-v67) .v67-st-ban { background: rgba(239, 68, 68, 0.2) !important; color: #fecaca !important; border: 1px solid rgba(248, 113, 113, 0.35); }
+  body:not(.clean-fintech-v67) .v67-score-num {
+    background: #1e1b4b !important;
+    color: #e9d5ff !important;
+    border: 1px solid rgba(167, 139, 250, 0.4);
+  }
+  body:not(.clean-fintech-v67) .v67-risk-badge { background: rgba(245, 158, 11, 0.18) !important; color: #fcd34d !important; }
+  body:not(.clean-fintech-v67) .v67-risk-badge.tight { background: rgba(16, 185, 129, 0.18) !important; color: #6ee7b7 !important; }
+  body:not(.clean-fintech-v67) .v67-kv-v.emerald { color: #34d399 !important; }
+  body:not(.clean-fintech-v67) .v67-tri-cell { border-left-color: #1f2937 !important; }
+
 </style>
 
 <script>
 (function(){
   // Enable Light Fintech Theme by default (remember preference in localStorage)
-  var savedTheme = localStorage.getItem('nasser_radar_theme') || 'light';
+  var savedTheme = localStorage.getItem('nasser_radar_theme_v68') || 'dark';
   if(savedTheme === 'light') document.body.classList.add('clean-fintech-v67');
 
   var activeFloatFilter = 'ALL';
@@ -3682,7 +3727,7 @@ document.addEventListener('DOMContentLoaded',function(){
     syncBtnText();
     tBtn.addEventListener('click', function(){
       document.body.classList.toggle('clean-fintech-v67');
-      localStorage.setItem('nasser_radar_theme', document.body.classList.contains('clean-fintech-v67') ? 'light' : 'dark');
+      localStorage.setItem('nasser_radar_theme_v68', document.body.classList.contains('clean-fintech-v67') ? 'light' : 'dark');
       syncBtnText();
     });
   }
@@ -3712,7 +3757,7 @@ document.addEventListener('DOMContentLoaded',function(){
     });
 
     if(!filtered.length){
-      grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:22px;color:#6b7280;background:#fff;border-radius:16px;border:1px solid #e5e7eb">لا توجد أسهم مطابقة لفلتر الفلوت الحالي في هذه اللحظة — الرادار يمسح السوق والوكالات تلقائياً.</div>';
+      grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:22px;color:#6b7280;background:rgba(17,24,39,0.75);border-radius:16px;border:1px solid rgba(75,85,99,0.35);color:#9ca3af">لا توجد أسهم مطابقة لفلتر الفلوت الحالي في هذه اللحظة — الرادار يمسح السوق والوكالات تلقائياً.</div>';
       return;
     }
 
