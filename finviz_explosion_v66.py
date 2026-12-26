@@ -84,7 +84,7 @@ def parse_finviz_html(page_html):
                 header_map = {name: idx for idx, name in enumerate(clean_ths)}
             continue
 
-        m_sym = re.search(r"quote\.ashx\?t=([A-Z]{1,5})", tr)
+        m_sym = re.search(r"quote\.ashx\?t=([A-Z]{1,5})(?:[^A-Z]|$)", tr)
         if not m_sym:
             continue
         sym = m_sym.group(1).upper()
