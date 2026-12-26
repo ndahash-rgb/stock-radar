@@ -3177,5 +3177,99 @@ document.addEventListener('DOMContentLoaded',function(){
 })();
 </script>
 <!-- [/V6.8.5_LIGHT_NAV_MERGE] -->
+<!-- [V6.8.6_UNIFIED_CARDS] -->
+<script>
+(function(){
+  function num(v){ var n = parseFloat(v); return isFinite(n) ? n : 0; }
+  function fmtFloat(v){
+    var n = num(v);
+    if(n <= 0) return "تحقق";
+    var m = n > 500 ? n / 1e6 : n;
+    return m < 1 ? Math.round(m * 1000) + "K" : m.toFixed(2) + "M";
+  }
+  function collectAll(data, fvz){
+    var out = new Map();
+    function walk(node, isGem){
+      if(!node) return;
+      if(Array.isArray(node)){
+        node.forEach(function(it){
+          if(!it || typeof it !== "object") return;
+          var sym = String(it.symbol || it.ticker || "").toUpperCase().replace(/[^A-Z]/g,"");
+          var p = num(it.price || it.last || it.fv_price);
+          if(!sym || sym.length > 5 || p < 1.0) return;
+          var prev = out.get(sym) || { symbol: sym, sources: [] };
+          var src = isGem ? "جيميناي" : "الرادار";
+          if(prev.sources.indexOf(src) === -1) prev.sources.push(src);
+          out.set(sym, Object.assign(prev, it, { price: p }));
+        });
+        return;
+      }
+      if(typeof node === "object"){
+        Object.keys(node).forEach(function(k){
+          var lk = k.toLowerCase();
+          walk(node[k], isGem || lk.indexOf("gemini") !== -1 || lk.indexOf("sniper") !== -1);
+        });
+      }
+    }
+    walk(data, false);
+    if(fvz && fvz.candidates && typeof fvz.candidates === "object"){
+      Object.keys(fvz.candidates).forEach(function(sym){
+        var c = fvz.candidates[sym] || {};
+        var p = num(c.fv_price || c.price);
+        if(p < 1.0) return;
+        var prev = out.get(sym) || { symbol: sym, sources: [] };
+        if(prev.sources.indexOf("الرادار") === -1) prev.sources.push("الرادار");
+        out.set(sym, Object.assign(prev, {
+          price: p,
+          change_pct: num(c.fv_change_pct || c.change_pct),
+          floatShares: c.fv_float || prev.floatShares
+        }));
+      });
+    }
+    return Array.from(out.values());
+  }
+
+  function renderUnified(){
+    var target = document.getElementById("v683MainGrid") || document.getElementById("v682MainGrid");
+    if(!target) return;
+    Promise.all([
+      fetch("data.json?t=" + Date.now(), {cache:"no-store"}).then(function(r){ return r.ok ? r.json() : {}; }).catch(function(){ return {}; }),
+      fetch("finviz_explosion_state.json?t=" + Date.now(), {cache:"no-store"}).then(function(r){ return r.ok ? r.json() : {}; }).catch(function(){ return {}; })
+    ]).then(function(res){
+      var rows = collectAll(res[0], res[1]);
+      if(!rows.length){
+        target.innerHTML = '<div style="color:#9ca3af;font-size:13px">لا توجد أسهم نشطة فوق $1.00 حالياً — يكتمل العرض مع افتتاح الاثنين 28-12-2026.</div>';
+        return;
+      }
+      target.innerHTML = rows.slice(0, 24).map(function(x){
+        var p = num(x.price);
+        var chg = num(x.change_pct || x.changesPercentage);
+        var stop = num(x.vcp_stop_price || x.stop_loss);
+        if(stop <= 0 || stop >= p || (p - stop)/p > 0.12) stop = p * 0.962;
+        var tp1 = p * 1.07, tp2 = p * 1.18;
+        var m = num(x.floatShares || x.float_shares);
+        var lowFlt = m > 0 && (m > 500 ? m/1e6 : m) < 1.5;
+        var rCap = lowFlt ? 15 : 30;
+        var aCap = lowFlt ? 500 : 1000;
+        var sh = Math.max(1, Math.min(Math.floor(rCap / Math.max((p-stop)+p*0.005, p*0.018)), Math.floor(aCap / p)));
+        var tag = (x.sources && x.sources.length > 1) ? "الرادار + جيميناي" : ((x.sources && x.sources[0]) || "الرادار");
+        return '<div class="v683-card">' +
+          '<div class="v683-top"><span class="v683-sym">' + x.symbol + '</span><span class="v683-badge">' + tag + '</span></div>' +
+          '<div class="v683-row"><span>السعر: <b>$' + p.toFixed(2) + '</b></span><span>التغير: <b style="color:' + (chg>=0?'#34d399':'#f87171') + '">' + (chg>=0?'+':'') + chg.toFixed(1) + '%</b></span></div>' +
+          '<div class="v683-row"><span>الفلوت</span><b>' + fmtFloat(x.floatShares || x.float_shares) + '</b></div>' +
+          '<div class="v683-row"><span>الوقف</span><b>$' + stop.toFixed(2) + '</b></div>' +
+          '<div class="v683-row"><span>الأهداف</span><b>TP1 $' + tp1.toFixed(2) + ' • TP2 $' + tp2.toFixed(2) + '</b></div>' +
+          '<div class="v683-row"><span>درع $2K</span><b>' + sh + ' سهم (حد -$' + rCap + ')</b></div>' +
+          '<div class="v683-links"><a href="https://fintel.io/ss/us/' + x.symbol.toLowerCase() + '" target="_blank" rel="noopener">Fintel</a><a href="https://www.tradingview.com/chart/?symbol=' + x.symbol + '" target="_blank" rel="noopener">Chart</a></div>' +
+        '</div>';
+      }).join("");
+    });
+  }
+
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", renderUnified);
+  else renderUnified();
+})();
+</script>
+<!-- [/V6.8.6_UNIFIED_CARDS] -->
 </body>
 </html>
