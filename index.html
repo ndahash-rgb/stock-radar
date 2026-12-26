@@ -3132,312 +3132,202 @@ document.addEventListener('DOMContentLoaded',function(){
 
 
 
-<!-- [V6.8.1_CLEAN_OBSIDIAN_UI] -->
+
+<!-- [V6.8.2_GEMINI_FLOAT_UI] -->
 <style>
-  :root {
-    --bg-dark: #0b1120;
-    --panel-dark: #111827;
-    --border-dark: #1f2937;
-    --accent-emerald: #0f6d5c;
-  }
-  body:not(.light-mode) {
-    background: var(--bg-dark) !important;
-    color: #e5e7eb !important;
-  }
-  /* Single-row clean nav without orphan wrapped tabs */
-  header, nav, .topbar, .tabs, .nav-tabs, [class*="nav"] {
-    flex-wrap: nowrap !important;
-    overflow-x: auto !important;
-    scrollbar-width: none;
-    gap: 6px !important;
-  }
-  header::-webkit-scrollbar, nav::-webkit-scrollbar { display: none; }
+  :root { --bg:#0b1120; --panel:#111827; --line:#1f2937; --em:#0f6d5c; }
+  body:not(.light-mode) { background:var(--bg)!important; color:#e5e7eb!important; }
+  #fvzLiveBar, #v68UnifiedBar, #v68CardsGrid { display:none!important; }
 
-  /* Hide noisy redundant banners/bars so the dashboard breathes */
-  #fvzLiveBar, .reset-banner, .epoch-banner, [class*="reset-notice"] {
-    display: none !important;
-  }
+  .v682-wrap { max-width:1120px; margin:12px auto 28px; padding:0 8px; direction:rtl; }
+  .v682-sec { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:14px; margin-bottom:14px; }
+  body.light-mode .v682-sec { background:#fff; border-color:#e5e7eb; color:#111827; }
 
-  /* Unified Compact Toolbar: Regime + Float Pills + Theme Toggle in ONE bar */
-  #v68UnifiedBar {
-    max-width: 1120px;
-    margin: 12px auto;
-    padding: 10px 14px;
-    background: var(--panel-dark);
-    border: 1px solid var(--border-dark);
-    border-radius: 14px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    direction: rtl;
-    font-size: 12.5px;
-  }
-  body.light-mode #v68UnifiedBar {
-    background: #ffffff;
-    border-color: #e5e7eb;
-    color: #111827;
-  }
-  .v68-pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-  .v68-pill {
-    background: #1f2937;
-    color: #d1d5db;
-    border: 1px solid #374151;
-    border-radius: 999px;
-    padding: 5px 12px;
-    font-weight: 700;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .v68-pill.active {
-    background: var(--accent-emerald);
-    border-color: var(--accent-emerald);
-    color: #ffffff;
-  }
-  .v68-pill .n {
-    background: rgba(255,255,255,0.14);
-    border-radius: 999px;
-    padding: 0 7px;
-    font-size: 11px;
-  }
-  .v68-meta {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-    font-weight: 700;
-  }
-  .v68-reg-tag {
-    padding: 4px 10px;
-    border-radius: 999px;
-    font-size: 12px;
-    border: 1px solid transparent;
-  }
-  .v68-reg-HOT { background: rgba(16,185,129,.16); color: #6ee7b7; border-color: rgba(52,211,153,.35); }
-  .v68-reg-NEUTRAL { background: rgba(59,130,246,.16); color: #93c5fd; border-color: rgba(96,165,250,.35); }
-  .v68-reg-COLD { background: rgba(244,63,94,.16); color: #fda4af; border-color: rgba(251,113,133,.35); }
-  .v68-theme-btn {
-    background: transparent;
-    color: #9ca3af;
-    border: 1px solid #374151;
-    border-radius: 999px;
-    padding: 4px 10px;
-    cursor: pointer;
-    font-weight: 700;
-  }
-  body.light-mode .v68-pill { background: #f3f4f6; color: #374151; border-color: #d1d5db; }
-  body.light-mode .v68-pill.active { background: var(--accent-emerald); color: #fff; border-color: var(--accent-emerald); }
-  body.light-mode .v68-theme-btn { color: #374151; border-color: #d1d5db; }
+  .v682-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px; }
+  .v682-title { font-size:16px; font-weight:900; }
+  .v682-desc { font-size:12.5px; color:#9ca3af; margin-bottom:10px; line-height:1.5; }
+  body.light-mode .v682-desc { color:#4b5563; }
 
-  /* Clean Cards Grid */
-  #v68CardsGrid {
-    max-width: 1120px;
-    margin: 10px auto 28px;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-    gap: 14px;
-    padding: 0 8px;
-    direction: rtl;
-  }
-  .v68-card {
-    background: var(--panel-dark);
-    border: 1px solid var(--border-dark);
-    border-top: 3px solid var(--accent-emerald);
-    border-radius: 16px;
-    padding: 14px 16px;
-    color: #f3f4f6;
-  }
-  body.light-mode .v68-card { background: #ffffff; border-color: #e5e7eb; color: #111827; }
-  .v68-card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-  .v68-sym { font-size: 20px; font-weight: 900; }
-  .v68-price-row {
-    display: flex;
-    justify-content: space-between;
-    background: rgba(255,255,255,0.03);
-    border-radius: 10px;
-    padding: 9px 12px;
-    margin-bottom: 8px;
-    font-size: 13px;
-  }
-  .v68-line { display: flex; justify-content: space-between; font-size: 12.5px; padding: 4px 0; color: #cbd5e1; }
-  body.light-mode .v68-line { color: #4b5563; }
-  .v68-shield {
-    margin-top: 8px;
-    padding: 7px 10px;
-    border-radius: 9px;
-    background: rgba(16,185,129,.12);
-    color: #6ee7b7;
-    font-size: 12px;
-    font-weight: 700;
-    display: flex;
-    justify-content: space-between;
-  }
-  .v68-links { margin-top: 10px; display: flex; gap: 8px; }
-  .v68-links a {
-    font-size: 12px;
-    font-weight: 700;
-    text-decoration: none;
-    padding: 4px 10px;
-    border-radius: 8px;
-    border: 1px solid #374151;
-    color: #e5e7eb;
-  }
+  .v682-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(310px,1fr)); gap:12px; }
+  .v682-card { background:#0f172a; border:1px solid #1e293b; border-top:3px solid var(--em); border-radius:14px; padding:13px 15px; }
+  body.light-mode .v682-card { background:#f9fafb; border-color:#e5e7eb; color:#111827; }
+  .v682-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:7px; }
+  .v682-sym { font-size:19px; font-weight:900; }
+  .v682-tag { font-size:11.5px; font-weight:800; padding:2px 8px; border-radius:999px; background:rgba(15,109,92,.22); color:#6ee7b7; }
+  .v682-row { display:flex; justify-content:space-between; font-size:12.5px; padding:3px 0; color:#cbd5e1; }
+  body.light-mode .v682-row { color:#374151; }
+  .v682-foot { margin-top:8px; display:flex; gap:8px; }
+  .v682-foot a { font-size:12px; font-weight:700; text-decoration:none; padding:4px 10px; border-radius:8px; border:1px solid #334155; color:#e5e7eb; }
+  body.light-mode .v682-foot a { color:#111827; border-color:#cbd5e1; }
+
+  .v682-pills { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+  .v682-btn { background:#1f2937; color:#e5e7eb; border:1px solid #374151; border-radius:999px; padding:5px 12px; font-size:12.5px; font-weight:800; cursor:pointer; }
+  .v682-btn.active { background:var(--em); border-color:var(--em); color:#fff; }
+  body.light-mode .v682-btn { background:#f3f4f6; color:#111827; border-color:#d1d5db; }
+  body.light-mode .v682-btn.active { background:var(--em); color:#fff; }
 </style>
 <script>
 (function(){
-  var KEY = 'nasser_theme_v681';
-  var mode = localStorage.getItem(KEY) || 'dark';
-  if(mode === 'light') document.body.classList.add('light-mode');
+  var showAll = false;
+  var floatFilter = 'ALL';
+  var radarList = [];
+  var geminiList = [];
 
-  var filter = 'ALL';
-  var items = [];
-  var regime = { regime: 'NEUTRAL', risk_mult: 1.0 };
-
-  function parseFloatM(v){
+  function parseM(v){
     var n = parseFloat(v) || 0;
     if(n <= 0) return null;
     return n > 500 ? n / 1e6 : n;
   }
 
-  function ensureUI(){
-    if(document.getElementById('v68UnifiedBar')) return;
-    var bar = document.createElement('div');
-    bar.id = 'v68UnifiedBar';
-    bar.innerHTML =
-      '<div class="v68-pills">' +
-        '<button class="v68-pill active" data-f="ALL">الكل <span class="n" id="nAll">0</span></button>' +
-        '<button class="v68-pill" data-f="LE5">≤ 5M <span class="n" id="nLe5">0</span></button>' +
-        '<button class="v68-pill" data-f="GT5">&gt; 5M <span class="n" id="nGt5">0</span></button>' +
-        '<button class="v68-pill" data-f="UNK">تحقق <span class="n" id="nUnk">0</span></button>' +
+  function ensureWrap(){
+    if(document.getElementById('v682Wrap')) return;
+    var w = document.createElement('div');
+    w.id = 'v682Wrap';
+    w.className = 'v682-wrap';
+    w.innerHTML =
+      '<div class="v682-sec">' +
+        '<div class="v682-head">' +
+          '<span class="v682-title">الرادار ومرجع جيميناي</span>' +
+          '<div class="v682-pills">' +
+            '<button class="v682-btn active" data-src="ALL">الكل</button>' +
+            '<button class="v682-btn" data-src="RADAR">الرادار</button>' +
+            '<button class="v682-btn" data-src="GEMINI">مرجع جيميناي</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="v682-desc">شرح الطريقة: يجمع بين أسهم الرادار المعتمدة ومرجع جيميناي بنفس شكل البطاقات، مع استبعاد أي سهم تحت $1.00 أو أسفل VWAP في التقييم.</div>' +
+        '<div class="v682-grid" id="v682MainGrid"></div>' +
       '</div>' +
-      '<div class="v68-meta">' +
-        '<span class="v68-reg-tag v68-reg-NEUTRAL" id="v68RegPill">متوازن • 1R=$30</span>' +
-        '<span style="color:#9ca3af">تصفية 11:40م</span>' +
-        '<button class="v68-theme-btn" id="v68ThemeToggle">' + (mode === 'light' ? 'ليلي' : 'فاتح') + '</button>' +
+      '<div class="v682-sec" id="v682FloatSec">' +
+        '<div class="v682-head">' +
+          '<span class="v682-title">الفلوت والنتائج</span>' +
+          '<div class="v682-pills">' +
+            '<button class="v682-btn active" data-flt="ALL">الكل</button>' +
+            '<button class="v682-btn" data-flt="LE5">≤ 5M</button>' +
+            '<button class="v682-btn" data-flt="GT5">&gt; 5M</button>' +
+            '<button class="v682-btn" data-flt="UNK">تحقق</button>' +
+            '<button class="v682-btn" id="v682ShowAllBtn">عرض كل النتائج</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="v682-desc">شرح الطريقة: يرتّب الأسهم حسب حجم الفلوت (الأسهم الخفيفة ≤ 5M أسرع حركة)، وزر عرض كل النتائج يفتح القائمة الكاملة بدون اختصار.</div>' +
+        '<div class="v682-grid" id="v682FloatGrid"></div>' +
       '</div>';
-
-    var grid = document.createElement('div');
-    grid.id = 'v68CardsGrid';
 
     var anchor = document.querySelector('main, .container, .dashboard') || document.body;
-    if(anchor === document.body){
-      document.body.prepend(grid);
-      document.body.prepend(bar);
-    } else {
-      anchor.prepend(grid);
-      anchor.prepend(bar);
-    }
+    anchor.appendChild(w);
 
-    bar.querySelectorAll('.v68-pill').forEach(function(btn){
-      btn.addEventListener('click', function(){
-        filter = btn.getAttribute('data-f');
-        bar.querySelectorAll('.v68-pill').forEach(function(b){ b.classList.remove('active'); });
-        btn.classList.add('active');
-        render();
+    var srcMode = 'ALL';
+    w.querySelectorAll('[data-src]').forEach(function(b){
+      b.addEventListener('click', function(){
+        srcMode = b.getAttribute('data-src');
+        w.querySelectorAll('[data-src]').forEach(function(x){ x.classList.remove('active'); });
+        b.classList.add('active');
+        renderMain(srcMode);
       });
     });
 
-    document.getElementById('v68ThemeToggle').addEventListener('click', function(){
-      document.body.classList.toggle('light-mode');
-      var isLight = document.body.classList.contains('light-mode');
-      localStorage.setItem(KEY, isLight ? 'light' : 'dark');
-      this.textContent = isLight ? 'ليلي' : 'فاتح';
+    w.querySelectorAll('[data-flt]').forEach(function(b){
+      b.addEventListener('click', function(){
+        floatFilter = b.getAttribute('data-flt');
+        w.querySelectorAll('[data-flt]').forEach(function(x){ x.classList.remove('active'); });
+        b.classList.add('active');
+        renderFloat();
+      });
     });
+
+    document.getElementById('v682ShowAllBtn').addEventListener('click', function(){
+      showAll = !showAll;
+      this.textContent = showAll ? 'إخفاء الزائد' : 'عرض كل النتائج';
+      renderMain(srcMode);
+      renderFloat();
+    });
+
+    window.__v682RenderMain = renderMain;
+    window.__v682SrcMode = function(){ return srcMode; };
   }
 
-  function collect(d, fvz){
+  function cardHtml(x, badge){
+    var p = parseFloat(x.price) || 0;
+    var chg = parseFloat(x.change_pct || x.changesPercentage) || 0;
+    var m = parseM(x.floatShares || x.float_shares);
+    var stop = parseFloat(x.vcp_stop_price || x.stop_loss) || (p * 0.962);
+    if(stop >= p || (p - stop)/p > 0.15) stop = p * 0.962;
+    var lowFlt = (m !== null && m < 1.5);
+    var rCap = lowFlt ? 15 : 30;
+    var aCap = lowFlt ? 500 : 1000;
+    var sh = Math.max(1, Math.min(Math.floor(rCap / Math.max((p-stop)+p*0.005, p*0.018)), Math.floor(aCap / p)));
+    return '<div class="v682-card">' +
+      '<div class="v682-top"><span class="v682-sym">' + x.symbol + '</span><span class="v682-tag">' + badge + '</span></div>' +
+      '<div class="v682-row"><span>السعر: <b>$' + p.toFixed(2) + '</b></span><span>التغير: <b style="color:' + (chg>=0?'#34d399':'#f87171') + '">' + (chg>=0?'+':'') + chg.toFixed(1) + '%</b></span></div>' +
+      '<div class="v682-row"><span>الفلوت</span><b>' + (m === null ? 'تحقق' : (m < 1 ? Math.round(m*1000)+'K' : m.toFixed(2)+'M')) + '</b></div>' +
+      '<div class="v682-row"><span>درع $2K</span><b>' + sh + ' سهم (حد -$' + rCap + ')</b></div>' +
+      '<div class="v682-foot"><a href="https://fintel.io/ss/us/' + x.symbol.toLowerCase() + '" target="_blank" rel="noopener">Fintel</a><a href="https://www.tradingview.com/chart/?symbol=' + x.symbol + '" target="_blank" rel="noopener">Chart</a></div>' +
+    '</div>';
+  }
+
+  function renderMain(mode){
+    var g = document.getElementById('v682MainGrid');
+    if(!g) return;
+    var combined = [];
+    if(mode === 'ALL' || mode === 'RADAR') radarList.forEach(function(x){ combined.push({x:x, b:'الرادار'}); });
+    if(mode === 'ALL' || mode === 'GEMINI') geminiList.forEach(function(x){ combined.push({x:x, b:'جيميناي'}); });
+    var slice = showAll ? combined : combined.slice(0, 12);
+    g.innerHTML = slice.length ? slice.map(function(o){ return cardHtml(o.x, o.b); }).join('') : '<div style="color:#9ca3af">لا توجد نتائج حالياً.</div>';
+  }
+
+  function renderFloat(){
+    var g = document.getElementById('v682FloatGrid');
+    if(!g) return;
+    var all = radarList.concat(geminiList);
     var map = {};
-    function add(it){
-      if(!it || typeof it !== 'object') return;
-      var s = String(it.symbol || it.ticker || '').toUpperCase().replace(/[^A-Z]/g,'');
-      if(!s || s.length > 5) return;
-      map[s] = Object.assign({}, map[s] || { symbol: s }, it);
-    }
-    if(d && typeof d === 'object'){
-      Object.values(d).forEach(function(v){
-        if(Array.isArray(v)) v.forEach(add);
-        else if(v && typeof v === 'object') Object.values(v).forEach(function(sv){ if(Array.isArray(sv)) sv.forEach(add); });
-      });
-    }
-    if(fvz && fvz.candidates){
-      Object.entries(fvz.candidates).forEach(function(e){
-        var c = e[1] || {};
-        add({ symbol: e[0], price: c.fv_price, change_pct: c.fv_change_pct, floatShares: c.fv_float, short_float_pct: c.fv_short_pct, rvol: c.fv_rvol });
-      });
-    }
-    return Object.values(map).filter(function(x){ return (parseFloat(x.price) || 0) >= 1.0; });
-  }
-
-  function render(){
-    ensureUI();
-    var cAll = items.length, cLe5 = 0, cGt5 = 0, cUnk = 0;
-    items.forEach(function(x){
-      var m = parseFloatM(x.floatShares || x.float_shares);
-      x._m = m;
-      if(m === null) cUnk++;
-      else if(m <= 5) cLe5++;
-      else cGt5++;
+    all.forEach(function(x){ map[x.symbol] = x; });
+    var list = Object.values(map).filter(function(x){
+      var m = parseM(x.floatShares || x.float_shares);
+      if(floatFilter === 'LE5') return m !== null && m <= 5;
+      if(floatFilter === 'GT5') return m !== null && m > 5;
+      if(floatFilter === 'UNK') return m === null;
+      return true;
     });
-    document.getElementById('nAll').textContent = cAll;
-    document.getElementById('nLe5').textContent = cLe5;
-    document.getElementById('nGt5').textContent = cGt5;
-    document.getElementById('nUnk').textContent = cUnk;
-
-    var rp = document.getElementById('v68RegPill');
-    var rg = regime.regime || 'NEUTRAL';
-    rp.className = 'v68-reg-tag v68-reg-' + rg;
-    rp.textContent = (rg === 'HOT' ? 'حار' : (rg === 'COLD' ? 'بارد' : 'متوازن')) + ' • ' + (rg === 'COLD' ? '0.5R=$15' : '1R=$30');
-
-    var list = items.filter(function(x){
-      if(filter === 'ALL') return true;
-      if(filter === 'LE5') return x._m !== null && x._m <= 5;
-      if(filter === 'GT5') return x._m !== null && x._m > 5;
-      return x._m === null;
-    });
-
-    var grid = document.getElementById('v68CardsGrid');
-    if(!list.length){
-      grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:18px;color:#9ca3af">لا توجد أسهم ضمن هذا الفلتر حالياً.</div>';
-      return;
-    }
-
-    grid.innerHTML = list.slice(0, 18).map(function(x){
-      var p = parseFloat(x.price) || 0;
-      var chg = parseFloat(x.change_pct || x.changesPercentage) || 0;
-      var vw = (x.vwap_dist_pct !== undefined && x.vwap_dist_pct !== null) ? parseFloat(x.vwap_dist_pct) : null;
-      var badSide = (vw !== null && vw < -0.35) || Boolean(x.sec_toxic);
-      var stop = parseFloat(x.vcp_stop_price || x.stop_loss) || (p * 0.962);
-      if(stop >= p || (p - stop)/p > 0.15) stop = p * 0.962;
-
-      var lowFlt = (x._m !== null && x._m < 1.5) || (rg === 'COLD');
-      var rCap = lowFlt ? 15 : 30;
-      var aCap = lowFlt ? 500 : 1000;
-      var perRisk = Math.max((p - stop) + p * 0.005, p * 0.018);
-      var sh = Math.max(1, Math.min(Math.floor(rCap / perRisk), Math.floor(aCap / p)));
-
-      return '<div class="v68-card">' +
-        '<div class="v68-card-top"><span class="v68-sym">' + x.symbol + '</span><span style="color:' + (chg>=0?'#34d399':'#f87171') + ';font-weight:800">' + (chg>=0?'+':'') + chg.toFixed(1) + '%</span></div>' +
-        '<div class="v68-price-row"><span>السعر: <b>$' + p.toFixed(2) + '</b></span><span>الوقف: <b>$' + stop.toFixed(2) + '</b></span></div>' +
-        '<div class="v68-line"><span>المسار</span><b>' + (badSide ? 'تحت VWAP / حظر' : 'فوق VWAP') + '</b></div>' +
-        '<div class="v68-line"><span>الفلوت</span><b>' + (x._m === null ? 'تحقق' : (x._m < 1 ? Math.round(x._m*1000)+'K' : x._m.toFixed(2)+'M')) + '</b></div>' +
-        '<div class="v68-shield"><span>درع $2K</span><span>' + sh + ' سهم • حد -$' + rCap + '</span></div>' +
-        '<div class="v68-links"><a href="https://fintel.io/ss/us/' + x.symbol.toLowerCase() + '" target="_blank" rel="noopener">Fintel</a><a href="https://www.tradingview.com/chart/?symbol=' + x.symbol + '" target="_blank" rel="noopener">Chart</a></div>' +
-      '</div>';
-    }).join('');
+    var slice = showAll ? list : list.slice(0, 12);
+    g.innerHTML = slice.length ? slice.map(function(x){ return cardHtml(x, 'فلوت'); }).join('') : '<div style="color:#9ca3af">لا توجد أسهم ضمن هذا الفلوت.</div>';
   }
 
   function load(){
+    ensureWrap();
     Promise.all([
       fetch('data.json?t=' + Date.now(), {cache:'no-store'}).then(function(r){ return r.ok ? r.json() : {}; }).catch(function(){ return {}; }),
-      fetch('finviz_explosion_state.json?t=' + Date.now(), {cache:'no-store'}).then(function(r){ return r.ok ? r.json() : {}; }).catch(function(){ return {}; }),
-      fetch('regime_state.json?t=' + Date.now(), {cache:'no-store'}).then(function(r){ return r.ok ? r.json() : {}; }).catch(function(){ return {}; })
+      fetch('finviz_explosion_state.json?t=' + Date.now(), {cache:'no-store'}).then(function(r){ return r.ok ? r.json() : {}; }).catch(function(){ return {}; })
     ]).then(function(res){
-      items = collect(res[0], res[1]);
-      regime = res[2] || regime;
-      render();
+      var d = res[0] || {}, fvz = res[1] || {};
+      var rMap = {}, gMap = {};
+      function walk(obj, isGem){
+        if(!obj) return;
+        if(Array.isArray(obj)){
+          obj.forEach(function(it){
+            if(!it || typeof it !== 'object') return;
+            var s = String(it.symbol || it.ticker || '').toUpperCase().replace(/[^A-Z]/g,'');
+            if(!s || s.length > 5 || (parseFloat(it.price)||0) < 1.0) return;
+            if(isGem) gMap[s] = it; else rMap[s] = it;
+          });
+        } else if(typeof obj === 'object'){
+          Object.entries(obj).forEach(function(e){
+            var k = e[0].toLowerCase();
+            walk(e[1], isGem || k.indexOf('gemini') !== -1);
+          });
+        }
+      }
+      walk(d, false);
+      if(fvz.candidates){
+        Object.entries(fvz.candidates).forEach(function(e){
+          var c = e[1] || {};
+          if((parseFloat(c.fv_price)||0) >= 1.0){
+            rMap[e[0]] = { symbol:e[0], price:c.fv_price, change_pct:c.fv_change_pct, floatShares:c.fv_float };
+          }
+        });
+      }
+      radarList = Object.values(rMap);
+      geminiList = Object.values(gMap);
+      renderMain(window.__v682SrcMode ? window.__v682SrcMode() : 'ALL');
+      renderFloat();
     });
   }
 
@@ -3446,6 +3336,6 @@ document.addEventListener('DOMContentLoaded',function(){
   setInterval(load, 25000);
 })();
 </script>
-<!-- [/V6.8.1_CLEAN_OBSIDIAN_UI] -->
+<!-- [/V6.8.2_GEMINI_FLOAT_UI] -->
 </body>
 </html>
