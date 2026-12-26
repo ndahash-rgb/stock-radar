@@ -1,3 +1,4 @@
+import execution_intel_v64 as _ei_v64
 import reddit_momentum_v63 as _rm_v63
 import vcp_pivot as _vcp_v62
 # Stock Radar Filters v6 — طبقة فلاتر إضافية فوق scanner.py (لا تعدّل scanner.py ولا تفتح صفقات)
@@ -493,6 +494,28 @@ def check_reddit_momentum(price, bars, card):
     return _check("reddit_momentum", label, PASS, res.get("reason", "زخم سليم"))
 
 
+def check_execution_intel(price, bars, card):
+    label = "ذكاء التنفيذ (وقوف LULD + جدار المتعلقين + سيولة 5د + 15m ORB)"
+    sym = ""
+    vw = 0.0
+    if isinstance(card, dict):
+        sym = card.get("symbol") or card.get("ticker") or ""
+        vw = float(card.get("vwap") or 0.0)
+    res = _ei_v64.evaluate_execution_intel(sym, price, vw, bars, card, check_bagholder_online=False)
+    if not res.get("ok"):
+        if isinstance(card, dict):
+            card["reject_reason_code"] = res.get("code", "execution_intel_reject")
+            if res.get("bagholder_wall"):
+                card["bagholder_wall_price"] = res["bagholder_wall"].get("wall_price")
+        return _check("execution_intel", label, FAIL, res.get("reason", "مرفوض بفلتر ذكاء التنفيذ"))
+    if isinstance(card, dict):
+        card["realistic_entry"] = res.get("realistic_entry")
+        card["net_rr_after_slippage"] = res.get("net_rr_after_slippage")
+        card["is_orb_15m"] = bool(res.get("is_orb_15m"))
+        card["orb_high"] = res.get("orb_high")
+    return _check("execution_intel", label, PASS, res.get("reason", "تنفيذ سليم"))
+
+
 def check_vwap(price, bars, card):
     limit = 14.0 if card.get("is_ipo_today") else (
         sc.MAX_EXPLOSION_VWAP_EXT_PCT if card.get("is_explosion_squeeze") else sc.MAX_VWAP_EXTENSION_PCT)
@@ -757,6 +780,7 @@ def _v6_checks(card, scode, bars, fs):
     sym, price, ipo = card["symbol"], card["price"], bool(card.get("is_ipo_today"))
     yield check_wire_shield(price, bars, card)
     yield check_vwap(price, bars, card)
+    yield check_execution_intel(price, bars, card)
     yield check_reddit_momentum(price, bars, card)
     yield check_front_side_and_trigger(price, bars, card)
     yield check_extended_top(price, bars)
