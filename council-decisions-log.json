@@ -1,0 +1,51 @@
+{
+  "updated_at": "2026-12-26T14:31:07.153726+03:00",
+  "active_version": "v6.1",
+  "weeks": {
+    "2026-W52": {
+      "logged_at": "2026-12-26T14:31:07.153726+03:00",
+      "baseline": {
+        "closed": 125,
+        "win_rate": 18.4,
+        "profit_factor": 0.51,
+        "net_usd": -2625
+      },
+      "applied_changes": [
+        {
+          "id": "nasser_min_price_1usd",
+          "title": "رفع الحد الأدنى للسعر إلى $1.00 في جميع المسارات لقطع فجوات وسبريد أسهم السنتات"
+        },
+        {
+          "id": "dec_0_pivot_freeze",
+          "title": "تجميد مسار ارتكاز وايكوف الكلاسيكي (max_pivot = 0) وتوحيد الرادار على الزخم والارتكاز الإيجابي"
+        },
+        {
+          "id": "nasser_front_side_trigger",
+          "title": "تفعيل بوابة الواجهة الأمامية (السعر فوق EMA20 + MACD إيجابي) وزناد اختراق قمة التراجع على 5د بدون ذيل بيعي"
+        },
+        {
+          "id": "vwap_cap_5_5",
+          "title": "تشديد سقف مسافة الدخول فوق VWAP إلى <= +5.5% لمنع مطاردة القمم"
+        },
+        {
+          "id": "dec_1_telemetry",
+          "title": "تفعيل تيليمتري vwap_dist_pct و gap_open_pct و fill_rvol و soft_loss_reason"
+        },
+        {
+          "id": "dec_5_delisted_bold",
+          "title": "استبعاد $BOLD وأي رمز مشطوب تلقائياً لمدة 24 ساعة من استعلامات yfinance"
+        },
+        {
+          "id": "dec_2_7_keep_stops_filters",
+          "title": "رفض توسيع الوقف لـ -7% والإبقاء على دروع الفلاتر الحالية كما أوصى المجلس"
+        }
+      ]
+    }
+  },
+  "decisions": [
+    "2026-W52: MIN_PRICE=$1.00 across all tracks",
+    "2026-W52: Freeze classic Wyckoff pivot (max_pivot=0)",
+    "2026-W52: Enforce 5m Front-Side (EMA20 + MACD) & Pullback Breakout Trigger + VWAP <= +5.5%",
+    "2026-W52: Enable entry telemetry (vwap_dist_pct, gap_open_pct, fill_rvol, soft_loss_reason) & auto-exclude delisted $BOLD"
+  ]
+}
