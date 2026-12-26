@@ -3138,75 +3138,89 @@ document.addEventListener('DOMContentLoaded',function(){
 
 
 
-<!-- [V6.8.9_RADAR_GEMINI_MERGE] -->
-<style id="v689Style">
-  #v688ExtraFilters { display: none !important; }
-  .v689-gem-btn {
-    background: #1f2937;
+
+<!-- [V6.9.0_FINAL_POLISH] -->
+<style id="v690Style">
+  /* 1) Hard-hide sources health bar */
+  [id*="source" i][class*="health" i],
+  [class*="sources-health" i],
+  [data-testid*="sources" i] { display: none !important; }
+
+  /* 2) Styled "جيميناي" pill matching the bottom filter buttons */
+  #v690GeminiBtn {
+    background: #111827;
     color: #e5e7eb;
-    border: 1px solid #374151;
+    border: 1px solid #334155;
     border-radius: 999px;
-    padding: 4px 11px;
-    font-size: 12px;
+    padding: 6px 14px;
+    font-size: 12.5px;
     font-weight: 800;
+    line-height: 1.2;
     cursor: pointer;
-    margin-right: 6px;
+    margin: 0 6px;
+    transition: all 0.15s ease;
   }
-  .v689-gem-btn.active { background: #0f6d5c; border-color: #0f6d5c; color: #fff; }
+  #v690GeminiBtn:hover { border-color: #10b981; color: #fff; }
+  #v690GeminiBtn.active { background: #0f6d5c; border-color: #0f6d5c; color: #fff; }
 </style>
 <script>
 (function(){
-  function runV689(){
-    // 1) Remove stray bottom Gemini/Challenge pills if created earlier
-    var extra = document.getElementById("v688ExtraFilters");
-    if(extra) extra.remove();
-
-    // 2) Merge "مرجع جيميناي" into "الرادار" in top nav & sum badge count
-    var radarTab = null, refTab = null, refCount = 0;
-    document.querySelectorAll("header a, header button, nav a, nav button, .tabs a, .tabs button, [role='tab']").forEach(function(el){
-      var txt = (el.textContent || "").replace(/\s+/g, " ").trim();
-      if(!radarTab && txt.indexOf("الرادار") !== -1) radarTab = el;
-      if(txt.indexOf("مرجع جيميناي") !== -1){
-        refTab = el;
-        var m = txt.match(/(\d+)/);
-        if(m) refCount += parseInt(m[1], 10);
+  function applyV690(){
+    // 1) Remove "صحة المصادر" row
+    document.querySelectorAll("div, section, header").forEach(function(el){
+      var t = (el.textContent || "").replace(/\s+/g, " ").trim();
+      if(t.indexOf("صحة المصادر") !== -1 && t.length < 350 && el.querySelectorAll("button,span,a").length <= 16){
         el.style.setProperty("display", "none", "important");
-        el.setAttribute("aria-hidden", "true");
       }
     });
-    if(radarTab && refTab){
-      var badge = radarTab.querySelector("span, small, b");
-      if(badge && /^\d+$/.test((badge.textContent || "").trim())){
-        badge.textContent = String((parseInt(badge.textContent.trim(), 10) || 0) + refCount);
-      }
-      radarTab.dataset.mergedRef = "1";
-    }
 
-    // 3) Place "جيميناي" inside the same row as "الكل" (without "التحدي")
+    // 3) Rename "قناص جيميناي والتحدي" -> "التحدي" in top tabs
+    document.querySelectorAll("header a, header button, nav a, nav button, .tabs a, .tabs button, [role='tab']").forEach(function(el){
+      var t = (el.textContent || "").replace(/\s+/g, " ").trim();
+      if(t.indexOf("قناص جيميناي والتحدي") !== -1){
+        el.childNodes.forEach(function(n){
+          if(n.nodeType === 3 && n.textContent.indexOf("قناص جيميناي والتحدي") !== -1){
+            n.textContent = n.textContent.replace("قناص جيميناي والتحدي", "التحدي");
+          }
+        });
+        var txtNode = Array.from(el.querySelectorAll("span, small, b")).find(function(s){
+          return (s.textContent || "").indexOf("قناص جيميناي والتحدي") !== -1;
+        });
+        if(txtNode){
+          txtNode.textContent = txtNode.textContent.replace("قناص جيميناي والتحدي", "التحدي");
+        }
+      }
+    });
+
+    // 2) Style & position "جيميناي" inside the bottom filter row next to "الكل"
+    var oldGem = document.getElementById("v689GeminiFilter");
     var allBtn = Array.from(document.querySelectorAll("button, a")).find(function(el){
       return (el.textContent || "").replace(/\s+/g, " ").trim() === "الكل";
     });
-    if(allBtn && allBtn.parentElement && !document.getElementById("v689GeminiFilter")){
-      var gemBtn = document.createElement("button");
-      gemBtn.type = "button";
-      gemBtn.id = "v689GeminiFilter";
-      gemBtn.className = "v689-gem-btn";
-      gemBtn.textContent = "جيميناي";
-      gemBtn.addEventListener("click", function(){
-        gemBtn.classList.toggle("active");
+    if(allBtn && !document.getElementById("v690GeminiBtn")){
+      var gem = document.createElement("button");
+      gem.type = "button";
+      gem.id = "v690GeminiBtn";
+      gem.textContent = "جيميناي";
+      gem.addEventListener("click", function(){
+        gem.classList.toggle("active");
+        var radarTab = Array.from(document.querySelectorAll("header a, header button, nav a, nav button, [role='tab']")).find(function(el){
+          return (el.textContent || "").indexOf("الرادار") !== -1;
+        });
         if(radarTab) radarTab.click();
       });
-      allBtn.insertAdjacentElement("afterend", gemBtn);
+      if(oldGem) oldGem.remove();
+      allBtn.insertAdjacentElement("afterend", gem);
     }
   }
 
   if(document.readyState === "loading"){
-    document.addEventListener("DOMContentLoaded", function(){ runV689(); setTimeout(runV689, 400); });
+    document.addEventListener("DOMContentLoaded", function(){ applyV690(); setTimeout(applyV690, 450); });
   } else {
-    runV689(); setTimeout(runV689, 400);
+    applyV690(); setTimeout(applyV690, 450);
   }
 })();
 </script>
-<!-- [/V6.8.9_RADAR_GEMINI_MERGE] -->
+<!-- [/V6.9.0_FINAL_POLISH] -->
 </body>
 </html>
