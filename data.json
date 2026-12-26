@@ -7,21 +7,21 @@
   },
   "date": "2026-12-26",
   "ny_date": "2026-12-26",
-  "updated_at": "2026-12-26 | 12:50:28 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
-  "updated_ts": 1798278632,
+  "updated_at": "2026-12-26 | 01:05:32 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "updated_ts": 1798279552,
   "stale_warn_after_sec": 600,
   "session_code": "closed",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "source_health": {
     "finviz_elite": {
       "status": "ok",
-      "ok": 8,
+      "ok": 10,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
       "status": "ok",
-      "ok": 2,
+      "ok": 4,
       "err": 0,
       "last_error": ""
     },
@@ -58,7 +58,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "12:50:32 PM",
+    "updated_at": "01:05:35 PM",
     "session_code": "closed",
     "source": "Finviz Elite + TradingView Live",
     "bullish": [
@@ -8032,7 +8032,7 @@
   ],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.2",
-    "updated_at": "2026-12-26 | 12:50:28 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+    "updated_at": "2026-12-26 | 01:05:32 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -8058,13 +8058,13 @@
     "source_health": {
       "finviz_elite": {
         "status": "ok",
-        "ok": 8,
+        "ok": 10,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
         "status": "ok",
-        "ok": 2,
+        "ok": 4,
         "err": 0,
         "last_error": ""
       },
@@ -8188,6 +8188,36 @@
     "near_misses": []
   },
   "news": [
+    {
+      "symbol": "ANT",
+      "exchange": "NASDAQ",
+      "title": "أين سيكون المخزون الأنثروبي خلال 5 سنوات؟",
+      "title_en": "Where Will Anthropic Stock Be in 5 Years?",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-26 | 12:19 PM",
+      "link": "https://www.fool.com/investing/2026/12/26/where-will-anthropic-stock-be-in-5-years/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "SPCX",
+      "exchange": "NASDAQ",
+      "title": "التنبؤ: هذا هو المكان الذي سيتم فيه تداول أسهم SpaceX بعد عامين من الآن",
+      "title_en": "Prediction: This Is Where SpaceX Shares Will Trade 2 Years From Now",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-26 | 12:19 PM",
+      "link": "https://www.fool.com/investing/2026/12/26/prediction-this-is-where-spacex-shares-will-trade-2-years-from-now/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "NVDA",
+      "exchange": "NASDAQ",
+      "title": "أفضل 4 أسهم في الذكاء الاصطناعي يجب شراؤها قبل بدء ارتفاع 2027",
+      "title_en": "My Top 4 AI Stocks to Buy Before the 2027 Rally Begins",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-26 | 12:02 PM",
+      "link": "https://www.fool.com/investing/2026/12/26/my-top-4-ai-stocks-to-buy-before-the-2027-rally-begins/?source=iedfolrf0000001"
+    },
     {
       "symbol": "SPCX",
       "exchange": "NASDAQ",
@@ -8407,36 +8437,6 @@
       "publisher": "The Motley Fool",
       "published_at": "2026-12-26 | 01:30 AM",
       "link": "https://www.fool.com/investing/2026/12/25/heres-what-10000-in-nextera-energy-would-pay-you-in-dividends-in-2027/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "CTVA",
-      "exchange": "",
-      "title": "إشعار فئة CTVA: يتم إخطار مستثمري Corteva بالدعوى الجماعية للاحتيال في الأوراق المالية المعلقة والموعد النهائي القادم في 22 فبراير - اتصل بقانون منتدى بواو الاسيوى إذا تعرضت لخسائر",
-      "title_en": "CTVA Class Notice: Corteva Investors are Notified of the Pending Securities Fraud Class Action and Upcoming February 22 Deadline – Contact BFA Law if You Suffered Losses",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-26 | 01:07 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/25/3427451/0/en/ctva-class-notice-corteva-investors-are-notified-of-the-pending-securities-fraud-class-action-and-upcoming-february-22-deadline-contact-bfa-law-if-you-suffered-losses.html"
-    },
-    {
-      "symbol": "PCT",
-      "exchange": "NASDAQ",
-      "title": "إشعار فئة معاهدة التعاون بشأن البراءات: يتم إخطار مستثمري PureCycle بالدعوى الجماعية للاحتيال في الأوراق المالية المعلقة والموعد النهائي القادم في 16 فبراير - اتصل بقانون منتدى بواو الاسيوى إذا تعرضت لخسائر",
-      "title_en": "PCT Class Notice: PureCycle Investors are Notified of the Pending Securities Fraud Class Action and Upcoming February 16 Deadline – Contact BFA Law if You Suffered Losses",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-26 | 01:07 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/25/3427450/0/en/pct-class-notice-purecycle-investors-are-notified-of-the-pending-securities-fraud-class-action-and-upcoming-february-16-deadline-contact-bfa-law-if-you-suffered-losses.html"
-    },
-    {
-      "symbol": "VUG",
-      "exchange": "",
-      "title": "إذا استثمرت 300 دولار شهريًا في صندوق Vanguard Morningstar Growth ETF بدءًا من يناير 2027، فإليك ما يقول التاريخ أنه يمكنك الحصول عليه خلال 25 عامًا",
-      "title_en": "If You Invest $300 a Month in the Vanguard Morningstar Growth ETF Starting in January 2027, Here's What History Says You Could Have in 25 Years",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-26 | 01:05 AM",
-      "link": "https://www.fool.com/investing/2026/12/25/if-invest-usd300-month-in-vanguard-morningstar-growth-etf-in-january-2027-what-history-says-have-25-years/?source=iedfolrf0000001"
     }
   ],
   "ipos": [
