@@ -7,21 +7,21 @@
   },
   "date": "2026-12-26",
   "ny_date": "2026-12-26",
-  "updated_at": "2026-12-26 | 11:49:41 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
-  "updated_ts": 1798274985,
+  "updated_at": "2026-12-26 | 12:04:45 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "updated_ts": 1798275904,
   "stale_warn_after_sec": 600,
   "session_code": "closed",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "source_health": {
     "finviz_elite": {
       "status": "ok",
-      "ok": 7,
+      "ok": 10,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
       "status": "ok",
-      "ok": 2,
+      "ok": 4,
       "err": 0,
       "last_error": ""
     },
@@ -58,7 +58,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "11:49:45 AM",
+    "updated_at": "12:04:48 PM",
     "session_code": "closed",
     "source": "Finviz Elite + TradingView Live",
     "bullish": [
@@ -8032,7 +8032,7 @@
   ],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.2",
-    "updated_at": "2026-12-26 | 11:49:41 AM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+    "updated_at": "2026-12-26 | 12:04:45 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -8058,13 +8058,13 @@
     "source_health": {
       "finviz_elite": {
         "status": "ok",
-        "ok": 7,
+        "ok": 10,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
         "status": "ok",
-        "ok": 2,
+        "ok": 4,
         "err": 0,
         "last_error": ""
       },
@@ -8188,6 +8188,26 @@
     "near_misses": []
   },
   "news": [
+    {
+      "symbol": "SPCX",
+      "exchange": "NASDAQ",
+      "title": "قد تستحق شركة SpaceX هذا القدر من القيمة إذا انطلقت مراكز بياناتها الفضائية التي تعمل بنظام Nvidia",
+      "title_en": "SpaceX Could Be Worth This Much if Its Nvidia-Powered Space Data Centers Take Off",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-26 | 11:30 AM",
+      "link": "https://www.fool.com/investing/2026/12/26/spacex-could-be-worth-this-much-if-its-nvidia-powered-space-data-centers-take-off/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "GENK",
+      "exchange": "NASDAQ",
+      "title": "3 نصائح أساسية يجب أن يعرفها المستثمرون عن مجموعة مطاعم GEN",
+      "title_en": "3 Key Takeaways Investors Should Know About GEN Restaurant Group",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-26 | 11:14 AM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/26/3-key-takeaways-investors-should-know-about-gen-restaurant-group/?source=iedfolrf0000001"
+    },
     {
       "symbol": "IQMX",
       "exchange": "",
@@ -8417,26 +8437,6 @@
       "publisher": "The Motley Fool",
       "published_at": "2026-12-26 | 01:05 AM",
       "link": "https://www.fool.com/investing/2026/12/25/if-invest-usd300-month-in-vanguard-morningstar-growth-etf-in-january-2027-what-history-says-have-25-years/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "GOOG",
-      "exchange": "NASDAQ",
-      "title": "التنبؤ: سيكون هذا هو سهم \"Magnificent Seven\" الأفضل أداءً في عام 2027 (تلميح: إنه ليس Nvidia)",
-      "title_en": "Prediction: This Will Be the Top-Performing \"Magnificent Seven\" Stock in 2027 (Hint: It's Not Nvidia)",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-26 | 01:05 AM",
-      "link": "https://www.fool.com/investing/2026/12/25/prediction-this-will-be-the-top-performing-magnificent-seven-stock-in-2027-hint-its-not-nvidia/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "DAL",
-      "exchange": "",
-      "title": "هل يعرف جريج أبيل شيئًا لا تعرفه وول ستريت؟ الرئيس التنفيذي لشركة بيركشاير هاثاواي يتراكم في أسهم دورية كلاسيكية مع بدء المستثمرين في القلق بشأن الاقتصاد",
-      "title_en": "Does Greg Abel Know Something That Wall Street Doesn't? The Berkshire Hathaway CEO Is Piling Into a Classically Cycical Stock As Investors Begin to Worry About the Economy",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-26 | 12:45 AM",
-      "link": "https://www.fool.com/investing/2026/12/25/does-greg-abel-know-something-that-wall-street-doesn-t-the-berkshire-hathaway-ceo-is-piling-into-a-classically-cycical-stock-as-some-investors-begin-to-worry-about-the-economy/?source=iedfolrf0000001"
     }
   ],
   "ipos": [
