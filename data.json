@@ -7,21 +7,21 @@
   },
   "date": "2026-12-26",
   "ny_date": "2026-12-25",
-  "updated_at": "2026-12-26 | 05:14:19 AM بتوقيت السعودية (السوق مغلق (عطلة رسمية للسوق الأمريكي) • بث لحظي ⚡)",
-  "updated_ts": 1798251263,
+  "updated_at": "2026-12-26 | 05:29:23 AM بتوقيت السعودية (السوق مغلق (عطلة رسمية للسوق الأمريكي))",
+  "updated_ts": 1798252184,
   "stale_warn_after_sec": 600,
   "session_code": "closed",
   "session": "السوق مغلق (عطلة رسمية للسوق الأمريكي)",
   "source_health": {
     "finviz_elite": {
       "status": "ok",
-      "ok": 7,
+      "ok": 10,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
       "status": "ok",
-      "ok": 2,
+      "ok": 4,
       "err": 0,
       "last_error": ""
     },
@@ -58,7 +58,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "05:14:23 AM",
+    "updated_at": "05:29:26 AM",
     "session_code": "closed",
     "source": "Finviz Elite + TradingView Live",
     "bullish": [
@@ -8032,7 +8032,7 @@
   ],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v5.2",
-    "updated_at": "2026-12-26 | 05:14:19 AM بتوقيت السعودية (السوق مغلق (عطلة رسمية للسوق الأمريكي) • بث لحظي ⚡)",
+    "updated_at": "2026-12-26 | 05:29:23 AM بتوقيت السعودية (السوق مغلق (عطلة رسمية للسوق الأمريكي))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$0.35 - $5.50",
@@ -8058,13 +8058,13 @@
     "source_health": {
       "finviz_elite": {
         "status": "ok",
-        "ok": 7,
+        "ok": 10,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
         "status": "ok",
-        "ok": 2,
+        "ok": 4,
         "err": 0,
         "last_error": ""
       },
@@ -8188,6 +8188,26 @@
     "near_misses": []
   },
   "news": [
+    {
+      "symbol": "NABL",
+      "exchange": "NYSE",
+      "title": "مخزون N-able: 3 نقاط أساسية يجب على المستثمرين معرفتها",
+      "title_en": "N-able Stock: 3 Key Takeaways Investors Should Know",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-26 | 04:40 AM",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/25/n-able-stock-3-key-takeaways-investors-should-know/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "VGT",
+      "exchange": "",
+      "title": "صندوق Vanguard's Tech ETF يستبعد 4 أسهم من فئة \"Magnificent Seven\". هذا هو الصندوق الذي سأقترن به في عام 2027.",
+      "title_en": "Vanguard's Tech ETF Leaves Out 4 \"Magnificent Seven\" Stocks. Here's the Fund I'd Pair With It in 2027.",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-26 | 04:31 AM",
+      "link": "https://www.fool.com/investing/2026/12/25/vanguard-s-tech-etf-leaves-out-4-magnificent-seven-stocks-here-s-the-fund-i-d-pair-with-it-in-2027/?source=iedfolrf0000001"
+    },
     {
       "symbol": "SRXH",
       "exchange": "AMEX",
@@ -8417,26 +8437,6 @@
       "publisher": "GlobeNewswire Inc.",
       "published_at": "2026-12-26 | 12:07 AM",
       "link": "https://www.globenewswire.com/news-release/2026/12/25/3427437/0/en/alhc-investigation-notice-alignment-healthcare-investors-are-notified-of-the-pending-securities-fraud-investigation-contact-bfa-law-if-you-suffered-losses.html"
-    },
-    {
-      "symbol": "NOW",
-      "exchange": "",
-      "title": "إشعار فئة NOW: يتم إخطار مستثمري ServiceNow بالدعوى الجماعية للاحتيال في الأوراق المالية المعلقة والموعد النهائي القادم في 9 فبراير - اتصل بقانون منتدى بواو الاسيوى إذا تعرضت لخسائر",
-      "title_en": "NOW Class Notice: ServiceNow Investors are Notified of the Pending Securities Fraud Class Action and Upcoming February 9 Deadline – Contact BFA Law if You Suffered Losses",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-26 | 12:07 AM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/25/3427438/0/en/now-class-notice-servicenow-investors-are-notified-of-the-pending-securities-fraud-class-action-and-upcoming-february-9-deadline-contact-bfa-law-if-you-suffered-losses.html"
-    },
-    {
-      "symbol": "QS",
-      "exchange": "NASDAQ",
-      "title": "QuantumScape مقابل الطاقة الصلبة: ما هو مخزون البطاريات الأقل خطورة؟",
-      "title_en": "QuantumScape vs. Solid Power: Which Battery Stock Is Less Risky?",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-25 | 11:53 PM",
-      "link": "https://www.fool.com/investing/2026/12/25/quantumscape-vs-solid-power-which-battery-stock-is-less-risky/?source=iedfolrf0000001"
     }
   ],
   "ipos": [
