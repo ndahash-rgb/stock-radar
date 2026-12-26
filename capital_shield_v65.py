@@ -38,6 +38,14 @@ def compute_safe_size(entry_price, stop_price, post_split_risk=False, account_eq
     # Add 0.5% micro-cap slippage cushion to per-share risk so real loss never exceeds $30
     per_share_risk = max((ep - sp) + (ep * 0.005), ep * 0.015)
 
+    # Auto-halve risk ($15 max risk / $500 max position) if Small-Cap Market Regime is COLD (Pop & Drop)
+    if not post_split_risk:
+        try:
+            import regime_timestop_v68 as _reg68
+            if _reg68.get_current_regime().get("regime") == "COLD":
+                post_split_risk = True
+        except Exception:
+            pass
     risk_cap = (account_equity * 0.0075) if post_split_risk else (account_equity * 0.015)
     alloc_cap = (account_equity * 0.25) if post_split_risk else (account_equity * 0.50)
 
@@ -125,7 +133,7 @@ def _self_test():
     # Case 3: Post-split volatile stock -> halved risk <= $15 & pos <= $500
     p3 = compute_safe_size(4.00, 3.80, post_split_risk=True)
     assert p3["risk_usd"] <= 15.5 and p3["pos_usd"] <= 500.0, f"Failed post-split half size: {p3}"
-    print("[CAPITAL_SHIELD v6.6 SELF-TEST] $2,000 Sizer ($30 Max Risk / $1,000 Max Pos / 11:40PM No-Overnight) PASSED!", p1)
+    print("[CAPITAL_SHIELD v6.8 SELF-TEST] $2,000 Sizer ($30 Max Risk / $1,000 Max Pos / 11:40PM No-Overnight) PASSED!", p1)
 
 
 if __name__ == "__main__":
