@@ -487,14 +487,6 @@
       font-size: 0.83rem;
     }
   </style>
-
-<style id="v687HardHide">
-  [id*="source" i][class*="health" i],
-  [class*="sources-health" i],
-  [data-testid*="sources" i],
-  .reset-banner, .epoch-banner { display: none !important; }
-</style>
-
 </head>
 <body class="vault-locked">
   <div id="vault-lock-screen" role="dialog" aria-modal="true">
@@ -3143,163 +3135,64 @@ document.addEventListener('DOMContentLoaded',function(){
 
 
 
-<!-- [V6.8.5_LIGHT_NAV_MERGE] -->
+
+
+<!-- [V6.8.8_FINAL_FILTER] -->
+<style id="v688Style">
+  [id*="source" i][class*="health" i],
+  [class*="sources-health" i],
+  .reset-banner, .epoch-banner { display: none !important; }
+  .v688-pills { display:inline-flex; gap:6px; flex-wrap:wrap; align-items:center; margin-right:6px; }
+  .v688-pill {
+    background:#1f2937; color:#e5e7eb; border:1px solid #374151;
+    border-radius:999px; padding:4px 11px; font-size:12px; font-weight:800; cursor:pointer;
+  }
+  .v688-pill.active { background:#0f6d5c; border-color:#0f6d5c; color:#fff; }
+</style>
 <script>
 (function(){
-  var done = false;
-  function applyOnce(){
-    if(done) return;
-    var navs = document.querySelectorAll("header, nav, .tabs, .nav-tabs, [role='tablist']");
-    if(!navs.length) return;
-    var targets = ["قناص جيميناي والتحدي", "مرجع جيميناي"];
-    var primary = null, total = 0;
-    navs.forEach(function(box){
-      var btns = Array.from(box.querySelectorAll("a, button, [role='tab']"));
-      btns.forEach(function(b){
-        var txt = (b.textContent || "").replace(/\s+/g, " ").trim();
-        if(!primary && txt.indexOf("الرادار") !== -1) primary = b;
-        var m = txt.match(/(\d+)/);
-        if(targets.some(function(t){ return txt.indexOf(t) !== -1; })){
-          if(m) total += parseInt(m[1], 10);
-          b.style.display = "none";
-          b.setAttribute("aria-hidden", "true");
-        }
-      });
-    });
-    if(primary){
-      var pm = (primary.textContent || "").match(/(\d+)/);
-      var base = pm ? parseInt(pm[1], 10) : 0;
-      var badge = primary.querySelector("span, small, b");
-      if(badge && /^\d+$/.test((badge.textContent || "").trim())){
-        badge.textContent = String(base + total);
+  function cleanAndAddFilters(){
+    document.querySelectorAll("div, section, header").forEach(function(el){
+      var t = (el.textContent || "").trim();
+      if((t.indexOf("صحة المصادر") !== -1 || t.indexOf("تم تصفير جميع أسهم ونتائج الأسبوع الماضي") !== -1) && t.length < 340){
+        el.style.setProperty("display", "none", "important");
       }
-      primary.dataset.merged = "radar+gemini";
-      done = true;
+    });
+
+    var subBar = Array.from(document.querySelectorAll("div, section")).find(function(el){
+      var t = (el.textContent || "");
+      return t.indexOf("ارتكاز VCP الصاعد") !== -1 && t.indexOf("الزخم الرشيق") !== -1 && el.children.length <= 12;
+    });
+    if(subBar && !document.getElementById("v688ExtraFilters")){
+      var wrap = document.createElement("span");
+      wrap.id = "v688ExtraFilters";
+      wrap.className = "v688-pills";
+      ["جيميناي", "التحدي"].forEach(function(label){
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "v688-pill";
+        btn.textContent = label;
+        btn.addEventListener("click", function(){
+          document.querySelectorAll(".v688-pill").forEach(function(b){ b.classList.remove("active"); });
+          btn.classList.add("active");
+          var radarTab = Array.from(document.querySelectorAll("a, button")).find(function(el){
+            return (el.textContent || "").indexOf("الرادار") !== -1;
+          });
+          if(radarTab) radarTab.click();
+        });
+        wrap.appendChild(btn);
+      });
+      subBar.appendChild(wrap);
     }
   }
+
   if(document.readyState === "loading"){
-    document.addEventListener("DOMContentLoaded", function(){ setTimeout(applyOnce, 250); });
+    document.addEventListener("DOMContentLoaded", function(){ cleanAndAddFilters(); setTimeout(cleanAndAddFilters, 400); });
   } else {
-    setTimeout(applyOnce, 250);
+    cleanAndAddFilters(); setTimeout(cleanAndAddFilters, 400);
   }
 })();
 </script>
-<!-- [/V6.8.5_LIGHT_NAV_MERGE] -->
-<!-- [V6.8.6_UNIFIED_CARDS] -->
-<script>
-(function(){
-  function num(v){ var n = parseFloat(v); return isFinite(n) ? n : 0; }
-  function fmtFloat(v){
-    var n = num(v);
-    if(n <= 0) return "تحقق";
-    var m = n > 500 ? n / 1e6 : n;
-    return m < 1 ? Math.round(m * 1000) + "K" : m.toFixed(2) + "M";
-  }
-  function collectAll(data, fvz){
-    var out = new Map();
-    function walk(node, isGem){
-      if(!node) return;
-      if(Array.isArray(node)){
-        node.forEach(function(it){
-          if(!it || typeof it !== "object") return;
-          var sym = String(it.symbol || it.ticker || "").toUpperCase().replace(/[^A-Z]/g,"");
-          var p = num(it.price || it.last || it.fv_price);
-          if(!sym || sym.length > 5 || p < 1.0) return;
-          var prev = out.get(sym) || { symbol: sym, sources: [] };
-          var src = isGem ? "جيميناي" : "الرادار";
-          if(prev.sources.indexOf(src) === -1) prev.sources.push(src);
-          out.set(sym, Object.assign(prev, it, { price: p }));
-        });
-        return;
-      }
-      if(typeof node === "object"){
-        Object.keys(node).forEach(function(k){
-          var lk = k.toLowerCase();
-          walk(node[k], isGem || lk.indexOf("gemini") !== -1 || lk.indexOf("sniper") !== -1);
-        });
-      }
-    }
-    walk(data, false);
-    if(fvz && fvz.candidates && typeof fvz.candidates === "object"){
-      Object.keys(fvz.candidates).forEach(function(sym){
-        var c = fvz.candidates[sym] || {};
-        var p = num(c.fv_price || c.price);
-        if(p < 1.0) return;
-        var prev = out.get(sym) || { symbol: sym, sources: [] };
-        if(prev.sources.indexOf("الرادار") === -1) prev.sources.push("الرادار");
-        out.set(sym, Object.assign(prev, {
-          price: p,
-          change_pct: num(c.fv_change_pct || c.change_pct),
-          floatShares: c.fv_float || prev.floatShares
-        }));
-      });
-    }
-    return Array.from(out.values());
-  }
-
-  function renderUnified(){
-    var target = document.getElementById("v683MainGrid") || document.getElementById("v682MainGrid");
-    if(!target) return;
-    Promise.all([
-      fetch("data.json?t=" + Date.now(), {cache:"no-store"}).then(function(r){ return r.ok ? r.json() : {}; }).catch(function(){ return {}; }),
-      fetch("finviz_explosion_state.json?t=" + Date.now(), {cache:"no-store"}).then(function(r){ return r.ok ? r.json() : {}; }).catch(function(){ return {}; })
-    ]).then(function(res){
-      var rows = collectAll(res[0], res[1]);
-      if(!rows.length){
-        target.innerHTML = '<div style="color:#9ca3af;font-size:13px">لا توجد أسهم نشطة فوق $1.00 حالياً — يكتمل العرض مع افتتاح الاثنين 28-12-2026.</div>';
-        return;
-      }
-      target.innerHTML = rows.slice(0, 24).map(function(x){
-        var p = num(x.price);
-        var chg = num(x.change_pct || x.changesPercentage);
-        var stop = num(x.vcp_stop_price || x.stop_loss);
-        if(stop <= 0 || stop >= p || (p - stop)/p > 0.12) stop = p * 0.962;
-        var tp1 = p * 1.07, tp2 = p * 1.18;
-        var m = num(x.floatShares || x.float_shares);
-        var lowFlt = m > 0 && (m > 500 ? m/1e6 : m) < 1.5;
-        var rCap = lowFlt ? 15 : 30;
-        var aCap = lowFlt ? 500 : 1000;
-        var sh = Math.max(1, Math.min(Math.floor(rCap / Math.max((p-stop)+p*0.005, p*0.018)), Math.floor(aCap / p)));
-        var tag = (x.sources && x.sources.length > 1) ? "الرادار + جيميناي" : ((x.sources && x.sources[0]) || "الرادار");
-        return '<div class="v683-card">' +
-          '<div class="v683-top"><span class="v683-sym">' + x.symbol + '</span><span class="v683-badge">' + tag + '</span></div>' +
-          '<div class="v683-row"><span>السعر: <b>$' + p.toFixed(2) + '</b></span><span>التغير: <b style="color:' + (chg>=0?'#34d399':'#f87171') + '">' + (chg>=0?'+':'') + chg.toFixed(1) + '%</b></span></div>' +
-          '<div class="v683-row"><span>الفلوت</span><b>' + fmtFloat(x.floatShares || x.float_shares) + '</b></div>' +
-          '<div class="v683-row"><span>الوقف</span><b>$' + stop.toFixed(2) + '</b></div>' +
-          '<div class="v683-row"><span>الأهداف</span><b>TP1 $' + tp1.toFixed(2) + ' • TP2 $' + tp2.toFixed(2) + '</b></div>' +
-          '<div class="v683-row"><span>درع $2K</span><b>' + sh + ' سهم (حد -$' + rCap + ')</b></div>' +
-          '<div class="v683-links"><a href="https://fintel.io/ss/us/' + x.symbol.toLowerCase() + '" target="_blank" rel="noopener">Fintel</a><a href="https://www.tradingview.com/chart/?symbol=' + x.symbol + '" target="_blank" rel="noopener">Chart</a></div>' +
-        '</div>';
-      }).join("");
-    });
-  }
-
-  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", renderUnified);
-  else renderUnified();
-})();
-</script>
-<!-- [/V6.8.6_UNIFIED_CARDS] -->
-<!-- [V6.8.7_HARD_CLEAN] -->
-<script>
-(function(){
-  function cleanRows(){
-    document.querySelectorAll('div, section, header').forEach(function(el){
-      var t = (el.textContent || '').trim();
-      if(t.indexOf('صحة المصادر') !== -1 && t.length < 320 && el.querySelectorAll('button,span,a').length <= 14){
-        el.style.setProperty('display', 'none', 'important');
-      }
-      if(t.indexOf('تم تصفير جميع أسهم ونتائج الأسبوع الماضي') !== -1 && t.length < 320){
-        el.style.setProperty('display', 'none', 'important');
-      }
-    });
-  }
-  if(document.readyState === 'loading'){
-    document.addEventListener('DOMContentLoaded', function(){ cleanRows(); setTimeout(cleanRows, 500); });
-  } else {
-    cleanRows(); setTimeout(cleanRows, 500);
-  }
-})();
-</script>
-<!-- [/V6.8.7_HARD_CLEAN] -->
+<!-- [/V6.8.8_FINAL_FILTER] -->
 </body>
 </html>
