@@ -3222,5 +3222,40 @@ document.addEventListener('DOMContentLoaded',function(){
 })();
 </script>
 <!-- [/V6.9.0_FINAL_POLISH] -->
+<!-- [V6.9.1_MERGE_REF_CHALLENGE] -->
+<script>
+(function(){
+  function mergeRefIntoChallenge(){
+    var challengeTab = null, refTab = null, refCount = 0;
+    var els = Array.from(document.querySelectorAll("header a, header button, nav a, nav button, .tabs a, .tabs button, [role='tab'], div[class*='tab'] button, div[class*='tab'] a"));
+    els.forEach(function(el){
+      var t = (el.textContent || "").replace(/\s+/g, " ").trim();
+      if(!challengeTab && (t.indexOf("التحدي") !== -1 || t.indexOf("قناص جيميناي") !== -1)) challengeTab = el;
+      if(t.indexOf("مرجع جيميناي") !== -1){
+        refTab = el;
+        var m = t.match(/(\d+)/);
+        if(m) refCount += parseInt(m[1], 10);
+      }
+    });
+    if(refTab && refTab !== challengeTab){
+      refTab.style.setProperty("display", "none", "important");
+      refTab.setAttribute("aria-hidden", "true");
+      refTab.addEventListener("click", function(e){ e.preventDefault(); if(challengeTab) challengeTab.click(); });
+      if(challengeTab && refCount > 0){
+        var badge = challengeTab.querySelector("span, small, b");
+        if(badge && /^\d+$/.test((badge.textContent || "").trim())){
+          badge.textContent = String((parseInt(badge.textContent.trim(), 10) || 0) + refCount);
+        }
+      }
+    }
+  }
+  if(document.readyState === "loading"){
+    document.addEventListener("DOMContentLoaded", function(){ mergeRefIntoChallenge(); setTimeout(mergeRefIntoChallenge, 500); });
+  } else {
+    mergeRefIntoChallenge(); setTimeout(mergeRefIntoChallenge, 500);
+  }
+})();
+</script>
+<!-- [/V6.9.1_MERGE_REF_CHALLENGE] -->
 </body>
 </html>
