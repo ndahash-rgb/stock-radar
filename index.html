@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>رادار الارتكاز والزخم — النخبة v6.3</title>
+  <title>رادار الارتكاز والزخم — النخبة v6.4</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
@@ -510,7 +510,7 @@
       <div class="brand-wrap">
         <h1 class="brand-title">
           <span>📡 رادار الارتكاز والزخم</span>
-          <span class="version-pill">النخبة v6.3 • الرصد والأمان الكامل</span>
+          <span class="version-pill">النخبة v6.4 • الرصد والأمان الكامل</span>
         </h1>
         <div class="meta-strip">
           <span><span class="live-dot"></span> التحديث: <b id="lbl-updated">جاري الاتصال...</b></span>
@@ -579,7 +579,7 @@
 
     <section class="tab-panel" id="tab-gemini">
       <div class="filter-bar">
-        <div style="font-weight:800;font-size:0.9rem;color:#e9d5ff;">⚔️ التحدي المباشر: مسارات ناصر الثلاثة ضد قناص جيميناي v6.3 ($1,000 لكل صفقة مغلقة)</div>
+        <div style="font-weight:800;font-size:0.9rem;color:#e9d5ff;">⚔️ التحدي المباشر: مسارات ناصر الثلاثة ضد قناص جيميناي v6.4 ($1,000 لكل صفقة مغلقة)</div>
         <div class="pill-group" id="duel-scope-filters">
           <button type="button" class="filter-pill active" data-scope="all">منذ بداية التحدي</button>
           <button type="button" class="filter-pill" data-scope="today">جلسة اليوم فقط</button>
@@ -646,7 +646,7 @@
         </div>
       </div>
 
-      <div class="forecast-box" style="margin-bottom:12px;border-right-color:#f59e0b;">⚖️ <b>معيار المحاسبة المتحفظة والرصد v6.3 (ابتداءً من الاثنين 2026-12-21):</b> يحتسب فجوات الوقف بالسعر الفعلي <code>min(open, stop)</code>، ويغلق صفقات السوق الرسمي عند جرس الإغلاق (4:00م NY)، ويخصم السبريد والانزلاق افتراضياً، ويقسم نسبة النجاح على كامل الصفقات المغلقة — اعتبر المرحلة الأولى تقييماً ورقياً حتى اكتمال عينة كافية لكل مسار.</div>
+      <div class="forecast-box" style="margin-bottom:12px;border-right-color:#f59e0b;">⚖️ <b>معيار المحاسبة المتحفظة والرصد v6.4 (ابتداءً من الاثنين 2026-12-21):</b> يحتسب فجوات الوقف بالسعر الفعلي <code>min(open, stop)</code>، ويغلق صفقات السوق الرسمي عند جرس الإغلاق (4:00م NY)، ويخصم السبريد والانزلاق افتراضياً، ويقسم نسبة النجاح على كامل الصفقات المغلقة — اعتبر المرحلة الأولى تقييماً ورقياً حتى اكتمال عينة كافية لكل مسار.</div>
       <div id="real-vs-paper-strip" class="real-vs-paper-box"></div>
       <div id="perf-kpis" class="kpi-grid"></div>
       <div id="perf-table-container" class="table-box"></div>
@@ -956,7 +956,7 @@
     };
 
     const CLEAN_PERF_START = '2026-12-21';
-    const ACCEPTED_ACCT_VERS = { 'v5.1': true, 'v6.3': true };
+    const ACCEPTED_ACCT_VERS = { 'v5.1': true, 'v6.4': true };
     let appData = null;
     const EXEC_JOURNAL_KEY = '__sr_v52_exec_journal';
     let lastGithubEtag = '';
@@ -1623,7 +1623,7 @@
 
       document.getElementById('challenge-scoreboard').innerHTML =
         duelCardHtml('🎯 مسارات ناصر الثلاثة', 'duel-user', uSt) +
-        duelCardHtml('🤖 قناص جيميناي الثلاثي v6.3', 'duel-ai', aSt);
+        duelCardHtml('🤖 قناص جيميناي الثلاثي v6.4', 'duel-ai', aSt);
 
       const box = document.getElementById('gemini-cards-container');
       box.innerHTML = aiStocks.length
@@ -1647,7 +1647,7 @@
       const cntEl = document.getElementById('cnt-gref');
       if (!ref) {
         cntEl.textContent = '—';
-        body.innerHTML = '<div class="empty-state">بانتظار أول مسحة من <b>scanner.py (v6.3)</b> لتوليد السجل المرجعي التشخيصي.</div>';
+        body.innerHTML = '<div class="empty-state">بانتظار أول مسحة من <b>scanner.py (v6.4)</b> لتوليد السجل المرجعي التشخيصي.</div>';
         return;
       }
 
@@ -1658,7 +1658,7 @@
 
       const rejEntries = Object.entries(fn.rejected_by_reason || {}).sort(function (a, b) { return b[1] - a[1]; });
       let html = '<div class="meta-pills-bar">';
-      html += '<span class="meta-pill">المحرّك: <b>' + esc(ref.engine_version || 'v6.3') + '</b></span>';
+      html += '<span class="meta-pill">المحرّك: <b>' + esc(ref.engine_version || 'v6.4') + '</b></span>';
       html += '<span class="meta-pill">Finviz Elite: <b>' + (feeds.finviz_elite ? '🟢 متصل' : '⚪ غير مفعل') + '</b></span>';
       html += '<span class="meta-pill">Polygon Starter: <b>' + (feeds.polygon_starter ? '🟢 متصل (تأخير شموع 15د)' : '⚪ غير مفعل') + '</b></span>';
       html += '<span class="meta-pill">TradingView: <b>' + esc(formatTvFeedBadge(feeds)) + '</b></span>';
@@ -1968,7 +1968,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'stock-radar-v6.3-performance-' + (appData.ny_date || 'export') + '.csv';
+      a.download = 'stock-radar-v6.4-performance-' + (appData.ny_date || 'export') + '.csv';
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -2981,5 +2981,89 @@ document.addEventListener('DOMContentLoaded',function(){
 })();
 </script>
 <!-- [/V6.3_REDDIT_HVD_UI] -->
+<!-- [V6.4_HALTS_ORB_BAGHOLDER_UI] -->
+<style>
+  .halt-pill{display:inline-flex;align-items:center;gap:4px;background:rgba(220,38,38,.28);color:#fecaca;border:1px solid rgba(248,113,113,.75);border-radius:6px;padding:2px 8px;font-size:11.5px;font-weight:800;margin:3px 4px}
+  .orb-pill{display:inline-flex;align-items:center;gap:4px;background:rgba(6,182,212,.20);color:#67e8f9;border:1px solid rgba(34,211,238,.5);border-radius:6px;padding:2px 8px;font-size:11.5px;font-weight:800;margin:3px 4px}
+  .wall-pill{display:inline-flex;align-items:center;gap:4px;background:rgba(244,63,94,.16);color:#fda4af;border:1px solid rgba(251,113,133,.4);border-radius:6px;padding:2px 8px;font-size:11px;font-weight:700;margin:3px 4px}
+</style>
+<script>
+(function(){
+  var haltsState = { active: {}, recent_resumed: {} };
+  var intelMap = {};
+
+  function pollHaltsJson(){
+    fetch('halts_state.json?t='+Date.now(),{cache:'no-store'})
+      .then(function(r){return r.ok?r.json():null;})
+      .then(function(d){ if(d){ haltsState = d; paintV64Badges(); } })
+      .catch(function(){});
+  }
+
+  function pollDataV64(){
+    fetch('data.json?t='+Date.now(),{cache:'no-store'})
+      .then(function(r){return r.ok?r.json():null;})
+      .then(function(d){
+        if(!d) return;
+        var m = {};
+        function walk(a){
+          if(!Array.isArray(a)) return;
+          a.forEach(function(it){
+            if(it && typeof it==='object'){
+              var s = (it.symbol||it.ticker||'').toUpperCase();
+              if(s && (it.is_orb_15m || it.bagholder_wall_price || it.realistic_entry)) m[s] = it;
+            }
+          });
+        }
+        Object.keys(d).forEach(function(k){
+          if(Array.isArray(d[k])) walk(d[k]);
+          else if(d[k] && typeof d[k]==='object'){
+            Object.keys(d[k]).forEach(function(sk){ if(Array.isArray(d[k][sk])) walk(d[k][sk]); });
+          }
+        });
+        intelMap = m;
+        paintV64Badges();
+      }).catch(function(){});
+  }
+
+  function paintV64Badges(){
+    document.querySelectorAll('[data-symbol],[data-ticker],.stock-card,.card,tr').forEach(function(el){
+      var s = (el.getAttribute('data-symbol')||el.getAttribute('data-ticker')||'').toUpperCase();
+      if(!s){
+        var mt = (el.textContent||'').match(/\b([A-Z]{2,5})\b/);
+        if(mt) s = mt[1];
+      }
+      if(!s) return;
+
+      if(haltsState.active && haltsState.active[s] && !el.querySelector('.halt-pill')){
+        var hp = document.createElement('span');
+        hp.className = 'halt-pill';
+        hp.textContent = '⏸️ متوقف LULD (' + (haltsState.active[s].reason_code||'HALT') + ')';
+        el.prepend(hp);
+      }
+      var it = intelMap[s];
+      if(!it) return;
+      if(it.is_orb_15m && !el.querySelector('.orb-pill')){
+        var op = document.createElement('span');
+        op.className = 'orb-pill';
+        op.textContent = '⚡ اختراق 15m ORB ($' + (it.orb_high||'') + ')';
+        el.prepend(op);
+      }
+      if(it.bagholder_wall_price && !el.querySelector('.wall-pill')){
+        var wp = document.createElement('span');
+        wp.className = 'wall-pill';
+        wp.textContent = '🧱 مقاومة تاريخية $' + it.bagholder_wall_price;
+        el.prepend(wp);
+      }
+    });
+  }
+
+  pollHaltsJson();
+  pollDataV64();
+  setInterval(pollHaltsJson, 15000);
+  setInterval(pollDataV64, 20000);
+  new MutationObserver(function(){paintV64Badges();}).observe(document.documentElement,{childList:true,subtree:true});
+})();
+</script>
+<!-- [/V6.4_HALTS_ORB_BAGHOLDER_UI] -->
 </body>
 </html>
