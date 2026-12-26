@@ -300,7 +300,7 @@ def _self_test():
 
     # 2) Live Finviz 3-track poll test right now from VPS
     live_res = poll_finviz_once()
-    print("[FINVIZ_EXPLOSION v6.6 SELF-TEST] Parser & Live 3-Track Poll PASSED!", live_res)
+    print("[FINVIZ_EXPLOSION v6.8 SELF-TEST] Parser & Live 3-Track Poll PASSED!", live_res)
 
 
 if __name__ == "__main__":
