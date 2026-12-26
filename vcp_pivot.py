@@ -11,7 +11,7 @@ def _f(val, default=0.0):
 
 def evaluate_vcp_pivot(bars_5m, live_price, vwap, card=None):
     """
-    Modern VCP / Tight-Base Pocket Pivot Engine (v6.2)
+    Modern VCP / Tight-Base Pocket Pivot Engine (v6.5)
     Replaces legacy bottom-fishing RSI<37 pivot completely.
     Returns dict with:
       status: 'TRIGGERED' | 'COILING' | 'REJECT'
@@ -222,7 +222,7 @@ def _self_test():
     r_trig = evaluate_vcp_pivot(impulse + tight_coil + breakout_bar, 2.27, 2.18, {"changesPercentage": 25.0})
     assert r_trig["status"] == "TRIGGERED", f"Expected TRIGGERED, got {r_trig}"
     assert 2.0 <= r_trig["stop_pct"] <= 4.2, f"Unexpected stop_pct: {r_trig}"
-    print("[VCP_PIVOT v6.2 SELF-TEST] Legacy knife rejected, COILING watch & POCKET BREAKOUT passed!")
+    print("[VCP_PIVOT v6.5 SELF-TEST] Legacy knife rejected, COILING watch & POCKET BREAKOUT passed!")
 
 
 if __name__ == "__main__":
