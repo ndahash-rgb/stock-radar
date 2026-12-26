@@ -560,6 +560,11 @@ def format_new_signal_alert(s, is_ai=False):
 
     if s.get("quiet_start") and not is_ai:
         header += " 🌅 <b>بداية هادئة</b>"
+    wave = s.get("wave_tag") if trk in ("momentum", "spark") and not is_ai else None
+    if wave:
+        header += " | " + ("1️⃣ <b>موجة أولى</b>" if wave == "1" else "2️⃣ <b>موجة ثانية</b>")
+        if wave == "2" and (scanner.parse_num(s.get("entry")) or 0) >= scanner.STRICT_MIN_PRICE:
+            header += " 🎯 <b>مشددة</b>"
 
     price = s.get("price", "—")
     entry = s.get("entry", "—")

@@ -245,6 +245,17 @@ def quiet_key(h):
     return None if q is None else ("quiet" if q else "other")
 
 
+def wave_key(h):
+    w = h.get("wave_tag")
+    return None if not w else ("strict" if h.get("wave_strict") else ("first" if w == "1" else "second"))
+
+
+def delay_cost_stats(rows):
+    v = sorted(_num(h["delay_cost_pct"]) for h in rows if h.get("delay_cost_pct") is not None)
+    n = len(v)
+    return {"n": n, "avg_pct": round(sum(v) / n, 2), "median_pct": round((v[(n - 1) // 2] + v[n // 2]) / 2, 2)} if n else {"n": 0}
+
+
 def classify_outcome(h):
     if not h.get("closed"):
         return "active"
@@ -636,6 +647,8 @@ def trade_brief(h):
         "eff_pct": eff,
         "r": r_multiple(h) if h.get("closed") else None,
         "quiet_start": h.get("quiet_start"),
+        "wave": wave_key(h),
+        "delay_cost_pct": h.get("delay_cost_pct"),
         "pnl_usd": round(eff / 100.0 * TRADE_SIZE_USD) if h.get("closed") else None,
         "max_pct": round(_num(h.get("max_pct")), 1),
         "min_pct": round(min(0.0, _num(h.get("min_pct"))), 1),
@@ -819,6 +832,7 @@ def run_phase1(conn, mon, fri, week_id):
     by_wyckoff = group_stats(rows, wyckoff_key, {"green": "🟢 أخضر", "prep": "🟡 تجهيز", "red": "🔴 أحمر", "other": "أخرى"})
 
     by_quiet = group_stats(rows, quiet_key, {"quiet": "🌅 بداية هادئة", "other": "بدون الوسم"})
+    by_wave = group_stats(rows, wave_key, {"first": "1️⃣ موجة أولى", "second": "2️⃣ موجة ثانية", "strict": "🎯 موجة ثانية مشددة"})
 
     closed = [h for h in rows if h.get("closed")]
     closed_sorted = sorted(closed, key=effective_pct, reverse=True)
@@ -843,6 +857,8 @@ def run_phase1(conn, mon, fri, week_id):
         "by_score": by_score,
         "by_wyckoff": by_wyckoff,
         "by_quiet": by_quiet,
+        "by_wave": by_wave,
+        "delay_cost": delay_cost_stats(rows),
         "wyckoff_tracked": bool(by_wyckoff),
         "daily": daily_series(rows, mon),
         "best": best,
@@ -1009,7 +1025,7 @@ def _phase_enabled(env_name, auto_condition):
 def compact_report_for_ai(phase1, week):
     keep = {k: phase1.get(k) for k in (
         "overall", "prev_overall", "trailing_4w", "duel", "by_track", "by_session",
-        "by_grade", "by_score", "by_wyckoff", "by_quiet", "daily", "best", "worst", "open_carry",
+        "by_grade", "by_score", "by_wyckoff", "by_quiet", "by_wave", "delay_cost", "daily", "best", "worst", "open_carry",
         "filter_audit", "catalysts", "ops_digest", "findings", "engine_health"
     )}
     keep["trades"] = (phase1.get("trades") or [])[:COUNCIL_AI_MAX_TRADES]
@@ -1020,6 +1036,8 @@ def compact_report_for_ai(phase1, week):
         "win_rate": "الرابحة ÷ كل المغلقة",
         "r_multiple": "النتيجة الصافية ÷ (الوقف الأصلي + الانزلاق)؛ ضربة الوقف العادية = -1R",
         "quiet_start": "وسم: فجوة افتتاح < 4% وكسر قمة اليوم قبل 2:00 ظهراً NY، يرفع الترتيب 4 نقاط ولا يمنع سهماً",
+        "wave": "وسم صفقات الزخم فقط: أولى، ثانية (بعد موجة 8% وتراجع 25-60%)، مشددة (ثانية هادئة بسعر $3+). لا يمنع سهماً",
+        "delay_cost": "السعر بعد نحو دقيقة من التنبيه مقابل الدخول المسجل. لا يشمل السبريد",
         "min_sample_for_rule_change": MIN_SAMPLE,
         "wyckoff_gate": WYCKOFF_GATE_SAMPLE,
     }
@@ -1360,6 +1378,8 @@ def run_phase3(phase1, phase2, conn, mon, fri):
         "by_session": phase1.get("by_session"),
         "by_grade": phase1.get("by_grade"),
         "by_quiet": phase1.get("by_quiet"),
+        "by_wave": phase1.get("by_wave"),
+        "delay_cost": phase1.get("delay_cost"),
         "filter_audit": phase1.get("filter_audit"),
         "catalysts": phase1.get("catalysts"),
         "ops_digest": phase1.get("ops_digest"),

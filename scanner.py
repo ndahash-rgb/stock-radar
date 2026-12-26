@@ -2457,7 +2457,7 @@ def _vcp_stop_pct(s, price):
     return round(min(_vcp_engine.STOP_MAX_PCT, max(_vcp_engine.STOP_MIN_PCT, (price - stop) / price * 100.0)), 2)
 
 
-RADAR_BUILD = "v6.8-6"                  # يزيد مع كل ملف رفع، ويظهر في رسالة التشغيل و data.json
+RADAR_BUILD = "v6.8-7"                  # يزيد مع كل ملف رفع، ويظهر في رسالة التشغيل و data.json
 EXPLOSIVE_CANDLE_PCT = 8.0             # طلب ناصر: لا دخول جديد بعد شمعة 5د صعدت 8% أو أكثر
 
 
@@ -2493,6 +2493,33 @@ def quiet_start_check(reg_bars, prev_close, price, ny_mins):
     ok = (gap < QUIET_START_MAX_GAP_PCT and 570 <= ny_mins < QUIET_START_CUTOFF_MIN and len(prior) >= 3
           and price >= max(float(b["high"]) for b in prior))
     return bool(ok), gap
+
+
+WAVE_LEG_MIN = 0.08                    # الموجة الأولى: صعود 8% أو أكثر حتى قمة اليوم
+WAVE_RETRACE = (0.25, 0.60)            # التراجع يعيد 25% إلى 60% من الموجة
+STRICT_MIN_PRICE = 3.0
+
+
+def wave_check(reg_bars, price, vwap):
+    """وسم فقط ولا يمنع سهماً. يرجع "2" بداية صعود بعد تراجع هادئ، "2b" كسر قمة الموجة الأولى بعد التراجع، "1" غير ذلك، None بلا بيانات"""
+    if not reg_bars or len(reg_bars) < 4 or not price:
+        return None
+    hi, lo, vol = ([float(b.get(k) or 0) for b in reg_bars] for k in ("high", "low", "volume"))
+    i = len(reg_bars) - 1                                  # الشمعة الجارية
+    pk = max(range(i), key=lambda j: (hi[j], -j))
+    leg_low = min(lo[max(0, pk - 12):pk + 1])
+    if leg_low <= 0 or hi[pk] / leg_low - 1.0 < WAVE_LEG_MIN or i - pk < 3:
+        return "1"
+    broke = price > hi[pk]
+    pull_low = min(lo[pk + 1:i] if broke else lo[pk + 1:])
+    if not WAVE_RETRACE[0] <= (hi[pk] - pull_low) / (hi[pk] - leg_low) <= WAVE_RETRACE[1]:
+        return "1"
+    if broke:
+        return "2b" if i - pk >= 4 else "1"
+    rest, push = vol[pk + 1:i], vol[max(0, pk - 3):pk + 1]
+    quiet = sum(rest) / len(rest) <= 0.7 * sum(push) / len(push)
+    turn = price > hi[i - 1] and price > float(reg_bars[i].get("open") or price) and price < hi[pk]
+    return "2" if quiet and turn and price >= (vwap or 0) else "1"
 
 
 def _is_classic_pivot(h):
@@ -2821,6 +2848,9 @@ def enrich_with_intraday_vwap(stocks):
                     s["quiet_start"], s["gap_open_pct"] = quiet_start_check(
                         _filter_bars_for_session(active_bars, "regular") if sess_c == "regular" and is_today_actual else [],
                         prev_c, live_prc, ny_mins_now)
+                    s["wave_tag"] = wave_check(
+                        _filter_bars_for_session(active_bars, "regular") if sess_c == "regular" and is_today_actual else [],
+                        live_prc, true_vwap)
 
                     vel_1m_s = float(s.get("float_vel_1m_pct") or 0.0)
                     vel_3m_s = float(s.get("float_vel_3m_pct") or 0.0)
@@ -6574,6 +6604,9 @@ def register_book_signals(history, qualified_stocks, today_str, session_code="re
             if book_mode == "user" and sess_c == "regular":
                 rec["quiet_start"] = bool(s.get("quiet_start"))
                 rec["gap_open_pct"] = s.get("gap_open_pct")
+                if trk_rec in ("momentum", "spark") and s.get("wave_tag"):
+                    rec["wave_tag"] = s["wave_tag"]
+                    rec["wave_strict"] = bool(s["wave_tag"] == "2" and base >= STRICT_MIN_PRICE)
             if vcp_pct:
                 rec.update(vcp_breakout=True, vcp_stop_pct=vcp_pct, vcp_base_track=trk_s)
             if book_mode == "ai":
@@ -6671,6 +6704,13 @@ def update_trade_book(history, qualified_stocks, today_str, session_code="regula
             if h.get("status") == "نشط":
                 h["status"] = "إغلاق بنهاية الجلسة" if is_intraday else "إغلاق بانتهاء المدة"
             continue
+
+        # تكلفة التأخير: السعر بعد دقيقة تقريباً من التنبيه مقابل سعر الدخول المسجل (مرة واحدة لكل صفقة)
+        sig_age = now_utc_ts - int(h.get("scanned_ts") or 0)
+        q_px = parse_num((live_quotes.get(h.get("symbol")) or {}).get("price"))
+        if "delay_cost_pct" not in h and 45 <= sig_age <= 240 and q_px:
+            h["delay_cost_pct"] = round((q_px / base - 1.0) * 100.0, 2)
+            h["delay_sec"] = sig_age
 
         levels = {
             "base": base,

@@ -1518,6 +1518,7 @@
                 (s.locked_open_seat ? '<span class="locked-seat-pill">🔒 مقعد نشط مثبت</span>' : '') +
                 '<span class="track-tag ' + tagCls + '">' + esc(TRACK_LABELS[trk] || trk) + '</span>' +
                 (s.quiet_start ? '<span class="track-tag tag-pivot" title="فجوة افتتاح أقل من 4% ثم كسر قمة اليوم قبل 2:00 ظهراً نيويورك">🌅 بداية هادئة</span>' : '') +
+                ((trk === 'momentum' || trk === 'spark') && s.wave_tag ? '<span class="track-tag tag-pivot" title="وسم للمقارنة فقط ولا يمنع سهماً">' + (s.wave_tag === '1' ? '1️⃣ موجة أولى' : '2️⃣ موجة ثانية') + '</span>' : '') +
               '</div>' +
               '<div class="comp-name">' + esc(s.name || sym) + ' • ' + esc(s.sector || 'غير محدد') + '</div>' +
             '</div>' +
@@ -2534,6 +2535,8 @@
 
       h += councilStatsTable('🧭 حسب المسار', P.by_track, 'المسار');
       h += councilStatsTable('🌅 بداية هادئة مقابل الباقي', P.by_quiet, 'الوسم');
+      h += councilStatsTable('🌊 الموجة الأولى مقابل الثانية', P.by_wave, 'الموجة');
+      if (P.delay_cost && P.delay_cost.n) h += '<div class="txt-muted">⏱️ تكلفة التأخير بعد دقيقة من التنبيه: متوسط ' + esc(P.delay_cost.avg_pct) + '% على ' + esc(P.delay_cost.n) + ' صفقة (بدون السبريد)</div>';
       h += councilStatsTable('🕐 حسب الجلسة', P.by_session, 'الجلسة');
       h += councilStatsTable('🏷️ حسب الدرجة', P.by_grade, 'الدرجة');
       h += councilStatsTable('🔢 حسب فئة النقاط', P.by_score, 'النقاط');
