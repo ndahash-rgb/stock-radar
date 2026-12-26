@@ -15,6 +15,57 @@ import requests
 from requests.adapters import HTTPAdapter
 import pandas as pd
 import yfinance as yf
+# [V6.1_DELISTED_GUARD]
+import json as _json_dg, logging as _logging_dg, time as _time_dg, re as _re_dg
+from pathlib import Path as _Path_dg
+_DELISTED_FILE = _Path_dg(__file__).resolve().parent / "delisted_cache.json"
+def _load_delisted_dg():
+    try:
+        now = _time_dg.time()
+        data = _json_dg.loads(_DELISTED_FILE.read_text(encoding="utf-8")) if _DELISTED_FILE.exists() else {}
+        return {k: v for k, v in data.items() if isinstance(v, (int, float)) and v > now}
+    except Exception:
+        return {}
+_DELISTED_SYMS = _load_delisted_dg()
+_DELISTED_SYMS["BOLD"] = _time_dg.time() + 86400 * 30
+try:
+    _DELISTED_FILE.write_text(_json_dg.dumps(_DELISTED_SYMS, indent=2), encoding="utf-8")
+except Exception:
+    pass
+class _YFDelistedFilter(_logging_dg.Filter):
+    def filter(self, record):
+        msg = record.getMessage()
+        if "possibly delisted" in msg or "no price data found" in msg:
+            for sym in _re_dg.findall(r"\$([A-Z]{1,6})\b|'([A-Z]{1,6})'", msg):
+                t = sym[0] or sym[1]
+                if t and t not in _DELISTED_SYMS:
+                    _DELISTED_SYMS[t] = _time_dg.time() + 86400
+                    try:
+                        _DELISTED_FILE.write_text(_json_dg.dumps(_DELISTED_SYMS, indent=2), encoding="utf-8")
+                    except Exception:
+                        pass
+            return False
+        return True
+_logging_dg.getLogger("yfinance").addFilter(_YFDelistedFilter())
+_orig_yf_download_dg = yf.download
+def _safe_yf_download_dg(tickers, *args, **kwargs):
+    now = _time_dg.time()
+    bad = {k for k, v in _DELISTED_SYMS.items() if v > now}
+    if isinstance(tickers, str):
+        parts = [t for t in tickers.replace(",", " ").split() if t.upper().lstrip("$") not in bad]
+        if not parts:
+            import pandas as _pd_dg
+            return _pd_dg.DataFrame()
+        tickers = " ".join(parts)
+    elif isinstance(tickers, (list, tuple, set)):
+        parts = [t for t in tickers if str(t).upper().lstrip("$") not in bad]
+        if not parts:
+            import pandas as _pd_dg
+            return _pd_dg.DataFrame()
+        tickers = parts
+    return _orig_yf_download_dg(tickers, *args, **kwargs)
+yf.download = _safe_yf_download_dg
+# [/V6.1_DELISTED_GUARD]
 from urllib.parse import quote
 from datetime import datetime, timezone, timedelta
 from zoneinfo import ZoneInfo
@@ -91,11 +142,11 @@ MAX_FLOAT_PIVOT = 18_000_000         # فلوت رشيق للارتكاز (<= 18
 MAX_FLOAT_MOMENTUM = 12_000_000      # فلوت مضغوط للزخم (<= 12M)؛ يستبعد الأسهم الثقيلة (23M-35M) البطيئة
 MAX_FLOAT_SPARK = 10_000_000         # فلوت شحيح (<= 10M) لأسهم الانفجار وتدوير الفلوت وشرارة الـ 5 دقائق
 MAX_FLOAT_SPARK_IPO = 25_000_000     # سقف الفلوت المؤكد لطروحات اليوم الجديدة (مثل SMJF)
-MIN_PRICE_MOMENTUM = 0.35
+MIN_PRICE_MOMENTUM = 1.00
 MAX_PRICE_MOMENTUM = 5.50            # حصر الزخم في النطاق السعري الخفيف ($0.35 - $5.50) الأسرع استجابة للتضاعف
-MIN_PRICE_PIVOT = 0.40
+MIN_PRICE_PIVOT = 1.00
 MAX_PRICE_PIVOT = 4.80               # حصر الارتكاز في نطاق القيعان السريعة ($0.40 - $4.80)
-MIN_PRICE_SPARK = 0.20
+MIN_PRICE_SPARK = 1.00
 MAX_PRICE_SPARK = 5.50
 MAX_PRICE_SPARK_IPO = 18.0           # سقف سعر طروحات اليوم الجديدة (يغطي طروحات $4-$15)
 
@@ -196,7 +247,7 @@ DAILY_CACHE_FILE = "daily_cache.json"
 # إعدادات محرك جيميناي الثلاثي v4.7: مقاعد دوّارة (3 رسمي / 1 ممتد) بمعيار النخبة A/A+
 CIRCUIT_BREAKER_STOPS = 3            # بعد 3 وقوف خسارة في نفس الجلسة يرتفع المعيار تلقائياً إلى A+ فقط (>= 88) لحماية المحفظة
 AI_SIGNAL_COOLDOWN_SEC = 600
-AI_MIN_PRICE = 0.35                  # تغطية شريحة السنتات الانفجارية ($0.35 - $5.50)
+AI_MIN_PRICE = 1.00                  # تغطية شريحة السنتات الانفجارية ($0.35 - $5.50)
 AI_MAX_PRICE = 5.50                  # حصر قناص جيميناي في الأسهم السريعة الخفيفة القابلة للانفجار
 AI_MAX_FLOAT = 12_000_000            # فلوت حر مؤكد <= 12M لسرعة عصر وتدوير الأسهم
 AI_MAX_FLOAT_UNCONFIRMED = 25_000_000
@@ -611,7 +662,7 @@ def get_market_session(ny_now=None):
             "min_score": MIN_SELECT_SCORE_REG,
             "max_total": 5,
             "max_momentum": 4,
-            "max_pivot": 2,
+            "max_pivot": 0,
             "max_spark": 3,
             "schedule": sched,
         }
@@ -642,7 +693,7 @@ def get_market_session(ny_now=None):
             "min_score": MIN_SELECT_SCORE_REG,
             "max_total": 5,
             "max_momentum": 3,
-            "max_pivot": 2,
+            "max_pivot": 0,
             "max_spark": 3,
             "schedule": sched,
         }
@@ -2507,13 +2558,19 @@ def enrich_with_intraday_vwap(stocks):
                     burst_15m_vol = sum(float(b["volume"]) for b in all_active_5m[-3:])
                     rot_15m_pct = ((burst_15m_vol / f_num_s) * 100.0) if (f_num_s and f_num_s > 0) else 0.0
                     dist_vwap_now = ((live_prc - true_vwap) / true_vwap) * 100.0 if true_vwap > 0 else 0.0
+                    s["vwap_dist_pct"] = round(dist_vwap_now, 2)
+                    s["fill_rvol"] = round(float(parse_num(s.get("rvol") or s.get("rvol_pace") or 0.0) or 0.0), 2)
+                    _pc_v61 = float(parse_num(s.get("prev_close") or s.get("prevClose") or 0.0) or 0.0)
+                    _op_v61 = float(parse_num(s.get("open") or locals().get("first_active_open") or 0.0) or 0.0)
+                    if _pc_v61 > 0 and _op_v61 > 0:
+                        s["gap_open_pct"] = round(((_op_v61 - _pc_v61) / _pc_v61) * 100.0, 2)
 
                     vel_1m_s = float(s.get("float_vel_1m_pct") or 0.0)
                     vel_3m_s = float(s.get("float_vel_3m_pct") or 0.0)
                     vel_ign_s = bool(s.get("velocity_ignition_1m"))
                     has_5m_ignition = bool(
                         not s["last_5m_dump"]
-                        and 0.0 <= dist_vwap_now <= 7.5
+                        and 0.0 <= dist_vwap_now <= 5.5
                         and close_pos_in_bar >= 0.55
                         and (
                             (vol_spike_5m >= 3.2 and peak_ign_vol >= 18_000)
