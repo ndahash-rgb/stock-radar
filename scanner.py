@@ -1,4 +1,4 @@
-# Stock Radar Scanner v6.1 — Telemetry, MAE (min_pct), Rejected-Outcome Archive, Source Health & Self-Test Edition (Incremental Trade Accounting, NYSE/Nasdaq Holiday Calendar, Atomic I/O & Daily Cache)
+# Stock Radar Scanner v6.2 — Telemetry, MAE (min_pct), Rejected-Outcome Archive, Source Health & Self-Test Edition (Incremental Trade Accounting, NYSE/Nasdaq Holiday Calendar, Atomic I/O & Daily Cache)
 import os
 import re
 import io
@@ -73,6 +73,12 @@ try:
 except Exception as _e_ws:
     _wire_shield = None
 # [/V6.1_WIRE_SHIELD]
+# [V6.2_VCP_PIVOT_ENGINE]
+try:
+    import vcp_pivot as _vcp_engine
+except Exception:
+    _vcp_engine = None
+# [/V6.2_VCP_PIVOT_ENGINE]
 from urllib.parse import quote
 from datetime import datetime, timezone, timedelta
 from zoneinfo import ZoneInfo
@@ -120,8 +126,8 @@ KSA_TZ = timezone(timedelta(hours=3))
 NY_TZ = ZoneInfo("America/New_York")
 
 PERF_START_DATE = "2026-12-21"  # بدء السجل المحاسبي النظيف v4.8 من أول جلسة تداول (الاثنين 2026-12-21) لعزل الحسابات القديمة
-CURRENT_ACCT_VERSION = "v6.1"   # وسم المحاسبة المتحفظة + طبقة الرصد والأرشفة (MAE & Rejected Outcomes)
-ACCEPTED_ACCT_VERSIONS = {"v5.1", "v6.1"}
+CURRENT_ACCT_VERSION = "v6.2"   # وسم المحاسبة المتحفظة + طبقة الرصد والأرشفة (MAE & Rejected Outcomes)
+ACCEPTED_ACCT_VERSIONS = {"v5.1", "v6.2"}
 LOGS_DIR = "logs"
 STALE_DATA_WARN_SEC = int(os.getenv("STALE_DATA_WARN_SEC", "600"))  # متوافق مع مزامنة GitHub Pages كل 7 دقائق (420ث + هامش بناء)
 
@@ -654,7 +660,7 @@ def get_market_session(ny_now=None):
             "min_score": MIN_SELECT_SCORE_PRE,
             "max_total": 2,
             "max_momentum": 2,
-            "max_pivot": 0,
+            "max_pivot": 2,
             "max_spark": 2,
             "schedule": sched,
         }
@@ -669,7 +675,7 @@ def get_market_session(ny_now=None):
             "min_score": MIN_SELECT_SCORE_REG,
             "max_total": 5,
             "max_momentum": 4,
-            "max_pivot": 0,
+            "max_pivot": 2,
             "max_spark": 3,
             "schedule": sched,
         }
@@ -684,7 +690,7 @@ def get_market_session(ny_now=None):
             "min_score": MIN_SELECT_SCORE_AFTER,
             "max_total": 1,
             "max_momentum": 1,
-            "max_pivot": 0,
+            "max_pivot": 2,
             "max_spark": 1,
             "schedule": sched,
         }
@@ -700,7 +706,7 @@ def get_market_session(ny_now=None):
             "min_score": MIN_SELECT_SCORE_REG,
             "max_total": 5,
             "max_momentum": 3,
-            "max_pivot": 0,
+            "max_pivot": 2,
             "max_spark": 3,
             "schedule": sched,
         }
@@ -2566,6 +2572,35 @@ def enrich_with_intraday_vwap(stocks):
                     rot_15m_pct = ((burst_15m_vol / f_num_s) * 100.0) if (f_num_s and f_num_s > 0) else 0.0
                     dist_vwap_now = ((live_prc - true_vwap) / true_vwap) * 100.0 if true_vwap > 0 else 0.0
                     s["vwap_dist_pct"] = round(dist_vwap_now, 2)
+                    # [V6.2 VCP Pocket Pivot & Coiling Radar]
+                    if _vcp_engine is not None:
+                        _bars_list_v62 = []
+                        try:
+                            _df5 = locals().get("sub") if "sub" in locals() else (locals().get("df_sym") if "df_sym" in locals() else None)
+                            if _df5 is not None and hasattr(_df5, "tail"):
+                                for _, _r5 in _df5.tail(14).iterrows():
+                                    _bars_list_v62.append({"o": float(_r5.get("Open", 0) or 0), "h": float(_r5.get("High", 0) or 0), "l": float(_r5.get("Low", 0) or 0), "c": float(_r5.get("Close", 0) or 0), "v": float(_r5.get("Volume", 0) or 0)})
+                        except Exception:
+                            _bars_list_v62 = []
+                        if not _bars_list_v62 and isinstance(s.get("bars_5m"), list):
+                            _bars_list_v62 = s["bars_5m"]
+                        if len(_bars_list_v62) >= 8:
+                            _vres = _vcp_engine.evaluate_vcp_pivot(_bars_list_v62, live_prc, true_vwap, s)
+                            s["vcp_status"] = _vres.get("status")
+                            s["vcp_reason"] = _vres.get("reason")
+                            if _vres.get("status") in ("TRIGGERED", "COILING"):
+                                s["vcp_trigger_price"] = _vres.get("trigger_price")
+                                s["vcp_stop_price"] = _vres.get("stop_price")
+                                s["vcp_stop_pct"] = _vres.get("stop_pct")
+                                s["vcp_contraction_pct"] = _vres.get("contraction_pct")
+                                s["vcp_dryup_ratio"] = _vres.get("dryup_ratio")
+                            if _vres.get("status") == "TRIGGERED" and not s.get("sec_toxic"):
+                                s["strategy_track"] = "pivot"
+                                s["track"] = "pivot"
+                                s["track_label"] = "ارتكاز VCP الصاعد"
+                                s["stop_loss"] = _vres.get("stop_price")
+                                s["stop_pct"] = -abs(float(_vres.get("stop_pct") or 3.5))
+                                s["score"] = min(99, int(float(s.get("score") or 78)) + int(_vres.get("score_bonus") or 8))
                     if _wire_shield is not None:
                         _w_tox, _w_ti, _w_ci, _w_si = _wire_shield.check_ticker_wire(s.get("symbol") or s.get("ticker"))
                         if _w_ci:
@@ -4030,7 +4065,7 @@ def fetch_finviz_elite_candidates(session):
                     obj_m["_rank"] = sweet_gain + min(vol / 250_000, 20.0) + min(rvol * 3.5, 22.0)
                     momentum_pool[sym] = obj_m
 
-        # ج) مرشحو مسار ارتكاز وايكوف الحي (السوق الرسمي فقط + استبعاد التسييل العنيف والأسهم الميتة)
+        # ج) مرشحو مسار ارتكاز VCP الصاعد (السوق الرسمي فقط + استبعاد التسييل العنيف والأسهم الميتة)
         if (
             session["code"] in ("regular", "closed")
             and (sym not in POLYGON_CONFIRMED_IPO_SYMS)
@@ -5414,7 +5449,7 @@ def compute_quality_score(s):
             score += 21.0
         elif rsi <= 31:
             score += 18.0
-        elif rsi <= 38:
+        elif (False and rsi <= 38):
             score += 14.0
         elif rsi <= 42.5:
             score += 11.0
@@ -6125,7 +6160,7 @@ def _active_stop_for_state(levels, st):
 
 def _step_price_bar(bo, bh, bl, bc, levels, st, allow_tier_arming=True):
     """
-    محرك معالجة الشموع المتحفظ المعتمد بعد تدقيق Claude + Codex (v6.1):
+    محرك معالجة الشموع المتحفظ المعتمد بعد تدقيق Claude + Codex (v6.2):
     1) تنفيذ أوامر الوقف بواقعية الفجوات السعرية: exit_px = min(bar_open, active_stop).
     2) تسجيل أسوأ هبوط بعد الدخول (trough_price -> min_pct / MAE) بجانب أعلى قمة (peak_price -> max_pct / MFE).
     3) تسليح الوقف المتحرك للشموع التالية فقط، وعدم تلويث الحالة بالشمعة الجارية غير المكتملة.
@@ -7979,7 +8014,7 @@ def fetch_ai_challenger_picks(session, prev_ai_stocks, ai_history, ny_today_str,
     if not valid_items:
         funnel_counts["selected_count"] = len(kept_prev[:max_open_slots])
         _LAST_GEMINI_REFERENCE = {
-            "engine_version": "Gemini Triple-Sniper v6.1",
+            "engine_version": "Gemini Triple-Sniper v6.2",
             "funnel": funnel_counts,
             "decision_ledger": decision_ledger,
             "universe_rows": [],
@@ -8147,7 +8182,7 @@ def fetch_ai_challenger_picks(session, prev_ai_stocks, ai_history, ny_today_str,
                 decision_ledger[sym] = f"❌ {r_det}"
                 rejected_candidates_meta.append(audit_info)
         except Exception as e:
-            print(f"[GEMINI SNIPER v6.1] Eval error ({sym}): {e}")
+            print(f"[GEMINI SNIPER v6.2] Eval error ({sym}): {e}")
             _bump_reject("eval_exception")
             decision_ledger[sym] = f"⚠️ خطأ فحص فرعي: {e}"
             continue
@@ -8219,7 +8254,7 @@ def fetch_ai_challenger_picks(session, prev_ai_stocks, ai_history, ny_today_str,
 
     funnel_counts["selected_count"] = len(final_ai)
     _LAST_GEMINI_REFERENCE = {
-        "engine_version": "Gemini Triple-Sniper v6.1",
+        "engine_version": "Gemini Triple-Sniper v6.2",
         "funnel": funnel_counts,
         "decision_ledger": decision_ledger,
         "reason_code_ledger": reason_code_ledger,
@@ -8227,7 +8262,7 @@ def fetch_ai_challenger_picks(session, prev_ai_stocks, ai_history, ny_today_str,
         "universe_rows": universe_snapshot_rows,
         "near_misses": near_misses
     }
-    print(f"[GEMINI SNIPER v6.1] Selected {len(final_ai)} elite picks (Qualified: {len(ai_qualified)} | Shortlist: {len(ai_top_slice)} | Open seats before: {remaining_bullets})")
+    print(f"[GEMINI SNIPER v6.2] Selected {len(final_ai)} elite picks (Qualified: {len(ai_qualified)} | Shortlist: {len(ai_top_slice)} | Open seats before: {remaining_bullets})")
     return final_ai
 
 
@@ -8243,7 +8278,7 @@ def _append_jsonl_safe(filepath, record_obj):
 
 def update_candidate_outcome_telemetry(session, user_stocks, ai_stocks, history, ai_history, ny_today_str, now_ts=None, price_lookup_override=None):
     """
-    محرك القياس العلمي للميزة الحقيقية (v6.1 — Claude Point #1):
+    محرك القياس العلمي للميزة الحقيقية (v6.2 — Claude Point #1):
     1) يحفظ كل المرشحين (المختارين في مساراتك، المختارين في جيميناي، المرفوضين مع رمز الفلتر، ومرجع أعلى RVOL البسيط) في logs/candidates_YYYY-MM-DD.jsonl.
     2) يقيس عائد كل سهم بعد 15 و30 و60 دقيقة من لحظة رصده (بما في ذلك سحب أسعار الأسهم المرفوضة التي خرجت من قائمة الرابحين لمنع انحياز البقاء).
     3) يبني ملخص edge_telemetry الحي لعرضه في تبويب «مرجع جيميناي» ومقارنة فئات الدرجة (75-80 / 80-85 / 85+).
@@ -8558,7 +8593,7 @@ def build_gemini_reference_report(session, user_stocks, ai_stocks, updated_str, 
         })
 
     return {
-        "engine_version": ref_raw.get("engine_version", "Gemini Triple-Sniper v6.1"),
+        "engine_version": ref_raw.get("engine_version", "Gemini Triple-Sniper v6.2"),
         "updated_at": updated_str,
         "session_code": session.get("code", "regular"),
         "calibration_meta": {
@@ -8639,7 +8674,7 @@ def run_scan_cycle(include_slow_tabs=True, prev_data_override=None):
         ai_stocks = []
         upgrade_alerts = []
         _LAST_GEMINI_REFERENCE.update({
-            "engine_version": "Gemini Triple-Sniper v6.1",
+            "engine_version": "Gemini Triple-Sniper v6.2",
             "funnel": {
                 "universe_total": 0,
                 "in_price_and_gain_window": 0,
@@ -8850,7 +8885,7 @@ def run_builtin_self_tests():
     assert estimate_roundtrip_slippage_pct(0.75) == 1.6
     assert estimate_roundtrip_slippage_pct(2.00) == 0.9
     assert estimate_roundtrip_slippage_pct(4.20) == 0.5
-    print("✅ [SELF-TEST] All v6.1 accounting, gap-slippage, MAE, Dec 24/25 schedule & hardening tests passed!")
+    print("✅ [SELF-TEST] All v6.2 accounting, gap-slippage, MAE, Dec 24/25 schedule & hardening tests passed!")
     return True
 
 
@@ -8866,7 +8901,7 @@ def build_clean_slate_payload():
 
     _LAST_GEMINI_REFERENCE.clear()
     _LAST_GEMINI_REFERENCE.update({
-        "engine_version": "Gemini Triple-Sniper v6.1",
+        "engine_version": "Gemini Triple-Sniper v6.2",
         "funnel": {
             "universe_total": 0,
             "in_price_and_gain_window": 0,
