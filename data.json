@@ -8,21 +8,21 @@
   },
   "date": "2026-12-26",
   "ny_date": "2026-12-26",
-  "updated_at": "2026-12-26 | 09:15:15 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
-  "updated_ts": 1798308918,
+  "updated_at": "2026-12-26 | 09:30:18 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "updated_ts": 1798309841,
   "stale_warn_after_sec": 600,
   "session_code": "closed",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "source_health": {
     "finviz_elite": {
       "status": "ok",
-      "ok": 7,
+      "ok": 10,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
-      "status": "idle",
-      "ok": 0,
+      "status": "ok",
+      "ok": 2,
       "err": 0,
       "last_error": ""
     },
@@ -82,7 +82,7 @@
     "updated_ksa": "2026-12-26 16:16:58 KSA"
   },
   "market_pulse": {
-    "updated_at": "09:15:18 PM",
+    "updated_at": "09:30:21 PM",
     "session_code": "closed",
     "source": "Finviz Elite + TradingView Live",
     "bullish": [
@@ -1425,7 +1425,7 @@
   "ai_history": [],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v6.8",
-    "updated_at": "2026-12-26 | 09:15:15 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+    "updated_at": "2026-12-26 | 09:30:18 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$1.00 - $5.50",
@@ -1451,13 +1451,13 @@
     "source_health": {
       "finviz_elite": {
         "status": "ok",
-        "ok": 7,
+        "ok": 10,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
-        "status": "idle",
-        "ok": 0,
+        "status": "ok",
+        "ok": 2,
         "err": 0,
         "last_error": ""
       },
@@ -1581,6 +1581,66 @@
     "near_misses": []
   },
   "news": [
+    {
+      "symbol": "AVGO",
+      "exchange": "NASDAQ",
+      "title": "أرباح Broadcom تستمر في النمو. هل هو أفضل سهم دخل للذكاء الاصطناعي؟",
+      "title_en": "Broadcom's Dividend Keeps Growing. Is It the Best AI Income Stock?",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-26 | 08:30 PM",
+      "link": "https://www.fool.com/investing/2026/12/26/broadcoms-dividend-keeps-growing-is-it-the-best-ai-income-stock/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "CPNG",
+      "exchange": "",
+      "title": "Coupang vs. Shopify: ما هو مخزون منصة البيع بالتجزئة الأفضل للشراء لعام 2027؟",
+      "title_en": "Coupang vs. Shopify: Which Retail Platform Stock Is a Better Buy for 2027?",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-26 | 08:30 PM",
+      "link": "https://www.fool.com/coverage/better-buy/2026/12/26/coupang-vs-shopify-which-retail-platform-stock-is-a-better-buy-for-2027/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "RY",
+      "exchange": "",
+      "title": "دونالد ترامب على وشك مواجهة واشنطن المنقسمة. إليك ما يقوله التاريخ أنه يمكن أن يحدث لمؤشر S&P 500 في عام 2027.",
+      "title_en": "Donald Trump Is About to Face a Divided Washington. Here's What History Says Could Happen to the S&P 500 in 2027.",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-26 | 08:30 PM",
+      "link": "https://www.fool.com/investing/2026/12/26/donald-trump-is-about-to-face-a-divided-washington-here-s-what-history-says-could-happen-to-the-s-and-p-500-in-2027/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "MU",
+      "exchange": "NASDAQ",
+      "title": "هل يجب أن تنسى Micron وتشتري مخزون ذاكرة الذكاء الاصطناعي الآخر بدلاً من ذلك؟",
+      "title_en": "Should You Forget Micron and Buy This Other AI Memory Stock Instead?",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-26 | 08:15 PM",
+      "link": "https://www.fool.com/investing/2026/12/26/should-you-forget-micron-and-buy-this-other-ai-memory-stock-instead/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "UBER",
+      "exchange": "NYSE",
+      "title": "سهم Uber يقترب من أدنى مستوى له منذ 52 أسبوعًا. هل الروبوتات هي سبب القلق؟",
+      "title_en": "Uber Stock Is Near a 52-Week Low. Are Robotaxis the Reason for the Worry?",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-26 | 08:12 PM",
+      "link": "https://www.fool.com/investing/2026/12/26/uber-stock-is-near-a-52-week-low-are-robotaxis-the-reason-for-the-worry/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "NVDA",
+      "exchange": "NASDAQ",
+      "title": "التوقع: استثمار بقيمة 3000 دولار أمريكي في Nvidia اليوم سيكون ذا قيمة كبيرة بعد 12 شهرًا من الآن",
+      "title_en": "Prediction: A $3,000 Investment in Nvidia Made Today Will Be Worth This Much 12 Months From Now",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-26 | 08:01 PM",
+      "link": "https://www.fool.com/investing/2026/12/26/prediction-a-usd3-000-investment-in-nvidia-made-today-will-be-worth-this-much-12-months-from-now/?source=iedfolrf0000001"
+    },
     {
       "symbol": "RCAT",
       "exchange": "NASDAQ",
@@ -1770,66 +1830,6 @@
       "publisher": "The Motley Fool",
       "published_at": "2026-12-26 | 05:45 PM",
       "link": "https://www.fool.com/investing/2026/12/26/4-forever-stocks-to-buy-right-now-for-2027/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "WMT",
-      "exchange": "NASDAQ",
-      "title": "إليك عدد أسهم Walmart التي ستحتاجها للحصول على أرباح سنوية بقيمة 1000 دولار",
-      "title_en": "Here's How Many Shares of Walmart You'd Need for $1,000 in Yearly Dividends",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-26 | 05:45 PM",
-      "link": "https://www.fool.com/investing/2026/12/26/how-many-shares-walmart-need-for-1000-yearly-dividends/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "YRD",
-      "exchange": "NYSE",
-      "title": "الموعد النهائي لـ YIREN: تشجع شركة ROSEN، أول شركة إيداع، مستثمري شركة Yiren Digital Ltd على الحصول على المشورة قبل الموعد النهائي المهم في 28 ديسمبر في الدعوى الجماعية للأوراق المالية التي رفعتها الشركة لأول مرة - YRD",
-      "title_en": "YIREN DEADLINE: ROSEN, THE FIRST FILING FIRM, Encourages Yiren Digital Ltd. Investors to Secure Counsel Before Important December 28 Deadline in Securities Class Action First Filed by the Firm - YRD",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-26 | 05:44 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/26/3427484/673/en/yiren-deadline-rosen-the-first-filing-firm-encourages-yiren-digital-ltd-investors-to-secure-counsel-before-important-december-28-deadline-in-securities-class-action-first-filed-by-.html"
-    },
-    {
-      "symbol": "AADX",
-      "exchange": "NYSE",
-      "title": "مكتب Grabar للمحاماة يحقق في المطالبات نيابة عن المساهمين على المدى الطويل في شركة Applied Aerospace & Defense, Inc. (رمزها في بورصة نيويورك: AADX)؛ شركة سيريبراس سيستمز (NASDAQ: CBRS)؛ شركة كورتيفا (رمزها في بورصة نيويورك: CTVA)؛ وشركة سترايكر (رمزها في بورصة نيويورك: SYK). اتصل بنا اليوم.",
-      "title_en": "Grabar Law Office Investigates Claims on Behalf of Long-Term Shareholders of Applied Aerospace & Defense, Inc. (NYSE: AADX); Cerebras Systems Inc. (NASDAQ: CBRS); Corteva, Inc. (NYSE: CTVA); and Stryker Corporation (NYSE: SYK). Contact Us Today!",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-26 | 05:41 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/26/3427482/0/en/grabar-law-office-investigates-claims-on-behalf-of-long-term-shareholders-of-applied-aerospace-defense-inc-nyse-aadx-cerebras-systems-inc-nasdaq-cbrs-corteva-inc-nyse-ctva-and-stry.html"
-    },
-    {
-      "symbol": "SMR",
-      "exchange": "NYSE",
-      "title": "تم رفع دعوى قضائية جماعية بشأن الاحتيال في الأوراق المالية من شركة NuScale Power Corporation (SMR)؛ 11 يناير 2027، الموعد النهائي للمدعي الرئيسي - Kessler Topaz Meltzer & Check, LLP",
-      "title_en": "NuScale Power Corporation (SMR) Securities Fraud Class Action Lawsuit Filed; January 11, 2027, Lead Plaintiff Deadline - Kessler Topaz Meltzer & Check, LLP",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-26 | 05:41 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/26/3427483/0/en/nuscale-power-corporation-smr-securities-fraud-class-action-lawsuit-filed-january-11-2027-lead-plaintiff-deadline-kessler-topaz-meltzer-check-llp.html"
-    },
-    {
-      "symbol": "MRVL",
-      "exchange": "",
-      "title": "ارتفع سهم Marvell Technology بنسبة 80٪ في عام 2026. وهذا هو المكان الذي سيكون فيه السهم في نهاية عام 2027.",
-      "title_en": "Marvell Technology Stock Has Soared 80% in 2026. This Is Where the Stock Will Be at the End of 2027.",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-26 | 05:06 PM",
-      "link": "https://www.fool.com/investing/2026/12/26/marvell-technology-stock-has-soared-80-in-2026-this-is-where-the-stock-will-be-at-the-end-of-2027/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "PEP",
-      "exchange": "NASDAQ",
-      "title": "كل ما يتطلبه الأمر هو استثمار 3000 دولار في كل من هذه الأسهم الثلاثة الموزعة لتوليد 470 دولارًا من الدخل السلبي في عام 2027",
-      "title_en": "All It Takes Is $3,000 Invested in Each of These 3 Dividend Stocks to Generate $470 in Passive Income in 2027",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-26 | 05:06 PM",
-      "link": "https://www.fool.com/coverage/stocks/2026/12/26/usd3000-invested-in-each-3-dividend-stocks-generate-usd470-passive-income-2027-pep-enb-vz/?source=iedfolrf0000001"
     }
   ],
   "ipos": [
