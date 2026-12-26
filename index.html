@@ -611,7 +611,7 @@
           <button type="button" class="filter-pill active" data-track="all">الكل</button>
           <button type="button" class="filter-pill" data-track="momentum">🚀 زخم</button>
           <button type="button" class="filter-pill" data-track="spark">💥 لحظي</button>
-          <button type="button" class="filter-pill" data-track="pivot">🛡️ ارتكاز VCP الصاعد</button>
+          <button type="button" class="filter-pill" data-track="pivot">🛡️ ارتكاز</button>
         </div>
         <div style="font-size:0.8rem;color:var(--txt-muted);">الدخول بسعر الإشارة الفعلي ومتزامن لحظياً مع «مستوانا»</div>
       </div>
@@ -3447,7 +3447,7 @@ document.addEventListener('DOMContentLoaded',function(){
     { k: "جيميناي", d: "ترشيحات ومراجعة الذكاء الاصطناعي المدمجة مع الرادار." },
     { k: "زخم", d: "اختراق سريع بسيولة وحجم تداول مرتفع وفوق VWAP." },
     { k: "لحظي", d: "قفزات مفاجئة أو طروحات جديدة مع حذر من التخفيف." },
-    { k: "ارتكاز VCP الصاعد", d: "تضييق تذبذب وتجميع قبل محاولة الاختراق." }
+    { k: "ارتكاز", d: "تضييق تذبذب وتجميع قبل محاولة الاختراق." }
   ];
 
   function renderClearLegend(){
@@ -3456,7 +3456,7 @@ document.addEventListener('DOMContentLoaded',function(){
 
     var bar = Array.from(document.querySelectorAll("div, section")).find(function(el){
       var t = (el.textContent || "");
-      return t.indexOf("الكل") !== -1 && t.indexOf("زخم") !== -1 && t.indexOf("ارتكاز VCP الصاعد") !== -1 && el.children.length <= 16;
+      return t.indexOf("الكل") !== -1 && t.indexOf("زخم") !== -1 && t.indexOf("ارتكاز") !== -1 && el.children.length <= 16;
     });
     if(!bar) return;
 
@@ -3520,5 +3520,25 @@ document.addEventListener('DOMContentLoaded',function(){
 })();
 </script>
 <!-- [/V6.9.9_LIVE_LABEL] -->
+<!-- [V6.9.10_PIVOT_LABEL] -->
+<script>
+(function(){
+  function renamePivot(){
+    document.querySelectorAll("button, a, .v696-title, span").forEach(function(el){
+      if(el.children.length > 2) return;
+      var t = (el.textContent || "");
+      if(t.indexOf("ارتكاز VCP الصاعد") !== -1){
+        el.textContent = t.replace(/ارتكاز VCP الصاعد/g, "ارتكاز");
+      }
+    });
+  }
+  if(document.readyState === "loading"){
+    document.addEventListener("DOMContentLoaded", function(){ renamePivot(); setTimeout(renamePivot, 400); });
+  } else {
+    renamePivot(); setTimeout(renamePivot, 400);
+  }
+})();
+</script>
+<!-- [/V6.9.10_PIVOT_LABEL] -->
 </body>
 </html>
