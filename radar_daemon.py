@@ -1,4 +1,4 @@
-# Stock Radar Production VPS Engine — Elite v6.5
+# Stock Radar Production VPS Engine — Elite v6.6
 # Architecture: US-East Dedicated VPS + SQLite (WAL) + WebSockets + 15s Hot-Shortlist Pulse + 60s Full Discovery + Async GitHub Sync
 import os
 import sys
@@ -1210,7 +1210,7 @@ def run_forever():
 
     if TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID:
         send_telegram_message(
-            "⚡ <b>اشتغل سيرفر رادار النخبة الدائم (US-East VPS • Elite v6.5)</b>\n"
+            "⚡ <b>اشتغل سيرفر رادار النخبة الدائم (US-East VPS • Elite v6.6)</b>\n"
             f"• مسح السوق الشامل: كل <b>{SCAN_INTERVAL_ACTIVE_SEC} ثانية</b>\n"
             f"• النبض الساخن للصفقات والطروحات (SMJF): كل <b>{HOT_PULSE_INTERVAL_SEC} ثانية</b> + WebSockets\n"
             "• التخزين الدائم: <b>SQLite WAL</b> + بث Nginx المباشر (0s) + درع الوكالات اللحظي (30ث)"
