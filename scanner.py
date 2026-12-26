@@ -2709,6 +2709,8 @@ def enrich_with_intraday_vwap(stocks):
                             _vres = _vcp_engine.evaluate_vcp_pivot(_bars_list_v62, live_prc, true_vwap, s)
                             s["vcp_status"] = _vres.get("status")
                             s["vcp_reason"] = _vres.get("reason")
+                            if _vres.get("status") == "COILING" and not s.get("sec_toxic"):
+                                _vcp_engine.notify_vcp_coiling_ready(s.get("symbol") or s.get("ticker"), live_prc, _vres, s)
                             if _vres.get("status") in ("TRIGGERED", "COILING"):
                                 s["vcp_trigger_price"] = _vres.get("trigger_price")
                                 s["vcp_stop_price"] = _vres.get("stop_price")
