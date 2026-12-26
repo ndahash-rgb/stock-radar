@@ -609,7 +609,7 @@
       <div class="filter-bar">
         <div class="pill-group" id="radar-track-filters">
           <button type="button" class="filter-pill active" data-track="all">الكل</button>
-          <button type="button" class="filter-pill" data-track="momentum">🚀 الزخم الرشيق</button>
+          <button type="button" class="filter-pill" data-track="momentum">🚀 زخم</button>
           <button type="button" class="filter-pill" data-track="spark">💥 الانفجار والشرارة والطرح</button>
           <button type="button" class="filter-pill" data-track="pivot">🛡️ ارتكاز VCP الصاعد</button>
         </div>
@@ -656,7 +656,7 @@
           </label>
           <select class="select-ctrl" id="perf-track-select">
             <option value="all">كل الاستراتيجيات</option>
-            <option value="momentum">الزخم الرشيق</option>
+            <option value="momentum">زخم</option>
             <option value="spark">الانفجار / الشرارة / الطرح</option>
             <option value="pivot">ارتكاز وايكوف</option>
             <option value="gemini">قناص جيميناي</option>
@@ -3336,7 +3336,7 @@ document.addEventListener('DOMContentLoaded',function(){
     var ref = Array.from(document.querySelectorAll("button, a")).find(function(el){
       if(el === gem) return false;
       var t = (el.textContent || "").replace(/\s+/g, " ").trim();
-      return t.indexOf("الزخم الرشيق") !== -1 || t.indexOf("ارتكاز VCP") !== -1;
+      return t.indexOf("زخم") !== -1 || t.indexOf("ارتكاز VCP") !== -1;
     });
     if(!ref) return;
     var cs = getComputedStyle(ref);
@@ -3445,7 +3445,7 @@ document.addEventListener('DOMContentLoaded',function(){
   var ITEMS = [
     { k: "الكل", d: "يعرض كل الأسهم المؤهلة فوق $1.00 بدون عزل مسار." },
     { k: "جيميناي", d: "ترشيحات ومراجعة الذكاء الاصطناعي المدمجة مع الرادار." },
-    { k: "الزخم الرشيق", d: "اختراق سريع بسيولة وحجم تداول مرتفع وفوق VWAP." },
+    { k: "زخم", d: "اختراق سريع بسيولة وحجم تداول مرتفع وفوق VWAP." },
     { k: "الانفجار والشرارة والطرح", d: "قفزات مفاجئة أو طروحات جديدة مع حذر من التخفيف." },
     { k: "ارتكاز VCP الصاعد", d: "تضييق تذبذب وتجميع قبل محاولة الاختراق." }
   ];
@@ -3456,7 +3456,7 @@ document.addEventListener('DOMContentLoaded',function(){
 
     var bar = Array.from(document.querySelectorAll("div, section")).find(function(el){
       var t = (el.textContent || "");
-      return t.indexOf("الكل") !== -1 && t.indexOf("الزخم الرشيق") !== -1 && t.indexOf("ارتكاز VCP الصاعد") !== -1 && el.children.length <= 16;
+      return t.indexOf("الكل") !== -1 && t.indexOf("زخم") !== -1 && t.indexOf("ارتكاز VCP الصاعد") !== -1 && el.children.length <= 16;
     });
     if(!bar) return;
 
@@ -3480,5 +3480,25 @@ document.addEventListener('DOMContentLoaded',function(){
 })();
 </script>
 <!-- [/V6.9.6_CLEAR_LEGEND] -->
+<!-- [V6.9.8_MOMENTUM_SHORT] -->
+<script>
+(function(){
+  function shortMomentum(){
+    document.querySelectorAll("button, a, .v696-title, span").forEach(function(el){
+      if(el.children.length > 2) return;
+      var t = (el.textContent || "");
+      if(t.indexOf("زخم اختراق") !== -1 || t.indexOf("الزخم الرشيق") !== -1){
+        el.textContent = t.replace(/زخم اختراق|الزخم الرشيق/g, "زخم");
+      }
+    });
+  }
+  if(document.readyState === "loading"){
+    document.addEventListener("DOMContentLoaded", function(){ shortMomentum(); setTimeout(shortMomentum, 400); });
+  } else {
+    shortMomentum(); setTimeout(shortMomentum, 400);
+  }
+})();
+</script>
+<!-- [/V6.9.8_MOMENTUM_SHORT] -->
 </body>
 </html>
