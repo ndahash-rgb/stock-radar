@@ -8,21 +8,21 @@
   },
   "date": "2026-12-26",
   "ny_date": "2026-12-26",
-  "updated_at": "2026-12-26 | 07:14:42 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
-  "updated_ts": 1798301685,
+  "updated_at": "2026-12-26 | 07:17:57 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "updated_ts": 1798301911,
   "stale_warn_after_sec": 600,
   "session_code": "closed",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "source_health": {
     "finviz_elite": {
       "status": "ok",
-      "ok": 7,
+      "ok": 10,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
-      "status": "idle",
-      "ok": 0,
+      "status": "ok",
+      "ok": 2,
       "err": 0,
       "last_error": ""
     },
@@ -73,7 +73,7 @@
     "updated_ksa": "2026-12-26 16:16:58 KSA"
   },
   "market_pulse": {
-    "updated_at": "07:14:45 PM",
+    "updated_at": "07:18:00 PM",
     "session_code": "closed",
     "source": "Finviz Elite + TradingView Live",
     "bullish": [
@@ -1416,7 +1416,7 @@
   "ai_history": [],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v6.8",
-    "updated_at": "2026-12-26 | 07:14:42 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+    "updated_at": "2026-12-26 | 07:17:57 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$1.00 - $5.50",
@@ -1442,13 +1442,13 @@
     "source_health": {
       "finviz_elite": {
         "status": "ok",
-        "ok": 7,
+        "ok": 10,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
-        "status": "idle",
-        "ok": 0,
+        "status": "ok",
+        "ok": 2,
         "err": 0,
         "last_error": ""
       },
@@ -1572,6 +1572,66 @@
     "near_misses": []
   },
   "news": [
+    {
+      "symbol": "MP",
+      "exchange": "NYSE",
+      "title": "لماذا ارتفع سهم MP Materials بنسبة 20% تقريبًا هذا الأسبوع",
+      "title_en": "Why MP Materials Stock Soared Nearly 20% This Week",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-26 | 06:52 PM",
+      "link": "https://www.fool.com/coverage/market-movers/2026/12/26/why-mp-materials-stock-soared-nearly-20-this-week/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "QBTS",
+      "exchange": "NASDAQ",
+      "title": "هل يمكن لاستثمار 5000 دولار في D-Wave Quantum أن يجعلك مليونيرًا؟",
+      "title_en": "Could Investing $5,000 in D-Wave Quantum Help Make You a Millionaire?",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-26 | 06:45 PM",
+      "link": "https://www.fool.com/investing/2026/12/26/could-investing-usd5000-in-d-wave-quantum-help-make-you-a-millionaire/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "PAG",
+      "exchange": "",
+      "title": "NYSE: PAG: تقوم شركة Kessler Topaz Meltzer & Check, LLP بالتحقيق في المعاملات الخاصة وتشجع Penske Automotive Group, Inc. (NYSE: PAG) المستثمرين على الاتصال بالشركة",
+      "title_en": "NYSE: PAG: Kessler Topaz Meltzer & Check, LLP is Investigating Take Private Transaction and Encourages Penske Automotive Group, Inc. (NYSE: PAG) Investors to Contact the Firm",
+      "sentiment": "neutral",
+      "publisher": "GlobeNewswire Inc.",
+      "published_at": "2026-12-26 | 06:43 PM",
+      "link": "https://www.globenewswire.com/news-release/2026/12/26/3427486/0/en/nyse-pag-kessler-topaz-meltzer-check-llp-is-investigating-take-private-transaction-and-encourages-penske-automotive-group-inc-nyse-pag-investors-to-contact-the-firm.html"
+    },
+    {
+      "symbol": "ENB",
+      "exchange": "",
+      "title": "إنبريدج مقابل أوكسيدنتال بتروليوم: ما هو مخزون الطاقة الأفضل للشراء لعام 2027؟",
+      "title_en": "Enbridge vs. Occidental Petroleum: Which Energy Stock Is a Better Buy for 2027?",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-26 | 06:20 PM",
+      "link": "https://www.fool.com/coverage/better-buy/2026/12/26/enbridge-vs-occidental-petroleum-which-energy-stock-is-a-better-buy-for-2027/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "BRK.A",
+      "exchange": "",
+      "title": "تمتلك بيركشاير هاثاواي 35 سهمًا. واحد فقط هو رهان كبير على الذكاء الاصطناعي (AI)",
+      "title_en": "Berkshire Hathaway Owns 35 Stocks. Only 1 Is a Big Bet on Artificial Intelligence (AI)",
+      "sentiment": "neutral",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-26 | 06:15 PM",
+      "link": "https://www.fool.com/investing/2026/12/26/berkshire-hathaway-owns-35-stocks-only-1-is-a-big-bet-on-artificial-intelligence-ai/?source=iedfolrf0000001"
+    },
+    {
+      "symbol": "NTRA",
+      "exchange": "",
+      "title": "يقول الملياردير ستانلي دروكنميلر إنه يحاول فقط \"عدم خسارة المال\". ومع ذلك، فإن 29% من محفظته الاستثمارية تقع في سهم واحد للنمو.",
+      "title_en": "Billionaire Stanley Druckenmiller Says He’s Just Trying “to Not Lose Money.” Yet 29% of His Portfolio Sits in 1 Growth Stock.",
+      "sentiment": "positive",
+      "publisher": "The Motley Fool",
+      "published_at": "2026-12-26 | 06:15 PM",
+      "link": "https://www.fool.com/investing/2026/12/26/billionaire-stanley-druckenmiller-trying-not-lose-money-portfolio-growth-stock-natera/?source=iedfolrf0000001"
+    },
     {
       "symbol": "META",
       "exchange": "NASDAQ",
@@ -1761,66 +1821,6 @@
       "publisher": "GlobeNewswire Inc.",
       "published_at": "2026-12-26 | 03:24 PM",
       "link": "https://www.globenewswire.com/news-release/2026/12/26/3427476/673/en/build-a-bear-deadline-rosen-the-first-filing-firm-encourages-build-a-bear-workshop-inc-investors-with-losses-in-excess-of-100k-to-secure-counsel-before-important-deadline-in-securi.html"
-    },
-    {
-      "symbol": "TGT",
-      "exchange": "",
-      "title": "إليك عدد الأسهم المستهدفة التي تحتاجها مقابل 1000 دولار أمريكي من الأرباح السنوية",
-      "title_en": "Here's How Many Shares of Target You'd Need for $1,000 in Yearly Dividends",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-26 | 03:16 PM",
-      "link": "https://www.fool.com/investing/2026/12/26/heres-how-many-shares-of-target-youd-need-for-1000-in-yearly-dividends/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "PTLO",
-      "exchange": "NASDAQ",
-      "title": "الموعد النهائي لبورتيلو: روزن، مستشار المستثمرين المهرة، يشجع مستثمري شركة Portillo على الحصول على المشورة قبل الموعد النهائي المهم في دعوى جماعية للأوراق المالية - PTLO",
-      "title_en": "PORTILLO’S DEADLINE: ROSEN, SKILLED INVESTOR COUNSEL, Encourages Portillo’s Inc. Investors to Secure Counsel Before Important Deadline in Securities Class Action – PTLO",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-26 | 03:14 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/26/3427475/673/en/portillo-s-deadline-rosen-skilled-investor-counsel-encourages-portillo-s-inc-investors-to-secure-counsel-before-important-deadline-in-securities-class-action-ptlo.html"
-    },
-    {
-      "symbol": "LMT",
-      "exchange": "",
-      "title": "هل ستدفع مبيعات 9X مقابل مخزون دفاعي؟ لأن شركة الأسهم الخاصة هذه فعلت ذلك للتو.",
-      "title_en": "Would You Pay 9X Sales for a Defense Stock? Because This Private Equity Firm Just Did.",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-26 | 03:07 PM",
-      "link": "https://www.fool.com/investing/2026/12/26/would-you-pay-9x-sales-for-a-defense-stock-because-this-private-equity-firm-just-did/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "NVDA",
-      "exchange": "NASDAQ",
-      "title": "قد تصبح شركة SpaceX أكبر عميل لشركة Nvidia في عام 2027. وإليك ما يعنيه ذلك بالنسبة لشركة تصنيع الرقائق.",
-      "title_en": "SpaceX Could Become Nvidia’s Biggest Customer in 2027. Here’s What It Means for the Chipmaker.",
-      "sentiment": "neutral",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-26 | 02:45 PM",
-      "link": "https://www.fool.com/investing/2026/12/26/spacex-could-become-nvidias-biggest-customer-in-2027-heres-what-it-means-for-the-chipmaker/?source=iedfolrf0000001"
-    },
-    {
-      "symbol": "TIGR",
-      "exchange": "NASDAQ",
-      "title": "الموعد النهائي لـ TIGR: ROSEN، أول شركة إيداع، تشجع مستثمري UP Fintech Holding Limited على تأمين المشورة قبل الموعد النهائي المهم في الدعوى الجماعية للأوراق المالية التي رفعتها الشركة لأول مرة - TIGR",
-      "title_en": "TIGR DEADLINE: ROSEN, THE FIRST FILING FIRM, Encourages UP Fintech Holding Limited Investors to Secure Counsel Before Important Deadline in Securities Class Action First Filed by the Firm - TIGR",
-      "sentiment": "negative",
-      "publisher": "GlobeNewswire Inc.",
-      "published_at": "2026-12-26 | 02:34 PM",
-      "link": "https://www.globenewswire.com/news-release/2026/12/26/3427474/673/en/tigr-deadline-rosen-the-first-filing-firm-encourages-up-fintech-holding-limited-investors-to-secure-counsel-before-important-deadline-in-securities-class-action-first-filed-by-the-.html"
-    },
-    {
-      "symbol": "AAPL",
-      "exchange": "NASDAQ",
-      "title": "هل يجب عليك بيع أسهم أبل كما فعل وارن بافيت؟",
-      "title_en": "Should You Sell Apple Stock Like Warren Buffett Did?",
-      "sentiment": "positive",
-      "publisher": "The Motley Fool",
-      "published_at": "2026-12-26 | 02:27 PM",
-      "link": "https://www.fool.com/investing/2026/12/26/should-you-sell-apple-stock-like-warren-buffett-did/?source=iedfolrf0000001"
     }
   ],
   "ipos": [
