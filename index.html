@@ -3137,62 +3137,76 @@ document.addEventListener('DOMContentLoaded',function(){
 
 
 
-<!-- [V6.8.8_FINAL_FILTER] -->
-<style id="v688Style">
-  [id*="source" i][class*="health" i],
-  [class*="sources-health" i],
-  .reset-banner, .epoch-banner { display: none !important; }
-  .v688-pills { display:inline-flex; gap:6px; flex-wrap:wrap; align-items:center; margin-right:6px; }
-  .v688-pill {
-    background:#1f2937; color:#e5e7eb; border:1px solid #374151;
-    border-radius:999px; padding:4px 11px; font-size:12px; font-weight:800; cursor:pointer;
+
+<!-- [V6.8.9_RADAR_GEMINI_MERGE] -->
+<style id="v689Style">
+  #v688ExtraFilters { display: none !important; }
+  .v689-gem-btn {
+    background: #1f2937;
+    color: #e5e7eb;
+    border: 1px solid #374151;
+    border-radius: 999px;
+    padding: 4px 11px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    margin-right: 6px;
   }
-  .v688-pill.active { background:#0f6d5c; border-color:#0f6d5c; color:#fff; }
+  .v689-gem-btn.active { background: #0f6d5c; border-color: #0f6d5c; color: #fff; }
 </style>
 <script>
 (function(){
-  function cleanAndAddFilters(){
-    document.querySelectorAll("div, section, header").forEach(function(el){
-      var t = (el.textContent || "").trim();
-      if((t.indexOf("صحة المصادر") !== -1 || t.indexOf("تم تصفير جميع أسهم ونتائج الأسبوع الماضي") !== -1) && t.length < 340){
+  function runV689(){
+    // 1) Remove stray bottom Gemini/Challenge pills if created earlier
+    var extra = document.getElementById("v688ExtraFilters");
+    if(extra) extra.remove();
+
+    // 2) Merge "مرجع جيميناي" into "الرادار" in top nav & sum badge count
+    var radarTab = null, refTab = null, refCount = 0;
+    document.querySelectorAll("header a, header button, nav a, nav button, .tabs a, .tabs button, [role='tab']").forEach(function(el){
+      var txt = (el.textContent || "").replace(/\s+/g, " ").trim();
+      if(!radarTab && txt.indexOf("الرادار") !== -1) radarTab = el;
+      if(txt.indexOf("مرجع جيميناي") !== -1){
+        refTab = el;
+        var m = txt.match(/(\d+)/);
+        if(m) refCount += parseInt(m[1], 10);
         el.style.setProperty("display", "none", "important");
+        el.setAttribute("aria-hidden", "true");
       }
     });
+    if(radarTab && refTab){
+      var badge = radarTab.querySelector("span, small, b");
+      if(badge && /^\d+$/.test((badge.textContent || "").trim())){
+        badge.textContent = String((parseInt(badge.textContent.trim(), 10) || 0) + refCount);
+      }
+      radarTab.dataset.mergedRef = "1";
+    }
 
-    var subBar = Array.from(document.querySelectorAll("div, section")).find(function(el){
-      var t = (el.textContent || "");
-      return t.indexOf("ارتكاز VCP الصاعد") !== -1 && t.indexOf("الزخم الرشيق") !== -1 && el.children.length <= 12;
+    // 3) Place "جيميناي" inside the same row as "الكل" (without "التحدي")
+    var allBtn = Array.from(document.querySelectorAll("button, a")).find(function(el){
+      return (el.textContent || "").replace(/\s+/g, " ").trim() === "الكل";
     });
-    if(subBar && !document.getElementById("v688ExtraFilters")){
-      var wrap = document.createElement("span");
-      wrap.id = "v688ExtraFilters";
-      wrap.className = "v688-pills";
-      ["جيميناي", "التحدي"].forEach(function(label){
-        var btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "v688-pill";
-        btn.textContent = label;
-        btn.addEventListener("click", function(){
-          document.querySelectorAll(".v688-pill").forEach(function(b){ b.classList.remove("active"); });
-          btn.classList.add("active");
-          var radarTab = Array.from(document.querySelectorAll("a, button")).find(function(el){
-            return (el.textContent || "").indexOf("الرادار") !== -1;
-          });
-          if(radarTab) radarTab.click();
-        });
-        wrap.appendChild(btn);
+    if(allBtn && allBtn.parentElement && !document.getElementById("v689GeminiFilter")){
+      var gemBtn = document.createElement("button");
+      gemBtn.type = "button";
+      gemBtn.id = "v689GeminiFilter";
+      gemBtn.className = "v689-gem-btn";
+      gemBtn.textContent = "جيميناي";
+      gemBtn.addEventListener("click", function(){
+        gemBtn.classList.toggle("active");
+        if(radarTab) radarTab.click();
       });
-      subBar.appendChild(wrap);
+      allBtn.insertAdjacentElement("afterend", gemBtn);
     }
   }
 
   if(document.readyState === "loading"){
-    document.addEventListener("DOMContentLoaded", function(){ cleanAndAddFilters(); setTimeout(cleanAndAddFilters, 400); });
+    document.addEventListener("DOMContentLoaded", function(){ runV689(); setTimeout(runV689, 400); });
   } else {
-    cleanAndAddFilters(); setTimeout(cleanAndAddFilters, 400);
+    runV689(); setTimeout(runV689, 400);
   }
 })();
 </script>
-<!-- [/V6.8.8_FINAL_FILTER] -->
+<!-- [/V6.8.9_RADAR_GEMINI_MERGE] -->
 </body>
 </html>
