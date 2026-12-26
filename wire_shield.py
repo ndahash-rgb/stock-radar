@@ -1,3 +1,4 @@
+import sqlite3
 import json, logging, os, re, threading, time, xml.etree.ElementTree as ET
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
@@ -116,7 +117,67 @@ def extract_tickers(text):
     return found
 
 
+def _get_watched_or_open_syms():
+    watched = set()
+    dj = ROOT / "data.json"
+    if dj.exists():
+        try:
+            raw = dj.read_text(encoding="utf-8")
+            for m in re.findall(r'"(?:symbol|ticker)"\s*:\s*"([A-Z]{1,6})"', raw):
+                watched.add(m.upper())
+        except Exception:
+            pass
+    db = ROOT / "radar.db"
+    if db.exists():
+        try:
+            con = sqlite3.connect(db)
+            cur = con.cursor()
+            for (tb,) in cur.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall():
+                cols = {r[1] for r in cur.execute(f"PRAGMA table_info({tb})").fetchall()}
+                scol = "symbol" if "symbol" in cols else ("ticker" if "ticker" in cols else None)
+                if scol and "closed" in cols:
+                    for (s,) in cur.execute(f"SELECT {scol} FROM {tb} WHERE closed=0 OR outcome='active'").fetchall():
+                        if s:
+                            watched.add(str(s).upper().lstrip("$"))
+            con.close()
+        except Exception:
+            pass
+    return watched
+
+
+def send_telegram_urgent(text):
+    env = _load_env()
+    t_tok = os.getenv("TELEGRAM_BOT_TOKEN") or env.get("TELEGRAM_BOT_TOKEN") or ""
+    t_cid = os.getenv("TELEGRAM_CHAT_ID") or env.get("TELEGRAM_CHAT_ID") or ""
+    if not t_tok or not t_cid:
+        return False, "missing credentials"
+    try:
+        r = requests.post(
+            f"https://api.telegram.org/bot{t_tok}/sendMessage",
+            json={"chat_id": t_cid, "text": text, "parse_mode": "HTML", "disable_web_page_preview": True},
+            timeout=8,
+        )
+        return (r.status_code == 200), f"HTTP {r.status_code}"
+    except Exception as e:
+        return False, str(e)
+
+
 def _notify_telegram_toxic(sym, source, title, link):
+    if sym not in _get_watched_or_open_syms():
+        return
+    ksa_t = datetime.now(timezone(timedelta(hours=3))).strftime("%I:%M:%S %p")
+    msg = (
+        f"🚨🚨 <b>إنذار عاجل — طرح/تخفيف لحظي!</b>\n"
+        f"الرمز: <b>${sym}</b> (نشط على الرادار)\n"
+        f"المصدر: {source} | {ksa_t}\n"
+        f"الخبر: {title[:220]}\n"
+        f"الإجراء: <b>حظر شراء 72 ساعة — إذا كنت داخل السهم اخرج فوراً!</b>\n"
+        f"{link}"
+    )
+    send_telegram_urgent(msg)
+
+
+def _old_notify_unused(sym, source, title, link):
     env = _load_env()
     tok = os.getenv("TELEGRAM_BOT_TOKEN") or env.get("TELEGRAM_BOT_TOKEN") or env.get("TG_BOT_TOKEN") or ""
     cid = os.getenv("TELEGRAM_CHAT_ID") or env.get("TELEGRAM_CHAT_ID") or env.get("TG_CHAT_ID") or ""
