@@ -3525,6 +3525,43 @@ document.addEventListener('DOMContentLoaded',function(){
     color: #f3f4f6;
   }
   .v67-ext-btn:hover { border-color: #0f6d5c; color: #0f6d5c; }
+  /* [V6.7.1_COUNCIL_CONTRAST_FIX] */
+  body.clean-fintech-v67 h1,
+  body.clean-fintech-v67 h2,
+  body.clean-fintech-v67 h3,
+  body.clean-fintech-v67 h4,
+  body.clean-fintech-v67 .section-title,
+  body.clean-fintech-v67 .council-title {
+    color: #0f172a !important;
+  }
+  /* Keep text inside dark cards/panels crisp white & readable */
+  body.clean-fintech-v67 [style*="background:#0"],
+  body.clean-fintech-v67 [style*="background: #0"],
+  body.clean-fintech-v67 [style*="background:#1"],
+  body.clean-fintech-v67 [style*="background: #1"],
+  body.clean-fintech-v67 [class*="council"] .card,
+  body.clean-fintech-v67 .council-card,
+  body.clean-fintech-v67 .rec-card,
+  body.clean-fintech-v67 .stat-card,
+  body.clean-fintech-v67 .kpi-card {
+    color: #f8fafc !important;
+  }
+  /* Ensure governance/notice banners on light background have dark readable text */
+  body.clean-fintech-v67 .gov-banner,
+  body.clean-fintech-v67 .notice-bar,
+  body.clean-fintech-v67 .alert-info,
+  body.clean-fintech-v67 [style*="rgba(255,255,255"] {
+    color: #1e293b !important;
+  }
+  /* Fix muted descriptions inside dark recommendation boxes */
+  body.clean-fintech-v67 div[style*="background"] p,
+  body.clean-fintech-v67 div[style*="background"] small,
+  body.clean-fintech-v67 .rec-desc,
+  body.clean-fintech-v67 .council-item p {
+    color: #cbd5e1 !important;
+    opacity: 1 !important;
+  }
+
 </style>
 
 <script>
@@ -3797,6 +3834,42 @@ document.addEventListener('DOMContentLoaded',function(){
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', refreshUnifiedFeed);
   else refreshUnifiedFeed();
   setInterval(refreshUnifiedFeed, 20000);
+
+  // Auto-fix low-contrast text on light vs dark backgrounds
+  function fixCouncilContrast(){
+    if(!document.body.classList.contains('clean-fintech-v67')) return;
+    document.querySelectorAll('div, section, article, p, span, h2, h3, h4').forEach(function(el){
+      if(el.closest('#v67CleanCardsGrid') || el.closest('#v67FloatFilterWrap')) return;
+      var cs = window.getComputedStyle(el);
+      var bg = cs.backgroundColor || '';
+      var m = bg.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([0-9.]+))?\)/);
+      if(!m) return;
+      var r = +m[1], g = +m[2], b = +m[3], a = (m[4] !== undefined ? parseFloat(m[4]) : 1);
+      if(a < 0.15) return;
+      var lum = (0.299*r + 0.587*g + 0.114*b);
+      if(lum < 65){
+        // Dark box: ensure readable light text inside
+        el.style.color = '#f1f5f9';
+        el.querySelectorAll('p, div, span, small').forEach(function(ch){
+          var cc = window.getComputedStyle(ch).color || '';
+          var cm = cc.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+          if(cm && (0.299*cm[1] + 0.587*cm[2] + 0.114*cm[3]) < 130){
+            ch.style.color = '#e2e8f0';
+          }
+        });
+      } else if(lum > 210){
+        // Light box: ensure dark text
+        var tc = cs.color || '';
+        var tm = tc.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+        if(tm && (0.299*tm[1] + 0.587*tm[2] + 0.114*tm[3]) > 185){
+          el.style.color = '#1e293b';
+        }
+      }
+    });
+  }
+  setTimeout(fixCouncilContrast, 400);
+  setInterval(fixCouncilContrast, 4000);
+
 })();
 </script>
 <!-- [/V6.7_CLEAN_FINTECH_UI] -->
