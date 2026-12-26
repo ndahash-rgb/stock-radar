@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>رادار الارتكاز والزخم — النخبة v6.5</title>
+  <title>رادار الارتكاز والزخم — النخبة v6.6</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
@@ -510,7 +510,7 @@
       <div class="brand-wrap">
         <h1 class="brand-title">
           <span>📡 رادار الارتكاز والزخم</span>
-          <span class="version-pill">النخبة v6.5 • الرصد والأمان الكامل</span>
+          <span class="version-pill">النخبة v6.6 • الرصد والأمان الكامل</span>
         </h1>
         <div class="meta-strip">
           <span><span class="live-dot"></span> التحديث: <b id="lbl-updated">جاري الاتصال...</b></span>
@@ -579,7 +579,7 @@
 
     <section class="tab-panel" id="tab-gemini">
       <div class="filter-bar">
-        <div style="font-weight:800;font-size:0.9rem;color:#e9d5ff;">⚔️ التحدي المباشر: مسارات ناصر الثلاثة ضد قناص جيميناي v6.5 ($1,000 لكل صفقة مغلقة)</div>
+        <div style="font-weight:800;font-size:0.9rem;color:#e9d5ff;">⚔️ التحدي المباشر: مسارات ناصر الثلاثة ضد قناص جيميناي v6.6 ($1,000 لكل صفقة مغلقة)</div>
         <div class="pill-group" id="duel-scope-filters">
           <button type="button" class="filter-pill active" data-scope="all">منذ بداية التحدي</button>
           <button type="button" class="filter-pill" data-scope="today">جلسة اليوم فقط</button>
@@ -646,7 +646,7 @@
         </div>
       </div>
 
-      <div class="forecast-box" style="margin-bottom:12px;border-right-color:#f59e0b;">⚖️ <b>معيار المحاسبة المتحفظة والرصد v6.5 (ابتداءً من الاثنين 2026-12-21):</b> يحتسب فجوات الوقف بالسعر الفعلي <code>min(open, stop)</code>، ويغلق صفقات السوق الرسمي عند جرس الإغلاق (4:00م NY)، ويخصم السبريد والانزلاق افتراضياً، ويقسم نسبة النجاح على كامل الصفقات المغلقة — اعتبر المرحلة الأولى تقييماً ورقياً حتى اكتمال عينة كافية لكل مسار.</div>
+      <div class="forecast-box" style="margin-bottom:12px;border-right-color:#f59e0b;">⚖️ <b>معيار المحاسبة المتحفظة والرصد v6.6 (ابتداءً من الاثنين 2026-12-21):</b> يحتسب فجوات الوقف بالسعر الفعلي <code>min(open, stop)</code>، ويغلق صفقات السوق الرسمي عند جرس الإغلاق (4:00م NY)، ويخصم السبريد والانزلاق افتراضياً، ويقسم نسبة النجاح على كامل الصفقات المغلقة — اعتبر المرحلة الأولى تقييماً ورقياً حتى اكتمال عينة كافية لكل مسار.</div>
       <div id="real-vs-paper-strip" class="real-vs-paper-box"></div>
       <div id="perf-kpis" class="kpi-grid"></div>
       <div id="perf-table-container" class="table-box"></div>
@@ -956,7 +956,7 @@
     };
 
     const CLEAN_PERF_START = '2026-12-21';
-    const ACCEPTED_ACCT_VERS = { 'v5.1': true, 'v6.5': true };
+    const ACCEPTED_ACCT_VERS = { 'v5.1': true, 'v6.6': true };
     let appData = null;
     const EXEC_JOURNAL_KEY = '__sr_v52_exec_journal';
     let lastGithubEtag = '';
@@ -1623,7 +1623,7 @@
 
       document.getElementById('challenge-scoreboard').innerHTML =
         duelCardHtml('🎯 مسارات ناصر الثلاثة', 'duel-user', uSt) +
-        duelCardHtml('🤖 قناص جيميناي الثلاثي v6.5', 'duel-ai', aSt);
+        duelCardHtml('🤖 قناص جيميناي الثلاثي v6.6', 'duel-ai', aSt);
 
       const box = document.getElementById('gemini-cards-container');
       box.innerHTML = aiStocks.length
@@ -1647,7 +1647,7 @@
       const cntEl = document.getElementById('cnt-gref');
       if (!ref) {
         cntEl.textContent = '—';
-        body.innerHTML = '<div class="empty-state">بانتظار أول مسحة من <b>scanner.py (v6.5)</b> لتوليد السجل المرجعي التشخيصي.</div>';
+        body.innerHTML = '<div class="empty-state">بانتظار أول مسحة من <b>scanner.py (v6.6)</b> لتوليد السجل المرجعي التشخيصي.</div>';
         return;
       }
 
@@ -1658,7 +1658,7 @@
 
       const rejEntries = Object.entries(fn.rejected_by_reason || {}).sort(function (a, b) { return b[1] - a[1]; });
       let html = '<div class="meta-pills-bar">';
-      html += '<span class="meta-pill">المحرّك: <b>' + esc(ref.engine_version || 'v6.5') + '</b></span>';
+      html += '<span class="meta-pill">المحرّك: <b>' + esc(ref.engine_version || 'v6.6') + '</b></span>';
       html += '<span class="meta-pill">Finviz Elite: <b>' + (feeds.finviz_elite ? '🟢 متصل' : '⚪ غير مفعل') + '</b></span>';
       html += '<span class="meta-pill">Polygon Starter: <b>' + (feeds.polygon_starter ? '🟢 متصل (تأخير شموع 15د)' : '⚪ غير مفعل') + '</b></span>';
       html += '<span class="meta-pill">TradingView: <b>' + esc(formatTvFeedBadge(feeds)) + '</b></span>';
@@ -1968,7 +1968,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'stock-radar-v6.5-performance-' + (appData.ny_date || 'export') + '.csv';
+      a.download = 'stock-radar-v6.6-performance-' + (appData.ny_date || 'export') + '.csv';
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -3129,5 +3129,89 @@ document.addEventListener('DOMContentLoaded',function(){
 })();
 </script>
 <!-- [/V6.5_CAPITAL_2K_UI] -->
+<!-- [V6.6_FINVIZ_EXPLOSION_UI] -->
+<style>
+  .fvz-pill{display:inline-flex;align-items:center;gap:4px;background:linear-gradient(135deg,rgba(139,92,246,.26),rgba(236,72,153,.24));color:#f5d0fe;border:1px solid rgba(217,70,239,.55);border-radius:6px;padding:2px 8px;font-size:11.5px;font-weight:800;margin:3px 4px}
+  .fvz-short-pill{display:inline-flex;align-items:center;gap:4px;background:rgba(244,63,94,.20);color:#fecdd3;border:1px solid rgba(251,113,133,.5);border-radius:6px;padding:2px 7px;font-size:11px;font-weight:700;margin:3px 4px}
+  #fvzLiveBar{margin:10px auto;max-width:1280px;padding:10px 14px;border-radius:12px;background:rgba(17,24,39,.86);border:1px solid rgba(168,85,247,.38);color:#e5e7eb;font-size:12.5px;direction:rtl;display:none}
+  #fvzLiveBar .fvz-chip{display:inline-flex;align-items:center;gap:5px;background:rgba(31,41,55,.95);border:1px solid rgba(139,92,246,.4);border-radius:8px;padding:3px 9px;margin:3px 4px;font-weight:700;color:#f3f4f6}
+</style>
+<script>
+(function(){
+  var fvzState = { candidates: {}, counts: {} };
+
+  function ensureFvzBar(){
+    if(document.getElementById('fvzLiveBar')) return document.getElementById('fvzLiveBar');
+    var bar = document.createElement('div');
+    bar.id = 'fvzLiveBar';
+    var target = document.querySelector('main, .container, .dashboard') || document.body;
+    target.prepend(bar);
+    return bar;
+  }
+
+  function renderFvzBar(){
+    var cands = fvzState.candidates || {};
+    var keys = Object.keys(cands);
+    if(!keys.length) return;
+    var bar = ensureFvzBar();
+    keys.sort(function(a,b){
+      return ((cands[b].fv_tracks||[]).length - (cands[a].fv_tracks||[]).length) || ((cands[b].fv_rvol||0) - (cands[a].fv_rvol||0));
+    });
+    var topHtml = keys.slice(0, 12).map(function(sym){
+      var c = cands[sym];
+      var sh = c.fv_short_pct ? (' | شورت ' + c.fv_short_pct + '%') : '';
+      var rv = c.fv_rvol ? (' | RVOL ' + c.fv_rvol + 'x') : '';
+      var pl = c.safe_plan_label ? (' — ' + c.safe_plan_label) : '';
+      return '<span class="fvz-chip" title="' + (c.fv_primary_badge||'') + pl + '">' +
+        '<b>$' + sym + '</b> $' + (c.fv_price||'') + ' (' + (c.fv_change_pct>=0?'+':'') + (c.fv_change_pct||0) + '%)' +
+        rv + sh + ' <span style="color:#e879f9">' + (c.fv_badges?c.fv_badges[0].replace('Finviz ',''):'') + '</span></span>';
+    }).join('');
+    bar.innerHTML = '<div style="margin-bottom:5px;color:#d8b4fe;font-weight:800">🔭 رادار مرشحات الانفجار من Finviz (تحديث حي كل 3 دقائق + مفلتر بدرع $2K و Wire Shield — الإجمالي: ' + keys.length + ' سهم):</div><div>' + topHtml + '</div>';
+    bar.style.display = 'block';
+  }
+
+  function decorateFvzCards(){
+    var cands = fvzState.candidates || {};
+    if(!Object.keys(cands).length) return;
+    document.querySelectorAll('[data-symbol],[data-ticker],.stock-card,.card,tr').forEach(function(el){
+      var s = (el.getAttribute('data-symbol')||el.getAttribute('data-ticker')||'').toUpperCase();
+      if(!s){
+        var m = (el.textContent||'').match(/\b([A-Z]{2,5})\b/);
+        if(m && cands[m[1]]) s = m[1];
+      }
+      var c = s ? cands[s] : null;
+      if(!c) return;
+      if(!el.querySelector('.fvz-pill')){
+        var p = document.createElement('span');
+        p.className = 'fvz-pill';
+        p.textContent = c.fv_primary_badge || '🚀 مرشح انفجار Finviz';
+        el.prepend(p);
+      }
+      if(c.fv_short_pct >= 15 && !el.querySelector('.fvz-short-pill')){
+        var sp = document.createElement('span');
+        sp.className = 'fvz-short-pill';
+        sp.textContent = 'شورت ' + c.fv_short_pct + '%';
+        el.prepend(sp);
+      }
+    });
+  }
+
+  function pollFvz(){
+    fetch('finviz_explosion_state.json?t='+Date.now(),{cache:'no-store'})
+      .then(function(r){return r.ok?r.json():null;})
+      .then(function(d){
+        if(!d) return;
+        fvzState = d;
+        renderFvzBar();
+        decorateFvzCards();
+      }).catch(function(){});
+  }
+
+  pollFvz();
+  setInterval(pollFvz, 30000);
+  new MutationObserver(function(){decorateFvzCards();}).observe(document.documentElement,{childList:true,subtree:true});
+})();
+</script>
+<!-- [/V6.6_FINVIZ_EXPLOSION_UI] -->
 </body>
 </html>
