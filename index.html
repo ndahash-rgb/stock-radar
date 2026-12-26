@@ -3564,5 +3564,47 @@ document.addEventListener('DOMContentLoaded',function(){
 })();
 </script>
 <!-- [/V6.9.12_SHORT_DESCS] -->
+<!-- [V6.9.13_MOVE_LEGEND] -->
+<style id="v6913Style">
+  #v696Legend {
+    position: static !important;
+    width: auto !important;
+    margin: 10px 0 0 0 !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+  @media (max-width: 1100px) {
+    #v696Legend { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)) !important; }
+  }
+</style>
+<script>
+(function(){
+  function moveLegendUnderFilters(){
+    var leg = document.getElementById("v696Legend");
+    if(!leg) return;
+
+    var allBtn = Array.from(document.querySelectorAll("button, a")).find(function(el){
+      return (el.textContent || "").replace(/\s+/g, " ").trim() === "الكل";
+    });
+    if(!allBtn) return;
+
+    // Climb to the filter bar container, then its card wrapper
+    var bar = allBtn.closest("div, section");
+    var wrapper = (bar && bar.parentElement) ? bar.parentElement : bar;
+    var target = wrapper || bar;
+
+    if(target && leg.parentElement !== target){
+      target.appendChild(leg);
+    }
+  }
+
+  if(document.readyState === "loading"){
+    document.addEventListener("DOMContentLoaded", function(){ moveLegendUnderFilters(); setTimeout(moveLegendUnderFilters, 400); });
+  } else {
+    moveLegendUnderFilters(); setTimeout(moveLegendUnderFilters, 400);
+  }
+})();
+</script>
+<!-- [/V6.9.13_MOVE_LEGEND] -->
 </body>
 </html>
