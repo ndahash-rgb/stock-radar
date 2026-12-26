@@ -3134,267 +3134,48 @@ document.addEventListener('DOMContentLoaded',function(){
 
 
 
-<!-- [V6.8.3_SIMPLIFIED_UI] -->
-<style>
-  body:not(.light-mode) { background:#0b1120!important; color:#e5e7eb!important; }
 
-  /* Hide noisy sources bar, redundant reset banner, and old duplicate wrappers */
-  [class*="source-health"], [id*="sourceHealth"], [class*="sources-bar"],
-  #fvzLiveBar, #v68UnifiedBar, #v68CardsGrid, .reset-banner, .epoch-banner {
-    display:none!important;
-  }
-
-  /* Single-row navigation tabs */
-  header, nav, .topbar, .tabs, .nav-tabs {
-    display:flex!important;
-    flex-wrap:nowrap!important;
-    overflow-x:auto!important;
-    gap:8px!important;
-    scrollbar-width:none;
-  }
-  header::-webkit-scrollbar, nav::-webkit-scrollbar { display:none; }
-
-  .v683-wrap { max-width:1120px; margin:12px auto 28px; padding:0 8px; direction:rtl; }
-  .v683-box {
-    background:#111827;
-    border:1px solid #1f2937;
-    border-radius:16px;
-    padding:14px;
-    margin-bottom:14px;
-  }
-  body.light-mode .v683-box { background:#fff; border-color:#e5e7eb; color:#111827; }
-  .v683-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px; }
-  .v683-title { font-size:16px; font-weight:900; }
-  .v683-note { font-size:12.5px; color:#9ca3af; margin-bottom:10px; }
-  body.light-mode .v683-note { color:#4b5563; }
-
-  .v683-pills { display:flex; flex-wrap:wrap; gap:6px; }
-  .v683-btn {
-    background:#1f2937; color:#e5e7eb; border:1px solid #374151;
-    border-radius:999px; padding:5px 12px; font-size:12.5px; font-weight:800; cursor:pointer;
-  }
-  .v683-btn.active { background:#0f6d5c; border-color:#0f6d5c; color:#fff; }
-  body.light-mode .v683-btn { background:#f3f4f6; color:#111827; border-color:#d1d5db; }
-  body.light-mode .v683-btn.active { background:#0f6d5c; color:#fff; }
-
-  .v683-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:12px; }
-  .v683-card {
-    background:#0f172a; border:1px solid #1e293b; border-top:3px solid #0f6d5c;
-    border-radius:14px; padding:12px 14px;
-  }
-  body.light-mode .v683-card { background:#f9fafb; border-color:#e5e7eb; color:#111827; }
-  .v683-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; }
-  .v683-sym { font-size:18px; font-weight:900; }
-  .v683-badge { font-size:11px; font-weight:800; padding:2px 8px; border-radius:999px; background:rgba(15,109,92,.22); color:#6ee7b7; }
-  .v683-row { display:flex; justify-content:space-between; font-size:12.5px; padding:3px 0; color:#cbd5e1; }
-  body.light-mode .v683-row { color:#374151; }
-  .v683-links { margin-top:8px; display:flex; gap:8px; }
-  .v683-links a { font-size:12px; font-weight:700; text-decoration:none; padding:4px 10px; border-radius:8px; border:1px solid #334155; color:#e5e7eb; }
-  body.light-mode .v683-links a { color:#111827; border-color:#cbd5e1; }
-</style>
+<!-- [V6.8.5_LIGHT_NAV_MERGE] -->
 <script>
 (function(){
-  var srcMode = 'ALL', fltMode = 'ALL', showAll = false;
-  var radar = [], gemini = [];
-
-  function hideSourceHealthRows(){
-    document.querySelectorAll('div, section').forEach(function(el){
-      if(el.closest('.v683-wrap')) return;
-      var t = (el.textContent || '').trim();
-      if(t.indexOf('صحة المصادر') !== -1 && t.length < 260 && el.children.length <= 12){
-        el.style.display = 'none';
-      }
-      if(t.indexOf('تم تصفير جميع أسهم ونتائج الأسبوع الماضي') !== -1 && t.length < 280){
-        el.style.display = 'none';
-      }
-    });
-  }
-
-  function mergeDuplicateNavTabs(){
-    var mapMerge = {
-      'قناص جيميناي والتحدي': 'الرادار وجيميناي',
-      'مرجع جيميناي': 'الرادار وجيميناي',
-      'مستوانا': 'الأداء والمحضر',
-      'محضر السبت': 'الأداء والمحضر',
-      'نبض السوق و S&P 500': 'السوق والأخبار',
-      'أخبار السوق': 'السوق والأخبار',
-      'الطروحات والأرباح': 'السوق والأخبار'
-    };
-    var seen = {};
-    document.querySelectorAll('header a, header button, nav a, nav button, .tabs a, .tabs button').forEach(function(el){
-      var txt = (el.textContent || '').replace(/\s+/g,' ').trim();
-      for(var k in mapMerge){
-        if(txt.indexOf(k) === 0){
-          var target = mapMerge[k];
-          if(seen[target]){ el.style.display = 'none'; }
-          else {
-            seen[target] = true;
-            var badge = el.querySelector('span');
-            el.childNodes.forEach(function(n){ if(n.nodeType === 3) n.textContent = target + ' '; });
-            if(!badge && el.firstChild && el.firstChild.nodeType === 3) el.firstChild.textContent = target;
-          }
-          break;
+  var done = false;
+  function applyOnce(){
+    if(done) return;
+    var navs = document.querySelectorAll("header, nav, .tabs, .nav-tabs, [role='tablist']");
+    if(!navs.length) return;
+    var targets = ["قناص جيميناي والتحدي", "مرجع جيميناي"];
+    var primary = null, total = 0;
+    navs.forEach(function(box){
+      var btns = Array.from(box.querySelectorAll("a, button, [role='tab']"));
+      btns.forEach(function(b){
+        var txt = (b.textContent || "").replace(/\s+/g, " ").trim();
+        if(!primary && txt.indexOf("الرادار") !== -1) primary = b;
+        var m = txt.match(/(\d+)/);
+        if(targets.some(function(t){ return txt.indexOf(t) !== -1; })){
+          if(m) total += parseInt(m[1], 10);
+          b.style.display = "none";
+          b.setAttribute("aria-hidden", "true");
         }
-      }
-    });
-  }
-
-  function parseM(v){
-    var n = parseFloat(v) || 0;
-    if(n <= 0) return null;
-    return n > 500 ? n / 1e6 : n;
-  }
-
-  function card(x, label){
-    var p = parseFloat(x.price) || 0;
-    var chg = parseFloat(x.change_pct || x.changesPercentage) || 0;
-    var m = parseM(x.floatShares || x.float_shares);
-    var stop = parseFloat(x.vcp_stop_price || x.stop_loss) || (p * 0.962);
-    if(stop >= p || (p - stop)/p > 0.15) stop = p * 0.962;
-    var rCap = (m !== null && m < 1.5) ? 15 : 30;
-    var aCap = (m !== null && m < 1.5) ? 500 : 1000;
-    var sh = Math.max(1, Math.min(Math.floor(rCap / Math.max((p-stop)+p*0.005, p*0.018)), Math.floor(aCap / p)));
-    return '<div class="v683-card">' +
-      '<div class="v683-top"><span class="v683-sym">' + x.symbol + '</span><span class="v683-badge">' + label + '</span></div>' +
-      '<div class="v683-row"><span>السعر: <b>$' + p.toFixed(2) + '</b></span><span>التغير: <b style="color:' + (chg>=0?'#34d399':'#f87171') + '">' + (chg>=0?'+':'') + chg.toFixed(1) + '%</b></span></div>' +
-      '<div class="v683-row"><span>الفلوت</span><b>' + (m === null ? 'تحقق' : (m < 1 ? Math.round(m*1000)+'K' : m.toFixed(2)+'M')) + '</b></div>' +
-      '<div class="v683-row"><span>الوقف</span><b>$' + stop.toFixed(2) + '</b></div>' +
-      '<div class="v683-row"><span>الأهداف</span><b>TP1 $' + (p * 1.07).toFixed(2) + ' • TP2 $' + (p * 1.18).toFixed(2) + '</b></div>' +
-      '<div class="v683-row"><span>درع $2K</span><b>' + sh + ' سهم (حد -$' + rCap + ')</b></div>' +
-      '<div class="v683-links"><a href="https://fintel.io/ss/us/' + x.symbol.toLowerCase() + '" target="_blank" rel="noopener">Fintel</a><a href="https://www.tradingview.com/chart/?symbol=' + x.symbol + '" target="_blank" rel="noopener">Chart</a></div>' +
-    '</div>';
-  }
-
-  function ensureWrap(){
-    if(document.getElementById('v683Wrap')) return;
-    var w = document.createElement('div');
-    w.id = 'v683Wrap';
-    w.className = 'v683-wrap';
-    w.innerHTML =
-      '<div class="v683-box">' +
-        '<div class="v683-head">' +
-          '<span class="v683-title">الرادار ومرجع جيميناي</span>' +
-          '<div class="v683-pills">' +
-            '<button class="v683-btn active" data-src="ALL">الكل</button>' +
-            '<button class="v683-btn" data-src="RADAR">الرادار</button>' +
-            '<button class="v683-btn" data-src="GEMINI">جيميناي</button>' +
-          '</div>' +
-        '</div>' +
-        '<div class="v683-note">دمج الرادار ومرجع جيميناي في بطاقات موحدة (أرضية $1.00 وفوق VWAP فقط).</div>' +
-        '<div class="v683-grid" id="v683MainGrid"></div>' +
-      '</div>' +
-      '<div class="v683-box">' +
-        '<div class="v683-head">' +
-          '<span class="v683-title">الفلوت والنتائج</span>' +
-          '<div class="v683-pills">' +
-            '<button class="v683-btn active" data-flt="ALL">الكل</button>' +
-            '<button class="v683-btn" data-flt="LE5">≤ 5M</button>' +
-            '<button class="v683-btn" data-flt="GT5">&gt; 5M</button>' +
-            '<button class="v683-btn" data-flt="UNK">تحقق</button>' +
-            '<button class="v683-btn" id="v683AllBtn">عرض كل النتائج</button>' +
-          '</div>' +
-        '</div>' +
-        '<div class="v683-note">ترتيب حسب حجم الفلوت؛ زر عرض كل النتائج يفتح كامل القائمة.</div>' +
-        '<div class="v683-grid" id="v683FloatGrid"></div>' +
-      '</div>';
-
-    var anchor = document.querySelector('main, .container, .dashboard') || document.body;
-    anchor.appendChild(w);
-
-    w.querySelectorAll('[data-src]').forEach(function(b){
-      b.addEventListener('click', function(){
-        srcMode = b.getAttribute('data-src');
-        w.querySelectorAll('[data-src]').forEach(function(x){ x.classList.remove('active'); });
-        b.classList.add('active');
-        render();
       });
     });
-    w.querySelectorAll('[data-flt]').forEach(function(b){
-      b.addEventListener('click', function(){
-        fltMode = b.getAttribute('data-flt');
-        w.querySelectorAll('[data-flt]').forEach(function(x){ x.classList.remove('active'); });
-        b.classList.add('active');
-        render();
-      });
-    });
-    document.getElementById('v683AllBtn').addEventListener('click', function(){
-      showAll = !showAll;
-      this.textContent = showAll ? 'إخفاء الزائد' : 'عرض كل النتائج';
-      render();
-    });
-  }
-
-  function render(){
-    ensureWrap();
-    hideSourceHealthRows();
-    mergeDuplicateNavTabs();
-
-    var mainList = [];
-    if(srcMode === 'ALL' || srcMode === 'RADAR') radar.forEach(function(x){ mainList.push({x:x, l:'الرادار'}); });
-    if(srcMode === 'ALL' || srcMode === 'GEMINI') gemini.forEach(function(x){ mainList.push({x:x, l:'جيميناي'}); });
-    var mSlice = showAll ? mainList : mainList.slice(0, 9);
-    document.getElementById('v683MainGrid').innerHTML = mSlice.length
-      ? mSlice.map(function(o){ return card(o.x, o.l); }).join('')
-      : '<div style="color:#9ca3af">لا توجد نتائج حالياً.</div>';
-
-    var map = {};
-    radar.concat(gemini).forEach(function(x){ map[x.symbol] = x; });
-    var fList = Object.values(map).filter(function(x){
-      var m = parseM(x.floatShares || x.float_shares);
-      if(fltMode === 'LE5') return m !== null && m <= 5;
-      if(fltMode === 'GT5') return m !== null && m > 5;
-      if(fltMode === 'UNK') return m === null;
-      return true;
-    });
-    var fSlice = showAll ? fList : fList.slice(0, 9);
-    document.getElementById('v683FloatGrid').innerHTML = fSlice.length
-      ? fSlice.map(function(x){ return card(x, 'فلوت'); }).join('')
-      : '<div style="color:#9ca3af">لا توجد أسهم ضمن هذا الفلوت.</div>';
-  }
-
-  function load(){
-    Promise.all([
-      fetch('data.json?t=' + Date.now(), {cache:'no-store'}).then(function(r){ return r.ok ? r.json() : {}; }).catch(function(){ return {}; }),
-      fetch('finviz_explosion_state.json?t=' + Date.now(), {cache:'no-store'}).then(function(r){ return r.ok ? r.json() : {}; }).catch(function(){ return {}; })
-    ]).then(function(res){
-      var d = res[0] || {}, fvz = res[1] || {};
-      var rMap = {}, gMap = {};
-      function walk(obj, isGem){
-        if(!obj) return;
-        if(Array.isArray(obj)){
-          obj.forEach(function(it){
-            if(!it || typeof it !== 'object') return;
-            var s = String(it.symbol || it.ticker || '').toUpperCase().replace(/[^A-Z]/g,'');
-            if(!s || s.length > 5 || (parseFloat(it.price)||0) < 1.0) return;
-            if(isGem) gMap[s] = it; else rMap[s] = it;
-          });
-        } else if(typeof obj === 'object'){
-          Object.entries(obj).forEach(function(e){
-            var k = e[0].toLowerCase();
-            walk(e[1], isGem || k.indexOf('gemini') !== -1);
-          });
-        }
+    if(primary){
+      var pm = (primary.textContent || "").match(/(\d+)/);
+      var base = pm ? parseInt(pm[1], 10) : 0;
+      var badge = primary.querySelector("span, small, b");
+      if(badge && /^\d+$/.test((badge.textContent || "").trim())){
+        badge.textContent = String(base + total);
       }
-      walk(d, false);
-      if(fvz.candidates){
-        Object.entries(fvz.candidates).forEach(function(e){
-          var c = e[1] || {};
-          if((parseFloat(c.fv_price)||0) >= 1.0){
-            rMap[e[0]] = { symbol:e[0], price:c.fv_price, change_pct:c.fv_change_pct, floatShares:c.fv_float };
-          }
-        });
-      }
-      radar = Object.values(rMap);
-      gemini = Object.values(gMap);
-      render();
-    });
+      primary.dataset.merged = "radar+gemini";
+      done = true;
+    }
   }
-
-  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', load);
-  else load();
-  setInterval(load, 25000);
+  if(document.readyState === "loading"){
+    document.addEventListener("DOMContentLoaded", function(){ setTimeout(applyOnce, 250); });
+  } else {
+    setTimeout(applyOnce, 250);
+  }
 })();
 </script>
-<!-- [/V6.8.3_SIMPLIFIED_UI] -->
+<!-- [/V6.8.5_LIGHT_NAV_MERGE] -->
 </body>
 </html>
