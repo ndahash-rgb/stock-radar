@@ -1,5 +1,5 @@
 {
-  "acct_engine_version": "v6.4",
+  "acct_engine_version": "v6.5",
   "slippage_config": {
     "under_1_usd_pct": 1.6,
     "from_1_to_3_usd_pct": 0.9,
@@ -7,8 +7,8 @@
   },
   "date": "2026-12-26",
   "ny_date": "2026-12-26",
-  "updated_at": "2026-12-26 | 03:49:32 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
-  "updated_ts": 1798289407,
+  "updated_at": "2026-12-26 | 03:53:33 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "updated_ts": 1798289649,
   "stale_warn_after_sec": 600,
   "session_code": "closed",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
@@ -58,7 +58,7 @@
   },
   "circuit_breaker_aplus": false,
   "market_pulse": {
-    "updated_at": "03:49:35 PM",
+    "updated_at": "03:53:37 PM",
     "session_code": "closed",
     "source": "Finviz Elite + TradingView Live",
     "bullish": [
@@ -1390,8 +1390,8 @@
       }
     ]
   },
-  "challenge_started_ts": 1798289362,
-  "challenge_started_at": "2026-12-26 | 03:49 PM بتوقيت السعودية (بداية محاسبة v6.4 النظيفة)",
+  "challenge_started_ts": 1798289603,
+  "challenge_started_at": "2026-12-26 | 03:53 PM بتوقيت السعودية (بداية محاسبة v6.5 النظيفة)",
   "watched_tickers": [],
   "ipo_watch": [],
   "upgrade_alerts": [],
@@ -1400,8 +1400,8 @@
   "ai_stocks": [],
   "ai_history": [],
   "gemini_reference": {
-    "engine_version": "Gemini Triple-Sniper v6.4",
-    "updated_at": "2026-12-26 | 03:49:32 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+    "engine_version": "Gemini Triple-Sniper v6.5",
+    "updated_at": "2026-12-26 | 03:53:33 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$1.00 - $5.50",
