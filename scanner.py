@@ -1,4 +1,4 @@
-# Stock Radar Scanner v6.5 — Telemetry, MAE (min_pct), Rejected-Outcome Archive, Source Health & Self-Test Edition (Incremental Trade Accounting, NYSE/Nasdaq Holiday Calendar, Atomic I/O & Daily Cache)
+# Stock Radar Scanner v6.6 — Telemetry, MAE (min_pct), Rejected-Outcome Archive, Source Health & Self-Test Edition (Incremental Trade Accounting, NYSE/Nasdaq Holiday Calendar, Atomic I/O & Daily Cache)
 import os
 import re
 import io
@@ -99,6 +99,13 @@ try:
 except Exception:
     _cap_shield = None
 # [/V6.5_CAPITAL_SHIELD]
+# [V6.6_FINVIZ_EXPLOSION]
+try:
+    import finviz_explosion_v66 as _fvz_engine
+    _fvz_engine.start_finviz_daemon(interval_sec=180)
+except Exception:
+    _fvz_engine = None
+# [/V6.6_FINVIZ_EXPLOSION]
 from urllib.parse import quote
 from datetime import datetime, timezone, timedelta
 from zoneinfo import ZoneInfo
@@ -146,8 +153,8 @@ KSA_TZ = timezone(timedelta(hours=3))
 NY_TZ = ZoneInfo("America/New_York")
 
 PERF_START_DATE = "2026-12-21"  # بدء السجل المحاسبي النظيف v4.8 من أول جلسة تداول (الاثنين 2026-12-21) لعزل الحسابات القديمة
-CURRENT_ACCT_VERSION = "v6.5"   # وسم المحاسبة المتحفظة + طبقة الرصد والأرشفة (MAE & Rejected Outcomes)
-ACCEPTED_ACCT_VERSIONS = {"v5.1", "v6.5"}
+CURRENT_ACCT_VERSION = "v6.6"   # وسم المحاسبة المتحفظة + طبقة الرصد والأرشفة (MAE & Rejected Outcomes)
+ACCEPTED_ACCT_VERSIONS = {"v5.1", "v6.6"}
 LOGS_DIR = "logs"
 STALE_DATA_WARN_SEC = int(os.getenv("STALE_DATA_WARN_SEC", "600"))  # متوافق مع مزامنة GitHub Pages كل 7 دقائق (420ث + هامش بناء)
 
@@ -2388,6 +2395,30 @@ def _recalc_momentum_levels_after_vwap(s, true_vwap):
 
 
 def enrich_with_intraday_vwap(stocks):
+    # [V6.6 Merge Finviz 3-Track Explosion Candidates into Live 5m VWAP Verification]
+    if _fvz_engine is not None and isinstance(stocks, list):
+        try:
+            _fvz_map = _fvz_engine.get_finviz_candidates()
+            _existing_syms = {str(x.get("symbol") or x.get("ticker") or "").upper() for x in stocks if isinstance(x, dict)}
+            for _x in stocks:
+                if isinstance(_x, dict):
+                    _xs = str(_x.get("symbol") or _x.get("ticker") or "").upper()
+                    if _xs in _fvz_map:
+                        _fc = _fvz_map[_xs]
+                        _x["finviz_badge"] = _fc.get("fv_primary_badge", "")
+                        _x["finviz_tracks"] = _fc.get("fv_tracks", [])
+                        if not _x.get("short_float_pct") and _fc.get("fv_short_pct"):
+                            _x["short_float_pct"] = _fc["fv_short_pct"]
+                        if not _x.get("floatShares") and _fc.get("fv_float"):
+                            _x["floatShares"] = _fc["fv_float"]
+                            _x["float_shares"] = _fc["fv_float"]
+                        _x["score"] = min(99, int(float(_x.get("score") or 78)) + int(_fc.get("fv_bonus") or 6))
+            for _new_c in _fvz_engine.get_candidate_List_for_scanner(max_items=20):
+                if _new_c["symbol"] not in _existing_syms:
+                    stocks.append(_new_c)
+                    _existing_syms.add(_new_c["symbol"])
+        except Exception:
+            pass
     # [V6.3 Assign Top-Gainer Rank before 5m loop]
     try:
         _ranked_v63 = sorted(
@@ -6250,7 +6281,7 @@ def _active_stop_for_state(levels, st):
 
 def _step_price_bar(bo, bh, bl, bc, levels, st, allow_tier_arming=True):
     """
-    محرك معالجة الشموع المتحفظ المعتمد بعد تدقيق Claude + Codex (v6.5):
+    محرك معالجة الشموع المتحفظ المعتمد بعد تدقيق Claude + Codex (v6.6):
     1) تنفيذ أوامر الوقف بواقعية الفجوات السعرية: exit_px = min(bar_open, active_stop).
     2) تسجيل أسوأ هبوط بعد الدخول (trough_price -> min_pct / MAE) بجانب أعلى قمة (peak_price -> max_pct / MFE).
     3) تسليح الوقف المتحرك للشموع التالية فقط، وعدم تلويث الحالة بالشمعة الجارية غير المكتملة.
@@ -8104,7 +8135,7 @@ def fetch_ai_challenger_picks(session, prev_ai_stocks, ai_history, ny_today_str,
     if not valid_items:
         funnel_counts["selected_count"] = len(kept_prev[:max_open_slots])
         _LAST_GEMINI_REFERENCE = {
-            "engine_version": "Gemini Triple-Sniper v6.5",
+            "engine_version": "Gemini Triple-Sniper v6.6",
             "funnel": funnel_counts,
             "decision_ledger": decision_ledger,
             "universe_rows": [],
@@ -8272,7 +8303,7 @@ def fetch_ai_challenger_picks(session, prev_ai_stocks, ai_history, ny_today_str,
                 decision_ledger[sym] = f"❌ {r_det}"
                 rejected_candidates_meta.append(audit_info)
         except Exception as e:
-            print(f"[GEMINI SNIPER v6.5] Eval error ({sym}): {e}")
+            print(f"[GEMINI SNIPER v6.6] Eval error ({sym}): {e}")
             _bump_reject("eval_exception")
             decision_ledger[sym] = f"⚠️ خطأ فحص فرعي: {e}"
             continue
@@ -8344,7 +8375,7 @@ def fetch_ai_challenger_picks(session, prev_ai_stocks, ai_history, ny_today_str,
 
     funnel_counts["selected_count"] = len(final_ai)
     _LAST_GEMINI_REFERENCE = {
-        "engine_version": "Gemini Triple-Sniper v6.5",
+        "engine_version": "Gemini Triple-Sniper v6.6",
         "funnel": funnel_counts,
         "decision_ledger": decision_ledger,
         "reason_code_ledger": reason_code_ledger,
@@ -8352,7 +8383,7 @@ def fetch_ai_challenger_picks(session, prev_ai_stocks, ai_history, ny_today_str,
         "universe_rows": universe_snapshot_rows,
         "near_misses": near_misses
     }
-    print(f"[GEMINI SNIPER v6.5] Selected {len(final_ai)} elite picks (Qualified: {len(ai_qualified)} | Shortlist: {len(ai_top_slice)} | Open seats before: {remaining_bullets})")
+    print(f"[GEMINI SNIPER v6.6] Selected {len(final_ai)} elite picks (Qualified: {len(ai_qualified)} | Shortlist: {len(ai_top_slice)} | Open seats before: {remaining_bullets})")
     return final_ai
 
 
@@ -8368,7 +8399,7 @@ def _append_jsonl_safe(filepath, record_obj):
 
 def update_candidate_outcome_telemetry(session, user_stocks, ai_stocks, history, ai_history, ny_today_str, now_ts=None, price_lookup_override=None):
     """
-    محرك القياس العلمي للميزة الحقيقية (v6.5 — Claude Point #1):
+    محرك القياس العلمي للميزة الحقيقية (v6.6 — Claude Point #1):
     1) يحفظ كل المرشحين (المختارين في مساراتك، المختارين في جيميناي، المرفوضين مع رمز الفلتر، ومرجع أعلى RVOL البسيط) في logs/candidates_YYYY-MM-DD.jsonl.
     2) يقيس عائد كل سهم بعد 15 و30 و60 دقيقة من لحظة رصده (بما في ذلك سحب أسعار الأسهم المرفوضة التي خرجت من قائمة الرابحين لمنع انحياز البقاء).
     3) يبني ملخص edge_telemetry الحي لعرضه في تبويب «مرجع جيميناي» ومقارنة فئات الدرجة (75-80 / 80-85 / 85+).
@@ -8683,7 +8714,7 @@ def build_gemini_reference_report(session, user_stocks, ai_stocks, updated_str, 
         })
 
     return {
-        "engine_version": ref_raw.get("engine_version", "Gemini Triple-Sniper v6.5"),
+        "engine_version": ref_raw.get("engine_version", "Gemini Triple-Sniper v6.6"),
         "updated_at": updated_str,
         "session_code": session.get("code", "regular"),
         "calibration_meta": {
@@ -8764,7 +8795,7 @@ def run_scan_cycle(include_slow_tabs=True, prev_data_override=None):
         ai_stocks = []
         upgrade_alerts = []
         _LAST_GEMINI_REFERENCE.update({
-            "engine_version": "Gemini Triple-Sniper v6.5",
+            "engine_version": "Gemini Triple-Sniper v6.6",
             "funnel": {
                 "universe_total": 0,
                 "in_price_and_gain_window": 0,
@@ -8975,7 +9006,7 @@ def run_builtin_self_tests():
     assert estimate_roundtrip_slippage_pct(0.75) == 1.6
     assert estimate_roundtrip_slippage_pct(2.00) == 0.9
     assert estimate_roundtrip_slippage_pct(4.20) == 0.5
-    print("✅ [SELF-TEST] All v6.5 accounting, gap-slippage, MAE, Dec 24/25 schedule & hardening tests passed!")
+    print("✅ [SELF-TEST] All v6.6 accounting, gap-slippage, MAE, Dec 24/25 schedule & hardening tests passed!")
     return True
 
 
@@ -8991,7 +9022,7 @@ def build_clean_slate_payload():
 
     _LAST_GEMINI_REFERENCE.clear()
     _LAST_GEMINI_REFERENCE.update({
-        "engine_version": "Gemini Triple-Sniper v6.5",
+        "engine_version": "Gemini Triple-Sniper v6.6",
         "funnel": {
             "universe_total": 0,
             "in_price_and_gain_window": 0,
