@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>رادار الارتكاز والزخم — النخبة v6.1</title>
+  <title>رادار الارتكاز والزخم — النخبة v6.2</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
@@ -510,7 +510,7 @@
       <div class="brand-wrap">
         <h1 class="brand-title">
           <span>📡 رادار الارتكاز والزخم</span>
-          <span class="version-pill">النخبة v6.1 • الرصد والأمان الكامل</span>
+          <span class="version-pill">النخبة v6.2 • الرصد والأمان الكامل</span>
         </h1>
         <div class="meta-strip">
           <span><span class="live-dot"></span> التحديث: <b id="lbl-updated">جاري الاتصال...</b></span>
@@ -569,7 +569,7 @@
           <button type="button" class="filter-pill active" data-track="all">الكل</button>
           <button type="button" class="filter-pill" data-track="momentum">🚀 الزخم الرشيق</button>
           <button type="button" class="filter-pill" data-track="spark">💥 الانفجار والشرارة والطرح</button>
-          <button type="button" class="filter-pill" data-track="pivot">🛡️ ارتكاز وايكوف الحي</button>
+          <button type="button" class="filter-pill" data-track="pivot">🛡️ ارتكاز VCP الصاعد</button>
         </div>
         <div style="font-size:0.8rem;color:var(--txt-muted);">الدخول بسعر الإشارة الفعلي ومتزامن لحظياً مع «مستوانا»</div>
       </div>
@@ -579,7 +579,7 @@
 
     <section class="tab-panel" id="tab-gemini">
       <div class="filter-bar">
-        <div style="font-weight:800;font-size:0.9rem;color:#e9d5ff;">⚔️ التحدي المباشر: مسارات ناصر الثلاثة ضد قناص جيميناي v6.1 ($1,000 لكل صفقة مغلقة)</div>
+        <div style="font-weight:800;font-size:0.9rem;color:#e9d5ff;">⚔️ التحدي المباشر: مسارات ناصر الثلاثة ضد قناص جيميناي v6.2 ($1,000 لكل صفقة مغلقة)</div>
         <div class="pill-group" id="duel-scope-filters">
           <button type="button" class="filter-pill active" data-scope="all">منذ بداية التحدي</button>
           <button type="button" class="filter-pill" data-scope="today">جلسة اليوم فقط</button>
@@ -646,7 +646,7 @@
         </div>
       </div>
 
-      <div class="forecast-box" style="margin-bottom:12px;border-right-color:#f59e0b;">⚖️ <b>معيار المحاسبة المتحفظة والرصد v6.1 (ابتداءً من الاثنين 2026-12-21):</b> يحتسب فجوات الوقف بالسعر الفعلي <code>min(open, stop)</code>، ويغلق صفقات السوق الرسمي عند جرس الإغلاق (4:00م NY)، ويخصم السبريد والانزلاق افتراضياً، ويقسم نسبة النجاح على كامل الصفقات المغلقة — اعتبر المرحلة الأولى تقييماً ورقياً حتى اكتمال عينة كافية لكل مسار.</div>
+      <div class="forecast-box" style="margin-bottom:12px;border-right-color:#f59e0b;">⚖️ <b>معيار المحاسبة المتحفظة والرصد v6.2 (ابتداءً من الاثنين 2026-12-21):</b> يحتسب فجوات الوقف بالسعر الفعلي <code>min(open, stop)</code>، ويغلق صفقات السوق الرسمي عند جرس الإغلاق (4:00م NY)، ويخصم السبريد والانزلاق افتراضياً، ويقسم نسبة النجاح على كامل الصفقات المغلقة — اعتبر المرحلة الأولى تقييماً ورقياً حتى اكتمال عينة كافية لكل مسار.</div>
       <div id="real-vs-paper-strip" class="real-vs-paper-box"></div>
       <div id="perf-kpis" class="kpi-grid"></div>
       <div id="perf-table-container" class="table-box"></div>
@@ -956,7 +956,7 @@
     };
 
     const CLEAN_PERF_START = '2026-12-21';
-    const ACCEPTED_ACCT_VERS = { 'v5.1': true, 'v6.1': true };
+    const ACCEPTED_ACCT_VERS = { 'v5.1': true, 'v6.2': true };
     let appData = null;
     const EXEC_JOURNAL_KEY = '__sr_v52_exec_journal';
     let lastGithubEtag = '';
@@ -1623,7 +1623,7 @@
 
       document.getElementById('challenge-scoreboard').innerHTML =
         duelCardHtml('🎯 مسارات ناصر الثلاثة', 'duel-user', uSt) +
-        duelCardHtml('🤖 قناص جيميناي الثلاثي v6.1', 'duel-ai', aSt);
+        duelCardHtml('🤖 قناص جيميناي الثلاثي v6.2', 'duel-ai', aSt);
 
       const box = document.getElementById('gemini-cards-container');
       box.innerHTML = aiStocks.length
@@ -1647,7 +1647,7 @@
       const cntEl = document.getElementById('cnt-gref');
       if (!ref) {
         cntEl.textContent = '—';
-        body.innerHTML = '<div class="empty-state">بانتظار أول مسحة من <b>scanner.py (v6.1)</b> لتوليد السجل المرجعي التشخيصي.</div>';
+        body.innerHTML = '<div class="empty-state">بانتظار أول مسحة من <b>scanner.py (v6.2)</b> لتوليد السجل المرجعي التشخيصي.</div>';
         return;
       }
 
@@ -1658,7 +1658,7 @@
 
       const rejEntries = Object.entries(fn.rejected_by_reason || {}).sort(function (a, b) { return b[1] - a[1]; });
       let html = '<div class="meta-pills-bar">';
-      html += '<span class="meta-pill">المحرّك: <b>' + esc(ref.engine_version || 'v6.1') + '</b></span>';
+      html += '<span class="meta-pill">المحرّك: <b>' + esc(ref.engine_version || 'v6.2') + '</b></span>';
       html += '<span class="meta-pill">Finviz Elite: <b>' + (feeds.finviz_elite ? '🟢 متصل' : '⚪ غير مفعل') + '</b></span>';
       html += '<span class="meta-pill">Polygon Starter: <b>' + (feeds.polygon_starter ? '🟢 متصل (تأخير شموع 15د)' : '⚪ غير مفعل') + '</b></span>';
       html += '<span class="meta-pill">TradingView: <b>' + esc(formatTvFeedBadge(feeds)) + '</b></span>';
@@ -1968,7 +1968,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'stock-radar-v6.1-performance-' + (appData.ny_date || 'export') + '.csv';
+      a.download = 'stock-radar-v6.2-performance-' + (appData.ny_date || 'export') + '.csv';
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -2852,5 +2852,71 @@ document.addEventListener('DOMContentLoaded',function(){
 })();
 </script>
 <!-- [/V6.1_WIRE_UI_BADGES_AND_SIREN] -->
+<!-- [V6.2_VCP_RADAR_UI] -->
+<style>
+  .vcp-pill-trig{display:inline-flex;align-items:center;gap:5px;background:rgba(59,130,246,.22);color:#93c5fd;border:1px solid rgba(96,165,250,.55);border-radius:6px;padding:2px 8px;font-size:11.5px;font-weight:800;margin:3px 4px}
+  .vcp-pill-coil{display:inline-flex;align-items:center;gap:5px;background:rgba(168,85,247,.18);color:#d8b4fe;border:1px solid rgba(192,132,252,.45);border-radius:6px;padding:2px 8px;font-size:11.5px;font-weight:700;margin:3px 4px}
+</style>
+<script>
+(function(){
+  var latestVcpMap = {};
+  function refreshVcpFromData(){
+    fetch('data.json?t='+Date.now(),{cache:'no-store'})
+      .then(function(r){return r.ok?r.json():null;})
+      .then(function(d){
+        if(!d) return;
+        var map = {};
+        function scanArr(arr){
+          if(!Array.isArray(arr)) return;
+          arr.forEach(function(it){
+            if(!it || typeof it !== 'object') return;
+            var sym = (it.symbol || it.ticker || '').toUpperCase();
+            if(sym && (it.vcp_status === 'TRIGGERED' || it.vcp_status === 'COILING')){
+              map[sym] = it;
+            }
+          });
+        }
+        Object.keys(d).forEach(function(k){
+          if(Array.isArray(d[k])) scanArr(d[k]);
+          else if(d[k] && typeof d[k]==='object'){
+            Object.keys(d[k]).forEach(function(sk){ if(Array.isArray(d[k][sk])) scanArr(d[k][sk]); });
+          }
+        });
+        latestVcpMap = map;
+        paintVcpBadges();
+      }).catch(function(){});
+  }
+  function paintVcpBadges(){
+    var syms = Object.keys(latestVcpMap);
+    if(!syms.length) return;
+    document.querySelectorAll('[data-symbol],[data-ticker],.stock-card,.card,tr').forEach(function(el){
+      var s = (el.getAttribute('data-symbol')||el.getAttribute('data-ticker')||'').toUpperCase();
+      if(!s){
+        var m = (el.textContent||'').match(/\b([A-Z]{2,5})\b/);
+        if(m && latestVcpMap[m[1]]) s = m[1];
+      }
+      var info = s ? latestVcpMap[s] : null;
+      if(!info) return;
+      if(info.vcp_status === 'TRIGGERED' && !el.querySelector('.vcp-pill-trig')){
+        var b = document.createElement('span');
+        b.className = 'vcp-pill-trig';
+        b.title = info.vcp_reason || '';
+        b.textContent = '🚀 اختراق VCP مؤكد ($' + (info.vcp_trigger_price||'') + ' | وقف -' + (info.vcp_stop_pct||'') + '%)';
+        el.prepend(b);
+      } else if(info.vcp_status === 'COILING' && !el.querySelector('.vcp-pill-coil')){
+        var c = document.createElement('span');
+        c.className = 'vcp-pill-coil';
+        c.title = info.vcp_reason || '';
+        c.textContent = '🎯 تضييق VCP حي (الزناد $' + (info.vcp_trigger_price||'') + ' | تذبذب ' + (info.vcp_contraction_pct||'') + '%)';
+        el.prepend(c);
+      }
+    });
+  }
+  refreshVcpFromData();
+  setInterval(refreshVcpFromData, 20000);
+  new MutationObserver(function(){paintVcpBadges();}).observe(document.documentElement,{childList:true,subtree:true});
+})();
+</script>
+<!-- [/V6.2_VCP_RADAR_UI] -->
 </body>
 </html>
