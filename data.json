@@ -8,21 +8,21 @@
   },
   "date": "2026-12-26",
   "ny_date": "2026-12-26",
-  "updated_at": "2026-12-26 | 06:44:19 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
-  "updated_ts": 1798299863,
+  "updated_at": "2026-12-26 | 06:59:23 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
+  "updated_ts": 1798300782,
   "stale_warn_after_sec": 600,
   "session_code": "closed",
   "session": "السوق مغلق (إعداد للجلسة القادمة)",
   "source_health": {
     "finviz_elite": {
       "status": "ok",
-      "ok": 8,
+      "ok": 10,
       "err": 0,
       "last_error": ""
     },
     "polygon": {
-      "status": "idle",
-      "ok": 0,
+      "status": "ok",
+      "ok": 3,
       "err": 0,
       "last_error": ""
     },
@@ -73,7 +73,7 @@
     "updated_ksa": "2026-12-26 16:16:58 KSA"
   },
   "market_pulse": {
-    "updated_at": "06:44:23 PM",
+    "updated_at": "06:59:26 PM",
     "session_code": "closed",
     "source": "Finviz Elite + TradingView Live",
     "bullish": [
@@ -1416,7 +1416,7 @@
   "ai_history": [],
   "gemini_reference": {
     "engine_version": "Gemini Triple-Sniper v6.8",
-    "updated_at": "2026-12-26 | 06:44:19 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة) • بث لحظي ⚡)",
+    "updated_at": "2026-12-26 | 06:59:23 PM بتوقيت السعودية (السوق مغلق (إعداد للجلسة القادمة))",
     "session_code": "closed",
     "calibration_meta": {
       "price_window": "$1.00 - $5.50",
@@ -1442,13 +1442,13 @@
     "source_health": {
       "finviz_elite": {
         "status": "ok",
-        "ok": 8,
+        "ok": 10,
         "err": 0,
         "last_error": ""
       },
       "polygon": {
-        "status": "idle",
-        "ok": 0,
+        "status": "ok",
+        "ok": 3,
         "err": 0,
         "last_error": ""
       },
